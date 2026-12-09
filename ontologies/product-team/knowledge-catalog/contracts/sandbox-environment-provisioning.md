@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-014)
 ---
 
 # Sandbox environment provisioning: capability contract
@@ -30,7 +31,7 @@ Promises the team's members that a sandbox they ask for within the limits is cre
 | The sandbox request | That a member needs a non-production environment, and for what | Product engineering (row "fixes, sandbox environments"); Product engineer, Innovation liaison | no | always |
 | The sandbox template | How a sandbox is created, as code | Site reliability engineer, with the Delivery engineer's infrastructure templates (graph roles) | no | always |
 | The sandbox limits | What a sandbox may be. Open: what they hold (open question 3) | Site reliability engineer (graph mode reason) | no | always |
-| Data for the sandbox | Synthetic or masked data used in development and testing (Product Development 15) | SRE | yes (kept until Data Management & Security reviews masked data) | when the sandbox needs data |
+| Data for the sandbox | Synthetic or masked data used in development and testing (Product Development 15) | SRE | yes (false only after Privacy & data protection records the data set as synthetic or fully de-identified, repeated when the source changes; masked data stays true unless that review says it is de-identified; open register, pt-014) | when the sandbox needs data |
 | An exception for other data | That Security policy & risk allows other data in a sandbox | Security policy & risk, Business Support (Product Development 15; needs agreement from `bss-data-management-security`) | no | when other data is to be used |
 | The removal request | That a sandbox is no longer needed | Member using it | no | to remove |
 

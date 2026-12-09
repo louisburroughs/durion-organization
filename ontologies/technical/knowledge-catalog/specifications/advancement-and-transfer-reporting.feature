@@ -11,8 +11,10 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1, 4, 5 and 6),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 6)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: what counts as a long time unselected (the third scenario holds only once
-# it has been set); the measure a mentor shortfall is held against (set by the team; its value is not
+# Open register (open-register/FINAL-SET.md, tech-059, tech-063, tech-064): the definition of a ready member
+# left unselected for long, the report of agreed criteria and a request about the role and pay framework.
+# Not covered, because undecided: the period that makes a wait long (the fifth scenario holds only once
+# it has been set; tech-089); the measure a mentor shortfall is held against (set by the team; its value is not
 # recorded); when reporting happens; whether a transfer outcome says anything about role and pay; the
 # member's say in being reported.
 # See Open questions in capabilities/advancement-and-transfer-reporting.md.
@@ -48,8 +50,10 @@ Feature: Advancement and transfer reporting
     Then the advancement outcome is reported to the Management Team, naming the member
 
   Scenario: Ready members who have stayed unselected for a long time are not left out of the report
-    Given what counts as a long time unselected has been set
-    And a ready member has been available for selection and unselected for that long
+    Given the period that makes a wait long has been set
+    And a ready member's readiness finding still stands and has not lapsed
+    And the member is listed as available in Transfer candidate availability
+    And no team has selected the member for the whole of that period
     And a report has been compiled
     When the Talent pathway steward approves the report
     Then the report tells the Management Team how many ready members have remained unselected for a long time
@@ -61,6 +65,21 @@ Feature: Advancement and transfer reporting
     When the Talent pathway steward approves the report
     Then the report tells the Management Team of the persistent shortfall, naming no member
     And the shortfall is not escalated to the Management Team unless the team's consensus on it has failed
+
+  Scenario: Agreed criteria are reported without member names
+    Given the Technical Team has agreed and published advancement and transfer criteria
+    And a report has been compiled
+    When the Talent pathway steward approves the report
+    Then the report tells the Management Team of the agreed criteria, naming no member
+    And the report is also sent to Talent acquisition's role and pay frameworks
+
+  Scenario: A request about the framework is carried in the next report
+    Given advancement criteria do not match the published role and pay framework
+    And the Technical Team asks the Management Team to change the framework
+    When the next report is approved
+    Then the request is in the report
+    And the framework stays as published until the Management Team changes it
+    And a request for a role that is missing also goes to Talent acquisition
 
   Scenario: Records of development stay in the Technical Team
     Given members have assessments, development plans, readiness findings and course records

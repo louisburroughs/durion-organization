@@ -33,7 +33,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 | A release | The changes to go to production, built and verified in the pipeline | Product engineering (row "Product engineering \| DevOps \| releases"); Product engineer | no | always |
 | The release's approval | That the release is approved for deployment | Product engineer (Product Development 9); how a higher-risk release is agreed is open (open question 1) | no | always |
 | The mandatory change and its date | That the Management Team has declared a change every Product Team must make by a fixed date, here a switch to a replacement vendor | Shared services management (Management Team), through Project management (row "Project management \| Mandatory cross-team changes and their dates from the Management Team; progress back") | no | when the release carries a mandatory change |
-| The team's recorded consensus to switch | That the team has agreed by consensus to switch to the replacement vendor, and when (conflict 14; Architecture & Standards 15) | The team (its recorded consensus) | no | when the release carries a switch-over |
+| The team's recorded consensus to switch | That the team has agreed by consensus to switch to the replacement vendor, and when (conflict 14; Architecture & Standards 15) | The team (its recorded consensus), kept in Consensus decisions & escalation (`pt:subdomain/consensus-decisions-escalation`; open register, pt-002) | no | when the release carries a switch-over |
 | The pipeline tooling | The tooling the deployment runs on, including any tooling for a mandatory change | Technical Team (row "DevOps \| pipeline tooling, CI checks") | no | always |
 
 ## Outputs

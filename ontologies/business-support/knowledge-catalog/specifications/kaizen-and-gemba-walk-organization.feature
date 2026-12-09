@@ -8,8 +8,9 @@
 # reach a walk, Coaching & Advice 10; what may be shown, Coaching & Advice 11 and Team
 # Management 14; the team's side declining coaching content, the Product Team's Management 13.
 # No scenario covers
-# the form of a walk for a remote workforce or what is kept of who took part: both are open
-# questions in the capability entry.
+# the form of a walk for a remote workforce: it is an open question in the capability entry.
+# AI's unattended invitations and what is kept of a walk follow
+# ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-047, bss-116).
 Feature: Kaizen and gemba walk organization
   Teams show each other their process improvements at walks organized and hosted
   in Team & individual coaching, and each team decides for itself what to adopt.
@@ -39,6 +40,8 @@ Feature: Kaizen and gemba walk organization
     When AI sends the invitations and settles the logistics for it
     Then the walk is hosted by the Improvement walk host
     And AI decides nothing about what is shown or what any team adopts
+    And no person need be present when AI sends the invitations
+    And the invitations are reviewed after they are sent
 
   Scenario: A team's offer or request starts a walk
     Given no kaizen and gemba walk is planned
@@ -69,6 +72,12 @@ Feature: Kaizen and gemba walk organization
     When something said in that coaching is proposed for showing at a kaizen and gemba walk
     Then it is not shown
     And only what the team itself chooses to show of its process improvements is shown
+
+  Scenario: What is kept of a walk holds no attendee names
+    Given a kaizen and gemba walk has been held
+    When Business Support keeps a record of the walk
+    Then it keeps the offering team, the date, the process change shown, the host by role and the number of attendees
+    And it keeps no list of attendee names and no member work
 
   Scenario: A walk shows only the process and identifies no member without that member's agreement
     Given a team has offered a process improvement to show at a walk

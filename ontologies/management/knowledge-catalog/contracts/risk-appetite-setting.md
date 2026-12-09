@@ -1,0 +1,83 @@
+---
+id: mgmt:catalog/contract/risk-appetite-setting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: mgmt:capability/risk-appetite-setting
+graph_nodes: [mgmt:capability/risk-appetite-setting]
+sources:
+  - mgmt:catalog/capability/risk-appetite-setting
+  - mgmt:catalog/specification/risk-appetite-setting
+  - mgmt:catalog/contract/board-reporting
+  - mgmt:catalog/contract/delegated-limit-setting
+  - mgmt:catalog/contract/risk-appetite-reporting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
+---
+
+# Risk appetite setting: capability contract
+
+Promises the board that the risk appetite it is asked to approve is a draft that states the input Enterprise risk gave, and promises Delegated limit setting and Risk appetite reporting that the appetite they rely on is one the board approved. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| Enterprise risk's input on the risk position | The aggregate risk position and any risk that cannot be brought within the appetite in force | Enterprise risk (context-map row "Risk appetite reporting"); in aggregate, never about a person | no | always, before a draft |
+| A ground for setting or revising the appetite | That an appetite is first needed, is due for review or a risk cannot be brought within it | Governance | no | when a draft is made |
+| The board's decision on the draft | That the board approved or did not approve the draft | Board member, through Board reporting | no | before an appetite is in force |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The drafted risk appetite, for approval | A draft, never the appetite | Board reporting (Governance), for the board | no |
+| The risk appetite in force | The appetite the board approved | Delegated limit setting; Enterprise risk (applied in assessment and in Risk appetite reporting) | no |
+
+## Preconditions
+
+1. For a draft: Enterprise risk's input has been received.
+2. For an appetite to be in force: the board has approved it.
+
+## Guarantees
+
+1. A risk appetite in force is one the board approved ("Only the board's approval makes a risk appetite the one in force").
+2. A draft is never given as the appetite (same scenario).
+3. Enterprise risk applies the appetite and does not originate it ("Enterprise risk does not originate the risk appetite").
+4. A risk that cannot be brought within the appetite leads to a new draft; the appetite in force stands until the board approves it ("A risk that cannot be brought within the appetite leads to a new draft").
+5. No delegated limit is drafted before the appetite is approved ("Delegated limits wait for the approved appetite").
+
+## Error behaviour
+
+Codes are defined in the Management Team's [`errors.md`](errors.md); the two below are *new* (see the notes file of this apply).
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A draft is to be made and Enterprise risk's input has not been received | `mgmt.not-ready.risk-appetite-input-missing` (*new*) | No draft is made; the appetite in force stands | Waits for Enterprise risk's input |
+| The appetite in force is asked for and the board has approved none | `mgmt.not-ready.risk-appetite-not-approved` (*new*) | A draft is not given in its place (guarantee 2) | Waits for the board's approval |
+
+## Rules enforced
+
+- Management domain map, Decisions from review, Strategy & Governance 1 (the risk appetite is in the board's reserved set) and 5 (limits wait for it).
+- No external constraint is enforced.
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | requires | Risk appetite setting | Precondition 3 of that contract |
+| Risk appetite reporting (`mgmt:capability/risk-appetite-reporting`) | requires | Risk appetite setting | It reports against the appetite set here and only reports (mgmt-066) |
+| Risk appetite setting | relates_to | Board reporting (`mgmt:capability/board-reporting`) | The draft goes to the board and its approval comes back through it |
+
+## Links
+
+- Capability entry: [`../capabilities/risk-appetite-setting.md`](../capabilities/risk-appetite-setting.md)
+- Specification: [`../specifications/risk-appetite-setting.feature`](../specifications/risk-appetite-setting.feature)
+
+## Open questions
+
+1. What the appetite states and how often it is reviewed (policy content).
+2. Who accepts a residual risk above the appetite.

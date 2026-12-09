@@ -252,7 +252,7 @@ operations:
     open_note: "Who may read support records and for how long they are kept are open (contract open question 6)."
 
 open_questions:
-  - "No breach notice is given here: by the steward survey (Data Management & Security 7) customers are told through Customer success & accounts. The former issue-breach-notice operation was removed; which Customer success & accounts capability carries it is not named."
+  - "No breach notice is given here: by the steward survey (Data Management & Security 7) customers are told through Customer success & accounts. The former issue-breach-notice operation was removed; `pt:capability/customer-breach-notice-delivery` carries it (open register, pt-056, source ontologies/management/domain-models/reviews/open-register/FINAL-SET.md)."
   - "The personal-data flags are set to true because requests and resolutions name a customer contact; not reviewed by Data Management & Security."
   - "No events are declared: no cross-domain contract exists for the rows Customer support emits on (reported incidents to SRE; a customer's security report out of hours to Security operations & incident response)."
   - "The Customer success partner and the Education content author read support records on the journeys' evidence; the graph gives the Customer success partner no edge to this capability."

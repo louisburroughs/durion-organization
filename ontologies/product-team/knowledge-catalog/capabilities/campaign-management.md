@@ -16,6 +16,7 @@ sources:
   - pt:catalog/capability/marketing-materials-production
   - pt:catalog/capability/marketing-goal-setting
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-110)
 ---
 
 # Campaign management

@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
 ---
 
 # Rule correctness review

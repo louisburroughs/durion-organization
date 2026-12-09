@@ -24,6 +24,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-062)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-063)
 ---
 
 # Technical Team placement: capability contract
@@ -94,7 +96,7 @@ Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`
 | --- | --- | --- | --- |
 | Technical Team placement | requires | New-hire intake (`mgmt:capability/new-hire-intake`) | For a new hire, precondition 1 holds only because intake took the person on and handed the person back as an employee (its guarantee 6). Both are in stage 1 of the journey; the order within the stage is open (entry, open question 6) |
 | New-hire onboarding (`tech:capability/new-hire-onboarding`) | requires | Technical Team placement | Its contract's precondition 2 ("The person is placed in the Technical Team") holds only because of guarantees 1, 2 and 4 here |
-| Technical Team placement | relates to | Placed person admission (`tech:capability/placed-person-admission`) | The Technical Team's admission, or its decline with a team-level reason, is recorded there and a decline is given to this capability (L1). The edge is for the stewards to add |
+| Technical Team placement | precedes | Placed person admission (`tech:capability/placed-person-admission`) | The Technical Team's admission, or its decline with a team-level reason, is recorded there and a decline is given back to this capability (L1). The Technical graph keeps `tech:capability/placed-person-admission` `triggers` this capability for the decline; on this side the edge `precedes` replaces `relates_to` (open register mgmt-063). The graph stays linear: the return of a declined placement is stated in the journey's stage text, with no new edge or property type (mgmt-062) |
 
 No edge is reported to Joiner and leaver setup, Device provisioning and lifecycle or Access provisioning (stage 2): no source says the set-up of equipment and access waits for, or starts from, the placement.
 

@@ -11,6 +11,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)
 ---
 
 # Goal and measure-setting methods
@@ -82,7 +83,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Which Management subdomain uses the method: the graph marks Strategy as "assumed user for corporate measures; the using Management subdomain is Management open question 3".
+1. Closed: Management's use of the method sits in Strategy (open register mgmt-086); reporting standards needed company-wide go to Standards for approval, which is approval and not use.
 2. Whether the approved method is published through the Analytics method library or by this capability: `bss:journey/analytics-method-lifecycle` names both capabilities at drafting (stage 2) and only the library at publication (stage 4). This entry treats approval here and publication in the library as open, and writes no scenario on publication.
 3. Revision and retirement: no capability covers versioning or retirement of a method (gap in `bss:journey/analytics-method-lifecycle`, stage 6).
 4. Where help with applying the method stops and choosing the team's goals for it begins (gap in `bss:journey/method-application-help`, stage 2). No scenario covers giving that help.

@@ -58,7 +58,7 @@ operations:
         from: "pt:subdomain/product-engineering"
         personal_data: true
         required: always
-        note: "Synthetic or masked; customer or production personal data only under an exception granted in Security policy & risk (Product Development 15). Kept flagged because the exception route can bring personal data in."
+        note: "Synthetic or masked; customer or production personal data only under an exception granted in Security policy & risk (Product Development 15). Kept flagged because the exception route can bring personal data in. The flag may be set false only after Privacy & data protection has reviewed that test data set and recorded it as synthetic or fully de-identified, repeated when the source changes; masked data stays true unless that review says it is de-identified, and until the legal test is recorded only synthetic data may be set false (open register, pt-014)."
       - fact: "The Product engineer's approval of the change"
         from: "pt:role/product-engineer"
         personal_data: false
@@ -258,4 +258,4 @@ operations:
 events: []
 
 open_questions:
-  - "The test-data input stays flagged as personal data because an exception in Security policy & risk can let such data in; the flag has not been reviewed by Data Management & Security."
+  - "The test-data input stays flagged as personal data because an exception in Security policy & risk can let such data in; the flag is set false only on a recorded review by Privacy & data protection (open register, pt-014); none is recorded yet, so it stays true."

@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-111)
 ---
 
 # Product continuity planning
@@ -76,7 +77,9 @@ Not settled; each is an open question:
 - What may be recorded of a member's own intentions and circumstances, and who may see it.
 - The members cannot agree a plan.
 - Who plans when most members have left (gap on stage 1 of `mgmt:journey/product-cover-arrangement`).
-- Whether the plan covers a dependency on a single vendor or provider. Reliability monitoring in SRE publishes the vendor services the product depends on and sends vendor failure notice to Product succession & continuity (Product Development 11); what the plan does with them is not stated.
+- `pt.undecided.team-side-without-members` stays: who plans when most members have left.
+
+Settled (open register, pt-111, Board choice, option B): Reliability monitoring in SRE publishes the vendor services the product depends on and sends vendor failure notice to Product succession & continuity (Product Development 11). The plan records the notice against the matching vendor dependency and marks itself as needing review. SRE's published vendor services are still used to find the sections that depend on the vendor. The Continuity steward updates the plan between reviews without waiting for consensus, and the next periodic review takes the change to the team's consensus. Where the team leaves the vendor, the plan hands over to `pt:capability/team-vendor-exit-planning`; the team's consensus still decides whether to start exit planning. Neither the budget nor the purchasing limits change.
 
 ## Rules it depends on
 

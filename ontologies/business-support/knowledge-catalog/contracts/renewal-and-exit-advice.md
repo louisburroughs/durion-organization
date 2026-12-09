@@ -24,6 +24,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-086)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-091)
 ---
 
 # Renewal and exit advice: capability contract
@@ -70,7 +73,8 @@ Promises a team that asks for it advice on whether and how to renew, renegotiate
 7. Where the team has stated a notice date and the advice is not approved before it, the team is warned, before the date passes, that the advice is not ready; unapproved advice is not released, and the decision and any notice stay the team's. Scenario: "The team is warned before its notice date that the advice is not ready"; decisions-steward-survey.md, Procurement Advisory 3. How long before the date the warning goes is not recorded.
 8. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record"; Procurement Advisory 10.
 
-9. Where a team's vendor is already failing, the advice on the way out is given here, as advice only; the team's own dependency and exit plans are drafted and approved in Team vendor exit planning (`pt:capability/team-vendor-exit-planning`), never here. Product Team decisions-steward-survey.md, Finance 15. No scenario yet.
+9. Where a team's vendor is already failing, the advice on the way out is given here, as advice only; the team's own dependency and exit plans are drafted and approved in Team vendor exit planning (`pt:capability/team-vendor-exit-planning`), never here. Product Team decisions-steward-survey.md, Finance 15; confirmed as the reading "also covers a vendor already failing, not only a vendor to be bought" (open register bss-086). No scenario yet.
+10. At stage 4 of `bss:journey/vendor-dependency-preparation`, the advice on securing exit and data-return terms with a team's vendor is given here, as advice only; Contract support drafts and negotiates the terms, and Data loss recovery support takes no part in that stage. Scenario: "Advice on exit and data-return terms is given here and the terms are drafted in Contract support"; Procurement Advisory 8; open register bss-051.
 
 For Business Support's own outside training providers (`bss:journey/external-training-programme-adoption`, stage 6), the review is People Enablement's Training provider review and this advice is given when the People-practice trainer asks (People Enablement 8 and 9).
 

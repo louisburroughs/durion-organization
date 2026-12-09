@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-010)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
 ---
 
 # Research privacy safeguards: capability contract
@@ -121,4 +123,4 @@ Edges within `bss:journey/privacy-requirements-lifecycle` only. Proposed; not in
 4. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind only where Standards approves them or where they carry Business Support's privacy policy (guarantee 9). Which of them carry the privacy policy is not listed.
 5. No context-map row carries the retention schedule or a legal hold to Knowledge acquisition & practitioner research, or reports a disposal back (entry, open question 5).
 6. Whether "the safeguards applied to the research" should be recorded as evidence alongside the research's provenance for Evidence handoff is not recorded.
-7. Where the team's restricted store sits, and whether it is the research repository that usability session material may sit in, with restricted access and its own retention (Product Development 15), is not recorded; Data Management & Security 18 says only that it is the team's own and restricted.
+7. *Partly decided 9 December 2026 (open register bss-061, pt-010):* the team's restricted store sits in Knowledge acquisition & practitioner research and has a named holder under the retention schedule; the research repository has no catalog entry of its own and is described once, in the entry of this capability. Still open: whether the restricted store is the research repository that usability session material may sit in, with restricted access and its own retention (Product Development 15).

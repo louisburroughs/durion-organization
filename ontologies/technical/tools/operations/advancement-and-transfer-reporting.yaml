@@ -117,7 +117,17 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Open: no source sets it (contract open question 2)."
+        note: "The definition is decided (tech-064: finding stands, listed as available, unselected for the whole period); the period is policy content not set (tech-089; contract open question 2)."
+      - fact: "Agreed advancement criteria"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+        required: conditional
+        note: "When criteria are agreed (tech-063); names no member."
+      - fact: "A request about the role and pay framework"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+        required: conditional
+        note: "When criteria do not match the published framework (tech-059)."
       - fact: "A reporting point"
         from: "open"
         personal_data: false
@@ -128,7 +138,7 @@ operations:
         to: "tech:role/talent-pathway-steward"
         personal_data: true
     preconditions: [1, 2, 5, 6]
-    guarantees: [1, 3, 5, 6, 7, 8, 10]
+    guarantees: [1, 3, 5, 6, 7, 8, 10, 11, 12]
     errors:
       - "tech.not-ready.outcome-not-reached"
       - "tech.not-found.nothing-to-report"
@@ -172,11 +182,20 @@ operations:
       - fact: "A persistent mentor shortfall, reported"
         to: "mgmt:subdomain/talent-retention"
         personal_data: false
+      - fact: "Agreed advancement criteria"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: false
+      - fact: "Agreed advancement criteria"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+      - fact: "A request about the role and pay framework"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: false
       - fact: "The approved report, back into the team's talent practices"
         to: "tech:role/talent-pathway-steward"
         personal_data: true
     preconditions: [1, 2, 3, 5, 6]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     errors:
       - "tech.not-ready.outcome-report-not-compiled"
       - "tech.declined.outcome-report-not-accepted"
@@ -246,6 +265,7 @@ open_questions:
   - "The event carries named advancement and transfer outcomes only (Talent Development 5), so its personal-data flag stays true; counts cross in the approved report."
   - "No operation records the team's consensus on an advancement: it sits in Consensus decisions & escalation (Talent Development 1), and no context-map row carries it here yet (contract open question 4)."
   - "The code for a transfer whose TMLU is not closed (`tech.not-ready.tmlu-not-closed-before-transfer-report`) is in the error vocabulary and is still to be added to propose-outcome-report."
-  - "No operation sets the measure of a long time unselected; no source says who sets it (contract open question 2)."
+  - "No operation sets the period that makes a wait long; it is policy content (tech-089; contract open question 2). The definition of a long-unselected ready member is decided (tech-064)."
+  - "The report is also sent to Talent acquisition's role and pay frameworks (tech-063); no context-map row carries that destination yet, so no event is defined for it."
   - "The Management side's intake (mgmt:capability/advancement-outcome-intake) may name the consumed event differently; the two sides' ids are to be aligned by the main session."
   - "No review of the personal-data flags by Data Management & Security has been done."

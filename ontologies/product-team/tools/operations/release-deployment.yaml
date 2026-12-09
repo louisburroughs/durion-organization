@@ -48,7 +48,7 @@ operations:
         required: conditional
         note: "When the release carries a mandatory change."
       - fact: "The team's recorded consensus to switch"
-        from: "pt:domain/management"
+        from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
         note: "When the release carries a switch-over to a replacement vendor (conflict 14, OUTCOME.md). The Product engineer's approval cannot override a consensus not to switch."

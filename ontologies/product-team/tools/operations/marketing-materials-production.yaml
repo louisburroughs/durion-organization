@@ -55,8 +55,8 @@ operations:
       - fact: "Corporate brand usage rules"
         from: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
-        required: open
-        note: "No context-map row carries them (contract open question 3)."
+        required: conditional
+        note: "Only where a piece names both brands; corporate brand rules do not bind a product brand (Go-to-Market 12; open-register pt-110)."
     outputs:
       - fact: "The draft piece, awaiting the accountable role's check"
         to: "pt:role/product-marketer"
@@ -69,7 +69,6 @@ operations:
       - "pt.not-ready.entry-not-approved-for-publishing"
       - "pt.undecided.publication-outside-the-team"
       - "bss.declined.marketing-and-analysis-stay-with-team"
-      - "pt.undecided.corporate-brand-rules-for-product-marketing"
     permission: "pt:permission/marketing-materials-production/propose-material"
     callers:
       roles:

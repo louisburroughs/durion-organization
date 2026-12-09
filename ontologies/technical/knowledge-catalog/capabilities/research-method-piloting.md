@@ -18,6 +18,7 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/capability/data-protection-impact-checks
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 7 and 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
 ---
 
 # Research method piloting

@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-045)
 ---
 
 # Licence clearance record keeping
@@ -65,12 +66,13 @@ Settled by the graph (candidate), a recorded decision or a catalog rule:
 - **The record gives no legal opinion.** It points to Business Support's licence clearance record, where advice was given (graph; steward survey, Architecture & Standards 7); the advice itself is Business Support's ([Open-source licence advice](../../../business-support/knowledge-catalog/capabilities/open-source-licence-advice.md)), and the assessment states technical fit only (Vendor and licence assessment, guarantee 4).
 - **Two records; Business Support's is authoritative on the licence.** Where the two seem to differ on a licence, Business Support's licence clearance record governs; this record holds the sourcing decision (steward survey, Architecture & Standards 7).
 - **No intake without a licence record.** Component intake requires a licence record for the component (steward survey, Architecture & Standards 8).
+- **A packaged innovation entering the maintained set needs a record here, like any other component** (tech-045, 9 December 2026): the licences of the third-party material in it and the licence it is released under. The licence obligation is not made to depend on advice: the record is needed whether or not Business Support has given advice.
 - **Not the record of what a product ships.** Each Product Team records the third-party and open-source components its own product ships, using tooling the Technical Team provides (Technical domain map, Decisions from review; [policy](../policies/one-register-of-recommendations-and-adoptions.md), point 3).
 - **Retention and legal hold.** The record is one the Technical Team keeps itself; Records management & retention sets the rules and the holder carries them out, including suspending disposal under a legal hold ([policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), points 1 and 2).
 
 Not settled; each is an open question:
 
-- Which components it covers: only recommended ones, or also those checked for a trial or a packaged innovation (Open questions 2).
+- Which components it covers beyond recommended ones and packaged innovations entering the maintained set: those checked for a trial (Open questions 2).
 - What happens to an earlier record when the assessment is redone (Open questions 3).
 - How long a record is kept (Open questions 5).
 
@@ -100,7 +102,7 @@ None is needed. Vendors, components and licences are facts about organizations a
 ## Open questions
 
 1. **One record or two.** Decided (steward survey, Architecture & Standards 7): two records; Business Support's holds the advice and is authoritative on the licence; this one holds the sourcing decision and points to it; advice is recorded on receipt and is an input to build-or-buy. Stage 5 of `tech:journey/build-or-buy-decision` keeps this capability; Business Support's recording moves to when the advice arrives (graph change listed in the survey knock-on notes; needs agreement from `bss-legal`).
-2. **Which components.** The graph description says "each component the Technical Team recommends". `tech:journey/technology-scouting-to-experiment` (stage 3, a licence check for a trial) and `tech:journey/innovation-packaging-and-release` (stage 2, before anything is recommended) also use it. Whether a record is kept for a component that is not, or not yet, recommended is not recorded.
+2. **Which components.** The graph description says "each component the Technical Team recommends". `tech:journey/technology-scouting-to-experiment` (stage 3, a licence check for a trial) and `tech:journey/innovation-packaging-and-release` (stage 2, before anything is recommended) also use it. Decided (tech-045, 9 December 2026): a packaged innovation entering the maintained set needs a record here, like any other component. Whether a record is kept for a component that is not, or not yet, recommended and not entering the maintained set (a trial) is not recorded.
 3. **A redone assessment.** When a licence changes and the assessment is redone (`tech:journey/recommended-component-watch`), whether the earlier record is kept beside the new one or replaced is not recorded. Nothing is overwritten by assumption.
 4. **Links the graph has and the context maps do not:** licence advice from Intellectual property support into the record; the retention and legal-hold rules from Records management & retention. Between domains only agreed messages cross.
 5. **Retention.** No period is set for the record (the retention policy's own open question 1), and how the team learns of a legal hold is not recorded.

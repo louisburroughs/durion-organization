@@ -70,6 +70,7 @@ Which inputs must be present before a plan is proposed is Open: no source makes 
 5. A plan brought up to date for a decided transfer chooses no receiver (scenario "The plan is brought up to date for a transfer the Management Team has decided").
 6. The plan is the team's own: it gives no company-wide view of continuity (capability entry, Exceptions; no scenario).
 7. The transfer plan for a decided transfer or split is held in the continuity plan, not in Product handover (scenario "The plan is brought up to date for a transfer the Management Team has decided"; Product Evolution 14).
+8. A vendor failure notice is recorded against the matching vendor dependency and the plan is marked as needing review. The Continuity steward updates the plan between reviews without waiting for consensus, and the next periodic review takes the change to the team's consensus. SRE's published vendor services are used to find the sections of the plan that depend on the vendor. Where the team leaves the vendor, the plan hands over to `pt:capability/team-vendor-exit-planning`; the team's consensus decides whether to start exit planning, and neither the budget nor the purchasing limits change (scenarios "A vendor failure notice is recorded against the matching vendor dependency" and "A vendor failure that leads the team to leave the vendor hands the plan to exit planning"; open register, pt-111, Board choice).
 
 ## Error behaviour
 
@@ -105,6 +106,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 | `pt:capability/product-handover` | requires | `pt:capability/product-continuity-planning` | The handover's confirmation requires the agreed transfer plan, which is part of the continuity plan (Product Evolution 14). Replaces the earlier `parallel_with`; stage 1 of `pt:journey/product-transfer` then uses this capability only. To be applied in the graph |
 | `pt:capability/product-continuity-planning` | precedes | `pt:capability/approved-knowledge-publishing` | Stage 1 before stage 2. Mere order |
 | `pt:capability/product-continuity-planning` | precedes | `pt:capability/catalog-version-history` | Stage 1 before stage 2. Mere order |
+| `pt:capability/product-continuity-planning` | triggers | `pt:capability/team-vendor-exit-planning` | Where the team leaves a vendor after a failure notice, the plan hands over to exit planning (guarantee 8; open register, pt-111); the exit starts only on the team's consensus. To be applied in the graph if the steward confirms the edge type |
 
 Not reported: a `requires` edge to `mgmt:capability/product-succession-and-retirement` (precondition 2 rests on its decision, but that capability is the journey's trigger, not one of its stages), and an edge to `pt:capability/key-dependency-tracking` (an input, in another journey).
 
@@ -119,7 +121,7 @@ Not reported: a `requires` edge to `mgmt:capability/product-succession-and-retir
 ## Open questions
 
 1. *Settled (Product Evolution 14):* the transfer plan is part of Product continuity planning. The graph still uses Product handover at stage 1 of `pt:journey/product-transfer`.
-2. What a continuity plan holds, which inputs must be present, how often the periodic review takes place, and what "successful" means.
+2. What a continuity plan holds, which inputs must be present, how often the periodic review takes place, and what "successful" means. (What the plan does with a vendor failure notice is settled: guarantee 8, open register pt-111; `pt.undecided.team-side-without-members` stays.)
 3. What may be recorded of a member's own intentions and circumstances, who may see it and how long it is kept. No legal point is stated here; US federal and state law (states not listed) and Canadian law on employee personal information would bear on it and no source is in the RAG.
 4. *Partly settled (Product Evolution 1):* consensus is needed at the periodic review, not for the Continuity steward's updates between reviews. What follows when the members cannot agree at a review is not recorded.
 5. No context-map row carries operational input from SRE, vendor arrangements from Purchasing & outside services, the cover plan from Responsibilities & TMLUs, the plan of a decided action to Project management, the succession decision into Product succession & continuity, or the report to the Management Team that the team cannot run its product.

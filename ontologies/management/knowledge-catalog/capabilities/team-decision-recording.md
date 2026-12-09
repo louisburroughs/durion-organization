@@ -14,6 +14,7 @@ sources:
   - bss:catalog/capability/team-decision-log
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-064)
 ---
 
 # Team decision recording
@@ -46,7 +47,7 @@ The facilitator is accountable for the record being kept, not for the content of
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft the decision and its reasoning from the discussion; members confirm each record says what they decided." With the narrowing, the drafting and confirming of an own outcome belong to Consensus decision-making; here AI helps with entering received decisions and corrections, which a person approves (mode to be reviewed, open question 13).
+Candidate, decided by The Board on 9 December 2026 (open register mgmt-064): mode **AI-assisted**, with a secondary mode **deterministic** (stable ids, the store and the reopening rules); provider **in-house**. Reason: "AI can help a person enter a binding decision received from outside the team and prepare a correction; a person enters or approves each; the team's own outcome is already the entry (Team Management 1) and is not drafted here." The earlier graph mode, AI-led and human-approved, spoke of drafting and confirming an own outcome, which now belongs to Consensus decision-making. A person still approves each entry and correction. The graph change is listed in the apply notes.
 
 ## Starts when
 
@@ -109,6 +110,6 @@ Whether a record holds personal data depends on the decision. The agreement of a
 10. **Decisions as work to plan.** The graph names Project management as "destination of decisions as work to plan", in the same domain. What passes (the whole record or the work it implies) is not recorded; `mgmt:journey/mgmt-work-planning-cycle` only lists both capabilities in its first stage.
 11. **Matters left undecided.** Whether the record also shows that a matter is undecided, or has gone to coaching or to the CEO or the CTO, is not recorded.
 12. **Three names for one thing.** The Product Team has *Team decision record*, Business Support *Team decision log* and the Management Team *Team decision recording*. For the Management Team the capability stays, narrowed to the record (conflict 8, A); the other teams' capabilities are theirs.
-13. **Mode after the narrowing.** The graph's mode and its reason speak of drafting and confirming an own outcome; whether the mode stays is for the graph.
+13. *Settled (open register mgmt-064, 9 December 2026):* mode AI-assisted, secondary deterministic, provider in-house, with the reason given under How it is done.
 13. **Role question, parked:** who holds the Management Team consensus facilitator role, and whether it rotates (Management domain map, open question 7).
 14. **A deadlock's outcome by subject.** The Board decided on 7 December 2026 that on strategy and product direction the CEO's answer settles a Management Team deadlock, on technical matters the CTO's, and on people and hiring, finance and sales the answer is direction only (Management domain map, Decisions from review). Direction is followed by the team's own consensus, which is recorded as any consensus outcome; how a settling answer is recorded stays open (open question 1).

@@ -92,17 +92,19 @@ operations:
     open_note: "A product with no profit gets no figure and the period is the view's closed period (survey decisions, Financial Advisory 1 and 10); the new codes for both (`bss.not-ready.product-has-no-profit` and `bss.not-ready.period-not-closed`) must be defined before they are listed here. Still open: whether allocated costs are checked apart from the view, and how service credits and refunds enter the amount (contract open question 8)."
 
   - id: "bss:operation/profit-participation-calculation/approve-profit-participation"
-    purpose: "A person confirms the calculated result, and with that the team is issued its profit participation and the calculated allocation is returned to Accounting & financial reporting."
+    purpose: "A person in Business Support reviews and accepts the calculated result, and with that the calculated allocation is returned to Accounting & financial reporting for confirmation against the books. Nothing is issued to the team by this operation."
     kind: command
     when_to_use: >-
       Use it once a calculated result exists and a person holding the approving role has
-      checked it against the rules in force. It issues the team its profit participation and
-      returns the calculated allocation. Not accepting the result leaves nothing issued or
-      returned, and the calculation is made again.
+      checked it against the rules in force. It returns the calculated allocation to
+      Accounting & financial reporting. Not accepting the result leaves nothing returned, and
+      the calculation is made again.
     when_not_to_use: >-
       It approves a calculation, never a profit participation rule and never a team's
-      allocation of its share. It is not the Management Team's confirmation of the figures:
-      whether there is one is undecided. An AI agent may not call it.
+      allocation of its share. It issues nothing to the team: that is the issue operation,
+      which runs only after Accounting & financial reporting has confirmed the figures. It is
+      not that confirmation, which is the Management Team's step
+      (`mgmt:capability/calculated-allocation-confirmation`). An AI agent may not call it.
     inputs:
       - fact: "The calculated result: the team's profit participation under the rules in force"
         from: "bss:subdomain/product-economics-profit-participation"
@@ -110,9 +112,6 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "The team's profit participation"
-        to: "pt:subdomain/profit-participation-allocation"
-        personal_data: false
       - fact: "Calculated allocation: the same share, returned"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
@@ -136,9 +135,55 @@ operations:
       required: true
       approver_role: "bss:role/profit-participation-calculator"
       moment: before_effect
-      what_is_approved: "That the calculated result may be issued to the team as its profit participation and returned as the calculated allocation."
+      what_is_approved: "That the calculated result follows the rules in force and may be returned as the calculated allocation for confirmation against the books."
     open: true
-    open_note: "It was decided that Accounting & financial reporting confirms the figures against the books before they are issued (survey decision, Financial Advisory 9; contract guarantee 2, precondition 5). This operation should therefore only return the calculated allocation, and a separate operation should issue the team's profit participation once the confirmation comes back; that operation and its permission are not added in this pass (the permissions file is assembled by the generator). Also open: whether a figure can name a member, and the record (contract open questions 6 and 9); the profit participation statement is not defined (open question 5)."
+    open_note: "Split from the issue operation (open register bss-081). Still open: whether a figure can name a member, and the record (contract open questions 6 and 9); the profit participation statement is not defined (open question 5)."
+
+  - id: "bss:operation/profit-participation-calculation/issue-profit-participation"
+    purpose: "Issues the team its profit participation, only after Accounting & financial reporting has confirmed the calculated allocation against the books."
+    kind: command
+    when_to_use: >-
+      Use it once the approved calculated allocation has been returned and the confirmation
+      from Accounting & financial reporting has been consumed. Order is propose, review,
+      confirmation, issue (contract guarantee 2).
+    when_not_to_use: >-
+      Do not use it before the confirmation has come back, or when Accounting & financial
+      reporting has declined to confirm: nothing is issued and the calculation is made again.
+      It confirms nothing itself, allocates nothing for the team, pays nothing and records
+      nothing in the books. An AI agent may not call it.
+    inputs:
+      - fact: "The approved calculated result, as returned"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Confirmation of the calculated allocation against the books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Given by a person in Accounting & financial reporting through `mgmt:capability/calculated-allocation-confirmation` (mode ai-led-human-approved, open register bss-027 and mgmt-077)."
+    outputs:
+      - fact: "The team's profit participation"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [2, 6, 8]
+    errors:
+      - "bss.not-ready.allocation-not-confirmed-by-accounting"
+      - "bss.declined.allocation-not-confirmed-by-accounting"
+    permission: "bss:permission/profit-participation-calculation/issue-profit-participation"
+    callers:
+      roles:
+        - "bss:role/profit-participation-calculator"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/profit-participation-calculator"
+      moment: before_effect
+      what_is_approved: "That the confirmation received from Accounting & financial reporting is for this approved result, so that it may be issued to the team."
+    open: true
+    open_note: "Added by open register bss-081. The event it consumes is this file's proposed id for the Management side; `mgmt-finance-investor-relations` is to mirror it. The issued fact lands in Team budget & P&L, where Profit participation allocation reads it (survey decision, Financial Advisory 3; open register bss-095); whether the issued fact can name a member is open (contract open question 6)."
 
   - id: "bss:operation/profit-participation-calculation/read-profit-participation"
     purpose: "Reads a team's issued profit participation."

@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-070)
 ---
 
 # Well-being programmes
@@ -38,7 +39,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: programmes for a remote workforce depend on trust and human contact; AI helps with scheduling, content and follow-up.
+Candidate. Mode: AI-assisted. Provider: third-party (open register mgmt-070). Reason: "Outside providers deliver well-being support; Organizational well-being chooses them and Procurement holds the contract; AI helps with scheduling, content and follow-up."
 
 ## Starts when
 

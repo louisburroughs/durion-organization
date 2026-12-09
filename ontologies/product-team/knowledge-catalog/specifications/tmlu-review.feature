@@ -78,3 +78,11 @@ Feature: TMLU review
     When the revised commitments have been negotiated between the member and the team
     Then they become the member's TMLU only when the team reaches consensus on them, with the member deciding with the others
     And if the member disagrees, the matter follows the consensus-failure route
+
+  # Open register, bss-118 (9 December 2026).
+  Scenario: A renegotiation after a held review needs the consensus of the member and the team
+    Given a TMLU review has been held
+    When the member and the team renegotiate the commitments
+    Then the renegotiation counts only when the member and the team agree by consensus
+    And it is recorded in Responsibilities & TMLUs
+    And if they cannot agree, a Coaching & Advice member who steps outside the debate mediates, then Governance, then the matter returns to the team

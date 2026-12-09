@@ -11,7 +11,9 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13 and 15),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (points 2 and 4),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-060)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's acceptance rests on the capability's candidate mode. The CTO's agreement, the risk
 # appetite, the exit decided by Management Team consensus after the continuity check, and the check as a
@@ -84,7 +86,17 @@ Feature: Supplier risk and exit planning
     Then the return names the vendor, the failed check and why
     And nothing is contracted meanwhile
     And the Technical Team's recommendation stands as "returned: checks failed"
-    And a failed check is the only reason for a return
+    And a failed check, or terms not agreed, are the only reasons for a return, and they are recorded apart
+
+  Scenario: A vendor that passes the checks but will not sign on acceptable terms is returned as terms not agreed
+    Given a vendor every product depends on has passed the vendor checks
+    And the vendor will not sign on terms the corporation can accept
+    When Procurement returns the vendor
+    Then Procurement records "returned: terms not agreed" and why with record-vendor-return
+    And the return goes to the Technical Team on the same existing row as a failed check
+    And nothing is contracted meanwhile
+    And the Technical Team's recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it
+    And it is not recorded as a failed check
 
   Scenario: A returned recommendation is confirmed or changed in Build-or-buy evaluation
     Given a recommendation stands as "returned: checks failed"

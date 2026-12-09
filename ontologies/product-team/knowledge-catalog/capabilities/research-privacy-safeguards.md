@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-010)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
 ---
 
 # Research privacy safeguards
@@ -101,4 +103,4 @@ Not settled (open questions):
 5. No context-map row carries the retention schedule or a legal hold from Records management & retention to Knowledge acquisition & practitioner research; the graph has the relation ("the retention and legal-hold rules the team carries out for the research records it holds").
 6. The privacy requirements row lands in Knowledge acquisition & practitioner research only, while `bss:journey/privacy-requirements-lifecycle`, stage 5, also names the Product engineer (Business Support cross-domain contract, open question 1).
 7. Whether the capability also covers customer discovery research, which has its own undecided safeguards (`pt.undecided.customer-research-privacy-safeguards`, `pt:catalog/contract/customer-discovery-research`), or usability session material, which may sit in the research repository with restricted access and its own retention (Product Development 15).
-8. Where the team's own restricted store for research personal data sits (Data Management & Security 18 says only that it is the team's own and restricted).
+8. *Decided 9 December 2026 (open register bss-061, pt-010):* the team's own restricted store for research personal data sits in Knowledge acquisition & practitioner research, and it has a named holder under the retention schedule (who holds it is a role question, parked). The product research repository is not a catalog entry of its own: it is described once, here (open register pt-010). `pt-product-development` adds the glossary term "product research repository", held by Product design & UX; whether the restricted store is that repository stays with that term.

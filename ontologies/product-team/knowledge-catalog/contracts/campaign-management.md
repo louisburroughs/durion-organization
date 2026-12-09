@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-110)
 ---
 
 # Campaign management: capability contract
@@ -94,7 +95,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A plan is to be approved and the team has agreed no marketing approach, or the plan falls outside the agreed one | `pt.not-ready.marketing-approach-not-agreed` (replaces `pt.undecided.campaign-plan-consensus` here) | The plan is not approved (guarantee 9) | Take the approach to the team's consensus (Consensus decision-making) |
 | The campaign would use a piece that has not passed the Marketing material compliance check | `pt.not-ready.marketing-material-compliance-not-checked` | The piece is not used (guarantee 10) | Have the piece checked in Marketing material compliance check |
 | It must be known which advertising and marketing-consent rules the campaign must meet | `pt.undecided.marketing-compliance-check-before-release` (*new*) | No campaign is presented as having passed a check against rules nobody has stated | Stop and raise the open question (open question 3). Who checks is settled (Marketing & Analytics Enablement 8) |
-| It must be known how far the corporate brand's rules or the disclosure gate apply | `pt.undecided.corporate-brand-rules-for-product-marketing` (*new*); `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is applied or set aside on a guess | Stop and raise the open question (open question 6) |
+| It must be known whether the disclosure gate applies | `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is applied or set aside on a guess | Stop and raise the open question (open question 6). Corporate brand rules do not bind a product brand (Go-to-Market 12; pt-110), so no code stands for them; **Proposal:** for material naming both brands, the corporate brand's rules apply to its own name and marks |
 | A channel or agency is unavailable while the campaign runs | `pt.provider-unavailable.marketing-channel-unavailable` (*new*) | Nothing more is sent through it; spend stays within the approved spend | Wait, or propose a changed plan with another channel |
 
 ## Rules enforced
@@ -130,5 +131,5 @@ Precondition 3 is made true by `pt:capability/marketing-materials-production`, b
 3. Settled in part (Marketing & Analytics Enablement 8): material is checked in the team's own Marketing material compliance check, using Business Support's guidance (guarantee 10). Still open: the advertising and marketing-consent rules for each channel (US federal and state first, then Canada); the RAG holds no source.
 4. How Marketing asks Purchasing & outside services to engage an agency or channel (no context-map row).
 5. Whether campaign results and spend reach Team budget & P&L (no context-map row).
-6. How far the corporate brand's usage rules and Governance's disclosure gate apply. Needs agreement from `mgmt-strategy-governance`.
+6. Whether Governance's disclosure gate applies. Needs agreement from `mgmt-strategy-governance`. The corporate brand's usage rules part is settled (open-register pt-110, Go-to-Market 12): they do not bind a product brand; `pt.undecided.corporate-brand-rules-for-product-marketing` is retired.
 7. What prospect data a campaign may hold and use, and under which privacy requirements (no row carries privacy requirements to Marketing).

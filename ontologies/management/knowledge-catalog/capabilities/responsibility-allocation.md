@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6, 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-069)
 ---
 
 # Responsibility allocation
@@ -54,6 +55,7 @@ One of, from the journeys that use it:
 - A new member has been onboarded (`mgmt:journey/mgmt-new-member-onboarding`, stage 2).
 - A complaint about a member is being investigated and Employment & separation, where it is investigated, tells the team that the member's responsibilities need cover for a time (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 3). The notice carries no complaint content (steward survey decision, Team Management 11).
 - A responsibility a member's departure or a coverage finding left uncovered has not been closed and comes back for allocation (steward survey decision, Team Management 5).
+- The team states the need for a new member (`mgmt:journey/mgmt-member-hiring`, stage 1, "Identification of the membership need"): there it is used as a "consider" use only (open register mgmt-069, The Board, 9 December 2026). The team considers how a new member's responsibilities would be allocated; this informs the need, and nothing is allocated, no acceptance is sought and no hand-over edge is drawn. The allocation itself still follows onboarding (`mgmt:journey/mgmt-new-member-onboarding`, stage 2).
 
 ## Ends when
 
@@ -95,6 +97,7 @@ No rule about allocation itself is written; none is needed beyond these.
 ## Used by
 
 - `mgmt:journey/mgmt-member-departure-handover`, "Handing over a departing Management Team member's responsibilities", stage 4, Reallocation of the departing member's responsibilities.
+- `mgmt:journey/mgmt-member-hiring`, stage 1, Identification of the membership need, as a "consider" use only (open register mgmt-069). The founder-role case (CEO and CTO roles, where the board states the need) is that journey's recorded deviation (mgmt-026).
 - Also, in the graph, not taken through phase 5 for this capability: `mgmt:journey/mgmt-new-member-onboarding` (stage 2), `mgmt:journey/mgmt-member-long-absence-cover` (stages 2 and 5), `mgmt:journey/mgmt-responsibility-coverage-cycle` (stage 2), `mgmt:journey/mgmt-code-of-conduct-in-team` (stage 3).
 
 ## Specification

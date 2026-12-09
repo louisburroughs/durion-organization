@@ -9,8 +9,10 @@
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/alternatives-when-a-plan-does-not-fit,
 #        pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers a planned purchase above an outside-buying limit, the review after the guidance is given,
-# or whether the current period's budget counts while the next is being set: each is an open question in the
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
+# No scenario covers a planned purchase above an outside-buying limit, what follows when the review finds guidance
+# wrong, or whether the current period's budget counts while the next is being set: each is an open question in the
 # capability entry.
 Feature: Budget and limit guidance
   Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets.
@@ -61,3 +63,9 @@ Feature: Budget and limit guidance
     Then the guidance on the budget is recorded as "not given, values missing"
     And no fit within a budget is stated
     And the team's journey goes on without waiting for a budget
+
+  Scenario: The guidance is reviewed by a person before the team receives it
+    Given budget and limit guidance has been prepared for the team
+    When the Sourcing advisor has not yet reviewed it
+    Then the guidance is not given to the team
+    And the review is of the guidance and not of the team's purchase, order or budget

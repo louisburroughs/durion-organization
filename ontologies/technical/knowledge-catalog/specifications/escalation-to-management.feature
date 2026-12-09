@@ -10,8 +10,8 @@
 #          (unresolved-issue-escalation; mentor-capacity stage 5),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3; Talent Development 6;
 #          Experimentation & Innovation 12)
-# Not specified because undecided: when a failed consensus counts as a persistent deadlock; what happens if the
-# team still cannot reach consensus after a matter is returned.
+# Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
+# Not specified because undecided: when a failed consensus counts as a persistent deadlock.
 # See Open questions in capabilities/escalation-to-management.md.
 Feature: Escalation to Management
   Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution.
@@ -56,6 +56,14 @@ Feature: Escalation to Management
     When the Management Team gives its outcome
     Then the outcome is direction to the team
     And the matter is decided only when the team itself has reached consensus on it
+
+  Scenario: A team that still cannot agree after the matter is returned goes to The Board
+    Given a matter of the Technical Team has been escalated and the outcome has returned it to the team
+    When the team still cannot reach consensus on it
+    Then there is no second escalation to Governance
+    And nothing is decided for the team and the status quo stands
+    And the team sends the matter to The Board with each member's position
+    And Business Support's consensus facilitation may be offered again
 
   Scenario: A drafted referral is not an escalation
     Given an AI agent has assembled the steps already taken and drafted a referral

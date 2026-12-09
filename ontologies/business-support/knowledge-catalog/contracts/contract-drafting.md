@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-drafting
 graph_nodes: [bss:capability/contract-drafting]
-sources: [bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)"]
+sources: [bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)"]
 ---
 
 # Contract drafting: capability contract
@@ -59,6 +59,7 @@ Promises a team that asks for a contract for a deal, partnership or purchase a d
 9. For a vendor every product depends on, the draft goes to Procurement, which holds and files the one contract; until Procurement publishes its rule for what counts as shared, the draft goes to the requesting team, which files the contract (Legal other 19; scenario "The contract with a vendor every product depends on is drafted for Procurement").
 10. The draft carries the security and privacy terms the team adopted from the checks' recommended terms; drafting does not choose which recommended terms to adopt (Data Management & Security 12; scenario "A draft carries the security and privacy terms the team adopted").
 11. At stage 4 of `bss:journey/vendor-dependency-preparation`, exit and data-return terms are drafted here beside Renewal and exit advice (Vendor management advice), not with Data loss recovery support (Procurement Advisory 8; no scenario of its own).
+12. Financing documents are not drafted here: financing counsel, instructed by the named Finance & Investor Relations subdomain, drafts them, and Legal advises on request without instructing (open register bss-119; no scenario of its own).
 
 ## Error behaviour
 
@@ -71,7 +72,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The Contract counsel does not accept the draft | `bss.declined.contract-draft-not-accepted` (*new*) | The draft does not stand and is not handed over. Open: what happens next | The Contract counsel has it drafted again or goes back to the service |
 | A draft is to be treated as signed, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` (*new*) | Nobody is bound (guarantee 3) | Takes the final contract to the check against the delegated signature limits |
 | The outside service does not deliver the draft | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is handed over, and no draft is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 9) |
-| The request is for the transaction contracts of a sale or spin-off, or for financing documents | `bss.undecided.transaction-contract-support-scope` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| The request is for financing documents | `bss.declined.financing-documents-not-drafted-in-contract-support` (*new*; replaces `bss.undecided.transaction-contract-support-scope`, retired by bss-119) | Nothing is drafted here (guarantee 12) | Takes the need to the named instructing subdomain of Finance & Investor Relations, which instructs financing counsel; Legal advises it on request |
 | The draft is to pass to a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` (*new*) | Open | Stops and raises the open question (entry, open questions 2 and 3) |
 | The party's screening result is not on record | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *not-ready* class) | Nothing is drafted (precondition 7) | Asks Compliance for the screening, then asks again |
 | The instruction would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
@@ -106,7 +107,7 @@ Edges the graph does not yet hold, after pass 2 of the survey knock-on: this cap
 
 ## Open questions
 
-1. Whether this capability covers the transaction contracts of a product's sale or spin-off (entry, open question 1). Until it is settled, the sale journey's use of it rests on the stage alone.
+1. Whether this capability covers the transaction contracts of a product's sale or spin-off (entry, open question 1). Until it is settled, the sale journey's use of it rests on the stage alone. Financing documents are closed by bss-119 (guarantee 12); the sale half has no error code now.
 2. Requests arrive from domains with no row for them: Product portfolio management or Governance for a sale, the Technical Team, the Product Team's Purchasing & outside services, and other Business Support domains (People Enablement's recruiting-partner engagement hands a drafting request over).
 3. Whether the third-party expert service is the context map's "External law firms" party.
 4. *Closed by Legal 5:* drafting and negotiation alternate (guarantee 7).

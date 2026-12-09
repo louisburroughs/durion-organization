@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-056)
 ---
 
 # Registry and data catalog alignment: capability contract
@@ -112,5 +113,5 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/bus
 2. **Knowledge formats** of the registry and of the data catalog are not recorded.
 3. **The Data steward's approval.** Decided 7 December 2026 (Data Management & Security 17): the Data steward approves catalog changes (guarantee 8). Still open: whether that covers every entry or only changes that settle a disagreement, since Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1). Needs confirmation from `bss-data-management-security`.
 4. **Assets with no registered model:** whether anything is aligned at stage 4 (Semantic model registration, open question 1).
-5. **The cross-domain contract** for the row "data catalog, stewardship": the row's wording names Business Support's side (data catalog, stewardship); which record owns which fact is decided (guarantee 8), but what the registry exposes on the row, which side owns the contract, and how licence and decision records are held (needs agreement from `bss-legal`, `tech-architecture-standards` and this domain; Data Management & Security 17) are not recorded.
+5. **The cross-domain contract** for the row "data catalog, stewardship" is written (draft, 9 December 2026, `FINAL-SET.md` tech-056). Remaining: the row's wording names Business Support's side (data catalog, stewardship); which record owns which fact is decided (guarantee 8), but what the registry exposes on the row, which side owns the contract, and how licence and decision records are held (needs agreement from `bss-legal`, `tech-architecture-standards` and this domain; Data Management & Security 17) are not recorded.
 6. Other journeys use this capability (`tech:journey/registry-data-catalog-alignment`, `tech:journey/shared-model-registration`); their review points and stages are outside this contract.

@@ -29,6 +29,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-089)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-123)
 ---
 
 # Operating budget planning: capability contract
@@ -144,7 +147,7 @@ Removed by the decision of 5 December 2026 (the need is not agreed by a consensu
 5. **The corporate personnel and budget procedures are not defined** (domain map open question 3). Parked there; this contract runs into it at guarantee 5.
 6. **Whether the budget must be the agreed one for the current period**; the budget period is not recorded. Parked.
 7. None of the parked points in the Management domain map, open question 8, touches this contract.
-8. **What the team does after a result of "does not fit":** whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out may still lead to a result of "fits" against the existing budget. Not recorded (common contract, open question 9). The journey has no branch to `pt:journey/budget-revision` or `bss:journey/plan-does-not-fit`.
+8. **What the team does after a result of "does not fit":** settled in part (pt-123, 9 December 2026): Budget tracking records a deferral or refusal, a revised draft budget goes to the team's consensus, extra funding is a separate request to Product portfolio management, and the vacancy is not opened while the hire does not fit. Still not recorded: whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out may still lead to a result of "fits" against the existing budget (common contract, open question 9). The journey has no branch to `pt:journey/budget-revision` or `bss:journey/plan-does-not-fit`.
 9. **What "the existing budget" covers:** whether a budget the team later changes by consensus for another reason, or the agreed budget of a later period, counts for a new check. Not recorded (common contract, open question 10; see also question 6).
 10. **How the binding result is held to:** where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one. Not recorded; nobody approves or confirms the check (common contract, open question 11).
 11. Guarantee 6 rests on a recorded decision only; whether it is to be written as a policy or an invariant in a catalog is not decided.

@@ -11,6 +11,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-051)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
 ---
 
 # The trade-compliance programme and the screening sit in Compliance; each Product Team classifies its own product

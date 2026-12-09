@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/common-consensus-decision-making
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
 ---
 
 # Consensus decision-making
@@ -71,7 +72,7 @@ None. The three differences in the `props.deviations` of `tech:journey/member-hi
 
 ## Open questions
 
-1. The slot's open questions hold for this team as written there (what counts as consensus, who must take part, time limits, what happens if the team still cannot reach consensus after an escalation has returned the matter to it).
+1. The slot's open questions hold for this team as written there (what counts as consensus, who must take part, time limits). *Closed for this team (open register tech-066, 9 December 2026, Board choice B):* there is no second escalation to Governance. If the team still cannot agree after an escalation returns a matter, nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; facilitation may be offered again. This holds for every matter, as for the hiring route.
 2. **The consensus method is not decided for the Technical Team** (`tech:journey/team-consensus-decision`, stage 3, gap: "The consensus method itself (for example consent-based) is not decided for the Technical Team").
 3. **What is reserved from the Technical Team's own decisions** is not set out in its domain map (the slot's difference 4).
 4. **A member with a personal stake.** The slot stops on it (`mgmt.undecided.personal-stake-in-decision`); this team's Conduct and conflict-of-interest application says a member declares the interest and stands aside where the rule requires it, and the rule's content is not recorded. The two are to be read together once Governance's rule is in a catalog.

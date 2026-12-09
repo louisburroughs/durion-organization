@@ -249,7 +249,7 @@ operations:
     open_note: ""
 
 open_questions:
-  - "Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed and the governing team told. No event tells the governing team or brings the retirement notice: no row carries them with a cross-domain contract."
+  - "Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed and the governing team told. Decided 9 December 2026 (FINAL-SET.md tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping over the existing two-way shared model registry row, as an output of this capability. The contract names no event ids yet, so none is emitted here."
   - "The knowledge formats of the registry and the data catalog are not recorded (contract open question 2)."
-  - "No cross-domain contract carries the row data catalog, stewardship, so no event is emitted (contract open question 5)."
+  - "The cross-domain contract for the row data catalog, stewardship is written (draft, FINAL-SET.md tech-056); it names no event ids, so no event is emitted (contract open question 5)."
   - "Other journeys use this capability; their review points are outside this design."

@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
 ---
 
 # Obligations register publication
@@ -61,6 +62,7 @@ Settled by the sources:
 - Translation of an obligation into working standards starts only after the obligation is published (steward survey Risk & Compliance 12, 7 December 2026). In `mgmt:journey/obligation-adoption`, publication is to come before translation.
 - A version is not approved, or is declined at approval: nothing is published and the last published version stands (graph mode, candidate).
 - The register is the single source. Regulatory & compliance advisory watches the law and passes changes to Compliance, which updates the register and declares any mandatory change; Legal's obligation tracking only feeds the register, and Privacy & data protection reads it (steward survey, Business Support, Legal 14). *Decided 9 December 2026 (conflicts outcome, conflict 13, B):* Compliance declares a mandatory change that comes from a legal obligation and fixes its date; Shared services management publishes it to the teams, tracks progress and takes requests for a later date (Risk & Compliance other 19). Compliance does not run delivery tracking. A change that comes from a standard or a vendor exit is not declared here.
+- *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source for any condition of employment that the law requires. `mgmt:capability/conditions-of-employment-publication` in Talent acquisition publishes such a condition citing its register entry and does not restate the legal text (graph edge `relates_to` this capability, role "source of a legally required condition"). A condition Durion sets itself is published in Talent acquisition alone and is not in the register.
 - People-practice training & materials reads the published register directly and asks Regulatory & compliance advisory only when it needs an explanation; its revision does not wait for one (steward survey, Business Support, People Enablement 3).
 
 Not settled; each is an open question:
@@ -99,6 +101,6 @@ Not settled; each is an open question:
 5. *Decided 7 December 2026 (steward survey, Business Support, Legal 14):* the register is the single source, and Business Support keeps no view of its own beside it.
 6. Who engages outside counsel for this work. *Decided in part:* there is one outside counsel relationship (steward survey, Business Support, People Enablement 17 and Legal 17), and counsel for disputes and inquiries is instructed from Disputes & claims (steward survey Risk & Compliance 14). Who instructs counsel for identifying obligations is not stated.
 7. Who defines the required controls and their owners (stage 3 of `mgmt:journey/obligation-adoption` lists only this capability and the Compliance officer), and whether the domain that must operate a control has a say.
-8. How the register and the published conditions of employment relate when a condition is required by law (Management domain map, open question 8, first item; parked).
+8. *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source of a condition required by law; the published condition cites its register entry (see Exceptions). Closed here; the Management domain map's open question 8, first item, is closed by the same decision.
 9. What a role holder's approval of a version covers: that the version matches counsel's identification, or the legal judgement itself. The graph gives the mode only.
 10. Whether a version takes effect when published or on a later date, and what a domain does between an obligation changing and the version being published. Nothing records it.

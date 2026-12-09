@@ -160,6 +160,45 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/sales-tax-oversight/record-sales-tax-difference-decision"
+    purpose: "Record Tax & statutory filings' decision on a flagged sales tax difference, so that the books or the billing service configuration may then be corrected."
+    kind: command
+    when_to_use: >-
+      Use it when Tax & statutory filings has decided what is to become of a flagged difference
+      (Finance & Investor Relations 13).
+    when_not_to_use: >-
+      Never called by an AI agent. It corrects nothing: the correction is made in Accounting &
+      financial reporting or in billing service configuration, only after this decision.
+    inputs:
+      - fact: "A sales tax difference"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+      - fact: "The decision on the difference"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decided correction"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "The decided correction"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2, 9]
+    errors:
+      - "mgmt.not-found.sales-tax-check-not-found"
+      - "mgmt.not-ready.sales-tax-difference-not-decided"
+    permission: "mgmt:permission/sales-tax-oversight/record-sales-tax-difference-decision"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 13). Which role in Tax & statutory filings decides is parked as a role question; the Financial controller is shown as a candidate caller only."
+
 open_questions:
   - "No event is defined: nothing this capability takes or gives crosses a domain boundary over a row it owns."
   - "No operation corrects a difference here, by design: Tax & statutory filings decides it and the correction is made in Accounting & financial reporting or billing service configuration (Finance & Investor Relations 13). mgmt.undecided.sales-tax-difference-follow-up is no longer raised; its removal from errors.md is listed in the knock-on notes."

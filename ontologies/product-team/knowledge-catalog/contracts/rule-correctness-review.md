@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
 ---
 
 # Rule correctness review: capability contract
@@ -103,7 +104,7 @@ Edges to capabilities of `pt:journey/catalog-error-correction` only. Proposed; n
 | --- | --- | --- | --- |
 | `pt:capability/support-issue-pattern-capture` | precedes | `pt:capability/rule-correctness-review` | Stage 1 before stage 2; order only. No context-map row carries the suspected error (open question 4) |
 | `pt:capability/incident-intake-and-reporting` | precedes | `pt:capability/rule-correctness-review` | Stage 1 before stage 2; order only, as above |
-| `pt:capability/rule-correctness-review` | parallel_with | `tech:capability/ontology-rule-correction-method` | Both at stage 2, "Confirmation against evidence"; the correction method is optional coaching (Product Ontology 12) |
+| `pt:capability/rule-correctness-review` | parallel_with | `tech:capability/ontology-rule-correction-method` | Withdrawn 9 December 2026 (open register pt-007): the optional correction method moves to stage 5, "Correction of the entry"; stage 2 keeps the required review capability only. The correction method stays optional coaching (Product Ontology 12) |
 | `pt:capability/rule-correctness-review` | relates_to | `tech:capability/rule-correctness-review-method` | The method that governs the review (Product Ontology 12). Proposed; graph not yet changed |
 | `pt:capability/rule-correctness-review` | precedes | `pt:capability/catalog-version-history` | Stage 2 before stage 3: when the error was in force is established once it is confirmed |
 | `pt:capability/rule-correctness-review` | triggers | `pt:capability/catalog-error-correction` | A rule found wrong is passed to error correction (`pt:journey/rule-correctness-review`, outcome; guarantee 5). Not `requires`: in `pt:journey/ai-agent-misbehaviour` the finding comes from finding the cause, not from this review |

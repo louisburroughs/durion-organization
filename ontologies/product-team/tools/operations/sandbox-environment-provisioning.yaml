@@ -82,7 +82,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: true
         required: conditional
-        note: "Synthetic or masked data only (Product Development 15). The flag is kept until Data Management & Security reviews whether masked data still counts as personal data."
+        note: "Synthetic or masked data only (Product Development 15). The flag may be set false only after Privacy & data protection has reviewed that data set and recorded it as synthetic or fully de-identified, repeated when the source changes; without a recorded review it stays true. Masked data stays true unless the recorded review says it is de-identified; until the legal test for de-identification is recorded only synthetic data may be set false (open register, pt-014; the legal test is an evidence question)."
       - fact: "An exception for other data"
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
@@ -182,5 +182,5 @@ operations:
 events: []
 
 open_questions:
-  - "Whether production or customer data may enter a sandbox is undecided; the data input is flagged and has not been reviewed by Data Management & Security (contract open question 1)."
+  - "Whether production or customer data may enter a sandbox is undecided; the data input is flagged true and stays true until Privacy & data protection records a review of the data set (open register, pt-014; contract open question 1)."
   - "Retirement of sandboxes nobody asks to remove, and their cost, has no operation (contract open question 2)."

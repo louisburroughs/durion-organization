@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/records-disposal
 graph_nodes: [bss:capability/records-disposal]
-sources: [bss:catalog/capability/records-disposal, bss:catalog/specification/records-disposal, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/retention-schedule-management, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)"]
+sources: [bss:catalog/capability/records-disposal, bss:catalog/specification/records-disposal, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/retention-schedule-management, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)"]
 ---
 
 # Records disposal: capability contract
@@ -51,7 +51,7 @@ Promises whoever relies on Durion's records being kept and disposed of by rule t
 6. A disposal method is used only once the Records manager has approved it (graph mode reason, candidate; scenario 1, Given).
 7. It sets no retention period and places or lifts no legal hold (entry, Where it sits).
 8. Every disposal, here or by a holder, checks again for legal holds at the moment it takes effect, not only when it was planned ("A disposal checks for holds again when it takes effect"; Data Management & Security 14).
-9. Wiping workplace equipment is disposal of copies: it is started by the retirement schedule and only once the records on the equipment are preserved; records inside a product are disposed of by a named Product Team capability ("Wiping equipment is disposal of copies, once the records are preserved"; Data Management & Security 14). Which Product Team capability is not named in the repository.
+9. Wiping workplace equipment is disposal of copies: it is started by the retirement schedule and only once the records on the equipment are preserved; records inside a product are disposed of by a named Product Team capability ("Wiping equipment is disposal of copies, once the records are preserved"; Data Management & Security 14). The Product Team capability is `pt:capability/backup-and-restore-operation` (DevOps) for product records held in production, including backups, after a fresh check for legal holds; a closed customer's data stays in `pt:capability/customer-environment-closure` (open register bss-039, decided 9 December 2026).
 
 ## Error behaviour
 

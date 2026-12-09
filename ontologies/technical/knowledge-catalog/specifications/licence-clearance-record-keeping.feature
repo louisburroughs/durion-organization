@@ -9,7 +9,8 @@
 #          component, stage 5),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason;
 #          relates_to Intellectual property support, "the open-source licence advice the record cites"),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7 and 8)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7 and 8),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-045)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: whether a record is kept for a component not (yet) recommended; what happens
@@ -41,6 +42,12 @@ Feature: Licence clearance record keeping
     When the basis for the recommendation is asked for
     Then the licence record shows the approved assessment, the sourcing decision and where Business Support's licence clearance record is
     And it gives no legal opinion of its own on the licence
+
+  Scenario: A packaged innovation entering the maintained set needs a licence record
+    Given a packaged innovation is to enter the maintained reusable set
+    When its licence record is looked for
+    Then the record holds the licences of the third-party material in it and the licence it is released under
+    And the obligation to hold the record does not depend on whether Business Support gave advice
 
   Scenario: The licence record does not stand in for a product's own record of what it ships
     Given a Product Team records the third-party and open-source components its product ships

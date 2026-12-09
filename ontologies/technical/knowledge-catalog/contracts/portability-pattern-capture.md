@@ -19,6 +19,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)
 ---
 
 # Portability pattern capture: capability contract
@@ -35,7 +37,7 @@ Promises Reference architectures & patterns that a portability pattern reaches i
 | Ontology check results | Whether an ontology survived a transfer | Ontology quality & validation tooling, Knowledge Engineering. Open: no context-map row (entry, open question 4) | no | Open |
 | The steward's approval | The Portability method steward's approval or refusal of a drafted pattern | Portability method steward (`tech:role/portability-method-steward`) | no | for a pattern to be available |
 | The generalized pattern | The pattern generalized beyond the team whose transfer it came from | Generalization & validation, same domain (steward survey decision, Experimentation & Innovation 10) | no | for the pattern to be offered for the pattern catalog |
-| Use in a product | That the pattern has been used in at least one product | Open: which record shows it is not recorded (Open questions 2) | no | for the pattern to be offered for the pattern catalog |
+| Use in a product | That the pattern has been used in at least one product | The adopting team's own record of the shipped component, read in the one register in Reusable frameworks & components (`tech:capability/innovation-adoption-register`); optionally also a shared architecture decision record of the Product Team (open register, tech-054) | no | for the pattern to be offered for the pattern catalog |
 
 ## Outputs
 
@@ -60,7 +62,7 @@ Promises Reference architectures & patterns that a portability pattern reaches i
 4. A pattern is offered to Reference architectures & patterns for the pattern catalog only once generalized beyond one team and used in at least one product; until then it stays with this subdomain ("A pattern from one team's transfer is not offered for the catalog until generalized and used"; steward survey decision, Experimentation & Innovation 10).
 5. A pattern whose transfer records were not checked by the decided ontology measure (a product's catalog and graph before the transfer) is offered only marked "ontology check missing" ("A pattern is marked when its ontology check is missing"; steward survey decisions, Experimentation & Innovation 9 and 10).
 
-Not promised, because nothing recorded supports it: that a pattern drawn from trials on a sample application preserves the ontology (entry, open question 1); that lessons are captured at a closure of the change (entry, open question 3).
+Not promised, because nothing recorded supports it: that a pattern drawn from trials on a sample application preserves the ontology (it is marked "ontology check missing"); that lessons are captured at a closure of the change (entry, open question 3).
 
 ## Error behaviour
 
@@ -72,7 +74,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A pattern is to be made available and the Portability method steward has not approved it | `tech.not-ready.portability-pattern-not-approved` | Nothing is available (guarantee 2) | Puts the draft to the Portability method steward |
 | The Portability method steward declines a drafted pattern | `tech.declined.portability-pattern-not-accepted` | No pattern is available from the draft (guarantee 2) | Redrafts from the records, or leaves it |
 | A pattern is asked for and none has been approved for the subject meant | `tech.not-found.portability-pattern-not-found` | Nothing changes | Checks which pattern is meant |
-| A pattern is to be shown as preserving the ontology and its transfer records have no product catalog and graph from before the transfer to measure against | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | Nothing is shown as preserving the ontology; the pattern may be offered only marked "ontology check missing" (guarantee 5) | Stops and raises the open question (entry, open question 1) |
+| A pattern is to be shown as preserving the ontology and its transfer records have no product catalog and graph from before the transfer to measure against (a sample application) | `tech.not-ready.ontology-check-missing` (new) | Nothing is shown as preserving the ontology; the pattern is marked "ontology check missing" (guarantee 5; open register, tech-053) | Has the check run against a product's catalog and graph where one exists |
 | Ontology check results are to come from Ontology quality & validation tooling by a link no context-map row carries | `tech.undecided.migration-method-input-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 4) |
 | A pattern is to be offered for the pattern catalog and it has not been generalized beyond one team, or not used in a product | Code to be defined (proposed in the survey knock-on notes) | Nothing is offered for the catalog; an approved pattern stays with this subdomain (guarantee 4) | Sends the pattern to Generalization & validation, or waits for its use in a product |
 | Capture is asked to change a reference architecture, propose a standard, require a pattern of a team or record it as a recommendation | `tech.declined.outside-portability-pattern-capture` | Nothing is changed, proposed, required or recorded (guarantee 3) | Reference architectures & patterns decides its architectures; the standards path proposes; the register records recommendations |
@@ -103,8 +105,8 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 
 ## Open questions
 
-1. Preserving the ontology for a pattern drawn from trials on a sample (entry, open question 1).
-2. Settled (Experimentation & Innovation 10; guarantee 4). Still open: which record shows use in a product (the seventh input), and which capability of Generalization & validation generalizes a pattern (entry, open question 2).
+1. Settled (open register, tech-053): a pattern on a sample application is marked "ontology check missing" (guarantee 5).
+2. Settled (Experimentation & Innovation 10; guarantee 4; open register, tech-054: the record of use in a product is the adopting team's record read through the innovation adoption register). Still open: which capability of Generalization & validation generalizes a pattern (entry, open question 2).
 3. When a mandatory change closes (entry, open question 3).
 4. Ontology check results (entry, open question 4): the fourth input is open.
 5. What comes back from Reference architectures & patterns (entry, open question 5).

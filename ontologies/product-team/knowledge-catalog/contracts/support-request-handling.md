@@ -28,6 +28,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 ---
 
 # Support request handling: capability contract
@@ -128,7 +129,7 @@ Not reported: an edge with Contract obligation advice (`bss:capability/contract-
 
 ## Open questions
 
-1. Settled (steward survey, Data Management & Security 7): customers are told of a breach through Customer success & accounts, not Customer support. Still open: which Customer success & accounts capability tells them; the journey map still uses this capability at stage 3.
+1. Settled (steward survey, Data Management & Security 7; open register, pt-056): customers are told of a breach through Customer success & accounts, by `pt:capability/customer-breach-notice-delivery`, which delivers the approved notice only through the Customer success partner and Customer support and `triggers` this capability for customers' replies. The graph's use of this capability at stage 3 of the breach journey is to be moved to the new capability.
 2. Settled (Data Management & Security 7): a new row carries the decision from Privacy & data protection to Customer success & accounts; it does not reach Customer support.
 3. Partly settled (Data Management & Security 7): notices are approved in Privacy & data protection, and in a declared emergency Brand & corporate communications approves only public messages. Who tells the individuals when Durion serves a business customer is still open, and no longer a question for Customer support.
 4. Settled as to where (steward survey, Customer Experience 6): the agreed support service design sets the AI limits and what makes a case escalated, disputed or sensitive; until it is agreed, a person handles every request. The limits a team agrees are not recorded.

@@ -20,8 +20,11 @@ version: 0.1.0
 capability: "mgmt:capability/team-decision-recording"
 contract: "mgmt:catalog/contract/team-decision-recording"
 
-mode: "ai-led-human-approved"
+mode: "ai-assisted"
+mode_secondary: ["deterministic"]
 provider: "in-house"
+# Mode set by The Board on 9 December 2026: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-064).
+# The approvals below stay: a person enters or approves each entry and correction.
 
 realization: build
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: team register Durion builds."

@@ -29,6 +29,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-073)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
 ---
 
 # TMLU review: capability contract
@@ -77,7 +79,7 @@ Promises a member and the team that the member's TMLU is reviewed by people agai
 7. The review changes no allocation of responsibilities, no bonus structure and no pay (capability entry; those sit in Responsibility allocation, Profit participation allocation and the Management Team). No scenario.
 8. A review, or a direct renegotiation, is the team's own step that must come before it decides a removal or escalates an unfulfilled commitment; Business Support's coaching stays offered and is never a condition ("A review is held before a removal is decided or a commitment escalated"; steward survey, Management 10).
 9. When a removal is raised, it is recorded first and is the occasion of the review; a member with no TMLU skips the review with a recorded reason; a review already open closes as overtaken; no AI agent prepares the comparison on this occasion ("A review on a raised removal"; the member removal specification, "A member with no TMLU skips the review with a recorded reason"; steward survey, Management 12).
-10. A revision the review finds needed follows the route of a first TMLU: negotiated by the member and the team, agreed by the team's consensus with the member as a decider, then recorded; a member who disagrees follows the consensus-failure route (steward survey, Management 8).
+10. A revision the review finds needed follows the route of a first TMLU: negotiated by the member and the team, agreed by the team's consensus with the member as a decider, then recorded; a member who disagrees follows the consensus-failure route (steward survey, Management 8). A renegotiation after a held TMLU review needs the consensus of the member and the team, as the first TMLU does, and is recorded in Responsibilities & TMLUs; if they cannot agree the route is mediation by a Coaching & Advice member who steps outside the debate, then Governance, then back to the team (open register, bss-118).
 11. Individual coaching is asked for only by the member concerned; the team and its TMLU steward may suggest it but never ask for it on the member's behalf (Business Support steward survey, Coaching & Advice 3). No scenario.
 
 ## Error behaviour
@@ -122,6 +124,7 @@ Edges to capabilities of `pt:journey/member-removal` only. Proposed; not in a gr
 | --- | --- | --- | --- |
 | `pt:capability/member-removal-from-team` | requires | `pt:capability/tmlu-review` | Guarantee 8: a review, or a direct renegotiation, is a condition before a removal is decided (steward survey, Management 10). Replaces the graph's `precedes` edge; not in the graph yet |
 | `pt:capability/member-removal-from-team` | triggers | `pt:capability/tmlu-review` | Guarantee 9: the recorded raising of a removal is the occasion of the review (steward survey, Management 12). Not in the graph yet |
+| `pt:capability/tmlu-review` | precedes | `pt:capability/deadlock-escalation` | For an unfulfilled commitment only, not `requires` (guarantee 8; open register, pt-073). The edge is not drawn the other way round |
 | `pt:capability/tmlu-review` | parallel_with | `bss:capability/team-coaching` | Same stage: "with coaching and advice where asked"; both context maps, "coaching". Neither produces a precondition of the other |
 | `pt:capability/tmlu-review` | parallel_with | `bss:capability/disagreement-mediation` | Same stage, where the members ask for conflict coaching and advice. Neither produces a precondition of the other |
 

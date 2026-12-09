@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-045)
 ---
 
 # Licence clearance record keeping: capability contract
@@ -58,8 +59,9 @@ Promises whoever must later show why the Technical Team recommends a component (
 4. The licence record never stands in for a product's own record of the components it ships ("The licence record does not stand in for a product's own record of what it ships"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3).
 5. A record under a legal hold is not disposed of ("A licence record under a legal hold is not disposed of").
 6. On the licence itself, Business Support's licence clearance record is authoritative; this record answers only for the sourcing decision ("Business Support's licence clearance record is authoritative on the licence"; steward survey, Architecture & Standards 7). The two records are linked by component, and each is authoritative for its own (Business Support steward-survey decisions, Procurement Advisory 6).
+7. A packaged innovation entering the maintained set has a record here, like any other component: the licences of the third-party material in it and the licence it is released under. The obligation does not depend on whether Business Support has given advice ("A packaged innovation entering the maintained set needs a licence record"; tech-045, 9 December 2026).
 
-It promises nothing about records for components not (yet) recommended, about earlier records when an assessment is redone, or about how long a record is kept (open questions 2 to 5).
+It promises nothing about records for trial components, about records for components not (yet) recommended and not entering the maintained set, about earlier records when an assessment is redone, or about how long a record is kept (open questions 2 to 5).
 
 ## Error behaviour
 
@@ -108,7 +110,7 @@ Edges to other capabilities of `tech:journey/build-or-buy-decision`. Report only
 ## Open questions
 
 1. Decided: two records, Business Support's authoritative on the licence (Architecture & Standards 7); a licence record is a condition of intake (Architecture & Standards 8).
-2. Whether a record is kept for a component not, or not yet, recommended (entry, open question 2).
+2. Decided for a packaged innovation entering the maintained set (tech-045; guarantee 7). Whether a record is kept for a component not, or not yet, recommended and not entering the maintained set (entry, open question 2).
 3. What happens to an earlier record when an assessment is redone (entry, open question 3).
 4. The hand-overs with no context-map row: licence advice from Intellectual property support; the retention rules and legal holds from Records management & retention (entry, open question 4).
 5. No retention period is set, and how a legal hold reaches the team is not recorded (entry, open question 5).

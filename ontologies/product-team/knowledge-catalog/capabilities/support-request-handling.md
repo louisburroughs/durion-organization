@@ -24,6 +24,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 ---
 
 # Support request handling
@@ -79,7 +80,7 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- Which Customer success & accounts capability tells customers of a breach (the journey map still uses this capability at stage 3).
+- (Settled, open register pt-056: `pt:capability/customer-breach-notice-delivery` tells customers of a breach; the journey map's use of this capability at stage 3 is to be moved to it.)
 - A support request that concerns an individual's personal data: the journey map says no Product Team capability yet routes it to Business Support's privacy request handling.
 - Whether the team may adapt an approved emergency message (`mgmt.undecided.emergency-message-adaptation`).
 

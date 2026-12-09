@@ -13,7 +13,7 @@
 # rules: none in a catalog (see "Rules it depends on" in the entry)
 # Not covered, because undecided: how the report is carried to Enterprise risk (no context-map row);
 # what a team risk is and how it is described; when reporting happens;
-# whether the team agrees the report by consensus; a breached
+# (the team agrees the report by consensus first: decided, open register tech-068); a breached
 # sandbox isolation; a dependency on a single member; one report or
 # two with Technical risk reporting; what comes back from the Management Team.
 # See Open questions in capabilities/team-risk-reporting.md.
@@ -25,6 +25,13 @@ Feature: Team risk reporting
     When the Work coordinator approves the report
     Then the team's risks are reported to the Management Team, in Enterprise risk
     And the report is in the Technical Team's own terms, not in the enterprise risk taxonomy
+
+  Scenario: The team agrees its risk report by consensus before it is sent
+    Given a team risk report has been drafted
+    And the Work coordinator has approved the draft
+    When the team has not agreed the report by consensus
+    Then nothing is reported to the Management Team
+    And once the team has agreed it, one approved report is sent for the cycle
 
   Scenario: A drafted report reports nothing until the Work coordinator has approved it
     Given a team risk report has been drafted

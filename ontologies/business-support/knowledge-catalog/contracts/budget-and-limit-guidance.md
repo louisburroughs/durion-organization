@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
 ---
 
 # Budget and limit guidance: capability contract
@@ -61,6 +63,7 @@ The team's budget and the published outside-buying limits are not preconditions:
 6. When the outside-buying limits have no values, the guidance on the limits is recorded as "not given, values missing", no purchase is presented as within or above a limit, and the journey goes on. Scenario: "Limits with no values are recorded as not given and the journey goes on"; Procurement Advisory 2.
 7. When no budget exists to guide within, the guidance on the budget is recorded as "not given, values missing", no fit within a budget is stated, and the journey goes on. Scenario: "No budget to guide within is recorded as not given and the journey goes on"; Procurement Advisory 2.
 8. While the operating budget is being set, the guidance is given on the team's draft budget (drafted in Team budget & P&L) and before the team agrees the budget by consensus. Product Team decisions-steward-survey.md, Finance 5. No scenario yet.
+9. No guidance is given to the team until the Sourcing advisor has reviewed it; the review is of the guidance and never of the team's purchase, order or budget. Scenario: "The guidance is reviewed by a person before the team receives it"; Product Team decision Finance other 16; open register bss-054.
 
 "Does not fit the budget" (guarantee 5) and "not given, values missing" (guarantees 6 and 7) are outputs, not errors.
 
@@ -117,7 +120,7 @@ For the steward (the answer would change a stage or a specification outcome):
 1. Settled: the budget to guide within while the next is being set is the team's draft (guarantee 8; Finance 5). Where no budget exists, Procurement Advisory 2 settles it: "not given, values missing" and the journey goes on.
 2. What follows when planned buying is above an outside-buying limit (entry, open question 4). Would add a scenario and possibly a stage in `bss:journey/over-limit-purchase-advice`.
 3. Who gives the guidance in stage 3 and where it arrives: the stage names the Pricing and budget advisor and the Team finance steward; the capability's accountable role is the Sourcing advisor and the row lands in Purchasing & outside services (entry, open questions 2 and 3).
-4. Whether the guidance reaches the team before or after a role has reviewed it, and what follows when the review finds it wrong (entry, open question 6). Would add a scenario and change the operations.
+4. Settled in part: the guidance reaches the team after a person has reviewed it (guarantee 9; open register bss-054). What follows when the review finds guidance wrong stays open (entry, open question 6).
 
 Parked:
 

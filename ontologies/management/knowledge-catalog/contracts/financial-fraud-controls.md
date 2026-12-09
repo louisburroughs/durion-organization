@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
 ---
 
 # Financial fraud controls: capability contract
@@ -71,7 +72,7 @@ All codes are *new*, proposed in this run's notes. No scenario covers the `undec
 | --- | --- | --- | --- |
 | The controls are to be operated and no fraud-prevention strategy has reached Accounting & financial reporting | `mgmt.not-ready.fraud-prevention-strategy-not-received` | No control is operated as if the strategy called for it | Asks Compliance for the strategy |
 | A transaction is to be checked and what the controls for its area require is not recorded | `mgmt.undecided.fraud-controls-not-defined` | The transaction is neither passed nor blocked by guess (guarantee 7) | Stops and raises the open question (entry, open question 2) |
-| A held payment or claim is to be released by the role that requested it, or a control is to reject a transaction | Code to be added (see the knock-on notes for this domain) | The item stays held and is not rejected (guarantee 8) | Has a role other than the requester release it |
+| A held payment or claim is to be released by the role that requested it, or a control is to reject a transaction | `mgmt.not-permitted.release-by-requester` | The item stays held and is not rejected (guarantee 8) | Has a role other than the requester release it |
 | It is asked what the AI may block by itself | `mgmt.undecided.fraud-control-ai-limits-not-set` | Open | Stops and raises the open question (entry, open question 5) |
 | A period is to be locked and an alert for it is neither cleared nor carried forward with a reason | Code to be added (see the knock-on notes for this domain) | The period does not lock (guarantee 9) | Clears the alert or carries it forward with a reason |
 | A finding about a person is asked of the controls | `mgmt.not-permitted.finding-about-a-person-by-fraud-controls` | No finding is made (guarantee 6); the alert stands as what was detected | Takes the matter to financial fraud investigation |

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/goal-and-measure-setting-methods
 graph_nodes: [bss:capability/goal-and-measure-setting-methods]
-sources: [bss:catalog/capability/goal-and-measure-setting-methods, bss:catalog/specification/goal-and-measure-setting-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/goal-and-measure-setting-methods, bss:catalog/specification/goal-and-measure-setting-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)]
 ---
 
 # Goal and measure-setting methods: capability contract
@@ -49,7 +49,6 @@ Promises Product Teams and the Management Team an approved method for choosing t
 | The Analytics methods steward declines a drafted method | `bss.declined.goal-and-measure-method-draft-not-accepted` | The draft does not stand | Changes the draft and proposes it again |
 | Business Support is asked to choose a goal, a measure, a baseline or a target for a team, or to judge its performance | `bss.declined.goals-and-targets-stay-with-team` | The team still holds the method | Chooses its own; may ask for training or for help applying the method |
 | The method is to be revised or retired | `bss.undecided.method-revision-or-retirement` | The method stays as last approved | Stops and raises the open question (entry, open question 3) |
-| A Management subdomain other than Strategy is to be served | `bss.undecided.management-subdomain-using-analytics-methods` | Nothing changes for Strategy | Stops and raises the open question (Management domain map, open question 3) |
 
 ## Rules enforced
 
@@ -76,7 +75,7 @@ No edge to `bss:capability/analytics-method-library` is reported: whether the me
 
 ## Open questions
 
-1. Which Management subdomain uses the method (entry, open question 1).
+1. Closed: Management's use of the method sits in Strategy (open register mgmt-086; `FINAL-SET.md`).
 2. Whether the method is published through the Analytics method library (entry, open question 2).
 3. Revision and retirement (entry, open question 3).
 4. Help with applying the method has no input, output or guarantee here: its boundary is not defined (entry, open question 4).
