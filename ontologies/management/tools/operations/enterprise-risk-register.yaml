@@ -42,7 +42,7 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "Once per cycle from each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk and periodic financial risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md). The rows are not yet in the context maps."
+        note: "Once per cycle from each team's Team Management, and from the Technical Team's technical risk reporting; 'no risk' is a report (steward survey Risk & Compliance 5). Carries residual key-person dependency and continuity input, responsibilities only (Risk & Compliance 7). For a Product Team the report is assembled by pt:capability/team-risk-reporting, with its own vendor risk, periodic financial risk, delivery risk and AI-agent risk inside it (leftovers L3: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md; open register pt-029: an event such as an AI-agent incident, customer data loss or an emergency keeps its own route). The Technical Team agrees its report by consensus before sending it (open register tech-068). The rows are not yet in the context maps."
       - fact: "Financial exposure"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false

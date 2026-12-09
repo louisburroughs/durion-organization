@@ -60,6 +60,7 @@ Promises every affected Product Team, and the Management Team's Shared services 
 6. A declined draft is made available to no team ("Tooling drafted with AI help reaches no team until it is approved"; candidate mode).
 7. Using the tooling is optional: no team is told it must use it unless it has been approved as a standard, and a team that makes the change another way may declare it with its own proof, its own record sent to Shared services management (scenario "A team may make and show the change without the tooling"; decisions, Delivery Practices & Tooling 6 and Architecture & Standards 14).
 8. A team that uses the tooling gets a check result for its own product, which is accepted evidence that the change is made; the team passes it to Shared services management (scenario "The tooling's check result is accepted evidence"; decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`).
+9. When the tooling cannot be ready by the fixed date, Shared services management is told on the same row as for a late method; nothing unapproved is made available to save time, and the tooling still binds no team unless it is approved as a standard (scenario "Shared services management is told when the tooling will be late"; open register, tech-078; decision, Architecture & Standards 14; needs agreement from `mgmt-shared-operations`).
 
 ## Error behaviour
 
@@ -77,7 +78,7 @@ Codes marked (existing) are in the Technical `contracts/errors.md`; the others a
 | A team is told it must use the tooling, or that only the tooling's check result counts as evidence | `tech.declined.mandatory-change-tooling-is-optional` | No team is bound to the tooling (guarantee 7) | The team makes and shows the change its own way, or uses the tooling by its own choice |
 | It is needed whether the tooling goes to every team or to every Product Team only | `tech.undecided.mandatory-change-tooling-recipients` | The tooling is available to the Product Teams; nothing more is assumed | Stops and raises the open question (entry, open question 6) |
 | A team is stuck and it is needed what help this capability gives it | `tech.undecided.mandatory-change-help-for-stuck-team` | Nothing is done in the team's product (guarantee 4) | Stops and raises the open question (entry, open question 7) |
-| The tooling cannot be ready in time for the fixed date | `tech.undecided.fixed-date-cannot-be-met` (existing) | Nothing is made available unapproved to save time (guarantee 2) | Stops and raises the open question (entry, open question 8) |
+| The tooling cannot be ready in time for the fixed date | `tech.not-ready.mandatory-change-tooling-late` (new; listed in the open register notes under Error codes needed) | Shared services management has been told on the same row as for a late method; nothing is made available unapproved to save time (guarantees 2 and 9) | Shared services management decides what gives way |
 
 ## Rules enforced
 
@@ -112,4 +113,5 @@ Edges to other capabilities of `tech:journey/shared-vendor-reselection` only.
 3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves.
 4. How the declared change and the method reach this subdomain (entry, open question 4). The tooling reaches the Product Teams directly on the row "pipeline tooling, CI checks" (decision, Delivery Practices & Tooling 4).
 5. Whether every team or every Product Team receives the tooling (entry, open question 6).
-6. What help a stuck team receives (entry, open question 7), and what follows when the tooling cannot be ready by the fixed date (entry, open question 8).
+6. What help a stuck team receives (entry, open question 7).
+7. *Closed* (open register, tech-078, 9 December 2026): when the tooling cannot be ready by the fixed date, Shared services management is told on the same row as for a late method (guarantee 9); the entry's open question 8 is closed.

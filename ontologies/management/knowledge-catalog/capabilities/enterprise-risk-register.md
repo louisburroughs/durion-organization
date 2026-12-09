@@ -19,6 +19,11 @@ sources:
   - mgmt:catalog/contract/team-failure-determination
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-061)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 ---
 
 # Enterprise risk register
@@ -57,7 +62,9 @@ Settled by a recorded statement or decision:
 - A Product Team's report of its own AI agents' risk is recorded as its other product risk is (Decisions from review, "Who watches the risk from AI agents...").
 - A Product Team's report after customer data is lost or corrupted without a security breach is received here (Decisions from review, "Which Management subdomain receives the report...").
 
-- The risk of an exception to an approved standard that Standards accepts, or of a shortfall against one that stays open, is entered here when Standards reports it (steward survey Shared Operations 3). No context-map row carries it yet.
+- The risk of an exception to an approved standard that Standards accepts, or of a shortfall against one that stays open, is entered here when Standards reports it (steward survey Shared Operations 3). No context-map row carries it yet. *Decided 9 December 2026 (open register, mgmt-068):* there is no register of exceptions here: the exceptions register is the record kept by `mgmt:capability/standards-exception-and-non-conformance-handling`, and this register holds only the risk entry each exception creates.
+- *Decided 9 December 2026 (open register, pt-029):* a Product Team's delivery risk and AI-agent risk join its one approved report (`pt:capability/team-risk-reporting`) as periodic inputs, from DevOps through the existing row and from `pt:capability/production-ai-agent-oversight` in SRE sent through Project management. An event (an AI-agent incident, customer data loss, an emergency) keeps its own route. What the periodic report holds is Enterprise risk's policy content (mgmt-103) and is not fixed as a list.
+- *Decided 9 December 2026 (open register, tech-068):* the Technical Team agrees its risk report by consensus before sending it, one approved report per cycle (the agreed report says so where there is no risk); "the team's own rules" is read as the Technical Team's consensus.
 
 Not settled; each is an open question:
 

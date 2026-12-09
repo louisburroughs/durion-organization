@@ -28,7 +28,7 @@ Subdomain **Architecture decision practice (ADRs)**, in the Technical Team's **A
 
 The graph relates the capability to two subdomains outside its domain:
 
-- **Specification & contract methods** (Knowledge Engineering). It was decided that ADR practice sits here, in Architecture decision practice (ADRs), and DDR practice in Specification & contract methods, with an agreed link between them (Technical steward-survey decisions, Knowledge Engineering 10); the capability there is *ADR and DDR practice* ([entry](adr-and-ddr-practice.md)). What the link carries is not defined (open question 1).
+- **Specification & contract methods** (Knowledge Engineering). It was decided that ADR practice sits here, in Architecture decision practice (ADRs), and DDR practice in Specification & contract methods, with an agreed link between them (Technical steward-survey decisions, Knowledge Engineering 10); the capability there is *ADR and DDR practice* ([entry](adr-and-ddr-practice.md)). The link carries identifiers only, in both directions (decided 9 December 2026, tech-057; open question 1).
 - **Product engineering** (Product Team): "recording of its own architecture decisions with the method". No context-map row carries the ADR method to Product Teams; the Product Teams rows in section 4 of the Technical context map do not include Architecture decision practice (ADRs) (open question 2).
 
 ## Roles

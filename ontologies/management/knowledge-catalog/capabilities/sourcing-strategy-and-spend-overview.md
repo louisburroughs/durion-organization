@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/vendor-sourcing-and-selection
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-083)
 ---
 
 # Sourcing strategy and spend overview
