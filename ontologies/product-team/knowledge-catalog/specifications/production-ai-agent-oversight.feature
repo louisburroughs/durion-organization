@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/production-ai-agent-oversight
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5, other 17, other 18); ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1, 3); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
 # Roles are candidates from the Product Team and Management graphs. No periods, times or thresholds are stated because none is recorded.
 # The Site reliability engineer's approval rests on the graph's candidate mode and its reason ("a person must stay accountable").
 # Not specified because undecided: which wrong actions halt the agent automatically; which role, beyond the
