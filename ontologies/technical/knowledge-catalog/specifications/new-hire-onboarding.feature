@@ -47,6 +47,12 @@ Feature: New-hire onboarding
     Then onboarding does not start
     And the person is not a member of the Technical Team
 
+  Scenario: A declined person starts no onboarding and no development plan
+    Given the Technical Team has declined a person's placement and recorded the decline in Placed person admission
+    When onboarding or development planning is asked for the person
+    Then neither starts
+    And the person is not marked unfit
+
   Scenario: Lab access is granted outside onboarding
     Given a person admitted to the Technical Team is to start work in the lab environment
     When the person needs access to a tools-development sandbox

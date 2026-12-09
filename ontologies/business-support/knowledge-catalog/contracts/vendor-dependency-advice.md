@@ -23,6 +23,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Vendor dependency advice: capability contract
@@ -66,7 +67,7 @@ Promises a Product Team that asks for it advice on a vendor its product depends 
 3. What to prepare and how to leave the vendor stay with the team; no approval from Business Support is needed for the decision. Scenario: "The team decides what to prepare; the advice plans nothing and ends nothing".
 4. It approves and activates no vendor exit plan, chooses no replacement, drafts, signs and ends no contract, gives no notice, and charges the team nothing for the advice. Same scenario; domain map, scope decisions "Procurement" and "Funding"; graph (Contract support drafts the exit and data-return terms).
 5. Where the team decides otherwise than the advice suggests, its vendor exit plan is as the team decided. Scenario: "The team decides otherwise than the advice suggests and its decision stands".
-6. No advice on a fallback source or a way out is prepared for a vendor every product depends on; the team is told that its supplier risk and exit planning sit in Procurement (Management Team). Scenario: "A vendor every product depends on is not advised on as a team vendor".
+6. No advice on a fallback source or a way out is prepared for a vendor every product depends on; the team is told that its supplier risk and exit planning sit in Procurement (Management Team). Scenario: "A vendor every product depends on is not advised on as a team vendor". Where such a vendor fails Procurement's checks, the selection is returned to the Technical Team, whose Build-or-buy evaluation confirms the vendor or approves a changed recommendation; that rule is the Technical Team's and Procurement's (`tech:catalog/contract/shared-vendor-selection`), is not restated here, and does not reach a Product Team's own vendor (guarantee 9). The team is pointed to the Technical Team and Procurement for a returned or replaced selection. Leftovers decision L4.
 7. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record"; Procurement Advisory 10.
 8. What crosses to the team is advice only, never a draft plan: the team's dependency assessment and exit plan are drafted and approved in Team vendor exit planning (`pt:capability/team-vendor-exit-planning`), and the decision on what to prepare (stage 5 of `bss:journey/vendor-dependency-preparation`) is the team's. Advice on the way out from a vendor already failing is Renewal and exit advice's. Scenario: "The team decides what to prepare; the advice plans nothing and ends nothing". Product Team decisions-steward-survey.md, Finance 15.
 

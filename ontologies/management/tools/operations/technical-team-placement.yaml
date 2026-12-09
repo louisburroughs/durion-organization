@@ -50,11 +50,12 @@ operations:
       - fact: "Placement options"
         to: "mgmt:role/people-and-pay-framework-steward"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [3]
+    preconditions: [1, 2, 3]
+    guarantees: [3, 10]
     errors:
       - "mgmt.not-ready.person-to-place-not-employed"
       - "mgmt.undecided.developing-employee-proposal-and-consent"
+      - "mgmt.not-ready.repeat-ask-without-stated-change"
     permission: "mgmt:permission/technical-team-placement/propose-placement-options"
     callers:
       roles:

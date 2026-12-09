@@ -26,6 +26,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 17)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
 ---
 
 # Graduate intake: capability contract
@@ -70,7 +72,7 @@ Promises a graduate hire whose placement in the Technical Team the role holder d
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A graduate is put to intake who has not been handed to the Technical Team as an employee | `tech.not-ready.person-not-handed-over` (existing code) | The graduate is not received (guarantee 3) | Waits for the hand-over from Talent acquisition; hiring stays within corporate procedures |
-| The graduate's placement has been decided and the Technical Team has not admitted the graduate by consensus | `tech.not-ready.person-not-admitted-by-team` | The graduate is not received (guarantee 5) | Leaves the admission to the team's consensus in Membership & hiring; if the team declines, the placement returns to `mgmt:capability/technical-team-placement` as an uncompleted placement (open point P1) and nothing starts here |
+| The graduate's placement has been decided and the Technical Team has not admitted the graduate by consensus | `tech.not-ready.person-not-admitted-by-team` | The graduate is not received (guarantee 5) | Leaves the admission to the team's consensus, recorded in `tech:capability/placed-person-admission` (Membership & hiring; leftover L1); if the team declines, with a team-level reason and no profile of the person (leftover L2), the placement returns to `mgmt:capability/technical-team-placement` as an uncompleted placement (open point P1) and nothing starts here |
 | Feedback on a graduate is to go to a research partner and the Management Team has not agreed the partnership, or no research agreement is in place | `tech.not-ready.research-partnership-not-agreed` | Nothing is told (guarantee 6) | Leaves the partnership to Research partnership coordination and the Management Team's agreement |
 | A new hire is put to intake and it is in doubt whether the person is a graduate hire | `tech.undecided.graduate-hire-not-defined` | Nothing is recorded under graduate intake; New-hire onboarding is not affected | Stops and raises the open question (entry, open question 4) |
 | Intake is to be recorded as ended and no Onboarding guide is assigned or no initial assessment is scheduled | `tech.not-ready.guide-or-initial-assessment-not-arranged` | The graduate hire is not passed on as received (guarantees 1 and 2) | Assigns a guide, or schedules the assessment with the Capability assessor |

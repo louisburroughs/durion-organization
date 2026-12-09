@@ -1,0 +1,60 @@
+# id: tech:catalog/specification/placed-person-admission
+# status: draft
+# steward: TBD
+# capability: tech:capability/placed-person-admission
+# sources: ontologies/technical/domain-models/decisions-steward-survey.md (Team Management, open point 1),
+#          ontologies/management/knowledge-catalog/specifications/technical-team-placement.feature,
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1, L2),
+#          ontologies/technical/domain-models/journey-map.md (graduate-and-developing-employee-placement)
+# rules: none in the catalog; recorded decisions L1 and L2
+# Not covered, because undecided: how long decline records are kept; any limit or waiting period before a
+# further ask; where the record is kept.
+# See Open questions in capabilities/placed-person-admission.md.
+Feature: Placed person admission
+
+  Scenario: The team admits a placed person by consensus
+    Given Talent acquisition has placed a person with the Technical Team
+    And the team has decided by consensus to admit the person
+    When the Membership coordinator records the outcome
+    Then the person's admission is recorded
+    And the person is handed on to graduate intake or onboarding, and to first TMLU agreement
+
+  Scenario: The team declines a placed person
+    Given Talent acquisition has placed a person with the Technical Team
+    And the team has decided by consensus to decline the person
+    When the Membership coordinator records the outcome
+    Then the decline is recorded with a team-level reason and no comparison of people
+    And the placement is given to Technical team placement as an uncompleted placement
+
+  Scenario: A decline records whether another ask would be considered
+    Given the team has declined a placed person
+    When the decline is recorded
+    Then the record states whether the team would consider another ask
+    And it states what would have to change
+    And it holds no count of declines and no profile of the person
+
+  Scenario: A decline starts no onboarding and no development plan
+    Given the team has declined a placed person
+    When the decline has been given to Technical team placement
+    Then no onboarding is started for the person
+    And no development plan is started for the person
+    And the person is not marked unfit
+
+  Scenario: Nothing is recorded before the team has decided
+    Given a person has been placed with the Technical Team
+    And the team has not reached consensus on the admission
+    When an admission or a decline is asked to be recorded
+    Then nothing is recorded
+    And the person is not handed on
+
+  Scenario: A placed person needs no further selection
+    Given the role holder has decided to place a person with the Technical Team
+    When the team considers the admission
+    Then the team does not select among candidates
+    And the admission is decided without a comparison of people
+
+  Scenario: A further ask for a declined person is a new admission
+    Given the team has declined a placed person
+    And a further placement of the same person into the same team has been asked for, stating what has changed against the record
+    When the team considers the admission
+    Then the team admits or declines by a new consensus, not as an appeal

@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
 ---
 
 # Term sheet negotiation: capability contract
@@ -120,7 +121,7 @@ No edge is reported to Signing authority register (`mgmt:capability/signing-auth
 ## Open questions
 
 1. Precondition 4 has no link that carries it to New investor relations and no recorded content for financing documents (entry, open question 1).
-2. Legal support is settled (outside legal counsel, Finance & Investor Relations 2); counsel is engaged through Corporate purchasing and instructed by New investor relations for a raise from new investors, and Legal advises and does not instruct (point 5), and `mgmt.undecided.legal-support-for-financing-documents` is no longer raised here.
+2. Legal support is settled (outside legal counsel, Finance & Investor Relations 2); counsel is engaged through Corporate purchasing and instructed by New investor relations for a raise from new investors, and Legal advises and does not instruct (point 5), and `mgmt.undecided.legal-support-for-financing-documents` is no longer raised here. Leftover L5 (confirmed 9 December 2026): the link to External legal counsel is a two-way external-party link through the anti-corruption layer (instruction from the named instructing subdomain; advice, drafts and filings back); stage 5 of the capital raise uses the Investor relations officer, the Chief executive officer and the Corporate buyer, with Business Support's Regulatory advisor advising on request in place of Contract counsel. Which role instructs for Capital planning and Existing investor relations stays open for Finance & Investor Relations.
 3. Approval is settled (Management Team consensus, then the board, Finance & Investor Relations 2); `mgmt.undecided.term-sheet-approval-authority` is no longer raised here. No context-map row carries the matter from New investor relations to Board reporting, or the compliance gate's result to New investor relations.
 4. Terms that do not fit the capital plan (entry, open question 4).
 5. The edge to Offering filings is `precedes` only; if the steward confirms a filing can be made only on an agreed term sheet it becomes `requires`.

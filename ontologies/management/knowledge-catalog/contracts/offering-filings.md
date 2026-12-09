@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
 ---
 
 # Offering filings: capability contract
@@ -114,13 +115,13 @@ The edge from Term sheet negotiation (`precedes`) is in that capability's contra
 - Specification: [`../specifications/offering-filings.feature`](../specifications/offering-filings.feature)
 - Rules: [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md), [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
 - Decisions: Management domain map, Decisions from review, "Does the Management Team get its legal advice in-house or from an outside expert service?"; "How is a capability's degree of automation recorded?"
-- Cross-domain contracts it relies on: none written. Securities regulators are an external party. The row "Compliance to New investor relations, Securities and offering rules" is for Compliance to write. No row links External legal counsel to New investor relations.
+- Cross-domain contracts it relies on: none written. Securities regulators are an external party. The row "Compliance to New investor relations, Securities and offering rules" is for Compliance to write. The link to External legal counsel is a two-way external-party link through the anti-corruption layer (leftover L5), not a cross-domain contract.
 
 ## Open questions
 
 1. Settled: New investor relations submits; Compliance takes over any regulator inquiry (Finance & Investor Relations 14).
 2. Precondition 2 has no content: no source states the securities and offering rules (entry, open question 2).
-3. Settled (conflict 26 and point 5, confirmed 9 December 2026): the outside legal service is engaged through Corporate purchasing, and New investor relations is the one instructing subdomain for an offering to new investors; Finance & Investor Relations decides which subdomain applies and records it for each engagement; Legal advises and does not instruct. A financing that becomes a dispute is handed to Disputes & claims; a regulator inquiry is led by Compliance, with New investor relations supplying facts and records (entry, open question 3). The context map still has no link from External legal counsel to New investor relations.
+3. Settled (conflict 26 and point 5, confirmed 9 December 2026): the outside legal service is engaged through Corporate purchasing, and New investor relations is the one instructing subdomain for an offering to new investors; Finance & Investor Relations decides which subdomain applies and records it for each engagement; Legal advises and does not instruct. A financing that becomes a dispute is handed to Disputes & claims; a regulator inquiry is led by Compliance, with New investor relations supplying facts and records (entry, open question 3). Leftover L5 (confirmed 9 December 2026): the context map draws a two-way link through the anti-corruption layer from New investor relations (and from Capital planning and Existing investor relations) to External legal counsel, replacing the one-way row from counsel; the engagement stays on Procurement's Suppliers row. Which role instructs for the other two subdomains stays open.
 4. Settled: committed on signing; handover after receipt, in stage 8 (Finance & Investor Relations 15). What follows a shortfall that is never made good is not recorded.
 5. Who approves and signs beyond the accountable role holder (entry, open question 7).
 6. The personal-data cells marked Open follow from entry open question 6.

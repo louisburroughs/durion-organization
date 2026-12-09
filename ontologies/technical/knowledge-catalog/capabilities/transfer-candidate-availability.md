@@ -16,6 +16,7 @@ sources:
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
 ---
 
 # Transfer candidate availability
@@ -66,6 +67,7 @@ A listing ends when the readiness finding it rests on lapses (Technical steward 
 Settled by a recorded decision:
 
 - **Availability decides nothing.** The member must be selected by a Product Team or the Business Support Team ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md)). A request to have a member assigned, placed or moved on availability alone is declined.
+- **A person the Technical Team has declined is not marked unfit.** When the team declines a placed person (`tech:capability/placed-person-admission`), the decline limits the asking, not the person (leftover L2, 9 December 2026); the person's development plan continues where they are, and nothing about the decline is listed here as a fact about the person.
 - **No member is listed who has not been found ready.** Readiness is judged in Readiness review against the published criteria (graph description of `tech:capability/readiness-review`); this capability does not judge it.
 - **No member is listed on a lapsed finding.** A readiness finding lapses after a set period and needs a new review (Talent Development 3); a member whose finding has lapsed is not listed, and a listing resting on it ends. The transfer journeys start at the finding, so this capability is their first stage.
 

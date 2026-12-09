@@ -13,7 +13,8 @@
 #          Strategy & Governance 8),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's approval in these scenarios rests on the capability's candidate mode (AI-led and
 # human-approved; the graph: "committing the corporation's money needs a role holder's approval until buying
@@ -119,6 +120,8 @@ Feature: Corporate purchasing
     And the named subdomain is recorded on the engagement
     And Legal advises and does not instruct
     And Procurement does not choose the legal strategy or see privileged content
+    And the engagement stays on Procurement's Suppliers row
+    And the instructions to counsel come from the named subdomain on its own link to External legal counsel, not through Procurement
 
   Scenario: A financing engagement with no named instructing subdomain is not ordered
     Given a financing needs outside counsel

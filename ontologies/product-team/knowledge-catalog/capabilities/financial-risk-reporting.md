@@ -17,11 +17,12 @@ sources:
   - pt:catalog/contract/budget-tracking-and-variance
   - pt:catalog/contract/revenue-and-cost-forecasting
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
 ---
 
 # Financial risk reporting
 
-Identifying the financial risks in the product's budget, forecast and P&L and reporting them to the Management Team's Enterprise risk. In the journey "Reviewing the product portfolio" it is one of the four things collected at stage 1, "Collection of product results and health".
+Identifying the financial risks in the product's budget, forecast and P&L, including any risk from the team's own vendors, and giving them as an input to the team's one risk report per cycle (Team risk reporting, `pt:capability/team-risk-reporting`), which goes to the Management Team's Enterprise risk. In the journey "Reviewing the product portfolio" it is one of the four things collected at stage 1, "Collection of product results and health".
 
 This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -31,7 +32,7 @@ Subdomain **Team budget & P&L**, in the Product Team's **Finance** domain (`pt:s
 
 The graph relates the capability to three other subdomains:
 
-- **Enterprise risk** (Management Team): destination of the team's financial risk, for the enterprise risk register. **No context-map row carries it.** The Product Team map sends "delivery risk" (from DevOps), "The risk from the team's own AI agents" (from SRE) and a data-loss report (from SRE) to the Management Team; the Management map has the same three from Product Teams to Enterprise risk. Neither names financial risk or Team budget & P&L. The Product Team journey map records the gap: "Financial risk reporting by the team is a proposal capability; no agreed link carries it in the Product Team context map yet." (open question 1).
+- **Enterprise risk** (Management Team): the enterprise risk register that the team's one risk report reaches. Decided 9 December 2026 (L3): the financial risk no longer goes to Enterprise risk on its own. It is an input to `pt:capability/team-risk-reporting` (Project management, Product Team Management domain), which assembles the team's one risk report per cycle ("no risk" when none), approved by the team's consensus, and sends it to `mgmt:capability/enterprise-risk-register`. Event-driven reports (customer data loss, emergency referral) keep their own routes to Enterprise risk; only the periodic financial risk moves into the team report. This capability does not assemble the report: delivery, key-person and continuity content is not Finance's. Cycle and content are Enterprise risk's policy content.
 - **Pricing, budgeting & expense advisory** (Business Support Team): advice on the budget and forecast the risks are read from. Row "Team budget & P&L | pricing, expense, budget and funding advice | Two-way".
 - **Consensus decisions & escalation** (Product Team, Management domain): the team's agreement on what it reports and how it responds.
 
@@ -40,7 +41,7 @@ The graph relates the capability to three other subdomains:
 All roles are candidates from the graph. None is agreed.
 
 - **Accountable:** Team finance steward (`pt:role/team-finance-steward`).
-- **Contributing:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`): financial exposure from the team's vendor commitments.
+- **Contributing:** Team purchasing coordinator (`pt:role/team-purchasing-coordinator`): financial exposure from the team's vendor commitments, and the team's own vendor risk result (kept in Purchasing & outside services; L3).
 - **In "Reviewing the product portfolio", stage 1:** Team finance steward, beside the Continuity steward (Product Team) and the Product economics analyst (Business Support Team).
 
 ## How it is done
@@ -58,14 +59,15 @@ Candidate, from the graph:
 
 ## Ends when
 
-- The Team finance steward has approved the financial risk report and it is ready for Enterprise risk. Passing it on waits for a link to be agreed (open question 1).
+- The Team finance steward has approved the financial risk report and it is ready as an input to the team's risk report (`pt:capability/team-risk-reporting`). It is not sent to Enterprise risk by this capability (L3).
 - Or the drafted report is declined, and nothing is reported.
 
 Reporting a risk decides nothing: the team's budget changes only by the team's consensus ([`consensus-not-voting`](../invariants/consensus-not-voting.md)), and assessing and treating the risk for the corporation sits in Enterprise risk (Management Team).
 
 ## Exceptions
 
-- **No link to Enterprise risk is agreed.** Nothing is passed on an unrecorded link.
+- **No separate route to Enterprise risk.** Nothing is passed to Enterprise risk from here: the financial risk reaches it only inside the team's one risk report (L3).
+- **The team's own vendor's risk.** The team makes and keeps its own supplier risk result in Purchasing & outside services ([`team-vendor-management`](team-vendor-management.md), [`team-vendor-exit-planning`](team-vendor-exit-planning.md)); nobody outside the team approves it. Any vendor risk is stated in the financial part of the report from that result and goes to Enterprise risk by no route of its own.
 - **The team has not agreed what it reports or how it responds.** The graph relates the capability to Consensus decisions & escalation for "the team's agreement on what it reports and how it responds", and the Product Team journey puts consensus at stage 3. Whether a report stands on the Team finance steward's approval or only with the team's agreement is not decided (open question 3).
 - **Advice differs from the team's view.** Advice neither approves nor refuses the report ([`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)).
 - **The product has no P&L yet.** A new product's budget and forecast may be all there is to read (domain map, open question 4).
@@ -98,7 +100,7 @@ No legal point is stated here. Whether any financial risk a team reports must be
 
 ## Open questions
 
-1. **No context-map row carries financial risk from Team budget & P&L to Enterprise risk.** Needs agreement from `mgmt-risk-compliance`; both teams' context maps would change.
+1. Settled (L3): financial risk goes to Enterprise risk only inside the team's one risk report, assembled by `pt:capability/team-risk-reporting` (Project management). Which Product Team role sends the report stays parked as a role question in the Management domain map. The context-map change is the cartographer's (see the notes file).
 2. **Where the portfolio review collects the report from**: from the team directly (stage 1, with no row to Product portfolio management for it) or from the enterprise risk register (stage 2). Needs agreement from `mgmt-strategy-governance` and `mgmt-risk-compliance`.
 3. **Whether a report stands on the Team finance steward's approval alone, or only once the team has agreed by consensus** what it reports and how it responds.
 4. **What counts as a financial risk, and when a reporting point comes round.** No threshold, list or period is recorded.

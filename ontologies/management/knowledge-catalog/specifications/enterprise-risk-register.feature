@@ -9,7 +9,8 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
 # rules: none in the catalog; the context-map pattern and the decisions above
 # Not covered, because undecided: the enterprise risk taxonomy itself; what the review afterwards tests and
 # what happens to an entry found wrong; a report over a link no context map records; risk signals passed out
@@ -67,6 +68,14 @@ Feature: Enterprise risk register
     Then the report is recorded once for that team and cycle
     And a report that says "no risk" is recorded as a report, not as a missing one
     And the team's residual key-person dependency and continuity input are recorded from that report, naming responsibilities only
+
+  Scenario: A Product Team's vendor risk and financial risk reach the register only inside its approved team report
+    Given a Product Team has a risk from its own vendor and a periodic financial risk
+    When the team approves its one risk report for the cycle under its own rules
+    Then the report is recorded once for that team and cycle
+    And the vendor risk and the financial risk are in that report
+    And no separate vendor risk report or periodic financial risk report from the team is recorded
+    And Enterprise risk produces no per-vendor result
 
   Scenario: A group too small to hide a person is recorded only as merged or withheld with its reason
     Given a contributing subdomain reports a trend about people in aggregate

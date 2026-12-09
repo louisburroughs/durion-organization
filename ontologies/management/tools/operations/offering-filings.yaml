@@ -259,6 +259,6 @@ operations:
 
 open_questions:
   - "No event is defined: the filing goes to an external party, the investor handover stays inside Finance & Investor Relations, and no cross-domain contract carries anything to or from this capability."
-  - "The outside legal service is written as an external party; no context-map row links External legal counsel to New investor relations (the route is settled by point 5: Corporate purchasing engages, New investor relations instructs)."
+  - "The outside legal service is written as an external party; the link to External legal counsel is a two-way external-party link through the anti-corruption layer (leftover L5, confirmed 9 December 2026; source: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)). Corporate purchasing engages, New investor relations instructs for a raise from new investors (point 5)."
   - "No operation takes a regulator's response: Compliance takes over any regulator inquiry (Finance & Investor Relations 14). An operation that passes it on (pass-regulator-inquiry-to-compliance), its permission and its error code are to be added (knock-on notes)."
   - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons; Data Management & Security has not reviewed them."

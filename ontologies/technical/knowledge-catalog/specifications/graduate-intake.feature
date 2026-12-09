@@ -53,6 +53,20 @@ Feature: Graduate intake
     And the earlier decline is not appealed
     And the Technical Team decides whether and when a further placement may be asked
 
+  Scenario: A declined placement is recorded without profiling or marking the person
+    Given the Technical Team has declined the placement of a graduate hire
+    When the decline is recorded in Placed person admission
+    Then the record holds a team-level reason, whether the team would consider another ask and what would have to change
+    And the person is not marked unfit
+    And no count of declines is kept
+    And no onboarding or development plan is started for the person
+
+  Scenario: A further ask for the same person states what has changed
+    Given the Technical Team has declined the placement of a graduate hire and recorded what would have to change
+    When Talent acquisition puts the same person to the Technical Team again without stating what has changed against that record
+    Then the ask is not put to the Technical Team
+    And the role holder may still place the person elsewhere or leave the person where they are
+
   Scenario: A hiring university is not a research partner
     Given graduates are hired from a university with which no research partnership is recorded
     When graduate intake gives feedback on how the graduates fared

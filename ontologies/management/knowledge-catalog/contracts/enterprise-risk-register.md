@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
 ---
 
 # Enterprise risk register: capability contract
@@ -34,7 +35,7 @@ Promises every domain and team that a risk it reports in its own terms is record
 | --- | --- | --- | --- | --- |
 | A risk report | A risk in the reporter's own terms: delivery, financial, technical, security or aggregate people risk; a Product Team's AI agent risk; supplier, continuity or fraud risk | The reporting domain or team (context-map rows into Enterprise risk; graph edges). Open: which links are agreed (entry, open question 5) | no; people risk in aggregate only | always |
 | The report after customer data loss without a security breach | A first report as soon as the loss is known, and a final report at the end with the actions the Product Team has taken (steward survey Risk & Compliance 4) | SRE (Product Team) (context map; decision) | Open: flagged yes until it is decided whether the report may identify a customer | when such a loss has happened |
-| A team's approved risk report for the cycle | The team's own risk for the cycle, or "no risk" when there is none, with its residual key-person dependency and its continuity input (responsibilities only), approved under the team's own rules and pushed on approval | Each team's Team Management, and the Technical Team's technical risk reporting (steward survey Risk & Compliance 5). The rows are not yet in the context maps | no; people risk only in this report and in aggregate | once per cycle |
+| A team's approved risk report for the cycle | The team's own risk for the cycle, or "no risk" when there is none, with its residual key-person dependency and its continuity input (responsibilities only), approved under the team's own rules and pushed on approval | Each team's Team Management, and the Technical Team's technical risk reporting (steward survey Risk & Compliance 5). For the Product Team the report is assembled by Team risk reporting (`pt:capability/team-risk-reporting`, Project management), with the team's own vendor risk and its periodic financial risk as inputs (leftovers L3). The rows are not yet in the context maps | no; people risk only in this report and in aggregate | once per cycle |
 | The risk of an accepted exception or an open shortfall | That an exception to an approved standard, or a shortfall against one, carries a risk (steward survey Shared Operations 3) | Standards (`mgmt:capability/standards-exception-and-non-conformance-handling`). Open: no context-map row yet | no | when Standards accepts an exception or records a shortfall |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning (cross-domain contract) | no | when reported |
 | Product and delivery risk | The risk that comes with a determination that a team is failing | Product portfolio management (cross-domain contract) | no | when reported |
@@ -100,7 +101,7 @@ Only edges to capabilities of `mgmt:journey/portfolio-review-cycle`.
 | --- | --- | --- | --- |
 | Revenue concentration monitoring (`mgmt:capability/revenue-concentration-monitoring`) | triggers | Enterprise risk register | The monitoring "feeds it into the enterprise risk picture" (graph description); both are used at stage 2 |
 | Technical risk reporting (`tech:capability/technical-risk-reporting`) | triggers | Enterprise risk register | A technical risk report is taken into the register (context map, Technical Team to Enterprise risk, "Technical risk"; `tech:journey/technical-risk-reporting`, stage 2); both are used at stage 2 |
-| Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Enterprise risk register | Stage 1 before stage 2. Not `triggers`: no agreed link carries a Product Team's financial risk report (gap, `pt:journey/financial-risk-reporting`, stage 4) |
+| Team risk reporting, Product Team (`pt:capability/team-risk-reporting`) | precedes | Enterprise risk register | The team's one approved report per cycle is what the register takes in (as `bss:capability/team-risk-reporting`). Not `triggers`: no agreed link carries it yet. Financial risk reporting (`pt:capability/financial-risk-reporting`) no longer precedes the register on its own: it is an input to this report (leftovers L3) |
 | Enterprise risk register | precedes | Investment case management (`mgmt:capability/investment-case-management`) | Stage 2 ("Collection of risk signals") before stage 3 ("Update of investment cases"). Not `requires`: no row carries risk signals to Product portfolio management |
 
 An edge from team failure determination (stage 5) to this capability, for the risk signals it rests on, is that contract's to report.

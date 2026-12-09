@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 ---
@@ -56,7 +58,7 @@ Whether onboarding ends there or only when a development plan and a mentor are i
 
 Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
-- A person whose placement the role holder has decided (no further selection) but whom the Technical Team has not admitted by consensus, with no comparison, is not onboarded and is not a member (Talent Development 7; conflict 7). Decided 9 December 2026 (open point P1): a declined placement returns to `mgmt:capability/technical-team-placement` (Talent acquisition) as an uncompleted placement; the role holder decides again, and the person's employment is unchanged. No applicant record is created and the person is not put on a Technical journey. For a developing employee proposed by themselves or their team, the person is told of the decline and their own team's route continues as before.
+- A person whose placement the role holder has decided (no further selection) but whom the Technical Team has not admitted by consensus, with no comparison, is not onboarded and is not a member (Talent Development 7; conflict 7). Decided 9 December 2026 (open point P1): a declined placement returns to `mgmt:capability/technical-team-placement` (Talent acquisition) as an uncompleted placement; the role holder decides again, and the person's employment is unchanged. No applicant record is created and the person is not put on a Technical journey. For a developing employee proposed by themselves or their team, the person is told of the decline and their own team's route continues as before. The admission and the decline are recorded in `tech:capability/placed-person-admission` (leftover L1, 9 December 2026); a decline never starts onboarding or a development plan, and Capability assessment and Development planning begin only after an admission. A declined person is not marked unfit, and the decline record is the team-level reason only, not a profile of the person (leftover L2).
 - A hire the Technical Team selected itself in its own hiring skips placement and is onboarded on the team's own selection (Management steward survey, Human Resources 8). The same decision says a placed person needs no further team selection; whether admission by consensus is such a selection is left to the steward.
 - Lab access is not granted here: it is granted in Identity & access management on a request made as part of Sandbox provisioning, and the person joins an existing sandbox (Talent Development other 14). Needs agreement from `bss-data-management-security`.
 
@@ -95,7 +97,7 @@ Settled by the domain map:
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* placement alone does not make a member; the team admits by consensus, with no comparison, after the role holder decides the placement (conflict 7), and onboarding follows. Still open: which capability in Membership & hiring records the admission (for `tech-team-management` to name), and the graph's admission stage and context-map row.
+1. *Closed (Talent Development 7):* placement alone does not make a member; the team admits by consensus, with no comparison, after the role holder decides the placement (conflict 7), and onboarding follows. *Closed (leftover L1, 9 December 2026):* `tech:capability/placed-person-admission` in Membership & hiring records the admission and the decline. Still open: the graph's admission stage and context-map row, for the knowledge steward and the cartographer.
 2. When onboarding ends. The capability's description ends it when the person works in the lab environment; the Onboarding guide role's description runs "until a mentor and development plan are in place"; the graduate-intake journey's outcome has "an assessment scheduled and an onboarding guide assigned". No source settles it, so no state model was written.
 3. What the Management Team hands over at stage 9 (which facts about the person, in what form). `mgmt:catalog/contract/new-hire-intake` leaves the same point open on its side, and its cross-domain contract covers Product Teams only; no cross-domain contract carries the context-map row "new hires placed" to the Technical Team.
 4. How far "Personal data stays inside this domain" (Human Resources) reaches: which facts about a placed person the Technical Team may hold during onboarding, and where it holds them.

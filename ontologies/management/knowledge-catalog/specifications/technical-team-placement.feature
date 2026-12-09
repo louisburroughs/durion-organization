@@ -8,7 +8,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8, Human Resources 9),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: who proposes a developing employee and with whose consent; what the placement changes in the
 # employment record, the agreement and pay; a placement that is withdrawn; whether a placement may be
@@ -63,14 +65,29 @@ Feature: Technical Team placement
     And the People and pay framework steward decides again: another placement, or the person stays where they are
     And the person's employment is unchanged
     And the Technical Team's decline is recorded with a team-level reason and no comparison of people
+    And the decline reaches Technical Team placement from the Technical Team's placed person admission
     And no applicant record is created
     And the person is not put on a Technical Team journey
+    And the person is not marked unfit
 
   Scenario: A further placement into the same team is a new admission
     Given the Technical Team has declined a placement of a person
     When a further placement of the person into the same team is asked for
     Then the Technical Team admits or declines by a new consensus, not as an appeal
-    And the Technical Team decides whether and when a further placement may be asked
+
+  Scenario: The same person is not put to the same team again without a stated change
+    Given the Technical Team has declined a placement of a person
+    And the Technical Team's record states whether it would consider another ask and what would have to change
+    When a further placement of the person into the same team is asked for without stating what has changed against that record
+    Then the person is not put to the Technical Team again
+    And the People and pay framework steward may place the person in another team or leave the person where they are
+
+  Scenario: A further ask that states what has changed goes to a new admission
+    Given the Technical Team has declined a placement of a person
+    When a further placement of the person into the same team is asked for and states what has changed against the Technical Team's record
+    Then the person is put to the Technical Team for a new admission consensus
+    And no count of earlier declines is kept or applied
+    And any limit or waiting period is the Technical Team's policy content
 
   Scenario: A hire the Technical Team selected itself skips placement
     Given the Technical Team has selected a person through its own hiring

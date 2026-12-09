@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
 ---
 
 # Technical Team placement: capability contract
@@ -49,6 +51,7 @@ Promises the Technical Team, and the person placed, that a new hire or a develop
 
 1. The person is an employee of Durion: a new hire taken on and handed back at intake (`mgmt:capability/new-hire-intake`, its contract's guarantee 6), or an existing employee ("A new hire is placed in the Technical Team"; "A developing employee is placed in the Technical Team and stays an employee"). Open: whether a placement may be decided before employment starts (entry, open question 6).
 2. The person is to be developed through the Technical Team (trigger of `mgmt:journey/technical-team-placement`; same scenarios). Open: who identifies the person (journey stage 1 gap).
+3. For a person the Technical Team has already declined, the new placement into the same team states what has changed against the Technical Team's record of the decline (L2; "The same person is not put to the same team again without a stated change"). It does not apply to a placement into another team.
 
 ## Guarantees
 
@@ -60,7 +63,8 @@ Promises the Technical Team, and the person placed, that a new hire or a develop
 6. The placement decides no pay: the person's base pay is the published rate for the published role the person holds, and any pay and reward decision is made in Talent retention ("A placement decides no pay").
 7. A placed person is not put through the Technical Team's own selection: no vacancy, applicant record, screening or comparison. The role holder decides the placement; the Technical Team then admits the person by consensus ("admission to the team"), which is not a selection (conflict 7). A hire the Technical Team selected itself is taken on by the Product Team's route and no placement is made for that person ("A placed person needs no further selection by the Technical Team"; "A hire the Technical Team selected itself skips placement"; steward survey Human Resources 8).
 8. Only an outcome that changes the person's role reaches Human Resources by name (the record also holds employment facts; no assessment content is copied, conflict 23); nothing else about the person's assessment is asked of the Technical Team ("Only role-changing outcomes come back by name"; steward survey Human Resources 9).
-9. A placement the Technical Team declines returns to this capability as an uncompleted placement, for the role holder to decide again: another placement, or the person stays where they are. A decline changes no employment fact, creates no applicant record, puts the person on no Technical Team journey and passes nothing on to Employment & separation beyond the record. The decline is recorded with a team-level reason and no comparison of people. A further placement into the same team is a new admission consensus, not an appeal (point 1; "A declined placement returns for a new decision"; "A further placement into the same team is a new admission").
+9. A placement the Technical Team declines returns to this capability as an uncompleted placement, for the role holder to decide again: another placement, or the person stays where they are. A decline changes no employment fact, creates no applicant record, puts the person on no Technical Team journey and passes nothing on to Employment & separation beyond the record. The decline is recorded with a team-level reason and no comparison of people, by the Technical Team's `tech:capability/placed-person-admission`, which gives the decline to this capability (L1); the record is not a profile of the person and the person is not marked unfit. A further placement into the same team is a new admission consensus, not an appeal (point 1; "A declined placement returns for a new decision"; "A further placement into the same team is a new admission").
+10. The same person is not put to the same team again after a decline unless the ask states what has changed against the Technical Team's record of whether it would consider another ask and what would have to change. The role holder may still place the person elsewhere or leave the person where they are. The rule limits the asking, not the person; no count of declines is kept, and any limit or waiting period is the Technical Team's policy content and is not set here (L2; "The same person is not put to the same team again without a stated change"; "A further ask that states what has changed goes to a new admission").
 
 ## Error behaviour
 
@@ -72,6 +76,7 @@ Promises the Technical Team, and the person placed, that a new hire or a develop
 | A developing employee is put forward, and who may propose the placement, or whose consent it needs, is not decided | `mgmt.undecided.developing-employee-proposal-and-consent` | Nobody is placed on an assumed consent | Stops and raises the open question (entry, open question 2) |
 | What the placement changes in the employment record, the employment agreement or pay is asked for | `mgmt.undecided.placement-effect-on-record-and-pay` | Guarantee 6 holds: no pay is decided by the placement. The rest is Open | Stops and raises the open question (entry, open questions 4 and 5) |
 | A hand-over was made or asked for after the Technical Team declined the placement | `mgmt.not-ready.placement-not-decided` (the placement is uncompleted until a role holder decides again) | Nothing is passed on; employment is unchanged (guarantee 9) | Takes the placement back to the People and pay framework steward |
+| A further placement of a declined person into the same team is asked for without stating what has changed against the Technical Team's record | `mgmt.not-ready.repeat-ask-without-stated-change` | The person is not put to the Technical Team; employment is unchanged (guarantee 10) | States what has changed, or places the person elsewhere, or leaves the person where they are |
 | The person leaves, or the placement is withdrawn, before the person is passed to the Technical Team | `mgmt.withdrawn.placement-withdrawn` | Open; guarantee 2 still holds: withdrawing a placement ends no employment | Open (entry, Exceptions) |
 
 ## Rules enforced
@@ -89,6 +94,7 @@ Edges to other capabilities of `tech:journey/new-hire-onboarding-and-assessment`
 | --- | --- | --- | --- |
 | Technical Team placement | requires | New-hire intake (`mgmt:capability/new-hire-intake`) | For a new hire, precondition 1 holds only because intake took the person on and handed the person back as an employee (its guarantee 6). Both are in stage 1 of the journey; the order within the stage is open (entry, open question 6) |
 | New-hire onboarding (`tech:capability/new-hire-onboarding`) | requires | Technical Team placement | Its contract's precondition 2 ("The person is placed in the Technical Team") holds only because of guarantees 1, 2 and 4 here |
+| Technical Team placement | relates to | Placed person admission (`tech:capability/placed-person-admission`) | The Technical Team's admission, or its decline with a team-level reason, is recorded there and a decline is given to this capability (L1). The edge is for the stewards to add |
 
 No edge is reported to Joiner and leaver setup, Device provisioning and lifecycle or Access provisioning (stage 2): no source says the set-up of equipment and access waits for, or starts from, the placement.
 
@@ -108,3 +114,4 @@ No edge is reported to Joiner and leaver setup, Device provisioning and lifecycl
 4. The Technical Team's candidate journey *Taking in a placed graduate or developing employee* gives notice of the placement to the team's Membership coordinator (Membership & hiring); the context-map row names Onboarding & capability assessment. Only the row is realized.
 5. The role-changing outcome input has no context-map row from Onboarding & capability assessment to Talent acquisition or Talent retention.
 6. Preconditions 1 and 2 rest on candidate journeys, not on a recorded decision.
+7. How long the Technical Team's decline records are kept is open (Records management & retention; L2).
