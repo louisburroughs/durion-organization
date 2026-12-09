@@ -12,7 +12,8 @@
 #          edges, candidate),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13, 14),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Scope: the workplace mail and chat of a departing person, run in Workplace technology & support
@@ -83,6 +84,15 @@ Feature: Legal hold handling
     When Workplace technology & support checks for holds on the person's mailbox, chat, accounts and devices
     Then no account is closed, licence released or device wiped until the check clears
     And where a hold applies, the records are preserved before anything is closed, released or wiped
+
+  # Conflict 25 (OUTCOME.md): preservation, then hold check, then each disposal re-checks.
+  Scenario: Each disposal stage re-checks holds when it takes effect
+    Given a person has left and access has been revoked
+    And the records on the person's equipment have been preserved
+    And the hold check has cleared
+    When account closure, licence release or a device wipe is about to take effect
+    Then that stage checks again whether a hold covers the records
+    And none of the three comes before the preservation or the hold check
 
   # Product Team steward survey, Product Development 12.
   Scenario: Held data is preserved before a product's switch-off

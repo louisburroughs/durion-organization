@@ -107,7 +107,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No further selection by the Technical Team is needed (steward survey Human Resources 8). What the placement changes in the employment record, the agreement and pay (entry, open questions 4 and 5), are open."
+    open_note: "No further selection by the Technical Team is needed (steward survey Human Resources 8); the Technical Team admits the placed person by consensus, with no comparison (conflict 7); how a declined placement returns is open. What the placement changes in the employment record, the agreement and pay (entry, open questions 4 and 5), are open."
 
   - id: "mgmt:operation/technical-team-placement/hand-over-placed-person"
     purpose: "Pass a placed person to the Technical Team for onboarding, with whether the person is a new hire or a developing employee."

@@ -13,13 +13,14 @@ sources:
   - mgmt:catalog/contract/common-consensus-decision-making
   - bss:catalog/capability/team-decision-log
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
 ---
 
 # Team decision recording
 
-Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. In setting the people strategy and workforce plan, it is how the team's agreement of the strategy and the plan becomes something the frameworks, reward, benefits and separation measures can be carried out from.
+Keeping the Management Team's decision record: the store of its decisions and the reasoning behind them, so members and later work can rely on them. In setting the people strategy and workforce plan, it is where the team's agreement of the strategy and the plan is held for the frameworks, reward, benefits and separation measures to be carried out from.
 
-**To be folded into Consensus decision-making.** Recording a team's decision is one act: the consensus outcome is the decision record (steward survey decision, Team Management 1). This capability is therefore to fold into [Consensus decision-making](consensus-decision-making.md); the journeys that use it are to use that capability instead. This entry, its specification, contract and tool design stand until the graph change is made, and are then to be retired.
+**Kept and narrowed (conflict 8, A; Board, 9 December 2026).** Recording a team's own consensus outcome is one act: the outcome, made in [Consensus decision-making](consensus-decision-making.md), is itself the entry in the decision record, with a stable id, and no separate recording step follows (steward survey decision, Team Management 1). This capability is not folded or retired. It holds the record: the store, stable ids, entries for binding decisions received from outside the team, correction on the record, and reopening only by consensus. It does not draft or confirm a record of the team's own outcome. The Product Team's Team decision record is unchanged (needs agreement from `pt-management`, which gave it).
 
 Nothing here is agreed until its steward approves it.
 

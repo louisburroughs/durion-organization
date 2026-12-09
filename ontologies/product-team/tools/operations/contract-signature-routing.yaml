@@ -10,6 +10,8 @@ id: "pt:tools/operations/contract-signature-routing"
 status: draft
 steward: TBD
 version: 0.1.0
+sources:
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 
 capability: "pt:capability/contract-signature-routing"
 contract: "pt:catalog/contract/contract-signature-routing"
@@ -64,16 +66,16 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The limit has no value and its measure is not recorded (contract open question 4). Settled: this is the check that counts for a customer contract; Business Support's Signature routing only checks the draft (steward survey, Go-to-Market 1)."
+    open_note: "The limit has no value and its measure is not recorded (contract open question 4). Settled (conflict 10): the one check is Business Support's Signature routing; this operation calls it and checks nothing itself."
 
   - id: "pt:operation/contract-signature-routing/request-delegated-signature"
-    purpose: "Pass a customer contract that is within the limit on for signature in Sales & customer contracts under the delegated authority."
+    purpose: "Pass a customer contract that is within the limit on for signature by a Contract support role on Governance's list of delegated signatories."
     kind: command
     when_to_use: >-
-      Use it when the check says the contract is within the published delegated signature limit and the customer's trade-screening result is clear.
+      Use it when the one check says the contract is within the published delegated signature limit and the customer's trade-screening result is clear.
     when_not_to_use: >-
       Never use it for a contract above the limit, or while the screening result is pending or blocked.
-      It signs nothing: the contract is signed only when a person with the delegated authority signs it.
+      It signs nothing: the contract is signed only when the named signatory signs it, and Sales receives the signed result.
     inputs:
       - fact: "The contract for signature"
         from: "pt:subdomain/sales-customer-contracts"
@@ -88,8 +90,8 @@ operations:
         personal_data: true
         required: always
     outputs:
-      - fact: "The contract passed on for signature under the delegated authority"
-        to: "pt:subdomain/sales-customer-contracts"
+      - fact: "The contract passed on for signature within the limit"
+        to: "bss:subdomain/contract-support"
         personal_data: true
     preconditions: [1, 2, 4]
     guarantees: [1, 2, 4, 6]
@@ -107,7 +109,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: false
-    open_note: "Settled: the delegated authority within the limit sits in Sales & customer contracts (steward survey, Go-to-Market 1); a clear screening result is a condition of signature (Go-to-Market 2). Which role holds the authority is a role question, parked in the Management domain map."
+    open_note: "Settled (conflict 10): the within-limit signer is a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; a clear screening result is a condition of signature (Go-to-Market 2). Whether a signing capability exists is Governance's call."
 
   - id: "pt:operation/contract-signature-routing/request-above-limit-signature"
     purpose: "Pass a customer contract that is above the limit to the Management Team for signature."
@@ -168,7 +170,7 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "From Governance for an above-limit contract; from Sales & customer contracts, where the delegated authority sits, otherwise. Who signed is personal data."
+        note: "From Governance for an above-limit contract; from the Contract support signatory on Governance's list otherwise (conflict 10). Who signed is personal data."
     outputs:
       - fact: "The result made known to the team"
         to: "pt:role/account-executive"
@@ -194,6 +196,6 @@ events: []
 
 open_questions:
   - "No event is written: no cross-domain contract exists for the Governance row (contract open question 2). The above-limit request and its result should become events once one is written."
-  - "The signature itself (the secondary mode, human-only) has no operation: within the limit it is a person's act in Sales & customer contracts (the role is not named), and above it the act belongs to the Management Team's Above-limit contract signature."
+  - "The signature itself (the secondary mode, human-only) has no operation: within the limit it is the act of a Contract support signatory on Governance's list (conflict 10), and above it the act belongs to the Management Team's Above-limit contract signature."
   - "Every routing stops with bss.undecided.delegated-limit-values until the limit has a value."
   - "The personal-data flags have not been reviewed by Data Management & Security."

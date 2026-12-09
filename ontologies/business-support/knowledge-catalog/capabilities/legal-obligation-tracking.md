@@ -51,7 +51,7 @@ Settled by a recorded source:
 - **Tracking changes nothing but the view.** Templates are revised in contract template maintenance, standards in the Management Team's Standards, the retention schedule in Records management & retention (`bss:journey/legal-obligation-tracking`, stages 3 and 4; `bss:journey/retention-and-disposal-cycle`, stage 1).
 - **A tracked obligation is not a gate on a team.** The Regulatory advisor's responsibility is held "without holding a veto" (graph, role description); legal obligations reach teams as published constraints with an explanation and help to meet them (context map, design principle 2).
 
-- **The register is the single source** (Legal 14). There is no separate view to differ from it; Compliance declares any mandatory change to teams.
+- **The register is the single source** (Legal 14). There is no separate view to differ from it; Compliance declares a mandatory change that comes from a legal obligation, and Shared services management publishes it (conflict 13).
 - **Advice on an obligation is on request** (Legal 6). The obligation binds whether or not advice was asked.
 
 Not settled; each is an open question:

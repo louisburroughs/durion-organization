@@ -49,6 +49,7 @@ The person is placed in the Technical Team, the placed person has been passed to
 
 Settled by recorded decisions:
 
+- The role holder decides the placement (unchanged). The Technical Team then admits the placed person by consensus, as "admission to the team"; admission is not a selection and carries no comparison, vacancy, applicant record or screening (conflict 7). How a declined placement returns is not decided (open question 10).
 - A placed person needs no further selection by the Technical Team; a hire the Technical Team selected itself reaches new-hire intake by the Product Team's route and skips placement (steward survey Human Resources 8).
 - Graduates go to Talent acquisition (steward survey Human Resources 8).
 - The Technical Team's assessments, plans and findings about a placed person stay with that team; only outcomes that change the person's role cross to Human Resources by name (steward survey Human Resources 9).
@@ -97,3 +98,4 @@ No rule was written for this capability: no domain map, decision or operating-mo
 7. Whether a member removed from a Product Team, or a returning transferred member, is placed in the Technical Team.
 8. How a placement ends (advancement, transfer to a Product Team, or otherwise), and whether its end returns here. No source says.
 9. Legal points (US federal and state, then Canada) that may bear on moving an existing employee to another team, and on what may be told to the receiving team, have no source in the RAG; none is stated here.
+10. How a declined placement returns (conflict 7, stays open). Human Resources' stand: back to Employment & separation for another proposal, not to a new selection; `tech-team-management` can live with it, `tech-talent-development` stood aside. Not decided.

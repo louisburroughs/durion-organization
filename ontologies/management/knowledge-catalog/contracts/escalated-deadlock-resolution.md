@@ -32,7 +32,7 @@ sources:
 
 # Escalated deadlock resolution: capability contract
 
-Promises a team that a decision it escalated because it could not reach consensus, after direct discussion and consensus facilitation, is resolved in Governance by the Management Team's consensus and the outcome returned to it as direction (binding only on a reserved matter), that only the steps already taken are learned from Business Support and never the content of coaching, and that the team is told if the Management Team stalls. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a team that a decision it escalated because it could not reach consensus, after consensus facilitation, is resolved in Governance by the Management Team's consensus and the outcome returned to it as direction (binding only on a reserved matter), that only the steps already taken are learned from Business Support and never the content of coaching, and that the team is told if the Management Team stalls. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

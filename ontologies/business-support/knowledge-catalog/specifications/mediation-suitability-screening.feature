@@ -5,10 +5,11 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for mgmt:journey/escalated-deadlock-resolution, stage 2. The capability is a
 # proposal (label: Conflict coaching suitability check; the id keeps the earlier name).
-# No scenario covers a matter that holds both a disagreement and a complaint, what Business
-# Support must do when the person does not report, or what is kept of a check: all are open
-# questions in the capability entry. That "conflict coaching was not the applicable step" is
-# not recorded for the process history follows the steward survey, Coaching & Advice 2.
+# No scenario covers a matter that holds both a disagreement and a complaint, or what Business
+# Support must do when the person does not report: both are open questions in the capability
+# entry. What is kept of a check (team, date, result, no person or content; shown on
+# escalation only) follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md
+# (conflict 3, answer A), which replaces the reading of Coaching & Advice 2.
 # No scenario states any law.
 Feature: Conflict coaching suitability check
   Before and during conflict coaching the Conflict coach checks whether the matter is

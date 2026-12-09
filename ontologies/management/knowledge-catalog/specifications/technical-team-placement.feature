@@ -6,7 +6,8 @@
 #          ontologies/management/domain-models/context-map.md (Technical Team and Talent acquisition),
 #          ontologies/management/domain-models/journey-map.md (Placing a person in the Technical Team),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8, Human Resources 9)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8, Human Resources 9),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: who proposes a developing employee and with whose consent; what the placement changes in the
 # employment record, the agreement and pay; a placement that is withdrawn; whether a placement may be
@@ -51,6 +52,8 @@ Feature: Technical Team placement
     Given a person has been placed in the Technical Team
     When the placed person is passed to the Technical Team
     Then the person is not put through the Technical Team's own selection
+    And the Technical Team admits the person by consensus, as admission to the team
+    And admission carries no comparison
 
   Scenario: A hire the Technical Team selected itself skips placement
     Given the Technical Team has selected a person through its own hiring

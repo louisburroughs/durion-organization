@@ -14,8 +14,7 @@
 #        mgmt:catalog/policy/obligations-published-once-for-every-domain,
 #        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: whether Compliance or Shared services management declares a mandatory change
-# to teams (Legal 14 names Compliance; the Management policy names Shared services management); the outside
+# Not covered, because undecided: the outside
 # service cannot deliver; what is recorded about
 # participants; how the advertising and consent constraints reach Marketing methods & training; which US
 # states are involved. See Open questions in capabilities/legal-awareness-training.md.
@@ -53,6 +52,7 @@ Feature: Legal awareness training
     Given a change in the law is in Compliance's obligations register
     When the affected teams are told of it
     Then no team has been told by this capability that it must make a change by a fixed date
+    And a mandatory change from a legal obligation is declared by Compliance and published by Shared services management
     And a mandatory change and its date reach a team only from the Management Team
 
   Scenario: Training is required only where the law requires it and Compliance publishes it

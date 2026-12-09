@@ -3,8 +3,14 @@
 # Written from mgmt:catalog/contract/team-decision-recording, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the record holds what the team decided by consensus and why. No operation
-# here decides anything, takes or counts a vote, or records a member's position.
+# Narrowed (conflict 8, A; ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md):
+# the capability keeps the record, not the act of recording the team's own outcome. That outcome is the
+# entry, made by consensus-decision-making. The operations that drafted and confirmed an own-outcome
+# record are removed.
+#
+# Kept visible: the record holds what the team decided by consensus, and decisions received from outside
+# the team, shown as received. No operation here decides anything, takes or counts a vote, or records a
+# member's position.
 
 id: "mgmt:tools/operations/team-decision-recording"
 status: draft
@@ -21,86 +27,105 @@ realization: build
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: team register Durion builds."
 
 operations:
-  - id: "mgmt:operation/team-decision-recording/propose-decision-record"
-    purpose: "Draft the record of a decision the Management Team has reached by consensus, with the reasoning behind it."
+  - id: "mgmt:operation/team-decision-recording/enter-received-decision"
+    purpose: "Enter in the decision record a binding decision received from outside the team, with a stable id, shown as received."
     kind: command
     when_to_use: >-
-      Use it when the team has reached consensus on a matter of its own and the decision is to be recorded: in setting the people strategy and workforce plan, the agreement of the strategy and the plan.
-      The draft is not the team's record until the members confirm it.
+      Use it when a decision that binds the Management Team has come from outside the team and is to be held in its decision record.
     when_not_to_use: >-
-      Never use it for a matter the team has not reached consensus on, or to record a vote, a majority or any member's position.
-      Do not use it for an outcome the CEO or the CTO decided: how that is recorded is not decided.
+      Never use it for the team's own consensus outcome: that is already the entry.
+      Never show a received decision as one the team reached by consensus.
+      Do not use it for an outcome the CEO or the CTO decided: how that is entered is not decided.
       It decides nothing.
     inputs:
-      - fact: "What the team decided by consensus, and on which matter"
-        from: "mgmt:subdomain/consensus-decisions-escalation"
+      - fact: "A binding decision received from outside the team, and who it came from"
+        from: "open"
         personal_data: false
         required: always
-        note: "Whether it holds personal data depends on the decision; a decision that names a person is open (contract open question 3)."
-      - fact: "The reasoning behind the decision"
-        from: "mgmt:subdomain/consensus-decisions-escalation"
-        personal_data: false
-        required: always
-        note: "Open: what the reasoning must cover. Never a member's individual position."
+        note: "Open: which sources exist for the Management Team (contract open question 2). A decision that names a person is open (open question 3)."
     outputs:
-      - fact: "The drafted record of the decision and its reasoning, awaiting the members' confirmation"
-        to: "mgmt:role/management-consensus-facilitator"
+      - fact: "The entry, with a stable id, marked as received"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-    preconditions: [1]
-    guarantees: [2, 3, 5]
+    preconditions: [2]
+    guarantees: [2, 3, 7]
     errors:
-      - "mgmt.not-ready.no-consensus-decision-to-record"
       - "mgmt.undecided.executive-outcome-recording"
       - "mgmt.undecided.decision-record-naming-a-person"
-    permission: "mgmt:permission/team-decision-recording/propose-decision-record"
+    permission: "mgmt:permission/team-decision-recording/enter-received-decision"
     callers:
       roles:
         - "mgmt:role/management-consensus-facilitator"
-      ai_agent: unattended
+      ai_agent: with_person
       on_behalf_of: required
     approval:
       required: true
       approver_role: "mgmt:role/management-consensus-facilitator"
       moment: before_effect
-      what_is_approved: "That the record says what the team decided and why, before it stands as the team's record."
+      what_is_approved: "That the entry states the received decision as received, before it stands in the record."
     open: true
-    open_note: "Contract open question 2: how an outcome decided by the CEO or the CTO is recorded. Open question 3: a decision that names a person. Open question 4: whether every member must confirm; the approver here is the capability's candidate owner."
+    open_note: "Contract open questions 1, 2 and 3: how an executive outcome is entered, which decisions the team receives, and a decision that names a person."
 
-  - id: "mgmt:operation/team-decision-recording/approve-decision-record"
-    purpose: "Confirm that a drafted record says what the team decided, so that it stands as the team's record."
+  - id: "mgmt:operation/team-decision-recording/correct-decision-record"
+    purpose: "Correct an entry in the decision record that was wrongly recorded; the entry keeps its stable id."
     kind: command
     when_to_use: >-
-      Use it when the members have read the drafted record and agree that it says what they decided and why.
+      Use it when an entry does not say what was decided or received.
     when_not_to_use: >-
-      Never called by an AI agent.
-      It confirms the record only: it does not make, change or approve the team's decision.
+      Never use it to change a decision: a decision is reopened only by the team's consensus.
+      It decides nothing.
     inputs:
-      - fact: "The drafted record of the decision and its reasoning"
+      - fact: "That an entry is wrongly recorded, and what it should say"
+        from: "mgmt:role/management-consensus-facilitator"
+        personal_data: false
+        required: always
+        note: "Open: what a correction leaves visible (contract open question 4)."
+    outputs:
+      - fact: "The corrected entry, with the same stable id"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [4, 7]
+    errors:
+      - "mgmt.not-found.team-decision-not-recorded"
+    permission: "mgmt:permission/team-decision-recording/correct-decision-record"
+    callers:
+      roles:
+        - "mgmt:role/management-consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-consensus-facilitator"
+      moment: before_effect
+      what_is_approved: "That the correction says what was decided or received."
+    open: true
+    open_note: "Contract open question 4: what a correction leaves visible."
+
+  - id: "mgmt:operation/team-decision-recording/reopen-decision"
+    purpose: "Reopen a recorded decision once the team has reached consensus to reopen it."
+    kind: command
+    when_to_use: >-
+      Use it when the team has reached consensus to reopen a recorded decision.
+    when_not_to_use: >-
+      Never use it without that consensus; a member's request alone does not reopen a decision.
+      It decides nothing: the reopened matter goes back to the team's consensus decision.
+    inputs:
+      - fact: "That the team has agreed by consensus to reopen the decision"
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
         note: ""
-      - fact: "That the members have confirmed the drafted record says what they decided"
-        from: "mgmt:role/management-consensus-facilitator"
-        personal_data: false
-        required: always
-        note: "Open: whether every member must confirm."
     outputs:
-      - fact: "The decision and the reasoning behind it, in confirmed wording"
+      - fact: "That the decision is reopened"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-      - fact: "The recorded decision, as work to plan"
-        to: "mgmt:subdomain/project-management"
-        personal_data: false
-      - fact: "The decision and the reasoning behind it, in confirmed wording"
-        to: "open"
-        personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    preconditions: [1]
+    guarantees: [5, 7]
     errors:
-      - "mgmt.not-ready.no-consensus-decision-to-record"
-      - "mgmt.declined.decision-record-wording-not-accepted"
-    permission: "mgmt:permission/team-decision-recording/approve-decision-record"
+      - "mgmt.declined.decision-reopening-without-consensus"
+      - "mgmt.not-found.team-decision-not-recorded"
+    permission: "mgmt:permission/team-decision-recording/reopen-decision"
     callers:
       roles:
         - "mgmt:role/management-consensus-facilitator"
@@ -110,9 +135,9 @@ operations:
       required: true
       approver_role: "mgmt:role/management-consensus-facilitator"
       moment: before_effect
-      what_is_approved: "That the record says what the team decided and why, before it stands as the team's record."
+      what_is_approved: "That the team's consensus to reopen exists."
     open: true
-    open_note: "Contract open question 4: whether every member must confirm. Open question 7: no context-map row carries the recorded decision to the domain whose matter was decided (in this journey Human Resources), so that output's destination is open; what passes to Project management is not recorded."
+    open_note: "The error code is new and not yet in errors.md."
 
   - id: "mgmt:operation/team-decision-recording/read-team-decision"
     purpose: "Find a decision of the Management Team in its decision record and read it with its reasoning."
@@ -121,7 +146,6 @@ operations:
       Use it before work that rests on a decision of the team starts, or when the team's work is collected for planning.
     when_not_to_use: >-
       It changes nothing and shows no member's position.
-      A draft the members have not confirmed is not returned as a decision.
     inputs:
       - fact: "The matter asked about"
         from: "mgmt:subdomain/consensus-decisions-escalation"
@@ -129,14 +153,13 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "The decision and the reasoning behind it, in confirmed wording"
+      - fact: "The entry: the decision, its reasoning and whether it is the team's consensus or received"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-    preconditions: [1, 2]
+    preconditions: [1]
     guarantees: [1, 2, 3]
     errors:
       - "mgmt.not-found.team-decision-not-recorded"
-      - "mgmt.not-ready.decision-record-not-confirmed"
     permission: "mgmt:permission/team-decision-recording/read-team-decision"
     callers:
       roles:
@@ -148,7 +171,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Which roles outside Team Management may read the team's record (in this journey, the Human Resources roles that carry the plan out) is open: no context-map row carries the recorded decision (contract open question 7)."
+    open_note: "Which roles outside Team Management may read the team's record (in this journey, the Human Resources roles that carry the plan out) is open: no context-map row carries the recorded decision (contract open question 6)."
 
   - id: "mgmt:operation/team-decision-recording/dispose-decision-record"
     purpose: "Dispose of the part of the decision record that the retention schedule no longer requires the team to keep, unless a legal hold covers it."
@@ -174,7 +197,7 @@ operations:
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: []
-    guarantees: [4]
+    guarantees: [6]
     errors:
       - "mgmt.declined.decision-record-under-legal-hold"
       - "mgmt.undecided.decision-record-retention-period"
@@ -190,13 +213,12 @@ operations:
       moment: before_effect
       what_is_approved: "That the named part of the decision record is disposed of."
     open: true
-    open_note: "Contract open questions 1 and 5: no retention period is recorded for the decision record, and no agreed message carries the schedule or a hold. Open question 10: whether Records management & retention is told."
+    open_note: "Contract open question 5: no retention period is recorded for the decision record, and no agreed message carries the schedule or a hold."
 
 events: []
 
 open_questions:
-  - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, or the recorded decision to the domain whose matter was decided (contract open questions 1 and 7). They are named here as input and output facts."
-  - "No operation records an outcome the CEO or the CTO decided: whether and how it is recorded is open (contract open question 2); mgmt.undecided.executive-outcome-recording is raised instead."
-  - "No operation changes or replaces a recorded decision: how a decision is revisited is open (contract open question 9); mgmt.undecided.recorded-decision-revisiting has no operation that raises it yet."
-  - "The graph's mode reason says members confirm each record; the graph has no role id for a team member as such, so the approver named is the capability's candidate owner."
-  - "Settled (steward survey decision, Team Management 1): recording is one act with the consensus outcome, and this capability folds into Consensus decision-making. This tool design stands until the graph change is made; its operations are then to be merged into the slot's single tool design (Team Management 16) or retired."
+  - "No event is written: no context-map row and no cross-domain contract carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, or the recorded decision to the domain whose matter was decided (contract open questions 5 and 6). They are named here as input and output facts."
+  - "No operation enters an outcome the CEO or the CTO decided: whether and how it is entered is open (contract open question 1); mgmt.undecided.executive-outcome-recording is raised instead."
+  - "Conflict 8 (A): the operations that drafted and confirmed an own-outcome record (propose-decision-record, approve-decision-record) are removed, since the consensus outcome is the entry. permissions.yaml and access-capabilities.yaml still list them until generate_tools.py is run."
+  - "The own-outcome entry is made by Consensus decision-making; the graph edge from it to this capability is to be added (contract open question 7)."

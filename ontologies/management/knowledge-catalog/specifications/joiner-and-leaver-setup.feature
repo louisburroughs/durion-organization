@@ -10,7 +10,8 @@
 #          employee's access sits, 4 December 2026),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13 and 14;
 #          Human Resources 2 and 6; Team Management 5),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2 and 8)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2 and 8),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 1, 2 and 25)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: the joiner side (journey mgmt:journey/new-hire-employment), and of the leaver side only the order of
 # steps Shared Operations 14 sets.
@@ -72,10 +73,24 @@ Feature: Joiner and leaver setup
 
   Scenario: The leaver steps start on the leaver signal from Offboarding
     Given Offboarding has given the leaver signal for a person
-    And the team's handover is done
     When the leaver signal is received
     Then the leaver steps start
-    And access revocation is triggered in Identity & access management
+    And access revocation is triggered in Identity & access management once, as the one signal from the leaver setup
+    And no second request for the same revocation is sent from Human Resources
+
+  Scenario: An unfinished handover does not delay revocation
+    Given a person is leaving and the team's handover is not finished
+    When the departure takes effect
+    Then the leaver's access is revoked
+    And an account only the leaver held is in break-glass custody
+    And the team continues the handover from preserved records and break-glass custody
+
+  Scenario: Each disposal checks holds again when it takes effect
+    Given a leaver's access has been revoked and the records on the equipment are preserved
+    And the legal hold check has cleared
+    When an account is closed, a licence released or a device wiped
+    Then holds are checked again when that disposal takes effect
+    And a hold found then stops that disposal
 
   Scenario: A move or a hire that does not go ahead triggers access revocation
     Given the joiner setup has started for a person, or a person moves between teams

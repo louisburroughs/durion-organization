@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/mediation-suitability-screening]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3)]
 ---
 
 # Conflict coaching suitability check
@@ -50,7 +50,7 @@ Where complaints are received is the Management Team's decision: Human Resources
 - The matter holds both a disagreement and a complaint: Open whether conflict coaching goes on for the disagreement (open question 3).
 - The matter is a collective decision of a whole team: neither of the two; that is consensus facilitation, another subdomain (`bss:catalog/capability/disagreement-mediation`, Exceptions).
 - Somebody outside the engagement asks what was said, or whether a complaint was raised: not permitted (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; graph description: "nothing said is passed on").
-- Conflict coaching was not the applicable step and the issue later escalates: nothing is recorded for the process history; on escalation the Management Team learns only which steps took place, never their content or result (steward survey, Coaching & Advice 2).
+- A check has been made: Coaching & Advice alone keeps, as process history, the fact that a check was made, on which team and date, and its result, including that conflict coaching was not the applicable step. No person, content or reasons are kept. The fact is shown on escalation only, in the list of steps, and never to the team's members or to anyone else (OUTCOME.md, conflict 3, answer A; it replaces the earlier reading of Coaching & Advice 2 that nothing was recorded when conflict coaching was not the applicable step). A request to keep more is not permitted (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 - Nobody has asked for conflict coaching: there is nothing to check. A concern raised in team or individual coaching is complaint route signposting, not this capability.
 
 ## Rules it depends on
@@ -84,11 +84,11 @@ This entry, its specification and its contract were written for the first of the
 
 ## Open questions
 
-1. Closed (steward survey, Coaching & Advice 2): "conflict coaching was not the applicable step" is not recorded for the process history. The graph's contributing role for the Consensus facilitator ("Recording that conflict coaching was not the applicable step") no longer applies.
+1. Closed (OUTCOME.md, conflict 3, answer A): "conflict coaching was not the applicable step" is a possible result of a check and is kept with the team and date, with no person or content, for the process history on escalation. This replaces the reading of Coaching & Advice 2 that it is not recorded. The graph's contributing role for the Consensus facilitator ("Recording that conflict coaching was not the applicable step") applies again. Strategy & Governance preferred answer B (leaving that result out) and can live with A.
 2. What law bears on a complaint heard in conflict coaching: whether the check is required, whether Durion is taken to know of a complaint once a Conflict coach has heard it, and whether anything must be reported or acted on when the person chooses not to report (US: federal law and the states where people work; Canada: federal and provincial). No source is in the RAG.
 3. What happens when a matter holds both a disagreement and a complaint, and whether conflict coaching may go on while a complaint is with Human Resources.
 4. No context-map row links Conflict coaching & advice with Employment & separation, Organizational well-being or Governance; the graph's `relates_to` edges are the only source. Whether the Conflict coach may, at the person's wish, pass a complaint on is not recorded.
 5. Other uses: an unfulfilled TMLU commitment, a Management Team member's TMLU, and the conduct-complaint journey, which starts with this check. None is covered here where it differs.
 6. Whether this capability is kept, or is part of conflict coaching itself: the check is the Conflict coach's own judgement, made in the same conversation.
-7. What is kept of a check. Its result is about a named person and, where it is "a complaint", sensitive; nothing in the sources says it is recorded.
+7. Closed (OUTCOME.md, conflict 3): what is kept of a check is the fact that it was made, the team, the date and the result, with no person, content or reasons, kept by Coaching & Advice alone and shown on escalation only. How the result is worded where the matter was a complaint is not stated (see the contract, open question 7).
 8. Whether the same check applies in consensus facilitation and in TMLU facilitation, where a complaint may also come up.
