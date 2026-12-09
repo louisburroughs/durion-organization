@@ -129,7 +129,7 @@ operations:
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: false
         required: always
-        note: "Which Technical Team subdomain gives the decline is not named in the decision; the Technical Team's context-map link points to Talent acquisition (point 1)."
+        note: "The decline is given from the Technical Team's Membership & hiring (confirmed by The Board, 9 December 2026); the context-map link points to Talent acquisition (point 1)."
     outputs:
       - fact: "The uncompleted placement"
         to: "mgmt:role/people-and-pay-framework-steward"
