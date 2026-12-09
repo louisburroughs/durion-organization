@@ -16,6 +16,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 ---
 
 # Standards publication and versioning: capability contract

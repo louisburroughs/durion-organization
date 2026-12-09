@@ -17,6 +17,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 19)
 ---
 
 # Retention schedule management
@@ -61,7 +63,7 @@ Settled by a recorded decision, a context map or a catalog rule:
 - A period for records that hold personal data follows the retention rules from Privacy & data protection (context map: "retention rules", "Retention follows privacy rules").
 - The schedule lifts no legal hold. A hold is a requested suspension of disposal (glossary, "Legal hold") and is handled in Legal hold handling (`bss:capability/legal-hold-handling`).
 - **How the schedule and holds reach each holder's disposal** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 14): Legal hold handling notifies every holder; each disposal checks for holds again when it takes effect; wiping workplace equipment is disposal of copies, started by the retirement schedule once the records are preserved; records inside a product are disposed of by a named Product Team capability ([Records disposal](records-disposal.md); needs agreement from `pt-product-development` and `mgmt-shared-operations`).
-- **Holders that keep their own records under the schedule**, each carrying the rules out itself: Candidate screening support for applicant records, disposal of a non-hire record included (Business Support steward survey, People Enablement 2); the Technical Team's own record of assessments, plans, readiness findings and course records (Technical steward survey, Talent Development 5); and a Technical Team record store for records still to be kept from a retired tools-development sandbox (Technical steward survey, Experimentation & Innovation 1). None of these records is held in Records management & retention.
+- **Holders that keep their own records under the schedule**, each carrying the rules out itself: Candidate screening support for applicant records, disposal of a non-hire record included (Business Support steward survey, People Enablement 2); the Technical Team's own record of assessments, plans, readiness findings and course records (Technical steward survey, Talent Development 5); and a Technical Team record store for records still to be kept from a retired tools-development sandbox (Technical steward survey, Experimentation & Innovation 1). A Product Team's research repository may hold usability session material under restricted access and its own retention, agreed here as a record the team keeps and carries out itself (Product steward survey, Product Development 15; Go-to-Market 19 keeps usability material in Product design & UX's own store). None of these records is held in Records management & retention. The length of the research repository's retention is not recorded.
 
 Not settled; each is an open question:
 

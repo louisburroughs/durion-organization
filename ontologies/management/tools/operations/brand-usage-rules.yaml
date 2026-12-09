@@ -99,7 +99,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the draft goes forward for a decision; never that it becomes current."
     open: true
-    open_note: "Who decides on the draft is open (contract open question 4)."
+    open_note: "The brand role approves a refresh and the Management Team a new brand element by consensus (Strategy & Governance 10)."
 
   - id: "mgmt:operation/brand-usage-rules/publish-usage-rules"
     purpose: "Make an approved change to the usage rules current."
@@ -115,10 +115,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The approval of the change, or the decision not to make it"
-        from: "open"
+        from: "mgmt:role/brand-communications-steward"
         personal_data: false
         required: always
-        note: "A person's decision; a role holder or the Management Team by consensus (contract open question 4)."
+        note: "A person's decision: the brand role for a refresh, the Management Team by consensus for a new brand element (Strategy & Governance 10)."
     outputs:
       - fact: "The current usage rules"
         to: "mgmt:subdomain/brand-corporate-communications"
@@ -128,7 +128,6 @@ operations:
     errors:
       - "mgmt.not-ready.brand-usage-rules-change-not-approved"
       - "mgmt.declined.brand-usage-rules-change-declined"
-      - "mgmt.undecided.brand-usage-rules-change-approver"
     permission: "mgmt:permission/brand-usage-rules/publish-usage-rules"
     callers:
       roles:
@@ -141,7 +140,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the rules made current are the approved change."
     open: true
-    open_note: "Who approves is open, and no context-map row carries the current rules out to the teams (contract open questions 3 and 4)."
+    open_note: "No context-map row carries the current rules out to the teams (contract open question 3)."
 
   - id: "mgmt:operation/brand-usage-rules/read-brand-usage-rules"
     purpose: "Read the corporate brand usage rules now current."

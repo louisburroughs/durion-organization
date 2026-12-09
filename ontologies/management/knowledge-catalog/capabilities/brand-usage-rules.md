@@ -90,10 +90,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **How far shared methods and templates carry the corporate brand's usage rules.** The journey's stage 4 gap asks for agreement from `mgmt-strategy-governance`; no decision is recorded. For the steward: it changes the specification's outcome at stage 4.
-2. **What a finding of non-conformity leads to.** Whether a check's finding is advice or a condition of publishing a method (or of a team's own material). The usage rules are not among the constraints a team must accept as they are (`CLAUDE.md`, context-map design rules: Management-approved standards, Business Support's security and privacy policies, legal and financial obligations), unless they are approved as a standard. For the steward: it changes the specification's outcome.
+1. Settled (Strategy & Governance 10): other teams' methods and design systems point to the brand rules instead of restating them.
+2. Settled (Marketing & Analytics Enablement 9): a finding of non-conformity is advice unless the rule has been approved as a standard.
 3. **No context-map row.** No row carries the usage rules out to Business Support or Product Teams, or a drafted method or template in for alignment, or the finding back. No cross-domain contract is written.
-4. **Who approves a change to the rules** (same question as `mgmt.undecided.brand-change-approver` for the brand itself).
+4. Settled (Strategy & Governance 10): a brand refresh is approved by the brand role, a new brand element by the Management Team's consensus.
 5. **What the rules say.** Their content is not recorded; until it is, a check has nothing to apply.
 6. **Corporate and product brand on the same material** (policy, open question 3).
 7. Outside evidence: no source in the RAG on trademark use. See the notes of this run (`evidence_needed`).

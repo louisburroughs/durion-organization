@@ -810,29 +810,32 @@ nodes:
     sources: ["tech:catalog/capability/mcp-specification-tracking", "tech:catalog/contract/mcp-specification-tracking"]
   - id: tech:capability/generator-fault-notification
     type: Capability
-    label: "Generator fault notification"
-    description: "Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping, and releases a corrected generator."
+    label: Generator fault notification
+    description: Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping.
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both."
-
-  # Capabilities of Automation & agent tooling
-    sources: ["tech:catalog/capability/generator-fault-notification", "tech:catalog/contract/generator-fault-notification"]
+      mode_reason: AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both.
+    sources:
+    - tech:catalog/capability/generator-fault-notification
+    - tech:catalog/contract/generator-fault-notification
   - id: tech:capability/agent-framework-evaluation
     type: Capability
-    label: "Agent framework evaluation"
-    description: "Assesses and demonstrates agent frameworks and automation tools that teams could adopt."
+    label: Agent framework evaluation
+    description: Assesses agent frameworks and automation tools that teams could adopt.
     props:
       status: candidate
       basis: proposal
       mode: ai-assisted
       provider: in-house
-      mode_reason: "AI can run trials and comparisons, but judging fit for teams and demonstrating to them needs a person."
-    sources: ["tech:catalog/capability/agent-framework-evaluation", "tech:catalog/contract/agent-framework-evaluation"]
+      mode_reason: AI can run trials and comparisons, but judging fit for teams and demonstrating to them needs a person.
+    sources:
+    - tech:catalog/capability/agent-framework-evaluation
+    - tech:catalog/contract/agent-framework-evaluation
   - id: tech:capability/model-integration
     type: Capability
     label: "Model integration"
@@ -1092,15 +1095,17 @@ nodes:
     sources: ["tech:catalog/capability/standards-publication-and-guidance", "tech:catalog/contract/standards-publication-and-guidance"]
   - id: tech:capability/ai-agent-standards-proposal
     type: Capability
-    label: "AI agent standards proposal"
-    description: "Drafting and proposing for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked."
+    label: AI agent standards proposal
+    description: Proposing for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked.
     props:
       status: candidate
       basis: map
       mode: ai-assisted
       provider: in-house
-      mode_reason: "How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft."
-    sources: ["tech:catalog/capability/ai-agent-standards-proposal", "tech:catalog/contract/ai-agent-standards-proposal"]
+      mode_reason: How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft.
+    sources:
+    - tech:catalog/capability/ai-agent-standards-proposal
+    - tech:catalog/contract/ai-agent-standards-proposal
   - id: tech:capability/backup-and-recovery-requirements-proposal
     type: Capability
     label: "Backup and recovery requirements proposal"
@@ -2271,55 +2276,83 @@ nodes:
           roles: ["tech:role/innovation-disseminator", "pt:role/practitioner-researcher"]
   - id: tech:journey/domain-agent-tooling-release
     type: Journey
-    label: "Turning agent methods into reusable tooling"
-    description: "Packages a published domain agent method as agent tooling that a Product Team can run itself, without the Technical Team running it in production."
+    label: Turning agent methods into reusable tooling
+    description: Packages a published domain agent method as agent tooling that a Product Team can run itself, without the Technical Team running it in production.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A published domain agent method is in enough use that teams ask for tooling to run it"
-      outcome: "Reusable agent tooling implementing the method is released, recorded in the recommendation register and adopted by choice"
-      hands_to: ["Architecture & Standards: component intake and recommendation register (tech-architecture-standards)"]
+      trigger: A published domain agent method is used beyond its origin and teams ask for tooling to run it
+      outcome: Reusable agent tooling implementing the method is released, recorded in the recommendation register and adopted by choice
+      hands_to:
+      - 'Architecture & Standards: component intake and recommendation register (tech-architecture-standards)'
       stages:
-        - name: "Selection of the method to implement"
-          roles: ["tech:role/agent-methods-engineer", "tech:role/innovation-disseminator"]
-        - name: "Choice of the agent framework and model integration"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/model-provider-watcher"]
-        - name: "Building and testing of the tooling in a sandbox"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer", "tech:role/sandbox-steward"]
-        - name: "Validation beyond the originating team"
-          roles: ["tech:role/innovation-generalizer", "tech:role/agent-tooling-engineer"]
-        - name: "Packaging, documentation and registration of the recommendation"
-          roles: ["tech:role/innovation-disseminator", "tech:role/component-maintainer"]
-        - name: "Adoption by a Product Team"
-          roles: ["tech:role/innovation-disseminator", "pt:role/domain-modeler"]
+      - name: Selection of the method to implement
+        roles:
+        - tech:role/agent-methods-engineer
+        - tech:role/innovation-disseminator
+      - name: Choice of the agent framework and model integration
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/model-provider-watcher
+      - name: Building and testing of the tooling in a sandbox
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/agent-methods-engineer
+        - tech:role/sandbox-steward
+      - name: Validation beyond the originating team
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/agent-tooling-engineer
+      - name: Packaging, documentation and registration of the recommendation
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/component-maintainer
+      - name: Adoption by a Product Team
+        roles:
+        - tech:role/innovation-disseminator
+        - pt:role/domain-modeler
   - id: tech:journey/mcp-generator-release
     type: Journey
-    label: "Releasing an MCP tool catalog generator"
-    description: "Takes a new or revised portable generator from design to a release Product Teams use to turn their OpenAPI and permissions.yaml into their MCP tool catalog."
+    label: Releasing an MCP tool catalog generator
+    description: Takes a new or revised portable generator from design to a release Product Teams use to turn their OpenAPI and permissions.yaml into their MCP tool catalog.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A need for a new generator, a new generator feature or a revision of the input formats"
-      outcome: "A validated generator version is released, and Product Teams can generate their own MCP tool catalogs with it"
-      hands_from: ["Delivery Practices & Tooling: OpenAPI and permissions file tooling (tech-delivery-practices-tooling)"]
-      hands_to: ["Product Team: contracts and MCP tool catalog upkeep (pt-product-ontology)", "This domain: mcp-catalog-pipeline-adoption"]
+      trigger: A need for a new generator, a new generator feature or a revision of the input formats
+      outcome: A validated generator version is released, and Product Teams can generate their own MCP tool catalogs with it
+      hands_from:
+      - 'Delivery Practices & Tooling: OpenAPI and permissions file tooling (tech-delivery-practices-tooling)'
+      hands_to:
+      - 'Product Team: contracts and MCP tool catalog upkeep (pt-product-ontology)'
+      - 'This domain: mcp-catalog-pipeline-adoption'
       stages:
-        - name: "Intake of the input contracts"
-          roles: ["tech:role/api-contract-steward", "tech:role/mcp-generator-maintainer"]
-        - name: "Building of the generator"
-          roles: ["tech:role/mcp-generator-maintainer"]
-        - name: "Check of the permission mapping against security policy"
-          roles: ["tech:role/standards-proposer", "tech:role/mcp-generator-maintainer", "bss:role/security-risk-architect"]
-          gap: "No capability checks a generated catalog's permission mapping against Business Support's security policy before release; only pipeline documentation and permissions checks exist."
-        - name: "Testing of the generator in a sandbox"
-          roles: ["tech:role/mcp-generator-maintainer", "tech:role/sandbox-steward", "tech:role/innovation-generalizer"]
-        - name: "Release and registration of the generator version"
-          roles: ["tech:role/component-maintainer", "tech:role/mcp-generator-maintainer"]
-          gap: "Whether generators are released as components in Reusable frameworks & components or by MCP tool generation itself is not decided."
-        - name: "Generation of the product's MCP tool catalog"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+      - name: Intake of the input contracts
+        roles:
+        - tech:role/api-contract-steward
+        - tech:role/mcp-generator-maintainer
+      - name: Building of the generator
+        roles:
+        - tech:role/mcp-generator-maintainer
+      - name: Check of the permission mapping against security policy
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/mcp-generator-maintainer
+        - bss:role/security-risk-architect
+      - name: Testing of the generator in a sandbox
+        roles:
+        - tech:role/mcp-generator-maintainer
+        - tech:role/sandbox-steward
+        - tech:role/innovation-generalizer
+      - name: Release and registration of the generator version
+        roles:
+        - tech:role/component-maintainer
+        - tech:role/mcp-generator-maintainer
+      - name: Generation of the product's MCP tool catalog
+        roles:
+        - pt:role/contract-and-tool-curator
+        - pt:role/product-engineer
   - id: tech:journey/mcp-catalog-pipeline-adoption
     type: Journey
     label: "Putting the MCP catalog refresh into a product's pipeline"
@@ -2385,29 +2418,39 @@ nodes:
           roles: ["pt:role/contract-and-tool-curator"]
   - id: tech:journey/generator-fault-correction
     type: Journey
-    label: "Correcting a faulty MCP generator"
-    description: "Handles a generator found to produce a wrong tool catalog or permission mapping, from report to corrected release and regenerated catalogs in the adopting teams."
+    label: Correcting a faulty MCP generator
+    description: Handles a generator found to produce a wrong tool catalog or permission mapping, from report to corrected release and regenerated catalogs in the adopting teams.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping"
-      outcome: "A corrected generator is released, every adopting team is warned and has regenerated its catalog"
-      hands_to: ["Business Support: security incident response, if the fault exposed a tool beyond its permissions (bss-data-management-security)"]
+      trigger: A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping
+      outcome: A corrected generator is released, every adopting team is warned and is advised to regenerate its catalog
+      hands_to:
+      - 'Business Support: security incident response, if the fault exposed a tool beyond its permissions (bss-data-management-security)'
       stages:
-        - name: "Report and confirmation of the fault"
-          roles: ["tech:role/mcp-generator-maintainer", "pt:role/contract-and-tool-curator"]
-        - name: "Referral of a security effect to security operations"
-          roles: ["bss:role/security-incident-responder"]
-          gap: "When a wrong permission mapping counts as a security incident is for Business Support's security policy to say; not recorded."
-        - name: "Identification of adopting teams"
-          roles: ["tech:role/component-maintainer"]
-        - name: "Warning to adopting teams"
-          roles: ["tech:role/mcp-generator-maintainer"]
-        - name: "Release of the corrected generator into the refresh step"
-          roles: ["tech:role/mcp-generator-maintainer", "tech:role/pipeline-tooling-engineer"]
-        - name: "Regeneration and check of the product's catalog"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+      - name: Report and confirmation of the fault
+        roles:
+        - tech:role/mcp-generator-maintainer
+        - pt:role/contract-and-tool-curator
+      - name: Referral of a security effect to security operations
+        roles:
+        - bss:role/security-incident-responder
+        gap: When a wrong permission mapping counts as a security incident is for Business Support's security policy to say; not recorded.
+      - name: Identification of adopting teams
+        roles:
+        - tech:role/component-maintainer
+      - name: Warning to adopting teams
+        roles:
+        - tech:role/mcp-generator-maintainer
+      - name: Release of the corrected generator into the refresh step
+        roles:
+        - tech:role/mcp-generator-maintainer
+        - tech:role/pipeline-tooling-engineer
+      - name: Regeneration and check of the product's catalog
+        roles:
+        - pt:role/contract-and-tool-curator
+        - pt:role/product-engineer
   - id: tech:journey/agent-framework-recommendation
     type: Journey
     label: "Recommending an agent framework or automation tool"
@@ -2538,25 +2581,36 @@ nodes:
           roles: ["tech:role/standards-proposer", "mgmt:role/standards-steward"]
   - id: tech:journey/agent-evaluation-tooling-release
     type: Journey
-    label: "Providing agent evaluation tooling"
-    description: "Builds tooling a Product Team runs to check that its agent's actions are correct, before release and in use, and helps the team put it into its pipeline and operations."
+    label: Providing agent evaluation tooling
+    description: Builds tooling a Product Team runs to check that its agent's actions are correct, before release and in use, and helps the team put it into its pipeline and operations.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Approved or proposed AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions"
-      outcome: "A Product Team runs the evaluation tooling on its own agent in its pipeline and in production"
+      trigger: Approved AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions
+      outcome: A Product Team runs the evaluation tooling on its own agent in its pipeline and in production
       stages:
-        - name: "Intake of the requirements to evaluate against"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/standards-proposer"]
-        - name: "Building of the evaluation on ontology checks"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer", "tech:role/ontology-quality-toolsmith"]
-        - name: "Sandbox demonstration"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/sandbox-steward"]
-        - name: "Packaging as a pipeline step"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/pipeline-tooling-engineer"]
-        - name: "Running of the evaluation by the Product Team"
-          roles: ["pt:role/product-engineer", "pt:role/site-reliability-engineer"]
+      - name: Intake of the requirements to evaluate against
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/standards-proposer
+      - name: Building of the evaluation on ontology checks
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/agent-methods-engineer
+        - tech:role/ontology-quality-toolsmith
+      - name: Sandbox demonstration
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/sandbox-steward
+      - name: Packaging as a pipeline step
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/pipeline-tooling-engineer
+      - name: Running of the evaluation by the Product Team
+        roles:
+        - pt:role/product-engineer
+        - pt:role/site-reliability-engineer
   - id: tech:journey/agent-control-tooling-release
     type: Journey
     label: "Providing agent confirmation and halt controls"
@@ -14103,16 +14157,6 @@ edges:
     props:
       stage: 5
   - from: tech:journey/domain-agent-tooling-release
-    to: tech:capability/adoption-support
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/domain-agent-tooling-release
-    to: pt:capability/rag-source-curation
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/domain-agent-tooling-release
     to: tech:domain/ai-agent-engineering
     type: relates_to
     props:
@@ -14152,11 +14196,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: tech:journey/mcp-generator-release
-    to: tech:capability/component-maintenance-and-release
-    type: uses
-    props:
-      stage: 5
   - from: tech:journey/mcp-generator-release
     to: tech:capability/recommendation-and-adoption-register
     type: uses
@@ -14442,6 +14481,7 @@ edges:
     type: uses
     props:
       stage: 5
+      optional: true
   - from: tech:journey/model-integration-provision
     to: tech:capability/recommendation-and-adoption-register
     type: uses
@@ -14768,11 +14808,6 @@ edges:
     props:
       stage: 4
   - from: tech:journey/agent-action-trail-tooling-release
-    to: tech:capability/component-maintenance-and-release
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/agent-action-trail-tooling-release
     to: pt:capability/production-ai-agent-oversight
     type: uses
     props:
@@ -14822,11 +14857,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: tech:journey/off-boarding-automation-release
-    to: tech:capability/component-maintenance-and-release
-    type: uses
-    props:
-      stage: 5
   - from: tech:journey/off-boarding-automation-release
     to: tech:capability/adoption-documentation
     type: uses
@@ -21614,12 +21644,6 @@ edges:
     props:
       basis: "journey-map"
       note: "Stage 4 before stage 5; no context-map row carries the integration to the register."
-  - from: tech:capability/vendor-and-licence-assessment
-    to: tech:capability/agent-framework-evaluation
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool)"
-      note: "Stage 2 before stage 3. Not requires: whether a trial waits for the assessment is not recorded."
   - from: tech:capability/agent-framework-evaluation
     to: tech:capability/practical-experimentation
     type: parallel_with
@@ -24057,12 +24081,6 @@ edges:
     props:
       basis: "tech:catalog/contract/agent-action-trail-tooling, Related capabilities"
       note: "Both in stage 3; the graph relates the tooling to SRE's keeping and review of the trail, but no context-map row carries the tooling to the team, so not requires."
-  - from: tech:capability/agent-action-trail-tooling
-    to: tech:capability/agent-action-observability
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Providing agent action trail tooling, Leads to); tech:catalog/contract/agent-action-trail-tooling"
-      note: "Stage 3 before stage 5; tech:journey/agent-action-trail-tooling-release leads to agent action observability. Not requires: the split is not settled."
   - from: tech:capability/agent-confirmation-and-halt-controls
     to: pt:capability/production-ai-agent-oversight
     type: parallel_with
@@ -24794,10 +24812,10 @@ edges:
       note: "The reference generator version compared with exists only because MCP tool catalog generation released it (precondition 2); both in stage 3."
   - from: tech:capability/mcp-specification-tracking
     to: tech:capability/generator-validation-for-other-languages
-    type: precedes
+    type: triggers
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)"
-      note: "Order only, stage 2 then stage 3; whether the effect assessment names generators in other languages is not recorded."
+      basis: ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)
+      note: Order only, stage 2 then stage 3; whether the effect assessment names generators in other languages is not recorded.
   - from: tech:capability/generator-validation-for-other-languages
     to: tech:capability/component-adoption-support
     type: precedes
@@ -25151,3 +25169,48 @@ edges:
     props:
       basis: "pt:catalog/contract/product-design-system-upkeep, Related capabilities; graph journey stages"
       note: "Stage 1 before stage 2; order only"
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:capability/agent-requirements-drafting
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE5)
+  - from: tech:capability/agent-action-observability
+    to: tech:capability/agent-action-trail-tooling
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE6)
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/vendor-and-licence-assessment
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE9)
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE9)
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/adoption-support
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE9)
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/reuse-readiness-assessment
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/vendor-and-licence-assessment
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/component-intake
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/component-adoption-support
+    type: uses
+    props:
+      stage: 6

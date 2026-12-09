@@ -43,7 +43,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: o
 
 Standards has approved a standard, a change to one, or its retirement.
 
-In `bss:journey/reporting-standard-lifecycle`, stage 4 ("Approval of the standard where required"), it is used only if reporting standards are ruled to be Management-approved standards; that is an open question in the journey itself.
+In `bss:journey/reporting-standard-lifecycle`, stage 4 ("Approval of the standard where required"), it is used only for a reporting standard needed for company-wide reporting, once Standards has approved it (Marketing & Analytics Enablement 10).
 
 ## Ends when
 
@@ -51,9 +51,14 @@ The approved standard, the new version or the retirement is published in one sta
 
 ## Exceptions
 
-None is settled by a recorded decision. Open:
+Settled by a recorded decision:
 
-- A reporting standard (Business Support) reaches Standards before anyone has ruled whether it is a Management-approved standard.
+- A reporting standard that Business Support publishes as a shared definition teams adopt by choice is not published here and binds no team; only one needed for company-wide reporting goes to Standards for approval, binds once approved, and is then published here (Marketing & Analytics Enablement 10).
+- Standards returns a proposal it does not approve, with its reason; nothing is published as a standard, and the Technical Team marks its advice for that proposal "returned" with the reason (Architecture & Standards 5).
+
+Open:
+
+- Who decides that a reporting standard is company-wide is not recorded.
 - A team needs time to move to a revised standard (Technical journey map, gap: "How teams are given time to move to a revised standard is not decided").
 
 ## Rules it depends on
@@ -80,9 +85,9 @@ No catalog rule yet. Recorded in the domain and context maps, not yet as catalog
 
 ## Open questions
 
-1. Whether reporting standards are Management-approved standards (`bss:journey/reporting-standard-lifecycle`, stages 3 and 4; `bss:catalog/capability/reporting-standards-definition`, open question 1). If they are, this capability publishes them; if not, the journey's stage 4 does not use it.
+1. **Reporting standards.** Decided (Marketing & Analytics Enablement 10): only those needed for company-wide reporting are Management-approved standards; this capability publishes them once approved. Still open: who decides that a reporting standard is company-wide.
 2. No context-map row carries a published standard from Standards to Business Support (the Management map has Standards rows to Product Teams and the Technical Team only). Whether Business Support receives approved standards, and by which link, is open.
-3. The boundary between this capability and the Technical Team's *Standards publication and guidance*.
+3. **Boundary with the Technical Team's *Standards publication and guidance*.** Decided (Architecture & Standards 5): Standards publishes the approved text and returns a proposal with its reason; the Technical Team publishes the guidance.
 4. What counts as a new version, and how teams are given time to move to a revised standard.
 5. Whether a granted exception is published with the standard (Management journey, recording and review of an exception, stage 6 gap: no register of granted exceptions).
 6. Where the published standards are kept (the knowledge catalog is named for versioned obligations, not for standards).
