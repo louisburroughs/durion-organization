@@ -6566,6 +6566,56 @@ permissions:
   ai_agent: none
   description: Record that membership decisions have passed back from Product portfolio management to the team, so the team selects its own members again.
   described: true
+- id: pt:permission/team-risk-reporting/list-team-risk-inputs
+  capability: pt:capability/team-risk-reporting
+  kind: query
+  operations:
+  - pt:operation/team-risk-reporting/list-team-risk-inputs
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/team-risk-reporting/propose-team-risk-report
+  capability: pt:capability/team-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/team-risk-reporting/propose-team-risk-report
+  personal_data: true
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: pt:permission/team-risk-reporting/approve-team-risk-report
+  capability: pt:capability/team-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/team-risk-reporting/approve-team-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: pt:permission/team-risk-reporting/hand-over-team-risk-report
+  capability: pt:capability/team-risk-reporting
+  kind: command
+  operations:
+  - pt:operation/team-risk-reporting/hand-over-team-risk-report
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/team-risk-reporting/read-team-risk-report
+  capability: pt:capability/team-risk-reporting
+  kind: query
+  operations:
+  - pt:operation/team-risk-reporting/read-team-risk-report
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan
   capability: pt:capability/team-vendor-exit-planning
   kind: command

@@ -4335,6 +4335,19 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/team-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/team-risk-reporting/list-team-risk-inputs
+  - pt:permission/team-risk-reporting/propose-team-risk-report
+  - pt:permission/team-risk-reporting/approve-team-risk-report
+  - pt:permission/team-risk-reporting/hand-over-team-risk-report
+  - pt:permission/team-risk-reporting/read-team-risk-report
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
 - id: pt:access/technical-team-member-selection
   label: Carrying a selection from the Technical Team through
   description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.

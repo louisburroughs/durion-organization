@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 176 capabilities, of which 83 are proposals, with 401 links to other subdomains and domains (175 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 177 capabilities, of which 84 are proposals, with 406 links to other subdomains and domains (176 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -23,7 +23,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | --- | --- | --- |
 | Deterministic | 22 | 0 |
 | AI-autonomous | 19 | 0 |
-| AI-led, human-approved | 63 | 0 |
+| AI-led, human-approved | 64 | 0 |
 | AI-assisted | 63 | 0 |
 | Human-only | 6 | 0 |
 
@@ -278,6 +278,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | **Mandatory change planning** | Planning a change the Management Team has declared mandatory into the team's own work, fitting it against other commitments and reporting progress toward the fixed date. | proposal | **AI-led, human-approved**<br>*AI can fit the change against other commitments and report progress; members approve the plan since the date is binding.* | **Shared services management, Management Team**: declaration of the change as mandatory; tracking of it to the date<br>**Product engineering**: carrying out of the change in the product<br>**Consensus decisions & escalation**: decision on the trade-offs against other planned work<br>**Technology portability & migration methods, Technical Team**: source of the method for the mandatory change<br>**CI/CD practices & pipeline tooling, Technical Team**: supplies the tooling for the mandatory change | **Work coordinator**, Team governance liaison, Consensus facilitator |
 | **Team process improvement** | Reviewing how the team plans, coordinates and carries out its own work, and agreeing and following through changes to its own processes. | map | **AI-assisted**<br>*AI can surface patterns in how work went, but members must reflect honestly together and agree to change their own habits.* | **Consensus decisions & escalation**: agreement of process changes by the team, by consensus<br>**Responsibilities & TMLUs**: destination of changes that alter who does what<br>**Team & individual coaching, Business Support Team**: possible coaching of the team on how it works together | **Work coordinator**, Consensus facilitator, TMLU steward |
 | **Cross-team improvement sharing** | Taking part in the kaizen and gemba walks Business Support organizes with other teams: showing the team's own process improvements and bringing back what other teams have learned. | map | **AI-assisted**<br>*Kaizen and gemba walks are people showing and observing real work; AI can prepare material and capture what was learned.* | **Local innovation**: sharing of product and technical innovations with the Technical Team, process improvements travelling by the walks<br>**Team & individual coaching, Business Support Team**: organization of the kaizen and gemba walks | **Work coordinator** |
+| **Team risk reporting** | Assembling the team's one risk report for each cycle ('no risk' when there is none), agreeing it by the team's consensus and sending it to the Management Team's Enterprise risk register. | proposal | **AI-led, human-approved**<br>*AI can gather the team's financial, vendor and key-person risks and draft the report; the team agrees it by consensus before anything goes to Enterprise risk.* | **Enterprise risk, Management Team**: destination of the team's one risk report per cycle<br>**Team budget & P&L**: source of the team's financial risks<br>**Purchasing & outside services**: source of the team's own vendor risk result<br>**Product succession & continuity**: source of the residual key-person dependency and continuity input<br>**Consensus decisions & escalation**: the team's agreement on the report | **Work coordinator**, Team finance steward, Team purchasing coordinator, Consensus facilitator |
 
 ## Finance
 

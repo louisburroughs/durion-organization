@@ -76,7 +76,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Employment agreements](employment-agreements.feature) | 6 scenarios. | draft |
 | [Employment eligibility verification](employment-eligibility-verification.feature) | 4 scenarios. | draft |
 | [Engagement measurement](engagement-measurement.feature) | 6 scenarios. | draft |
-| [Enterprise risk register](enterprise-risk-register.feature) | 10 scenarios. | draft |
+| [Enterprise risk register](enterprise-risk-register.feature) | 11 scenarios. | draft |
 | [Equipment disposal](equipment-disposal.feature) | 6 scenarios. | draft |
 | [Escalated chargeback takeover](escalated-chargeback-takeover.feature) | 6 scenarios. | draft |
 | [Escalated deadlock resolution](escalated-deadlock-resolution.feature) | 19 scenarios. | draft |
@@ -182,7 +182,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Claim pursuit](supplier-claim-pursuit.feature) | 6 scenarios. | draft |
 | [Supplier invoice processing](supplier-invoice-processing.feature) | 4 scenarios. | draft |
 | [Supplier payment](supplier-payment.feature) | 8 scenarios. | draft |
-| [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 14 scenarios. | draft |
+| [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 17 scenarios. | draft |
 | [Tax assessment handling](tax-assessment-handling.feature) | 6 scenarios. | draft |
 | [Tax planning](tax-planning.feature) | 5 scenarios. | draft |
 | [Tax return preparation](tax-return-preparation.feature) | 5 scenarios. | draft |
@@ -196,7 +196,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team spending decisions](team-spending-decisions.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 7 scenarios. | draft |
 | [Technical standards approval](technical-standards-approval.feature) | 8 scenarios. | draft |
-| [Technical Team placement](technical-team-placement.feature) | 10 scenarios. | draft |
+| [Technical Team placement](technical-team-placement.feature) | 12 scenarios. | draft |
 | [Term sheet negotiation](term-sheet-negotiation.feature) | 9 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 7 scenarios. | draft |
 | [Termination execution](termination-execution.feature) | 6 scenarios. | draft |

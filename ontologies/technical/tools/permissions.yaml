@@ -4026,6 +4026,36 @@ permissions:
   ai_agent: with_person
   description: See the available releases of pipeline tooling and the practice each carries out; drafts are not shown.
   described: true
+- id: tech:permission/placed-person-admission/record-admission
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/record-admission
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/placed-person-admission/record-decline
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/record-decline
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/placed-person-admission/read-admission-status
+  capability: tech:capability/placed-person-admission
+  kind: query
+  operations:
+  - tech:operation/placed-person-admission/read-admission-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/portability-pattern-capture/propose-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: command

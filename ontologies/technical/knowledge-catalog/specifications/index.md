@@ -33,7 +33,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Backup and recovery requirements proposal](backup-and-recovery-requirements-proposal.feature) | 6 scenarios. | draft |
 | [Billing service sourcing](billing-service-sourcing.feature) | 6 scenarios. | draft |
 | [Budget tracking](budget-tracking.feature) | 8 scenarios. | draft |
-| [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 10 scenarios. | draft |
+| [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 11 scenarios. | draft |
 | [Business decision traceability](business-decision-traceability.feature) | 9 scenarios. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.feature) | 4 scenarios. | draft |
 | [Capability assessment](capability-assessment.feature) | 9 scenarios. | draft |
@@ -64,7 +64,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Generator fault notification](generator-fault-notification.feature) | 7 scenarios. | draft |
 | [Generator validation for other languages](generator-validation-for-other-languages.feature) | 7 scenarios. | draft |
 | [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.feature) | 4 scenarios. | draft |
-| [Graduate intake](graduate-intake.feature) | 9 scenarios. | draft |
+| [Graduate intake](graduate-intake.feature) | 11 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Incident practice guidance](incident-practice-guidance.feature) | 7 scenarios. | draft |
 | [Innovation adoption reporting](innovation-adoption-register.feature) | 7 scenarios. | draft |
@@ -87,7 +87,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Model provider watch](model-provider-watch.feature) | 6 scenarios. | draft |
 | [Model reuse compatibility assessment](model-reuse-compatibility-assessment.feature) | 4 scenarios. | draft |
 | [Monitoring tooling provision](monitoring-tooling-provision.feature) | 5 scenarios. | draft |
-| [New-hire onboarding](new-hire-onboarding.feature) | 8 scenarios. | draft |
+| [New-hire onboarding](new-hire-onboarding.feature) | 9 scenarios. | draft |
 | [Non-production isolation](non-production-isolation.feature) | 6 scenarios. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
 | [Observability pattern design](observability-pattern-design.feature) | 6 scenarios. | draft |
@@ -104,6 +104,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Pipeline automation](pipeline-automation.feature) | 5 scenarios. | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.feature) | 9 scenarios. | draft |
 | [Pipeline tooling provision](pipeline-tooling-provision.feature) | 8 scenarios. | draft |
+| [Placed person admission](placed-person-admission.feature) | 7 scenarios. | draft |
 | [Portability pattern capture](portability-pattern-capture.feature) | 7 scenarios. | draft |
 | [Practical experimentation](practical-experimentation.feature) | 5 scenarios. | draft |
 | [Practitioner observation method](practitioner-observation-method.feature) | 5 scenarios. | draft |
@@ -134,7 +135,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Semantic model registration](semantic-model-registration.feature) | 6 scenarios. | draft |
 | [Shared model adoption support](shared-model-adoption-support.feature) | 5 scenarios. | draft |
 | [Shared model fault notification](shared-model-fault-notification.feature) | 7 scenarios. | draft |
-| [Shared vendor selection](shared-vendor-selection.feature) | 7 scenarios. | draft |
+| [Shared vendor selection](shared-vendor-selection.feature) | 9 scenarios. | draft |
 | [Standard billing integration](standard-billing-integration.feature) | 6 scenarios. | draft |
 | [Standards check definition](standards-check-definition.feature) | 4 scenarios. | draft |
 | [Standards exception advice](standards-exception-advice.feature) | 5 scenarios. | draft |

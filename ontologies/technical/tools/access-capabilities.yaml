@@ -2660,6 +2660,17 @@ access_capabilities:
   - pt:role/delivery-engineer
   - tech:role/innovation-generalizer
   - tech:role/innovation-disseminator
+- id: tech:access/placed-person-admission
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/placed-person-admission/record-admission
+  - tech:permission/placed-person-admission/record-decline
+  - tech:permission/placed-person-admission/read-admission-status
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
 - id: tech:access/plan-work-against-the-allocation
   label: Plan work against the allocation
   description: See which member has taken which responsibility, to plan and coordinate the team's work. No change to the allocation.

@@ -2375,6 +2375,6 @@ Carries out a retirement the Management Team has decided, so customers are notif
 
 ## Capabilities in no journey
 
-1 of this team's 176 capabilities are used by no journey of any team:
+1 of this team's 177 capabilities are used by no journey of any team:
 
 - **Vendor data recovery** (DevOps)

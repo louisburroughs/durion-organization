@@ -1844,7 +1844,7 @@ Admits a graduate or developing employee whom Talent acquisition places with the
 | --- | --- | --- | --- |
 | 1 | Notice of the placement | Technical Team placement (Management Team), New-hire intake (Management Team) | People and pay framework steward (Management Team), Membership coordinator |
 | 2 | Check of mentor capacity and staffing fit | Staffing needs planning, Mentor capacity monitoring | Membership coordinator, Talent pathway steward |
-| 3 | Admission to the team | Consensus decision-making | Membership coordinator, Consensus facilitator |
+| 3 | Admission to the team | Consensus decision-making, Placed person admission | Membership coordinator, Consensus facilitator |
 | 4 | Allocation of initial responsibilities | Responsibility allocation, Commitment matching | TMLU steward, Work coordinator |
 
 ### Agreeing a new member's first TMLU
@@ -2185,4 +2185,4 @@ Carries out the retention schedule and any legal hold on the decision and TMLU r
 
 ## Capabilities in no journey
 
-Every one of this team's 158 capabilities is used by at least one journey.
+Every one of this team's 159 capabilities is used by at least one journey.

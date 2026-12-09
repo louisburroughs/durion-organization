@@ -107,6 +107,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Pipeline automation](pipeline-automation.md) | Provides automation that runs in the delivery pipelines Product Teams operate (graph description). | draft |
 | [Pipeline ontology checks](pipeline-ontology-checks.md) | Packages the ontology measurements as checks that Product Teams run in their own pipelines. | draft |
 | [Pipeline tooling provision](pipeline-tooling-provision.md) | Providing pipeline tooling, templates and practices that Product Teams adopt and run in their own pipelines (graph description). | draft |
+| [Placed person admission](placed-person-admission.md) | Records the Technical Team's admission of a person whom Talent acquisition has placed with it, or its decline, after the team has decided by consensus. | draft |
 | [Portability pattern capture](portability-pattern-capture.md) | Recording the lessons of technology transfers as portability patterns that reference architectures can use (graph description). | draft |
 | [Practical experimentation](practical-experimentation.md) | Designing and running hands-on experiments that investigate a new technology, tool or method and record what was learned. | draft |
 | [Practitioner observation method](practitioner-observation-method.md) | Maintains the method for observing domain practitioners at work and turning observations into evidence for the domain model (graph description, meaning unchanged). | draft |

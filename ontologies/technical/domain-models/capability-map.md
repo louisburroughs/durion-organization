@@ -9,7 +9,7 @@ sources: [tech:model/domain-map]
 
 # Technical Team capability map
 
-A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 158 capabilities, of which 64 are proposals, with 260 links to other subdomains and domains (156 of them in other teams).
+A readable view of the **candidate capabilities** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 159 capabilities, of which 65 are proposals, with 263 links to other subdomains and domains (157 of them in other teams).
 
 The domain agents proposed these in December 2026 for breadth, not depth. **None is agreed.** A capability belongs to one subdomain and may span others, in this team or another.
 
@@ -25,7 +25,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 | AI-autonomous | 12 | 0 |
 | AI-led, human-approved | 67 | 0 |
 | AI-assisted | 51 | 0 |
-| Human-only | 5 | 0 |
+| Human-only | 6 | 0 |
 
 ## Experimentation & Innovation
 
@@ -313,6 +313,7 @@ The domain agents proposed these in December 2026 for breadth, not depth. **None
 
 | Capability | What it does | Basis | Mode | Spans | Roles |
 | --- | --- | --- | --- | --- | --- |
+| **Placed person admission** | Records the Technical Team's admission of a person placed with it by Talent acquisition, or its decline with a team-level reason and no comparison of people, and gives a decline to Technical team placement. | proposal | **Human-only** (also AI-assisted)<br>*Admission is a consensus decision the members must reach themselves; AI can help keep the record and prepare the hand-over but cannot consent or record an outcome on a member's behalf.* | **Talent acquisition, Management Team**: destination of a decline; source of the placement<br>**Graduate intake**<br>**New-hire onboarding** | **Membership coordinator**, Consensus facilitator, Talent pathway steward |
 | **Member selection** | Choosing who joins the Technical Team as one of its own members. | map | **Human-only**<br>*The team chooses whom it will work with by consensus; trust, fit and accountability for a selection decision rest with people.* | **Candidate screening support, Business Support Team**: preliminary candidate screening | **Membership coordinator**, Talent pathway steward, Consensus facilitator |
 | **Hiring within corporate procedures** | Hiring selected members in line with corporate personnel and budget procedures. | map | **AI-led, human-approved** (also deterministic)<br>*Procedure checks are largely rule-following paperwork AI can prepare; a role holder approves each hire before it proceeds.* | **Talent acquisition, Management Team**: the corporate hiring procedures<br>**Recruiting partner sourcing, Business Support Team**: sourcing of recruiting partners | **Membership coordinator** |
 | **Staffing needs planning** | Working out which skills and how many members the team needs, including enough experienced mentors. | proposal | **AI-assisted**<br>*AI can analyse workload and skill gaps, but judging needed skills and mentor capacity depends on members' knowledge of the team.* | **Talent Development (domain)**: statement of mentor and capability needs<br>**Talent acquisition, Management Team**: people strategy and workforce planning | **Membership coordinator**, Talent pathway steward, Work coordinator, Team budget steward |

@@ -65,7 +65,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Feature implementation](feature-implementation.feature) | 9 scenarios. | draft |
 | [Feedback collection and consolidation](feedback-collection-and-consolidation.feature) | 5 scenarios. | draft |
 | [Feedback loop closure](feedback-loop-closure.feature) | 7 scenarios. | draft |
-| [Financial risk reporting](financial-risk-reporting.feature) | 5 scenarios. | draft |
+| [Financial risk reporting](financial-risk-reporting.feature) | 7 scenarios. | draft |
 | [Glossary drafting](glossary-drafting.feature) | 5 scenarios. | draft |
 | [Help content currency](help-content-currency.feature) | 8 scenarios. | draft |
 | [Improvement outcome review](improvement-outcome-review.feature) | 6 scenarios. | draft |
@@ -166,6 +166,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team decision record](team-decision-record.feature) | 9 scenarios. | draft |
 | [Team process improvement](team-process-improvement.feature) | 6 scenarios. | draft |
 | [Team rebuild cooperation](team-rebuild-cooperation.feature) | 5 scenarios. | draft |
+| [Team risk reporting](team-risk-reporting.feature) | 8 scenarios. | draft |
 | [Team vendor exit planning](team-vendor-exit-planning.feature) | 8 scenarios. | draft |
 | [Team vendor management](team-vendor-management.feature) | 7 scenarios. | draft |
 | [Technical Team member selection](technical-team-member-selection.feature) | 5 scenarios. | draft |
