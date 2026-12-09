@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)
 ---
 
 # Pattern catalog curation: capability contract
@@ -59,6 +60,7 @@ Promises Architecture & Standards, and every team that reads the pattern catalog
 6. A portability pattern enters the catalog only once generalized beyond one team and used in at least one product ("A portability pattern not yet used in a product does not enter the catalog"; Experimentation & Innovation 10).
 7. Until the ontology measure is defined, a portability pattern is catalogued only marked "ontology check missing", and none is catalogued as preserving an ontology ("A portability pattern is catalogued marked ontology check missing"; Experimentation & Innovation 10).
 8. A packaged innovation reaches a standard proposal only through the pattern catalog, once proven in use ("A packaged innovation reaches a standard proposal only through the catalog"; Experimentation & Innovation 7).
+9. On notice from Reference architecture publication that a reference architecture is retired, this capability decides whether to revise or withdraw the matching pattern ("A retired reference architecture's pattern is revised or withdrawn on notice"; tech-049, 9 December 2026). Which role decides is parked (tech-095).
 
 Not promised, because nothing recorded supports it: that a pattern is catalogued as preserving an ontology (entry, open question 2); that the catalog reaches the Product Teams (entry, open question 4); that anything goes back to Technology portability & migration methods (entry, open question 7).
 
@@ -111,7 +113,7 @@ No edge to Model provider watch, Recommended component watch, Tooling needs gath
 2. What the ontology measure is (entry, open question 2); until then guarantee 7 applies.
 3. Other sources of proven patterns (entry, open question 3): the second input is open.
 4. Whether the catalog reaches the Product Teams (entry, open question 4).
-5. What starts a refresh, and whether a pattern can be retired from the catalog (entry, open question 5).
+5. What starts a refresh, and whether a pattern can be retired from the catalog for a reason other than the retirement of a reference architecture (entry, open question 5; the retirement case is decided, guarantee 9).
 6. Whether a portability pattern and a pattern have one meaning (entry, open question 6).
 7. Whether anything goes back to Technology portability & migration methods (entry, open question 7).
 8. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 and 5 on the draft context and domain maps, a draft cross-domain contract and a draft catalog rule.

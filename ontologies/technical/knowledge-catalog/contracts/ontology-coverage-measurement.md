@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9; Experimentation & Innovation 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
 ---
 
 # Ontology coverage measurement: capability contract
@@ -112,7 +113,7 @@ Edges to other capabilities of `tech:journey/migration-method-development` only.
 ## Open questions
 
 1. What the coverage definition holds (entry, open question 1): that coverage states both domain coverage and guide 6 completeness is decided (guarantee 7); precondition 2 still cannot be traced to a capability with a contract.
-2. What "without losing its ontology" is measured against: decided for a product's transfer (Experimentation & Innovation 9; guarantee 8); still open for a trial transfer or a pattern on a sample application (entry, open question 2).
+2. What "without losing its ontology" is measured against: decided for a product's transfer (Experimentation & Innovation 9; guarantee 8); decided 9 December 2026 for a trial transfer or a pattern on a sample application (`FINAL-SET.md` tech-053): it has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (entry, open question 2).
 3. The sources and limits of the AI comparison (entry, open question 3): the third input is open.
 4. Settled 7 December 2026: results are shared back only by the team's choice (Knowledge Engineering 9; guarantee 6).
 5. The migration journey's hand-overs with no context-map row (entry, open question 5).

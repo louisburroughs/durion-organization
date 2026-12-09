@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
 ---
 
 # Learning effectiveness review: capability contract
@@ -40,6 +41,7 @@ Promises a member in development, the Mentor and development planning that a mem
 | Why growth stalled | What confidential conversations with the member and the Mentor showed. Open: what may be recorded (entry, open question 5) | Capability assessor and Mentor (roles); the member | yes | when growth falls short; Open |
 | Approval of an adjustment | That the Mentor and the member agree or refuse the adjustment (Talent Development 8) | Mentor (role); the member (no role in a graph) | yes | to approve |
 | Whose progress is asked about | Which member a finding is read for | Whoever reads; held in Mentoring & skill growth | yes | when a finding is read |
+| Member feedback | What the Technical Team's own members say of the team's talent practices (bss-038); the capability collects it and Business Support provides no capability for it | The members of the Technical Team (no role in a graph) | yes | when feedback is collected for the review of talent practices |
 
 ## Outputs
 
@@ -49,6 +51,7 @@ Promises a member in development, the Mentor and development planning that a mem
 | The progress finding | Whether the member is showing the growth set out in the plan | Mentor (role); Onboarding & capability assessment (Development planning, for a revision of the plan); held in Mentoring & skill growth | yes |
 | A proposed adjustment, awaiting approval | A change to the learning approach for the member: the mentoring approach, the choice of experiments, the pairing, training, or a revision of the plan | Mentor (role) and the member | yes |
 | The approved adjustment | The change to the learning approach, as approved | Mentor (role); Mentoring & skill growth (Mentor matching for a new pairing); Onboarding & capability assessment (Development planning for a revision) | yes |
+| The collected member feedback | The members' feedback on the team's talent practices, collected (bss-038) | Used at stage 2 of `tech:journey/talent-practice-review`; Talent pathway steward (role) | yes |
 
 ## Preconditions
 

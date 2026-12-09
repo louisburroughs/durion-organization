@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/migration-method-development
   - tech:catalog/contract/technology-transfer-experiments
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4, 9 and 12; Experimentation & Innovation 4 and 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
   - guidelines/product-ontology/06-quality.md
 ---
 

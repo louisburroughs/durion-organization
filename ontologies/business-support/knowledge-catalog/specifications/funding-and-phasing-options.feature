@@ -6,7 +6,8 @@
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
 #          ontologies/business-support/knowledge-graph/graph.yaml (candidate capability and roles),
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
-#          mgmt:catalog/contract/capital-allocation (guarantee 5), mgmt:catalog/contract/funding-envelope-accounting (guarantee 5)
+#          mgmt:catalog/contract/capital-allocation (guarantee 5), mgmt:catalog/contract/funding-envelope-accounting (guarantee 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
 # rules: bss:catalog/policy/alternatives-when-a-plan-does-not-fit, bss:catalog/policy/financial-advice-is-advisory,
 #        pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.

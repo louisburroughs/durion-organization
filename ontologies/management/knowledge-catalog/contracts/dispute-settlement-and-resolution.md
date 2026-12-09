@@ -21,6 +21,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
 ---
 
 # Dispute settlement and resolution: capability contract
@@ -133,4 +134,4 @@ Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`
 6. Appeal of a judgment (entry, open question 6).
 7. Release of the legal hold (entry, open question 7). No operation asks for a release.
 8. Guarantee 5 has no scenario; guarantee 2 rests on a candidate mode.
-9. The hand-overs to Governance (above-limit decision, material matters) and to Customer success & accounts (service credit) have no context-map row and no error code yet (steward-survey knock-on notes).
+9. The hand-overs to Governance (above-limit decision, material matters) and to Customer success & accounts (service credit) now have the operations `hand-over-above-limit-settlement` and `request-service-credit-decision` and the codes `mgmt.not-ready.settlement-awaits-ceo-decision` and `mgmt.not-ready.service-credit-not-decided` (open register, mgmt-041). The limits and the line for a material matter remain policy content (mgmt-102).

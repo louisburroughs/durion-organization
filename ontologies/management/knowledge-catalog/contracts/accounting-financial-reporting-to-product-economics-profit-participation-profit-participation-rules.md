@@ -89,7 +89,7 @@ A team's dispute goes first to Product economics & profit participation, then to
 | --- | --- | --- |
 | The rules are asked for and none is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | Business Support calculates nothing and waits |
 | A case arises that no rule covers | `mgmt.undecided.profit-share-apportionment-in-year-of-move` | Business Support stops on that case and the open question is raised. The year of a move is no longer such a case once Accounting & financial reporting publishes the time-split rule (Human Resources 14); until it is published, the code still applies to it |
-| Calculated figures are to be issued before Accounting & financial reporting has confirmed them against the books | Code to be added (see the knock-on notes for this domain) | Business Support holds the figures until they are confirmed |
+| Calculated figures are to be issued before Accounting & financial reporting has confirmed them against the books | `mgmt.not-ready.calculated-allocation-not-confirmed` (*new*, open register item mgmt-077) | Business Support holds the figures until they are confirmed |
 | A rule turns on a definition that is not set (distributable profit, losses, reserves) | `mgmt.undecided.profit-definitions-not-set` | Business Support stops on that case and the open question is raised |
 
 ## Links

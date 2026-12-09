@@ -46,6 +46,7 @@ operations:
     guarantees: [5, 7]
     errors:
       - "mgmt.not-ready.improvement-to-show-not-in-use"
+      - "mgmt.not-permitted.confidential-content-in-shared-improvement"
       - "mgmt.undecided.shared-improvement-shows-member-work"
     permission: "mgmt:permission/cross-team-improvement-sharing/propose-improvement-to-show"
     callers:
@@ -92,6 +93,7 @@ operations:
     errors:
       - "mgmt.not-ready.improvement-to-show-not-in-use"
       - "mgmt.declined.shared-improvement-binds-no-other-team"
+      - "mgmt.not-permitted.confidential-content-in-shared-improvement"
       - "mgmt.declined.consensus-not-reached"
     permission: "mgmt:permission/cross-team-improvement-sharing/hand-over-improvement-to-walk"
     callers:

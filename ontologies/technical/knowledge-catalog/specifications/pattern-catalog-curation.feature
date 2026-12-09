@@ -12,7 +12,8 @@
 #          tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1)
 # Decided in the steward survey (ontologies/technical/domain-models/decisions-steward-survey.md):
-# Experimentation & Innovation 7 and 10.
+# Experimentation & Innovation 7 and 10; and in ontologies/management/domain-models/reviews/open-register/FINAL-SET.md
+# (tech-049).
 # Not covered, because undecided: what counts as proven in use for a pattern that is not a portability
 # pattern; what the ontology measure is; whether a pattern can be catalogued as preserving an ontology; other sources of proven
 # patterns; whether the catalog reaches the Product Teams; when a pattern is refreshed. See Open
@@ -60,6 +61,11 @@ Feature: Pattern catalog curation
     When it has not been catalogued as proven in use
     Then it is not taken forward as a proposed standard
     And once catalogued it may be taken forward through Technical standards
+
+  Scenario: A retired reference architecture's pattern is revised or withdrawn on notice
+    Given Reference architecture publication has given notice that a reference architecture is retired
+    When Pattern catalog curation considers the matching pattern
+    Then it decides to revise or withdraw the pattern
 
   Scenario: A catalogued pattern binds no team and is not a standard
     Given a pattern is in the pattern catalog

@@ -26,6 +26,8 @@ sources:
 
 Checks whether mentoring, experiments and training are producing the skill growth set out in members' development plans, and adjusts the approach where they are not.
 
+Widened (bss-038, open register): it also collects the Technical Team's own member feedback on its talent practices, used at stage 2 of `tech:journey/talent-practice-review`. Business Support adds no capability for it. No new capability is added.
+
 The capability is a proposal in the graph (`basis: proposal`). The Technical domain map names mentoring and learning in Mentoring & skill growth and the safeguard that the Technical Team is "neither a second-class team nor a permanent holding area"; it does not name a review of learning.
 
 ## Where it sits
@@ -90,7 +92,7 @@ Not settled; each is an open question:
 - `tech:journey/mentoring-and-skill-growth`, stage 4, "Check of progress against the plan".
 - `tech:journey/external-training-and-certification`, stage 1, "Identification of the uncovered skill".
 - `tech:journey/advancement-and-transfer-reporting`, stage 4, "Feedback into the team's talent practices".
-- `tech:journey/talent-practice-review`, stage 1, "Review of learning effectiveness".
+- `tech:journey/talent-practice-review`, stage 1, "Review of learning effectiveness"; and stage 2, where the member feedback it collects is used (bss-038; the stage use is a graph change listed in the notes).
 - `tech:journey/departure-during-development`, stage 3, "Learning from the departure".
 
 Only the first has been taken through phases 5 to 8; the review across members (the other journeys) is not specified.

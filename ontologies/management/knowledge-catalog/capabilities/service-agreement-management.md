@@ -15,6 +15,9 @@ sources:
   - bss:catalog/contract/service-level-definition
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
 ---

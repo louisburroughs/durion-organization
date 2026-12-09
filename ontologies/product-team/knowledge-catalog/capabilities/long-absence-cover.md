@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079)
 ---
 
 # Long-absence cover

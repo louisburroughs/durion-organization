@@ -24,6 +24,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Incident practice guidance: capability contract
@@ -37,7 +39,8 @@ Promises every Product Team that an incident handling or post-incident review pr
 | A drafted incident practice | An incident handling or post-incident review practice, drafted or summarised with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
 | Detection and diagnostic tooling view | What tooling the practice relies on to detect and diagnose | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role) | no | Open: whether it is needed before a practice is accepted (open question 7) |
 | The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
-| A lesson from a team's post-incident review | What an incident showed about shared practice or tooling | SRE, Product Teams, directly as an input to this capability; not through Product Team innovation intake (decision, Delivery Practices & Tooling 3; `pt:catalog/contract/post-incident-review`, Outputs). The context-map row for the message is still to be added | Open | when a team shares a lesson; sharing stays the team's choice |
+| A lesson from a team's post-incident review | What an incident showed about shared practice or tooling | SRE, Product Teams, directly as an input to this capability; not through Product Team innovation intake (decision, Delivery Practices & Tooling 3; `pt:catalog/contract/post-incident-review`, Outputs). The message travels on the existing row "reliability and observability practices & tooling", made two-way (open register, tech-074) | Open | when a team shares a lesson; sharing stays the team's choice |
+| The security-event format | The format in which a security event is reported, a published constraint from Business Support (its content is owned by Security policy & risk and Security operations & incident response) (open register, tech-076) | Security operations & incident response (Business Support), on the row from Reliability & observability practices | no | always, when a practice names where a security cause passes on |
 | That the offered practices are asked for | A Product Team looks for the practices on offer | SRE, Product Teams | no | when a team asks |
 
 ## Outputs
@@ -45,7 +48,7 @@ Promises every Product Team that an incident handling or post-incident review pr
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted practice, awaiting acceptance | The draft | Reliability practice engineer | no |
-| An offered incident practice | A practice for handling incidents or reviewing them without blame, which a Product Team may use in its own product | Product Teams' SRE and DevOps, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); read in On-call and operating procedures (`pt:catalog/contract/on-call-and-operating-procedures`, Inputs, "Incident and reliability practices") and available to Incident response | no |
+| An offered incident practice | A practice for handling incidents or reviewing them without blame, which a Product Team may use in its own product | Product Teams' SRE, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1; DevOps reads it through SRE, open register tech-074); read in On-call and operating procedures (`pt:catalog/contract/on-call-and-operating-procedures`, Inputs, "Incident and reliability practices") and available to Incident response | no |
 | A lesson that concerns a reliability practice or runbooks | The lesson, passed on within the subdomain | Reliability practice guidance (`tech:capability/reliability-practice-guidance`), which holds the runbook practice (decisions, Delivery Practices & Tooling 2 and 3) | Open |
 | A pointer to the runbook practice | Where the runbook practice is offered | Product Teams, with the offered incident practices (decision, Delivery Practices & Tooling 2) | no |
 | That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
@@ -60,7 +63,7 @@ Promises every Product Team that an incident handling or post-incident review pr
 
 1. A practice is offered only once the Reliability practice engineer has accepted it (scenario "An incident practice is offered only once the Reliability practice engineer has accepted it").
 2. A drafted practice that is not accepted, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not accepted, or is declined, is offered to no team").
-3. An accepted practice is offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE and DevOps (decision, Delivery Practices & Tooling 1).
+3. An accepted practice is offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE (decision, Delivery Practices & Tooling 1; DevOps reads it through SRE, open register tech-074).
 4. Provided, not run: the Technical Team handles, commands and reviews no incident in a product and decides nothing in one (scenario "A Product Team handles its own incident with the practices it chooses"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Product Team context map, section 4).
 5. An offered practice binds no team: a team uses it by its own choice, and only a standard approved in Standards binds (scenario "An offered practice binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
 6. An offered practice does not change the joint handling of a security incident with Security operations & incident response (scenario "An offered practice does not change how security incidents are handled"; `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`, point 1).
