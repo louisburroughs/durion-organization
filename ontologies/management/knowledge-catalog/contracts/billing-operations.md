@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 ---
 
 # Billing operations: capability contract
@@ -116,7 +117,7 @@ Edges to other capabilities of the journey *Self-service sign-up to an active su
 
 1. What billing does when a self-service order and payment method are taken, and whether activation waits for the first collected fee (entry, open questions 1 and 2). Activation itself is the Product Team's Pricing & subscriptions, and billing runs in-house on a bought service (Finance & Investor Relations 5). The edge to order handling is `requires` one way; if activation waits on a collected payment the two depend on each other and the order must be decided.
 2. Whether billing waits for the trade screening result (entry, open question 3): no precondition is claimed.
-3. *Settled* (Go-to-Market 5): the team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over; Revenue collection & billing operations configures them in the billing service as a service, without re-checking the price (entry, open question 4). Go-to-Market 4 also settles that a self-service first fee by card or prepayment runs with no person present, so invoicing and collection of it are unattended.
+3. *Settled* (Go-to-Market 5): the team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over; Revenue collection & billing operations configures them in the billing service as a service, without re-checking the price (entry, open question 4). Go-to-Market 4 also settles that a self-service first fee by card or prepayment runs with no person present, so invoicing and collection of it are unattended. Conflict 15 (confirmed 9 December 2026) confirms this and names Shared Operations 15: a person confirms any irreversible or outward effect beyond a customer-started first fee within the approved offering; a cap on unattended amounts is optional, no figure given.
 4. When fees fall due and what an invoice contains (entry, open question 5).
 5. Whether the team may read the billing record of its customers (entry, open question 6): the readiness and record queries are open to the team's roles only as a question.
 6. Where payment details are held and which security and privacy policy binds billing data (entry, Personal data).

@@ -5,7 +5,8 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: off-boarding; customer
 #          credit; service credits and refunds), ontologies/product-team/knowledge-graph/graph.yaml
 #          (description and mode reason), ontologies/product-team/domain-models/context-map.md (billing data),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2, 3, 4, 14, 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2, 3, 4, 14, 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
 # Not covered, because undecided: a change the plan's rules do not cover; a self-service customer's
 # acceptance of standard terms. See Open questions in capabilities/subscription-order-handling.md.
@@ -53,6 +54,7 @@ Feature: Subscription order handling
     And it has given a card on file or chosen prepayment
     When the order is taken and activated
     Then no person from Durion needs to be present
+    And a person confirms any irreversible or outward effect beyond the approved offering
 
   Scenario: A change to a subscription follows the plan's rules
     Given a customer has an active subscription

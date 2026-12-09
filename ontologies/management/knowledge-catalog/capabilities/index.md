@@ -104,7 +104,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Investor feedback intake](investor-feedback-intake.md) | Takes investor expectations and feedback into the strategy without letting them bypass the disclosure policy. | draft |
 | [Investor pitching](investor-pitching.md) | Prepares and presents the case for investment to prospective investors, sized to the funding needs in the capital plan. | draft |
 | [Investor reporting](investor-reporting.md) | Reports to investors and shareholders on use of capital, portfolio progress and financial statements under the disclosure policy. | draft |
-| [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Holds Durion's intellectual property, keeps the IP register, and approves the IP assignments and registrations Business Support prepares (Strategy & Governance 13). | draft |
+| [IP ownership and assignment approval](ip-ownership-and-assignment-approval.md) | Owns Durion's intellectual property and approves the IP assignments and registrations Business Support prepares (Strategy & Governance 13). | draft |
 | [Joiner and leaver setup](joiner-and-leaver-setup.md) | Equipping new people with devices and software when they join, and recovering devices and closing accounts when they leave. | draft |
 | [Key-person dependency management](key-person-dependency-management.md) | Identifying where the Management Team's own work depends on a single member's knowledge, access or relationships, and reducing that dependency beyond the cover a named deputy gives. | draft |
 | [Lawsuit and claim intake](lawsuit-and-claim-intake.md) | Receives lawsuits, claims and legal demands made against the corporation, and the claims the corporation has against others, records them, requests a legal hold directly from Records management & retention and starts their handling. | draft |
@@ -191,12 +191,12 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Tax planning](tax-planning.md) | Plans the corporation's tax position ahead of filing, including keeping track of which jurisdictions its people, customers and revenue create tax obligations and registrations in. | draft |
 | [Tax return preparation](tax-return-preparation.md) | Prepares and files the corporation's tax returns from the books. | draft |
 | [Team and consolidated bookkeeping](team-and-consolidated-bookkeeping.md) | Keeps the books for each team and for the corporation as a whole, recording revenue, payments and payroll costs. | draft |
-| [Team decision recording](team-decision-recording.md) | Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them. | draft |
+| [Team decision recording](team-decision-recording.md) | Keeping the Management Team's decision record: the store of its decisions and the reasoning behind them, so members and later work can rely on them. | draft |
 | [Team failure determination](team-failure-determination.md) | Determines, from product results and risk signals, whether a Product Team is failing. | draft |
 | [Team hiring within procedures](team-hiring-within-procedures.md) | Hiring the Management Team's selected members within corporate personnel and budget procedures. | draft |
 | [Team process improvement](team-process-improvement.md) | Measuring and improving the Management Team's own working processes (graph description). | draft |
 | [Team purchase payment](team-purchase-payment.md) | Pays suppliers for the purchases Product Teams have made within their limits. | draft |
-| [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget, in one spend report that goes to the team and to Business Support's Financial Advisory (decided 7 December 2026, Finance & Investor Relations 1). | draft |
+| [Team spend reporting](team-spend-reporting.md) | Reports expense, card and supplier spend back to each team against its budget, in one spend report that goes to the team, which shares it with Financial Advisory when it requests advice (decided 7 December 2026, Finance & Investor... | draft |
 | [Team spending decisions](team-spending-decisions.md) | Deciding what the Management Team spends its own operating budget on, as distinct from corporate retained funds, which belong to Capital planning. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Management Team's own work. | draft |
 | [Technical standards approval](technical-standards-approval.md) | Reviews and approves the technical standards the Technical Team proposes, and the retirement of a standard it proposes, so that only approved standards bind teams. | draft |

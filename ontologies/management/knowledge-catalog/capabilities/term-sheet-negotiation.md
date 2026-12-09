@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
 ---
 
 # Term sheet negotiation
@@ -95,7 +96,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. **Who may agree and sign a term sheet for the company: partly settled.** A signatory on Governance's list signs (Finance & Investor Relations 2), but nothing records who is on the list for financing documents, and no context-map row carries signing authority to New investor relations. The contract stops on `mgmt.undecided.signing-authority-not-defined`.
-2. **Legal support of the financing documents: settled.** Outside legal counsel supports them (Finance & Investor Relations 2). The journey's stage 5 still names Business Support's Contract counsel; by which route counsel is instructed is not recorded.
+2. **Legal support of the financing documents: settled.** Outside legal counsel supports them (Finance & Investor Relations 2). The journey's stage 5 still names Business Support's Contract counsel; the route is settled by conflict 26 (confirmed 9 December 2026): counsel is engaged through Corporate purchasing (Procurement), instructed by Finance & Investor Relations (which subdomain stays open), with checks in proportion and urgent engagements not gated; `bss-legal` supports the terms. The stage's `contract-counsel` use stays until the graph is changed.
 3. **Approval of the terms: settled.** Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). Whether the decision to raise (journey stage 2) is approved the same way is for Strategy & Governance to confirm; what follows a board refusal is not recorded.
 4. What happens when the terms on offer do not fit the capital plan: whether the plan is changed, the terms refused, or the matter taken elsewhere.
 5. Whether a term sheet may be agreed with several prospective investors in one raise, and how they relate.

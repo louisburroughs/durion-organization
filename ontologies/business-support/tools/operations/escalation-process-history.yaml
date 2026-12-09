@@ -30,7 +30,8 @@ operations:
     when_not_to_use: >-
       Do not use it when no issue has been escalated. It returns nothing that was said, no
       outcome and no view on the people. It does not say that conflict coaching was not
-      the applicable step (steward survey, Coaching & Advice 2).
+      the applicable step; that fact is the suitability check's, carried by issue-steps-already-taken
+      (OUTCOME.md, conflict 3).
     inputs:
       - fact: "That an issue has been escalated"
         from: "mgmt:subdomain/governance"
@@ -94,11 +95,16 @@ operations:
         personal_data: true
         required: conditional
         note: "When held."
+      - fact: "That a conflict coaching suitability check was made"
+        from: "bss:subdomain/mediation-conflict-resolution"
+        personal_data: true
+        required: conditional
+        note: "Team, date and result only; no person, content or reasons (OUTCOME.md, conflict 3)."
       - fact: "That direct discussion or renegotiation took place"
         from: "open"
         personal_data: true
         required: open
-        note: "No source says how Business Support comes to know a team's own steps (contract open question 1)."
+        note: "No source says how Business Support comes to know a team's own steps (contract open question 1). Business Support does not verify direct discussion, and no escalation waits for it (OUTCOME.md, conflict 4)."
     outputs:
       - fact: "The steps already taken"
         to: "mgmt:subdomain/governance"
@@ -169,7 +175,7 @@ events:
 
 open_questions:
   - "The factual log and the fixed form the mode rests on are not defined, and no source says how Business Support learns of a team's own steps or ties an engagement to an issue (contract open question 1)."
-  - "Whether the history may say how a step ended, or that conflict coaching was not the applicable step, is not decided; no operation carries either (contract open questions 2 and 3)."
+  - "The history never says how a step ended (contract open question 2). It shows the fact of a suitability check, with team, date and result and no person or content (contract open question 3; OUTCOME.md, conflict 3)."
   - "The Management Team's own deadlock and the Business Support Team's own escalated issue have no operation of their own (contract open question 5)."
   - "Which Management role asks is not agreed; the caller named is the role the journey stage names (contract open question 6)."
   - "The Management Team's question has no context-map row of its own, so it is an input fact and no event is consumed."

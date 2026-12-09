@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 ---
 
 # Mandatory cross-team change coordination
@@ -28,7 +29,9 @@ Declares a change that every Product Team must make by a fixed date as mandatory
 
 Shared services management subdomain, Shared Operations domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Recorded decision: Shared services management declares the change mandatory and tracks it to the date; the Technical Team supplies the method and tooling, and each Product Team does the work in its own product (Management domain map, Decisions from review).
 
-The declaration is taken by Management Team consensus, and only on a recorded decision: an approved standard that forces the change, or a decision to exit a vendor. The declaration triggers the Technical Team's method (decisions-steward-survey.md, Shared Operations 4; needs agreement from `tech-experimentation-innovation`). A decision to exit a vendor every product depends on is itself taken by Management Team consensus, after Enterprise risk has checked the continuity plan (Shared Operations 5).
+A change has one of three recorded bases: an approved standard, a decision to exit a vendor, or a published legal obligation (conflict 13). Compliance declares a change that comes from a legal obligation; Shared services management publishes every declared change to the Product Teams, tracks progress to the date and takes later-date requests (conflict 13, B). Shared services management declares a change whose basis is an approved standard or a vendor exit.
+
+For those two bases the declaration is taken by Management Team consensus, and only on a recorded decision: an approved standard that forces the change, or a decision to exit a vendor. The declaration triggers the Technical Team's method (decisions-steward-survey.md, Shared Operations 4; needs agreement from `tech-experimentation-innovation`). A decision to exit a vendor every product depends on is itself taken by Management Team consensus, after Enterprise risk has checked the continuity plan (Shared Operations 5).
 
 What sits elsewhere, by the graph edges of the capability and the same decisions:
 
@@ -64,7 +67,8 @@ Settled by a recorded decision:
 - The method and the tooling are not made here. They come from the Technical Team's Technology portability & migration methods and CI/CD practices & pipeline tooling (same).
 - Tracking is not an approval. Interfaces to Product Teams are services or published constraints, never routine approval gates (context-map design rules, `CLAUDE.md`); progress a team reports is recorded, not approved or declined.
 - A change prepared with AI help binds no team until the Management Team has declared it mandatory by consensus (Shared Operations 4).
-- No change is declared without a recorded decision behind it: an approved standard that forces it, or a decision to exit a vendor (Shared Operations 4). A shared vendor's change that is not an exit is not a basis on its own.
+- No change is declared without a recorded basis behind it: an approved standard that forces it, a decision to exit a vendor (Shared Operations 4), or a published legal obligation, which Compliance declares (conflict 13).
+- A team asks for a later date: Shared services management takes the request (conflict 13). How it is decided is not recorded (open question 7). A shared vendor's change that is not an exit is not a basis on its own.
 - The vendor's exit has not been decided: nothing is declared on an exit plan alone; the exit is decided by Management Team consensus after Enterprise risk checks the continuity plan (Shared Operations 5).
 - A team cannot meet a change forced by an approved standard by the date: it asks Standards for an exception, the risk is entered in the enterprise risk register, and the standard applies meanwhile (Shared Operations 3).
 - How a team shows the change done: the Technical Team's tooling is optional; its check result is accepted evidence, or the team declares the change with its own proof, and either reaches Shared services management (Technical decisions, Delivery Practices & Tooling 6).

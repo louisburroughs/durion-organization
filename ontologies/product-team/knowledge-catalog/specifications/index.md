@@ -19,7 +19,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Automated testing](automated-testing.feature) | 9 scenarios. | draft |
 | [Backup and restore operation](backup-and-restore-operation.feature) | 4 scenarios. | draft |
 | [Billing integration operation](billing-integration-operation.feature) | 5 scenarios. | draft |
-| [Billing service configuration (Product Team)](billing-service-configuration.feature) | 6 scenarios. | draft |
+| [Billing service configuration (Product Team)](billing-service-configuration.feature) | 8 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 13 scenarios. | draft |
 | [Bounded context mapping](bounded-context-mapping.feature) | 5 scenarios. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.feature) | 7 scenarios. | draft |
@@ -132,7 +132,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [R&D fund allocation](r-d-fund-allocation.feature) | 7 scenarios. | draft |
 | [RAG source curation](rag-source-curation.feature) | 5 scenarios. | draft |
 | [Recovery exercising](recovery-exercising.feature) | 6 scenarios. | draft |
-| [Release deployment](release-deployment.feature) | 6 scenarios. | draft |
+| [Release deployment](release-deployment.feature) | 10 scenarios. | draft |
 | [Release planning and rollback](release-planning-and-rollback.feature) | 8 scenarios. | draft |
 | [Reliability monitoring](reliability-monitoring.feature) | 9 scenarios. | draft |
 | [Renewal management](renewal-management.feature) | 5 scenarios. | draft |
@@ -173,7 +173,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.feature) | 6 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 8 scenarios. | draft |
 | [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |
-| [Usability testing](usability-testing.feature) | 8 scenarios. | draft |
+| [Usability testing](usability-testing.feature) | 10 scenarios. | draft |
 | [Usage analysis](usage-analysis.feature) | 6 scenarios. | draft |
 | [User experience design](user-experience-design.feature) | 7 scenarios. | draft |
 | [User guide and help content authoring](user-guide-and-help-content-authoring.feature) | 8 scenarios. | draft |

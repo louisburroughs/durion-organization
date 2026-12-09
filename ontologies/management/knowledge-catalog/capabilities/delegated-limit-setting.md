@@ -14,6 +14,7 @@ sources:
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Delegated limit setting
@@ -55,7 +56,7 @@ Settled by a recorded decision:
 - Only three delegated limits exist: outside buying, delegated contract signature and team pricing (Strategy & Governance 5). A separate limit for service credits and refunds, or a "spending" limit, is asked for: none is set. Credits and refunds fall under the team pricing limit (Management domain map, Decisions from review, "Is there a separate delegated limit for service credits and refunds?").
 - The limits are decided by the Management Team's consensus; they are not in the board's reserved set (Strategy & Governance 1).
 - The limits reach teams only through Business Support's service catalog; Governance's record governs (Strategy & Governance 5).
-- One limit-check rule is set here and applied by each team's own routing (Strategy & Governance 5); the check is not done here.
+- One limit-check rule is set here and applied by each team's own routing (Strategy & Governance 5); the check is not done here. It is made once, in Business Support's Signature routing, which Product Team contract and outside-service capabilities `require` and do not duplicate; the signer within the limit is a Contract support role on Governance's list (conflict 10).
 
 Not settled; each is an open question:
 

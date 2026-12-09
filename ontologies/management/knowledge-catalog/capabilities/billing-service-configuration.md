@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 ---
 
 # Billing service configuration
@@ -59,6 +60,7 @@ Settled by a map, a decision or a catalog entry:
 - The contract and the relationship with the billing provider are not held here; they sit in Procurement (Decisions from review, shared vendor).
 - Prices and plans are the Product Team's to set within the pricing limit: configuration does not weigh, approve or refuse a team's agreed prices (Product Team domain map, Pricing & subscriptions; an interface to a Product Team is never a routine approval gate).
 - Sales tax is handled by the billing provider (domain map, Tax & statutory filings).
+- Configuration changes stay approved by a role holder (mode above). Collecting a customer-started first fee within the approved offering runs unattended in billing operations once configured; Shared Operations 15 is named here: a person confirms any irreversible or outward effect beyond that (conflict 15). A cap on unattended charge amounts is optional and has no figure.
 
 Not settled; each is an open question:
 

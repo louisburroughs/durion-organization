@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Signing authority register
@@ -54,6 +55,7 @@ Settled by a recorded decision:
 
 - A change to the signatories or to the bank mandate is in the board's reserved set: the board approves it (Strategy & Governance 1).
 - A person with authority leaves: the authority is removed at once, on the signal, without waiting for an approval (Strategy & Governance 8).
+- Who signs within the delegated signature limit: decided on 9 December 2026 (conflict 10, answered by The Board): a Contract support role (Business Support) named on Governance's list of delegated signatories. Business Support's Signature routing makes the one limit check and routes; it never approves. Nobody signs above the limit: that goes to Governance. Sales receives the signed result and does not sign under this rule. Governance's list names the role; whether a signing capability exists for it is Governance's call and none is added here.
 
 Not settled; each is an open question:
 
@@ -86,7 +88,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who is on the list, for which kinds of matter and up to what amount. Nothing is recorded; the delegated signature limits are not yet defined; and whether Business Support's delegated contract signatories are on this list or on one of their own is not stated.
+1. Who is on the list, for which kinds of matter and up to what amount. Nothing is recorded and the delegated signature limits are not yet defined. Settled on 9 December 2026 (conflict 10): the within-limit signer is a Contract support role on Governance's list of delegated signatories, so Business Support's delegated contract signatories are on Governance's list, not one of their own. Which role is not named and the list holds no content yet.
 2. The rule by which "the register updates by rule from role and membership changes" (graph): which roles carry authority, and from which facts the register follows them, is not recorded.
 3. Settled on 7 December 2026 (Strategy & Governance 1): the board approves a change to the signatories or the bank mandate. The graph's candidate role edge still gives the CEO the approval; the CEO's part is at most preparing the change for the board.
 4. Settled on 7 December 2026 (Strategy & Governance 8): removed at once on the signal. The signal still has no context-map row (open question 5).

@@ -57,6 +57,7 @@ Settled by a map, a decision or a catalog entry:
 - There is no customer credit: a fee is paid by card on file or by prepayment, and non-payment stops service (same policy, point 4). The stop itself is another capability.
 - Billing sets no price, changes no plan or agreed term and refuses no order (Product Team's cross-domain contract for billing data, Permitted interactions).
 - Sales tax on a billed fee is handled by the billing provider (same policy, point 5).
+- A first fee the paying customer starts, within the approved offering, by card on file or prepayment, is collected with no person present (Go-to-Market 4 and 5, confirmed by conflict 15). Shared Operations 15 (AI acts with a person where an effect is irreversible or outward) is named here: a person confirms any irreversible or outward effect beyond that first fee, such as a discretionary credit, a refund outside the rule or a write-off. Those sit in other capabilities (refund and credit issuance, supplier payment). A cap on the amount of an unattended charge is optional and has no figure.
 
 Not settled; each is an open question:
 

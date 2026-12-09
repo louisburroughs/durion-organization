@@ -204,4 +204,4 @@ operations:
 open_questions:
   - "No event is defined: the term sheet is agreed with an external party, and no cross-domain contract carries anything to or from this capability."
   - "No operation checks signing authority here: that check belongs to the signing authority register in Governance, and no context-map row carries it to New investor relations."
-  - "Outside legal counsel, not Business Support's Contract counsel, supports the financing documents (Finance & Investor Relations 2); the journey stage still names Contract counsel."
+  - "Outside legal counsel, not Business Support's Contract counsel, supports the financing documents (Finance & Investor Relations 2); the journey stage still names Contract counsel. Counsel is engaged through Corporate purchasing and instructed by Finance & Investor Relations; which subdomain instructs stays open (conflict 26)."

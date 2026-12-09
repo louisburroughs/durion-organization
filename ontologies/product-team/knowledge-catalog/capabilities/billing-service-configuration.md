@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 ---
 
 # Billing service configuration (Product Team)
@@ -55,6 +56,7 @@ Settled by a recorded rule, a decision, or resting on the candidate mode:
 - A proposed hand-over goes nowhere until the Pricing steward approves it; a declined proposal is not sent (mode; candidate).
 - The team does not configure the billing service itself; Revenue collection & billing operations configures what is handed over and does not re-check the price (steward survey, Go-to-Market 5). A re-check of the price would be an approval gate, which the context-map rules exclude.
 - A changed price or plan does not reach existing customers at once: they keep their terms until renewal, and Customer success & accounts moves them then (steward survey, Go-to-Market 14).
+- The approved offering is what is handed over and configured: the price, the plan and the self-service first fee. A first fee the paying customer starts, within that offering, runs unattended; a person confirms any irreversible or outward effect beyond it, such as a refund, a write-off or a charge outside the plan. This is the rule of Management decision SO 15 (conflict 15). A cap on amounts is optional and none is chosen.
 
 Not settled; each is an open question:
 
@@ -89,4 +91,5 @@ Not settled; each is an open question:
 4. What is done when a configuration is found wrong after customers were billed: credits and refunds are decided in Customer success & accounts and issued by central billing; nothing links a configuration error to them.
 5. When the secondary mode (deterministic) applies, that is, which hand-overs need no approval.
 6. What law applies to how a price is charged and shown, and to sales tax on a plan (US states, which are not listed; then Canada). Not in the RAG; no rule is stated.
-7. No context-map row carries the hand-over from Pricing & subscriptions to Revenue collection & billing operations; the only row between them is "billing data".
+7. Whether a card charge with no person present is an "outward" effect is for `mgmt-finance-investor-relations`, not decided here. No cap on amounts is set (conflict 15: optional, no figure).
+8. No context-map row carries the hand-over from Pricing & subscriptions to Revenue collection & billing operations; the only row between them is "billing data".

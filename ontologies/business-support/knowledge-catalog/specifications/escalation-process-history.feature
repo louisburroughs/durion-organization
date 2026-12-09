@@ -8,6 +8,8 @@
 # learns of a team's own steps (direct discussion, renegotiation), how an engagement is tied to
 # an issue, what the Management Team does with the history, or the Management Team's own
 # deadlock: all are open questions in the capability entry.
+# The fact of a suitability check follows OUTCOME.md (conflict 3, answer A), and the steps
+# required follow conflict 4: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md.
 Feature: Escalation process history
   On escalation the Management Team learns from Business Support
   which earlier steps have been taken on the issue, never their content.
@@ -43,12 +45,27 @@ Feature: Escalation process history
     Then whether they settled is not told
     And only that conflict coaching is a step already taken is told
 
-  Scenario: A notice that conflict coaching was not the applicable step is not shown
+  Scenario: The fact of a suitability check is shown, with no person or content
     Given a team has escalated an issue to the Management Team
-    And conflict coaching was found not to be the applicable step for a matter
+    And Coaching & Advice holds the fact that a conflict coaching suitability check was made, with its team, date and result
+    And the result is that conflict coaching was not the applicable step
     When the Management Team asks which earlier steps have been taken
-    Then the notice is not shown
-    And only steps that took place are told
+    Then the fact of the check and its result are shown in the list of steps
+    And no person, no content and no reasons are shown
+
+  Scenario: Only consensus facilitation is reported as required
+    Given a team has escalated a matter and no facilitated discussion of it took place
+    When the Management Team asks which earlier steps have been taken
+    Then consensus facilitation is reported as the step required before escalation
+    And direct discussion is not reported as required
+    And Business Support does not verify direct discussion
+
+  Scenario: No escalation is blocked for want of direct discussion
+    Given a team has escalated a matter after a facilitated discussion
+    And nothing is held about direct discussion
+    When the Management Team asks which earlier steps have been taken
+    Then no step is reported as missing
+    And the escalation is neither refused nor delayed by Business Support
 
   Scenario: The process history is a list of steps and not a judgement
     Given a team has escalated an issue to the Management Team

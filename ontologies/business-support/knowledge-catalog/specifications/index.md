@@ -8,7 +8,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | --- | --- | --- |
 | [Access provisioning](access-provisioning.feature) | 6 scenarios. | draft |
 | [Access review](access-review.feature) | 4 scenarios. | draft |
-| [Access revocation](access-revocation.feature) | 12 scenarios. | draft |
+| [Access revocation](access-revocation.feature) | 14 scenarios. | draft |
 | [Analytics data-use guidance](analytics-data-use-guidance.feature) | 7 scenarios. | draft |
 | [Analytics method library](analytics-method-library.feature) | 7 scenarios. | draft |
 | [Analytics training delivery](analytics-training-delivery.feature) | 7 scenarios. | draft |
@@ -60,7 +60,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Kaizen and gemba walk organization](kaizen-and-gemba-walk-organization.feature) | 11 scenarios. | draft |
 | [Legal awareness training](legal-awareness-training.feature) | 6 scenarios. | draft |
 | [Legal constraint explanation](legal-constraint-explanation.feature) | 9 scenarios. | draft |
-| [Legal hold handling](legal-hold-handling.feature) | 10 scenarios. | draft |
+| [Legal hold handling](legal-hold-handling.feature) | 11 scenarios. | draft |
 | [Legal hold requests](legal-hold-requests.feature) | 7 scenarios. | draft |
 | [Legal obligation tracking](legal-obligation-tracking.feature) | 6 scenarios. | draft |
 | [Licence clearance recording](licence-clearance-recording.feature) | 6 scenarios. | draft |
@@ -69,7 +69,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Marketing method library](marketing-method-library.feature) | 10 scenarios. | draft |
 | [Marketing template provision](marketing-template-provision.feature) | 8 scenarios. | draft |
 | [Marketing training delivery](marketing-training-delivery.feature) | 8 scenarios. | draft |
-| [Conflict coaching suitability check](mediation-suitability-screening.feature) | 6 scenarios. | draft |
+| [Conflict coaching suitability check](mediation-suitability-screening.feature) | 7 scenarios. | draft |
 | [Member departure handover](member-departure-handover.feature) | 6 scenarios. | draft |
 | [Member selection](member-selection.feature) | 8 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
@@ -123,7 +123,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Service request intake](service-request-intake.feature) | 10 scenarios. | draft |
 | [Service satisfaction measurement](service-satisfaction-measurement.feature) | 5 scenarios. | draft |
 | [Service usage recording](service-usage-recording.feature) | 7 scenarios. | draft |
-| [Signature routing](signature-routing.feature) | 11 scenarios. | draft |
+| [Signature routing](signature-routing.feature) | 13 scenarios. | draft |
 | [Sourcing options advice](sourcing-options-advice.feature) | 8 scenarios. | draft |
 | [Staffing needs identification](staffing-needs-identification.feature) | 6 scenarios. | draft |
 | [Subscription-end data handling](subscription-end-data-handling.feature) | 6 scenarios. | draft |

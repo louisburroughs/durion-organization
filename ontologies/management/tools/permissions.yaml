@@ -7326,26 +7326,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder check whether a team has its accounts in the books, without seeing any figures.
   described: true
-- id: mgmt:permission/team-decision-recording/propose-decision-record
+- id: mgmt:permission/team-decision-recording/enter-received-decision
   capability: mgmt:capability/team-decision-recording
   kind: command
   operations:
-  - mgmt:operation/team-decision-recording/propose-decision-record
+  - mgmt:operation/team-decision-recording/enter-received-decision
   personal_data: false
   approval: true
-  ai_agent: unattended
-  description: Lets the holder draft the record of a decision the Management Team has reached by consensus, with its reasoning; the draft is not the team's record until confirmed.
-  described: true
-- id: mgmt:permission/team-decision-recording/approve-decision-record
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/team-decision-recording/correct-decision-record
   capability: mgmt:capability/team-decision-recording
   kind: command
   operations:
-  - mgmt:operation/team-decision-recording/approve-decision-record
+  - mgmt:operation/team-decision-recording/correct-decision-record
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/team-decision-recording/reopen-decision
+  capability: mgmt:capability/team-decision-recording
+  kind: command
+  operations:
+  - mgmt:operation/team-decision-recording/reopen-decision
   personal_data: false
   approval: true
   ai_agent: none
-  description: Lets the holder confirm, for the members, that a drafted record says what the Management Team decided, so that it stands as the team's record; it does not make or change the decision.
-  described: true
+  description: TODO
+  described: false
 - id: mgmt:permission/team-decision-recording/read-team-decision
   capability: mgmt:capability/team-decision-recording
   kind: query

@@ -90,7 +90,7 @@ operations:
         to: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 7]
+    guarantees: [1, 2, 3, 7, 11]
     errors:
       - "mgmt.not-ready.mandatory-change-fixed-date-not-set"
       - "mgmt.not-ready.mandatory-change-not-declared"
@@ -103,7 +103,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The Management Team declares by consensus on a recorded decision (Shared Operations 4); the caller listed is the capability's candidate owner, who records the declaration. No context-map row yet carries the start of the method to the Technical Team (contract open question 4)."
+    open_note: "The Management Team declares by consensus on a recorded decision (Shared Operations 4); the caller listed is the capability's candidate owner, who records the declaration. For a change whose basis is a legal obligation, Compliance declares and this operation only publishes it (conflict 13). No context-map row yet carries the start of the method to the Technical Team (contract open question 4)."
 
   - id: "mgmt:operation/mandatory-cross-team-change-coordination/record-team-progress"
     purpose: "Record a Product Team's reported progress toward the fixed date of a declared change."

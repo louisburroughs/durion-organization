@@ -7,7 +7,8 @@
 #          ontologies/management/domain-models/context-map.md (section 1, Governance to Capital planning,
 #          "Signing authority and the bank mandate"),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability: description and edges),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 # rules: mgmt:catalog/policy/signing-authority-kept-in-governance
 # The fourth scenario is a proposed shape: it follows the credit facility management contract, where the fact
 # received from Governance is yes or no and the signer's name stays in Governance. No decision records it.
@@ -40,6 +41,12 @@ Feature: Signing authority register
     And the board has not approved the change
     When the list is read
     Then the list does not show the change
+
+  Scenario: The within-limit signer is a Contract support role on Governance's list
+    Given a contract is within the delegated signature limit
+    When it is checked who may sign it
+    Then the signer is a Contract support role named on Governance's list of delegated signatories
+    And nobody signs above the limit, which goes to Governance
 
   Scenario: A check discloses only whether a person may sign
     Given Business Support's Contract counsel prepares a contract for signature

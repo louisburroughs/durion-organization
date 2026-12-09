@@ -5,7 +5,8 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
 #          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stages 5 and 6),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5, 6, 14)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5, 6, 14),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit, pt:catalog/invariant/consensus-not-voting
 # Not covered, because undecided: a configuration found wrong after customers were billed.
 # See Open questions in capabilities/billing-service-configuration.md.
@@ -40,6 +41,17 @@ Feature: Billing service configuration (Product Team)
     Given a price or plan the team has not agreed by consensus
     When a hand-over of it is asked for
     Then nothing is handed over
+
+  Scenario: A first fee within the approved offering runs unattended
+    Given the handed-over price and plan are the approved offering
+    And the paying customer starts a first fee within that offering
+    When the first fee is collected
+    Then no person needs to confirm it
+
+  Scenario: An effect beyond the approved offering is confirmed by a person
+    Given the approved offering is configured in the billing service
+    When a refund, a write-off or a charge outside the plan is to be made
+    Then a person confirms it before it takes effect
 
   Scenario: The team does not configure the billing service itself
     Given the team has agreed a price or plan

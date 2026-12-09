@@ -2483,8 +2483,6 @@ access_capabilities:
   description: Drafting the record of each decision the team reaches by consensus, having the members confirm it, reading it, and disposing of it under the retention schedule and any legal hold.
   described: true
   permissions:
-  - mgmt:permission/team-decision-recording/propose-decision-record
-  - mgmt:permission/team-decision-recording/approve-decision-record
   - mgmt:permission/team-decision-recording/read-team-decision
   - mgmt:permission/team-decision-recording/dispose-decision-record
   basis: owned_by
@@ -4377,6 +4375,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
+- id: mgmt:access/team-decision-recording
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-decision-recording/enter-received-decision
+  - mgmt:permission/team-decision-recording/correct-decision-record
+  - mgmt:permission/team-decision-recording/reopen-decision
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/team-failure-determination-for-a-case
   label: Team failure determination for a case
   description: 'Reads whether a determination is recorded for a team when a case that may end in termination is referred. Open: whether a determination refers a case at all.'

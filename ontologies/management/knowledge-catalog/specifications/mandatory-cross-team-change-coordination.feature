@@ -9,7 +9,8 @@
 #          cross-team change, stages 2 to 5; Exiting or replacing a critical vendor, stage 5),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3, 4 and 5),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6;
-#          Team Management 14)
+#          Team Management 14),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
 # Decided (Shared Operations 4): the Management Team declares by consensus, only on a recorded decision (an
 # approved standard that forces change, or a decision to exit a vendor); the declaration triggers the Technical
@@ -25,6 +26,17 @@ Feature: Mandatory cross-team change coordination
     Then every Product Team receives the mandatory cross-team change and its fixed date
     And the Technical Team's method for the change is started
     And the work of the change is left to each Product Team in its own product
+
+  Scenario: Compliance declares a change that comes from a legal obligation
+    Given a published legal obligation forces every Product Team to change by a fixed date
+    When Compliance declares the change mandatory
+    Then Shared services management publishes the change and its fixed date to every Product Team
+    And Shared services management tracks each team's progress to the date
+
+  Scenario: A team asks for a later date
+    Given a mandatory cross-team change has been declared and published with its fixed date
+    When a Product Team asks for a later date
+    Then Shared services management takes the request
 
   Scenario: No change is declared without a recorded decision behind it
     Given a change is proposed as mandatory

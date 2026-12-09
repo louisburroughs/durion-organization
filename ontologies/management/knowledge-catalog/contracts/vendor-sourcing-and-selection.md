@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
 ---
 
 # Vendor sourcing and selection: capability contract
@@ -48,7 +50,7 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 ## Preconditions
 
 1. A need for a purchase for the corporation has been stated ("A supplier is chosen for a need of the corporation from quotes and proposals"; trigger of *Managing a corporate vendor from selection to exit*).
-2. The need is the corporation's: not a Product Team's own purchase, and not a vendor every product depends on (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 2; Management domain map, Decisions from review).
+2. The need is the corporation's: not a Product Team's own purchase (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 2). For a vendor every product depends on, the Technical Team has evaluated the vendor and recommended it (conflict 22; guarantee 5).
 3. For a supplier to stand as chosen: suppliers have given quotes or proposals for the need ("A supplier is chosen for a need of the corporation from quotes and proposals"; graph description).
 
 ## Guarantees
@@ -57,9 +59,9 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 2. No supplier stands as chosen before the Corporate buyer has approved the choice, and a declined choice does not stand ("No supplier stands as chosen before the Corporate buyer has approved the choice").
 3. Choosing a supplier places no order, signs no contract and commits no money (same two scenarios; the order is corporate purchasing).
 4. A need that comes from Human Resources is sourced without any fact about a person passing through Procurement or to a supplier ("Providers for a benefits programme are sourced without facts about any employee").
-5. A vendor every product depends on is never selected here ("A vendor every product depends on is not selected in Procurement").
+5. For a vendor every product depends on, the Technical Team recommends the vendor and its choice binds on technical fit; Procurement selects only among vendors the Technical Team has evaluated, holds the contract and signs; the supplier risk assessment and exit plan stay conditions of signing; a vendor that fails them returns to the Technical Team, and so does a wish for another vendor; no selection skips the vendor checks (conflict 22; "A vendor every product depends on is selected only among those the Technical Team has evaluated"). Open: the verb on Procurement's step.
 6. A Product Team's own supplier is never chosen here ("A Product Team's own supplier is not chosen in Procurement").
-7. The vendor checks run during the assessment and each records only its result; a chosen supplier is contracted only once every check has passed, and a failed check or an unsigned contract returns the need to selection, with nothing integrated or added to the reusable set before signature (Shared Operations 6 and other 17; "The vendor checks run during the assessment and record only their result"; "A supplier whose check failed returns to selection").
+7. The vendor checks run during the assessment and each records only its result; a chosen supplier is contracted only once every check has passed, supplier risk is among the results Procurement records for a vendor contract and Signature routing checks only that they are on record (conflict 12; Legal does not judge them), and a failed check or an unsigned contract returns the need to selection, with nothing integrated or added to the reusable set before signature (Shared Operations 6 and other 17; "The vendor checks run during the assessment and record only their result"; "A supplier whose check failed returns to selection").
 8. A need for something the corporation or more than one team uses is sourced here, and the Technical Team's build-or-buy outcome is taken as a recommendation (Shared Operations 7; "Something more than one team uses is sourced in Procurement"). How this sits with guarantee 5 is open (open question 6).
 
 ## Error behaviour
@@ -71,7 +73,7 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 | The chosen supplier is asked for and the Corporate buyer has approved no choice | `mgmt.not-ready.supplier-choice-not-approved` | No supplier is the chosen supplier (guarantee 2) | Takes the proposed choice to approval |
 | The Corporate buyer declines the proposed choice | `mgmt.declined.supplier-choice-not-accepted` | The choice does not stand; no supplier is chosen | Changes the proposal, or asks for further quotes, and proposes again |
 | The purchase is a Product Team's own | `mgmt.not-permitted.product-team-own-purchase` | No supplier is chosen in Procurement (guarantee 6) | The Product Team chooses its own supplier within its limits |
-| The vendor is one every product depends on | `mgmt.not-permitted.shared-vendor-selected-in-technical-team` | No supplier is chosen in Procurement (guarantee 5) | Takes the need to the Technical Team's Component sourcing |
+| The vendor is one every product depends on and the Technical Team has not evaluated it | code to be defined: mgmt.not-permitted.shared-vendor-not-evaluated-by-technical-team (replaces `mgmt.not-permitted.shared-vendor-selected-in-technical-team`) | No supplier is chosen in Procurement (guarantee 5) | Takes the need to the Technical Team's Component sourcing for evaluation |
 | A choice is asked about and none has been proposed for the need | `mgmt.not-found.supplier-choice-not-found` | Nothing is returned | Checks the need asked about |
 | A need arrives from another domain and no agreed message carries it | `mgmt.undecided.purchase-need-handover-not-agreed` | Open | Stops and raises the open question (open question 1) |
 | A chosen supplier is to be contracted and a vendor check has not been made or has failed | `mgmt.not-ready.vendor-checks-not-passed` | Nothing is signed, integrated or added to the reusable set; the need returns to selection (guarantee 7) | Makes the missing check, or chooses another supplier |

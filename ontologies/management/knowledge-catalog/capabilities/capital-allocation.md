@@ -12,6 +12,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
 ---
 
 # Capital allocation
@@ -69,7 +70,7 @@ Not settled; each is an open question:
 
 - `mgmt:journey/people-strategy-and-workforce-planning`, stage 1, "Intake of corporate themes, portfolio plans and funding envelopes".
 - `mgmt:journey/portfolio-capital-allocation`, stage 4, "Drafting of the capital allocation and envelopes" (its home journey).
-- Also, in the graphs, not taken through phase 5: `mgmt:journey/capital-raise` (stage 1), `mgmt:journey/venture-financial-setup` (stage 2), `mgmt:journey/product-financial-wind-down` (stage 6), `mgmt:journey/corporate-strategy-cycle` (stage 8), `mgmt:journey/company-restructuring-or-transaction` (stage 2), `mgmt:journey/delegated-limit-setting` (stage 2), `mgmt:journey/portfolio-review-cycle` (stage 4), `mgmt:journey/new-venture-to-running-team` (stage 4), `mgmt:journey/product-succession-or-retirement` (stage 6), `mgmt:journey/product-sale-or-spin-off` (stage 6), `mgmt:journey/mgmt-corporate-capital-spending` (stage 2, a check against funding and cash, not an allocation); and in the Product Team graph `pt:journey/new-product-initial-budget` (stage 2), `pt:journey/budget-revision` (stage 4), `pt:journey/product-results-and-portfolio-exchange` (stage 5) and `pt:journey/authorized-venture-handover` (stage 1).
+- Also, in the graphs, not taken through phase 5: `mgmt:journey/capital-raise` (stage 1), `mgmt:journey/venture-financial-setup` (stage 2), `mgmt:journey/product-financial-wind-down` (stage 6), `mgmt:journey/corporate-strategy-cycle` (stage 8), `mgmt:journey/company-restructuring-or-transaction` (stage 2), `mgmt:journey/delegated-limit-setting` (stage 2), `mgmt:journey/portfolio-review-cycle` (stage 4), `mgmt:journey/new-venture-to-running-team` (stage 4), `mgmt:journey/product-succession-or-retirement` (stage 6), `mgmt:journey/product-sale-or-spin-off` (stage 6), `mgmt:journey/mgmt-corporate-capital-spending` (stage 2, a check against funding and cash, not an allocation); and in the Product Team graph `pt:journey/new-product-initial-budget` (stage 2), `pt:journey/budget-revision` (stage 4, removed by conflict 16: the stage is dropped and a request for extra funding is handed to Product portfolio management, decided with Capital planning; the graph edge is still to be removed), `pt:journey/product-results-and-portfolio-exchange` (stage 5) and `pt:journey/authorized-venture-handover` (stage 1).
 
 ## Specification
 

@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 ---
 
 # Mandatory cross-team change coordination: capability contract
@@ -32,7 +33,8 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The recorded decision that forces the change | An approved standard that forces every Product Team to change (a regulation reaches teams as an approved working standard), or the Management Team's decision to exit a vendor (Shared Operations 4 and 5) | Standards for an approved standard; for a vendor's exit, the Management Team's consensus decision, with the exit plan from Procurement | no | always |
+| The recorded decision that forces the change | An approved standard that forces every Product Team to change (a regulation reaches teams as an approved working standard), the Management Team's decision to exit a vendor (Shared Operations 4 and 5), or a published legal obligation, declared by Compliance (conflict 13) | Standards for an approved standard; for a vendor's exit, the Management Team's consensus decision, with the exit plan from Procurement; for a legal obligation, Compliance's declaration (Risk & Compliance). Open: no context-map row carries it | no | always |
+| A team's request for a later date | That a Product Team asks for the fixed date to be moved (conflict 13) | Project management, each Product Team. Open: no context-map row carries it | no | when a team asks |
 | The accepted exit plan | How Durion would leave or replace the vendor | Procurement (supplier risk and exit planning contract, output "The accepted exit plan"; same domain) | no | when the change follows a vendor's exit, with the decision to exit (Shared Operations 5) |
 | The technical judgement on scope and feasibility | Whether and how the change can be made by every team | Chief technology officer (graph, contributing role) | no | Open: whether it is needed for every change, and whether it binds |
 | The fixed date | The date by which every Product Team must have made the change | Open: how it is chosen is not recorded (entry, open question 7) | no | always, before the change is published |
@@ -53,9 +55,9 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 
 ## Preconditions
 
-1. A recorded decision forces the change: an approved standard that forces every Product Team to change, or a decision to exit a vendor, which the Management Team takes by consensus after Enterprise risk checks the continuity plan ("No change is declared without a recorded decision behind it"; "A vendor's exit plan alone does not force a change"; Shared Operations 4 and 5).
+1. A recorded basis forces the change: an approved standard that forces every Product Team to change, a published legal obligation declared by Compliance (conflict 13), or a decision to exit a vendor, which the Management Team takes by consensus after Enterprise risk checks the continuity plan ("No change is declared without a recorded decision behind it"; "A vendor's exit plan alone does not force a change"; Shared Operations 4 and 5).
 2. For the change to be published: a fixed date is stated (Management domain map, Decisions from review, "by a fixed date"; context map, "Mandatory cross-team changes and their dates out").
-3. For the change to be published: the Management Team has declared it mandatory by consensus ("A prepared change binds no team until the Management Team has declared it"; Shared Operations 4).
+3. For the change to be published: it has been declared mandatory, by Compliance where its basis is a legal obligation (conflict 13), and otherwise by the Management Team's consensus ("A prepared change binds no team until the Management Team has declared it"; Shared Operations 4).
 4. For progress to be recorded or read: the change has been declared and published ("Each team's progress is tracked to the fixed date without approving its plan", first Given).
 
 ## Guarantees
@@ -70,6 +72,7 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 8. For a change forced by an approved standard, a team that cannot make it by the date asks Standards for an exception; the risk is entered in the enterprise risk register and the standard applies meanwhile ("A team that cannot meet a change forced by a standard asks for an exception"; Shared Operations 3).
 9. A change is shown done by either of two kinds of evidence, both accepted: the check result of the Technical Team's tooling, which no team is made to use, or the team's own declaration with its own proof (Delivery Practices & Tooling 6; "A team shows the change done with the tooling's check or its own proof").
 10. When the Technical Team reports that the method or tooling a mandatory change counts on cannot be ready in time, Shared services management decides what gives way (Team Management 14, Technical; "Shared services management decides what gives way when the Technical Team cannot be ready").
+11. A change declared by Compliance on a legal obligation is published to the Product Teams and tracked here like any other; a request from a team for a later date is taken here. How such a request is decided is not recorded (conflict 13; "Compliance declares a change that comes from a legal obligation"; "A team asks for a later date").
 
 ## Error behaviour
 

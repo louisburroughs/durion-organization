@@ -213,7 +213,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the assignment recorded as executed is the one that was approved."
     open: true
-    open_note: "The executed assignment is recorded in the IP register in Product portfolio management (Strategy & Governance 13). Which listed signatory signs is open (contract open question 2). The mode's rule puts an approval on this recording."
+    open_note: "The executed assignment is recorded in the one IP record kept in Intellectual property support for Product portfolio management (Strategy & Governance 13; conflict 11). Which listed signatory signs is open (contract open question 2). The mode's rule puts an approval on this recording."
 
 open_questions:
   - "No event is written: no cross-domain contract carries the decision back to Intellectual property support, and the row 'IP assignments for approval' is Business Support's to expose."

@@ -11,6 +11,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/cash-flow-and-treasury-management
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
 ---
 
 # Credit facility management
@@ -96,5 +97,5 @@ No outside evidence is in the RAG for this capability, and no facility agreement
 4. What happens when a covenant is at risk or is not met, and whether that is reported to Enterprise risk as financial exposure.
 5. Whether covenant figures may come from a period that is not closed.
 6. Who approves a covenant report: the graph names only the accountable role. A role question (Management domain map, open questions).
-7. **Legal support: settled.** Outside legal counsel supports the facility documents, not Business Support's Contract counsel (Finance & Investor Relations 2). The journey map's arrangement stage still names Contract counsel; how counsel is instructed (Governance's outside counsel instruction, or another route) is not recorded.
+7. **Legal support: settled.** Outside legal counsel supports the facility documents, not Business Support's Contract counsel (Finance & Investor Relations 2). The journey map's arrangement stage still names Contract counsel; how counsel is instructed is settled by conflict 26 (confirmed 9 December 2026): through Corporate purchasing (Procurement), instructed by Finance & Investor Relations (which subdomain, New investor relations or Capital planning, stays open), with checks in proportion and urgent engagements not gated; Risk & Compliance's route for disputes and inquiries is unchanged.
 8. Outside evidence is missing (US first, Delaware for the entity, federal law and the states involved; then Canada): whether the corporation's governing documents or Delaware corporate law reserve approval of borrowing to the board; what lending, security-interest or disclosure law requires of a borrower and its covenant reports; what an investor agreement says about taking on debt. None is in the RAG, and nothing here states it.
