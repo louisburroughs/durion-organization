@@ -10,7 +10,8 @@
 #          ontologies/management/domain-models/journey-map.md (Choosing and renewing the benefits programme,
 #          stage 3; Buying for the corporation, stage 2),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6, 7 and other 17),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (points 2 and 4)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved; the
 # graph: "a role holder makes each choice because it commits the corporation"). It is not a recorded decision.
@@ -44,10 +45,11 @@ Feature: Vendor sourcing and selection
   Scenario: A vendor every product depends on is selected only among those the Technical Team has evaluated
     Given a vendor is needed that every product will depend on
     And the Technical Team has recommended a vendor on build or buy and technical fit
-    When Procurement selects the vendor
-    Then Procurement selects only among vendors the Technical Team has evaluated
-    And Procurement holds the contract and signs it
-    And the supplier risk assessment and exit plan are still conditions of signing
+    When Procurement contracts with the vendor
+    Then the Technical Team's choice binds on technical fit
+    And Procurement confirms that the vendor checks are met, the supplier risk assessment and exit plan among them
+    And Procurement's confirmation is of the checks, not of the Technical Team's choice
+    And Procurement holds the contract and signs it, and Legal drafts it
 
   Scenario: A vendor every product depends on that the Technical Team has not evaluated is not selected
     Given a vendor is needed that every product will depend on
@@ -67,8 +69,15 @@ Feature: Vendor sourcing and selection
     Given a vendor contract is to be signed
     And Procurement has recorded the supplier risk result with the other vendor checks
     When signature routing checks the results
-    Then it checks only that the results are on record
+    Then it checks only that the results that apply to that route are on record, without judging them
     And Legal does not judge the supplier risk
+
+  Scenario: A Product Team's own vendor contract needs no Procurement supplier risk result
+    Given a Product Team's own vendor contract, within the team's limits, is to be signed
+    When signature routing checks the results on record for that route
+    Then no Procurement supplier risk result is required
+    And on request Procurement Advisory gives the team supplier-risk guidance and a checklist
+    And the team makes and keeps its own result, which nobody outside the team approves
 
   Scenario: The vendor checks run during the assessment and record only their result
     Given a supplier is being assessed for a need of the corporation

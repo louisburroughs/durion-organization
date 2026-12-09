@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 ---
 
 # Credit facility management: capability contract
@@ -29,7 +30,7 @@ Promises Capital planning that the credit facilities in place, and the borrowing
 | That the facility agreement is signed under authority | That the signer is on the list of who may bind the corporation (context map: "Signing authority and the bank mandate") | Governance | no (the fact is yes or no; the signer's name stays in Governance) | when a facility is recorded as in place |
 | The Management Team's agreement to borrow | That the Management Team has agreed the borrowing by consensus (Finance & Investor Relations 2) | Consensus decisions & escalation (Team Management) | no | when a facility is recorded as in place |
 | The board's approval to borrow | That the board approved it, brought back through Board reporting (Finance & Investor Relations 2) | Governance (Board reporting) | no | when a facility is recorded as in place |
-| Legal support of the facility documents | That outside legal counsel has supported the documents (Finance & Investor Relations 2) | External party: outside legal counsel. Open: by which route counsel is instructed | no | when a facility is arranged |
+| Legal support of the facility documents | That outside legal counsel has supported the documents (Finance & Investor Relations 2) | External party: outside legal counsel, engaged through Corporate purchasing and instructed by Capital planning for a facility with no investor audience (point 5) | no | when a facility is arranged |
 | The financial figures for covenant reporting | Figures from the books (graph, role edge of the Financial controller). Open: whether an open period's figures may be used | Accounting & financial reporting (same domain) | no | when a covenant report is drafted |
 | The approval of a drafted covenant report | A role holder's decision | Treasurer (candidate role). Open: who may approve (entry, open question 6) | no | before a report is issued |
 | That the report has passed the disclosure gate | Open: how the gate works for a lender (entry, open question 3) | Governance and Compliance (context map, section 3). No context-map row carries it | no | before a report is issued |
