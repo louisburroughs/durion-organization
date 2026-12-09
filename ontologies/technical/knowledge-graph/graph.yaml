@@ -1242,7 +1242,7 @@ nodes:
   - id: tech:capability/shared-vendor-selection
     type: Capability
     label: "Shared vendor selection"
-    description: "Selecting, and when needed reselecting, the vendor for a component every product depends on, and handing the choice over for contracting."
+    description: "Recommending, and when needed re-recommending, the vendor for a component every product depends on; the choice binds on technical fit, and Procurement selects only among vendors the Technical Team has evaluated, holds the contract and signs."
     props:
       status: candidate
       basis: map
@@ -4512,7 +4512,7 @@ nodes:
           roles: ["tech:role/onboarding-guide", "tech:role/capability-assessor"]
         - name: "Feedback to the university or research partner"
           roles: ["tech:role/technology-researcher"]
-          gap: "No capability covers telling graduate sources how their graduates fared; whether to do so, and what may be shared without personal data, is undecided."
+          note: "Research partnership coordination is used here only where a recorded research partnership exists; feedback to that partner needs Management agreement and a research agreement (steward survey, Talent Development 11; conflict 17)."
   - id: tech:journey/developing-employee-placement
     type: Journey
     label: "Taking in a developing employee from elsewhere in Durion"
@@ -5008,7 +5008,7 @@ nodes:
         roles:
         - tech:role/membership-coordinator
         - tech:role/talent-pathway-steward
-      - name: Admission to membership
+      - name: Admission to the team
         roles:
         - tech:role/membership-coordinator
         - tech:role/consensus-facilitator
@@ -19296,11 +19296,6 @@ edges:
     type: uses
     props:
       stage: 2
-  - from: tech:journey/graduate-and-developing-employee-placement
-    to: tech:capability/member-selection
-    type: uses
-    props:
-      stage: 3
   - from: tech:journey/graduate-and-developing-employee-placement
     to: tech:capability/consensus-decision-making
     type: uses

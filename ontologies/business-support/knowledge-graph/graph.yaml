@@ -25041,6 +25041,12 @@ edges:
     props:
       basis: "Business Support domain map, Consensus facilitation & escalation support; journey stages 4 and 6"
       note: "The Management Team talks with Business Support first; whether the resolution rests on the history is for the Management contract to state."
+  - from: bss:capability/mediation-suitability-screening
+    to: bss:capability/escalation-process-history
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3); bss:catalog/contract/escalation-process-history"
+      note: "The fact of a check (team, date, result) is one of the steps shown on escalation; mere order. Proposed."
   - from: bss:capability/disagreement-mediation
     to: bss:capability/mediation-suitability-screening
     type: requires
@@ -27741,12 +27747,6 @@ edges:
     props:
       basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Strategy & Governance 13); ontologies/management/domain-models/reviews/survey-knock-on/mgmt-strategy-governance.md
       note: A filing waits for the Management Team approval.
-  - from: bss:capability/signature-routing
-    to: pt:capability/contract-signature-routing
-    type: precedes
-    props:
-      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Go-to-market 1); ontologies/management/domain-models/reviews/survey-knock-on/pt-go-to-market.md
-      note: 'Replaces the parallel_with edge: the signature check comes first.'
   - from: bss:capability/delegated-limits-publication
     to: pt:capability/price-setting
     type: triggers
