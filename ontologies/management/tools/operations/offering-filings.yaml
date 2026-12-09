@@ -52,7 +52,6 @@ operations:
     guarantees: [3, 6, 7]
     errors:
       - "mgmt.undecided.offering-filing-requirements"
-      - "mgmt.undecided.offering-counsel-engagement"
     permission: "mgmt:permission/offering-filings/hand-over-filing-instruction"
     callers:
       roles:
@@ -66,7 +65,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the outside legal service is instructed, and what is given to it."
     open: true
-    open_note: "How the outside legal service is engaged, and which filings an offering needs, are open (contract open questions 2 and 3). The personal-data flag is a precaution (open question 6)."
+    open_note: "Settled (point 5): the outside legal service is engaged through Corporate purchasing and instructed by New investor relations; Legal advises and does not instruct. Which filings an offering needs is open (contract open question 2). The personal-data flag is a precaution (open question 6)."
 
   - id: "mgmt:operation/offering-filings/record-prepared-filing"
     purpose: "Record the prepared filing the outside legal service hands back, for review."
@@ -260,6 +259,6 @@ operations:
 
 open_questions:
   - "No event is defined: the filing goes to an external party, the investor handover stays inside Finance & Investor Relations, and no cross-domain contract carries anything to or from this capability."
-  - "The outside legal service is written as an external party; no context-map row links External legal counsel to New investor relations."
+  - "The outside legal service is written as an external party; no context-map row links External legal counsel to New investor relations (the route is settled by point 5: Corporate purchasing engages, New investor relations instructs)."
   - "No operation takes a regulator's response: Compliance takes over any regulator inquiry (Finance & Investor Relations 14). An operation that passes it on (pass-regulator-inquiry-to-compliance), its permission and its error code are to be added (knock-on notes)."
   - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons; Data Management & Security has not reviewed them."

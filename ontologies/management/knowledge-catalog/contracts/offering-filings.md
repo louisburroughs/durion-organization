@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 ---
 
 # Offering filings: capability contract
@@ -76,7 +77,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | It must be settled which filings an offering needs, with which regulators or by when | `mgmt.undecided.offering-filing-requirements` (*new*) | Nothing is filed or left unfiled on an assumption (guarantee 6) | Stops and raises the open question with Compliance (entry, open question 2) |
-| The outside legal service is to be instructed and nothing records how it is engaged | `mgmt.undecided.offering-counsel-engagement` (*new*) | Nothing is handed over on an unrecorded link | Stops and raises the open question (entry, open question 3) |
+| (Settled, point 5: counsel is engaged through Corporate purchasing and instructed by New investor relations, with Legal advising and not instructing) | `mgmt.undecided.offering-counsel-engagement` (*new*) is no longer raised here | The engagement is made through Corporate purchasing and recorded with New investor relations as the instructing subdomain | None |
 | The outside legal service has not handed back the prepared filing | `mgmt.provider-unavailable.offering-filing-not-prepared` (*new*) | Nothing is submitted. Open: what follows when a date is at risk | Asks the service again; Open |
 | A filing is to be submitted and it is not approved | `mgmt.not-ready.offering-filing-not-approved` (*new*) | Nothing is submitted (guarantee 2) | Takes the prepared filing to approval |
 | The accountable role holder declines the filing | `mgmt.declined.offering-filing-not-approved` (*new*) | The prepared filing does not stand | Instructs the outside legal service again |
@@ -119,7 +120,7 @@ The edge from Term sheet negotiation (`precedes`) is in that capability's contra
 
 1. Settled: New investor relations submits; Compliance takes over any regulator inquiry (Finance & Investor Relations 14).
 2. Precondition 2 has no content: no source states the securities and offering rules (entry, open question 2).
-3. How the outside legal service is engaged (entry, open question 3); for disputes and inquiries, outside counsel is instructed by Disputes & claims through Procurement (Risk & Compliance 14), and whether the same route serves an offering is not recorded.
+3. Settled (conflict 26 and point 5, confirmed 9 December 2026): the outside legal service is engaged through Corporate purchasing, and New investor relations is the one instructing subdomain for an offering to new investors; Finance & Investor Relations decides which subdomain applies and records it for each engagement; Legal advises and does not instruct. A financing that becomes a dispute is handed to Disputes & claims; a regulator inquiry is led by Compliance, with New investor relations supplying facts and records (entry, open question 3). The context map still has no link from External legal counsel to New investor relations.
 4. Settled: committed on signing; handover after receipt, in stage 8 (Finance & Investor Relations 15). What follows a shortfall that is never made good is not recorded.
 5. Who approves and signs beyond the accountable role holder (entry, open question 7).
 6. The personal-data cells marked Open follow from entry open question 6.

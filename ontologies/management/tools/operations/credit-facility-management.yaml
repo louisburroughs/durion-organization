@@ -84,7 +84,7 @@ operations:
         from: "external party: outside legal counsel"
         personal_data: false
         required: conditional
-        note: "When a facility is arranged; the route by which counsel is instructed is not recorded."
+        note: "When a facility is arranged; counsel is engaged through Corporate purchasing and instructed by Capital planning for a facility with no investor audience (point 5)."
     outputs:
       - fact: "The credit facilities in place and the borrowing capacity available under each"
         to: "mgmt:subdomain/capital-planning"
@@ -111,7 +111,7 @@ operations:
       moment: before_effect
       what_is_approved: "The borrowing the Management Team agreed by consensus, put through Board reporting."
     open: true
-    open_note: "Approval settled by Finance & Investor Relations 2. Still open: what follows a board refusal, an error code for borrowing without consensus, and the route to outside counsel; the link from Governance has no cross-domain contract."
+    open_note: "Approval settled by Finance & Investor Relations 2. Still open: what follows a board refusal, and an error code for borrowing without consensus (the route to outside counsel is settled by point 5); the link from Governance has no cross-domain contract."
 
   - id: "mgmt:operation/credit-facility-management/propose-covenant-report"
     purpose: "Draft a covenant report for a facility from the financial figures supplied."

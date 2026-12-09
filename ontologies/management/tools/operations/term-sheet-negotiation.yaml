@@ -130,7 +130,7 @@ operations:
         from: "external party: outside legal counsel"
         personal_data: false
         required: always
-        note: "The route by which counsel is instructed is not recorded."
+        note: "Counsel is engaged through Corporate purchasing and instructed by New investor relations for a raise from new investors (point 5)."
       - fact: "That the term sheet has cleared the compliance gate"
         from: "mgmt:subdomain/compliance"
         personal_data: false
