@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
 ---
 
 # Technology transfer experiments: capability contract
@@ -75,7 +76,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A trial is to be recorded as judged, or a method shown as tried, and the Portability method steward has not judged the result | `tech.not-ready.trial-transfer-not-judged` | The result stays awaiting judgement; the method is not shown as tried (guarantee 2) | Puts the result to the Portability method steward |
 | The Portability method steward finds a trial result not a reliable account of the trial | `tech.declined.trial-transfer-result-not-accepted` | Nothing is recorded as judged (guarantee 2) | Runs the trial again, or sets the method aside |
 | A trial is asked about and none is recorded for the method meant | `tech.not-found.trial-transfer-not-found` | Nothing changes | Checks which method or trial is meant |
-| A trial is to be recorded or shown as preserving the ontology, and what was transferred has no product catalog and graph from before the transfer to measure against (the measure set by Experimentation & Innovation 9) | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The judgement is recorded as a judgement of the trial; nothing is shown as preserving the ontology | Stops and raises the open question (entry, open question 1) |
+| A trial is to be recorded or shown as preserving the ontology, and what was transferred has no product catalog and graph from before the transfer to measure against (the measure set by Experimentation & Innovation 9; open register, tech-053) | `tech.not-ready.ontology-check-missing` (new) | The result is marked "ontology check missing" and is a judgement of the trial; nothing is shown as preserving the ontology | Has the check run against a product's catalog and graph where one exists |
 | A trial would use a product's application or data | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No product data enters the sandbox for the trial | Stops and raises the open question (entry, open question 3) |
 | A trial is asked to make the change in a product, or the Technical Team to run or track the change | `tech.declined.running-or-tracking-a-mandatory-change` (existing) | Nothing is done in a product (guarantee 4) | Each team makes its own change; Shared services management tracks it |
 | A trial is asked to supply the method, recommend it or require it of a team | `tech.declined.outside-technology-transfer-experiments` | Nothing is supplied, recommended or required (guarantee 4) | Cross-team migration method supplies; the register records recommendations; only the standards path binds |
@@ -107,7 +108,7 @@ Edges to other capabilities of `tech:journey/mandatory-change-method-supply` onl
 
 ## Open questions
 
-1. How the measure decided in Experimentation & Innovation 9 applies to a trial on a sample application (entry, open question 1): guarantee 2 holds, but no trial on a sample is shown as preserving the ontology.
+1. Settled (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial on a sample application is marked "ontology check missing" and never shown as preserving the ontology. Still open: who runs the check in a Technical Team trial (entry, open question 1).
 2. Settled (Experimentation & Innovation 8): a method for a mandatory change is tried here before it is supplied (guarantee 5).
 3. What is transferred and with what data (entry, open question 3): the fourth input is open.
 4. How the declared change and the replacement vendor reach this subdomain (entry, open question 4): the fifth and sixth inputs are open.

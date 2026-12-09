@@ -17,6 +17,7 @@ sources:
   - tech:catalog/capability/sandbox-provisioning
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
 ---
 
 # Technology transfer experiments
@@ -97,7 +98,7 @@ None intended. A trial transfer concerns a method and a technology, not a person
 
 ## Open questions
 
-1. **What a trial is judged against: settled in principle.** The steward survey decision (Experimentation & Innovation 9) sets the measure: the product's catalog and graph before the transfer, with the same concepts, rules and contracts and their specifications still passing. Open: how it applies to a trial on a sample application that has no product catalog and graph of its own, and who runs the check in a Technical Team trial (the decision names the Product Team for a product's transfer). Until that is settled, a trial on a sample is recorded as a judgement of the trial, not as showing the ontology preserved (existing code `tech.undecided.ontology-preservation-measure-not-defined`). Needs agreement from `tech-knowledge-engineering`, which holds the ontology checks.
+1. **What a trial is judged against: settled in principle.** The steward survey decision (Experimentation & Innovation 9) sets the measure: the product's catalog and graph before the transfer, with the same concepts, rules and contracts and their specifications still passing. Settled (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (code `tech.not-ready.ontology-check-missing`, proposed). Still open: who runs the check in a Technical Team trial (the decision names the Product Team for a product's transfer). Needs agreement from `tech-knowledge-engineering`, which holds the ontology checks.
 2. **Tried before supplied: settled** (steward survey decision, Experimentation & Innovation 8). A method for a mandatory change is supplied only after a trial here; a declined trial means it is revised, not supplied. `mgmt:journey/mandatory-cross-team-change` still has no trial stage (a graph change listed in the survey knock-on notes).
 3. **What is transferred.** Whether a trial moves a sample application built for the trial or a copy of a product's own application, and with what data, is not recorded. The rules for data in a sandbox are Business Support's and not yet stated.
 4. **Inputs from outside the domain.** The declared mandatory change (Shared services management, Management Team) and the replacement vendor or component (Component sourcing, Architecture & Standards) reach this subdomain by no context-map row (Cross-team migration method, open questions 3 and 5). Existing code `tech.undecided.migration-method-route-not-agreed`.

@@ -72,7 +72,7 @@ Codes with the prefix `mgmt` are in the Management Team's [`errors.md`](errors.m
 | The team's process changes are asked for and none is recorded | `mgmt.not-found.process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
 | The team's processes are to be measured and no measures for them are defined | `mgmt.undecided.own-process-measures-not-defined` | Nothing is measured on an assumed measure | Stop and raise the open question (entry, open question 1) |
 | A process measure would show which member did which work | `mgmt.undecided.process-measure-names-member` | No measure naming a member is read | Stop and raise the open question (entry, open question 2) |
-| The CEO or the CTO decided a deadlocked process change and it is to be carried out | `mgmt.undecided.executive-outcome-carrying-out` (exists) | Nothing is recorded as adopted on the outcome alone | Stop and raise the open question (entry, open question 3) |
+| The CEO or the CTO decided a deadlocked process change and it is to be carried out, and the record does not show the matter's subject (code narrowed, open register mgmt-038) | `mgmt.undecided.executive-outcome-carrying-out` (exists) | Nothing is recorded as adopted on the outcome alone | Stop and raise the open question (entry, open question 3) |
 
 ## Rules enforced
 

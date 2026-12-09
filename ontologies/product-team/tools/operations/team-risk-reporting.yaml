@@ -20,7 +20,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application. Written with the other teams' Team risk reporting; not yet reviewed by Component sourcing."
+realization_note: "A proposal, not a decision to buy (open register, pt-038, FINAL-SET.md): buy, as use of the one enterprise risk register application proposed for Enterprise risk, not a separate Product Team purchase; if that application is not bought, build in the team register Durion builds. Conditions: the key-person input stays aggregates only; Data Management & Security reviews the personal-data flags before any product is chosen; nothing reaches Enterprise risk until the team has agreed the report by consensus and nobody outside the team approves it; no member is named; no AI agent records the team's consensus; the product records the report and does not assess, rank or treat risks for the team; it must hold a draft the team owns apart from Enterprise risk's register. The product, price and vendor are for build-or-buy-evaluation."
 
 operations:
   - id: "pt:operation/team-risk-reporting/list-team-risk-inputs"
@@ -48,6 +48,16 @@ operations:
         personal_data: true
         required: conditional
         note: "May point to one member in a small team; the output carries aggregates only."
+      - fact: "The team's delivery risk"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "A periodic input through the existing DevOps row (open register, pt-029)."
+      - fact: "The team's AI-agent risk"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "From pt:capability/production-ai-agent-oversight, sent through Project management (pt-029). An AI-agent incident keeps its own route."
     outputs:
       - fact: "The inputs for the cycle, as aggregates"
         to: "pt:role/work-coordinator"
@@ -92,6 +102,16 @@ operations:
         personal_data: true
         required: conditional
         note: "Aggregates only in the draft."
+      - fact: "The team's delivery risk"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "A periodic input (open register, pt-029)."
+      - fact: "The team's AI-agent risk"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "A periodic input from production-ai-agent-oversight, sent through Project management (pt-029)."
       - fact: "That a reporting cycle for enterprise risk has opened"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
@@ -245,4 +265,4 @@ open_questions:
   - "No event is written: no cross-domain contract carries the report until the context-map row from Project management to Enterprise risk is drawn."
   - "No operation takes in risk insight coming back from Enterprise risk: no row carries it (contract open question 5)."
   - "No operation records the team's own treatment of a risk: that is a team decision (Consensus decision-making)."
-  - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true."
+  - "No review of the personal-data flags by Data Management & Security has been done; the key-person input is flagged true. Data Management & Security reviews it before any product is chosen (pt-038)."

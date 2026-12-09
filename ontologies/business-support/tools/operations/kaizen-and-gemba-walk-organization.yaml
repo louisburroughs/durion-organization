@@ -3,9 +3,10 @@
 # bss:journey/team-process-improvement, stage 4.
 # Kept visible: a walk is a service and never a gate, and it is optional for every team. No
 # operation approves, rejects or ranks a team's process change, and none records what a team
-# adopts. Mode AI-assisted: no command runs with no person present, though the steward survey
-# (Coaching & Advice 9) lets AI send invitations and settle logistics for a walk a person set up;
-# the mode is to be reviewed.
+# adopts. Mode AI-assisted with secondary AI-autonomous, limited to sending invitations and
+# settling logistics for a walk a person set up (FINAL-SET.md, bss-047): the invitation
+# command runs with no person present and is reviewed after the effect; a person still sets up
+# and hosts the walk, and every other command keeps a person with AI.
 
 id: "bss:tools/operations/kaizen-and-gemba-walk-organization"
 status: draft
@@ -16,6 +17,7 @@ capability: "bss:capability/kaizen-and-gemba-walk-organization"
 contract: "bss:catalog/contract/kaizen-and-gemba-walk-organization"
 
 mode: "ai-assisted"
+mode_secondary: "ai-autonomous"
 provider: "in-house"
 
 realization: buy
@@ -90,7 +92,7 @@ operations:
       - "bss.not-ready.no-walk-due-or-improvement-offered"
       - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
       - "bss.undecided.walk-form-for-remote-teams"
-      - "bss.undecided.walk-shows-member-work"
+      - "bss.not-permitted.walk-material-withheld"
     permission: "bss:permission/kaizen-and-gemba-walk-organization/propose-walk-plan"
     callers:
       roles:
@@ -98,7 +100,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The form of a walk for a remote workforce is open (contract open question 4); Business Support's rule on what may be shown is not yet written (contract open question 6)."
+    open_note: "The form of a walk for a remote workforce is open (contract open question 4); Business Support's rule on what may be shown is sent from Privacy & data protection and is not yet written (contract open question 6)."
 
   - id: "bss:operation/kaizen-and-gemba-walk-organization/issue-walk-invitation"
     purpose: "Invite the teams to a planned walk, with its plan, so each can take part as a peer team."
@@ -130,10 +132,15 @@ operations:
     callers:
       roles:
         - "bss:role/improvement-walk-host"
-      ai_agent: with_person
+      ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "AI may send invitations for a walk a person set up (steward survey, Coaching & Advice 9), but the AI-assisted mode allows no unattended command, so a person stays with AI until the mode is reviewed; no context-map row carries the invitation to the Business Support Team's own Project management (contract open question 1)."
+    approval:
+      required: true
+      approver_role: "bss:role/improvement-walk-host"
+      moment: after_effect
+      what_is_approved: "Afterwards, that the invitation went to the teams a person set the walk up for and carried only the plan, nothing said in coaching."
+    open: false
+    open_note: "AI may send invitations for a walk a person set up, with no person present and review after effect (FINAL-SET.md, bss-047). The row to the Business Support Team's own Project management is decided (FINAL-SET.md, bss-066); the invitation to it is carried by that row once drawn."
 
   - id: "bss:operation/kaizen-and-gemba-walk-organization/record-walk-held"
     purpose: "Record that a walk was held and which teams took part, and nothing of what any team adopts."
@@ -142,7 +149,9 @@ operations:
       Use it when the Improvement walk host has hosted a walk.
     when_not_to_use: >-
       Do not record what a team adopts, an approval or a ranking of any process change, or
-      anything said in coaching. Do not record which members took part: that is open.
+      anything said in coaching. Record the offering team, the date, the process change shown,
+      the host (by role) and the number of attendees only; keep no list of attendee names and
+      no member work (FINAL-SET.md, bss-116).
     inputs:
       - fact: "Walk plan"
         from: "bss:role/improvement-walk-host"
@@ -157,15 +166,15 @@ operations:
     guarantees: [1, 2, 3]
     errors:
       - "bss.declined.walk-adoption-stays-with-each-team"
-      - "bss.undecided.walk-shows-member-work"
+      - "bss.not-permitted.walk-material-withheld"
     permission: "bss:permission/kaizen-and-gemba-walk-organization/record-walk-held"
     callers:
       roles:
         - "bss:role/improvement-walk-host"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What may be kept of who took part is open (contract open question 6)."
+    open: false
+    open_note: "What is kept of a walk is decided (FINAL-SET.md, bss-116): the offering team, date, process change shown, host by role and number of attendees."
 
   - id: "bss:operation/kaizen-and-gemba-walk-organization/list-walks"
     purpose: "See the walks planned and held, with their plans and the teams that took part."

@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/role-and-pay-frameworks
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
 ---
 
 # HR/payroll system configuration
@@ -53,7 +54,7 @@ Settled by a recorded decision or an existing rule:
 - A prepared change holds a rate that differs from the published one: it is not loaded. Rates are determined in Talent acquisition and base pay stays the published rate (same policy, points 1 and 6).
 - What is asked for is platform work (accounts, integrations, vendor contact): it is not done here; it sits in Workplace technology & support (decision above).
 - Employees already hold a role whose rate changes: their pay moves when the loaded rate takes effect, with no case approval; a role's one published rate is applied by rule (steward survey Human Resources 11).
-- A change is tested before it takes effect; a loaded rate pays nobody until the system change is tested (steward survey Human Resources 11). Where the testing sits is not named by the decision.
+- A change is tested before it takes effect; a loaded rate pays nobody until the system change is tested (steward survey Human Resources 11). The testing sits in this capability (open register mgmt-067).
 - The employee record is held in the HR/payroll system; Payroll & benefits owns its data and Employment & separation records the employment facts (steward survey Human Resources 9).
 
 Not settled; each is an open question:
@@ -87,7 +88,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **Closed** (steward survey Human Resources 11): pay moves when a loaded rate takes effect, with no case approval.
-2. Partly closed (steward survey Human Resources 11): a change is tested before it takes effect. No capability covers the testing yet (`mgmt:journey/hr-payroll-system-change`, stage 4 gap).
+2. **Closed** (steward survey Human Resources 11; open register mgmt-067): a change is tested before it takes effect, and the testing sits in this capability as a precondition (contract precondition 4); no new capability, and the load stays with Role and pay frameworks. The gap in `mgmt:journey/hr-payroll-system-change`, stage 4, should name this capability.
 3. The form of a published rate (a single figure or a range; yearly or hourly): Role and pay frameworks entry, open question 5; Payroll processing entry, open question 2.
 4. Who approves a change: the graph says "a role holder approves each" and names only the accountable role. Whether the role holder who approves may be the one for whom the change was prepared is not recorded (a role question; Management domain map, open question 7).
 5. How a need for platform work reaches Workplace technology & support, and what a load does while it waits. The context-map row carries platform administration to Payroll & benefits; its cross-domain contract is not written (it belongs to Workplace technology & support, the side that owns what is exposed).

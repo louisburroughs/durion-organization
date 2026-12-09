@@ -24,6 +24,10 @@ sources:
   - guidelines/product-ontology/02-lifecycle.md
   - guidelines/product-ontology/07-domain-agents.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10)
+  - tech:catalog/contract/ambiguity-criteria-writing
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)
 ---
 
 # Ambiguity detection: capability contract
@@ -97,6 +101,7 @@ Edges to other capabilities of `tech:journey/domain-agent-method-release` only. 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Ambiguity detection | requires | Domain modeling and context mapping method (`tech:capability/domain-modeling-and-context-mapping-method`) | Precondition 1: the method it follows comes from Ontology engineering methods, whose contract names Domain agent methods as a receiver on the "knowledge-engineering method" row; stage 2 before stage 3 |
+| Ambiguity detection | requires | Ambiguity criteria writing (`tech:capability/ambiguity-criteria-writing`, candidate; open-register tech-040) | Precondition 4: the criteria are written by this capability before a version is drafted; used at stage 2 of the journey |
 | Ambiguity detection | parallel_with | Agent-led domain research (`tech:capability/agent-led-domain-research`) | Both in stage 3, "Design of the research, ambiguity-detection and rule-proposal steps" |
 | Ambiguity detection | parallel_with | Rule proposal for stewards (`tech:capability/rule-proposal-for-stewards`) | Both in stage 3; an unsupported point stays an open question under both methods |
 | Ambiguity detection | precedes | Practical experimentation (`tech:capability/practical-experimentation`) | Stage 3 before stage 4, "Trial of the method in a tools-development sandbox". The approval itself waits on the trial and the missed-ambiguity test (AI & Agent Engineering 10); the edge is kept as `precedes` because the design precedes the trial |
@@ -111,8 +116,8 @@ Edges to other capabilities of `tech:journey/domain-agent-method-release` only. 
 
 ## Open questions
 
-1. Decided: the Ontology methodologist writes the criteria first (AI & Agent Engineering 10); the criteria themselves are not yet written (entry, open question 1).
-2. Decided: a version must pass a trial and a missed-ambiguity test in Domain agent methods before approval (AI & Agent Engineering 10); how the test is run is not defined (entry, open question 2).
+1. Decided: the Ontology methodologist writes the criteria first (AI & Agent Engineering 10), in the capability Ambiguity criteria writing (open-register tech-040, closed); the criteria themselves are not yet written (policy content, tech-093; entry, open question 1).
+2. Decided: a version must pass a trial and a missed-ambiguity test in Domain agent methods before approval (AI & Agent Engineering 10), and the test applies to this capability only (open-register tech-041); the journey has a stage for it after stage 4 (tech-071). How the test is run is not defined (tech-093; entry, open question 2).
 3. No context-map row carries a Product Team's need for a method into Domain agent methods; the third input is open.
 4. Whether the Agent methods engineer alone approves (entry, open question 4).
 5. What happens to open questions raised under a revised version (entry, open question 5).

@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-084)
 ---
 
 # Pay and reward decisions
@@ -36,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: published rates and the inflation adjustment are rule-based; each individual pay or reward decision still needs an accountable person's approval.
+Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: each role has one published rate applied by rule without case approval; the yearly adjustment is a change to the role and pay frameworks, agreed by Management Team consensus. The tool design has no approve or decline operation (open register mgmt-084): the rate is applied by rule and a role reviews after the effect.
 
 ## Starts when
 
@@ -44,7 +45,7 @@ In `mgmt:journey/people-strategy-and-workforce-planning`: the Management Team ha
 
 ## Ends when
 
-A pay and reward decision within the published pay rates is approved and passed to Payroll & benefits to be paid ("Pay and reward decisions", Management context map, Talent retention to Payroll & benefits).
+A pay and reward decision within the published pay rates is recorded by rule and passed to Payroll & benefits to be paid ("Pay and reward decisions", Management context map, Talent retention to Payroll & benefits).
 
 ## Exceptions
 
@@ -62,7 +63,7 @@ Not settled; each is an open question:
 
 - No inflation measure or adjustment point is decided for the yearly adjustment (Role and pay frameworks).
 - The published role the employee holds, or moves into, has no published rate.
-- The approver declines a proposed decision.
+- (Closed, open register mgmt-084: there is no approver and no decline; the approve and decline operations are removed.)
 
 ## Rules it depends on
 
@@ -93,7 +94,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. Partly closed (steward survey Human Resources 11): each role has one published rate, applied by rule without case approval. The graph's mode reason ("each individual pay or reward decision still needs an accountable person's approval") now states an old position. What "reward" covers besides base pay is still not recorded.
+1. Partly closed (steward survey Human Resources 11; open register mgmt-084): each role has one published rate, applied by rule without case approval, and the graph's mode is deterministic. What "reward" covers besides base pay is still not recorded.
 2. Which inflation measure the yearly adjustment uses, for which reference market, and when it is applied (policy open question; gap in `mgmt:journey/yearly-pay-rate-adjustment`, stage 1).
 3. **Closed** (steward survey Human Resources 11): the yearly adjustment changes the frameworks in Talent acquisition and is agreed by Management Team consensus once costed. The domain map's Talent retention row ("including the yearly inflation adjustment") now states an old position.
 4. How the adjustment reaches each team's budget and P&L (gap in `mgmt:journey/yearly-pay-rate-adjustment`, stage 2). Needs agreement from `mgmt-finance-investor-relations`, `bss-financial-advisory` and `pt-finance` before anything is proposed.

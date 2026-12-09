@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-083)
 ---
 
 # Corporate records keeping
@@ -95,7 +96,7 @@ Not settled; each is an open question:
 
 1. What the corporate records must hold, in what form, and for how long: this depends on Delaware law (US, for the entity) and the corporate documents, neither of which is in the RAG. Where Canada would differ (for example if Durion registers to do business in a province) is not researched. No scenario rests on a legal rule.
 2. Settled on 7 December 2026 (Strategy & Governance 1): company-level transactions are in the board's reserved set. Whether Delaware (US) law or the corporate documents also require a shareholder vote for a given transaction is evidence still to gather.
-3. Settled on 7 December 2026 (Strategy & Governance 8): official mail is received and routed by rule, with no approval. The tool design cannot yet show this: the capability's primary mode (AI-led and human-approved) requires an approval on every command; the routing follows the secondary mode (deterministic). Reported in the survey knock-on notes.
+3. Settled on 7 December 2026 (Strategy & Governance 8) and closed on 9 December 2026 (open register item mgmt-083): official mail is received and routed by rule, with no approval. The capability keeps primary mode AI-led and human-approved and secondary mode deterministic; the tool design's operation that receives and routes official mail has no approval block and is the deterministic part, and officer approval stays on the operations that change the register of directors and officers, board minutes and resolutions, and the registered-agent record.
 4. Settled on 7 December 2026 (Strategy & Governance 8): only "a decision was made".
 5. Settled on 7 December 2026 (Strategy & Governance 8): the shareholder register is kept here. No capability of this run writes to it yet; how a share issue reaches it from `mgmt:journey/capital-raise` stage 8 is to be modelled.
 6. No context-map row carries official notices to Compliance, lawsuits and claims to Disputes & claims, the corporate records to Tax & statutory filings, or the retention rules and legal holds from Records management & retention to Governance; the graph edges are the only source. No capability tracks the owner's acknowledgement of a routed item, and no anti-corruption layer is named for a registered agent held by an outside provider (gap in `mgmt:journey/official-mail-and-service-routing`, stage 4).

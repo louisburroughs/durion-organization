@@ -18,6 +18,7 @@ sources:
   - guidelines/product-ontology/04-practitioner-research.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
 ---
 
 # Evidence handoff: capability contract
@@ -54,6 +55,7 @@ Promises Catalog stewardship & change control that the evidence it receives from
 5. Each handoff is reviewed by the Catalog steward after it is made, and the review is recorded with it; the review never approves meaning (scenario "Each handoff is reviewed by the Catalog steward after it is made"; graph mode reason).
 6. Evidence may be handed over before the team has agreed the model or approved first meaning, and is handed over as evidence (scenario "Evidence is handed over before the team has agreed the model"; Product Ontology 2).
 7. The provenance of practitioner evidence names a pseudonymous research record in the RAG, never the practitioner; the name stays in the restricted research store (scenario "Practitioner evidence is attributed to a pseudonymous research record"; Product Ontology 4).
+8. Withdrawing a source never changes evidence already handed over; the withdrawal is noted in Catalog version history and the Catalog steward is told; accepted entries citing the evidence go to Rule correctness review (scenario "Evidence handed over stays as it was when its source is withdrawn"; open register pt-006).
 
 ## Error behaviour
 
@@ -66,7 +68,7 @@ All codes are *new* except `pt.not-found.rag-source-not-found` and `pt.undecided
 | An evidence package is looked for and none was handed over | `pt.not-found.evidence-package-not-found` | Nothing is changed | Check which package or which rule is meant |
 | The handoff is asked to approve the meaning the evidence supports | `pt.not-permitted.evidence-handoff-approves-no-meaning` | Nothing is approved (guarantee 3) | Take the meaning to Meaning approval |
 | The provenance of practitioner evidence would name a practitioner | `pt.not-permitted.practitioner-named-in-provenance` | The practitioner is not named in what is handed over (guarantee 7) | Replace the name with the pseudonymous research record |
-| Evidence already handed over rests on a source later withdrawn | `pt.undecided.catalog-entries-on-withdrawn-source` | The package is unchanged here | Stop and raise the open question with the Catalog steward (open question 2) |
+| Evidence already handed over rests on a source later withdrawn | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 8) | The package is unchanged (guarantee 8) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
 
 ## Rules enforced
 
@@ -94,7 +96,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 ## Open questions
 
 1. *Decided* (Product Ontology 4): guarantee 7. Whether a pseudonymous reference is personal data under the applicable US state law is not in the RAG.
-2. Evidence resting on a source later withdrawn (entry, open question 2).
+2. *Decided 9 December 2026 (open register pt-006):* guarantee 8.
 3. What the Catalog steward's review afterwards decides, and what follows an incomplete package (entry, open question 3).
 4. *Decided* (Product Ontology 1); outside this contract.
 5. *Decided* (Product Ontology 2): guarantee 6.

@@ -67,9 +67,13 @@ Decided 7 December 2026 (steward survey):
 - Evidence is handed over before the team's agreement of the model, as evidence (Product Ontology 2).
 - "Attributed" means attributed to a pseudonymous research record in the RAG; the practitioner's name stays in the restricted research store and is never in the handed-over provenance (Product Ontology 4; needs agreement from `tech-knowledge-engineering`).
 
+Decided 9 December 2026 (open register pt-006):
+
+- Withdrawing a source never changes evidence already handed over. The withdrawal is recorded in Catalog version history as a note on the evidence's provenance ("source withdrawn on <date>") and the Catalog steward is told. Any accepted catalog entry that cites that evidence goes to Rule correctness review and changes only through the normal approval and version route, by team consensus where meaning changes. Technical's Knowledge Engineering takes part only if the source sits in the shared model registry.
+
 Not settled (open questions):
 
-- What happens to evidence already handed over when its source is later withdrawn.
+- What the Catalog steward's review decides beyond intake (open question 3).
 
 ## Rules it depends on
 
@@ -98,7 +102,7 @@ Not settled (open questions):
 ## Open questions
 
 1. *Decided 7 December 2026 (Product Ontology 4):* provenance names a pseudonymous research record, never the practitioner. Still open: which US state privacy law applies to the restricted research store depends on where practitioners are; no law is in the RAG.
-2. What happens to evidence already handed over, and to the entries resting on it, when its RAG source is withdrawn (gap in the journey *Bringing a reference source into the RAG and keeping it current*, stage 6).
+2. *Decided 9 December 2026 (open register pt-006):* the evidence stays as handed over; the withdrawal is noted in Catalog version history; entries resting on it go to Rule correctness review (see Exceptions). Still open: nothing in this entry.
 3. What the Catalog steward's review after the handoff decides beyond intake, and what follows when it finds a package incomplete: no source says.
 4. *Decided (Product Ontology 1):* the meaning is approved under the team's decision rights (first model by consensus); this capability only hands the evidence over.
 5. *Decided (Product Ontology 2; conflict 19, B):* the handoff comes before the team's agreement of the model, as evidence only. The stages of `pt:journey/initial-ontology-establishment` stay as they are; its stage note records that the handoff hands over evidence and approves nothing, and `meaning-approval` stays after the team's agreement.

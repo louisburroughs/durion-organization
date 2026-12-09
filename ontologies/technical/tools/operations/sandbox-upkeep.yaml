@@ -81,7 +81,7 @@ operations:
     when_not_to_use: >-
       Do not use it without that notice, or on a production system or a Product Team's sandbox. It
       changes no adopting team's product. It does not dispose of records the sandbox holds; records
-      still to be kept move to a Technical Team record store first.
+      still to be kept move to the record store in Tools-development sandboxes first.
     inputs:
       - fact: "The provisioned sandbox, for isolation and upkeep"
         from: "tech:subdomain/tools-development-sandboxes"
@@ -126,9 +126,9 @@ operations:
       required: true
       approver_role: "tech:role/sandbox-steward"
       moment: after_effect
-      what_is_approved: "That the sandbox retired was no longer needed, and that records still to be kept moved to the Technical Team record store."
+      what_is_approved: "That the sandbox retired was no longer needed, and that records still to be kept moved to the record store in Tools-development sandboxes."
     open: true
-    open_note: "Records still to be kept move to a Technical Team record store (Experimentation & Innovation 1), but the subdomain that keeps it is not named; how the notice arrives is open (contract open questions 1 and 3)."
+    open_note: "How the notice arrives is open (contract open question 3). The record store is decided: Tools-development sandboxes (open register, tech-047)."
 
   - id: "tech:operation/sandbox-upkeep/dispose-sandbox-records"
     purpose: "Dispose of records a retiring sandbox holds whose published retention period has passed and which no legal hold covers."
@@ -220,5 +220,5 @@ open_questions:
   - "No event is defined: the notice that agent tooling is retired, and the retention schedule and legal holds, cross a domain boundary on no context-map row, so no cross-domain contract exists; they are named as input facts only."
   - "The limits of unattended upkeep are agreed by the Technical Team's consensus on a proposal from Tools-development sandboxes (Experimentation & Innovation 1) but are not yet agreed, so every command raises tech.undecided.sandbox-upkeep-limits-not-set until they are (contract open question 2)."
   - "The deterministic secondary mode has no operation of its own: which part of upkeep is plain code is not recorded."
-  - "Moving records still to be kept to the Technical Team record store is part of withdraw-sandbox; a separate operation may be wanted once the subdomain that keeps the store is named (contract open question 1)."
+  - "Moving records still to be kept to the record store in Tools-development sandboxes is part of withdraw-sandbox (open register, tech-047); no separate operation is added."
   - "Other journeys use this capability (tech:journey/sandbox-lifecycle, tech:journey/sandbox-isolation-breach, tech:journey/documentation-and-permissions-check-rollout); those uses are outside this design."

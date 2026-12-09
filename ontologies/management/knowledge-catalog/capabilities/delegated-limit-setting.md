@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
 ---
 
 # Delegated limit setting
@@ -43,7 +44,7 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: set
 
 ## Starts when
 
-Limits are first needed, are due for review, or a team or Finance shows that a limit no longer fits (trigger of `mgmt:journey/delegated-limit-setting`; candidate). Drafting waits until the board has approved the risk appetite (Strategy & Governance 5; the risk appetite is in the board's reserved set, Strategy & Governance 1).
+Limits are first needed, are due for review, or a team or Finance shows that a limit no longer fits (trigger of `mgmt:journey/delegated-limit-setting`; candidate). Drafting waits until the board has approved the risk appetite (Strategy & Governance 5; the risk appetite is in the board's reserved set, Strategy & Governance 1). The appetite comes from [Risk appetite setting](risk-appetite-setting.md), which this capability `requires` (open register item mgmt-066).
 
 ## Ends when
 

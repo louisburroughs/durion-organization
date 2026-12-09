@@ -8,7 +8,8 @@
 #          pt:catalog/invariant/consensus-not-voting;
 #          pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning;
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# Not specified because undecided: how far the corporate brand's usage rules bind the positioning; whether the
+# Settled (open-register pt-110): corporate brand rules do not bind a product brand (Go-to-Market 12).
+# Not specified because undecided: whether the
 #          positioning passes the disclosure gate when it leaves the company; what a positioning must state; whether a
 #          market study is a condition; what happens to material in circulation when the positioning changes.
 #          See Open questions in capabilities/product-positioning.md.

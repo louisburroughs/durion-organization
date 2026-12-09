@@ -247,4 +247,4 @@ events: []
 open_questions:
   - "No event is written: the report reaches Enterprise risk only inside the team's risk report (L3), assembled in Project management; the hand-over is inside the Product Team."
   - "The portfolio review's collection of the report is still open (contract open question 3); the read operation keeps its undecided error for it."
-  - "Whether the team's consensus is an input every report needs is open (contract open question 1); if it is, approval by one role is not enough and the design changes."
+  - "Settled by pt-028: the team's consensus is not an input to this report; approval by the Team finance steward is enough, and the team's consensus approves the whole risk report in Team risk reporting."

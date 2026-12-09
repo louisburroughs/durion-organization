@@ -10,8 +10,10 @@
 #        pt:catalog/invariant/consensus-not-voting
 # The order "team agreement, then publication" rests on the candidate journey (stages 4 and 5). Who agrees the
 # criteria, the invitation of views and the read of the role and pay framework rest on the steward survey decisions.
-# Not covered, because undecided: where the criteria are published and who may read them; what follows when a
-# draft does not fit the published role and pay framework; which report informs the Management Team; whether
+# Open register (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, tech-059 and tech-063):
+# a draft that does not match the published role and pay framework is not published; the agreed criteria are
+# reported by Advancement and transfer reporting (no member names) and also sent to Talent acquisition's frameworks.
+# Not covered, because undecided: where the criteria are published and who may read them; whether
 # transfer has criteria of its own; what happens to findings resting on earlier criteria.
 # See Open questions in capabilities/advancement-criteria-definition.md.
 Feature: Advancement criteria definition
@@ -38,6 +40,29 @@ Feature: Advancement criteria definition
     When publication is asked for
     Then the criteria are not published
     And drafting the criteria did not wait for the role and pay framework
+
+  Scenario: Criteria that do not match the published role and pay framework are not published
+    Given criteria and paths have been drafted and agreed by the Technical Team
+    And the published role and pay framework has been read
+    And the criteria do not match it
+    When publication is asked for
+    Then the criteria are not published
+    And no advancement is decided on them
+    And the Technical Team revises the criteria, or sends a request to the Management Team in the next advancement and transfer report
+    And the role and pay framework stays as the Management Team published it
+
+  Scenario: A request for a role that is missing goes to the Management Team
+    Given the criteria need a role that the published role and pay framework does not have
+    When the Technical Team asks for the role
+    Then the request goes to Talent acquisition and the Management Team decides
+    And the request does not travel only in the Technical Team's advancement and transfer report
+
+  Scenario: Agreed criteria are reported without member names
+    Given the Technical Team has agreed and published criteria and paths
+    When the next advancement and transfer report is made
+    Then the Management Team is told of the agreed criteria
+    And the report is also sent to Talent acquisition's role and pay frameworks
+    And the report names no member
 
   Scenario: A draft the team has not agreed is not published
     Given criteria and paths have been drafted

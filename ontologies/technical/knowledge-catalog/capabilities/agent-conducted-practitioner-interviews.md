@@ -23,6 +23,7 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
 ---
 
 # Agent-conducted practitioner interviews
@@ -77,6 +78,10 @@ Not settled; each is an open question:
 - Whether an agent may conduct a session with no person present (open question 1).
 - What a pilot must cover beyond the success criteria written beforehand, and what counts as a new version (open question 2).
 - How consent is obtained and recorded, and which jurisdictions' law applies (open questions 3 and 4).
+
+## Trial and test
+
+The pilot of a new version (Knowledge Engineering 8), judged against criteria written beforehand, is the trial of this method. The missed-ambiguity test applies to Ambiguity detection only; no test is invented for the interview method (open-register tech-041).
 
 ## Rules it depends on
 

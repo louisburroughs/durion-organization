@@ -127,7 +127,6 @@ operations:
     guarantees: [1, 2, 3, 4, 5, 7, 8, 9, 10, 11]
     errors:
       - "bss.not-ready.team-move-not-confirmed"
-      - "bss.undecided.team-move-signal-not-defined"
       - "bss.not-ready.handover-not-done"
       - "bss.undecided.access-policy-not-defined"
       - "bss.undecided.access-change-order-on-move"
@@ -141,7 +140,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Decided: the triggers, the handover first and the change of shared secrets (Data Management & Security 8 and 9). Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). The row that carries the signal, which fact confirms a move, the order with access provisioning and who is told are open (contract open questions 1, 2, 3 and 5)."
+    open_note: "Decided: the triggers, the handover first and the change of shared secrets (Data Management & Security 8 and 9). Proposed, not decided: an AI agent may remove access by rule with no person present, because the graph's mode is deterministic and gives speed as the reason (entry open question 10). The signal's row is settled (open register bss-003, 9 December 2026; source ontologies/management/domain-models/reviews/open-register/FINAL-SET.md): Joiner and leaver setup is the one sender and Identity & access management's context-map row carries it. Which fact confirms a move, the order with access provisioning and who is told are open (contract open questions 2, 3 and 5)."
 
   - id: "bss:operation/access-revocation/read-access-removal"
     purpose: "Read what access revocation removed for an employee's move and what it left in place."

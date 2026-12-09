@@ -115,14 +115,14 @@ operations:
       - "mgmt.undecided.high-wage-area-adjustment"
       - "mgmt.undecided.pay-and-reward-discretion"
       - "mgmt.not-permitted.profit-share-not-a-pay-decision"
-    permission: "mgmt:permission/pay-and-reward-decisions/propose-pay-and-reward-decision"
+    permission: "mgmt:permission/pay-and-reward-decisions/record-pay-and-reward-decision"
     callers:
       roles:
         - "mgmt:role/reward-and-retention-specialist"
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Replaces the propose, approve and decline operations (mgmt-084): the rate applies by rule, with review after effect only. What 'reward' covers besides base pay is open (contract open question 1). Who else is told of the decision, and from what date it takes effect, are open (contract open question 4). The permission id keeps its earlier name until `generate_tools.py` is run by the steward; the permissions rows for approve and decline go with their operations."
+    open_note: "Replaces the propose, approve and decline operations (mgmt-084): the rate applies by rule, with review after effect only. What 'reward' covers besides base pay is open (contract open question 1). Who else is told of the decision, and from what date it takes effect, are open (contract open question 4). The permissions rows for propose, approve and decline go and a record row is added when `generate_tools.py` is run."
 
 open_questions:
   - "The hand-over of the decision to Payroll & benefits stays inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced, so no event is defined."

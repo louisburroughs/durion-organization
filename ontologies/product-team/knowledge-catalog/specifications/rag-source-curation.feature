@@ -9,8 +9,8 @@
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog,
 #        pt:catalog/policy/reference-material-rights-not-assumed
 # Not covered, because undecided: who clears a licence for non-software reference material; how often a source
-# is reviewed; what happens to catalog entries resting on a withdrawn source; what curation does when a team
-# adopts agent tooling. See Open questions in capabilities/rag-source-curation.md.
+# is reviewed; what curation does when a team
+# adopts agent tooling. Decided 9 December 2026 (open register pt-006): entries resting on a withdrawn source. See Open questions in capabilities/rag-source-curation.md.
 Feature: RAG source curation
 
   Scenario: A source is held as evidence only once a person confirms its licence and accepts it
@@ -41,3 +41,11 @@ Feature: RAG source curation
     And it has been superseded or is no longer licensed
     When the Practitioner researcher approves its withdrawal
     Then the source is removed from the product's RAG
+
+  # Basis: open register pt-006 (FINAL-SET.md)
+  Scenario: A withdrawal leaves handed-over evidence as it was
+    Given evidence has been handed over from a source held in the product's RAG
+    When the source is withdrawn
+    Then the evidence already handed over is not changed
+    And the withdrawal is noted in Catalog version history as "source withdrawn on" the date
+    And the Catalog steward is told

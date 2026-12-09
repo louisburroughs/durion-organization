@@ -15,6 +15,8 @@ sources:
   - tech:catalog/capability/migration-method-development
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)
 ---
 
 # Portability pattern capture
@@ -65,7 +67,6 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 
 Not settled; each is an open question:
 
-- How the measure applies to a pattern drawn from trials on a sample application (Open questions 1).
 - What closes a mandatory change for the capture of its lessons (Open questions 3).
 - How ontology check results reach this subdomain (Open questions 4).
 
@@ -95,8 +96,8 @@ None. A portability pattern describes how applications move between technologies
 
 ## Open questions
 
-1. **Preserving the ontology.** The measure is decided (Experimentation & Innovation 9): a product's catalog and graph from before the transfer, with ontology coverage stating domain coverage and guide 6 completeness. How it applies to a pattern drawn from trials on a sample application, which has no product catalog, is open (existing code `tech.undecided.ontology-preservation-measure-not-defined`); such a pattern is catalogued only marked "ontology check missing".
-2. **Generalizing out of a team's terms. Settled** (Experimentation & Innovation 10): a pattern enters the pattern catalog only once generalized beyond one team and used in at least one product. Which capability of Generalization & validation generalizes a pattern (Innovation generalization, `tech:capability/innovation-generalization`, is the candidate) and what counts as "used in a product" are not recorded.
+1. **Preserving the ontology.** The measure is decided (Experimentation & Innovation 9): a product's catalog and graph from before the transfer, with ontology coverage stating domain coverage and guide 6 completeness. **Settled** (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer. A trial or pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (code `tech.not-ready.ontology-check-missing`, proposed).
+2. **Generalizing out of a team's terms. Settled** (Experimentation & Innovation 10): a pattern enters the pattern catalog only once generalized beyond one team and used in at least one product. Which capability of Generalization & validation generalizes a pattern (Innovation generalization, `tech:capability/innovation-generalization`, is the candidate) is not recorded. **What counts as "used in a product" is settled** (open register, tech-054): the adopting team's own record of the shipped component, read in the one register in Reusable frameworks & components through `tech:capability/innovation-adoption-register`; a Product Team's architecture decision record in `pt:capability/architecture-and-framework-selection`, once the team has chosen to share it (tech-051), may be an optional supplementary source, never the only record.
 3. **When a mandatory change closes.** The journey's outcome captures lessons "once the change closes"; no capability or decision says what closes a change (all teams done, the fixed date passed, or Shared services management's word), and no context-map row tells this subdomain. Capture is therefore not tied to a closure here. Needs agreement from `mgmt-shared-operations`.
 4. **Ontology check results.** The check that an ontology survived a transfer sits in Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering; `tech:journey/migration-method-development`, stage 4); no context-map row carries their results here (existing code `tech.undecided.migration-method-input-not-agreed`). Needs agreement from `tech-knowledge-engineering`.
 5. **What comes back.** The row runs one way; whether Reference architectures & patterns tells this subdomain which patterns it has used is not recorded. Needs agreement from `tech-architecture-standards`.

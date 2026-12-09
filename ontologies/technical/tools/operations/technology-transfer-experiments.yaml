@@ -116,7 +116,7 @@ operations:
     errors:
       - "tech.not-ready.trial-transfer-not-judged"
       - "tech.not-found.trial-transfer-not-found"
-      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.not-ready.ontology-check-missing"
     permission: "tech:permission/technology-transfer-experiments/approve-trial-result"
     callers:
       roles:
@@ -129,7 +129,7 @@ operations:
       moment: before_effect
       what_is_approved: "The steward's judgement of the trial, as recorded with the method it tried."
     open: true
-    open_note: "The measure is decided (Experimentation & Innovation 9: a product's catalog and graph before the transfer), but how it applies to a trial on a sample application is open (contract open question 1)."
+    open_note: "The measure is decided (Experimentation & Innovation 9: a product's catalog and graph before the transfer; open register, tech-053: a trial on a sample application is marked 'ontology check missing'). Open: who runs the check in a Technical Team trial (contract open question 1)."
 
   - id: "tech:operation/technology-transfer-experiments/decline-trial-result"
     purpose: "Decline a trial result as not a reliable account of the trial, so that nothing is recorded as judged."

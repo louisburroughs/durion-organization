@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-083)
 ---
 
 # Corporate records keeping: capability contract
@@ -112,7 +113,7 @@ No edge is reported to Shareholder vote administration (stage 5) or Above-limit 
 ## Open questions
 
 1. Guarantees 2 and 3 rest on the candidate mode and on the board reporting contract, not on a recorded rule about corporate records.
-2. Settled on 7 December 2026 (Strategy & Governance 8): official mail is routed by rule with no approval (guarantee 8). The tool design still carries an approval on the routing operation, because the capability's primary mode requires one; reported in the survey knock-on notes.
+2. Settled on 7 December 2026 (Strategy & Governance 8) and closed on 9 December 2026 (open register item mgmt-083): official mail is routed by rule with no approval (guarantee 8). The tool design's routing operation has no approval block; approval stays on the operations that change the register of directors and officers, board minutes and resolutions, and the registered-agent record.
 3. Four hand-overs cross a domain boundary with no context-map row (Outputs; Inputs, last row). Reported, not invented.
 4. Whether the link with the registered agent should have a contract of its own (the same question as board reporting contract, open question 2, for the board).
 5. What is kept when the board declines a matter. An abandoned transaction is recorded with its reasons (guarantee 11); in which record (minutes or a separate register) is not recorded.

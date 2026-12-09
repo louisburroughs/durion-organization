@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
 ---
 
 # Shared vendor contract ownership
@@ -75,6 +77,8 @@ Settled by a recorded decision:
 - The capability is asked to configure the standard billing service, to hold its data, or to give staff access to the provider's console. None is done here (decision on the standard billing service).
 
 - The vendor's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned: for a vendor every product depends on the matter returns to the Technical Team (a failed check, with the check and why; leftover L4), and nothing is integrated or added to the reusable set before signature (Shared Operations 6).
+- The vendor passes the checks but will not sign on terms the corporation can accept (decided 9 December 2026, mgmt-055): this is not a failed check. Procurement records "returned: terms not agreed" (through `record-vendor-return` of supplier risk and exit planning), the return goes to the Technical Team on the same existing row as a failed check, nothing is contracted meanwhile, and the Technical Team's recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it (`tech:capability/shared-vendor-selection` re-recommends).
+- A team asks to hold a separate contract with, or order outside, a shared vendor's contract (decided 9 December 2026, pt-085): a team holds no separate contract with the shared vendor for what the shared contract covers and orders under it through Procurement; a team's purchase from another vendor, or of what the shared contract does not cover, stays its own within its limits; a team's own purchase of a component Durion has recommended is recorded as an adoption in `recommendation-and-adoption-register`. Ordering under the shared contract adds no approval gate on the team's purchase.
 - The vendor is to be exited: the Management Team decides by consensus, after Enterprise risk has checked the continuity plan; the contract stays held until that decision (Shared Operations 5).
 - A shared vendor is being replaced: the new contract is signed before any switch-over, and the old one ends only when every product has switched or has an agreed fallback; each team approves its own release by consensus (Technical decisions, Architecture & Standards 15).
 - A product ends: its end leaves the shared vendors' contracts untouched (Finance 13).

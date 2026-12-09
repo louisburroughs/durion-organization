@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
 ---
 
 # Budget tracking and variance
@@ -76,7 +77,7 @@ From the triggers of the journeys that use it (candidates):
 - For an unplanned need: the need and its cost are stated, and the team knows whether what remains of the agreed budget, worked out from the latest actuals, covers it (`pt:journey/budget-revision`, stage 1; Finance 8). A shortfall is made known to the team (Finance 9).
 - When the team defers or refuses a need, the deferral or refusal is recorded here (Finance 9).
 
-The capability does not decide. What the team does about a variance or an uncovered need is its own decision: a revised draft budget goes to the team's consensus, and extra funding is a separate funding request to Product portfolio management (Management Team), which decides with Capital planning (Finance 9).
+The capability does not decide. What the team does about a variance or an uncovered need is its own decision: a revised draft budget goes to the team's consensus, and extra funding is a separate funding request to Product portfolio management (Management Team), which decides with Capital planning (Finance 9). This capability sends that request for a running team's shortfall (decided 9 December 2026, pt-055; no new capability, and the request is no longer carried "for now"). Operating budget planning sends it for a new product's first budget.
 
 ## Exceptions
 

@@ -226,11 +226,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: whether a replanning within the cycle needs the team's consensus. The cycle's plan does (Team Management 1); the consensus is taken in Consensus decision-making, so no approval block is written here."
+    open_note: "Contract open questions 5 and 6 (what the plan names, where it is recorded). Contract open question 1 is closed (open register tech-065): the cycle's plan needs whole-team consensus; a replanning within the cycle needs the agreement of the members whose commitments change. The consensus is taken in Consensus decision-making, so no approval block is written here."
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract carries the priorities, the declared mandatory change and its date, or the method and tooling work into Project management (contract open question 4); the hand-offs to Commitment matching and Staffing needs planning stay inside the Team Management domain."
-  - "No operation takes the plan to the team's consensus decision: the cycle's plan needs it (Team Management 1) and it is taken in Consensus decision-making, in the same domain; whether a replanning within the cycle needs it is open (contract open question 1)."
+  - "No operation takes the plan to the team's consensus decision: the cycle's plan needs it (Team Management 1) and it is taken in Consensus decision-making, in the same domain; a replanning within the cycle needs only the agreement of the members whose commitments change (open register tech-065)."
   - "No operation tells Shared services management at once that the method or tooling for a mandatory change cannot be ready in time (Team Management 14): the context-map row is decided but not yet added and no cross-domain contract or event exists. An operation and an event wait on them."
   - "No operation replans mentor capacity: stage 5 of the membership-adjustment journey adds Mentor capacity monitoring (Team Management 6), which has its own tool design."
   - "Personal-data flags on the plan, the planned work and the workload view are set to false as a proposal; whether they name members is open (contract open question 5)."

@@ -194,7 +194,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: false
-    open_note: "Closed by the steward survey (Architecture & Standards 8): Reusable frameworks & components is told; pending intake stops and a review starts, without automatic removal."
+    open_note: "Closed by the steward survey (Architecture & Standards 8): Reusable frameworks & components is told; pending intake stops and a review starts, without automatic removal. Closed by tech-044 (9 December 2026): this capability holds the review; it re-evaluates the components in the maintained set that rest on the withdrawn outcome, and no new capability or operation is added."
 
 open_questions:
   - "Teams reach this capability by service request (Procurement Advisory 4), but no context-map row yet carries the request or the answer, and no operation takes a service request (contract open question 4)."

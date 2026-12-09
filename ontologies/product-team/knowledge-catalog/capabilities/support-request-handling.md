@@ -107,7 +107,7 @@ Jurisdiction: support requests and breach notices carry personal data of custome
 
 ## Open questions
 
-1. **Which capability tells customers of a breach.** Settled as to where (steward survey, Data Management & Security 7): through Customer success & accounts, not Customer support. Still open: which capability there; the journey map still puts Support request handling at stage 3.
+1. **Which capability tells customers of a breach.** Settled (steward survey, Data Management & Security 7; open register, pt-056): `pt:capability/customer-breach-notice-delivery` in Customer success & accounts delivers the approved notice only through the Customer success partner and Customer support, and `triggers` this capability for customers' replies. Customer support delivers the notice as asked but writes no wording of its own. The graph's use of this capability at stage 3 of `bss:journey/personal-data-breach-notification` is to be changed to the new capability (see the notes).
 2. **Route from Privacy & data protection.** Settled (Data Management & Security 7): a new row carries the decision to Customer success & accounts.
 3. **Who notifies the individuals** when Durion serves a business customer is still open; who approves a notice is settled (Privacy & data protection; in a declared emergency Brand & corporate communications approves only public messages). Neither is a question for Customer support any longer.
 4. **The set limits for AI.** Settled as to where they are set (steward survey, Customer Experience 6): in the agreed support service design, and until it is agreed a person handles every request. The limits a team agrees, and whether a breach-related request is a sensitive case, are not recorded.

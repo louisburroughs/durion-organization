@@ -16,6 +16,7 @@ sources:
   - guidelines/product-ontology/07-domain-agents.md (Who may invent; Asking the steward; Proposed)
   - pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
   - tech:catalog/capability/agent-tooling-from-methods
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
 ---
 
 # Rule proposal for stewards
@@ -70,6 +71,10 @@ Not settled; each is an open question:
 - How a method version is tested for keeping proposals labelled and leaving decisions to human stewards (Open questions 1).
 - Whether a rule proposal also carries the decision behind the rule into Model decision record (Open questions 2).
 - What happens to proposals drafted under a method version that is later revised (Open questions 6).
+
+## Trial and test
+
+A version of this method is tried in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) before it is approved. The missed-ambiguity test applies to Ambiguity detection only; no test is invented for rule proposal (open-register tech-041).
 
 ## Rules it depends on
 

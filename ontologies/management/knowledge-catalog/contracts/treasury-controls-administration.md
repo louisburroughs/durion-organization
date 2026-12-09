@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
 ---
 
 # Treasury controls administration: capability contract
@@ -81,7 +82,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A change is asked for to a bank account or control that does not exist | `mgmt.not-found.bank-account-or-control-not-found` (*new*) | Nothing is changed | Checks which account or control is meant |
 | What a treasury procedure or a release control requires must be known and is not recorded | `mgmt.undecided.treasury-procedures-not-defined` (*new*) | Nothing is assumed about the number of authorizations or any amount | Stops and raises the open question (entry, open question 1) |
 | A run is to be released and it has not been approved within the cash plan | `mgmt.not-ready.payment-run-not-approved` | Nothing is released (guarantee 7) | Takes the run to payment run planning |
-| The person releasing scheduled the run or pays from it | Code to be added (see the knock-on notes for this domain) | Nothing is released (guarantee 7) | Has a role holder who did neither release it |
+| The person releasing scheduled the run or pays from it | `mgmt.not-permitted.release-by-scheduler-or-payer` | Nothing is released (guarantee 7) | Has a role holder who did neither release it |
 | Whether the bank mandate needs two authorizations for a release must be known and is not recorded | `mgmt.undecided.cash-movement-authority-not-defined` | No cash is moved on an assumed mandate | Stops and raises the question with Governance |
 | The bank has not confirmed that a change is in effect | `mgmt.provider-unavailable.bank-change-not-confirmed` (*new*) | The change is not treated as in force. Open: what holds meanwhile | Asks the bank again; Open |
 | Capital expected does not arrive, arrives in part, or cannot be matched to an investor | `mgmt.undecided.capital-receipt-not-matched` | Nothing is given as received that the bank has not confirmed; an investor whose capital falls short stays with New investor relations (Finance & Investor Relations 15) | For a shortfall, New investor relations keeps the investor; for a receipt that cannot be matched, stops and raises the open question (entry, open question 6) |

@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
 ---
 
 # Build-or-buy evaluation
@@ -67,8 +69,9 @@ Settled by a recorded decision or a catalog rule:
 - **A component for shared use is bought in Procurement.** The Management Team's Procurement buys and holds the contract for anything used across teams; a Product Team buys and holds its own model provider account within its limits (Procurement Advisory 4).
 - **Teams reach it by service request.** A Product Team or Business Support asks for an evaluation by service request; the outcome obliges the team to nothing (Procurement Advisory 4).
 - **A comparison prepared with AI is not an outcome.** The accountable role decides (graph mode reason; candidate).
-- **A withdrawn outcome stops pending intake and starts a review.** When an outcome is withdrawn, pending Component intake of that component stops, and a review of components already in the maintained set starts; nothing is removed automatically (steward survey, Architecture & Standards 8).
+- **A withdrawn outcome stops pending intake and starts a review.** When an outcome is withdrawn, pending Component intake of that component stops, and a review of components already in the maintained set starts; nothing is removed automatically (steward survey, Architecture & Standards 8). This capability holds that review after its own outcome is withdrawn: it re-evaluates the components in the maintained set that rest on the withdrawn outcome. No new capability is added, and `tech:capability/component-advisory-and-withdrawal` stays limited to a fault in a shared component (tech-044, 9 December 2026).
 - **A changed recommendation is approved here.** Recommended component watch finds; this capability approves a changed recommendation, keeping one sourcing decision point (steward survey, Architecture & Standards 13).
+- **A vendor returned for terms not agreed is handled the same way (mgmt-055, 9 December 2026).** A vendor that passed the checks but will not sign on acceptable terms returns as "returned: terms not agreed", and the recommendation stands as "returned" until this capability confirms or changes it.
 - **A returned vendor is confirmed again or replaced here.** When Procurement returns a vendor every product depends on because it failed the supplier risk assessment, the exit plan or the vendor security and privacy check, the recommendation stands as "returned: checks failed" and nothing is contracted. This capability either confirms the same vendor once the failure is remedied or approves a changed recommendation, which comes back to Procurement on the existing selection row and restarts the checks. Procurement may suggest another vendor only as a candidate for evaluation; the Technical Team decides whether to evaluate it (L4, 9 December 2026).
 
 Not settled; each is an open question:

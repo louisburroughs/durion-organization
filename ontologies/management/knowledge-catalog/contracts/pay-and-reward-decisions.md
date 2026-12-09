@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-084)
 ---
 
 # Pay and reward decisions: capability contract
@@ -41,8 +42,7 @@ Promises Payroll & benefits that every pay and reward decision it is asked to pa
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved pay and reward decision | Pay and reward decision (Management glossary), within the published pay rates | Payroll & benefits (payroll processing), to be paid | yes |
-| That a proposed decision was declined at approval | A fact about the proposal | Reward and retention specialist; nothing passes to Payroll & benefits | yes |
+| The pay and reward decision, applying the published rate of the role held | Pay and reward decision (Management glossary), within the published pay rates | Payroll & benefits (payroll processing), to be paid | yes |
 
 ## Preconditions
 
@@ -101,6 +101,6 @@ People strategy `precedes` this capability; the edge is in the [people strategy 
 
 1. What a pay and reward decision can decide (entry, open question 1). Guarantee 1 is written for the reading that base pay is the published rate of the role held; if a published rate is a range, guarantees 1 to 3 and the first error change.
 2. Settled (guarantee 7; steward survey Human Resources 11): the yearly adjustment is a change to the frameworks in Talent acquisition.
-3. Settled (guarantee 4; steward survey Human Resources 11): no case approval. The graph's candidate mode (AI-led and human-approved) now states an old position; the tool design keeps its approve and decline operations until the mode is changed in the graph. The codes `mgmt.declined.pay-and-reward-decision-not-approved` and `mgmt.not-ready.pay-and-reward-decision-not-approved` are no longer used in this contract.
+3. Settled (guarantee 4; steward survey Human Resources 11; open register mgmt-084): no case approval. The graph's mode is deterministic. The tool design has one operation, `record-pay-and-reward-decision`, which applies the role's published rate by rule with review after effect only; the approve and decline operations and their approval blocks are removed. The codes `mgmt.declined.pay-and-reward-decision-not-approved` and `mgmt.not-ready.pay-and-reward-decision-not-approved` are retired once nothing cites them (mgmt-099 rule).
 4. Who is told of a decision besides Payroll & benefits (the employee; Employment & separation for the agreement and the record), and from what date it takes effect (entry, open question 6).
 5. Outside evidence is missing for pay equity, pay transparency and notice of a pay change (US federal and state, then Canada); see the run notes.

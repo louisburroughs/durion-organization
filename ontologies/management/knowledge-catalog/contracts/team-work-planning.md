@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2, 3, 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
 ---
 
 # Team work planning: capability contract
@@ -64,7 +66,7 @@ Promises the Management Team that it has one current work plan, that a draft or 
 6. Planning makes, changes or reopens no decision of the team, and the plan holds no member's position on a deadlocked matter (entry, Exceptions and Personal data; no scenario).
 7. During an investigation of a complaint about a member, the team's work is replanned from the notice that the member's responsibilities need cover for a time; the plan holds no complaint content ("During an open complaint the team plans from a cover notice only"; steward survey decision, Team Management 11).
 
-It promises nothing about which matters fall under which subject (open question 1), or about an outcome on a reserved matter beyond that it needs both the CEO and the CTO.
+Which matters fall under which subject is settled (open register mgmt-085; [own-deadlock-handling](own-deadlock-handling.md), guarantees 13 and 14). It promises nothing about an outcome on a reserved matter beyond that it needs both the CEO and the CTO.
 
 ## Error behaviour
 
@@ -79,7 +81,7 @@ All codes below are new with this contract, except where marked (exists).
 | Work to open a vacancy or hand over a candidate, or other work that carries out direction on people and hiring, finance or sales, is to be planned before the team has reached consensus | `mgmt.not-ready.hiring-direction-awaits-team-consensus` (worded for hiring; would need widening to every direction) | Nothing is planned for it (guarantee 4) | Take the matter back to the team's consensus decision |
 | The team still cannot reach consensus after direction | `mgmt.undecided.no-consensus-after-direction` (exists) | Nothing is planned for it (guarantee 4) | Stop and raise the open question |
 | The plan is asked to allocate or reallocate a responsibility | `mgmt.declined.team-work-plan-allocates-no-responsibility` | No responsibility is allocated (guarantee 5) | Take the need to Responsibilities & TMLUs |
-| An outcome the CEO or the CTO decided is to be carried out and it is not set which subject the matter falls under | `mgmt.undecided.executive-outcome-carrying-out` | Open; nothing is planned on the caller's assumption | Stop and raise the open question (open question 1) |
+| An outcome the CEO or the CTO decided is to be carried out and the record does not show which subject the matter falls under (narrowed, mgmt-038: the classification itself is settled, so whether the answer settles the matter or is direction cannot be told only from a missing subject) | `mgmt.undecided.executive-outcome-carrying-out` | Nothing is planned on the caller's assumption | Stop and have the subject shown on the record first (open question 1) |
 | The outcome to carry out was decided by the CEO or the CTO and how it is recorded is not settled | `mgmt.undecided.executive-outcome-recording` (exists) | Nothing is planned from an unrecorded outcome | Stop and raise the open question (team decision recording, open question 2) |
 | The work that carries an outcome out sits in another domain of the Management Team | `mgmt.undecided.outcome-work-in-another-domain` | Open; nothing is handed to that domain | Stop and raise the open question (open question 3) |
 
@@ -111,7 +113,7 @@ No edge to Own-deadlock handling: it comes before recording (stage 4 before stag
 
 ## Open questions
 
-1. *Partly settled (Management domain map, Decisions from review, 7 December 2026):* guarantees 3 and 4. Which matters fall under which subject is not set.
+1. *Partly settled (Management domain map, Decisions from review, 7 December 2026):* guarantees 3 and 4. Which matters fall under which subject is settled (open register mgmt-085).
 2. *Settled (steward survey decision, Team Management 3):* the members approve their plan by consensus. The tool design names the work coordinator as the role that records it, as the graph has no role for a member.
 3. Whether the carrying out of an outcome whose work sits in another domain of the Management Team is planned here; no context-map row carries it. The Board's answer to the survey question (Team Management 2) does not say.
 4. The planning period and its cadence.

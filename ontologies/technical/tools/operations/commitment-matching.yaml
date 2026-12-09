@@ -56,7 +56,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 6: where a match is recorded, and for how long, is not stated."
+    open_note: "Contract open question 6 is closed as to where: a match is the team's own record, with no separate subdomain record (open register tech-067). How long it is kept is not stated."
 
   - id: "tech:operation/commitment-matching/propose-commitment-match"
     purpose: "Compare the planned work with the members' recorded commitments and propose matches, showing the work no commitment covers."
@@ -153,7 +153,7 @@ operations:
       required: true
       approver_role: "tech:role/work-coordinator"
       moment: before_effect
-      what_is_approved: "The member's own agreement to the match, which is the approval (Team Management 4); the approver role records it. Which role records it stays parked (Management open question 7)."
+      what_is_approved: "The member's own agreement to the match, which is the approval (Team Management 4); the approval is the agreement of the member whose commitment it is (and the covering member's), stated as 'the member concerned' with no role id (open register pt-039). The approver role shown is only the candidate recording role; which role records it stays parked (open register tech-098; Management open question 7)."
     open: false
     open_note: ""
 

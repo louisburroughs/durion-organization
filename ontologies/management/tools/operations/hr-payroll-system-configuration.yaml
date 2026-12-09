@@ -93,6 +93,48 @@ operations:
     open: true
     open_note: "Pay moves by rule when a loaded rate takes effect (steward survey Human Resources 11). The form of a rate is open (entry open question 3)."
 
+  - id: "mgmt:operation/hr-payroll-system-configuration/record-configuration-change-test"
+    purpose: "Record that the configuration change which carries a loaded rate was tested, and the result, before the rate takes effect."
+    kind: command
+    when_to_use: >-
+      Use it after a change that loads published rates has been prepared and tested, and before it
+      is approved to take effect. A loaded pay rate takes effect only after the configuration change
+      that carries it has been tested (open register mgmt-067).
+    when_not_to_use: >-
+      Do not use it to approve or decline the change, to run the test of a platform, or to change a
+      rate. It records a result; it does not decide that the rate is loaded.
+    inputs:
+      - fact: "The prepared change that carries the loaded rates"
+        from: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+        required: always
+      - fact: "The result of testing the change"
+        from: "mgmt:role/payroll-and-benefits-administrator"
+        personal_data: false
+        required: always
+        note: "Open: how the test is run; a test that touches personal data is not designed here."
+    outputs:
+      - fact: "That the change was tested, and with what result"
+        to: "mgmt:subdomain/payroll-benefits"
+        personal_data: false
+    preconditions: [2, 4]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-ready.configuration-change-not-tested"
+    permission: "mgmt:permission/hr-payroll-system-configuration/record-configuration-change-test"
+    callers:
+      roles:
+        - "mgmt:role/payroll-and-benefits-administrator"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/payroll-and-benefits-administrator"
+      moment: before_effect
+      what_is_approved: "That the recorded result is the result of testing the change that carries the loaded rates."
+    open: false
+    open_note: ""
+
   - id: "mgmt:operation/hr-payroll-system-configuration/approve-rate-load"
     purpose: "Approve a prepared change so that the HR/payroll system holds the published base pay rates."
     kind: command
@@ -115,13 +157,13 @@ operations:
       - fact: "The rates the HR/payroll system holds"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: false
-    preconditions: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
     guarantees: [1, 2, 3, 6, 7]
     errors:
       - "mgmt.declined.rate-differs-from-published"
       - "mgmt.not-ready.configuration-change-not-approved"
       - "mgmt.not-ready.platform-work-not-done"
-      - "mgmt.undecided.configuration-change-testing"
+      - "mgmt.not-ready.configuration-change-not-tested"
     permission: "mgmt:permission/hr-payroll-system-configuration/approve-rate-load"
     callers:
       roles:
@@ -134,7 +176,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the HR/payroll system is to hold the published rate for each published role."
     open: true
-    open_note: "A change is tested before a loaded rate takes effect (steward survey Human Resources 11); where the testing sits, and who may approve, are open (contract open questions 2 and 3)."
+    open_note: "A change is tested before a loaded rate takes effect (steward survey Human Resources 11); the testing sits in this capability as precondition 4 (open register mgmt-067) and is recorded by record-configuration-change-test. Who may approve is open (contract open question 3)."
 
   - id: "mgmt:operation/hr-payroll-system-configuration/decline-rate-load"
     purpose: "Decline a prepared change, so that the HR/payroll system keeps the rates it held."
@@ -183,5 +225,5 @@ open_questions:
   - "Only the loading of published rates is designed. The capability's other changes (plans, payroll tax and leave set-up, profit-share eligibility, a system brought into use) touch personal data and have no contract yet."
   - "The published rates reach Payroll & benefits from Talent acquisition inside Human Resources (one domain, shared model); no event is defined for them."
   - "The context-map row Workplace technology & support to Payroll & benefits has no cross-domain contract, so no event carries platform work; that contract belongs to Workplace technology & support."
-  - "No capability covers testing a payroll change before it pays anyone (gap in mgmt:journey/hr-payroll-system-change stage 4); no test operation is designed."
+  - "Closed (mgmt-067, mgmt-044): the testing of a payroll change before it pays anyone sits in this capability as precondition 4 and the operation record-configuration-change-test; no new capability. The gap in mgmt:journey/hr-payroll-system-change stage 4 should name this capability."
   - "The same candidate role prepares, approves and declines. Whether the approver may be the role holder the change was prepared for is a role question and is not recorded."

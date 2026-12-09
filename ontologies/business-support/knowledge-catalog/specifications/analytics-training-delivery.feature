@@ -3,7 +3,9 @@
 # steward: TBD
 # capability: bss:capability/analytics-training-delivery
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 6),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
+# No scenario states how long a retired training offer stays readable: the notice period is not recorded.
 # Roles named here are candidate roles from the graph; none is agreed.
 Feature: Analytics training delivery
   Team members are trained in the shared analytics methods and reporting
@@ -49,6 +51,15 @@ Feature: Analytics training delivery
     When the teams concerned are trained to report to the clarified standard
     Then the teams correct their own figures if they need to
     And Business Support neither judges nor corrects the teams' numbers
+
+  Scenario: At the scheduled review the training offer is marked to keep, revise or retire
+    Given the scheduled review point has been reached
+    And usage and satisfaction evidence has been gathered
+    When the analytics methods steward approves the proposed marks
+    Then the analytics training offer is marked to keep, to revise or to retire
+    And training marked to revise stays available as last approved until a revised release is approved
+    And training marked to retire stays readable, marked retired, for a notice period
+    And Service catalog & service levels receives all three marks
 
   Scenario: Business Support trains and does not produce the team's analysis
     Given a team's members have received analytics training

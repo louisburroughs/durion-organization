@@ -5,18 +5,19 @@
 #
 # Scope: pt:journey/operating-budget-setting, stage 3, and the capability contract only.
 # Kept visible: the guidance is a service to the team and never an approval gate. The team's
-# request is an input fact. The approval block below is the Sourcing advisor's review AFTER
-# the effect, of the guidance only, never of the team's purchase, order or budget.
+# request is an input fact. The approval blocks below are the Sourcing advisor's review BEFORE
+# the guidance reaches the team (Product Team decision Finance other 16; open register bss-054),
+# of the guidance only, never of the team's purchase, order or budget.
 
 id: "bss:tools/operations/budget-and-limit-guidance"
 status: draft
 steward: TBD
-version: 0.1.0
+version: 0.2.0
 
 capability: "bss:capability/budget-and-limit-guidance"
 contract: "bss:catalog/contract/budget-and-limit-guidance"
 
-mode: "ai-autonomous"
+mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
@@ -72,16 +73,19 @@ operations:
     open: true
     open_note: "Contract open question 5: how the published limits reach this subdomain. While the budget is being set the check is against the team's draft (contract guarantee 8; Finance 5). Missing limits or budget no longer stop it (Procurement Advisory 2). Whether a team's own role may run the check itself is not recorded."
 
-  - id: "bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance"
-    purpose: "Give a team guidance on how its planned buying fits within its budget and the published outside-buying limits."
+  - id: "bss:operation/budget-and-limit-guidance/propose-budget-and-limit-guidance"
+    purpose: "Prepare, for a team that has asked, guidance on how its planned buying fits within its budget and the published outside-buying limits, as proposed guidance not yet given to the team."
     kind: command
     when_to_use: >-
       Use it when a team has asked how to buy within its budget and limits and has stated what
       it plans to buy; in this journey, on the team's draft operating budget, before the team
-      agrees it by consensus (Finance 5). It explains the fit, states each limit as published and, when the buying does not
-      fit the budget, says so and points to Financial Advisory's alternatives.
+      agrees it by consensus (Finance 5). It prepares the explanation of the fit, states each
+      limit as published and, when the buying does not fit the budget, says so and points to
+      Financial Advisory's alternatives. Nothing reaches the team until a person approves it
+      (Finance other 16; bss-054).
     when_not_to_use: >-
-      Do not use it when the team has not asked. It never approves or refuses a purchase,
+      Do not use it when the team has not asked, or to give guidance straight to the team: that
+      is the approve operation. It never approves or refuses a purchase,
       never places an order, pays or chooses a vendor, and never sets, changes or waives a
       limit. It does not work out the alternatives; that is Funding and phasing options.
       Where the buying is above a limit, state that and stop: no route is recorded.
@@ -107,6 +111,48 @@ operations:
         required: conditional
         note: "They have no values yet; the limits part is then 'not given, values missing' and the journey goes on (contract guarantee 6; Procurement Advisory 2)."
     outputs:
+      - fact: "Proposed guidance: how the planned buying fits within the team's budget and the published limits, each limit stated as published, with a pointer to alternatives when it does not fit the budget, or that the guidance on the limits, the budget or both is not given because the values are missing; awaiting approval"
+        to: "bss:role/sourcing-advisor"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 4, 5, 6, 7, 8, 9]
+    errors:
+      - "bss.not-ready.planned-buying-not-stated"
+      - "bss.undecided.team-budget-handover-to-sourcing"
+      - "bss.undecided.purchase-above-outside-buying-limit"
+      - "bss.undecided.advice-for-other-teams"
+    permission: "bss:permission/budget-and-limit-guidance/propose-budget-and-limit-guidance"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/sourcing-advisor"
+      moment: before_effect
+      what_is_approved: "The proposed guidance, before any of it is given to the team; never the team's purchase, order, budget or decision."
+    open: true
+    open_note: "Contract open questions 2 and 3 (question 1 is settled: the team's draft, Finance 5; a missing budget or limits give 'not given, values missing', Procurement Advisory 2; the review comes before the team receives the guidance, Finance other 16, open register bss-054): what follows above a limit, and who gives the guidance in this stage and where it arrives."
+
+  - id: "bss:operation/budget-and-limit-guidance/approve-budget-and-limit-guidance"
+    purpose: "A person confirms the proposed guidance, and with that it is given to the team as guidance."
+    kind: command
+    when_to_use: >-
+      Use it once proposed guidance exists and a person holding the approving role has reviewed
+      it. It gives the team the guidance on fit within the budget and the published limits, the
+      pointer to alternatives when the buying does not fit the budget, or the result "not given,
+      values missing".
+    when_not_to_use: >-
+      It is never an approval or a refusal of the team's purchase, order or budget: the
+      decision stays with the team. An AI agent may not call it. It sets, changes or waives no
+      limit.
+    inputs:
+      - fact: "Proposed guidance, awaiting approval"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: always
+    outputs:
       - fact: "Guidance not given, values missing: that the guidance on the limits, the budget or both was not given because the values are missing"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
@@ -123,25 +169,21 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
-    errors:
-      - "bss.not-ready.planned-buying-not-stated"
-      - "bss.undecided.team-budget-handover-to-sourcing"
-      - "bss.undecided.purchase-above-outside-buying-limit"
-      - "bss.undecided.advice-for-other-teams"
-    permission: "bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance"
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    errors: []
+    permission: "bss:permission/budget-and-limit-guidance/approve-budget-and-limit-guidance"
     callers:
       roles:
         - "bss:role/sourcing-advisor"
-      ai_agent: unattended
-      on_behalf_of: required
+      ai_agent: none
+      on_behalf_of: not_applicable
     approval:
       required: true
       approver_role: "bss:role/sourcing-advisor"
-      moment: after_effect
-      what_is_approved: "That the guidance given on fit within the budget and the published limits was sound; never the team's purchase, order, budget or decision."
+      moment: before_effect
+      what_is_approved: "That the proposed guidance on fit within the budget and the published limits may be given to the team."
     open: true
-    open_note: "Contract open questions 2 to 4 (question 1 is settled: the team's draft, Finance 5; a missing budget or limits give 'not given, values missing', Procurement Advisory 2): what follows above a limit, who gives the guidance in this stage and where it arrives, and whether the review comes before or after the team receives it."
+    open_note: "Only the record of the guidance is open (contract Outputs table; entry open question 11), and what follows when the approving role does not confirm the guidance (it is prepared again; no decline operation is designed, as in budget-planning-advice)."
 
   - id: "bss:operation/budget-and-limit-guidance/list-budget-and-limit-guidance"
     purpose: "List the budget and limit guidance given, for the review afterwards."
@@ -185,11 +227,11 @@ events:
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
     counterpart: "pt:subdomain/purchasing-outside-services"
-    operation: "bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance"
+    operation: "bss:operation/budget-and-limit-guidance/approve-budget-and-limit-guidance"
 
 open_questions:
   - "No operation for the team to make the request: the request and the planned buying arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team (cross-domain contract, open question 1)."
-  - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on. Whether the guidance should instead be reviewed before the team receives it is for the steward (contract open question 4)."
+  - "Settled (open register bss-054; Product Team decision Finance other 16): a person reviews the guidance before it reaches the team. The propose operation prepares it and the approve operation gives it, both with approval before the effect. The review is of the guidance only, never of the team's purchase, so it is not a gate on the team's buying. What follows when the review finds guidance wrong stays open (contract open question 4)."
   - "The outside-buying limits have no values, so the guidance on limits is recorded as 'not given, values missing' until they do (Procurement Advisory 2)."
   - "No operation covers planned buying above a limit beyond stating it: no source says what follows (contract open question 2)."
   - "No hand-over operation or event to Funding and phasing options: no context-map row carries a referral from Sourcing & purchasing advice to Pricing, budgeting & expense advisory, and asking for alternatives is the team's choice."

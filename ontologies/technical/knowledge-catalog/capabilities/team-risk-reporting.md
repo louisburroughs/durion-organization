@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 ---
 
 # Team risk reporting
@@ -72,7 +73,7 @@ Not settled; each is an open question:
 - How the report is carried to Enterprise risk when no context-map row exists (Open questions 1).
 - What a risk to the team's work, commitments or budget is, and how it is described (Open questions 2).
 - When reporting happens (Open questions 3). A report is given each cycle and says "no risk" when there is none (Risk & Compliance 5).
-- Whether the team agrees the report before it goes (Open questions 4).
+- *Settled (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk, one approved report per cycle (the agreed report says so where there is no risk); "the team's own rules" in Risk & Compliance 5 is read as the Technical Team's consensus (Open questions 4).
 - Risks that other journeys bring here: a breached sandbox isolation, a budget that diverges (Open questions 5). A gap that remains after Team work planning has replanned for something the plan cannot meet in time is reported here (Technical decisions from the steward survey, Team Management 14).
 
 ## Rules it depends on
@@ -106,7 +107,7 @@ No law is stated here.
 1. **No context-map row carries the team's delivery and financial risk to Enterprise risk.** The graph and the Management domain map name the destination; neither context map has a row from Project management (or the Technical Team's Team Management) to Enterprise risk for it. Until a row is agreed, no cross-domain contract can be written and the register stops on `mgmt.undecided.risk-report-link-not-agreed`. The same holds for Business Support's capability of the same name.
 2. **What a team risk is, and how it is described.** No definition of a delivery, commitment or budget risk is recorded, and "the enterprise risk taxonomy itself is not yet defined" (gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2). No rating scale is set.
 3. **When reporting happens**: at each enterprise risk reporting period, at a reporting point of the team's own, on each new risk, or all of these. *Closed in part (Risk & Compliance 5):* one approved report is given each cycle, saying "no risk" when there is none, and carrying the team's residual key-person dependency and continuity input.
-4. **Whether the team agrees the report.** The graph makes one role accountable for what Management is told; the team decides by consensus (domain map, Consensus decisions & escalation). Nothing says whether a risk report is a collective decision.
+4. *Closed (open register tech-068, 9 December 2026):* the Technical Team agrees its risk report by consensus before it is sent to Enterprise risk, one approved report per cycle; the Work coordinator's approval of the draft stays as the step that puts the report to the team. The graph makes one role accountable for what Management is told; the team decides by consensus (domain map, Consensus decisions & escalation).
 5. **What the other journeys ask of this capability.** `tech:journey/sandbox-isolation-breach`, stage 3, names Business Support's roles only and reports "to security and risk"; security risk is Business Support's to report (Technical domain map, scope decision "Security, identity & compliance"). Whether a breach of sandbox isolation is also a team risk reported here is not recorded. Needs agreement from `tech-experimentation-innovation` and `bss-data-management-security`.
 6. *Closed (Team Management 14, 7 December 2026):* when the method or tooling work for a mandatory change cannot be ready, Team work planning tells Shared services management at once, which decides what gives way; a gap that remains after replanning in other work is reported here.
 7. **The line between this capability and Technical risk reporting.** Two capabilities, two accountable roles (Work coordinator, Reference architect), one destination. `mgmt:journey/enterprise-risk-reporting-cycle`, stage 1, names only the Work coordinator for the Technical Team. Whether the team sends one report or two is not recorded. Role question, parked in the Management domain map's open questions.

@@ -20,9 +20,11 @@ sources:
   - guidelines/product-ontology/README.md
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-058)
 ---
 
-# ADR and DDR practice: capability contract
+# DDR practice (formerly "ADR and DDR practice"): capability contract
 
 Promises every Product Team a practice for recording domain decisions (DDRs) alongside its specifications, linked to the ADR practice that Architecture decision practice (ADRs) keeps (Knowledge Engineering 10), drafted with AI and approved by a person holding the Specification practice coach role before it is offered with the specification and contract templates; and promises that the practice presents DDRs as favored, never required, and records, approves or rejects no team's decisions. The grouping of inputs and outputs is *Proposed*.
 
@@ -31,7 +33,7 @@ Promises every Product Team a practice for recording domain decisions (DDRs) alo
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The product-ontology guidelines on decision records | Guide 3, "Decision records" and "Decisions while modelling", and rules 10 and 12, which the practice must stay consistent with | Published in the organization ontology (approved in Standards, proposed by the Technical Team; guidelines README). Open: no context-map row names the route | no | always |
-| The architecture decision record practice | How architecture decisions are recorded and linked to business decisions | Architecture decision practice (ADRs), Architecture & Standards, where ADR practice sits (Knowledge Engineering 10; `tech:capability/adr-method-and-templates`), on the agreed link between the two practices. Open: no context-map row carries the link yet (entry, open question 1) | no | for the link between DDRs and ADRs |
+| The architecture decision record practice | How architecture decisions are recorded and linked to business decisions | Architecture decision practice (ADRs), Architecture & Standards, where ADR practice sits (Knowledge Engineering 10; `tech:capability/adr-method-and-templates`), on the agreed link between the two practices. The link carries identifiers only (the id and status of the ADR, and for a DDR the ADR it should be read with) and no text (decided 9 December 2026, `FINAL-SET.md` tech-057). Open: no context-map row carries the link yet (entry, open question 1) | no | for the link between DDRs and ADRs |
 | The domain decision side | How domain decisions fit the ontology lifecycle | Ontology methodologist (`tech:role/ontology-methodologist`), contributing role in the graph; Ontology engineering methods, same domain | no | for the DDR part |
 | The coach's approval or decline | Whether a drafted practice is offered | Specification practice coach (`tech:role/specification-practice-coach`) | no | for a draft to stand |
 
@@ -57,6 +59,7 @@ Promises every Product Team a practice for recording domain decisions (DDRs) alo
 4. The Technical Team records, approves or rejects none of a team's decisions, and requires nothing of a team on the practice's own authority ("The practice records and approves no team's decisions"; policy, points 1 to 3).
 5. The practice holds no personal data (entry, Personal data).
 6. The practice drafts and offers no ADR method or template of its own; ADR practice sits in Architecture decision practice (ADRs), and the DDR practice links to it ("ADR practice is Architecture decision practice's; the DDR practice links to it"; Knowledge Engineering 10).
+7. The link to ADR practice carries identifiers only, in both directions (the id and status of the ADR or DDR, and for a DDR the ADR it should be read with) and no text; neither practice changes or approves the other's records (decided 9 December 2026, `FINAL-SET.md` tech-057).
 
 Not promised, because nothing recorded supports it: which of a product's decisions go into which record (entry, open question 2); that teams are told when the practice changes (open question 3); whether a DDR names a role or a person as approver (open question 4).
 
@@ -99,7 +102,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 
 ## Open questions
 
-1. Settled 7 December 2026 (Knowledge Engineering 10): ADRs in Architecture decision practice (ADRs), DDRs here, with an agreed link (guarantee 6). Still open: the context-map row for the link and what it carries (precondition 4; second input).
+1. Settled 7 December 2026 (Knowledge Engineering 10): ADRs in Architecture decision practice (ADRs), DDRs here, with an agreed link (guarantee 6). What the link carries is decided 9 December 2026 (identifiers only; guarantee 7; `FINAL-SET.md` tech-057). Still open: the context-map row for the link (precondition 4; second input).
 2. Which of a product's decisions go into which record (entry, open question 2).
 3. How teams learn that the practice changed (entry, open question 3).
 4. Whether a DDR names a role or a person as approver (entry, open question 4).

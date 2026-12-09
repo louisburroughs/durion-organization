@@ -25,6 +25,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-039)
 ---
 
 # Agent tooling fault notification: capability contract

@@ -11,7 +11,8 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7, 8 and 13),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15;
 #          Procurement Advisory 4),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044, mgmt-055)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: whether the outcome is a decision or a recommendation that needs agreement
@@ -49,6 +50,7 @@ Feature: Build-or-buy evaluation
     When the Sourcing analyst withdraws the outcome
     Then pending intake of the component stops
     And a review of the component already in the set starts
+    And Build-or-buy evaluation holds that review and re-evaluates the components in the maintained set that rest on the withdrawn outcome
     And nothing is removed from the set automatically
 
   Scenario: A watch finding triggers a review and a changed recommendation is approved here
@@ -64,6 +66,12 @@ Feature: Build-or-buy evaluation
     Then the outcome goes back to Procurement on the existing selection row
     And the vendor checks start again
     And Procurement's suggestion of another vendor is only a candidate for evaluation, which the Sourcing analyst decides whether to take up
+
+  Scenario: A vendor returned because terms were not agreed is handled the same way
+    Given the recommended vendor passed the vendor checks but will not sign on acceptable terms
+    And Procurement has recorded "returned: terms not agreed" and the recommendation stands as "returned"
+    When the Sourcing analyst confirms the same vendor or approves a changed recommendation
+    Then the outcome goes back to Procurement on the existing selection row
 
   Scenario: A build-or-buy outcome obliges no Product Team to adopt the component
     Given a build-or-buy outcome is recorded for a component

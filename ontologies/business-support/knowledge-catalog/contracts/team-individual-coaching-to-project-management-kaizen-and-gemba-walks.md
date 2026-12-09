@@ -11,7 +11,7 @@ context_map_link:
   carries: Kaizen and gemba walks for sharing process improvements between teams
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/team-individual-coaching, mgmt:subdomain/project-management]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/kaizen-and-gemba-walk-organization, bss:catalog/specification/kaizen-and-gemba-walk-organization, bss:catalog/contract/kaizen-and-gemba-walk-organization, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, bss:catalog/capability/kaizen-and-gemba-walk-organization, bss:catalog/specification/kaizen-and-gemba-walk-organization, bss:catalog/contract/kaizen-and-gemba-walk-organization, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-116)]
 ---
 
 # Team & individual coaching to Project management (Management Team), kaizen and gemba walks: cross-domain contract
@@ -73,7 +73,7 @@ A walk is optional: the team may decline an invitation (steward survey, Coaching
 | --- | --- | --- |
 | Team & individual coaching is asked to approve, reject or rank a process change, or to decide what a team adopts | `bss.declined.walk-adoption-stays-with-each-team` | The team decides by its own consensus |
 | Something said in a coaching engagement is proposed for showing | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | Shows only what it chooses of its process improvements |
-| An improvement to be shown would show customer, personal or confidential material, or an individual member's work | `bss.undecided.walk-shows-member-work` | Withholds or redacts it; until Business Support's rule is written, raises the open question |
+| An improvement to be shown would show customer, personal or confidential material, or an individual member's work | `bss.not-permitted.walk-material-withheld` (replaces `bss.undecided.walk-shows-member-work`, FINAL-SET.md, bss-116) | Withholds or redacts it |
 
 ## Links
 

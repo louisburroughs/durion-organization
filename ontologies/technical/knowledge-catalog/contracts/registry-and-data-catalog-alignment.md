@@ -104,11 +104,11 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/bus
 - Specification: [`../specifications/registry-and-data-catalog-alignment.feature`](../specifications/registry-and-data-catalog-alignment.feature)
 - Rules: [`shared-semantic-models-are-governed-by-the-team-that-built-them`](../policies/shared-semantic-models-are-governed-by-the-team-that-built-them.md), [`data-catalog-leaves-product-ontologies-with-their-teams`](../../../business-support/knowledge-catalog/policies/data-catalog-leaves-product-ontologies-with-their-teams.md)
 - Decisions: Technical domain map, Decisions from review, "Who governs shared semantic models?"
-- Cross-domain contracts it relies on: none written. The two-way row "data catalog, stewardship" (both teams' context maps) has none (open question 5).
+- Cross-domain contracts it relies on: [`data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship.md`](data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship.md) (draft; the two-way row "data catalog, stewardship"; `FINAL-SET.md` tech-056).
 
 ## Open questions
 
-1. Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed, the governing team told, and a retirement triggers the comparison (guarantees 6 and 7). Still open: by which row the governing team is told and the retirement notice arrives; the row "data catalog, stewardship" has no cross-domain contract (open question 5).
+1. Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed, the governing team told, and a retirement triggers the comparison (guarantees 6 and 7). Decided 9 December 2026 (`FINAL-SET.md` tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping on the Product Team side over the existing two-way "shared model registry" row, as an output of this capability; the row "data catalog, stewardship" now has its cross-domain contract (open question 5).
 2. **Knowledge formats** of the registry and of the data catalog are not recorded.
 3. **The Data steward's approval.** Decided 7 December 2026 (Data Management & Security 17): the Data steward approves catalog changes (guarantee 8). Still open: whether that covers every entry or only changes that settle a disagreement, since Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1). Needs confirmation from `bss-data-management-security`.
 4. **Assets with no registered model:** whether anything is aligned at stage 4 (Semantic model registration, open question 1).

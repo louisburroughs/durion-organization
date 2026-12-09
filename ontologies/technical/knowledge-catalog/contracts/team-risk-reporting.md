@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 ---
 
 # Team risk reporting: capability contract
@@ -50,10 +51,11 @@ Promises the Management Team that what reaches Enterprise risk as the Technical 
 1. A reporting point has been reached: a reporting period for enterprise risk has opened, or a new risk to the team's work or budget has appeared (specification, first scenario, Given; `mgmt:journey/enterprise-risk-reporting-cycle`, trigger; `tech:journey/team-risk-reporting`, trigger). Open: what a reporting point is (entry, open question 3).
 2. A team risk report has been drafted (graph mode reason; specification, "A drafted report reports nothing until the Work coordinator has approved it").
 3. The Work coordinator has approved the report (graph mode; same scenario).
+4. The team has agreed the report by consensus before it is sent to Enterprise risk (open register tech-068; "the team's own rules" read as the Technical Team's consensus).
 
 ## Guarantees
 
-1. Nothing is reported to the Management Team until the Work coordinator has approved the report; a drafted report reports nothing, and the enterprise risk position rests on nothing in it ("A drafted report reports nothing until the Work coordinator has approved it").
+1. Nothing is reported to the Management Team until the Work coordinator has approved the report and the team has agreed it by consensus (precondition 4); a drafted report reports nothing, and the enterprise risk position rests on nothing in it ("A drafted report reports nothing until the Work coordinator has approved it").
 2. An approved report of the team's risks reaches the Management Team, in Enterprise risk ("The team's risks are reported to the Management Team once the report is approved"). Open: over which agreed link (entry, open question 1).
 3. The report is in the Technical Team's own terms; the team does not translate it into the enterprise risk taxonomy (same scenario; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
 4. A report agrees no treatment of any risk and changes no work plan, TMLU or operating budget ("Reporting agrees no treatment and changes no plan").
@@ -80,7 +82,7 @@ All codes are new in this run and are reported for `errors.md`.
 | It is needed what makes something a team risk, or how it is described or rated, and nothing is defined | `tech.undecided.team-risk-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | It is needed when reporting happens, and no reporting point is agreed | `tech.undecided.team-risk-reporting-point-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
 | A breached sandbox isolation or a dependency on a single member is put forward, and no rule says whether or how it is reported here (a fixed date that cannot be met after replanning is taken in, guarantee 7) | `tech.undecided.team-risk-scope-not-defined` | Nothing is reported under this contract on an assumption | Stops and raises the open question (entry, open questions 5 and 8) |
-| It is needed whether the team must agree the report by consensus before it is approved, and no rule says | `tech.undecided.team-risk-report-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 4) |
+| A report is to be sent to Enterprise risk and the team has not agreed it by consensus | `tech.not-ready.team-risk-report-not-agreed` (new; listed in the notes) | Nothing is reported (guarantee 1) | Puts the report to the team's consensus (Consensus decision-making), then sends it |
 
 ## Rules enforced
 

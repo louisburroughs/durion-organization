@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
 ---
 
 # Finance system configuration: capability contract
@@ -73,8 +74,8 @@ No input or output is a fact about a person. The finance system's other data may
 | A change needs platform work that is not done | `mgmt.not-ready.finance-platform-work-not-done` | The change does not take effect. Open: how the need reaches Workplace technology & support | Waits for the platform work |
 | What is to be configured for an envelope is needed and what a funding envelope contains is not defined | `mgmt.undecided.funding-envelope-content-not-defined` (existing) | Nothing is assumed about an envelope's content | Stops and raises the open question (entry, open question 3) |
 | A change is put forward for an allocation that is not approved | `mgmt.not-ready.capital-allocation-not-decided` | No change is made (guarantee 6) | Waits for the approved allocation |
-| A change is to take effect and has not been tested | Code to be added (see the knock-on notes for this domain) | The change does not take effect | Tests it, then proposes it again |
-| The role holder who configures is to post an entry | Code to be added (see the knock-on notes for this domain) | The entry is not posted by that role holder (guarantee 8) | Another role holder posts it |
+| A change is to take effect and has not been tested | `mgmt.not-ready.finance-system-change-not-tested` | The change does not take effect | Tests it, then proposes it again |
+| The role holder who configures is to post an entry | `mgmt.not-permitted.configurer-posting-entries` | The entry is not posted by that role holder (guarantee 8) | Another role holder posts it |
 
 ## Rules enforced
 

@@ -99,7 +99,7 @@ operations:
     errors:
       - "mgmt.not-ready.standard-not-approved"
       - "mgmt.declined.working-standard-draft-not-accepted"
-      - "mgmt.undecided.translation-before-obligation-publication"
+      - "mgmt.not-ready.obligations-version-not-approved"
       - "mgmt.undecided.working-standard-drafting-route"
     permission: "mgmt:permission/regulatory-requirements-translation/approve-working-standard"
     callers:

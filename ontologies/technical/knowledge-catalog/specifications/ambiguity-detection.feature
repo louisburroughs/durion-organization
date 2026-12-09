@@ -8,7 +8,8 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
 #          guidelines/product-ontology/README.md (rules 5, 6, 16 and 17), guidelines/product-ontology/02-lifecycle.md (step 6),
 #          guidelines/product-ontology/07-domain-agents.md,
-#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040, tech-041, tech-071)
 # rules: pt:catalog/policy/domain-agents-propose-stewards-decide, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
 # Not covered, because undecided: the content of the ambiguity criteria (not yet written by the Ontology
 # methodologist); how the missed-ambiguity test is run; what happens to open questions raised under a revised
@@ -59,3 +60,9 @@ Feature: Ambiguity detection
     When the Agent methods engineer is asked to approve it
     Then it is not approved
     And it is not available to Product Teams
+
+  Scenario: The missed-ambiguity test applies to this method only
+    Given a version of the agent-led domain research, the rule proposal or the agent-conducted interview method is to be approved
+    When the Agent methods engineer is asked to approve it
+    Then it needs its trial in a tools-development sandbox or its pilot
+    And no missed-ambiguity test is asked for

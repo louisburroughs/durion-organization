@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-048)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-059)
 ---
 
 # Legal hold handling

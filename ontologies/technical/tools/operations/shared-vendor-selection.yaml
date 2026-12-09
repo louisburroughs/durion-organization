@@ -128,13 +128,14 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3, 4, 5, 8, 9]
+    guarantees: [2, 3, 4, 5, 8, 9, 10]
     errors:
       - "tech.not-ready.vendor-selection-not-decided"
       - "tech.not-found.no-shared-vendor-selected"
       - "tech.declined.selection-holds-no-contract-and-runs-no-change"
       - "tech.withdrawn.vendor-selection-withdrawn"
       - "tech.not-ready.vendor-selection-returned-checks-failed"
+      - "tech.not-ready.vendor-selection-returned-terms-not-agreed"
     permission: "tech:permission/shared-vendor-selection/hand-over-vendor-selection"
     callers:
       roles:
@@ -173,6 +174,7 @@ operations:
       - "tech.not-ready.vendor-selection-not-decided"
       - "tech.withdrawn.vendor-selection-withdrawn"
       - "tech.not-ready.vendor-selection-returned-checks-failed"
+      - "tech.not-ready.vendor-selection-returned-terms-not-agreed"
       - "tech.undecided.selection-notice-to-product-teams"
     permission: "tech:permission/shared-vendor-selection/read-vendor-selection"
     callers:
@@ -219,7 +221,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Decided (L4, 9 December 2026): a vendor that fails a check is returned, not withdrawn, and Procurement is told on the existing selection row. Still open: a vendor that passes the checks but will not sign on acceptable terms, parked in the Management domain map (contract open question 3)."
+    open_note: "Decided (L4, 9 December 2026): a vendor that fails a check is returned, not withdrawn, and Procurement is told on the existing selection row. Decided (mgmt-055, mgmt-060, 9 December 2026): a vendor that passes the checks but will not sign on acceptable terms is returned the same way as 'returned: terms not agreed'; no new Technical operation and no new event carry it, and it is received by the existing re-recommendation path (contract guarantee 10)."
 
 events:
   - id: "tech:event/shared-vendor-selection/shared-vendor-selected"

@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-003)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-074)
 ---
 
 # Access revocation
@@ -57,7 +59,7 @@ Decided 7 December 2026 (Data Management & Security 8):
 - For a leaver, the signal is the one Offboarding sends, through Joiner and leaver setup (Management steward survey, Human Resources 2, decided 7 December 2026). Identity & access management has one sender, Joiner and leaver setup in Workplace technology & support: Employment & separation and Talent acquisition publish the fact to it, and it sends the one signal on. No direct row or edge from Human Resources to this capability is drawn, and the identity-before-accounts order is kept (conflict 1, confirmed 9 December 2026).
 - On a departure, access is revoked when the departure takes effect; neither the handover nor the legal hold check delays it. No account is closed, licence released or device wiped until the legal hold check clears, and a sole-held account goes into break-glass custody in Workplace technology & support first (Management steward survey, Shared Operations 14). The handover is planned to finish before that moment; if it is unfinished, it continues from preserved records and break-glass custody (conflict 2, confirmed 9 December 2026).
 
-In the transfer journey the capability is used at the last stage, after the role, pay and agreement are updated (stage 2) and the employee record and payroll are updated (stage 4). Which fact Joiner and leaver setup sends, and on which context-map row, is not yet recorded (Open questions 1 and 2).
+In the transfer journey the capability is used at the last stage, after the role, pay and agreement are updated (stage 2) and the employee record and payroll are updated (stage 4). The signal comes from Joiner and leaver setup on the context-map row to Identity & access management (Open question 1, closed); which fact it sends for a move is not yet recorded (Open question 2).
 
 ## Ends when
 
@@ -108,7 +110,7 @@ No rule in a catalog states that access must be removed on a move, or within wha
 
 ## Open questions
 
-1. **What starts the removal on a move, and where it comes from.** Decided (Data Management & Security 8): Joiner and leaver setup triggers it, for a move as for a leaver and a hire that does not go ahead (needs agreement from `bss-team-management` and `mgmt-shared-operations`). Still open: the context-map row that carries that signal. The existing row "the joiner signal and the accounts created" names only the joiner side; the graph's relation to Employment & separation as "source of leaver signals" now states an old position.
+1. **What starts the removal on a move, and where it comes from.** Decided (Data Management & Security 8): Joiner and leaver setup triggers it, for a move as for a leaver and a hire that does not go ahead (needs agreement from `bss-team-management` and `mgmt-shared-operations`). **Closed** (open register bss-003, decided 9 December 2026, following Conflicts 1 and 2): Human Resources publishes to Joiner and leaver setup, which sends the one signal; the Business Support context-map row "Identity & access management" carries the joiner, leaver, move and hire-not-going-ahead signal. The graph's relation to Employment & separation as "source of leaver signals" states an old position and is listed for the graph steward. The team's own side: the team's handover (`pt:capability/member-departure-handling` and its counterparts) precedes revocation (open register pt-074); the team sends no leaver signal.
 2. **Which fact confirms the move.** Partly decided: the signal comes from Joiner and leaver setup, after the team's handover. Which of the journey's facts (updated agreement, updated record, start in the new team) Joiner and leaver setup acts on is not recorded.
 3. **The access policy has no content in the repository**, so which access is to be removed is not defined, nor whether the rules go by published role, by the responsibilities the team allocates, or both. "Promptly" has no period.
 4. **The split on a move.** Decided (Data Management & Security 8): Joiner and leaver setup triggers this capability on a move, as joiner setup triggers access provisioning for a new employee. What else Joiner and leaver setup does at stage 5 of this journey (accounts changed, devices or software changed, nothing) is not written.

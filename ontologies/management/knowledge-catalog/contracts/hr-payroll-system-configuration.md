@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-044)
 ---
 
 # HR/payroll system configuration: capability contract
@@ -45,6 +47,7 @@ No input or output states the pay of a named person: the rate belongs to the rol
 1. The roles and their base pay rates are published (`mgmt:capability/role-and-pay-frameworks`; `mgmt:catalog/policy/published-roles-and-base-pay`, points 1 and 2; specification, "Roles and rates that are not published are not loaded").
 2. The change is a change to the system's configuration or data, not to its platform (Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?"; specification, "Platform work is not done as configuration").
 3. Where a load needs platform work, Workplace technology & support has done it (Management context map, Workplace technology & support to Payroll & benefits). Open: what a load does while it waits (entry, Exceptions).
+4. The configuration change that carries a loaded pay rate has been tested; a loaded rate takes effect only after that (steward survey Human Resources 11; open register mgmt-067). The testing sits in this capability, not in a new one; the load itself stays with `mgmt:capability/role-and-pay-frameworks`.
 
 ## Guarantees
 
@@ -68,7 +71,7 @@ No input or output states the pay of a named person: the rate belongs to the rol
 | What is asked for is platform work | `mgmt.not-permitted.platform-work-not-configuration` | Nothing is changed here | Takes it to Workplace technology & support |
 | A load needs platform work that is not done | `mgmt.not-ready.platform-work-not-done` | Nothing is loaded. Open: how the need reaches Workplace technology & support | Waits for the platform work |
 | The form of the rate to load is not defined (figure or range; yearly or hourly) | `mgmt.undecided.published-rate-form` | Nothing is assumed about the form | Stops and raises the open question (entry, open question 3) |
-| Where, or by whom, a change is tested before it takes effect is asked | `mgmt.undecided.configuration-change-testing` | The loaded rate does not take effect (guarantee 7) | Stops and raises the open question (entry, open question 2) |
+| A loaded rate is to take effect and the configuration change that carries it has not been tested | `mgmt.not-ready.configuration-change-not-tested` | The loaded rate does not take effect (guarantee 7, precondition 4) | Tests the change and records the result, then takes it to approval |
 | More than one rate per role is asked for a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` (existing) | The published rate stays the South Carolina benchmark | Uses the published rate; the question is parked (Management domain map, open question 4) |
 
 ## Rules enforced
@@ -96,7 +99,7 @@ No input or output states the pay of a named person: the rate belongs to the rol
 ## Open questions
 
 1. Settled (guarantee 6; steward survey Human Resources 11). `mgmt.undecided.loaded-rate-and-current-employees-pay` is no longer used here.
-2. Testing before a rate takes effect is settled (guarantee 7); where the testing sits is not (entry, open question 2).
+2. Settled (guarantee 7, precondition 4; steward survey Human Resources 11; open register mgmt-067): the testing before a rate takes effect sits in this capability. `mgmt.undecided.configuration-change-testing` is replaced by `mgmt.not-ready.configuration-change-not-tested`.
 3. Who may approve a change, and whether the approver may be the role holder the change was prepared for (entry, open question 4).
 4. The published rates pass from Talent acquisition to Payroll & benefits inside Human Resources, where subdomains may share a model; no context-map row names it and none is needed for a cross-domain contract.
 5. How a need for platform work reaches Workplace technology & support: the context-map row runs one way (entry, open question 5).

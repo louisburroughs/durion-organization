@@ -146,6 +146,7 @@ operations:
       - "mgmt.not-permitted.funding-envelope-set-by-configuration"
       - "mgmt.not-ready.finance-platform-work-not-done"
       - "mgmt.not-ready.capital-allocation-not-decided"
+      - "mgmt.not-ready.finance-system-change-not-tested"
     permission: "mgmt:permission/finance-system-configuration/approve-configuration-change"
     callers:
       roles:
@@ -199,11 +200,92 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/finance-system-configuration/record-configuration-change-test"
+    purpose: "Record that a prepared change has been tested and with what result, so that the approver can read it before the change takes effect."
+    kind: command
+    when_to_use: >-
+      Use it after a change is prepared and before it is approved: every change is tested before
+      use (Finance & Investor Relations 3).
+    when_not_to_use: >-
+      It approves nothing and puts nothing into effect. It is not run on a change already in effect.
+      The role holder who configures does not post entries, here or elsewhere.
+    inputs:
+      - fact: "The prepared change"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The result of the test"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The test result of a prepared change"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 8]
+    errors:
+      - "mgmt.not-ready.finance-system-change-not-stated"
+      - "mgmt.not-permitted.configurer-posting-entries"
+    permission: "mgmt:permission/finance-system-configuration/record-configuration-change-test"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the recorded result is the result of testing the prepared change as stated."
+    open: true
+    open_note: "How a test is run is open (contract open question 1). Added from open register item mgmt-040 (Finance & Investor Relations 3)."
+
+  - id: "mgmt:operation/finance-system-configuration/withdraw-configuration-change"
+    purpose: "Reverse a change in effect, so that the finance system holds the configuration it held before the change."
+    kind: command
+    when_to_use: >-
+      Use it when a role holder decides that a change in effect is to be reversed (Finance &
+      Investor Relations 3: every change in effect can be reversed).
+    when_not_to_use: >-
+      Never called by an AI agent. It does not alter the data already held, the actuals in the
+      books among it, and it sets no funding envelope.
+    inputs:
+      - fact: "The change in effect"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+      - fact: "The decision to reverse"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The configuration the finance system holds"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+    preconditions: []
+    guarantees: [4, 7]
+    errors:
+      - "mgmt.not-ready.finance-system-change-not-approved"
+    permission: "mgmt:permission/finance-system-configuration/withdraw-configuration-change"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the finance system is to return to the configuration held before the change."
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 3). Whether the approver may be the role holder who prepared the change is a role question, not recorded."
+
 events: []
 
 open_questions:
   - "Only a change that lets the finance system hold funding envelopes is designed. The capability's other changes (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use) have no contract yet."
   - "The context-map row Workplace technology & support to Accounting & financial reporting has no cross-domain contract, so no event carries platform work; that contract belongs to Workplace technology & support."
-  - "Every change is tested and reversible, and whoever configures does not post entries (Finance & Investor Relations 3). No test operation and no reverse operation is designed yet: each needs a permission added through scripts/generate_tools.py, and how a test is recorded is open."
+  - "Every change is tested and reversible, and whoever configures does not post entries (Finance & Investor Relations 3). The test is recorded by record-configuration-change-test and a change in effect is reversed by withdraw-configuration-change (open register item mgmt-040); each needs a permission added through scripts/generate_tools.py, and how a test is run is open."
   - "The same candidate role prepares, approves and declines. Whether the approver may be the role holder the change was prepared for is a role question and is not recorded."
   - "Notice to teams in stage 6 of the journey is given by no operation here: envelopes reach teams through Product portfolio management (Finance & Investor Relations 1)."

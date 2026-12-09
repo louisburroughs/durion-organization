@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/common-need-identification
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-067)
 ---
 
 # Responsibility cover planning
@@ -114,7 +115,7 @@ Which member holds which responsibility, and which member agrees to cover, are f
 
 1. **No context-map row carries what crosses the team boundary.** Notice of a member's long absence in from Payroll & benefits, and break-glass access for critical accounts with Workplace technology & support, rest on the graph's relations and the journeys only. No cross-domain contract was written.
 2. **Where the view of tool and sandbox access held by one member comes from** is not recorded: no graph relation names Tools-development sandboxes or any other source, and nothing says who gives the covering member the access.
-3. *Closed (Team Management 4, 7 December 2026):* the covering member's agreement is the approval; no role holder approves as well. Where the decision's wording leaves it unclear whether a cover arrangement is recorded in Responsibilities & TMLUs or in Project management, this entry keeps the team's own record in Responsibilities & TMLUs, as before.
+3. *Closed (Team Management 4, 7 December 2026):* the covering member's agreement is the approval; no role holder approves as well. Where the decision's wording leaves it unclear whether a cover arrangement is recorded in Responsibilities & TMLUs or in Project management, this entry keeps the team's own record in Responsibilities & TMLUs, as before. *Confirmed (open register tech-067, 9 December 2026):* a cover arrangement is "the team's own record"; no subdomain holds a separate record, and this capability keeps its home in Responsibilities & TMLUs (cover in a long absence).
 4. **What counts as a long absence**: no source gives a length.
 5. **How notice of a leave reaches the team** without personal or medical detail (journey gap).
 6. **What happens when the member asked does not agree** and nobody else can cover: the disagreement goes to the team (Team Management 4); whether an unsettled refusal is by itself a cover gap that needs a new member is not recorded.

@@ -19,6 +19,10 @@ sources:
   - tech:catalog/contract/domain-modeling-and-context-mapping-method
   - tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 10)
+  - tech:catalog/capability/ambiguity-criteria-writing
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)
 ---
 
 # Ambiguity detection
@@ -85,6 +89,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/domain-agent-method-release`, "Releasing a domain agent method", stage 3. The specification and contract are written for this journey.
+- `tech:journey/domain-agent-method-release`, the stage added after stage 4: "Missed-ambiguity test of the ambiguity-detection method" (open-register tech-071, change 4).
 - Also, in the graph, not taken through phase 5 here: `tech:journey/wrong-rule-lesson-feedback` (stage 4).
 
 ## Specification
@@ -101,8 +106,8 @@ None is needed to define the method. A team applying it may find ambiguities in 
 
 ## Open questions
 
-1. **Criteria.** Decided: the Ontology methodologist role writes the criteria first (decisions-steward-survey, AI & Agent Engineering 10). The graph relates the Ontology methodologist to this capability for "Criteria for ambiguous or conflicting terms and rules from ontology engineering", but no criteria are written in any method, guideline or catalog entry. Which kinds of ambiguity the method must catch (a term with two meanings, two rules that contradict, two maps that disagree) is not recorded.
-2. **Testing the method.** "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use" (gap, `tech:journey/domain-agent-method-release`, stage 5). Decided: a method version must pass a trial and a missed-ambiguity test in Domain agent methods before the Agent methods engineer approves it (AI & Agent Engineering 10). How the test is run is not defined.
+1. **Criteria.** Decided: the Ontology methodologist role writes the criteria first (decisions-steward-survey, AI & Agent Engineering 10). Closed as to where they are written (open-register tech-040): the candidate capability [Ambiguity criteria writing](ambiguity-criteria-writing.md) (`tech:capability/ambiguity-criteria-writing`, Ontology engineering methods; mode and owner role are Proposals) writes them, and this capability `requires` it; it is used at stage 2 of `tech:journey/domain-agent-method-release`. The content of the criteria stays open (parked as policy content, tech-093). The graph relates the Ontology methodologist to this capability for "Criteria for ambiguous or conflicting terms and rules from ontology engineering", but no criteria are written in any method, guideline or catalog entry. Which kinds of ambiguity the method must catch (a term with two meanings, two rules that contradict, two maps that disagree) is not recorded.
+2. **Testing the method.** "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use" (gap, `tech:journey/domain-agent-method-release`, stage 5). Decided: a method version must pass a trial and a missed-ambiguity test in Domain agent methods before the Agent methods engineer approves it (AI & Agent Engineering 10). How the test is run is not defined (parked as content, tech-093). Decided (open-register tech-041): the missed-ambiguity test applies to this capability only; the other three domain agent method capabilities are tried in the sandbox (stage 4) and have no such test. Decided (tech-071, change 4): `tech:journey/domain-agent-method-release` gains, after stage 4, the stage "Missed-ambiguity test of the ambiguity-detection method" (uses this capability), and the approval of a version waits on it.
 3. **Route of publication.** The journey publishes through Adoption documentation and Adoption support (stage 6, Packaging & dissemination); no context-map row runs from Domain agent methods to Packaging & dissemination.
 4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
 5. **Revision.** Whether open questions raised under an earlier version are re-checked when the method is revised is not recorded.

@@ -8,10 +8,11 @@
 #          Payroll & benefits; Talent retention to Payroll & benefits),
 #          ontologies/management/domain-models/journey-map.md (Defining and publishing roles and base pay, stage 7),
 #          ontologies/management/knowledge-graph/graph.yaml (mode reason of the capability; candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # Covers only the loading of published base pay rates (mgmt:journey/role-and-pay-framework-publication, stage 7).
-# Not covered, because undecided: where and by whom a change is tested; the form of a rate (figure or range, yearly or hourly);
+# Not covered, because undecided: the form of a rate (figure or range, yearly or hourly);
 # what a load does while it waits for platform work; adjustment bands for high-wage areas of the US.
 # See Open questions in capabilities/hr-payroll-system-configuration.md.
 Feature: HR/payroll system configuration

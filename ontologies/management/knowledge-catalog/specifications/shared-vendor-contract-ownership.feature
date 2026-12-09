@@ -17,7 +17,9 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7;
 #          Architecture & Standards 15),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; which register holds the
 # signed copy when Corporate records keeping is also named; who signs and whether delegated limits apply; what
@@ -66,6 +68,24 @@ Feature: Shared vendor contract ownership
     Then it is not held as contracted
     And the matter returns to the Technical Team with the failed check and why
     And nothing is contracted meanwhile
+
+  Scenario: A vendor that will not sign on acceptable terms is returned, not failed
+    Given a vendor every product depends on has passed the vendor checks
+    And the vendor will not sign on terms the corporation can accept
+    When Procurement cannot sign the contract
+    Then Procurement records "returned: terms not agreed"
+    And the matter returns to the Technical Team on the same existing row as a failed check
+    And nothing is contracted meanwhile
+    And the recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it
+    And it is not recorded as a failed check
+
+  Scenario: A team orders under the shared contract and holds no separate contract for what it covers
+    Given Procurement holds a shared contract with a vendor
+    When a team wants what the shared contract covers
+    Then the team orders under the shared contract through Procurement
+    And no approval gate is added on the team's purchase
+    And the team holds no separate contract with that vendor for what the shared contract covers
+    But a purchase from another vendor, or of what the shared contract does not cover, stays the team's own within its limits
 
   Scenario: The contract stays held until an exit is decided
     Given a contract with a vendor every product depends on is held in Procurement

@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 ---
 
 # Service credit and refund decisions
@@ -66,6 +67,7 @@ Settled by a recorded rule or decision:
 - There is no customer credit in the sense of paying later: fees are paid by card on file or prepayment (domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?"). A service credit is not that.
 - **The limit is checked once.** A credit or refund is checked by the one limit check against the value published in the service catalog; above the limit the team may plan it, but the Management Team decides it, as for signature (steward survey, Finance 11).
 - **An issued credit or refund is a cost from the books.** It reaches the team from the books as a cost that reduces net subscription profit; nothing commits spend until the agreed budget holds it (steward survey, Finance 7 and 10).
+- **A service credit after a breach** (including a credit in a settlement) is decided here within the team pricing limit, and above the limit by the Management Team; no new capability decides it. Telling customers of the breach is a separate capability, `pt:capability/customer-breach-notice-delivery` (open register, pt-056).
 - **At a product's wind-down**, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management after that (steward survey, Finance & Investor Relations 7).
 
 Not settled; each is an open question:

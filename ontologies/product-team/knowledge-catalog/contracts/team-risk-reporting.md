@@ -20,6 +20,11 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-031)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
 ---
 
 # Team risk reporting: capability contract
@@ -30,9 +35,11 @@ Promises the Management Team that what reaches Enterprise risk as the Product Te
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's financial risks | The approved financial risk report (`pt:capability/financial-risk-reporting`; L3) | Team budget & P&L; Team finance steward | no | when there is one |
+| The team's financial risks | The approved financial risk report (`pt:capability/financial-risk-reporting`; L3). It stands on the approval of the Team finance steward alone, with no separate consensus on the input (pt-028) | Team budget & P&L (context-map row to Project management, pt-031); Team finance steward | no | when there is one |
+| The team's delivery risk | A periodic delivery-risk input (pt-029) | DevOps, through the existing row | no | when there is one |
+| The team's AI-agent risk | A periodic AI-agent-risk input from `pt:capability/production-ai-agent-oversight` (pt-029); an AI-agent incident keeps its own route | SRE, sent through Project management | no | when there is one |
 | The team's own vendor risk result | The supplier risk result the team made and keeps for its own vendors, including exit planning (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`; open point 2) | Purchasing & outside services; Team purchasing coordinator | no | when the team has vendors |
-| The residual key-person dependency and continuity input | Where the product rests on a single holder, as aggregates (`pt:capability/key-dependency-tracking`; Risk & Compliance 5) | Product succession & continuity (Product Evolution) | Open: may point to one member in a small team; never reported as a named member | when there is one |
+| The residual key-person dependency and continuity input | Where the product rests on a single holder, as aggregates with no personal data (`pt:capability/key-dependency-tracking`; Risk & Compliance 5; pt-030) | Product succession & continuity (Product Evolution), by a row to Project management | Open: may point to one member in a small team; never reported as a named member | when there is one |
 | A reporting cycle | That a reporting cycle for enterprise risk has opened. An input fact, not a request to approve | Enterprise risk (Management Team); no context-map row carries it back to the team yet | no | always |
 | The team's agreement | That the team has agreed the report by consensus (`pt:capability/consensus-decision-making`) | Consensus decisions & escalation | no | always |
 
@@ -56,7 +63,7 @@ Promises the Management Team that what reaches Enterprise risk as the Product Te
 2. One report is sent for each cycle, and it says "no risk" when there is none ("One report is given each cycle and says no risk when there is none"; Risk & Compliance 5).
 3. Nobody outside the team approves the report, including the vendor risk result in it ("A team vendor's risk result is an input and is approved by nobody outside the team"; open point 2).
 4. The financial risks reach Enterprise risk only through this report, not on their own ("The financial risks reach Enterprise risk only through the team's report"; L3).
-5. An event-driven report (customer data loss, emergency referral) keeps its own route and is not replaced by this report ("An event-driven report keeps its own route"; L3).
+5. An event-driven report (customer data loss, emergency referral, an AI-agent incident) keeps its own route and is not replaced by this report ("An event-driven report keeps its own route"; L3).
 6. The report is in the team's own terms; the team does not translate it into the enterprise risk taxonomy (`mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
 7. The report names no member and holds no fact about one person ("A report names no member"; same contract, guarantee 4). *Proposed shape*, resting on the register's draft contract.
 8. Reporting decides nothing about a risk and changes no budget, plan or TMLU ("Reporting decides nothing and changes no budget, plan or TMLU"; same contract, guarantee 7).
@@ -91,8 +98,9 @@ Edges proposed in the notes file for the knowledge steward.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Team risk reporting (`pt:capability/team-risk-reporting`) | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Stage 1 before stage 2 of `mgmt:journey/enterprise-risk-reporting-cycle`; the register takes the report in |
-| Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Team risk reporting | Its approved report is an input (L3) |
+| Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Team risk reporting | Its approved report is an input (L3); its edges to `mgmt:subdomain/enterprise-risk` and `mgmt:capability/enterprise-risk-register` are removed (pt-032) |
 | Team vendor exit planning (`pt:capability/team-vendor-exit-planning`) | precedes | Team risk reporting | The vendor risk result is an input (open point 2) |
+| Key dependency tracking (`pt:capability/key-dependency-tracking`) | precedes | Team risk reporting | The residual key-person dependency is an aggregate input (pt-030) |
 | Team risk reporting | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | The team's agreement is a precondition |
 
 ## Links
@@ -108,6 +116,7 @@ Edges proposed in the notes file for the knowledge steward.
 1. The cycle's length and the report's content are Enterprise risk's policy content (L3).
 2. What a team risk is; the enterprise risk taxonomy is not defined.
 3. Which role records the team's consensus and sends the report (role question, parked).
-4. Whether delivery and AI-agent risk join the periodic report: for their owners.
+4. Closed (pt-029): delivery risk and AI-agent risk join the periodic report; what the report holds stays Enterprise risk's policy content (mgmt-103).
 5. What comes back from Enterprise risk (risk insight) and how it reaches the team.
-6. Whether Key dependency tracking (`pt:capability/key-dependency-tracking`) is an input by a typed `precedes` edge: L3 does not decide it, so no edge is in the graph or in the table above; open.
+6. Closed (pt-030): Key dependency tracking `precedes` this capability.
+7. Realization (pt-038): see the tool design; a proposal, not a decision.

@@ -5,7 +5,10 @@
 # rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/contract/enterprise-risk-register (guarantees 2 and 4)
 # sources: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5),
-#          ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position, stage 1)
+#          ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position, stage 1),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
 # Not specified because undecided: the cycle's length and the report's content (Enterprise risk's policy content);
 # what a team risk is; which role records the consensus. See Open questions in capabilities/team-risk-reporting.md.
 Feature: Team risk reporting
@@ -44,8 +47,25 @@ Feature: Team risk reporting
     Then the vendor's risk result is an input to the team's report
     And Procurement does not approve it
 
+  Scenario: The financial-risk input stands on the Team finance steward's approval alone
+    Given the Team finance steward has approved the financial risk report
+    When the reporting cycle's report is assembled
+    Then the team's consensus is not asked again on that input
+    And the team's consensus approves the whole report before it is sent
+
+  Scenario: Delivery risk and AI-agent risk are periodic inputs
+    Given the team holds a delivery risk from DevOps and an AI-agent risk from production AI agent oversight in SRE
+    When the reporting cycle's report is assembled
+    Then both are inputs to the team's report, passed through Project management
+    And what the periodic report holds is not fixed by this specification
+
+  Scenario: The key-person dependency is an aggregate input
+    Given a residual key-person dependency has been tracked in Product succession and continuity
+    When the reporting cycle's report is assembled
+    Then the dependency is an input as an aggregate with no personal data
+
   Scenario: An event-driven report keeps its own route
-    Given a customer data loss or an emergency has been reported to Enterprise risk when it happened
+    Given a customer data loss, an AI-agent incident or an emergency has been reported to Enterprise risk when it happened
     When the reporting cycle's report is assembled
     Then the report does not carry it in place of its own route
 

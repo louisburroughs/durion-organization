@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
 ---
 
 # Rule correctness review: capability contract
@@ -48,6 +49,8 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 | The review outcome | That the rule is confirmed, found wrong, or to be remodeled | Catalog steward; recorded where is Open (open question 3) | no |
 | The rule found wrong, with the evidence | The finding that an approved entry is wrong and what shows it | Catalog stewardship & change control (Catalog error correction, `pt:capability/catalog-error-correction`); Product engineer at stage 3 of `pt:journey/defect-resolution` (no row, open question 4) | Open (open question 5) |
 | The rule to be remodeled, with the evidence | The finding that the rule cannot be put right without remodeling the domain | Product roadmap & improvement (`pt:subdomain/product-roadmap-improvement`), as a scope change that then reaches Domain modeling & context mapping (Product Ontology 13). Open: no context-map row carries it there | Open (open question 5) |
+
+Added 9 December 2026 (open register pt-006): an accepted catalog entry that cites evidence handed over from a withdrawn source is passed to this review (route from `pt:catalog/contract/evidence-handoff`, guarantee 8); the review changes no meaning, and any change goes through the normal approval and version route.
 
 ## Preconditions
 

@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-003)
 ---
 
 # Access revocation: capability contract
@@ -35,7 +36,7 @@ Identity & access management "grants, reviews and revokes access under the acces
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The leaver or move signal | That a person leaves, moves from one team to another, or was to be hired and will not be (Data Management & Security 8) | Joiner and leaver setup, Workplace technology & support (Management Team). Open: the context-map row that carries it (open question 1) | yes | for a leaver, a move or a hire that does not go ahead |
+| The leaver or move signal | That a person leaves, moves from one team to another, or was to be hired and will not be (Data Management & Security 8) | Joiner and leaver setup, Workplace technology & support (Management Team), the one sender; Human Resources publishes to it and has no direct row to Identity & access management (Conflict 1). Carried by the context-map row "Identity & access management" (Business Support map, Management Team section) | yes | for a leaver, a move or a hire that does not go ahead |
 | A review finding or a system retirement | That access is to be removed because a review found it, or because the system is being retired | Access review (same subdomain), or the system's retirement | yes where it names a person's access | when revocation runs on one |
 | That the team's handover is done | That the team has handed over the person's work, naming sole-held access and shared secrets (Data Management & Security 8, 9) | The person's team (Member departure handover) | yes | for a leaver or a move, unless the departure is already effective (conflict 2) |
 | The employee's role in the new team | Which role the employee holds in the new team, as the fact the policy's rules are applied to. Open: whether the rules go by published role, by the responsibilities the team allocates, or both | Open; the published role is recorded in Human Resources (Management Team) | yes | always |
@@ -79,7 +80,6 @@ Identity & access management "grants, reviews and revokes access under the acces
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Joiner and leaver setup has not signalled the leaver, move or hire that does not go ahead | `bss.not-ready.team-move-not-confirmed` | Nothing is removed | Asks again once the signal has come |
-| The context-map row that carries Joiner and leaver setup's signal is not yet in place | `bss.undecided.team-move-signal-not-defined` | Nothing is removed on an assumed message | Raises the open question (entry, open question 1); the trigger itself is decided |
 | Revocation is asked for a move, or a leaver whose departure is not yet effective, before the team's handover is done | `bss.not-ready.handover-not-done` (*new*) | Nothing is removed (guarantee 8) | Waits for the team's handover |
 | No access policy sets the access for the role in the new team | `bss.undecided.access-policy-not-defined` (existing) | Nothing is removed by rule | Stops and raises the open question with Security policy & risk (entry, open question 3) |
 | The removal would run before the new team's access is granted, or the reverse, and the order matters to the caller | `bss.undecided.access-change-order-on-move` | Open | Stops and raises the open question (entry, open question 5) |
@@ -114,11 +114,11 @@ Not reported: an edge from the stage 1 capabilities of the transfer journey (Mem
 - Specification: [`../specifications/access-revocation.feature`](../specifications/access-revocation.feature)
 - Rules: [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/emergency-access-not-held-in-identity-access-management.md`](../policies/emergency-access-not-held-in-identity-access-management.md)
 - Decisions: Business Support domain map, Decisions from review, "Does Identity & access management hold emergency (break-glass) access?" and "Where does granting a new employee's access to company systems sit" (4 December 2026); Business Support decisions from the steward survey, Data Management & Security 8 and 9 (7 December 2026)
-- Cross-domain contracts it relies on: none yet. The link Security policy & risk to Identity & access management ("access policies") is inside one domain, which shares a model. The leaver and move signal from Joiner and leaver setup is decided but no context-map row carries it yet, so no cross-domain contract was written (open question 1).
+- Cross-domain contracts it relies on: none yet. The link Security policy & risk to Identity & access management ("access policies") is inside one domain, which shares a model. The leaver and move signal from Joiner and leaver setup is decided and the context-map row that carries it exists (open register bss-003); no cross-domain contract has been written for it yet.
 
 ## Open questions
 
-1. The context-map row that carries Joiner and leaver setup's leaver, move and hire-not-going-ahead signal to Identity & access management; the trigger itself is decided (Data Management & Security 8; entry, open questions 1 and 4). Needs agreement from `bss-team-management` and `mgmt-shared-operations`.
+1. Closed (open register bss-003, decided 9 December 2026, following Conflicts 1 and 2): Human Resources publishes to Joiner and leaver setup, which sends the one leaver, move and hire-not-going-ahead signal to Identity & access management; the context-map row that carries it exists. Access is revoked when the departure takes effect (Conflict 2). No period is recorded for "promptly" (open question 4).
 2. Which of the journey's facts Joiner and leaver setup acts on for a move (entry, open question 2).
 3. The order with Access provisioning is decided (Product Team steward survey, Product Evolution 15): both teams' access is held for an overlap, then the former team's is revoked (guarantee 11). The `parallel_with` edge in the graph still states that no order is recorded; the length of the overlap is not recorded.
 4. Precondition 2 is not yet true: no access policy is written, and "promptly" has no period (entry, open question 3).

@@ -11,6 +11,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
 ---
 
 # Tools-development sandboxes are non-production and are for the Technical Team's tools development
@@ -21,7 +22,7 @@ The Technical Team's sandboxes are non-production environments for developing an
 
 1. The Technical Team's tools-development sandboxes are **non-production** environments. The Technical Team runs nothing in production; its sandboxes are the only environments it runs.
 2. They are for the Technical Team's **tools development**: developing and testing its tools. **Product Teams keep their own sandboxes** for product development.
-3. A tools-development sandbox holds **no customer or personal data unless Business Support's policy allows it**. A sandbox found holding data it may not hold is in **breach**, and tools tested in a breached sandbox are **tested again** before they are relied on. Records still to be kept from a sandbox **move before it is retired**, to a store named under Records management & retention's rules (steward survey decisions, AI & Agent Engineering 12 and Experimentation & Innovation 1).
+3. A tools-development sandbox holds **no customer or personal data unless Business Support's policy allows it**. A sandbox found holding data it may not hold is in **breach**, and tools tested in a breached sandbox are **tested again** before they are relied on. Records still to be kept from a sandbox **move before it is retired**, to the record store in Tools-development sandboxes, under the retention schedule of Records management & retention and, where personal data is in it, as a restricted store (steward survey decisions, AI & Agent Engineering 12 and Experimentation & Innovation 1; open register, tech-047).
 
 ## Where it comes from
 

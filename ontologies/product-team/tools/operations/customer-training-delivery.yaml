@@ -6,6 +6,7 @@
 # Kept visible: AI may draft course material, but nothing is used to train
 # customers until the Education content author approves it; live training is
 # led by a person; nothing is taught beyond the approved catalog.
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-108)
 
 id: "pt:tools/operations/customer-training-delivery"
 status: draft
@@ -48,7 +49,7 @@ operations:
         required: conditional
         note: "When the training draws on it."
       - fact: "Accessibility guidance for training"
-        from: "tech:subdomain/delivery-practices-tooling"
+        from: "tech:subdomain/design-systems-ux-practices"
         personal_data: false
         required: conditional
         note: "The Technical Team's accessibility practice guidance; the check is made at approval, before launch readiness (open register, pt-108)."
@@ -75,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "The draft course material, before it is used to train customers."
     open: true
-    open_note: "Contract open questions 1 and 8: when accessibility is checked and against which legal standard (the guidance comes from the Technical Team, steward survey Customer Experience 11), and a request from Product launch coordination."
+    open_note: "Contract open questions 1 and 8: the legal accessibility standard (when the check is made is settled, open register pt-108), and a request from Product launch coordination."
 
   - id: "pt:operation/customer-training-delivery/approve-course-material"
     purpose: "Approve drafted course material after checking it, so that it can be used to train customers; or decline it."
@@ -85,7 +86,8 @@ operations:
       Declining is recorded here too: declined material does not stand.
     when_not_to_use: >-
       Never called by an AI agent.
-      It does not certify that the material passed an accessibility check or the disclosure gate: neither is defined.
+      It is not used to approve material that has not passed the accessibility check made at approval (open register, pt-108).
+      It does not certify that the material passed the disclosure gate: that is not defined.
     inputs:
       - fact: "The draft course material"
         from: "pt:subdomain/customer-onboarding-education"
@@ -101,11 +103,11 @@ operations:
       - fact: "The approved course material"
         to: "pt:subdomain/customer-onboarding-education"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [2, 3]
+    preconditions: [1, 2, 3, 5]
+    guarantees: [2, 3, 6]
     errors:
       - "pt.declined.course-material-not-accepted"
-      - "pt.undecided.training-accessibility-check"
+      - "pt.not-ready.help-content-accessibility-not-checked"
       - "pt.undecided.publication-outside-the-team"
     permission: "pt:permission/customer-training-delivery/approve-course-material"
     callers:
@@ -119,7 +121,7 @@ operations:
       moment: before_effect
       what_is_approved: "The draft course material, before it is used to train customers."
     open: true
-    open_note: "Contract open questions 1 and 4: when accessibility is checked and against which legal standard (the guidance comes from the Technical Team, steward survey Customer Experience 11), publication outside the team and the disclosure gate."
+    open_note: "Contract open questions 1 and 4: the legal accessibility standard (when the check is made is settled: at approval, open register pt-108; the guidance comes from the Technical Team, Customer Experience 11), publication outside the team and the disclosure gate."
 
   - id: "pt:operation/customer-training-delivery/record-training-delivered"
     purpose: "Record that training for a need was delivered to a customer's users from approved course material, and what delivering it showed."
@@ -199,6 +201,6 @@ operations:
 events: []
 
 open_questions:
-  - "No operation checks accessibility: no capability covers it (contract open question 1)."
+  - "No operation checks accessibility: the check is made at approval with the Technical Team's guidance (open register, pt-108); the legal standard is open (contract open question 1)."
   - "No event is written: what the capability hands on stays inside Customer Experience, and nothing crosses to Customers on a recorded link (contract open question 3)."
   - "The personal-data flags assume course material names and shows no person; they have not been reviewed by Data Management & Security."

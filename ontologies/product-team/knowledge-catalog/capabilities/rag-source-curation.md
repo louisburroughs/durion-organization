@@ -15,6 +15,7 @@ sources:
   - guidelines/product-ontology/02-lifecycle.md
   - guidelines/product-ontology/06-quality.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
 ---
 
 # RAG source curation
@@ -55,11 +56,12 @@ Settled by a catalog rule:
 - A source is never acted on as a rule of the product ([evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)).
 - The Practitioner researcher declines a proposed source: it is not recorded (graph mode reason: a person accepts each source).
 
+Decided 9 December 2026 (open register pt-006): when a source is withdrawn, evidence already handed over from it is never changed. The withdrawal is recorded in Catalog version history as a note on the evidence's provenance ("source withdrawn on <date>") and the Catalog steward is told. Any accepted catalog entry that cites that evidence goes to Rule correctness review and changes only through the normal approval and version route. Technical's Knowledge Engineering takes part only if the source sits in the shared model registry.
+
 Not settled (open questions):
 
 - Who clears a licence for non-software reference material (journey gap, stage 2).
 - How often a source is reviewed for currency.
-- What happens to approved catalog entries that rest on a withdrawn source (journey gap, stage 6).
 - A paid source: its purchase leads to Purchasing & outside services (journey "Leads to"); no context-map row carries the request.
 
 ## Rules it depends on
@@ -86,6 +88,6 @@ Not settled (open questions):
 1. What RAG source curation does when a team adopts agent tooling (`tech:journey/domain-agent-tooling-release`, stage 6): whether the adopted tooling needs sources scoped for it, and who decides that scope. The journey names the capability but not what passes; no context-map row carries the packaged tooling to Knowledge acquisition & practitioner research (the row "domain agent methods" comes from Domain agent methods, not from Packaging & dissemination).
 2. Who clears a licence for non-software reference material: whether Business Support's open-source licence advice and licence clearance recording cover it (journey gap, stage 2). No context-map row carries licence advice to Knowledge acquisition & practitioner research.
 3. How often each source is reviewed, and whether the Technical Team's freshness measurement sets the period.
-4. What happens to approved catalog entries that rest on a withdrawn source (journey gap, stage 6).
+4. *Decided 9 December 2026 (open register pt-006):* see Exceptions; the route is the note in Catalog version history, then Rule correctness review.
 5. What a licence must allow for a source to be held, including use by AI agents.
 6. Whether a source that holds personal data (for example attributed practitioner research recorded as evidence) may be held in the RAG, and under which safeguards; see [Research privacy safeguards](research-privacy-safeguards.md).

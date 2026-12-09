@@ -16,6 +16,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)
 ---
 
 # Analytics method library
@@ -104,7 +106,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Which Management subdomain uses Business Support's analytics methods: Management domain map, open question 3; the context maps place it in Strategy until decided. The strategy cycle's stage 1 carries the same gap.
+1. Closed: Management's use of Business Support's analytics methods sits in Strategy, as the context map shows; reporting standards needed company-wide go to Standards for approval, which is approval and not use (open register mgmt-086).
 2. Revision and retirement (decided, Marketing & Analytics Enablement 4): the notice period's length and who marks a method to retire (a role question not yet agreed; gap in `bss:journey/method-library-review`, stage 2) are not recorded. No tool operation records the review marks yet.
 3. Settled (Marketing & Analytics Enablement 1): a method must pass the data-use check (stage 3) before it is published (stage 4).
 4. How a method need reaches this subdomain from Service request intake, and how a published method and the review marks reach the service catalog: both cross to the Service Management domain and no context-map row carries either (`bss:journey/analytics-method-lifecycle`, stages 1 and 4). Service level definition for the method offer waits for an approved review (decided, Marketing & Analytics Enablement 13; carried in Service Management's files).

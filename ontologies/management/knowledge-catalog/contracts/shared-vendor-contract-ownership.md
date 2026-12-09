@@ -28,6 +28,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -75,6 +77,8 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 10. For an AI model provider used across teams, one shared contract is held here and each team has its own account under it; the Technical Team selects the provider, and which products depend on which model is recorded in the Technical Team's recommendation and adoption register, not here (AI & Agent Engineering 7; Coaching & Advice 19; "An AI model provider is held under one shared contract with an account per team").
 11. Procurement publishes which vendors are shared; a team considers them first but is not bound to them; a product's end leaves a shared vendor's contract untouched (Finance 13; "A product's end leaves a shared vendor's contract untouched").
 12. When a shared vendor is replaced, the new contract is signed before any switch-over, and the old contract ends only when every product has switched or has an agreed fallback (Architecture & Standards 15; "The old contract ends only when every product has switched").
+13. A vendor that passes the checks but will not sign on acceptable terms is not a failed check: Procurement records "returned: terms not agreed", nothing is contracted meanwhile, the return goes to the Technical Team on the same existing row as a failed check, and the recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it (mgmt-055; "A vendor that will not sign on acceptable terms is returned to the Technical Team").
+14. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement; a team's purchase from another vendor, or of what the shared contract does not cover, stays its own within its limits; ordering under the shared contract adds no approval gate on the team's purchase; a team's own purchase of a recommended component is recorded as an adoption in the Technical Team's register (pt-085; "A team orders under the shared contract").
 
 ## Error behaviour
 

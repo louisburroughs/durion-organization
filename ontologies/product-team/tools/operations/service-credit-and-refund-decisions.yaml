@@ -6,6 +6,7 @@
 # Kept visible: a recommendation changes nothing. The Customer success partner
 # approves each decision before anything is passed to central billing. The
 # capability issues nothing itself, and the team pricing limit has no value yet.
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 
 id: "pt:tools/operations/service-credit-and-refund-decisions"
 status: draft
@@ -114,7 +115,7 @@ operations:
         to: "external party: customers"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 7, 8, 9, 10]
+    guarantees: [1, 2, 3, 4, 7, 8, 9, 10, 11]
     errors:
       - "pt.not-found.credit-or-refund-case-not-found"
       - "pt.undecided.credit-or-refund-against-pricing-limit"

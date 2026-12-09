@@ -33,7 +33,7 @@ operations:
       Never use it to allocate a responsibility, to make or change a decision, or to plan work that carries out
       direction from the CEO or the CTO (on people and hiring, finance or sales) before the team has reached consensus.
       A CEO's answer on strategy and product direction, or a CTO's on technical matters, is planned as it stands.
-      Do not use it while it is not set which subject an executive's outcome falls under.
+      Do not use it while the record does not show which subject an executive's outcome falls under (the classification is settled: open register mgmt-085).
     inputs:
       - fact: "A decision of the team as a source of work for its plan"
         from: "mgmt:subdomain/consensus-decisions-escalation"
@@ -90,7 +90,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the members have agreed, by consensus, that the drafted or revised plan sets the team's priorities, before it binds them; the role records the members' consensus and does not approve for them (steward survey decision, Team Management 3)."
     open: true
-    open_note: "Contract open questions 1 and 3: which subject an executive's outcome falls under, and work in another domain. Open question 5: whether matching comes before approval."
+    open_note: "Contract open question 3: work in another domain (which subject an outcome falls under is settled, open register mgmt-085; the code mgmt.undecided.executive-outcome-carrying-out is narrowed to an outcome whose subject the record does not show, mgmt-038). Open question 5: whether matching comes before approval."
 
   - id: "mgmt:operation/team-work-planning/approve-work-plan"
     purpose: "Record that the members have approved a drafted or revised plan by consensus, so that it becomes the Management Team's current work plan."

@@ -11,7 +11,8 @@
 # Decided 7 December 2026: evidence is handed over before agreement, as evidence (Product Ontology 2); practitioner
 # evidence is attributed to a pseudonymous research record in the RAG, and names stay in the restricted research store
 # (Product Ontology 4).
-# Not covered, because undecided: evidence whose source is later withdrawn; what follows when the review afterwards
+# Decided 9 December 2026: evidence whose source is later withdrawn stays as handed over (open register pt-006).
+# Not covered, because undecided: what follows when the review afterwards
 # finds a package incomplete. See Open questions in
 # capabilities/evidence-handoff.md.
 Feature: Evidence handoff
@@ -52,6 +53,15 @@ Feature: Evidence handoff
     When the evidence is prepared for the catalog
     Then it is handed over as evidence
     And it is not treated as approved meaning
+
+  # Basis: open register pt-006 (FINAL-SET.md)
+  Scenario: Evidence handed over stays as it was when its source is withdrawn
+    Given evidence has been handed over with its provenance
+    And the source it rests on is later withdrawn
+    When the withdrawal is recorded
+    Then the evidence already handed over is not changed
+    And the withdrawal is noted in Catalog version history as a note on the provenance
+    And any accepted catalog entry that cites the evidence goes to Rule correctness review
 
   Scenario: Practitioner evidence is attributed to a pseudonymous research record
     Given evidence has been drawn from a practitioner interview or observation

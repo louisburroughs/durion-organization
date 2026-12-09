@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
 ---
 
 # RAG source curation: capability contract
@@ -54,6 +55,7 @@ Promises the team, and the domain agents and tooling it runs, that every source 
 4. The date of each review of a source's currency is recorded with it (scenario "Each review of a source's currency is recorded").
 5. A source found superseded or no longer licensed is removed once its withdrawal is approved (scenario "A superseded or unlicensed source is withdrawn").
 6. Nothing is added to, reviewed in or removed from the RAG before the Practitioner researcher approves it (graph mode and mode reason; candidate).
+7. A withdrawal never changes evidence already handed over from the source; it is noted in Catalog version history as "source withdrawn on <date>" and the Catalog steward is told (scenario "A withdrawal leaves handed-over evidence as it was"; open register pt-006).
 
 ## Error behaviour
 
@@ -68,7 +70,7 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 | A source is to be used as a rule of the product | `pt.not-permitted.rag-source-is-not-a-rule` | Nothing is treated as a rule (guarantee 3) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
 | A licence for non-software reference material is to be cleared and who clears it is not recorded | `pt.undecided.reference-material-licence-clearance` | The source is not held on an assumed clearance | Stop and raise the open question (open question 2) |
 | A review is due and no review period is set | `pt.undecided.rag-review-period` | Nothing is assumed about currency | Stop and raise the open question (open question 3) |
-| A source is withdrawn and approved catalog entries rest on it | `pt.undecided.catalog-entries-on-withdrawn-source` | The source is removed; the entries are unchanged here | Stop and raise the open question with the Catalog steward (open question 4) |
+| A source is withdrawn and approved catalog entries rest on it | `pt.undecided.catalog-entries-on-withdrawn-source` (now points to the route of guarantee 7) | The source is removed; evidence handed over and entries are unchanged here (guarantee 7) | Follow the route: the note in Catalog version history, then Rule correctness review of any accepted entry that cites the evidence |
 | Curation is asked for adopted agent tooling and what it must do is not recorded | `pt.undecided.rag-curation-for-adopted-agent-tooling` | Nothing is held or scoped on an assumption | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
@@ -98,6 +100,6 @@ Edges within `tech:journey/domain-agent-tooling-release` only. Proposed; not in 
 1. What curation does when a team adopts agent tooling, and how the tooling reaches this subdomain (entry, open question 1).
 2. Who clears a licence for non-software reference material (entry, open question 2; journey gap).
 3. How often a source is reviewed (entry, open question 3).
-4. What happens to approved entries resting on a withdrawn source (entry, open question 4; journey gap).
+4. *Decided 9 December 2026 (open register pt-006):* guarantee 7.
 5. What a licence must allow, including use by AI agents (entry, open question 5).
 6. Whether a source holding personal data may be held (entry, open question 6). This contract assumes none does.

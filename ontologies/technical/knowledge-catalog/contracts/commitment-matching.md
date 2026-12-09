@@ -20,6 +20,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-067)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-039)
 ---
 
 # Commitment matching: capability contract
@@ -32,7 +35,7 @@ Promises the Technical Team's members that planned work is matched to a member's
 | --- | --- | --- | --- | --- |
 | The planned work | The work the team has planned, to be set against commitments | Project management (Work coordinator; `tech:capability/team-work-planning`) | no | always |
 | The members' recorded commitments | What each member has committed to in the member's TMLU | Responsibilities & TMLUs (TMLU steward; graph, "source of members' commitments" and "Source of members' current TMLU commitments") | yes; held in the team's own TMLU records, in Responsibilities & TMLUs | always. What an AI agent may read of it is Open (open question 4) |
-| The member's confirmation of a match | Confirmation given or not given; it is the approval (Team Management 4) | The member concerned (no role in the graph stands for a member) | yes; the team's own record, in Project management | for a match to stand |
+| The member's confirmation of a match | Confirmation given or not given; it is the approval (Team Management 4), the agreement of the member whose commitment it is and of the covering member, stated as "the member concerned" with no role id (open register pt-039) | The member concerned (no role in the graph stands for a member; a role id for "a team member as such" is a parked role question) | yes; the team's own record, in Project management | for a match to stand |
 | The allocated commitments of a person with no TMLU yet | Which first responsibilities a placed person has taken | Responsibilities & TMLUs (`tech:catalog/contract/responsibility-allocation`, output "The allocated commitments, for planning") | yes | at placement, before the first TMLU: only these are matched (Team Management 5) |
 
 ## Outputs
@@ -90,6 +93,7 @@ Edges to capabilities of `tech:journey/graduate-and-developing-employee-placemen
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/responsibility-allocation` | precedes | `tech:capability/commitment-matching` | Both are in stage 4, "Allocation of initial responsibilities"; `tech:journey/first-tmlu-agreement` puts the allocation (stage 1) before the matching (stage 5), and `tech:journey/team-work-planning-cycle` uses both in stage 3. Order only: no output of the allocation is a settled precondition here (open question 1) |
+| `tech:capability/team-work-planning` | triggers | `tech:capability/commitment-matching` | The planned work is handed on to be matched to members' commitments (open register tech-069; replaces the "precedes or triggers" doubt) |
 
 Not reported: an edge from `tech:capability/member-selection` or `tech:capability/consensus-decision-making` (stage 3, "Admission to membership"): whether admission is what makes the person a member is the open question of stage 2, and the order of the stages is already carried by Responsibility allocation. No edge to `tech:capability/mentor-capacity-monitoring` or `tech:capability/staffing-needs-planning` (stage 2): no source relates them to the matching.
 
@@ -108,6 +112,6 @@ Not reported: an edge from `tech:capability/member-selection` or `tech:capabilit
 3. *Closed (Talent Development 7):* a person placed by the Management Team is a member only once the team admits the person by consensus; until then `tech.not-ready.person-not-a-team-member` applies.
 4. What an AI agent may read of a TMLU to compare; TMLUs are confidential to the team.
 5. *Closed (Team Management 4):* the member's agreement is the approval. Which role records it stays parked (Management open question 7).
-6. Where a match is recorded, and for how long. Team Management 4 reads "recorded in Responsibilities & TMLUs (match) or Project management"; which of the two holds a match is not clear from the wording.
+6. *Closed (open register tech-067, 9 December 2026):* a match is "the team's own record"; no subdomain holds a separate record. Commitment matching keeps its home in Project management (Team Management 5). How long a match is kept is still not recorded.
 7. Guarantee 6 has no scenario in the specification.
 8. What happens to a match when the member's TMLU is revised: not recorded. When a member leaves, matching runs again after replanning (guarantee 7).

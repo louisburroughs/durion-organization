@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-drafting]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)"]
 ---
 
 # Contract drafting
@@ -46,6 +46,7 @@ A draft contract, drafted by the third-party expert service and approved by the 
 - **Security and privacy terms** (Data Management & Security 12): the security and privacy checks come before the team's choice of vendor, and their results reach drafting as recommended terms; the team adopts them, and the draft carries the terms it adopted.
 - **The party's screening result** (Risk & Compliance 12, Management Team): drafting requires Compliance's screening result for the counterparty, and waits until it is on record.
 - **Exit and data-return terms** (Procurement Advisory 8): at stage 4 of `bss:journey/vendor-dependency-preparation` they are drafted here beside Renewal and exit advice in Vendor management advice; Data loss recovery support leaves that stage.
+- **Financing documents are not drafted here** (open register, bss-119, confirmed 9 December 2026). Contract support does not draft financing documents: financing counsel, instructed by the named Finance & Investor Relations subdomain, drafts them; Legal advises on request and does not instruct. This capability stays with customer, partner and vendor contracts. The code `bss.undecided.transaction-contract-support-scope` is retired for this capability.
 
 ## Exceptions
 
@@ -61,7 +62,7 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- The request is for the transaction contracts of a sale or spin-off, or for financing documents.
+- The request is for the transaction contracts of a sale or spin-off. (Financing documents are settled: bss-119, above.)
 - The outside service cannot deliver, or delivers late.
 - The Contract counsel does not accept the draft.
 - The team withdraws the request, or the deal falls away.

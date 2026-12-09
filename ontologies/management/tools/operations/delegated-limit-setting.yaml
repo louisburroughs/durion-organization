@@ -35,10 +35,10 @@ operations:
         required: open
         note: "Open: no context-map row carries spend or advice evidence to Governance; whether a limit may be drafted without it."
       - fact: "The board-approved risk appetite"
-        from: "mgmt:subdomain/enterprise-risk"
+        from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Drafting waits for the board's approval of the risk appetite (Strategy & Governance 5)."
+        note: "Drafting waits for the board's approval of the risk appetite (Strategy & Governance 5). The appetite is drafted and submitted in Governance by mgmt:capability/risk-appetite-setting (open register item mgmt-066)."
       - fact: "Capital input"
         from: "mgmt:subdomain/capital-planning"
         personal_data: false

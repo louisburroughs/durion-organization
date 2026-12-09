@@ -41,7 +41,7 @@ operations:
         from: "tech:role/ontology-methodologist"
         personal_data: false
         required: always
-        note: "The Ontology methodologist writes them first (AI & Agent Engineering 10); none are written yet (contract open question 1)."
+        note: "Written first by Ambiguity criteria writing, a candidate capability of the Ontology methodologist (AI & Agent Engineering 10; open-register tech-040); none are written yet (contract open question 1, policy content tech-093)."
       - fact: "The need for a new or revised method"
         from: "open"
         personal_data: false
@@ -82,7 +82,8 @@ operations:
     when_not_to_use: >-
       Never called by an AI agent. It resolves no ambiguity in any team's ontology and requires no team
       to apply the method. Never approve a version that has not passed both a trial and a
-      missed-ambiguity test in Domain agent methods (AI & Agent Engineering 10).
+      missed-ambiguity test in Domain agent methods (AI & Agent Engineering 10). The missed-ambiguity
+      test applies to this method only (open-register tech-041).
     inputs:
       - fact: "A drafted ambiguity-detection method version, awaiting approval"
         from: "tech:subdomain/domain-agent-methods"

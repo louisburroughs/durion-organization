@@ -16,6 +16,8 @@ sources:
   - mgmt:catalog/contract/budget-spend-tracking
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2, 3, 11)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, 7 December 2026: when the Management Team cannot reach consensus on its own matter, whether the CEO's or the CTO's answer settles it)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
 ---
 
 # Team work planning
@@ -70,7 +72,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- Which matters fall under which subject (strategy and product direction, technical, people and hiring, finance and sales, reserved), so which rule applies to a given outcome (domain map, the decision of 7 December 2026 leaves it unset).
+- *Settled (The Board, 9 December 2026, open register mgmt-085):* which matters fall under which subject is the classification in [Own-deadlock handling](own-deadlock-handling.md); a matter that fits no subject, or two, is direction only. What is left open is only an outcome whose subject the record does not show (`mgmt.undecided.executive-outcome-carrying-out`, narrowed by mgmt-038): nothing is planned on it until the subject is known.
 - How work that carries out an outcome is planned when the work sits in another domain.
 - The planning period and its cadence.
 

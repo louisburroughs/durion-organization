@@ -27,6 +27,9 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-060)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-073)
 ---
 
 # Supplier risk and exit planning: capability contract
@@ -75,6 +78,8 @@ Promises the Management Team and every team that depends on a vendor that a supp
 7. The supplier risk check runs while vendors are assessed and is a condition of signature: no contract with a newly selected vendor is signed without an accepted assessment, and a failed check returns the matter to the Technical Team, with the failed check and why, for a vendor every product depends on (guarantee 5; leftover L4), and to selection for the corporation's own purchase ("No contract is signed before the supplier risk check is accepted"; Shared Operations 6). Supplier risk is among the results Procurement records for a vendor contract, Signature routing checks only that the results that apply to that route are on record, without judging them, Legal does not judge it, and Enterprise risk does not assess individual vendors (conflict 12; "Supplier risk is recorded as a result and the enterprise risk register assesses no individual vendor"). The condition covers the corporation's own purchases and the vendors every product depends on, and the result is produced here (open point 2); a team's own vendor contract needs no Procurement result.
 8. No risk above the risk appetite is accepted ("A risk above the appetite is not accepted"; Shared Operations 5).
 9. Findings on a shared component's vendor are fed into the Technical Team's recommended component watch; a changed recommendation is approved there, in Build-or-buy evaluation, not here (Architecture & Standards 13; "Supplier-risk findings feed the Technical Team's watch").
+11. A vendor every product depends on that passes the checks but will not sign on acceptable terms is not a failed check: Procurement records "returned: terms not agreed" and why, with `record-vendor-return`, the return goes to the Technical Team on the same existing row as a failed check (no new event and no new Technical operation), nothing is contracted meanwhile, and the recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it (mgmt-055, mgmt-060; "A vendor that will not sign on acceptable terms is returned to the Technical Team").
+12. The vendor security and privacy check results reach Procurement as advice before the buying choice, from Security policy & risk and from Privacy & data protection, and are not an approval gate (mgmt-073).
 10. An exit plan for replacing a vendor every product depends on has the new contract signed before any switch-over and the old contract end only when every product has switched or has an agreed fallback (Architecture & Standards 15; "An exit plan keeps the old contract until every product has switched").
 
 ## Error behaviour

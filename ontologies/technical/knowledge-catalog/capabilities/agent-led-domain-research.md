@@ -20,6 +20,7 @@ sources:
   - tech:catalog/capability/rule-proposal-for-stewards
   - tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
 ---
 
 # Agent-led domain research
@@ -73,6 +74,10 @@ Not settled; each is an open question:
 - How a change of an ontology engineering method reaches Domain agent methods (Open questions 1).
 - How a version of the research method is tested, and on whose domains (Open questions 4).
 - Whether research the method guides with practitioners falls under the practitioner research safeguards (Open questions 5).
+
+## Trial and test
+
+A version of this method is tried in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) before it is approved. The missed-ambiguity test applies to Ambiguity detection only; no test is invented for domain research (open-register tech-041).
 
 ## Rules it depends on
 

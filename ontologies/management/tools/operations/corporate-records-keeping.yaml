@@ -173,7 +173,6 @@ operations:
         - "mgmt:role/corporate-secretary"
       ai_agent: unattended
       on_behalf_of: required
-    mode_applied: deterministic
     open: true
     open_note: "Decided: receipt and routing follow rules with no approval (Strategy & Governance 8). Settled by open register item mgmt-083: this operation is the deterministic part (the capability's secondary mode) and has no approval block; officer approval stays on the operations that change the register of directors and officers, board minutes and resolutions, and the registered-agent record. No context-map row carries the item to Compliance or Disputes & claims (contract open question 3)."
 
@@ -215,7 +214,7 @@ operations:
 events: []
 
 open_questions:
-  - "The mode's rule puts an approval block on record-official-mail-item. An item served on the corporation should not wait on a routine approval; whether that step is better treated under the secondary mode (deterministic) is for the Technical Team's method and the steward."
+  - "Settled by open register item mgmt-083: record-official-mail-item is the deterministic part (secondary mode) and has no approval block; the primary mode stays ai-led-human-approved with approval on the operations that change the register of directors and officers, board minutes and resolutions, and the registered-agent record. The validator's rule that every command of an ai-led-human-approved capability carries an approval needs a secondary-mode exception for this operation (steward)."
   - "No event is defined: the hand-overs to Compliance, Disputes & claims and Tax & statutory filings have no context-map row and no cross-domain contract. Board reporting, Board membership changes and the signing authority register are in the same subdomain and may share a model."
   - "No operation disposes of, corrects or places a legal hold on a corporate record: no retention period or procedure is recorded (contract open question 6)."
   - "No operation tracks the acknowledgement of a routed item by the subdomain that must act (gap in mgmt:journey/official-mail-and-service-routing stage 4)."

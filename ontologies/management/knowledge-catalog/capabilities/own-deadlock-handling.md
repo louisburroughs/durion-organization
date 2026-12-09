@@ -77,9 +77,11 @@ Settled by a source:
 - **Never a vote.** A deadlock is not settled by a majority or a tie-breaker inside the team (`pt:catalog/invariant/consensus-not-voting`, extended to the Management Team by its domain map).
 - **Another team's deadlock is not handled here.** It is resolved in Governance by the Management Team's consensus (Management context map, "escalated deadlocks in"; steward survey decision, Strategy & Governance 6). Only when the Management Team cannot agree on it does this route apply; a CEO or CTO who is party to the matter then steps aside for the other, and the escalating team is told that the matter has stalled (same decision).
 
+- **Which matter falls under which subject** (The Board, 9 December 2026, open register mgmt-085): *technical matters* (the CTO settles) are Standards and Shared services management where the matter is technical, plus the Technical Team's standards proposals; *strategy and product direction* (the CEO settles), *people and hiring* (direction only) and the reserved *debt, equity and sale of the company* (both, no tie-breaker) are as the Decisions from review say; *finance and sales* (direction only) include a team's pricing or contract above the limit. A matter that fits no subject, or two (Governance's own operating rules, Risk & Compliance outside an emergency, Workplace technology, Procurement), is direction only and is never a tie-break inside the team. Governance keeps the classification on the executive decision list and the board approves a change to it. What the reserved list holds may be policy content, owned by Governance.
+
 Not settled; each is an open question:
 
-- Which matters fall under which subject, and which count as weighty enough.
+- Which matters count as weighty enough.
 - A deadlock in which the CEO or the CTO is one of the members who disagree, or has a personal stake.
 - A reserved matter on which the CEO and the CTO do not agree.
 - The team still cannot reach consensus after direction.
@@ -115,7 +117,7 @@ That named members disagree on a matter, and each member's position, are persona
 ## Open questions
 
 1. **When a failed consensus is a deadlock.** No source says how long or how often the team must have tried, or who says so. The same point is open for every team (common consensus contract, open question 2).
-2. **CEO or CTO.** *Partly settled (Decisions from review, 7 December 2026):* strategy and product direction go to the CEO, technical matters to the CTO, reserved matters to both; on people and hiring, finance and sales the answer is direction. Which matters fall under which subject is not set, nor which matters count as weighty enough, nor who gives the direction on people and hiring, finance and sales (gaps at stages 3 and 4 of `mgmt:journey/mgmt-own-deadlock`; Management domain map, open question 6).
+2. **CEO or CTO.** *Partly settled (Decisions from review, 7 December 2026):* strategy and product direction go to the CEO, technical matters to the CTO, reserved matters to both; on people and hiring, finance and sales the answer is direction. *Settled (open register mgmt-085, 9 December 2026):* which matters fall under which subject (see Exceptions; a matter that fits no subject or two is direction only). Not set: which matters count as weighty enough, nor who gives the direction on people and hiring, finance and sales (gaps at stages 3 and 4 of `mgmt:journey/mgmt-own-deadlock`; Management domain map, open question 6).
 3. **The decider is party to the deadlock.** The CEO and the CTO are in the Management Team. No source says what happens when the one who would decide is among the members who disagree, or has a personal stake in the matter (see [Decision conflict handling](decision-conflict-handling.md), used at the same stage).
 4. *Settled (Decisions from review, 7 December 2026; steward survey Team Management 2):* it depends on the subject (see above).
 5. **Still no consensus after direction** (now on people and hiring, finance and sales): not recorded (common consensus contract, open question 12). Nor is what follows when the CEO and the CTO do not agree on a reserved matter.

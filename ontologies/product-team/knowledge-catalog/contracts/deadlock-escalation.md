@@ -24,6 +24,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-073)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
 ---
 
 # Deadlock escalation: capability contract
@@ -106,6 +108,7 @@ Edges to capabilities of `mgmt:journey/escalated-deadlock-resolution` only. Prop
 | --- | --- | --- | --- |
 | `pt:capability/deadlock-escalation` | requires | `pt:capability/consensus-decision-making` | Precondition 1 holds only because the team sought consensus and that capability gave "consensus not reached" (journey stage 1 before stage 3; trigger "A team cannot reach consensus on a matter") |
 | `pt:capability/facilitation-and-mediation-requests` | precedes | `pt:capability/deadlock-escalation` | Stage 1 before stage 3; that contract's guarantee 4 (facilitation is asked for before a hiring decision is escalated). Mere order: for other matters no rule requires the request |
+| `pt:capability/tmlu-review` | precedes | `pt:capability/deadlock-escalation` | Precondition 4 and guarantee 8, for an unfulfilled commitment only and not `requires`; the edge is not drawn the other way round (open register, pt-073) |
 | `bss:capability/consensus-facilitation` | precedes | `pt:capability/deadlock-escalation` | Precondition 3, for a hiring decision only (decision of 5 December 2026); for other matters whether it must come first is open, so not `requires` |
 | `pt:capability/deadlock-escalation` | parallel_with | `bss:capability/escalation-readiness-guidance` | Same stage 3; the guidance tells the team which steps remain and nothing waits for it (`bss:catalog/contract/escalation-readiness-guidance`, guarantee 3 and `bss.not-ready.escalation-readiness-check-not-requested`) |
 | `pt:capability/deadlock-escalation` | triggers | `mgmt:capability/escalated-deadlock-resolution` | Guarantee 1: the escalated issue is what Governance resolves (graph relation "receipt and resolution of escalations"; stage 3 to stage 6) |
@@ -130,7 +133,7 @@ No edge to `bss:capability/escalation-to-management-team` or `tech:capability/es
 4. How the members' decision to escalate is reached when the team cannot reach consensus, and whether one member may escalate.
 5. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.
 6. What the Management Team's resolution is for the team when the matter is not a hiring decision.
-7. What happens when the team resolves the issue itself after escalating, and when it still cannot reach consensus after a hiring decision is returned to it.
+7. What happens when the team resolves the issue itself after escalating. Settled for a matter returned to the team that it still cannot agree (open register, tech-066, Board choice): there is no second escalation to Governance; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; facilitation may be offered again. It applies to every matter, as the hiring route does.
 8. Whether a reserved matter is referred here without a failed consensus (`bss:journey/compliant-path-design`, stage 6, gap). Precondition 1 cannot be checked for that use until it is decided.
 9. Which Management Team role receives the escalation.
 10. Guarantee 7 has no scenario.

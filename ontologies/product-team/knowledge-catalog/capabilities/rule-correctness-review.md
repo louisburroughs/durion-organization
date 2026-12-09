@@ -18,6 +18,7 @@ sources:
   - pt:catalog/contract/catalog-version-history
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
 ---
 
 # Rule correctness review
@@ -54,6 +55,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 - A rule review, incident, support question or customer dispute suggests that an approved catalog entry is wrong (`pt:journey/catalog-error-correction`, trigger and stage 1, "Report of the suspected error"; confirmation at stage 2, "Confirmation against evidence"). Written for this journey.
 - A review is due, or a rule is flagged by coverage or freshness measures (`pt:journey/rule-correctness-review`, trigger; review at stage 3). What selects a rule for review is not decided (journey gap on stage 1).
 - A product defect may lie in the catalog rather than the code (`pt:journey/defect-resolution`, stage 3).
+- A source is withdrawn and an accepted catalog entry cites evidence handed over from it (open register pt-006): the entry goes to this review. The evidence itself is not changed; the entry changes only through the normal approval and version route, by team consensus where meaning changes.
 
 ## Ends when
 

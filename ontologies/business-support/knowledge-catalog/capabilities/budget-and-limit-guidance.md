@@ -15,6 +15,8 @@ sources:
   - bss:catalog/policy/procurement-advice-is-advisory
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
 ---
 
 # Budget and limit guidance
@@ -43,7 +45,7 @@ All roles are candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-autonomous**, with **deterministic** as secondary mode; provider **in-house**. Reason given there: "Limits and budgets are published rules that can be checked by code; AI explains how a purchase fits within them." Under this mode the guidance reaches the team without a prior review and a role reviews it afterwards; that is a proposal in the graph, not a decision (Open questions, 6).
+Mode **AI-led and human-approved**, with **deterministic** as secondary mode; provider **in-house** (open register bss-054, confirmed 9 December 2026, citing Product Team decision Finance other 16: a person reviews Business Support's budget, expense and spend advice before it reaches a team; the graph's earlier mode was AI-autonomous). The limits and the budget are checked by code (the deterministic part); AI prepares the explanation of how a purchase fits within them; the Sourcing advisor reviews the guidance before it is given to the team. The review is of the guidance only, never of the team's purchase, order or budget, so it is not a gate on the team's buying (policy `procurement-advice-is-advisory`). The graph's `props.mode` and `mode_reason` are changed by the Business Support steward (see the notes file).
 
 ## Starts when
 
@@ -95,7 +97,7 @@ Only the first was examined for this draft.
 3. **Where the guidance arrives in the team.** The context-map row lands in Purchasing & outside services; the budget is drafted in Team budget & P&L. No row runs from Sourcing & purchasing advice to Team budget & P&L. Needs agreement from `pt-finance`.
 4. **A planned purchase above an outside-buying limit.** The domain map says buying outside is allowed "within limits" and records what happens above the limit for contract signature only. Whether such a purchase goes to the Management Team, is split, or cannot be made is not recorded. Needs agreement from `mgmt-shared-operations` and `pt-finance`.
 5. **How the published limits reach this capability.** The graph names Service catalog & service levels as their publication; the Business Support context map has no row from it to Sourcing & purchasing advice. Whether reading the published catalog needs a row is not recorded. Needs agreement from `bss-service-management`.
-6. **The review afterwards.** What a role reviews after the guidance has reached the team, and what follows when it finds the guidance wrong, is not recorded. Its three neighbours in the same stage have three different modes (AI-led and human-approved, AI-autonomous, AI-assisted).
+6. **Settled in part: the review.** A person reviews the guidance before it reaches the team (open register bss-054; Finance other 16). What follows when the review finds the guidance wrong, and what the review covers beyond "sound guidance", is not recorded.
 7. **How the team's budget reaches it.** The cross-domain contract for the row "team budgets" leaves open what is passed on, when, and whether the team must agree; meanwhile the team states its budget itself.
 8. **Pricing limits.** `pt:journey/price-and-plan-change` and `pt:journey/pricing-limit-change` use this capability at a price-setting stage. The graph description covers buying and the outside-buying limits only; whether this capability also guides on pricing limits (Financial Advisory's Pricing advice does) is not recorded.
 9. **Which teams may use it.** The domain map scopes Procurement Advisory to Product Teams; the Technical Team's `tech:journey/operating-budget-cycle` and the Management Team's `mgmt:journey/delegated-limit-setting` also use it.

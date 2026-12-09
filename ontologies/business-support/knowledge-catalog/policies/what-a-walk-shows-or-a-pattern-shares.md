@@ -10,6 +10,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
   - ontologies/business-support/domain-models/domain-map.md
   - mgmt:catalog/policy/people-risk-reported-in-aggregate-only
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-062)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-116)
 ---
 
 # What a walk shows or a pattern shares
@@ -37,7 +39,7 @@ This entry states no law. What counts as confidential material, and how redactio
 
 1. What counts as confidential material, beyond customer material and personal data: not recorded.
 2. Who in the team, or in Team & individual coaching, withholds or redacts, and whether anyone checks it before a walk: a role question, not recorded.
-3. What is kept of who took part in a walk: not recorded.
+3. Closed (FINAL-SET.md, bss-116): for each walk Business Support keeps the offering team, the date, the process change shown, the host (by role) and the number of attendees; no list of attendee names and no member work. The rule reaches Team & individual coaching from Privacy & data protection, with Security policy & risk as co-author for confidential material only (FINAL-SET.md, bss-062).
 
 [^1]: `ontologies/business-support/domain-models/decisions-steward-survey.md`, Coaching & Advice 11 (decided 7 December 2026).
 [^2]: Same decision; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, point 4.

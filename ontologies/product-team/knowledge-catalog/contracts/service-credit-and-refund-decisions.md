@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 ---
 
 # Service credit and refund decisions: capability contract
@@ -70,7 +71,7 @@ No output carries the cost of decided credits and refunds: an issued credit or r
 7. Nothing is treated as within or above the team pricing limit by assumption, and the limit is not set, changed or waived here (entry, Exceptions and open question 1; no scenario, because the limit has no value).
 8. A credit or refund above the team pricing limit may be planned here but is decided by the Management Team, as for signature; nothing above the limit is passed to central billing on the team's decision ("A credit or refund above the team pricing limit goes to the Management Team"; steward survey, Finance 11).
 9. A decision commits no spend outside the team's agreed budget: nothing commits spend until the agreed budget holds it ("A decision commits no spend the agreed budget does not hold"; steward survey, Finance 7).
-10. At a product's wind-down, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management (Management Team) after that ("At a wind-down, refunds of unused prepayments are not decided here"; steward survey, Finance & Investor Relations 7).
+10. At a product's wind-down, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management (Management Team) after that ("At a wind-down, refunds of unused prepayments are not decided here"; steward survey, Finance & Investor Relations 7).11. A service credit after a breach, including a credit in a settlement, is decided here within the team pricing limit and above the limit by the Management Team (guarantee 8); no separate capability decides it ("A service credit after a breach is decided here within the team pricing limit"; open register, pt-056). Telling customers of the breach is not done here: it is `pt:capability/customer-breach-notice-delivery`.
 
 ## Error behaviour
 

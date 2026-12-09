@@ -11,7 +11,8 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason);
 #          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 5, 10 and 11);
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2 and 14)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2 and 14);
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-062, pt-075, pt-076, tech-079)
 # Not specified because undecided: whether the recording of intellectual property must come
 #          first; what a write-up must contain and whether it may hold customer information or name a person;
 #          whether the Technical Team may decline an innovation at intake. See Open questions in
@@ -31,7 +32,7 @@ Feature: Innovation sharing
   Scenario: The origin team receives the adoption report
     Given an innovation has been handed to the Technical Team
     When Innovation adoption reporting sends the origin team its adoption report
-    Then the adoption report is attached to the innovation's record in Local innovation
+    Then the adoption report is recorded and attached to the innovation's record in Local innovation
     And nothing in the hand-over waited for it
 
   Scenario: An innovation the Innovation liaison approves is handed to the Technical Team
@@ -59,13 +60,21 @@ Feature: Innovation sharing
     Then Local innovation's journey ends at the hand-over to the Technical Team's generalization and validation journey
     And Local innovation later receives the outcome and the credit for the discovery from that journey
 
+  # Open register, pt-075 and tech-079 (one sender); pt-062 (the record).
+  Scenario: The outcome and credit are sent by the Technical Team's innovation intake and recorded
+    Given the Technical Team has validated and generalized an innovation handed over by the team
+    When the Technical Team's innovation intake sends the origin team the outcome and the credit for the discovery
+    Then the outcome and the credit are recorded against the innovation in Local innovation
+    And no other capability sends them
+
   Scenario: The harvest of a product being retired comes first and covers reusable knowledge
     Given the Management Team has decided to retire the product
     And the product's records have not been disposed of and the product has not been switched off
     And Innovation capture has gathered the product's innovations and its reusable knowledge, such as its ontology and lessons
     When the Innovation liaison approves the harvest's write-up
     Then the innovations reach the Technical Team through its innovation intake
-    And the ontology reaches it through its intake or its shared semantic model registry
+    And the ontology reaches it through its intake
+    And the ontology is also offered to the shared semantic model registry, without any obligation to take it
     And the retirement may then go on to dispose of records and switch the product off
 
   Scenario: A team that has lost most of its people still has someone to speak for it in a harvest

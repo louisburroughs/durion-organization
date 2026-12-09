@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/analytics-method-library
 graph_nodes: [bss:capability/analytics-method-library]
-sources: [bss:catalog/capability/analytics-method-library, bss:catalog/specification/analytics-method-library, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)]
+sources: [bss:catalog/capability/analytics-method-library, bss:catalog/specification/analytics-method-library, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)]
 ---
 
 # Analytics method library: capability contract
@@ -56,6 +56,8 @@ Promises Product Teams and the Management Team that the shared analytics methods
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A drafted method is to be relied on and the Analytics methods steward has not approved it | `bss.not-ready.analytics-method-not-approved` | Only approved methods are published | Takes the draft to approval, or uses a published method |
+| The Analytics methods steward declines the proposed marks of a scheduled review | `bss.declined.analytics-method-review-not-accepted` | The marks do not stand; what was published stays | Changes the marks and proposes them again |
+| The review marks are to be proposed and the usage and satisfaction evidence has not been gathered | `bss.not-ready.method-review-evidence-not-gathered` | No mark is proposed | Gathers the evidence, then proposes the marks |
 | The Analytics methods steward declines a drafted method | `bss.declined.analytics-method-draft-not-accepted` | The draft does not stand; what was published stays | Changes the draft and proposes it again |
 | Business Support is asked to produce a team's marketing, research or analysis | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods | Produces its own work with the methods; may ask for training or for help applying a method |
 | A method is looked for and the library holds none for the need | `bss.not-found.no-analytics-method-published` | Nothing is presented as a shared method | Raises the method need |
@@ -92,8 +94,8 @@ Within `bss:journey/analytics-method-lifecycle`: `bss:capability/analytics-metho
 
 ## Open questions
 
-1. Which Management subdomain uses the methods (entry, open question 1).
-2. The notice period of a retired method and who marks a method to retire (entry, open question 2); no tool operation records the review marks yet.
+1. Closed: Management's use of the methods sits in Strategy (open register mgmt-086; `FINAL-SET.md`).
+2. The notice period of a retired method (open register bss-106, parked) and who marks a method to retire (entry, open question 2). The review marks are proposed and approved by operations of the tool design (open register bss-089).
 3. The method need from Service request intake, the listing in the service catalog and the review marks have no context-map row (entry, open question 4).
 4. The legal question referral to Regulatory & compliance advisory has no context-map row.
 5. Sharing of a team's practice (entry, open question 5).

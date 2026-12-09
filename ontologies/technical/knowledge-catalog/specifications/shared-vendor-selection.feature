@@ -12,12 +12,12 @@
 #          ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055, mgmt-060)
 # rules: tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; who besides the
-# Sourcing analyst must agree a selection; what follows when a vendor that passes the checks will not sign on
-# acceptable terms (parked in the Management domain map); who decides that a vendor must be replaced; what a Product Team contracting its own outside
+# Sourcing analyst must agree a selection; who decides that a vendor must be replaced; what a Product Team contracting its own outside
 # service provider is told about selected vendors (pt:journey/outside-service-contracting, stage 1).
 # See Open questions in capabilities/shared-vendor-selection.md.
 Feature: Shared vendor selection
@@ -67,8 +67,16 @@ Feature: Shared vendor selection
     And no vendor is contracted that skips the vendor checks
     And Procurement does not choose a vendor the Technical Team has not evaluated
 
+  Scenario: A vendor that passes the checks but will not sign on acceptable terms returns to the Technical Team
+    Given the recommended vendor has passed the vendor checks
+    When the vendor will not sign on acceptable terms and Procurement records "returned: terms not agreed"
+    Then the return goes to the Technical Team on the same existing selection row as a failed check
+    And nothing is contracted meanwhile
+    And the recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it
+    And Shared vendor selection re-recommends through its existing re-recommendation path, with no new event and no new Technical operation
+
   Scenario: A returned recommendation is confirmed again or replaced in Build-or-buy evaluation
-    Given a recommendation stands as "returned: checks failed"
+    Given a recommendation stands as "returned: checks failed" or "returned: terms not agreed"
     When Build-or-buy evaluation confirms the same vendor once the failure is remedied, or approves a changed recommendation
     Then the outcome goes back to Procurement on the existing selection row
     And the vendor checks start again

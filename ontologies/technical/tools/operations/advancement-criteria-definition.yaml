@@ -83,7 +83,7 @@ operations:
       approved skills and levels. An AI agent may prepare the check.
     when_not_to_use: >-
       It changes nothing and approves nothing; a draft that passes the check is still not the criteria.
-      It is not the check against the Management Team's pay and reward frameworks, which is undefined.
+      It is not the check against the Management Team's pay and reward frameworks; a mismatch found there stops publication (tech-059).
     inputs:
       - fact: "Drafted criteria and paths"
         from: "tech:role/talent-pathway-steward"
@@ -146,14 +146,14 @@ operations:
       - fact: "The published criteria and paths"
         to: "open"
         personal_data: false
-    preconditions: [2, 3, 5, 6]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [2, 3, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.advancement-criteria-not-drafted"
       - "tech.not-ready.advancement-criteria-not-agreed"
       - "tech.declined.advancement-criteria-set-role-or-pay"
       - "tech.undecided.advancement-criteria-publication-not-defined"
-      - "tech.undecided.advancement-criteria-pay-check-not-defined"
+      - "tech.declined.advancement-criteria-do-not-match-role-and-pay-framework"
     permission: "tech:permission/advancement-criteria-definition/publish-criteria"
     callers:
       roles:
@@ -161,7 +161,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 3: where the criteria are published and who may read them (Product Teams and Business Support have no context-map row), and what follows when a draft does not fit the published role and pay framework. Codes still to add for preconditions 5 and 6 (survey knock-on notes)."
+    open_note: "Contract open questions 2 and 3: where the criteria are published and who may read them (Product Teams and Business Support have no context-map row). What follows a mismatch with the published role and pay framework is decided (tech-059, FINAL-SET.md). Codes still to add for preconditions 5 and 6 (survey knock-on notes)."
 
   - id: "tech:operation/advancement-criteria-definition/read-criteria"
     purpose: "Read the published advancement and transfer criteria and paths."

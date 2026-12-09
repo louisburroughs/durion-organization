@@ -24,10 +24,11 @@ operations:
       a person holding the Regulatory advisor role instructs a firm. An AI agent may help
       prepare the brief in a session that person drives.
     when_not_to_use: >-
-      Do not use it for counsel on a dispute or litigation: that is instructed from the
-      Management Team's Disputes & claims. Do not use it for counsel for a financing: that
-      is instructed from one named Finance & Investor Relations subdomain, through
-      Corporate purchasing. Do not use it while who buys the firm's
+      Do not use it for counsel on a dispute or litigation, or counsel for a financing.
+      Counsel on a dispute is instructed from the Management Team's Disputes & claims.
+      Counsel for a financing is instructed from one named Finance & Investor Relations
+      subdomain, through Corporate purchasing (Legal advises that subdomain on request and
+      does not instruct). Do not use it while who buys the firm's
       services, and from which budget, is unsettled for the case at hand. It pays nobody
       and waives no limit.
     inputs:
@@ -63,6 +64,7 @@ operations:
     errors:
       - "bss.not-ready.specialist-need-not-stated"
       - "bss.declined.dispute-counsel-instructed-from-disputes-claims"
+      - "bss.declined.financing-counsel-instructed-from-finance-investor-relations"
       - "bss.not-permitted.law-firm-instructed-without-role-holder"
       - "bss.undecided.outside-counsel-buying-and-budget"
       - "bss.undecided.delegated-limit-values"

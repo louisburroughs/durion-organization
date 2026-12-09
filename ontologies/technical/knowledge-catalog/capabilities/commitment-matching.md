@@ -17,6 +17,9 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-067)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-039)
 ---
 
 # Commitment matching
@@ -98,6 +101,6 @@ A member's TMLU commitments, which planned work is matched to which member, and 
 4. *Closed (Team Management 4):* the member's agreement is the approval; the match is recorded in the team's own record and a disagreement goes to the team. Which role records it stays parked (Management open question 7).
 5. **What an AI agent may read of a TMLU to compare.** TMLUs are confidential to the team; the operating model's "restricted AI access" is a proposal, not policy.
 6. **Whether "the team matches its work to members' commitments" becomes a catalog rule**, and in which team's catalog.
-7. **Where a match is recorded, and for how long.** The retention schedule reaches the records each team keeps itself (Technical domain map, Decisions from review).
+7. **For how long a match is kept.** *Where is closed (open register tech-067): the match is the team's own record; no subdomain holds a separate record, and `commitment-matching` stays in Project management. The approval is the agreement of the member concerned, with no role id (pt-039). `tech:capability/team-work-planning` triggers this capability (tech-069).* The retention schedule reaches the records each team keeps itself (Technical domain map, Decisions from review).
 8. **How a responsibility, an allocated commitment and a TMLU commitment relate** is not defined (Product Team glossary, "Responsibility"; Business Support glossary, "TMLU commitment").
 9. **Role question, parked:** who holds the Work coordinator role is a role question for the Management domain map's open questions.

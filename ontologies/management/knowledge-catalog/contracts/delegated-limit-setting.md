@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
 ---
 
 # Delegated limit setting: capability contract
@@ -30,7 +31,7 @@ Promises every team that a delegated limit in force is one the Management Team d
 | --- | --- | --- | --- | --- |
 | A ground for setting or revising a limit | That limits are first needed, are due for review, or that a team or Finance shows a limit no longer fits | Governance (journey trigger; candidate); a team, as a request. Open: no context-map row carries a team's request | no | when a limit is set or revised |
 | Evidence on the current limits | Spend against budgets, and what teams were advised on pricing and buying; in aggregate, never about a person | Payables; Business Support's Pricing, budgeting & expense advisory (journey stage 1; candidates). Open: no context-map row carries either to Governance | no | Open: whether a limit may be drafted without it |
-| The board-approved risk appetite | That the board has approved the risk appetite, and what it is | Enterprise risk (context-map row "Risk appetite reporting") | no | always, before drafting (Strategy & Governance 5) |
+| The board-approved risk appetite | That the board has approved the risk appetite, and what it is | Governance (Risk appetite setting, `mgmt:capability/risk-appetite-setting`, which drafts it from Enterprise risk's input and submits it for the board's approval; open register item mgmt-066) | no | always, before drafting (Strategy & Governance 5) |
 | Capital input | What the capital position allows | Capital planning. Open: no row from Capital planning to Governance | no | Open: whether a limit may be drafted without it |
 | A drafted limit | A draft; never the limit | Governance rules steward (graph; candidate) | no | always |
 | The decision on the drafted limit | That the Management Team has decided it by consensus; the board does not approve it (Strategy & Governance 1) | The Management Team's consensus decision (journey stage 4) | no | before a limit is in force |
@@ -86,7 +87,8 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3. The board-approved risk appetite is a precondition (precondition 3; Strategy & Governance 5); which Enterprise risk capability supplies it is reported in the survey knock-on notes |
+| Risk appetite setting (`mgmt:capability/risk-appetite-setting`) | precedes (Delegated limit setting `requires` it) | Delegated limit setting | The board-approved risk appetite is a precondition (precondition 3; Strategy & Governance 5); Risk appetite setting in Governance supplies it (open register item mgmt-066) |
+| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3. It gives Enterprise risk's input to the appetite; the appetite itself comes from Risk appetite setting |
 | Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Delegated limit setting | The same |
 | Delegated limit setting | parallel_with | Reserved authority definition (`mgmt:capability/reserved-authority-definition`) | Both are in stage 3, "Drafting of the limits"; no source gives an order |
 | Delegated limit setting | precedes | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The limit is drafted (stage 3) before the decision (stage 4) |

@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-110)
 ---
 
 # Marketing materials production: capability contract
@@ -35,7 +36,7 @@ Promises whoever releases or uses the team's marketing material (campaigns, sale
 | The team's positioning | Who the product is for and how it is described, as the team agreed it | Marketing (`pt:capability/product-positioning`, same subdomain) | no | Open: whether it is a condition is not recorded (open question 5) |
 | Marketing methods and templates | Shared methods and templates, with the constraints Business Support has built into them | Marketing methods & training, Business Support Team (row "marketing methods, training") | no | when the team uses them; not a condition (Business Support policy) |
 | Superseded-constraint flag | That a method or template the team used carries a superseded constraint; the method stays available | Marketing methods & training, Business Support Team (`bss:catalog/contract/marketing-compliance-guidance`, guarantee 5; Marketing & Analytics Enablement 3) | no | when a method or template is flagged |
-| Corporate brand usage rules | The rules for using the corporate brand | Brand & corporate communications, Management Team. Open: no context-map row carries them (open question 3) | no | Open |
+| Corporate brand usage rules | The rules for using the corporate brand's own name and marks | Brand & corporate communications, Management Team. Not a condition: corporate brand rules do not bind a product brand (Go-to-Market 12; pt-110) | no | when a piece names both brands |
 | The approval of the piece | That the accountable role, having checked the piece, approves or declines it | Product marketer (candidate role) | no | always, before release |
 
 ## Outputs
@@ -59,7 +60,9 @@ Promises whoever releases or uses the team's marketing material (campaigns, sale
 5. The material is the team's own: Business Support provides methods, templates and training and does not produce it ("The team produces its own material with Business Support's methods"; Business Support policy).
 6. When a method or template the team used is flagged as carrying a superseded constraint, the team re-checks its own material made with it, in Marketing material compliance check (steward survey, Marketing & Analytics Enablement 3 and 8; no scenario here, see `pt:catalog/specification/marketing-material-compliance-check`).
 
-The check against advertising and marketing-consent rules sits in Marketing material compliance check (Marketing & Analytics Enablement 8); which rules apply is open. It promises nothing about the disclosure gate, about the corporate brand's rules, or about finding material in circulation (open questions 1 to 4).
+7. Corporate brand rules do not bind the product brand: a piece carrying only the product brand is not held to them (Go-to-Market 12; open-register pt-110). **Proposal:** for a piece that names both brands, the corporate brand's rules apply to the corporate brand's own name and marks wherever they appear, and the product brand part stays the team's.
+
+The check against advertising and marketing-consent rules sits in Marketing material compliance check (Marketing & Analytics Enablement 8); which rules apply is open. It promises nothing about the disclosure gate or about finding material in circulation (open questions 1, 2 and 4).
 
 ## Error behaviour
 
@@ -77,7 +80,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | Business Support is asked to produce the material | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods and templates (guarantee 5) | Produce the material itself; may ask for training or help applying a method |
 | It must be known which advertising and marketing-consent rules the piece must meet | `pt.undecided.marketing-compliance-check-before-release` (*new*) | No piece is presented as having passed a check against rules nobody has stated | Stop and raise the open question (open question 1). Who checks is settled: Marketing material compliance check (Marketing & Analytics Enablement 8) |
 | It must be known whether the piece passes Governance's disclosure gate | `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is released as having passed the gate | Stop and raise the open question (open question 2) |
-| It must be known how far the corporate brand's usage rules bind the piece | `pt.undecided.corporate-brand-rules-for-product-marketing` (*new*) | No corporate brand rule is applied or set aside on a guess | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 

@@ -182,7 +182,8 @@ operations:
     when_to_use: >-
       Use it when a review finds a held source superseded or its licence ended.
     when_not_to_use: >-
-      It changes no catalog entry resting on the source; what happens to those entries is open. Never for
+      It changes no evidence already handed over and no catalog entry resting on the source; the withdrawal is
+      noted in Catalog version history and entries citing the evidence go to Rule correctness review. Never for
       a proposed source not yet held; that is decline-source.
     inputs:
       - fact: "The RAG source, held as evidence"
@@ -194,7 +195,7 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: [3]
-    guarantees: [5, 6]
+    guarantees: [5, 6, 7]
     errors:
       - "pt.not-found.rag-source-not-found"
       - "pt.not-ready.rag-source-change-not-approved"
@@ -210,8 +211,8 @@ operations:
       approver_role: "pt:role/practitioner-researcher"
       moment: before_effect
       what_is_approved: "That the source is removed from the RAG, and why."
-    open: true
-    open_note: "What happens to approved catalog entries resting on the source is open (contract open question 4)."
+    open: false
+    open_note: "Decided 9 December 2026 (open register pt-006): see contract guarantee 7; the note is recorded by pt:operation/catalog-version-history/record-source-withdrawal-note."
 
   - id: "pt:operation/rag-source-curation/read-source"
     purpose: "Read a held source with its provenance, licence and the date it was last reviewed."

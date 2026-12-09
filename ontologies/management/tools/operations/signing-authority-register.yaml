@@ -258,7 +258,7 @@ events:
     operation: "mgmt:operation/signing-authority-register/approve-signing-authority-change"
 
 open_questions:
-  - "The capability is deterministic with a human-approved secondary mode. The board approves a change to the signatories or the bank mandate (Strategy & Governance 1), and a leaver's authority is removed at once by rule, with no approval (Strategy & Governance 8). An operation that removes a leaver's authority on the signal alone is still to be added."
+  - "The capability is deterministic with a human-approved secondary mode. The board approves a change to the signatories or the bank mandate (Strategy & Governance 1), and a leaver's authority is removed at once by rule, with no approval (Strategy & Governance 8). The operation that removes a leaver's authority on the signal alone, record-leaver-authority-removal, was added (open register item mgmt-042)."
   - "The signal that a person with authority leaves is an input fact from Employment & separation, not a command of that subdomain; no context-map row or cross-domain contract carries it, so no event is consumed."
   - "The check by Business Support's Contract support has no context-map row; the two Business Support roles are listed as callers from a graph edge and a candidate journey only."
   - "Other candidate journeys use the register for tax returns, regulatory filings and insurance binding; their roles are not listed as callers until those capabilities are written."
