@@ -88,6 +88,7 @@ operations:
     errors:
       - "mgmt.not-permitted.complaint-not-about-management-member"
       - "mgmt.not-permitted.complaint-investigated-in-team"
+      - "mgmt.not-permitted.complaint-about-governance-person-to-governance-intake"
       - "mgmt.undecided.conduct-complaint-referral-link-not-agreed"
     permission: "mgmt:permission/code-of-conduct-application/hand-over-complaint-referral"
     callers:

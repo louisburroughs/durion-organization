@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 8, 9, 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-037)
 ---
 
 # Code of conduct application: capability contract
@@ -69,7 +70,7 @@ Promises the Management Team's members that a conduct concern in the team's own 
 | The concern is about someone who is not a Management Team member | `mgmt.not-permitted.complaint-not-about-management-member` | Nothing is referred to Governance | Bring it to complaint intake in Employment & separation |
 | The team would investigate a complaint about one of its members, or decide its outcome | `mgmt.not-permitted.complaint-investigated-in-team` | Nothing is investigated or decided in the team | Refer the complaint to Governance |
 | A complaint is to be referred to Governance or to Employment & separation and no agreed message carries it from Consensus decisions & escalation | `mgmt.undecided.conduct-complaint-referral-link-not-agreed` | Open: the referral is kept as given, not treated as received over an agreed link | Stop and raise the open question (open question 3) |
-| A complaint or an unsettled concern about someone working in Governance, or about the whole team, is to be referred to Governance's intake | Open: no code is defined (needed) | Nothing is referred to Governance's intake (guarantee 8) | Refer it to complaint intake in Employment & separation |
+| A complaint or an unsettled concern about someone working in Governance, or about the whole team, is to be referred to Governance's intake | `mgmt.not-permitted.complaint-about-governance-person-to-governance-intake` (new; open register mgmt-037) | Nothing is referred to Governance's intake (guarantee 8) | Refer it to complaint intake in Employment & separation |
 
 ## Rules enforced
 

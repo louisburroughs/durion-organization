@@ -80,7 +80,6 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 | Routing is asked to sign, or a routed contract is to be treated as signed with no person's signature | `pt.not-permitted.routing-signs-nothing` | Nobody is bound (guarantee 4) | Waits for the signature of a person with the authority |
 | A contract is to be signed or sent to Governance and the customer's trade-screening result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed or sent (guarantee 6) | Waits for Compliance's result |
 | A contract is to be signed and Compliance's result for the customer is blocked | `pt.declined.prospect-blocked-by-screening` | Nothing is signed; the opportunity is closed (guarantee 6) | Closes the opportunity (Opportunity management) |
-| An above-limit request is to be passed on and no rule says whether it needs the team's consensus | `pt.undecided.above-limit-request-route` | Nothing is passed on an assumption | Stops and raises the open question (entry, open question 4) |
 | The Management Team returns the contract with reasons | `mgmt.declined.contract-returned-with-reasons` (Management Team) | The contract is not signed and is not recorded as signed (guarantee 5). Open: what the team may then do | Open |
 | A result is to be recorded for a contract that was not routed, or a route is looked for and none is recorded | `pt.not-found.signature-route-not-found` | Nothing is recorded | Routes the contract first |
 | The customer withdraws before signature | `pt.withdrawn.customer-withdrew-before-signature` | Nothing is signed. Open: what else follows | Open |
@@ -118,7 +117,7 @@ No edge to Signing authority register (`mgmt:capability/signing-authority-regist
 ## Open questions
 
 1. Settled (conflict 10, replacing steward survey Go-to-Market 1 on the check): the one limit check is in Business Support's Signature routing; this capability calls it and sends an above-limit contract to Governance.
-2. The cross-domain contract for the Governance row is not written: the row sits on Consensus decisions & escalation (`pt-management`), while the decision makes this capability the sender of above-limit contracts. A row from Sales & customer contracts to Governance is needed. The Management contract's open question 1 asks the same.
+2. Settled in part (open register pt-021, bss-017): the above-limit contract row exists in the Product Team context map (between Sales & customer contracts and the Management Team, Strategy & governance), so none is added, and sending the request needs no team consensus as such. Still open: the cross-domain contract for that row is not written; the Management contract's open question 1 asks the same.
 3. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories; Sales receives the signed result. Whether a signing capability exists is Governance's call.
 4. The limit's value and the measure (entry, open question 1). Until they exist every routing ends in an `undecided` code.
 5. No context-map row carries the published limits from the service catalog to Sales & customer contracts; the service-catalog row lands in Purchasing & outside services.

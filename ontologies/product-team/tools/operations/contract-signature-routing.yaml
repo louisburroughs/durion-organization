@@ -142,7 +142,6 @@ operations:
       - "bss.undecided.delegated-limit-values"
       - "pt.not-ready.terms-not-agreed-with-customer"
       - "mgmt.declined.contract-within-delegated-limit"
-      - "pt.undecided.above-limit-request-route"
       - "pt.not-ready.screening-not-cleared"
       - "pt.declined.prospect-blocked-by-screening"
     permission: "pt:permission/contract-signature-routing/request-above-limit-signature"
@@ -153,7 +152,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No cross-domain contract carries the request (contract open question 2), and whether it needs the team's consensus is not recorded."
+    open_note: "No cross-domain contract carries the request (contract open question 2). Settled (open register pt-021, bss-017): the above-limit row exists in the Product Team context map, and no team consensus is needed to send the request as such, only where the contract already needs it."
 
   - id: "pt:operation/contract-signature-routing/record-signature-result"
     purpose: "Record that a routed contract was signed, or was returned with reasons, so the team knows the result."

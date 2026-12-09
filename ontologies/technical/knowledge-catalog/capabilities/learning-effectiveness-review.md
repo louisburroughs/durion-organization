@@ -19,6 +19,7 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
 ---
 
 # Learning effectiveness review

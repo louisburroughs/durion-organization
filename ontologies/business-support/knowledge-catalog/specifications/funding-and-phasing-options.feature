@@ -39,6 +39,14 @@ Feature: Funding and phasing options
     Then the funding envelope stays as it was set
     And no alternative is presented as a funding decision of the Management Team
 
+  # Open register bss-053 (9 December 2026).
+  Scenario: Without product results or a forecast, partial advice still goes out
+    Given the team has shared no product results and no forecast with its request
+    When the Pricing and budget advisor sets out the alternatives
+    Then the team receives partial advice on the effect on its budget alone
+    And the advice names the missing inputs
+    And the choice among the alternatives stays with the team
+
   Scenario: The team is not charged for the alternatives
     When the team receives the alternatives
     Then no charge for them is made to the team

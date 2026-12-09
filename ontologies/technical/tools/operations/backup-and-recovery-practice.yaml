@@ -195,7 +195,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice and its tooling are offered to every Product Team."
     open: true
-    open_note: "What is checked before acceptance is open (contract open question 6). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
+    open_note: "What is checked before acceptance is open (contract open question 6). The practice reaches SRE on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1); DevOps reads it through SRE and the 'pipeline tooling, CI checks' row (open register tech-074)."
 
   - id: "tech:operation/backup-and-recovery-practice/decline-backup-recovery-practice"
     purpose: "Decline a drafted backup and recovery practice, so that no team is offered it."
@@ -251,7 +251,7 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: always
-        note: "An input fact, not a request to approve. Also asked from DevOps and from within the Technical Team, on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
+        note: "An input fact, not a request to approve. Also asked from DevOps (through SRE and the 'pipeline tooling, CI checks' row; open register tech-074) and from within the Technical Team, on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
     outputs:
       - fact: "An offered backup and recovery practice"
         to: "pt:subdomain/sre"

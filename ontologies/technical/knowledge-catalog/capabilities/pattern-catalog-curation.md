@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)
 ---
 
 # Pattern catalog curation
@@ -106,7 +107,7 @@ None. A pattern describes how software is built or moved; it names no person. Th
 2. **Preserving the ontology.** "What 'without losing its ontology' is measured against is not defined" (gap, `tech:journey/migration-method-development`, stage 4). Decided (Experimentation & Innovation 10): until the measure is defined a portability pattern may be catalogued only marked "ontology check missing"; none is catalogued as preserving an ontology.
 3. **Other sources of proven patterns.** Apart from portability patterns, no row or capability says where evidence that a pattern was proven in use comes from (a Product Team's own work, a packaged innovation, a reference architecture).
 4. **The catalog and the Product Teams.** The row out to the Product Teams carries "reference architectures"; whether it also carries the pattern catalog is not recorded.
-5. **Keeping current.** What starts a refresh of a catalogued pattern, and whether a pattern can be retired from the catalog, is not recorded.
+5. **Keeping current.** What starts a refresh of a catalogued pattern is not recorded. Decided (tech-049, 9 December 2026): on notice from Reference architecture publication that a reference architecture is retired, this capability decides to revise or withdraw the matching pattern; which role decides is a role question, parked (tech-095). Whether a pattern can be retired from the catalog for another reason is not recorded.
 6. **Portability pattern and pattern.** The cross-domain contract asks whether a portability pattern is a kind of the Architecture & Standards "pattern" (its open question 1). The graph description ("including portability patterns") supports cataloguing them as patterns; whether the two words have one meaning is for the glossary.
 7. **What comes back.** Whether this subdomain tells Technology portability & migration methods which patterns it catalogued is not recorded (cross-domain contract, open question 3).
 8. **Role question, parked:** who holds the Reference architect role is for the Management domain map's open questions.

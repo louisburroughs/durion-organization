@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
 ---
 
 # Funding and phasing options: capability contract
@@ -111,7 +112,7 @@ For the steward (the answer would change a stage or a specification outcome):
 
 1. What this capability does at stage 2 of `pt:journey/new-product-initial-budget`: does it apply when a newly authorized product's needs do not fit its funding envelope, with no budget yet? (entry, open question 1).
 2. How the funding envelope is known in Pricing, budgeting & expense advisory: no context-map row carries it from Capital planning or from the books, and its content is not defined (entry, open question 4). Needs agreement from `mgmt-finance-investor-relations` and `mgmt-strategy-governance`.
-3. Funding for products not yet profitable, and what the alternatives are modelled against when there are no product results (entry, open questions 2 and 3; Product Team domain map, open question 4).
+3. Funding for products not yet profitable (entry, open question 2; Product Team domain map, open question 4). *Decided 9 December 2026 (open register bss-053):* with no product results or forecast the alternatives are modelled on the budget effect alone, as partial advice naming the missing inputs (entry, open question 3).
 4. What follows when no alternative fits, and the route for an alternative that needs more funding (entry, open questions 5 and 6).
 
 Parked:

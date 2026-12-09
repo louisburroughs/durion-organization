@@ -23,8 +23,17 @@ Feature: Backup and recovery practice
     And a practice and tooling for meeting them have been drafted with the help of AI
     When the Reliability practice engineer accepts the practice
     Then the practice and its tooling are offered to every Product Team as a way to meet the approved requirements
-    And they reach the team's SRE and DevOps on the row "reliability and observability practices & tooling"
+    And they reach the team's SRE on the row "reliability and observability practices & tooling"
+    And DevOps reads them through SRE and the row "pipeline tooling, CI checks"
     And the approved requirements themselves reach the team by the standards path, not on that row
+
+  # Open register tech-042: this capability drafts; the requirements-proposal capability only submits; Standards approves.
+  Scenario: The backup and recovery requirements are drafted here, reviewed by Business Support and approved in Standards
+    Given backup and recovery requirements are to be proposed
+    When the Reliability practice engineer drafts them in Reliability & observability practices
+    Then the draft goes to Technical standards, where Backup and recovery requirements proposal only submits it
+    And Records management & retention and Security policy & risk review the draft before it goes to Standards
+    And this capability approves no requirement
 
   Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
     Given a backup and recovery practice has been drafted

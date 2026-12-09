@@ -19,6 +19,8 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - bss:catalog/policy/people-practice-materials-follow-management-frameworks
   - bss:catalog/capability/role-and-pay-framework-alignment
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-050)
 ---
 
 # Talent acquisition to People-practice training & materials, role and pay frameworks: cross-domain contract
@@ -41,6 +43,7 @@ Talent acquisition (Human Resources, Management Team) owns the meaning of the ro
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | The role and pay frameworks | The published roles and their base pay rates | no | Once published on the company intranet; again after each revision and after the yearly inflation adjustment |
+| The role competencies | The competencies of each role, published with the role (steward survey Human Resources 12; open register mgmt-050); People-practice training & materials reads them, with the frameworks, for its hiring-practice materials and does not set or reword them | no | With each published role |
 
 ## Required
 
@@ -56,7 +59,7 @@ An agreed message that carries a rule Business Support applies: the Business Sup
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Talent acquisition | Determine, publish and revise the roles and base pay rates | Open: nothing recorded |
+| Talent acquisition | Determine, publish and revise the roles, their base pay rates and their competencies | Open: nothing recorded |
 | People-practice training & materials | Align training and materials to the current frameworks; refer a suspected fault back | Set or reword a framework; make materials say something the framework does not; make or gate a hiring decision (it stays with the Product Teams) |
 
 ## Shared meaning

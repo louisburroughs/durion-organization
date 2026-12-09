@@ -209,7 +209,82 @@ operations:
     open: true
     open_note: "No row carries planned work in or readiness out (contract open question 4); where the line between a change of meaning and a fix falls is open (open question 3)."
 
+  - id: "pt:operation/catalog-change-control/issue-pre-release-report"
+    purpose: "Gather all findings (checks, competency tests, unanswered support questions, missing support input) into one pre-release report for Release planning."
+    kind: command
+    when_to_use: >-
+      Use it before a release, so that Release planning and the team's release decision have one report (Product Ontology 11).
+    when_not_to_use: >-
+      A finding stops a release only if an approved standard, or a check the team adopted into its own pipeline,
+      makes it blocking. The report decides nothing and corrects nothing.
+    inputs:
+      - fact: "Findings from the checks and competency tests"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: always
+      - fact: "Recurring questions the approved catalog does not answer"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: conditional
+        note: "Missing support input is a gap of its own."
+    outputs:
+      - fact: "The pre-release report"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "pt.not-found.release-plan-not-found"
+    permission: "pt:permission/catalog-change-control/issue-pre-release-report"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the report holds every finding and gap and goes to Release planning."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 11)."
+
+  - id: "pt:operation/catalog-change-control/record-rollback"
+    purpose: "Record a rollback of behaviour, and whether its meaning is withdrawn, so the catalog reverts only if the meaning is withdrawn."
+    kind: command
+    when_to_use: >-
+      Use it when DevOps tells the team a change of behaviour was rolled back (Product Ontology 14).
+    when_not_to_use: >-
+      A rollback of behaviour leaves the catalog unchanged unless the meaning is withdrawn. A withdrawal of meaning
+      is changed through the normal approval and version route, not here.
+    inputs:
+      - fact: "A rollback, with whether its meaning is withdrawn"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The rollback recorded"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: []
+    guarantees: [9]
+    errors:
+      - "pt.not-found.release-not-found"
+    permission: "pt:permission/catalog-change-control/record-rollback"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/catalog-steward"
+      moment: before_effect
+      what_is_approved: "That the rollback is recorded and the catalog reverts only if the meaning is withdrawn."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 14)."
+
 open_questions:
   - "No event: no cross-domain contract carries anything from Catalog stewardship & change control to Product engineering or Project management; the updated catalog reaches Contracts & MCP tool catalog inside the Product Ontology domain."
   - "Whether the team must use the Technical Team's validation tooling is open (contract open question 5)."
-  - "No operation yet gathers the pre-release report for Release planning (guarantee 8, Product Ontology 11) or records a rollback that leaves the catalog unchanged (guarantee 9, Product Ontology 14); to be added when the permissions are reassembled."
+  - "issue-pre-release-report (guarantee 8, Product Ontology 11) and record-rollback (guarantee 9, Product Ontology 14) were added 9 December 2026 (open register pt-102); permissions are to be reassembled."

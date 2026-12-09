@@ -46,6 +46,14 @@ Feature: External training and certification
     And within an agreed budget line the arrangement stands with no further decision
     And outside every agreed line it does not stand until the team agrees a budget change by consensus
 
+  Scenario: Paid training within an agreed line is bought by the team without further approval
+    Given a paid training arrangement has been approved by the Mentor
+    And its cost falls within a line of the team's agreed budget
+    When the team makes the purchase
+    Then the team buys it without further approval
+    And Business Support's procurement advice is available as advice and not as a gate
+    And a change to the budget goes to the team's consensus
+
   Scenario: A completion is kept in the Technical Team's own record
     Given a member has completed a course or obtained a certification under an approved arrangement
     When the completion is noted

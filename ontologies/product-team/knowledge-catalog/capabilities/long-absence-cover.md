@@ -88,7 +88,7 @@ That a named member is on long absence, who covers what, and the content of any 
 
 ## Open questions
 
-1. **How the team learns of a long absence, and what it is told.** No context-map row carries a notice from Payroll & benefits to Responsibilities & TMLUs; the Management side leaves it open (`mgmt.undecided.absence-notice-to-team`). Whether the member tells the team directly is not recorded either. Needs agreement from `mgmt-human-resources`.
+1. **How the team learns of a long absence, and what it is told.** Settled (Management Human Resources 16; open register, mgmt-079 and pt-097): Payroll & benefits (leave administration) tells the team the fact only, at the start of a long absence and at the return, and sends the non-return notice; Employment & separation only records the non-return. The row from Payroll & benefits to Responsibilities & TMLUs is drawn by the cartographer. Whether the member tells the team directly is not recorded.
 2. **What counts as a long absence.** No length is defined in any team's files.
 3. **How a cover arrangement is agreed:** the covering colleague's own agreement alone, or also the team by consensus (the same question as Responsibility allocation, open question 1).
 4. **Whether cover changes the covering member's TMLU**, or the absent member's. `pt:journey/long-absence-cover` puts TMLU review at stage 5 only.

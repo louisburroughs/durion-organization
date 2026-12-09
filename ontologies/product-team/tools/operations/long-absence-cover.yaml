@@ -98,7 +98,6 @@ operations:
       - "pt.not-ready.responsibilities-not-set-out"
       - "pt.not-permitted.leave-administered-outside-the-team"
       - "pt.undecided.long-absence-not-defined"
-      - "pt.undecided.absence-notice-route"
     permission: "pt:permission/long-absence-cover/propose-cover-plan"
     callers:
       roles:
@@ -218,7 +217,6 @@ operations:
       - "pt.not-ready.return-from-long-absence-not-known"
       - "pt.undecided.hand-back-on-return-not-defined"
       - "pt.undecided.cover-effect-on-tmlu"
-      - "pt.undecided.absence-notice-route"
     permission: "pt:permission/long-absence-cover/record-hand-back"
     callers:
       roles:
@@ -239,10 +237,10 @@ operations:
       handles no departure and records nothing of the reason; it changes no TMLU.
     inputs:
       - fact: "That the member does not come back from the long absence; never the reason"
-        from: "mgmt:subdomain/employment-separation"
+        from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: always
-        note: "Employment & separation records the non-return (Human Resources 16) and tells the team of a departure (steward survey, Management 15)."
+        note: "Payroll & benefits (leave administration) sends the non-return notice, fact only; Employment & separation only records the non-return, and the row Employment & separation to Responsibilities & TMLUs is not drawn (Human Resources 16; open register, mgmt-079)."
       - fact: "That the team has decided by consensus how the absent member's responsibilities are reallocated"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
@@ -276,8 +274,8 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event is written: no cross-domain contract exists. No context-map row carries a notice of a long absence from Payroll & benefits (Management Team), or the effect on continuity to Product succession & continuity (contract open questions 1 and 6)."
+  - "No event is written: no cross-domain contract exists. The context-map row carrying the notice of a long absence and of the return from Payroll & benefits (Management Team) is drawn by the cartographer (open register, pt-097); no row carries the effect on continuity to Product succession & continuity (contract open questions 1 and 6)."
   - "No operation passes the effect on the product's continuity to Product succession & continuity: what is passed is open; the Continuity steward can read the cover plan only."
   - "A colleague's agreement must come from the colleague concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
-  - "A member who does not return: record-cover-ended-after-non-return ends the cover only on the team's consensus decision (steward survey, Management 16). How the team learns of the non-return is still open (contract open question 1)."
+  - "A member who does not return: record-cover-ended-after-non-return ends the cover only on the team's consensus decision (steward survey, Management 16). The team learns of the non-return from Payroll & benefits' notice (open register, mgmt-079)."
   - "Guarantee 6 (ends no employment, removes nobody, arranges no product cover) has no error code for an attempt to do any of them."

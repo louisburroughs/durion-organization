@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-021)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
 ---
 
 # Contract signature routing
@@ -89,7 +91,7 @@ Not settled; each is an open question:
 1. The delegated signature limit has no value, and how a customer contract is measured against it (its price, its term, its total value, its non-standard terms) is not recorded.
 2. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; this replaces steward survey Go-to-Market 1 on where the delegated authority sits. Whether a signing capability exists is Governance's call.
 3. Settled (conflict 10): the one delegated-limit check is in Business Support's Signature routing (`bss:capability/signature-routing`), which this capability `requires`; this capability sends an above-limit contract to Governance.
-4. The route to the Management Team: the context map carries "limits, contract signature, escalations" on Consensus decisions & escalation, not on Sales & customer contracts, although the decision makes this capability the sender. Whether an above-limit signature request needs the team's consensus is not recorded. Needs agreement from `pt-management`.
+4. Settled (open register pt-021 and bss-017): the above-limit contract row exists in the Product Team context map (Sales & customer contracts and the Management Team, Strategy & governance; lines 215 and 277), so none is added. No consensus is needed to send the request as such; it is needed only where the contract already needs it (a price or plan outside what the team agreed; a commitment of capacity). `pt.undecided.above-limit-request-route` is retired.
 5. What makes a signature bind the corporation, and whether an electronic signature is enough for a customer contract (Delaware and US federal law, the customers' states, then Canada), is not in the RAG. The graph's mode reason flags it "jurisdiction to check".
 6. Whether amendments, renewals, notices and terminations follow the same limits as new contracts (also open in the Business Support policy).
 7. How a customer's own signature is obtained and recorded, and whether a self-service sign-up on standard terms is routed at all (*Self-service sign-up* has no signature stage).

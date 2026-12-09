@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-037)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10)
 ---
 
@@ -76,7 +77,7 @@ All codes below are new with this contract, except where marked (exists).
 | A shown improvement is asked to bind another team, or to be approved by a central quality function | `mgmt.declined.shared-improvement-binds-no-other-team` | Nothing binds the other team (guarantees 3 and 4) | The other team decides for itself; a binding rule goes to Standards |
 | The team's shared or received improvements are asked for and none is recorded | `mgmt.not-found.shared-improvement-not-found` | Nothing changes | Ask again after a walk |
 | An improvement is offered for a walk and the team has not decided by consensus to show it | `mgmt.declined.consensus-not-reached` (exists) | Nothing is shown (guarantee 6) | Put the showing to the team's consensus decision |
-| What would be shown holds personnel, investor, legal or deal content | Open: no code is defined (needed) | Nothing confidential is shown (guarantee 7) | Remove the confidential content, then offer the process again |
+| What would be shown holds personnel, investor, legal or deal content | `mgmt.not-permitted.confidential-content-in-shared-improvement` (new; open register mgmt-037) | Nothing confidential is shown (guarantee 7) | Remove the confidential content, then offer the process again |
 | An improvement or a walk summary would show an individual member's work | `mgmt.undecided.shared-improvement-shows-member-work` | Open; nothing showing a member's work is shared | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
@@ -108,7 +109,7 @@ Outside this journey: `mgmt:capability/cross-team-improvement-sharing` requires 
 ## Open questions
 
 1. *Settled (steward survey decision, Team Management 4):* the team by consensus; guarantee 6.
-2. *Settled (same decision):* guarantee 7. No error code is defined yet for confidential content in what would be shown.
+2. *Settled (same decision):* guarantee 7. The error code for confidential content in what would be shown is named (`mgmt.not-permitted.confidential-content-in-shared-improvement`, open register mgmt-037) and is defined in errors.md by the Management steward.
 3. Whether what is shown or taken back may show an individual member's work.
 4. `mgmt:capability/team-process-improvement` has no entry or contract; the inputs and outputs that pass to it rest on the graph and the journey only.
 5. The graph relates the capability to Project management in each other team; no context-map row carries anything between them directly.

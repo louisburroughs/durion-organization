@@ -341,7 +341,7 @@ operations:
     preconditions: []
     guarantees: [8]
     errors:
-      - "pt.not-found.shared-model-not-found"
+      - "pt.not-found.registered-model-not-found"
     permission: "pt:permission/shared-model-registration/record-adoption-decline"
     callers:
       roles:
@@ -362,4 +362,4 @@ open_questions:
   - "No event: the two-way row 'shared model registry; originating team governs' has no cross-domain contract, and which side owns one is not recorded (contract open question 6)."
   - "Whether a team building its ontology may offer a model before approval of first meaning is open (contract open question 7)."
   - "The personal-data flags (none) assume a registered model names no person; not reviewed by Data Management & Security."
-  - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). No operation shares it yet; adding one needs permissions.yaml and access-capabilities.yaml reassembled."
+  - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102); permissions.yaml and access-capabilities.yaml are to be reassembled."

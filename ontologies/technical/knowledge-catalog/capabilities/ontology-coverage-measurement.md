@@ -61,7 +61,7 @@ Settled by recorded decisions:
 
 Not settled; each is an open question:
 
-- How the transfer measure applies to a trial transfer or a pattern on a sample application, which has no product catalog (Open questions, 2).
+- (Decided 9 December 2026, `FINAL-SET.md` tech-053: the ontology measure applies only to a product's catalog and graph before the transfer; a trial or pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology.)
 - How domain coverage and guide 6 completeness are each computed: no coverage definition is written (Open questions, 1).
 - A product's ontology or data is to enter a Technical Team sandbox: which data may enter a sandbox is not stated.
 
@@ -91,7 +91,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What "coverage" means and what it is measured against. The graph says "how much of a product's domain its ontology covers", with the Ontology methodologist defining coverage "against the domain model"; guide 6 of the product-ontology guidelines (Proposed) defines coverage as whether capabilities have specifications, contracts, catalog rules and tests, and API operations documentation and permission entries. Decided 7 December 2026 (Experimentation & Innovation 9): coverage states both. Still open: no coverage definition is written for either.
-2. What "without losing its ontology" is measured against in a technology transfer. Decided 7 December 2026 (Experimentation & Innovation 9): the product's catalog and graph before the transfer, the same concepts, rules and contracts with their specifications still passing; the Product Team runs the check. Still open: how this applies to a trial transfer in `tech:journey/migration-method-development` (stage 4) or a pattern on a sample application, which has no product catalog.
+2. What "without losing its ontology" is measured against in a technology transfer. Decided 7 December 2026 (Experimentation & Innovation 9): the product's catalog and graph before the transfer, the same concepts, rules and contracts with their specifications still passing; the Product Team runs the check. Decided 9 December 2026 (`FINAL-SET.md` tech-053): the measure applies only to a product's catalog and graph before the transfer; a trial transfer in `tech:journey/migration-method-development` (stage 4) or a pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology.
 3. The "set limits" within which AI compares an ontology against its sources (graph mode reason) are not recorded, nor which sources it compares against.
 4. Whether a Product Team's results reach the Technical Team. Decided 7 December 2026 (Knowledge Engineering 9): only when the team chooses to share them, on "ontology validation tooling" (Exceptions).
 5. Two hand-overs in the migration journey have no context-map row: the ontology of a trial transfer from Technology transfer experiments (Experimentation & Innovation) and the measurement back to Technology portability & migration methods. The only rows for this subdomain run from Ontology engineering methods ("quality criteria"), to CI/CD practices & pipeline tooling ("ontology checks") and out to Product Teams.

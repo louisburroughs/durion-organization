@@ -12,7 +12,8 @@
 #          retirement, outcome and stage 4),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
 #          pt:catalog/contract/architecture-and-framework-selection (precondition 2),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11 and 12)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11 and 12),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049, tech-050)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1),
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1)
 # Not covered, because undecided: what counts as proven, and whether a sandbox demonstration is enough;

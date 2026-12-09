@@ -17,6 +17,7 @@ sources:
   - bss:catalog/capability/budget-planning-advice
   - mgmt:catalog/capability/capital-allocation
   - mgmt:catalog/capability/funding-envelope-accounting
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
 ---
 
 # Funding and phasing options
@@ -62,9 +63,10 @@ Settled by a recorded source:
 - **An alternative would need a funding envelope to be different.** The alternative changes nothing: a funding envelope is set only by a role holder's decision in Capital allocation (Management Team; `mgmt:catalog/contract/capital-allocation`, guarantee 5), and the books never change one (`mgmt:catalog/contract/funding-envelope-accounting`, guarantee 5).
 - **In the hiring journeys:** taking an alternative does not by itself open a vacancy; the vacancy needs the team's own check to give "fits" against the existing budget (decision of 5 December 2026, Management domain map, Decisions from review; `pt:catalog/contract/operating-budget-planning`, guarantee 6). Not examined further here.
 
+- **The product has no product results and the team has no forecast** (the usual case for a newly authorized product). The alternatives still go out, as partial advice on the budget effect alone, naming the missing inputs; the forecast is used when the team has one and is not required (open register bss-053, 9 December 2026; the same rule as Budget planning advice and Expense advice, Financial Advisory 5). Needs agreement from `pt-finance`.
+
 Not settled; each is an open question:
 
-- The product is not yet profitable and has no product results (the usual case for a newly authorized product).
 - No fitting alternative can be found.
 - An alternative needs funding beyond the team's budget or the product's funding envelope.
 - The funding envelope is not known in Pricing, budgeting & expense advisory.
@@ -103,7 +105,7 @@ No outside evidence is in the RAG for this capability, and nothing in this entry
 
 1. **What this capability does at "Clarification of the funding envelope".** The graph describes it as working out alternatives "when a team's plan does not fit its budget". At stage 2 of this journey the team has no budget yet. Whether the capability applies when what a new product needs does not fit its funding envelope, or is there only to help the team understand the envelope, is not recorded. No scenario is written for a plan set against a funding envelope.
 2. **Funding for products that are not yet profitable** is still to define (Product Team domain map, open question 4, profit definitions; the gap on this journey's stage 2). Until it is, the funding alternatives for a newly authorized product cannot be named.
-3. **No product results for a new product.** The graph has the Product economics analyst model each option's effect on product results; a newly authorized product has none. What the options are modelled against then (the business model outline, the investment case, something else) is not recorded. The same question is open on Budget planning advice (entry, open question 5).
+3. *Decided 9 December 2026 (open register bss-053):* **no product results or forecast.** The alternatives go out as partial advice on the budget effect alone, naming the missing inputs; the Product economics analyst models each option's effect on product results only where the team has results. Whether the business model outline or the investment case is also used as the plan is a separate point (open question 7).
 4. **How the funding envelope is known here.** No context-map row carries a funding envelope from Capital planning, or the envelope as recorded in the books from Accounting & financial reporting, to Pricing, budgeting & expense advisory or to a Product Team. The maps carry funding to Product Teams only through Product portfolio management ("portfolio decisions, funding, capacity", to Product roadmap & improvement). What a funding envelope contains (amount, period, conditions, phasing) is also not defined (Management glossary, "Funding envelope"). Needs agreement from `mgmt-finance-investor-relations` and `mgmt-strategy-governance`.
 5. **An alternative that needs more funding.** The candidate journey `bss:journey/plan-does-not-fit` ends with the team choosing an alternative "or takes a funding case to the Management Team", handing to Investment case management. How a team asks for funding beyond its budget or envelope is a recorded gap (Operating budget planning entry, Product Team), and no context-map row carries a funding case from a team or from Financial Advisory to Product portfolio management.
 6. **No fitting alternative.** Nothing says what follows when no funding, phasing or lower-cost alternative makes the plan fit.
