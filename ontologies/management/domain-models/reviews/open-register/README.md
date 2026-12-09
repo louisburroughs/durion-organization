@@ -8,6 +8,13 @@ owner: Management Team (Governance)
 
 The register is the one list of every item the survey, the conflict rounds and the domain maps left unsettled, sorted by kind (S settled, W work, T team consensus, P policy content, R role question, E evidence, and D duplicate after this merge), built from the four team registers in this folder under [`BRIEF.md`](BRIEF.md). It lists and sorts; it settles nothing and invents nothing.
 
+## Where it went (9 December 2026)
+
+- **The 176 T items** went through the agent teams' consent rounds ([`ROUND-1.md`](ROUND-1.md), [`ROUND-2.md`](ROUND-2.md), [`ROUND-2-OUTCOME.md`](ROUND-2-OUTCOME.md), [`ROUND-3.md`](ROUND-3.md)); The Board chose the 20 choice items ([`CHOICES.md`](CHOICES.md), [`BOARD-ANSWERS.md`](BOARD-ANSWERS.md)) and confirmed all 176 ([`FINAL-SET.md`](FINAL-SET.md)), recorded in each team's `decisions-steward-survey.md`.
+- **The 84 P, R and E items** were kept open by The Board's decision and are Management domain map open question 13.
+- **One apply** ([`APPLY.md`](APPLY.md); the domain agents' and stage-2 notes are in [`apply/`](apply/)) carried the 176 and the W rows through: 13 candidate capabilities added and one removed (703 in all), and all seven checks pass.
+- **What the apply newly leaves open** is in [`LEFT-OPEN.md`](LEFT-OPEN.md). No further round was started.
+
 ## How the merge was done
 
 - 38 rows were found to repeat a row in another (or the same) register and were changed to kind **D** with the note "duplicate of <id>". The row kept is the one in the register of the team whose agent the source names first; where the two registers named different first agents, the Management register's row was kept, and the other way round only where the row's own source named the other team's agent first (for example `bss-012`, `tech-005`, `bss-014`, `pt-058`, `pt-007`). The D rows stay in their registers so ids do not move.
