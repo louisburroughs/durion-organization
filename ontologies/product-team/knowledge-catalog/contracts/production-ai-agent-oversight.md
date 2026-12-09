@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development other 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
 ---
 
 # Production AI agent oversight: capability contract
