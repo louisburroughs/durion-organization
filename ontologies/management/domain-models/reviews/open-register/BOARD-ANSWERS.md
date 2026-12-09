@@ -30,8 +30,11 @@ The Board confirmed all fifteen picks proposed by the owning domain agents (answ
 | pt-057 | B |
 | pt-076 | A, read as an offer |
 
+## Question 2: mgmt-085
+
+The Board chose **A** (`mgmt-strategy-governance`'s classification), with `mgmt-team-management`'s condition: a matter that fits no subject, or two, stays direction only and is never a tie-break inside the team.
+
 ## Still to answer
 
-- mgmt-085 (no preference from the owning agent)
 - pt-075 and tech-079 (the owners' picks name different capabilities for the same reply)
 - mgmt-076 and tech-081 (the owners' picks differ for the same row)
