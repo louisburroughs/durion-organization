@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
 ---
 
 # Team vendor exit planning

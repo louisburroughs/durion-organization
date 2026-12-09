@@ -59,11 +59,27 @@ Feature: Shared vendor selection
     And the supplier risk assessment and exit plan are conditions of signing
 
   Scenario: A vendor that fails the vendor checks returns to the Technical Team
-    Given Procurement wants a different vendor, or the recommended vendor fails the supplier risk assessment or exit plan
-    When Procurement returns the matter
+    Given the recommended vendor fails the supplier risk assessment, the exit plan or the vendor security and privacy check
+    When Procurement returns the matter with the failed check and why
     Then it goes back to the Technical Team
+    And nothing is contracted meanwhile
+    And the recommendation stands as "returned: checks failed" and no hand-over for contracting stands on it
     And no vendor is contracted that skips the vendor checks
     And Procurement does not choose a vendor the Technical Team has not evaluated
+
+  Scenario: A returned recommendation is confirmed again or replaced in Build-or-buy evaluation
+    Given a recommendation stands as "returned: checks failed"
+    When Build-or-buy evaluation confirms the same vendor once the failure is remedied, or approves a changed recommendation
+    Then the outcome goes back to Procurement on the existing selection row
+    And the vendor checks start again
+    And only an approved changed recommendation ends the earlier recommendation
+
+  Scenario: Procurement may suggest another vendor only as a candidate for evaluation
+    Given the recommended vendor has not failed a check
+    When Procurement prefers a different vendor
+    Then the matter is not returned
+    And the other vendor may be offered as a candidate for the Technical Team's evaluation
+    And the Technical Team decides whether to evaluate it
 
   Scenario: A Product Team's own outside service provider is not selected here
     Given a Product Team engages an outside service provider for its own product

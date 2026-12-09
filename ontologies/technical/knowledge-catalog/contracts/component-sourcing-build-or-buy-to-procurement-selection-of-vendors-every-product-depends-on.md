@@ -37,13 +37,15 @@ Source capability: `tech:capability/shared-vendor-selection`. Receiving capabili
 | --- | --- | --- | --- |
 | The selection of the vendor | Which vendor every product is to depend on, for which component. Open: what else it holds (open question 2) | no; yes where the vendor is a sole trader or a contact person is named, held in Component sourcing and, once handed over, in Procurement | Once the Sourcing analyst has decided (selection contract, guarantees 1 and 2) |
 | A reselection | Which vendor is to replace the vendor of a shared component | as above | Once the Sourcing analyst has decided on the replacement (selection contract, guarantee 5) |
-| That a selection no longer stands | That the selected vendor withdrew or the selection was withdrawn before a contract was signed. Open: how it is told (open question 3) | no | Open |
+| That a selection no longer stands | That the selected vendor withdrew or the selection was withdrawn before a contract was signed. Told on this row (L4, 9 December 2026) | no | When it is withdrawn |
+| The outcome after a return | That Build-or-buy evaluation confirmed the same vendor once the failure was remedied, or approved a changed recommendation; it restarts the checks (L4, 9 December 2026) | no | After a return, once Build-or-buy evaluation has decided |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as flowing back on this row | The row is one-way, into the Management Team | no | Open: whether supplier risk findings, the outcome of screening or a decision to exit come back to Component sourcing as a reason to reselect (open question 4) |
+| A vendor returned for failing the checks | That the vendor failed the supplier risk assessment, the exit plan or the vendor security and privacy check, with the failed check and why. It travels on the existing row from Procurement into the Technical Team ("A vendor that fails the supplier risk assessment or exit plan, returned for a new recommendation"); a failed check is the only reason for a return (L4, 9 December 2026) | no | When Procurement's checks fail |
+| Nothing else is recorded as flowing back on this row | A decision to exit, or a vendor that passes the checks but will not sign on acceptable terms | no | Open: parked as an open question in the Management domain map (open question 4) |
 
 For the standard billing service, the Management Team's billing requirements reach Component sourcing on another row ("billing requirements ⇄ standard billing service"); this contract does not carry them.
 

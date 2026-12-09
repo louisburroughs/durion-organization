@@ -10,7 +10,8 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, Shared Operations 6),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13 and 15),
 #          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (points 2 and 4)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (points 2 and 4),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's acceptance rests on the capability's candidate mode. The CTO's agreement, the risk
 # appetite, the exit decided by Management Team consensus after the continuity check, and the check as a
@@ -46,7 +47,8 @@ Feature: Supplier risk and exit planning
     Given a newly selected vendor has no accepted supplier risk assessment
     When the contract with the vendor is to be signed
     Then it is not signed
-    And a failed check returns the matter to selection
+    And a failed check returns the matter to selection for the corporation's own purchase
+    And for a vendor every product depends on it returns to the Technical Team
 
   Scenario: An exit plan is prepared for a vendor Durion depends on
     Given a supplier risk assessment has been accepted for a vendor the corporation or every product depends on

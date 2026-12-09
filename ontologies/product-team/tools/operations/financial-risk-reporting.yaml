@@ -6,7 +6,7 @@
 # Kept visible: a report decides nothing. No operation here changes the
 # budget or the forecast, or writes to the enterprise risk register. No
 # context-map row carries the report to Enterprise risk, so the hand-over
-# is open and no event is written.
+# goes to the team's risk report (L3: pt:capability/team-risk-reporting) and no event is written.
 
 id: "pt:tools/operations/financial-risk-reporting"
 status: draft
