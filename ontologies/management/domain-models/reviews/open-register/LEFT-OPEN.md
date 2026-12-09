@@ -10,6 +10,8 @@ owner: Management Team (knowledge steward)
 
 ## To confirm
 
+Answered by The Board on 9 December 2026, see [`CONFIRMATIONS.md`](CONFIRMATIONS.md); points 3 and 12 have follow-up work.
+
 Changes to Technical Team proposals (the checkers and the generator):
 
 - `validate_tools.py` lets an operation name one of its capability's secondary modes (`mode:` on the operation), so the operation is checked against that mode and not the primary one (`mgmt-082`). Source: `apply/mgmt-shared-operations.md`, `apply/mgmt-strategy-governance.md`, `apply/bss-coaching-advice.md`, `apply/stage2-business-support.md`.

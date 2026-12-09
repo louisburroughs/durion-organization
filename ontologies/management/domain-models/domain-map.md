@@ -338,6 +338,10 @@ How the Management Team runs itself. The same TMLU framework applies to every te
      - pt-087: Approver of the vendor exit plan (inferred from Finance 7, 'to confirm')
      - pt-104: Whether the approver recorded in Catalog version history is a role, the team or a person
      - pt-105: Who besides the Site reliability engineer approves an agent's return to full service (the approve operation stays open)
+     - Roles of stages inserted without roles (kept with no roles; `ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md` point 14; none answered here):
+       - mgmt-032: roles of the hold check after stage 4 and of the Technical certification stage.
+       - tech-071: roles of the two stages inserted in `tech:journey/off-boarding-automation-release`.
+       - tech-072 (b): roles of the stage "Advice on the technical effect of a standards exception" in `mgmt:journey/certification-and-external-audit`.
    - **E: needs evidence (7)**
      - mgmt-125: Delaware law on required votes and valid IP assignments.
      - mgmt-126: Which US states' payroll tax registration and new-hire reporting rules apply.

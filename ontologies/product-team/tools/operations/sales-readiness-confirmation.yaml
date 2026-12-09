@@ -19,7 +19,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: not_decided
-realization_note: "Component sourcing has not yet proposed one for this capability."
+realization_note: "Not yet reviewed by Component sourcing: realization left to Component sourcing (confirmed by The Board on 9 December 2026, point 18)."
 
 operations:
   - id: "pt:operation/sales-readiness-confirmation/record-sales-readiness"

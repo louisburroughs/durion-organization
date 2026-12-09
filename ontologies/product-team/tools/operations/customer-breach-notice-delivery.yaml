@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: not_decided
-realization_note: "Not proposed: no sourcing proposal has been made for this new capability."
+realization_note: "Not yet reviewed by Component sourcing: realization left to Component sourcing (confirmed by The Board on 9 December 2026, point 16)."
 
 operations:
   - id: "pt:operation/customer-breach-notice-delivery/issue-breach-notice"
