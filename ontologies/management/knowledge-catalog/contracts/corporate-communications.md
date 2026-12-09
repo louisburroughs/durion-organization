@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9, Strategy & Governance 10)
 ---
 
 # Corporate communications: capability contract
@@ -106,5 +107,5 @@ The edge from Above-limit contract signature (precedes) is in that capability's 
 1. Whether approval and release are one step or two. The journey has them as stages 3 and 4, so the operations keep them apart; no source says a release needs anything beyond the approval and the gate.
 2. In which order approval and the disclosure gate come. The journey puts the gate (stage 2) before approval (stage 3); the scenarios need both before release and fix no order.
 3. Guarantees 4 and 6 have no scenario; guarantee 1 rests on a candidate mode.
-4. Who approves which kind of message, the channel, correction, and the timing of a sale's announcement (entry, open questions 1, 2, 4 and 5).
+4. Who approves which kind of message, the channel and correction (entry, open questions 1, 4 and 5). The timing of a sale's announcement is settled (Strategy & Governance 9).
 5. Outside audiences are external parties, which connect through an anti-corruption layer; the context map names none for the public or the press under Brand & corporate communications.

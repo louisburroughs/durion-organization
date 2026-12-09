@@ -7,8 +7,9 @@
 #          ontologies/management/domain-models/journey-map.md (obligation-adoption stage 4; regulatory-requirement-to-standard outcome),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason),
 #          mgmt:catalog/policy/obligations-published-once-for-every-domain,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
-# Not covered, because undecided: whether translation starts before or after the obligation is published; whether
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+# Not covered, because undecided: whether
 # Standards drafts the working standard or the Technical Team proposes it; requirements reaching Standards from
 # Business Support; state or provincial requirements; revising a working standard when the obligation changes.
 # See Open questions in capabilities/regulatory-requirements-translation.md.
@@ -49,6 +50,12 @@ Feature: Regulatory requirements translation
     And the Management Team approves, with the CTO's agreement, the finding that existing standards already meet it
     Then Standards records which approved standards meet the requirement
     And no new working standard is drafted
+
+  Scenario: Translation starts only after the obligation is published
+    Given a requirement reaches Standards before Compliance has published the obligation
+    When its translation is asked for
+    Then no working standard is drafted from it
+    And translation starts only after the obligation is published
 
   Scenario: Only a requirement Compliance has published is translated
     Given a requirement reaches Standards that Compliance has not published or handed over

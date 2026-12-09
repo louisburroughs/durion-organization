@@ -8,7 +8,8 @@
 #          inquiry, audit or dispute, stage 4), graph node bss:capability/data-catalog-maintenance
 #          (description, mode and mode reason, candidate) and the Privacy officer's contribution,
 #          bss:catalog/capability/records-production,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
 # rules: bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams,
 #        bss:catalog/policy/access-follows-access-policy
 # Scope: the catalog as used to know where the records called for live
@@ -53,3 +54,10 @@ Feature: Data catalog maintenance
     When the disagreement is settled
     Then the catalog's entry is the one that is corrected where it is wrong, and the registry refers to it
     And the change to the catalog stands once the Data steward has approved it
+
+  Scenario: A data asset's retirement triggers a comparison with the registry and changes nothing automatically
+    Given a business data asset is retired in the data catalog
+    When the retirement is recorded
+    Then a comparison with the Technical Team's registry lists the differences
+    And neither the catalog nor the registry is changed automatically
+    And the governing team of any model that lists the asset is told

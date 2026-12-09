@@ -39,11 +39,11 @@ operations:
         to: "mgmt:role/brand-communications-steward"
         personal_data: true
     preconditions: [1]
-    guarantees: [4, 6]
+    guarantees: [4, 6, 7]
     errors:
       - "mgmt.not-permitted.product-brand-communication"
       - "mgmt.not-ready.emergency-not-declared"
-      - "mgmt.undecided.sale-announcement-timing"
+      - "mgmt.not-ready.transaction-not-signed-before-announcement"
     permission: "mgmt:permission/corporate-communications/propose-communication"
     callers:
       roles:
@@ -57,7 +57,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the draft goes forward to the disclosure gate and to approval; never its release."
     open: true
-    open_note: "No context-map row brings the matter in from another domain, and when a sale may be announced is open (entry open questions 2 and 7)."
+    open_note: "No context-map row brings the matter in from another domain, (entry open question 7). A sale is announced only after signature (Strategy & Governance 9)."
 
   - id: "mgmt:operation/corporate-communications/approve-communication"
     purpose: "Approve a drafted communication as what the corporation says."

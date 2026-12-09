@@ -61,6 +61,7 @@ No fact about a person is an input or an output.
 5. The translation does not restate, change or replace the obligation: the obligation and its required controls stay as Compliance published them (policy, point 2).
 6. The capability publishes nothing itself and states no law (entry, opening; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 6).
 7. Standards records each decision with its reasons (Shared Operations 1).
+8. Translation starts only after the obligation is published; no draft is made from a requirement before publication ("Translation starts only after the obligation is published"; Risk & Compliance 12).
 
 ## Error behaviour
 
@@ -71,7 +72,7 @@ No fact about a person is an input or an output.
 | An approval is asked for without the CTO's agreement | mgmt.not-ready.cto-agreement-not-given (new, to be defined in errors.md) | Nothing passes to publication (guarantee 2) | Take the draft to the CTO |
 | The Management Team declines a draft | `mgmt.declined.working-standard-draft-not-accepted` (new) | Nothing passes to publication; no finding is recorded | Change the draft and put it forward again |
 | Coverage is asked for a requirement Standards has not translated or assessed | `mgmt.not-found.requirement-translation-not-recorded` (new) | Nothing is returned; the absence is not a finding that no standard meets it | Hand the requirement to Standards for translation |
-| The requirement reaches Standards before the obligation is published in versioned form | `mgmt.undecided.translation-before-obligation-publication` (new) | No draft is approved on an assumed order | Stop and raise the open question (entry, open question 1) |
+| The requirement reaches Standards before the obligation is published in versioned form | `mgmt.not-ready.obligations-version-not-approved` (existing; replaces `mgmt.undecided.translation-before-obligation-publication`, Risk & Compliance 12) | No draft is made or approved (guarantee 8) | Wait for Compliance to publish the obligation |
 | It must be decided whether Standards drafts the working standard or the Technical Team proposes it | `mgmt.undecided.working-standard-drafting-route` (new) | Open | Stop and raise the open question (entry, open question 2) |
 | A requirement reaches Standards from Business Support and no context-map row carries it | `mgmt.undecided.requirement-route-from-business-support` (new) | Nothing is translated on an assumed link | Stop and raise the open question (entry, open question 4) |
 | The requirement depends on a US state or Canadian province and the places are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stop and raise the open question (entry, open question 6) |
@@ -102,7 +103,7 @@ Only capabilities of `mgmt:journey/obligation-adoption`, and only what the sourc
 
 ## Open questions
 
-1. Whether translation starts before or after the obligation is published in versioned form (entry, open question 1). For the steward: it changes the order of stages 4 and 5 of `mgmt:journey/obligation-adoption`.
+1. Decided (Risk & Compliance 12): translation starts after publication (guarantee 8). The order of stages 4 and 5 of `mgmt:journey/obligation-adoption` is a graph change for the steward.
 2. Who drafts the working standard, and whether its approval sits here or in Technical standards approval (entry, open question 2). For the steward: it may change where approval sits.
 3. Decided (Shared Operations 1): the CTO's agreement is a condition of approval, with the Management Team's consensus.
 4. Requirements from Business Support, and the boundary with Business Support's privacy requirements (entry, open questions 4 and 5).

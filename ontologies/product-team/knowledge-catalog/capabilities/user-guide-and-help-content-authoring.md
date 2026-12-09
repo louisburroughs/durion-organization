@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # User guide and help content authoring
@@ -67,7 +69,8 @@ Settled by the graph, the maps or a catalog contract:
 - A meaning the content needs that is not in the catalog is not written into the content; it is not this capability's to add (same contract: Customer onboarding & education may not "change the meaning of an entry").
 - **One source, two channels.** Approved help content is written once here from the approved catalog and published from that one source to both the support desk's help centre and in-product help. This is the default for every Product Team, which may add further channels for its product (Decisions from review, steward survey, Shared Operations other 19, answered by Customer Experience; the same answer is recorded in the Technical and Business Support tables).
 - **Accessibility is checked here, when content is approved,** using Product design & UX's Accessibility design and the Technical Team's accessibility practice guidance, which covers help content and training and reaches Customer onboarding & education by a new context-map row in both teams' maps (Customer Experience 11; Go-to-Market 11).
-- **A launch does not call this capability directly**: it reaches it through release education readiness (Customer Experience 10).
+- **A launch does not call this capability directly**: it reaches it through release education readiness (Customer Experience 10). Education confirms its own readiness explicitly, as each area does (Go-to-Market 10).
+- **Content found lagging is rewritten here.** When the catalog changes ahead of behaviour, Help content currency finds the affected content and this capability rewrites it, approved in step with the catalog and published at release; on a rollback the content reverts (Product Ontology 14).
 
 Not settled; each is an open question:
 
