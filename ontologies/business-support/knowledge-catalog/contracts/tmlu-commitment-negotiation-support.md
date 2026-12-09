@@ -92,7 +92,7 @@ No edge to the capabilities of stages 3, 4 or 6 is reported: only the order of t
 ## Open questions
 
 1. How a request for TMLU facilitation arrives, and what may be recorded of it at intake (entry, open question 1).
-2. Closed: when the member and the team do not reach agreement nothing is recorded, and the matter goes to consensus facilitation, then escalation (steward survey, Coaching & Advice 1 and 12; entry, open question 2).
+2. Closed: when those affected do not reach agreement nothing is recorded, and the matter goes to consensus facilitation, then escalation (steward survey, Coaching & Advice 1 and 12; OUTCOME.md, conflict 20; entry, open question 2). Who counts as an affected colleague in the Technical Team is `tech-team-management`'s.
 3. What the TMLU procedures require (entry, open question 3). Precondition 3 can be checked only as "received", not for content.
 4. What an engagement note of a facilitated negotiation may hold (entry, open question 4; policy, open question 1).
 5. A rebuilt team: who "the team" is, the order of the negotiations and whether needs are identified first (entry, open question 5).

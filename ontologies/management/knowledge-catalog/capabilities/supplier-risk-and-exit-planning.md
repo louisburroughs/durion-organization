@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
 ---
 
 # Supplier risk and exit planning
@@ -63,7 +65,8 @@ The Corporate buyer has accepted a supplier risk assessment for the vendor and, 
 Settled by a recorded decision:
 
 - The vendor is a Product Team's own. Its risk is not assessed here and no exit is planned here: Product Teams manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
-- A replacement for a vendor every product depends on is to be chosen. It is not chosen here: the Technical Team keeps selecting the vendor (Management domain map, Decisions from review).
+- A replacement for a vendor every product depends on is to be chosen (conflict 22). The Technical Team recommends it and its choice binds on technical fit; Procurement selects only among vendors the Technical Team has evaluated, holds the contract and signs. The supplier risk assessment and exit plan stay conditions of signing, and a vendor that fails them returns to the Technical Team. Still open: the verb on Procurement's step.
+- For a vendor contract, supplier risk is among the results Procurement records and Signature routing checks only that it is on record; Legal does not judge it, and Enterprise risk does not assess individual vendors (conflict 12). Still open: whether this covers team vendors, and who produces the result.
 
 - For a vendor every product depends on, the CTO does not agree with the assessment or the plan: it does not stand (Shared Operations 5).
 - The assessed risk is above the risk appetite: it is not accepted (Shared Operations 5).

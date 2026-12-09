@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/contract/joiner-and-leaver-setup
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 ---
 
 # Workplace user support
@@ -55,7 +56,7 @@ The problem is resolved or the request fulfilled, and the person confirms (outco
 None of these is settled by a recorded decision; each is an open question.
 
 - The request cannot be resolved within the limits set for AI: a person takes it (graph mode reason, candidate). The limits are those of the capability's approved offering (decisions-steward-survey.md, Shared Operations 15); what they are is not yet stated.
-- A resolution worked by AI with no person present would have an effect that cannot be undone or that reaches outside (such as wiping a device or ordering a replacement): a person confirms it first (Shared Operations 15; needs agreement from `mgmt-finance-investor-relations` and `bss-coaching-advice`).
+- A resolution worked by AI with no person present would have an effect that cannot be undone or that reaches outside (such as wiping a device or ordering a replacement): a person confirms it first (Shared Operations 15; needs agreement from `mgmt-finance-investor-relations` and `bss-coaching-advice`). "Outward" is read as an effect Durion starts on its own authority; a charge the paying customer starts and confirms, within the approved offering, runs unattended (conflict 15). This capability keeps Shared Operations 15 as applied here; billing itself is Finance & Investor Relations'.
 - The request needs administrative access: it passes to the Workplace technology administrator (graph relation, candidate).
 - The person does not confirm, or withdraws the request.
 - The new employee cannot reach support at all because the device or the accounts do not work.

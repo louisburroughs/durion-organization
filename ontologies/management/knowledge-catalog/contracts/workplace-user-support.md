@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
 ---
 
 # Workplace user support: capability contract
@@ -56,7 +57,7 @@ Promises a person who uses the corporation's devices, software and services, her
 5. The outcomes of requests resolved without a person are reviewed afterwards (same scenario; graph mode reason, a candidate).
 6. Support grants no access: a request for access goes to Identity & access management ("Support grants no access").
 7. Support does not investigate or contain a suspected security incident: the matter is handed to Business Support's Security incident response ("A suspected security incident is not handled in support").
-8. When AI works on a request with no person present, a person confirms each effect that cannot be undone or that reaches outside the corporation (for example wiping a device or ordering a replacement) before it takes effect; anything else the AI does stays within the limits of the approved support offering (Shared Operations 15; "An effect that cannot be undone waits for a person"). Needs agreement from `mgmt-finance-investor-relations` and `bss-coaching-advice`.
+8. When AI works on a request with no person present, a person confirms each effect that cannot be undone or that reaches outside the corporation (for example wiping a device or ordering a replacement) before it takes effect; anything else the AI does stays within the limits of the approved support offering (Shared Operations 15; "An effect that cannot be undone waits for a person"). "Outside the corporation" means an effect Durion starts on its own authority; a charge the paying customer starts and confirms, within the approved offering, is not one (conflict 15), and a cap on amounts is optional and not set here. Needs agreement from `mgmt-finance-investor-relations` and `bss-coaching-advice`.
 
 ## Error behaviour
 
