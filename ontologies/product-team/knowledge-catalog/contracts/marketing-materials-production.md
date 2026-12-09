@@ -112,7 +112,7 @@ Edges within `bss:journey/marketing-method-lifecycle` only.
 
 1. Settled in part (steward survey, Marketing & Analytics Enablement 8): the team checks its own material in Marketing material compliance check, using Business Support's guidance. Still open: the rules themselves (US federal and state first, then Canada) are not in the RAG.
 2. Whether the team's own marketing material passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
-3. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind product material that carries the product brand only; `pt.undecided.corporate-brand-rules-for-product-marketing` is retired. The Proposal for material naming both brands stays a Proposal.
+3. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind product material that carries the product brand only; the undecided code on corporate brand rules for product marketing is retired. The Proposal for material naming both brands stays a Proposal.
 4. How material in circulation is tracked so that it can be found and corrected after a change of meaning.
 5. Whether the agreed positioning is a condition of producing material.
 6. Whether material may name or show a person, and on what consent.

@@ -108,7 +108,7 @@ Edges within `bss:journey/marketing-method-lifecycle` only.
 
 ## Open questions
 
-1. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind the product brand; `pt.undecided.corporate-brand-rules-for-product-marketing` is retired. Still a Proposal: for material naming both brands, the corporate brand's rules apply to its own name and marks (`mgmt-strategy-governance` can live with it; `bss-marketing-analytics-enablement` takes no position).
+1. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind the product brand; the undecided code on corporate brand rules for product marketing is retired. Still a Proposal: for material naming both brands, the corporate brand's rules apply to its own name and marks (`mgmt-strategy-governance` can live with it; `bss-marketing-analytics-enablement` takes no position).
 2. Whether the positioning, carried in material that leaves the company, passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
 3. What a positioning must state beyond who the product is for and how it is described, and whether it must follow a published method.
 4. Whether a market study is a condition of drafting.

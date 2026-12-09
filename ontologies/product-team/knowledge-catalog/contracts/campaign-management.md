@@ -131,5 +131,5 @@ Precondition 3 is made true by `pt:capability/marketing-materials-production`, b
 3. Settled in part (Marketing & Analytics Enablement 8): material is checked in the team's own Marketing material compliance check, using Business Support's guidance (guarantee 10). Still open: the advertising and marketing-consent rules for each channel (US federal and state first, then Canada); the RAG holds no source.
 4. How Marketing asks Purchasing & outside services to engage an agency or channel (no context-map row).
 5. Whether campaign results and spend reach Team budget & P&L (no context-map row).
-6. Whether Governance's disclosure gate applies. Needs agreement from `mgmt-strategy-governance`. The corporate brand's usage rules part is settled (open-register pt-110, Go-to-Market 12): they do not bind a product brand; `pt.undecided.corporate-brand-rules-for-product-marketing` is retired.
+6. Whether Governance's disclosure gate applies. Needs agreement from `mgmt-strategy-governance`. The corporate brand's usage rules part is settled (open-register pt-110, Go-to-Market 12): they do not bind a product brand; the undecided code on corporate brand rules for product marketing is retired.
 7. What prospect data a campaign may hold and use, and under which privacy requirements (no row carries privacy requirements to Marketing).

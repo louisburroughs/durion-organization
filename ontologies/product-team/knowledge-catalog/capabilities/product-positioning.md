@@ -91,7 +91,7 @@ Not settled:
 
 ## Open questions
 
-1. Settled (open-register pt-110, Go-to-Market 12): the corporate brand's usage rules (`mgmt:capability/brand-usage-rules`) do not bind a product's positioning or product brand; `pt.undecided.corporate-brand-rules-for-product-marketing` is retired here. The Proposal for material naming both brands (see Exceptions) stays a Proposal.
+1. Settled (open-register pt-110, Go-to-Market 12): the corporate brand's usage rules (`mgmt:capability/brand-usage-rules`) do not bind a product's positioning or product brand; the undecided code on corporate brand rules for product marketing is retired. The Proposal for material naming both brands (see Exceptions) stays a Proposal.
 2. Whether a product's positioning and the material carrying it pass Governance's disclosure gate (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company` leaves open whether a Product Team's own messages are covered). Needs agreement from `mgmt-strategy-governance`.
 3. What a positioning must state beyond who the product is for and how it is described (for example segments, competitors, claims), and whether it must follow a method published by Business Support.
 4. Whether a market study is a condition of drafting the positioning, or only an input when there is one (the positioning journey puts the study at stage 1; no source makes it a condition).

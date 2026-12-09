@@ -90,7 +90,7 @@ Not settled; each is an open question:
 
 1. Who checks material against advertising and marketing-consent rules before release, and whether the Product marketer's approval covers it. The marketing campaign journey records the gap; Business Support's Marketing compliance guidance (`bss:capability/marketing-compliance-guidance`) builds constraints into templates but is guidance, not a check. The rules themselves (US federal and state first, then Canada) are not in the RAG.
 2. Whether a Product Team's own marketing material passes Governance's disclosure gate (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`, open question on which material must pass). Needs agreement from `mgmt-strategy-governance`.
-3. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind product material that carries the product brand only; the code `pt.undecided.corporate-brand-rules-for-product-marketing` is retired. The Proposal for material naming both brands stays a Proposal.
+3. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind product material that carries the product brand only; the undecided code on corporate brand rules for product marketing is retired. The Proposal for material naming both brands stays a Proposal.
 4. How material in circulation is kept track of, so that everything affected by a change of meaning can be found and corrected (gap in `pt:journey/catalog-change-to-market-material`, stage 2).
 5. Whether the agreed positioning is a condition of producing material, or only an input when there is one.
 6. Whether material may name or show a person (a customer reference, a testimonial, an image), and on what consent; no source.

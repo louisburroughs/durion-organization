@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
 ---
 
 # Financial fraud investigation
@@ -108,7 +109,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 4. How records are preserved: Accounting & financial reporting may not request a legal hold itself; the journey gap says it "would go through Compliance or Disputes & claims", which is not recorded as a route.
 5. When a finding that a supplier or another party owes the corporation becomes a claim for Disputes & claims; the same point is open for a vendor issue (`mgmt.undecided.vendor-issue-to-claim-handover`).
 6. Whether and by whom suspected fraud is reported to law enforcement or another authority. No source in the repository; Compliance is the single point of contact for government inquiries, which is not the same thing.
-7. Whether an outside investigator is used, and when (for example where the suspicion concerns a C-level executive, whose complaints the board has investigated externally).
+7. **Settled for one case (open register item mgmt-065, confirmed 9 December 2026):** where the suspected person is the Financial controller, the capability `mgmt:capability/controller-fraud-outside-investigation` (Compliance; human-only, third-party provider, outside investigator engaged through Corporate purchasing and instructed by Compliance, accountable role the Compliance officer) replaces this capability at stage 4 of `mgmt:journey/suspected-financial-fraud`, and the Financial controller is removed from the roles of stages 4 to 6 of that branch, where the Compliance officer takes them. Still open: whether an outside investigator is used in other cases (for example a C-level executive).
 8. What the AI may analyse and which records it may read; the mode's reason says only that AI analyses the transactions.
 9. Who, besides the Financial controller, may read the findings.
 10. Whether payroll is covered. Payroll sits in Human Resources and is not among the areas the journeys name; the financial fraud controls entry leaves the same point open.
