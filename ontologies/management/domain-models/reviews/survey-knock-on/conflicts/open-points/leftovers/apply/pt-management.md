@@ -15,7 +15,7 @@ L3 gives pt-management the new capability `pt:capability/team-risk-reporting`. I
 | L3 | `ontologies/product-team/knowledge-catalog/capabilities/team-risk-reporting.md` | New entry (draft, steward TBD) |
 | L3 | `ontologies/product-team/knowledge-catalog/specifications/team-risk-reporting.feature` | New specification, 8 scenarios |
 | L3 | `ontologies/product-team/knowledge-catalog/contracts/team-risk-reporting.md` | New capability contract: 5 inputs, 3 outputs, 3 preconditions, 8 guarantees, 8 new error codes |
-| L3 | `ontologies/product-team/tools/operations/team-risk-reporting.yaml` | New tool design: 5 operations (2 queries, 3 commands plus the proposal; every command has `approval` before effect, approver `pt:role/work-coordinator`), mode `ai-led-human-approved`, provider `in-house`, realization `buy` (proposed, not reviewed by Component sourcing) |
+| L3 | `ontologies/product-team/tools/operations/team-risk-reporting.yaml` | New tool design: 5 operations (2 queries, 3 commands: propose, approve, hand-over; every command has `approval` before effect, approver `pt:role/work-coordinator`), mode `ai-led-human-approved`, provider `in-house`, realization `buy` (proposed, not reviewed by Component sourcing) |
 
 The entry says what the Management and Finance notes asked: event-driven reports keep their own routes; the report's cycle and content are Enterprise risk's policy content; Financial risk reporting and the vendor capabilities are inputs, not the assembler.
 
