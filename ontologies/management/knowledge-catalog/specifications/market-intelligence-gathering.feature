@@ -7,8 +7,7 @@
 #          associations, Large clients & key accounts; the disclosure gate)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
 # Not covered, because undecided: which sources are gathered and how often; what counts as a material
-# change; how input is gathered from a key account whose relationship a Product Team holds; whether a
-# customer can be named; who reviews what AI collects and when; licence terms of outside material.
+# change; whether a customer can be named (key-account input comes through its Product Team: Strategy & Governance 2); who reviews what AI collects and when; licence terms of outside material.
 # The third scenario rests on the capability's candidate mode (AI-autonomous, AI-assisted for key accounts).
 # See Open questions in capabilities/market-intelligence-gathering.md.
 Feature: Market intelligence gathering
