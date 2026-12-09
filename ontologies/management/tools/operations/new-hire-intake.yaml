@@ -313,5 +313,5 @@ open_questions:
   - "Intake starts the offer and, where a published condition calls for it, the background check (contract Related capabilities, triggers). Both sit in Human Resources and may share a model, so no event is defined; the order between them is to be decided."
   - "The new-hire handover to Talent retention stays inside Human Resources; no cross-domain contract is needed or referenced."
   - "The cross-domain contract covers Product Teams only; the hand-over of a selected hire from the Business Support, Technical and Management Teams' own hiring has no contract."
-  - "No context-map row or contract carries Business Support's applicant record of the selected person to Human Resources (contract open question 4)."
+  - "The applicant record of the selected person reaches Talent acquisition (this capability) directly from Candidate screening support on a new context-map row (open register mgmt-078, mgmt-096; the row is for the cartographer to draw); its cross-domain contract is not written here (contract open question 4)."
   - "What the handling is when the selected person withdraws is open; mgmt.withdrawn.selected-person-withdrew is listed where it can surface, with no operation to record the withdrawal."

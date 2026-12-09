@@ -78,6 +78,46 @@ operations:
     open: true
     open_note: "Settled: method and version recorded (Go-to-Market 8); routine insights reviewed afterwards, insights for a decision approved before use (Go-to-Market 9). Still open: what usage data may be analysed (contract open question 1)."
 
+  - id: "pt:operation/usage-analysis/approve-insight-for-decision"
+    purpose: "Record the Business analyst role's approval of a usage insight before it is used to inform a decision (a price or a plan, positioning, an opportunity assessment)."
+    kind: command
+    when_to_use: >-
+      Use it when a recorded usage insight is to inform a decision and the Business analyst role has checked it and approves it for that use (steward survey, Go-to-Market 9; open register pt-070).
+    when_not_to_use: >-
+      Never called by an AI agent.
+      Not needed for routine usage insights, which are reviewed afterwards; it does not make the insight a decision.
+    inputs:
+      - fact: "The recorded usage insight"
+        from: "pt:subdomain/business-analytics"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "pt:role/business-analyst"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The usage insight, approved for use in a decision"
+        to: "pt:subdomain/business-analytics"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "pt.not-found.usage-insights-not-found"
+      - "pt.not-ready.analysis-not-approved-for-decision"
+    permission: "pt:permission/usage-analysis/approve-insight-for-decision"
+    callers:
+      roles:
+        - "pt:role/business-analyst"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/business-analyst"
+      moment: before_effect
+      what_is_approved: "That the usage insight may be used to inform a decision."
+    open: false
+    open_note: ""
+
   - id: "pt:operation/usage-analysis/read-usage-insights"
     purpose: "Read recorded usage insights."
     kind: query
@@ -129,6 +169,6 @@ events:
     operation: "pt:operation/usage-analysis/record-usage-insights"
 
 open_questions:
-  - "Settled (Go-to-Market 9): routine insights are reviewed after the effect; insights read for a decision must first be approved. No operation yet records that approval; the graph's mode reason is to be brought into line."
+  - "Settled (Go-to-Market 9): routine insights are reviewed after the effect; insights read for a decision must first be approved. The operation approve-insight-for-decision records that approval (open register pt-070). It is a before-effect approval on an AI-autonomous capability: whether the capability needs the secondary mode ai-led-human-approved for it is for the steward (listed in the notes)."
   - "No operation delivers findings or keeps a shared record of analyses: no capability covers it (journey gap)."
   - "The personal-data flags assume insights are about usage across customers; not reviewed by Data Management & Security."

@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-073)
 ---
 
 # Mandatory cross-team change coordination
@@ -90,7 +91,7 @@ Not settled; each is an open question:
 - `mgmt:journey/supplier-exit` (*Exiting or replacing a critical vendor*), stage 5, "Migration of every team".
 - `mgmt:journey/mandatory-cross-team-change` (*Running a mandatory cross-team change*), stage 2 "Declaration of the change as mandatory" and stage 5 "Tracking of progress to the date".
 - `mgmt:journey/obligation-adoption` (stage 6) and `mgmt:journey/regulatory-requirement-to-standard` (stage 5).
-- Per the other teams' graphs: `bss:journey/legal-obligation-tracking` (5); `pt:journey/mandatory-change-delivery`; `pt:journey/external-change-into-roadmap` (1); `tech:journey/shared-vendor-reselection` (5); `tech:journey/mandatory-change-tooling-supply`; `tech:journey/mandatory-change-method-supply`; `tech:journey/mandatory-change-work-planning`.
+- Per the other teams' graphs: `bss:journey/legal-obligation-tracking` (5); `pt:journey/mandatory-change-delivery`; `pt:journey/external-change-into-roadmap` (1); `tech:journey/shared-vendor-reselection` (5, becoming 6 when the new exit-decision stage 3 is added to that journey: tech-073); `tech:journey/mandatory-change-tooling-supply`; `tech:journey/mandatory-change-method-supply`; `tech:journey/mandatory-change-work-planning`.
 
 ## Specification
 

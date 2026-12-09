@@ -105,7 +105,7 @@ Not settled; each is an open question:
 
 - `bss:journey/contract-request-to-signature`, stage 8, "Filing of the signed contract".
 - Management journey map: *Contracting a vendor every product depends on*, stage 5, "Contract ownership and relationship"; *Exiting or replacing a critical vendor*, stage 6, "Contract termination and data return"; *Resolving a vendor performance issue*, stage 3, "Escalation with the vendor".
-- Also, per the other teams' graphs: `bss:journey/purchase-advice` (4), `bss:journey/vendor-dependency-preparation` (2), `pt:journey/outside-service-contracting` (1), `tech:journey/billing-service-sourcing-and-integration` (4), `tech:journey/shared-vendor-reselection` (3), `tech:journey/mandatory-change-method-supply` (2).
+- Also, per the other teams' graphs: `bss:journey/purchase-advice` (4), `bss:journey/vendor-dependency-preparation` (2), `pt:journey/outside-service-contracting` (1), `tech:journey/billing-service-sourcing-and-integration` (4), `tech:journey/shared-vendor-reselection` (3, becoming 4 when the new exit-decision stage 3 is added to that journey: tech-073), `tech:journey/mandatory-change-method-supply` (2).
 
 ## Specification
 

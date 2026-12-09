@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Ontology check integration: capability contract
@@ -60,6 +61,7 @@ Promises Ontology quality & validation tooling that a release of its pipeline on
 
 6. Approved steps are offered to the Product Teams' DevOps on the row "pipeline tooling, CI checks"; the ontology quality tools themselves reach Catalog stewardship & change control on "ontology validation tooling" (decision, Knowledge Engineering 3).
 7. A failed step is a finding the Product Team weighs; whether it blocks the team's pipeline is set by the team, and an adopted step is enforced by the team's own pipeline as one of Delivery pipeline operation's checks. No step is packaged with a blocking effect set by the Technical Team, and a failure is a non-conformance only where an approved standard requires the check (decisions, Knowledge Engineering 2; Product Development 8).
+8. Approved steps are released like any pipeline tooling: directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder; a release without a Semantic Versioning number is not available (decision, Delivery Practices & Tooling 4; open register, tech-033).
 
 Not promised, because nothing recorded supports it: how teams running a faulty version are given a corrected one (open question 5). The supplying subdomain warns adopters using the one register (decision, Experimentation & Innovation 4).
 

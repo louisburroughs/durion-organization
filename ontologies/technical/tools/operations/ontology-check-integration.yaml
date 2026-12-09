@@ -174,10 +174,12 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [4]
-    guarantees: [4, 5, 6, 7]
+    guarantees: [4, 5, 6, 7, 8]
     errors:
       - "tech.not-ready.pipeline-steps-not-approved"
       - "tech.declined.outside-pipeline-ontology-checks"
+      - "tech.not-ready.pipeline-tooling-release-not-versioned"
+      - "tech.declined.pipeline-tooling-release-approved-by-builder"
     permission: "tech:permission/ontology-check-integration/publish-pipeline-steps"
     callers:
       roles:

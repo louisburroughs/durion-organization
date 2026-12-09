@@ -3,8 +3,10 @@
 # Written from pt:catalog/contract/live-product-maintenance, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: no operation here deploys a change, sets a retention period
-# or places or lifts a legal hold.
+# Kept visible: no operation here deploys a change, disposes of a record, sets
+# a retention period or places or lifts a legal hold. The disposal operation was
+# removed: product records held in production are disposed of in Backup and
+# restore operation (open register, bss-039).
 
 id: "pt:tools/operations/live-product-maintenance"
 status: draft
@@ -114,19 +116,19 @@ operations:
       required: true
       approver_role: "pt:role/product-engineer"
       moment: before_effect
-      what_is_approved: "The drafted change or disposal."
+      what_is_approved: "The drafted change."
     open: false
     open_note: ""
 
   - id: "pt:operation/live-product-maintenance/decline-live-product-change"
-    purpose: "Decline a drafted change or disposal, so that it does not stand."
+    purpose: "Decline a drafted change, so that it does not stand."
     kind: command
     when_to_use: >-
       Use it when the Product engineer does not accept the draft.
     when_not_to_use: >-
       Never called by an AI agent. It undoes nothing already approved.
     inputs:
-      - fact: "The drafted change or disposal, awaiting approval"
+      - fact: "The drafted change, awaiting approval"
         from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
