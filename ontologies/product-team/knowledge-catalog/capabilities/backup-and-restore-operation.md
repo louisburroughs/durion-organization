@@ -13,6 +13,8 @@ sources:
   - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
   - pt:catalog/contract/production-infrastructure-operation
   - pt:catalog/contract/customer-environment-closure
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-059)
 ---
 
 # Backup and restore operation
@@ -71,6 +73,7 @@ Settled by a recorded decision or a catalog rule:
 
 - **The requirements are approved elsewhere.** The Product Team "meets the approved backup and recovery requirements" (domain map, Decisions from review, "Who owns the product's AI agent in production?"); the Technical Team proposes them and Standards approves them (graph).
 - **Retention and legal holds reach backups.** "Records management & retention sets the rules and whoever holds the record carries them out", for everything Durion holds, including customer data inside a product (Decisions from review, "How far do legal holds and the retention schedule reach?"; [the retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). A backup under a legal hold is not disposed of.
+- **Disposal of product records held in production sits here.** This capability disposes of the product records held in production, including backups, to the retention schedule, after a fresh check for legal holds made at the time of disposal. It does not dispose of a closed customer's data (that stays in [Customer environment closure](customer-environment-closure.md)). Evidence of disposal to Records management & retention, and the way the schedule, holds and disposal method reach DevOps, are still open (open question 5). Open register, bss-039; the holders to be told of a hold include DevOps (bss-059, Product Team part: DevOps and Product design & UX; SRE's sandboxes need no row).
 - **Customer data lost without a breach** is the Product Team's, with Business Support; Data governance & stewardship leads Business Support's help and Privacy & data protection joins when personal data is involved; the report of actions goes to Enterprise risk (Decisions from review, three rows). The report is SRE's, not this capability's.
 - **The Technical Team runs nothing for the team** (context map, section 4); it supplies backup and recovery practice and tooling.
 - **Break-glass access is not held here** ([emergency access is not held in Identity & access management](../../../business-support/knowledge-catalog/policies/emergency-access-not-held-in-identity-access-management.md); Decisions from review, "What is reserved to the Management Team in an emergency?").
@@ -121,7 +124,8 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 1. **The approved requirements are not written.** Neither the Technical Team's proposal nor Standards' approval has a catalog entry, so what a backup must meet (what is backed up, how often, how long it is kept, how fast it must restore) is not recorded. For the steward: whether a product may serve its first customers before the requirements are approved would change the outcome of stage 4 of this journey ("backed up" to what). Needs agreement from `mgmt-shared-operations` and `tech-delivery-practices-tooling`.
 2. **Deletion from backups** when a customer's data is to be deleted (existing open point in Customer environment closure).
-3. **Retention period for backups**: none is written (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1).
+3. **Retention period for backups and for the other product records held in production**: none is written (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 1).
 4. **Who approves a restore in a customer data loss or a security incident**: the graph names the Delivery engineer as accountable and the Site reliability engineer as lead of recovery in an incident; whether the lead may approve is not recorded.
 5. **No context-map row** carries the approved backup and recovery requirements to DevOps, or the retention schedule and legal holds from Records management & retention to DevOps.
-6. **Personal data in backups.** Backups of customer data may hold personal data; the flags have not been reviewed by Data Management & Security, and which US states' and which Canadian privacy rules apply to the data is not recorded.
+6. **Disposal of other product records** (moved here from Live product maintenance, open register, bss-039): evidence of disposal to Records management & retention, the approved disposal method, the schedule and hold notices reaching DevOps, and outside law on deleting customer data (US federal and the states involved, not listed; Canada) are not recorded. Whether Production AI agent oversight's own disposal of agent records stays there is not decided.
+7. **Personal data in backups.** Backups of customer data may hold personal data; the flags have not been reviewed by Data Management & Security, and which US states' and which Canadian privacy rules apply to the data is not recorded.

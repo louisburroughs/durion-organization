@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/backup-and-restore-operation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+# sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Roles are candidates from the Product Team and Business Support graphs. No schedules, periods or recovery times are stated because none is recorded.
 # That backups run on schedule and a role approves each restore rests on the graph's candidate mode (deterministic, with AI-led and human-approved as secondary) and its reason.
 # Not specified because undecided: what the approved backup and recovery requirements say; how deletion of a customer's data
@@ -44,3 +44,27 @@ Feature: Backup and restore operation
     When the backup would otherwise be disposed of
     Then the backup is kept
     And it is disposed of only when the hold is lifted and the retention schedule allows
+
+  # FINAL-SET.md (bss-039): product records held in production, including backups, are disposed of here.
+  Scenario: Product records held in production are disposed of here to the schedule after a fresh hold check
+    Given records the product holds in production have reached the end of the period the retention schedule publishes for their kind
+    And a check for legal holds made at the time of disposal shows no hold covers them
+    When their disposal is carried out
+    Then the records are disposed of in Backup and restore operation
+
+  Scenario: A hold found by the fresh check keeps the records
+    Given records the product holds in production have reached the end of their period
+    And the check for legal holds made at the time of disposal shows a hold covers them
+    When their disposal is considered
+    Then the records are kept while the hold applies
+
+  Scenario: Nothing is disposed of on an assumed period
+    Given the retention schedule publishes no period for a kind of record the product holds
+    When disposal of those records is considered
+    Then nothing is disposed of
+
+  # FINAL-SET.md (bss-039): a closed customer's data stays in Customer environment closure.
+  Scenario: A closed customer's data is not disposed of here
+    Given a customer's environment has been closed
+    When the customer's data is to be disposed of
+    Then it is disposed of in Customer environment closure

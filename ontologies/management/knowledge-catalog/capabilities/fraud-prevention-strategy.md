@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/financial-fraud-controls
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
 ---
 
 # Fraud-prevention strategy
@@ -99,4 +100,4 @@ Not settled; each is an open question:
 6. Whether the strategy is one of the obligations in the obligations register, or a document of its own.
 7. Whether any law or auditor requires an anti-fraud programme of a given form (US federal and the states involved, which are not listed; Canada). No source is in the RAG.
 8. The plan for this run listed `mgmt:capability/supplier-claim-pursuit` beside this capability; this run's block did not, so it was not written here.
-9. Fraud implicating the Financial controller is investigated under Compliance with an outside investigator (steward survey Risk & Compliance 15, 7 December 2026). No Compliance capability runs that investigation, no outside investigator is an external party on the context map, and who in Compliance instructs the investigator is not stated. A capability (or a variant of `mgmt:capability/financial-fraud-investigation` placed under Compliance) is listed in the steward-survey knock-on notes; needs agreement from `mgmt-finance-investor-relations`.
+9. Fraud implicating the Financial controller is investigated under Compliance with an outside investigator (steward survey Risk & Compliance 15, 7 December 2026). *Decided 9 December 2026 (open register, mgmt-065):* the candidate capability `mgmt:capability/controller-fraud-outside-investigation` ("Outside investigation of fraud implicating the Financial controller") in Compliance runs that investigation; the Compliance officer instructs the outside investigator, who is engaged through Corporate purchasing. Closed here; see that entry for what stays open.

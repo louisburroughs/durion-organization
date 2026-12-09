@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-068)
 ---
 
 # Channel performance analysis: capability contract

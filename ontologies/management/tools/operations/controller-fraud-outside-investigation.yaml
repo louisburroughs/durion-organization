@@ -1,0 +1,204 @@
+# Tool design for the capability "Outside investigation of fraud implicating the Financial controller"
+# (Management Team). Draft. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/controller-fraud-outside-investigation (open register, mgmt-065),
+# to the template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the Financial controller takes no part; the Compliance officer instructs the outside
+# investigator once the engagement is in place; no AI agent instructs or records; the investigation
+# decides no conduct outcome and pursues no claim.
+id: "mgmt:tools/operations/controller-fraud-outside-investigation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/controller-fraud-outside-investigation"
+contract: "mgmt:catalog/contract/controller-fraud-outside-investigation"
+
+mode: "human-only"
+provider: "third-party"
+
+realization: manual
+realization_note: "Not proposed by the Technical Team (Component sourcing) yet: written by Risk & Compliance with the capability; a sourcing proposal is still to be made."
+
+operations:
+  - id: "mgmt:operation/controller-fraud-outside-investigation/hand-over-engagement-request"
+    purpose: "Hand Corporate purchasing the need to engage an outside investigator for fraud implicating the Financial controller."
+    kind: command
+    when_to_use: >-
+      Use it when a suspicion implicating the Financial controller has been handed to Compliance by
+      name and the Compliance officer has decided that an outside investigator is needed.
+    when_not_to_use: >-
+      It instructs nobody and signs nothing: the engagement is a corporate purchase made in
+      Procurement. Never called by an AI agent.
+    inputs:
+      - fact: "A suspicion implicating the Financial controller"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: always
+        note: "By named hand-over (Finance & Investor Relations 9), or from anyone who reports; how a report arrives is open."
+      - fact: "The decision to instruct an outside investigator"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The request for engagement"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-permitted.controller-fraud-investigated-in-finance"
+    permission: "mgmt:permission/controller-fraud-outside-investigation/hand-over-engagement-request"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No message carries the need to Procurement yet beyond the Suppliers row (open register, mgmt-065); who signs the engagement against which limit is open."
+
+  - id: "mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction"
+    purpose: "Instruct the outside investigator, once engaged, to investigate the suspicion."
+    kind: command
+    when_to_use: >-
+      Use it when the engagement of the outside investigator is in place and the Compliance officer
+      has decided what is to be investigated.
+    when_not_to_use: >-
+      Never before the engagement is in place, and never by or with an AI agent. It involves no one in
+      Accounting & financial reporting and gives the Financial controller no access to the work.
+    inputs:
+      - fact: "A suspicion implicating the Financial controller"
+        from: "mgmt:subdomain/compliance"
+        personal_data: true
+        required: always
+      - fact: "The engagement of the investigator"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The instruction to the outside investigator"
+        to: "external party: outside investigator"
+        personal_data: true
+      - fact: "The investigation record"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 7]
+    errors:
+      - "mgmt.not-ready.outside-investigator-not-engaged"
+      - "mgmt.provider-unavailable.outside-investigator-not-delivering"
+      - "mgmt.undecided.fraud-records-preservation-route"
+    permission: "mgmt:permission/controller-fraud-outside-investigation/issue-investigator-instruction"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "What qualifies an investigator and how records are preserved are open (contract open questions 1 and 4)."
+
+  - id: "mgmt:operation/controller-fraud-outside-investigation/record-investigation-findings"
+    purpose: "Record the facts and the loss the outside investigator has established."
+    kind: command
+    when_to_use: >-
+      Use it when the outside investigator has delivered its findings to the Compliance officer.
+    when_not_to_use: >-
+      It decides no conduct outcome, pursues no claim, changes no control and books nothing. Never
+      called by an AI agent.
+    inputs:
+      - fact: "The outside investigator's findings"
+        from: "external party: outside investigator"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The findings"
+        to: "mgmt:role/compliance-officer"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5, 6, 7]
+    errors:
+      - "mgmt.provider-unavailable.outside-investigator-not-delivering"
+      - "mgmt.not-found.controller-fraud-investigation-not-found"
+      - "mgmt.undecided.fraud-report-to-authorities"
+    permission: "mgmt:permission/controller-fraud-outside-investigation/record-investigation-findings"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Reporting to an authority is open (contract open question 4)."
+
+  - id: "mgmt:operation/controller-fraud-outside-investigation/hand-over-investigation-findings"
+    purpose: "Hand the recorded findings to those who must act: Employment & separation, Disputes & claims and Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when the findings are recorded and a conduct outcome, a claim or a loss for the risk
+      register follows from them.
+    when_not_to_use: >-
+      Never before the findings are recorded. It decides nothing about the Financial controller's
+      employment and pursues no claim. While no agreed link carries the findings to Employment &
+      separation, it stops and the findings stay with the Compliance officer.
+    inputs:
+      - fact: "The findings"
+        from: "mgmt:role/compliance-officer"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The findings"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+      - fact: "The findings"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+      - fact: "The findings"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5, 8]
+    errors:
+      - "mgmt.not-ready.fraud-findings-not-established"
+      - "mgmt.undecided.fraud-findings-handover-not-agreed"
+    permission: "mgmt:permission/controller-fraud-outside-investigation/hand-over-investigation-findings"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The row from Compliance to Employment & separation is not in the Management context map (contract open question 5); Compliance to Disputes & claims and to Enterprise risk are inside one domain."
+
+  - id: "mgmt:operation/controller-fraud-outside-investigation/read-investigation"
+    purpose: "Read where an outside investigation stands and what it found."
+    kind: query
+    when_to_use: >-
+      Use it in Compliance, to review where the investigation stands or what it found.
+    when_not_to_use: >-
+      It changes nothing. It is not open to the Financial controller or to Accounting & financial
+      reporting; who else may read it is not recorded.
+    inputs:
+      - fact: "The wish to see an investigation"
+        from: "mgmt:role/compliance-officer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The investigation record"
+        to: "mgmt:role/compliance-officer"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [1]
+    errors:
+      - "mgmt.not-found.controller-fraud-investigation-not-found"
+    permission: "mgmt:permission/controller-fraud-outside-investigation/read-investigation"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Who besides the Compliance officer may read the investigation is open (contract open question 2)."
+
+open_questions:
+  - "No event is defined: the outside investigator is an external party and no cross-domain contract exists for the rows to Employment & separation or from Accounting & financial reporting."
+  - "The capability is human-only, so every operation, the query included, allows no AI agent."
+  - "The permissions for these operations are assembled by `generate_tools.py`; the codes marked new in the contract are listed in the apply notes of the open register."
