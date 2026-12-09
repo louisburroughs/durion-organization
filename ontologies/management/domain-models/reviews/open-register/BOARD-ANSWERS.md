@@ -1,0 +1,37 @@
+---
+id: mgmt:domain-model/review/open-register/board-answers
+status: draft
+owner: Management Team (Governance)
+---
+
+# Open register: The Board's answers on the choices (9 December 2026)
+
+The Board's answers to the 20 items in `CHOICES.md` where more than one option was acceptable to every agent. Each option is written out in full, with its conditions, in `CHOICES.md`.
+
+## Question 1: the fifteen proposed picks
+
+The Board confirmed all fifteen picks proposed by the owning domain agents (answer A):
+
+| Item | Option chosen |
+| --- | --- |
+| mgmt-071 | B |
+| tech-040 | A |
+| pt-052 | A |
+| pt-111 | B |
+| mgmt-058 | B, with the sentence on drafting dropped |
+| bss-057 | A |
+| bss-059 | By part: Product B; Management C with Procurement (Corporate records keeping only if Governance confirms); Technical A |
+| bss-061 | By part: Technical C; Management B; Product Team Knowledge acquisition & practitioner research |
+| tech-045 | A |
+| tech-059 | B, with Human Resources' condition |
+| tech-063 | B, with Human Resources' condition |
+| tech-066 | B |
+| tech-074 | B, with the DevOps route stated |
+| pt-057 | B |
+| pt-076 | A, read as an offer |
+
+## Still to answer
+
+- mgmt-085 (no preference from the owning agent)
+- pt-075 and tech-079 (the owners' picks name different capabilities for the same reply)
+- mgmt-076 and tech-081 (the owners' picks differ for the same row)
