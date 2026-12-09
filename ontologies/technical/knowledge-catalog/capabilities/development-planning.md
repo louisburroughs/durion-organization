@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
 ---
 
 # Development planning
@@ -110,7 +111,7 @@ A development plan, drafted or agreed, is a fact about an identifiable employee.
 1. *Closed (Talent Development 8):* the mentor is matched first; the person and the matched mentor agree each plan and revision. The journey's stages 5 and 6 are to change places in the graph.
 2. *Closed (Talent Development 8):* the Capability assessor does not also approve; the tool design now names the Mentor as approving role.
 3. *Closed (Talent Development 9):* the plan is an input to the first TMLU, weighed by the member and affected colleagues in Responsibilities & TMLUs. Still open: the context-map row and cross-domain contract that carry it. Needs agreement from `tech-team-management`.
-4. What a plan holds (goals, skills and levels aimed at, experiments, a period), and when it is closed. Revisions are agreed the same way (Talent Development 8).
+4. What a plan holds (goals, skills and levels aimed at, experiments, a period), and when it is closed. Revisions are agreed the same way (Talent Development 8); a member's joining of an experiment is such a revision, agreed by the member and the matched Mentor, and the researcher agrees to host separately (tech-061).
 5. Partly settled (Talent Development 5): the plan stays in the Technical Team's own record. Who else may read it, and for how long, is open (`tech:journey/departure-during-development` records the retention gap).
 6. What happens when the person and the Mentor role do not agree. No source says.
 7. Role question, parked: no role exists in any graph for the person in development, so the person's agreement cannot be tied to a role.

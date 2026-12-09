@@ -106,7 +106,7 @@ operations:
         to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2, 3, 4]
-    guarantees: [2, 3, 5, 6]
+    guarantees: [2, 3, 5, 6, 7]
     errors:
       - "tech.not-ready.development-plan-not-drafted"
       - "tech.not-ready.development-plan-not-agreed"

@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/external-training-programme-sourcing]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5; 7; 8; 9)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5; 7; 8; 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-031)]
 ---
 
 # External training programme sourcing

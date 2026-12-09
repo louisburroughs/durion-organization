@@ -414,8 +414,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Offer the trail tooling and its reader, once demonstrated in a sandbox and released, to Reliability & observability practices to fit into the monitoring tooling.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -424,8 +424,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw the approval of trail tooling whose later validation or packaging failed, so that it is not available as released.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/decline-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -554,8 +554,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw the approval of evaluation tooling whose later validation or packaging failed, so that it is not available as released.
+  described: true
 - id: tech:permission/agent-evaluation-tooling/decline-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -604,8 +604,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Record the decision to recommend a candidate agent framework or automation tool, once the stage 2 checks are done, for its register entry and adoption help.
+  described: true
 - id: tech:permission/agent-framework-evaluation/read-framework-evaluation
   capability: tech:capability/agent-framework-evaluation
   kind: query
@@ -794,8 +794,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw the approval of method tooling whose validation beyond its origin team or packaging failed, and return it for change.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/read-method-tooling
   capability: tech:capability/agent-tooling-from-methods
   kind: query
@@ -1824,8 +1824,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw the approval of off-boarding tools whose validation or packaging failed, and return them for change.
+  described: true
 - id: tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
   capability: tech:capability/customer-off-boarding-automation-tooling
   kind: query
@@ -2924,8 +2924,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Test a generator version's permission mapping against the permission-mapping rules of the approved standard before release.
+  described: true
 - id: tech:permission/mcp-tool-catalog-generation/withdraw-generator-approval
   capability: tech:capability/mcp-tool-catalog-generation
   kind: command

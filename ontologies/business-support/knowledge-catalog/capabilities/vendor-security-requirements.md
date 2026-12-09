@@ -36,7 +36,7 @@ Candidate, from the graph: **AI-led and human-approved**, **in-house**. "AI can 
 
 - Vendor security requirements are to be written or changed. What starts that (a changed security policy, a risk assessment, an incident, a law) is not recorded (open question 6).
 - A team asks for a vendor to be assessed against the published requirements (`bss:journey/vendor-security-check`; `bss:journey/vendor-security-assessment`, trigger: a team "considers buying from or renewing a vendor that will touch Durion data or systems").
-- In `bss:journey/contract-request-to-signature`, stage 3 ("Identification of the regulatory, trade and privacy terms the contract must carry"): a contract request has been taken in and a starting template chosen (stages 1 and 2), and the published vendor security requirements that bear on the contract are to be identified before drafting (stage 4).
+- In `bss:journey/contract-request-to-signature`, stage 3 ("Identification of the regulatory, trade and privacy terms the contract must carry"): a contract request has been taken in and a starting template chosen (stages 1 and 2), and the published vendor security requirements that bear on the contract are to be identified before drafting (stage 4). **Order** (open register bss-102, from Data Management & Security 12): the data classification is applied first, because it sets which vendor security requirements apply; the security and privacy checks come before the team's choice; their results reach contract drafting as recommended terms the team adopts.
 
 ## Ends when
 

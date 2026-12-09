@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
 ---
 
 # Technical service offering: capability contract
@@ -101,7 +102,7 @@ Edges to other capabilities of `mgmt:journey/service-agreement-lifecycle` only. 
 - Specification: [`../specifications/technical-service-offering.feature`](../specifications/technical-service-offering.feature)
 - Rules: [`../policies/tools-development-sandboxes-are-non-production.md`](../policies/tools-development-sandboxes-are-non-production.md)
 - Decisions: Technical domain map, purpose ("Practices and tooling, not execution"; "Demonstrate, don't police"); scope decision "Production operations".
-- Cross-domain contracts it relies on: none exists for either row (open question 5).
+- Cross-domain contracts it relies on: none exists for the row "service catalog" (open question 5). For the row "service agreements: research, tools, methods", one cross-domain contract is to be written naming this capability as the Technical side (open register, tech-081 and mgmt-076); the Management Team owns what that row exposes, so `mgmt-shared-operations` writes it in the Management catalog.
 
 ## Open questions
 
@@ -109,4 +110,4 @@ Edges to other capabilities of `mgmt:journey/service-agreement-lifecycle` only. 
 2. Where the proposed service levels of a Technical Team service are drafted (entry, open question 2).
 3. Whether the service catalog lists Technical Team services (entry, open question 3).
 4. What follows a decline when a renewal is falling due (entry, open question 4).
-5. Neither context-map row ("service catalog"; "service agreements: research, tools, methods") has a cross-domain contract; Business Support and the Management Team own what each row carries (entry, open question 5). Until one exists, this contract emits no event.
+5. The row "service agreements: research, tools, methods" is settled in its party (open register, tech-081 and mgmt-076, Board choice): the Technical party is `tech:subdomain/packaging-dissemination` through this capability, as the single contact point, and the agreement names the subdomain that provides each service; Business Support's side of the other row stays `bss:subdomain/service-catalog-service-levels`. The cross-domain contract for that row is still to be written (by `mgmt-shared-operations`). The row "service catalog" has no cross-domain contract (entry, open question 5). Until they exist, this contract emits no event.

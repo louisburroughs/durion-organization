@@ -15,6 +15,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
@@ -44,7 +45,7 @@ All roles are candidates from the graph. None is agreed.
 - **Accountable:** Profit participation steward (`pt:role/profit-participation-steward`). The role prepares the team's decision and passes the agreed bonus structure and allocations on to be paid within corporate rules. It does not decide the structure: the team does.
 - **Contributing:** Membership coordinator (`pt:role/membership-coordinator`): membership changes affecting who the bonus structure covers.
 - **In the journey "Setting the bonus structure and sending bonuses for payout":**
-  - Stage 1 (reading of the corporate bonus and pay rules): Profit participation steward, with the People and pay framework steward (Management Team, `mgmt:role/people-and-pay-framework-steward`). The corporate bonus rules are set in Governance (steward survey, Finance 3); the graph's stage 1 still names Role and pay frameworks.
+  - Stage 1 (reading of the corporate bonus and pay rules): Profit participation steward, with the People and pay framework steward (Management Team, `mgmt:role/people-and-pay-framework-steward`). The corporate bonus rules are set in Governance (steward survey, Finance 3); the graph's stage 1 still names Role and pay frameworks. Decided 9 December 2026 (pt-050): the capability that sets them is the candidate `mgmt:capability/corporate-bonus-rule-setting` (Governance), used at stage 1 of `pt:journey/bonus-structure-and-payout`; the rule text is policy content.
   - Stage 2 (design or update of the bonus structure): Profit participation steward, Membership coordinator, TMLU steward (`pt:role/tmlu-steward`).
   - Stage 3 (agreement by consensus): Consensus facilitator (`pt:role/consensus-facilitator`), Profit participation steward.
   - Stage 4 (submission of bonus allocations for payout): Profit participation steward, with the Payroll and benefits administrator (Management Team, `mgmt:role/payroll-and-benefits-administrator`).
@@ -115,7 +116,7 @@ The capability also sends the allocations at stage 4 ("Submission of bonus alloc
 
 ## Open questions
 
-1. **The content of the corporate rules a bonus structure must stay within is not recorded.** Governance sets them (Finance 3); no Governance capability or catalog entry holds them yet, and the journey's stage 1 still uses Role and pay frameworks. Until the content is recorded, "within corporate rules" cannot be checked and no scenario states what a rule requires.
+1. **The content of the corporate rules a bonus structure must stay within is not recorded.** Governance sets them (Finance 3) through the candidate capability `mgmt:capability/corporate-bonus-rule-setting` (decided 9 December 2026, pt-050; the graph and the journey's stage 1 follow in the apply); no catalog entry holds their content yet (policy content, not put to teams). Until the content is recorded, "within corporate rules" cannot be checked and no scenario states what a rule requires.
 2. Settled (Finance 2; Management other 18): a stake every member shares is declared but does not stop the decision; a member with a stake particular to them declares it and stands aside.
 3. Settled (Finance 1): allocations follow by rule from the standing structure; only the structure and the period's split are agreed by consensus.
 4. **What the allocations must add up to.** A nil allocation is reported as "nothing allocated" and the share is held (Finance 4); Payroll checks that the total is within the bonus portion (Finance 3). What happens to a remainder that is held, and what happens when the profit participation for a period is a loss, wait on the profit definitions (domain map open question 4).

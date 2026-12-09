@@ -18,6 +18,7 @@ sources:
   - pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-096)
 ---
 
 # Account health monitoring

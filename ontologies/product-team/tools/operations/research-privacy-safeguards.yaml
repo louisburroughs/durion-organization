@@ -96,6 +96,38 @@ operations:
     open: false
     open_note: "Decided 7 December 2026 (Product Ontology 5): recorded before the method choice. Recording each practitioner's consent here needs an operation of its own, not yet designed (contract open question 1)."
 
+  - id: "pt:operation/research-privacy-safeguards/record-practitioner-consent"
+    purpose: "Record, per practitioner, that consent was obtained before the research method is chosen and before any session."
+    kind: command
+    when_to_use: >-
+      Use it once for each practitioner, before the method choice and before a session is held (Product Ontology 5).
+    when_not_to_use: >-
+      It records consent, not the practitioner's accounts. The practitioner's name stays in the restricted research
+      store and is never in the provenance of handed-over evidence (Product Ontology 4). The form of consent is not
+      decided here (policy content, open register pt-103).
+    inputs:
+      - fact: "The practitioner's consent"
+        from: "external party: domain practitioners"
+        personal_data: true
+        required: always
+        note: "The form in which consent is obtained is policy content (pt-103)."
+    outputs:
+      - fact: "The consent record"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [8, 10]
+    errors:
+      - "pt.not-ready.practitioner-consent-not-recorded"
+    permission: "pt:permission/research-privacy-safeguards/record-practitioner-consent"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added 9 December 2026 (open register pt-102). Open: the form of consent (pt-103, policy content) and the personal-data flag review by Data Management & Security."
+
   - id: "pt:operation/research-privacy-safeguards/request-requirement-explanation"
     purpose: "Ask Privacy & data protection what a published requirement means for the research, or for help to meet it."
     kind: command

@@ -23,6 +23,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-069)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Product results explanation: capability contract
@@ -44,7 +47,7 @@ Promises a team an explanation of its numbers: what drove the period's results, 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Team P&L explained | What drove the period's results and how the team's profit participation was derived (specification, scenario 1); also carries the reviewed cost driver analysis | Team budget & P&L (Product Team), as one message, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3) | no (subject to Open question 7) |
-| The effect of a change, explained | What a changed rule or limit does to the team's numbers, on a modelled figure before the effective date, stating the date, with the rule or limit stated as the Management Team set it (scenarios 2 and 3) | Every affected team: for a Product Team, Team budget & P&L (Financial Advisory 3); for the Technical, Business Support and Management Teams, where it lands is Open (Open question 3) | no |
+| The effect of a change, explained | What a changed rule or limit does to the team's numbers, on a modelled figure before the effective date, stating the date, with the rule or limit stated as the Management Team set it (scenarios 2 and 3) | Every affected team: for a Product Team, Team budget & P&L (Financial Advisory 3); for the Technical, Business Support and Management Teams, Team budget & profit-share allocation (Open question 3; open register bss-069) | no |
 | A dispute about the rules, passed on | A team's dispute that turns on the rules (Financial Advisory 9) | Accounting & financial reporting (Management Team) | no |
 | Explanations prepared, for review before issue | An explanation of figures that feed pay, awaiting a Business Support role's review (Financial Advisory 9) | Candidate role Product economics analyst | Open |
 
@@ -61,7 +64,7 @@ Promises a team an explanation of its numbers: what drove the period's results, 
 3. Explaining changes nothing: the figures stay as reported, the team books and actuals stay as the Management Team keeps them, and no rule or limit is changed, supplied or waived by the Business Support Team. Scenario: "Explaining the numbers changes none of them".
 4. What the team does about its numbers stays with the team; the explanation is never an approval or a refusal. Scenario: "What the team does about its numbers stays with the team".
 5. No charge is made for the explanation (domain map, scope decision "Funding"). No scenario.
-6. An explanation of figures that feed pay is not given to the team until a Business Support role has reviewed it. Scenario: "An explanation of figures that feed pay is reviewed before the team receives it" (Financial Advisory 9). The graph's candidate mode (AI-autonomous, review after issue) is to change accordingly.
+6. An explanation of figures that feed pay is not given to the team until a Business Support role has reviewed it. Scenario: "An explanation of figures that feed pay is reviewed before the team receives it" (Financial Advisory 9). The graph's mode is ai-led-human-approved (secondary ai-assisted); the tool design shows the review as `propose-results-explanation` and `approve-results-explanation` (approval before the effect), and `bss.declined.results-explanation-not-accepted` belongs to the approve operation (open register bss-080).
 7. Every affected team, the Technical, Business Support and Management Teams included, is told of a change in a profit rule or the team pricing limit, before the effective date, on a modelled figure that states the date. Scenario: "Every affected team is told of a change before it applies" (Financial Advisory 11).
 8. A change to the pricing limit alone is explained without a calculated participation. Scenario: "A change to the pricing limit is explained without a calculated participation" (Financial Advisory 11).
 9. A team's dispute is taken up first in Product economics & profit participation; a dispute about the rules goes on to Accounting & financial reporting. Scenario: "A disputed figure goes first to Product economics & profit participation" (Financial Advisory 9).
@@ -124,7 +127,7 @@ For the steward (the answer would change a stage or a specification outcome):
 
 1. What stage 2 hands to the explanation (entry, open question 1). That the effect is modelled before the effective date is decided (Financial Advisory 11).
 2. *Decided 7 December 2026 (Financial Advisory 3):* Team budget & P&L, as "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there (guarantee 10).
-3. *Decided 7 December 2026 (Financial Advisory 11):* every affected team (guarantee 7). Where the explanation lands in the Technical, Business Support and Management Teams is not stated; context-map rows are to be added.
+3. *Decided 7 December 2026 (Financial Advisory 11):* every affected team (guarantee 7). *Decided 9 December 2026 (open register bss-069, bss-055):* it lands in Team budget & profit-share allocation in each of the Technical, Business Support and Management Teams; the rows exist, only a wording fix to line 295 of the Business Support context map remains (the row's receiving end reads "Team budget" and is to read "Team budget & profit-share allocation"). No link exists, and none is drawn, between a team pricing limit and the operating budget or profit share: only the notice of a change to the limit is drawn, as this row.
 4. *Decided 7 December 2026 (Financial Advisory 9):* the dispute route (guarantee 9).
 5. *Decided 7 December 2026 (Financial Advisory 9):* reviewed before issue when the figures feed pay (guarantee 6). The graph's mode is to change.
 

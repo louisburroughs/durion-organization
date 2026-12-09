@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-096)
 ---
 
 # Account health monitoring: capability contract
@@ -44,7 +45,7 @@ Promises the Customer success partner, and the roles that read account health fo
 | Account health | How well an account is succeeding with the product, with the signals it rests on | Customer success & accounts (held there; Renewal management, Customer account reviews, Account expansion, same subdomain); Customer success partner | Open, as above |
 | The at-risk flag | That an account's health shows it at risk | Customer success partner, for review after it is raised | Open, as above |
 | Account health, for the product health review | The same fact, as a health signal | Product succession & continuity; Continuity steward (*Reviewing product health and continuity*, stage 1; `pt:catalog/contract/product-health-assessment`, input "Other health signals"). Open: no context-map row (open question 3) | Open, as above |
-| Account health, aggregated, for the roadmap | How accounts are doing taken together, without naming a customer or a person | Product roadmap & improvement (steward survey, Product Evolution 19; needs agreement from `pt-product-evolution`) | no |
+| Account health, aggregated, for the roadmap | How accounts are doing taken together, without naming a customer or a person | Product roadmap & improvement (steward survey, Product Evolution 19; the row is agreed with `pt-product-evolution`, open register pt-096) | no |
 
 ## Preconditions
 

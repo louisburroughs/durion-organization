@@ -44,6 +44,11 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row carries it (contract open questions 4 and 5)."
+      - fact: "The notice that a vendor has failed or is failing"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When a vendor fails (Product Development 11; carried in from FINAL-SET.md, pt-088). No context-map row inside the team carries it yet."
       - fact: "What a second source or a replacement would cost"
         from: "pt:role/team-finance-steward"
         personal_data: false

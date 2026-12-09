@@ -25,7 +25,7 @@ This is a candidate capability (`props.status: candidate`, `basis: proposal` in 
 
 ## Where it sits
 
-Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:subdomain/devops`). Decided (open register, bss-037; confirmed 9 December 2026): it stays in DevOps. It does not sit in Business Support's Contract support or Contract ending and transfer support, which only help.
+Subdomain **DevOps**, in the Product Team's **Product Development** domain (`pt:subdomain/devops`). Decided (open register, bss-037; confirmed 9 December 2026): it stays in DevOps. It does not sit in Business Support's Contract support, whose capability Contract ending and transfer support only helps.
 
 The Legal 11 context-map row runs from **Contract ending and transfer support** (Business Support, Legal) to **DevOps** (Product Team). It carries what the vendor contract obliges on the return of data. Business Support's help ends nothing for the team (`pt:catalog/contract/team-vendor-management`, guarantee 8).
 

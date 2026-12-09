@@ -6,7 +6,7 @@
 # Scope: bss:journey/budget-planning-advice, stage 3, and the capability contract only.
 # Kept visible: the advice is a service to the team and never an approval gate. The team's
 # request is an input fact. The approval blocks below are the Pricing and budget advisor's
-# review AFTER the effect, of the advice only, never of the team's expense or budget.
+# review BEFORE the effect, of the advice only, never of the team's expense or budget.
 
 id: "bss:tools/operations/expense-advice"
 status: draft

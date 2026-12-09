@@ -44,9 +44,9 @@ All roles are candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-autonomous**, secondary mode **AI-assisted**, provider **in-house**. Reason given there: "AI can explain drivers and derivations from the reported figures on demand; a person steps in when a team disputes its numbers."
+Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **AI-assisted**, provider **in-house**. Reason given there: "AI explains drivers and derivations from the reported figures; a Business Support role reviews explanations of figures that feed pay before issue, and a person steps in when a team disputes its numbers (steward survey Financial Advisory 9)."
 
-It was decided on 7 December 2026 (Financial Advisory 9) that figures that feed people's pay are reviewed by a Business Support role and confirmed against the books by Accounting & financial reporting before issue, and that a team disputing a figure takes it first to Product economics & profit participation, then to Accounting & financial reporting on the rules. An explanation of a team's profit participation carries such figures, so it is reviewed before the team receives it; the graph's mode (AI-autonomous) is therefore to change for that case (listed in the survey knock-on notes).
+It was decided on 7 December 2026 (Financial Advisory 9) that figures that feed people's pay are reviewed by a Business Support role and confirmed against the books by Accounting & financial reporting before issue, and that a team disputing a figure takes it first to Product economics & profit participation, then to Accounting & financial reporting on the rules. An explanation of a team's profit participation carries such figures, so it is reviewed before the team receives it. The tool design shows the review as two operations, `propose-results-explanation` and `approve-results-explanation` (approval before the effect), decided on 9 December 2026 (open register bss-080).
 
 ## Starts when
 

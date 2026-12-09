@@ -130,7 +130,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: a price outside the limit goes to Governance as a request (steward survey, Go-to-Market 7). Open: no context-map row carries it, and what Governance's answer does is not recorded (contract open question 2)."
+    open_note: "Settled: a price outside the limit goes to Governance as a request (steward survey, Go-to-Market 7), and Governance's answer approves that one price as a recorded exception without changing the limit (open register pt-022; contract guarantee 9). Open: no context-map row carries the request (contract open question 2)."
 
   - id: "pt:operation/price-setting/publish-agreed-prices"
     purpose: "Make the prices the team has agreed stand as the product's prices, for sales, the hand-over for billing configuration and revenue expectations."

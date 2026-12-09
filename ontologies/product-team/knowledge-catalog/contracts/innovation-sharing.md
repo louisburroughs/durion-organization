@@ -109,7 +109,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 | Innovation capture (`pt:capability/innovation-capture`) | precedes | Innovation sharing | At a retirement, Innovation capture gathers the innovations and reusable knowledge first (Product Evolution 10); to be applied in the graph |
 | Innovation sharing | triggers | Semantic model registration (`tech:capability/semantic-model-registration`) | At the harvest stage of `pt:journey/product-retirement`, an offer and not an obligation, with no new stage (open register, pt-076); to be applied in the graph |
 | Innovation sharing | precedes | Product results reporting (`pt:capability/product-results-reporting`) | Journey stage 8 before stage 9. Mere order |
-| Innovation adoption reporting (`tech:capability/innovation-adoption-register`) | triggers | Innovation sharing | The adoption report sent to the origin team is attached to the innovation's record (guarantee 7; Experimentation & Innovation 2); in `pt:journey/local-innovation-sharing`, stage 7; to be applied in the graphs |
+| Innovation adoption reporting (`tech:capability/innovation-adoption-register`) | triggers | Innovation sharing | The adoption report sent to the origin team is attached to the innovation's record (guarantee 7; Experimentation & Innovation 2); in `pt:journey/local-innovation-sharing`, stage 7, which is removed (open register, pt-075); the adoption report is sent on the "innovations discovered locally" link and recorded here; to be applied in the graphs |
 
 ## Links
 

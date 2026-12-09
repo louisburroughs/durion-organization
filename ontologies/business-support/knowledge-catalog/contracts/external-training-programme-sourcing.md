@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/external-training-programme-sourcing
 graph_nodes: [bss:capability/external-training-programme-sourcing]
-sources: [bss:catalog/capability/external-training-programme-sourcing, bss:catalog/specification/external-training-programme-sourcing, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7; 8; 9)]
+sources: [bss:catalog/capability/external-training-programme-sourcing, bss:catalog/specification/external-training-programme-sourcing, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 7; 8; 9), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-031)]
 ---
 
 # External training programme sourcing: capability contract

@@ -89,5 +89,5 @@ Kind of interface: an agreed message between two domains of the Management Team.
 
 ## Open questions
 
-1. *Decided (steward survey Risk & Compliance 1; carried through 9 December 2026, open register mgmt-047):* the emergency is closed in Enterprise risk, and the closure is made known to Brand & corporate communications over this row; `mgmt.undecided.emergency-closure` is no longer raised. Closed.
+1. *Decided (steward survey Risk & Compliance 1; carried through 9 December 2026, open register mgmt-047):* the emergency is closed in Enterprise risk, and the closure is made known to Brand & corporate communications over this row; the undecided code for closure is no longer raised by this contract. Closed.
 2. Whether a record of what was said outside comes back to Enterprise risk for the emergency's record (the journey *Communicating during a declared emergency* keeps it in Corporate records keeping, stage 6).

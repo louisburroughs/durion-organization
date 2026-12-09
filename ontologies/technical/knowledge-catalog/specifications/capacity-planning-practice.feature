@@ -21,7 +21,8 @@ Feature: Capacity planning practice
     Given a practice and tooling for forecasting load, planning capacity and its cost and comparing actual use with the forecast have been drafted with AI
     When the Reliability practice engineer approves the practice
     Then the practice and its tooling are offered to every Product Team
-    And they reach the team's SRE and DevOps on the row "reliability and observability practices & tooling"
+    And they reach the team's SRE on the row "reliability and observability practices & tooling"
+    And DevOps reads them through SRE and the row "pipeline tooling, CI checks"
 
   Scenario: A drafted practice that is not approved, or is declined, is offered to no team
     Given a capacity planning practice has been drafted

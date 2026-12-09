@@ -119,7 +119,7 @@ Not reported as edges: Lawsuit and claim intake and Financial fraud investigatio
 
 ## Open questions
 
-1. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, each founder role decides its own part and they decide the shared part together, or the board does (guarantee 11); `mgmt.undecided.emergency-declaring-authority` is no longer raised. Still open: which role in Enterprise risk declares (a role question). The rest was decided on 7 December 2026 (guarantee 8).
+1. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, each founder role decides its own part and they decide the shared part together, or the board does (guarantee 11); the undecided code for the declaring authority is no longer raised here. Still open: which role in Enterprise risk declares (a role question). The rest was decided on 7 December 2026 (guarantee 8).
 2. The criteria for declaring (entry, open question 2).
 3. Where the review of the binding decisions afterwards sits, and what a closure must record (entry, open question 3). Closing in Enterprise risk was decided (guarantee 9); the operation `record-emergency-closure` is added to the tool design (open register, mgmt-041).
 4. What the binding decisions may cover beyond their duration (entry, open question 4).

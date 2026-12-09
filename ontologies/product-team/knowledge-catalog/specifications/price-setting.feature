@@ -9,8 +9,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit, pt:catalog/invariant/consensus-not-voting,
 #        bss:catalog/policy/financial-advice-is-advisory
-# Not covered, because undecided: what the limit measures; what follows Governance's answer to a request
-# for a price outside the limit. See Open questions in capabilities/price-setting.md.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
+# Not covered, because undecided: what the limit measures.
+# See Open questions in capabilities/price-setting.md.
 Feature: Price setting
 
   Scenario: Prices and the discount range are agreed together by consensus
@@ -44,6 +45,13 @@ Feature: Price setting
     When the proposal is checked against the limit
     Then the proposed price is not the product's price
     And the team may send it to Governance as a request
+
+  Scenario: Governance's answer approves one price and leaves the limit unchanged
+    Given a price outside the team pricing limit has gone to Governance as a request
+    When Governance approves it
+    Then that one price is approved as a recorded exception
+    And the team pricing limit is unchanged
+    And a change of the limit is a separate act under Governance's reserved authority, after which prices are re-checked
 
   Scenario: Prices stand while the limit has no value and are re-checked once it has one
     Given the team pricing limit has no value
