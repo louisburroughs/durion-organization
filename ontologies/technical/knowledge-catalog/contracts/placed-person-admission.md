@@ -1,0 +1,94 @@
+---
+id: tech:catalog/contract/placed-person-admission
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: tech:capability/placed-person-admission
+graph_nodes: [tech:capability/placed-person-admission]
+sources:
+  - tech:catalog/capability/placed-person-admission
+  - tech:catalog/specification/placed-person-admission
+  - ontologies/technical/domain-models/domain-map.md
+  - ontologies/technical/domain-models/context-map.md
+  - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management, open point 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
+---
+
+# Placed person admission: capability contract
+
+Promises the Technical Team that the outcome of its consensus on a placed person is recorded and passed on, and only after the team has decided. Promises the Management Team that a decline reaches Technical team placement with a team-level reason, and that the team's record limits the asking and not the person. It sits in **Membership & hiring** (Technical Team, Team Management domain) and is used at stage 3 of `tech:journey/graduate-and-developing-employee-placement`. The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The placement | That Talent acquisition has placed a person with the Technical Team | Talent acquisition, Management Team (`mgmt:capability/technical-team-placement`; Technical context map, Membership & hiring) | yes | always |
+| The team's decision | That the team has decided by consensus to admit or to decline the person | Consensus decisions & escalation (`tech:capability/consensus-decision-making`) | yes | always |
+| The team-level reason | Why the team declines, stated without comparing people | The team, through the Membership coordinator | yes | for a decline |
+| The record's statement on a further ask | Whether the team would consider another ask, and what would have to change | The team, through the Membership coordinator | no | for a decline |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| The admission | That the person is admitted to the team | Onboarding & capability assessment (`tech:capability/graduate-intake`) and Responsibilities & TMLUs (first TMLU agreement) | yes |
+| The decline | That the team declines the placed person, with the team-level reason, whether another ask would be considered and what would have to change | Talent acquisition, Management Team (`mgmt:capability/technical-team-placement`), as an uncompleted placement | yes |
+
+## Preconditions
+
+1. Talent acquisition has placed the person with the Technical Team.
+2. The team has decided by consensus to admit or to decline the person (scenario "Nothing is recorded before the team has decided").
+3. For a decline, a team-level reason is given, with a statement of whether another ask would be considered and what would have to change.
+4. For a further ask of a person the team has declined: it states what has changed against the record. This is a precondition on Talent acquisition (`mgmt:capability/technical-team-placement`); the team receiving a further ask treats it as a new admission consensus.
+
+## Guarantees
+
+1. An admission or a decline is recorded only after the team has decided by consensus; no outcome is recorded or passed on with no person present, and AI never consents for a member.
+2. A decline is given to Technical team placement as an uncompleted placement, with a team-level reason and no comparison of people.
+3. A decline record holds the reason, whether the team would consider another ask, what would have to change, and the date. It holds no count of declines and no profile of the person.
+4. A decline starts no onboarding and no development plan, and the person is not marked unfit.
+5. An admission is handed on to graduate intake or onboarding and to first TMLU agreement, as today.
+6. A further ask for the same person into the same team is a new admission consensus, not an appeal.
+7. The capability limits the asking, not the person, and sets no limit or waiting period (Technical Team policy content).
+
+## Error behaviour
+
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the three below are new with this contract and listed in the notes of the leftovers pass.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| An admission or a decline is to be recorded and no placement has been made | `tech.not-ready.placement-not-received` | Nothing is recorded | Wait for Talent acquisition's placement |
+| An admission or a decline is to be recorded and the team has not decided by consensus | `tech.not-ready.admission-consensus-not-reached` | Nothing is recorded and nobody is handed on | Reach the decision through Consensus decision-making first |
+| A decline is to be recorded without a team-level reason, or with a comparison of people | `tech.not-ready.decline-reason-not-team-level` | The decline is not recorded | State a team-level reason that compares no people |
+
+## Rules enforced
+
+None in the catalog. Guarantees rest on the recorded decisions of 9 December 2026 (leftovers L1 and L2) and on the Technical decisions from the steward survey (Team Management, open point 1).
+
+## Related capabilities
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `tech:capability/placed-person-admission` | requires | `tech:capability/consensus-decision-making` | Precondition 2: the decision is reached through it |
+| `tech:capability/placed-person-admission` | precedes | `tech:capability/graduate-intake` | Guarantee 5: after an admission only |
+| `tech:capability/placed-person-admission` | triggers | `mgmt:capability/technical-team-placement` | Guarantee 2: a decline returns an uncompleted placement. Human Resources adds the reverse edge from its side |
+
+## Links
+
+- Capability entry: [`../capabilities/placed-person-admission.md`](../capabilities/placed-person-admission.md)
+- Specification: [`../specifications/placed-person-admission.feature`](../specifications/placed-person-admission.feature)
+- Decisions: leftovers `OUTCOME.md`, L1 and L2; Technical decisions from the steward survey, Team Management, open point 1.
+- Cross-domain contracts it relies on: none written for the decline's crossing (open question 2).
+
+## Open questions
+
+1. How long decline records are kept (Records management & retention, with Data Management & Security).
+2. Whether the decline's crossing to Talent acquisition needs its own cross-domain contract; the context-map row exists.
+3. Any limit or waiting period before a further ask: the Technical Team's policy content, not set.
+4. Where the record is kept: no source names it.
+5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

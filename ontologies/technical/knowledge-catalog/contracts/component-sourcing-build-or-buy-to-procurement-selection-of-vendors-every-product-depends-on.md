@@ -56,7 +56,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Component sourcing (build or buy) | Hand over a selection, or a reselection, once the Sourcing analyst has decided | Hand over an analysis as a selection; draft, sign or hold the contract; own the vendor relationship (`tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`) |
-| Procurement (Management Team) | Take the selection into contracting; hold the signed contract and own the relationship; ask whether a vendor has been selected | Select the vendor every product depends on (`mgmt:catalog/contract/shared-vendor-contract-ownership`, guarantee 3: "Holding the contract selects no vendor") |
+| Procurement (Management Team) | Take the selection into contracting; hold the signed contract and own the relationship; ask whether a vendor has been selected; return a vendor that fails a check, with the failed check and why; suggest another vendor as a candidate for the Technical Team's evaluation | Return a vendor for any reason but a failed check; contract anything meanwhile; choose a vendor the Technical Team has not evaluated; select the vendor every product depends on (`mgmt:catalog/contract/shared-vendor-contract-ownership`, guarantee 3: "Holding the contract selects no vendor") |
 | Either side | | Treat a Product Team's own vendor as a shared vendor (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2) |
 
 ## Shared meaning
@@ -75,8 +75,8 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | A selection is asked about and none has been made | `tech.not-found.no-shared-vendor-selected` | Asks for a selection |
 | The Technical Team is asked through this link to draft, sign or hold the contract, own the relationship or run a change | `tech.declined.selection-holds-no-contract-and-runs-no-change` | Procurement holds the contract; Contract support drafts; Shared services management tracks a mandatory change |
 | It is in doubt whether a vendor is one every product depends on | `tech.undecided.shared-vendor-not-defined` | Either side stops and raises the open question; the Management side's code is `mgmt.undecided.shared-vendor-not-defined` |
-| A selected vendor fails a check made after selection and no rule says what follows | `tech.undecided.selected-vendor-fails-later-check` | Stops and raises the open question |
-| The selection is withdrawn before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | Open; stops contracting on it and asks for a reselection |
+| A vendor fails a check made after selection and is returned | `tech.not-ready.vendor-selection-returned-checks-failed` | Waits for Build-or-buy evaluation to confirm the same vendor or approve a changed recommendation; contracts nothing meanwhile |
+| The selection is withdrawn before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | Stops contracting on it and asks for a reselection; told on this row |
 
 ## Links
 

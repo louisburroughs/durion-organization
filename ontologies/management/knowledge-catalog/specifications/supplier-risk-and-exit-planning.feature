@@ -76,7 +76,27 @@ Feature: Supplier risk and exit planning
     Then the Technical Team's Component sourcing evaluates and recommends the replacement
     And Procurement confirms that the vendor checks are met and contracts with the vendor
     And Procurement's confirmation is of the checks, not of the Technical Team's choice
-    And a vendor that fails the supplier risk assessment or exit plan returns to the Technical Team
+    And a vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check returns to the Technical Team
+
+  Scenario: A vendor every product depends on that fails a check returns with the failed check and nothing is contracted
+    Given a vendor every product depends on has failed the supplier risk assessment, the exit plan or the vendor security and privacy check
+    When Procurement returns the vendor
+    Then the return names the vendor, the failed check and why
+    And nothing is contracted meanwhile
+    And the Technical Team's recommendation stands as "returned: checks failed"
+    And a failed check is the only reason for a return
+
+  Scenario: A returned recommendation is confirmed or changed in Build-or-buy evaluation
+    Given a recommendation stands as "returned: checks failed"
+    When Build-or-buy evaluation confirms the same vendor once the failure is remedied, or approves a changed recommendation
+    Then the recommendation comes back to Procurement on the existing selection row
+    And the checks start again
+
+  Scenario: Procurement may suggest another vendor only as a candidate
+    Given Procurement would prefer another vendor
+    When the preference is put to the Technical Team
+    Then it is offered only as a candidate for Build-or-buy evaluation
+    And it is not a return
 
   Scenario: Supplier risk is recorded as a result and the enterprise risk register assesses no individual vendor
     Given a vendor contract is to be signed
