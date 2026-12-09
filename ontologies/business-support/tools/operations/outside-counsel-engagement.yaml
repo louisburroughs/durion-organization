@@ -25,7 +25,9 @@ operations:
       prepare the brief in a session that person drives.
     when_not_to_use: >-
       Do not use it for counsel on a dispute or litigation: that is instructed from the
-      Management Team's Disputes & claims. Do not use it while who buys the firm's
+      Management Team's Disputes & claims. Do not use it for counsel for a financing: that
+      is instructed from one named Finance & Investor Relations subdomain, through
+      Corporate purchasing. Do not use it while who buys the firm's
       services, and from which budget, is unsettled for the case at hand. It pays nobody
       and waives no limit.
     inputs:

@@ -19,7 +19,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Automated testing](automated-testing.feature) | 9 scenarios. | draft |
 | [Backup and restore operation](backup-and-restore-operation.feature) | 4 scenarios. | draft |
 | [Billing integration operation](billing-integration-operation.feature) | 5 scenarios. | draft |
-| [Billing service configuration (Product Team)](billing-service-configuration.feature) | 8 scenarios. | draft |
+| [Billing service configuration (Product Team)](billing-service-configuration.feature) | 10 scenarios. | draft |
 | [Bonus structure design](bonus-structure-design.feature) | 13 scenarios. | draft |
 | [Bounded context mapping](bounded-context-mapping.feature) | 5 scenarios. | draft |
 | [Budget tracking and variance](budget-tracking-and-variance.feature) | 7 scenarios. | draft |
@@ -103,7 +103,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Operating budget planning](operating-budget-planning.feature) | 14 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 7 scenarios. | draft |
 | [Opportunity management](opportunity-management.feature) | 7 scenarios. | draft |
-| [Outside service contracting](outside-service-contracting.feature) | 10 scenarios. | draft |
+| [Outside service contracting](outside-service-contracting.feature) | 12 scenarios. | draft |
 | [Subscription payment terms](payment-terms-and-service-suspension.feature) | 5 scenarios. | draft |
 | [Permissions catalog maintenance](permissions-catalog-maintenance.feature) | 8 scenarios. | draft |
 | [Plan and subscription design](plan-and-subscription-design.feature) | 6 scenarios. | draft |
@@ -156,7 +156,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Shipped component inventory](shipped-component-inventory.feature) | 4 scenarios. | draft |
 | [Stopped-service customer handling](stopped-service-customer-handling.feature) | 7 scenarios. | draft |
 | [Strategic domain modeling](strategic-domain-modeling.feature) | 6 scenarios. | draft |
-| [Subscription order handling](subscription-order-handling.feature) | 12 scenarios. | draft |
+| [Subscription order handling](subscription-order-handling.feature) | 13 scenarios. | draft |
 | [Succession case preparation](succession-case-preparation.feature) | 4 scenarios. | draft |
 | [Support demand planning](support-demand-planning.feature) | 5 scenarios. | draft |
 | [Support issue pattern capture](support-issue-pattern-capture.feature) | 5 scenarios. | draft |

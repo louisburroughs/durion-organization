@@ -7646,6 +7646,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record the decision that a named employee is placed in the Technical Team, as a new hire or as a developing employee; it decides no pay and ends no employment.
   described: true
+- id: mgmt:permission/technical-team-placement/record-placement-decline
+  capability: mgmt:capability/technical-team-placement
+  kind: command
+  operations:
+  - mgmt:operation/technical-team-placement/record-placement-decline
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/technical-team-placement/hand-over-placed-person
   capability: mgmt:capability/technical-team-placement
   kind: command

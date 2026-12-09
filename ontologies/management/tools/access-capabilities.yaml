@@ -4522,6 +4522,15 @@ access_capabilities:
   roles:
   - mgmt:role/chief-technology-officer
   - tech:role/standards-proposer
+- id: mgmt:access/technical-team-placement
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/technical-team-placement/record-placement-decline
+  basis: owned_by
+  roles:
+  - mgmt:role/people-and-pay-framework-steward
 - id: mgmt:access/technical-team-placement-deciding
   label: Placing people in the Technical Team
   description: Have options prepared, record the decision to place a new hire or a developing employee in the Technical Team, and pass the placed person to the Technical Team.

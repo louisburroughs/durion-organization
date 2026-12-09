@@ -64,7 +64,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Generator fault notification](generator-fault-notification.feature) | 7 scenarios. | draft |
 | [Generator validation for other languages](generator-validation-for-other-languages.feature) | 7 scenarios. | draft |
 | [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.feature) | 4 scenarios. | draft |
-| [Graduate intake](graduate-intake.feature) | 7 scenarios. | draft |
+| [Graduate intake](graduate-intake.feature) | 9 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
 | [Incident practice guidance](incident-practice-guidance.feature) | 7 scenarios. | draft |
 | [Innovation adoption reporting](innovation-adoption-register.feature) | 7 scenarios. | draft |

@@ -14,7 +14,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Backup and recovery requirements approval](backup-and-recovery-requirements-approval.feature) | 4 scenarios. | draft |
 | [Benefits administration](benefits-administration.feature) | 4 scenarios. | draft |
 | [Benefits programme design](benefits-programme-design.feature) | 8 scenarios. | draft |
-| [Billing operations](billing-operations.feature) | 5 scenarios. | draft |
+| [Billing operations](billing-operations.feature) | 8 scenarios. | draft |
 | [Billing provider management](billing-provider-management.feature) | 6 scenarios. | draft |
 | [Billing service configuration](billing-service-configuration.feature) | 9 scenarios. | draft |
 | [Board membership changes](board-membership-changes.feature) | 4 scenarios. | draft |
@@ -54,7 +54,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Corporate communications](corporate-communications.feature) | 6 scenarios. | draft |
 | [Corporate continuity planning](corporate-continuity-planning.feature) | 5 scenarios. | draft |
 | [Corporate performance measurement](corporate-performance-measurement.feature) | 5 scenarios. | draft |
-| [Corporate purchasing](corporate-purchasing.feature) | 14 scenarios. | draft |
+| [Corporate purchasing](corporate-purchasing.feature) | 17 scenarios. | draft |
 | [Corporate records keeping](corporate-records-keeping.feature) | 9 scenarios. | draft |
 | [Corporate restructuring and transactions](corporate-restructuring-and-transactions.feature) | 9 scenarios. | draft |
 | [Corporate vendor management](corporate-vendor-management.feature) | 6 scenarios. | draft |
@@ -182,7 +182,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Claim pursuit](supplier-claim-pursuit.feature) | 6 scenarios. | draft |
 | [Supplier invoice processing](supplier-invoice-processing.feature) | 4 scenarios. | draft |
 | [Supplier payment](supplier-payment.feature) | 8 scenarios. | draft |
-| [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 12 scenarios. | draft |
+| [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 14 scenarios. | draft |
 | [Tax assessment handling](tax-assessment-handling.feature) | 6 scenarios. | draft |
 | [Tax planning](tax-planning.feature) | 5 scenarios. | draft |
 | [Tax return preparation](tax-return-preparation.feature) | 5 scenarios. | draft |
@@ -196,7 +196,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team spending decisions](team-spending-decisions.feature) | 5 scenarios. | draft |
 | [Team work planning](team-work-planning.feature) | 7 scenarios. | draft |
 | [Technical standards approval](technical-standards-approval.feature) | 8 scenarios. | draft |
-| [Technical Team placement](technical-team-placement.feature) | 8 scenarios. | draft |
+| [Technical Team placement](technical-team-placement.feature) | 10 scenarios. | draft |
 | [Term sheet negotiation](term-sheet-negotiation.feature) | 9 scenarios. | draft |
 | [Termination decision](termination-decision.feature) | 7 scenarios. | draft |
 | [Termination execution](termination-execution.feature) | 6 scenarios. | draft |
@@ -204,7 +204,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU procedure stewardship](tmlu-procedure-stewardship.feature) | 8 scenarios. | draft |
 | [Trade-compliance programme](trade-compliance-programme.feature) | 6 scenarios. | draft |
 | [Treasury controls administration](treasury-controls-administration.feature) | 8 scenarios. | draft |
-| [Vendor sourcing and selection](vendor-sourcing-and-selection.feature) | 11 scenarios. | draft |
+| [Vendor sourcing and selection](vendor-sourcing-and-selection.feature) | 12 scenarios. | draft |
 | [Venture establishment](venture-establishment.feature) | 6 scenarios. | draft |
 | [Vision and mission stewardship](vision-and-mission-stewardship.feature) | 5 scenarios. | draft |
 | [Well-being programmes](well-being-programmes.feature) | 5 scenarios. | draft |
