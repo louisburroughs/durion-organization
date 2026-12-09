@@ -16,7 +16,8 @@
 #          Coaching & Advice 19),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7;
 #          Architecture & Standards 15),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; which register holds the
 # signed copy when Corporate records keeping is also named; who signs and whether delegated limits apply; what
@@ -63,7 +64,8 @@ Feature: Shared vendor contract ownership
     Given a vendor's security, privacy, supplier-risk or sanctions check has failed, or its contract is unsigned
     When the contract is to be held as signed
     Then it is not held as contracted
-    And the matter returns to selection
+    And the matter returns to the Technical Team with the failed check and why
+    And nothing is contracted meanwhile
 
   Scenario: The contract stays held until an exit is decided
     Given a contract with a vendor every product depends on is held in Procurement

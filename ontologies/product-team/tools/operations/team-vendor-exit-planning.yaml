@@ -215,6 +215,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row and no cross-domain contract carries supplier risk to Enterprise risk or anything to Payables from this capability (contract open questions 2 and 4)."
+  - "No event is written: supplier risk reaches Enterprise risk only inside the team's one risk report (L3, Team risk reporting, Project management), and no cross-domain contract carries anything to Payables from this capability (contract open questions 2 and 4)."
   - "No operation carries out an exit: who gives notice, ends the contract and sees data returned is for the steward (contract open question 3)."
   - "The personal-data flags are set true wherever a vendor, its contact or the data it holds may be personal; Data Management & Security has not reviewed them."
