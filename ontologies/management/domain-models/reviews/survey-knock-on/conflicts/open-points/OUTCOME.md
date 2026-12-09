@@ -6,7 +6,7 @@ owner: Management Team (Governance)
 
 # The five open points: outcome of the consensus process
 
-Every member of each point could live with the wording below (rounds in `round-1/`, `round-2/`; brief and collation in `BRIEF.md`, `ROUND-2.md`). No facilitation or escalation was needed. P1 to P4 were settled in the consent round; P5 took a third round after Risk & Compliance objected to one clause. Each answer is a **proposal until The Board confirms it**.
+Every member of each point could live with the wording below (rounds in `round-1/`, `round-2/`; brief and collation in `BRIEF.md`, `ROUND-2.md`). No facilitation or escalation was needed. P1 to P4 were settled in the consent round; P5 took a third round after Risk & Compliance objected to one clause. **The Board confirmed all five answers on 9 December 2026**; they are recorded in each team's `decisions-steward-survey.md` ("Open points from the conflicts").
 
 | Point | Consensus answer | Members | Notes carried with it |
 |---|---|---|---|

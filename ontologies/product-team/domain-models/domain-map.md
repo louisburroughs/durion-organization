@@ -138,6 +138,7 @@ From the operating model:
 | Does the team have its own capability for each slot of the common hiring shape? (5 December 2026) | **Yes: every team fills every slot.** *Membership need identification* and *Vacancy definition* added as candidate capabilities in Membership & hiring. Recorded in the Management domain map for all teams. |
 | What are the answers to the steward survey's questions for this team? (7 December 2026) | **The agent teams' responses, as confirmed by The Board**, recorded question by question in [Decisions from review: steward survey](decisions-steward-survey.md). Each row there is a decision of this table. Their knock-on effects on catalog entries, specifications, contracts, tool designs and context maps are not yet carried through. |
 | How are the conflicts between steward-survey decisions settled? (9 December 2026) | **The agent teams reached consensus and The Board confirmed the answers on 9 December 2026.** Recorded in [Decisions from review: steward survey](decisions-steward-survey.md#conflicts-between-decisions-9-december-2026); where they differ from the earlier rows, they prevail. Conflicts recorded for this team: 3, 6, 8, 9, 10, 14, 15, 16, 18, 19, 24. |
+| How are the five points the conflict decisions left open settled? (9 December 2026) | **The agent teams reached consensus and The Board confirmed the answers on 9 December 2026.** Recorded in [Decisions from review: steward survey](decisions-steward-survey.md#open-points-from-the-conflicts-9-december-2026). Points recorded for this team: 2, 3. |
 
 ## Open questions
 
