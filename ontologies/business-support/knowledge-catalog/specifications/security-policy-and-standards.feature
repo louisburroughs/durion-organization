@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/journey-map.md (Device from purchase to disposal, stage 5),
 #          ontologies/management/domain-models/domain-map.md (Workplace technology & support; Decisions from review),
 #          ontologies/business-support/knowledge-graph/graph.yaml,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 10, 11)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 10, 11),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15; Product Ontology 9)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
@@ -45,6 +46,18 @@ Feature: Security policy and standards
     When the team accepts the security risk instead
     Then the acceptance is in writing and time-limited, and recorded in Security policy & risk
     And no acceptance is recorded for a risk above the risk appetite
+
+  Scenario: Customer or production personal data beyond masked data in a team's sandbox needs an exception in Security policy & risk
+    Given a Product Team's sandbox receives only synthetic or masked data
+    When the team wants customer or production personal data in a sandbox or in its research repository beyond usability session material
+    Then the use needs an exception recorded in Security policy & risk
+    And without the exception it does not go ahead
+
+  Scenario: A check against Business Support's security policies for a provisional exposure uses published policies only
+    Given a Product Team exposes a capability to its AI agent before an AI agent standard is approved
+    When the exposure is checked against Business Support's security and privacy policies
+    Then the check is made against published policies and not against a draft
+    And the exposure is recorded as provisional by the team and rechecked once a standard is approved
 
   Scenario: A draft policy that is not approved binds nobody
     Given a security policy has been drafted

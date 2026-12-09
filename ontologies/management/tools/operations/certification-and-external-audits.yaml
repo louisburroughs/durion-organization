@@ -27,10 +27,10 @@ operations:
     when_not_to_use: "Gathered evidence goes nowhere until it is reviewed. Do not use it to ask Business Support for records or Compliance for readiness results: no agreed link carries either."
     inputs:
       - fact: "The decision to seek a certification"
-        from: "open"
+        from: "mgmt:subdomain/standards"
         personal_data: false
         required: conditional
-        note: "When a certification is first sought. Open: who decides."
+        note: "When a certification is first sought. The Management Team decides, on Standards' proposal (Risk & Compliance 9)."
       - fact: "The audit that falls due"
         from: "external party: standards and certification bodies"
         personal_data: false
@@ -48,7 +48,6 @@ operations:
     preconditions: [1]
     guarantees: [1]
     errors:
-      - "mgmt.undecided.certification-decision-owner"
       - "mgmt.undecided.certification-evidence-link-not-agreed"
       - "mgmt.undecided.audit-and-control-testing-split-not-defined"
     permission: "mgmt:permission/certification-and-external-audits/propose-audit-evidence"
@@ -60,7 +59,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who decides to seek a certification, how records and readiness results reach Standards, and whether evidence may show a person are open (contract open questions 1 and 4; entry open question 8)."
+    open_note: "How records and readiness results reach Standards, and whether evidence may show a person, are open (contract open question 4; entry open question 8). Who decides to seek a certification is decided (Risk & Compliance 9)."
 
   - id: "mgmt:operation/certification-and-external-audits/approve-audit-evidence"
     purpose: "Record that the Standards steward has reviewed the gathered evidence, so that it may be handed to the certification body."
@@ -122,7 +121,6 @@ operations:
     errors:
       - "mgmt.not-ready.certification-body-not-engaged"
       - "mgmt.not-ready.audit-evidence-not-reviewed"
-      - "mgmt.undecided.certification-body-contact-point"
       - "mgmt.undecided.purchase-contract-and-signature"
       - "mgmt.provider-unavailable.certification-body-not-delivering"
     permission: "mgmt:permission/certification-and-external-audits/hand-over-audit"

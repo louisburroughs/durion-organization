@@ -56,20 +56,20 @@ Promises the corporation, and every team that uses the corporate brand, that a u
 4. The usage rules change only once a change is approved; an approved change becomes current and later checks apply it (third and fourth scenarios; graph mode reason, candidate).
 5. AI drafts a change to the rules; it approves none (fourth scenario; graph mode reason, candidate).
 6. Business Support sets and holds none of the usage rules; aligning one of its methods does not move them (fifth scenario; Business Support policy).
+7. A brand refresh is approved by the brand role; a new brand element is approved by the Management Team's consensus (Strategy & Governance 10).
+8. Other teams' methods and design systems point to the brand rules instead of restating them (Strategy & Governance 10).
+9. A finding of non-conformity is advice unless the rule concerned has been approved as a standard (Marketing & Analytics Enablement 9, recorded in `ontologies/business-support/domain-models/decisions-steward-survey.md`).
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md) and Business Support's [`errors.md`](../../../business-support/knowledge-catalog/contracts/errors.md). `bss.undecided.corporate-brand-in-marketing-methods` is Business Support's; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md) and Business Support's [`errors.md`](../../../business-support/knowledge-catalog/contracts/errors.md). The others are new with this contract. Strategy & Governance 10 and Marketing & Analytics Enablement 9 settled the approver, the consequence of a finding and how methods carry the rules, so `mgmt.undecided.brand-usage-rules-change-approver`, `mgmt.undecided.brand-use-finding-consequence` and `bss.undecided.corporate-brand-in-marketing-methods` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A check or a read is asked for and no usage rules are current | `mgmt.not-found.brand-usage-rules-not-found` | Nothing is checked; no finding is recorded (precondition 1) | Raises open question 5; waits for the rules |
 | A product brand's use is brought to be checked | `mgmt.not-permitted.usage-rules-applied-to-product-brand` | No corporate rule is applied (guarantee 3) | The Product Team keeps its product brand |
 | Material names both the corporation and a product and which brand governs is needed | `mgmt.undecided.corporate-and-product-brand-boundary` | Nothing is checked on an assumed boundary | Stops and raises the open question (entry, open question 6) |
-| A finding of non-conformity is to be acted on and no rule says whether it is advice or a condition | `mgmt.undecided.brand-use-finding-consequence` | The finding stands as recorded; nothing is held back on it | Stops and raises the open question (entry, open question 2) |
-| A shared method or template is to carry the usage rules | `bss.undecided.corporate-brand-in-marketing-methods` | The method states no corporate brand rule | Stops and raises the open question (entry, open question 1) |
 | A change to the rules is asked to take effect and has not been approved | `mgmt.not-ready.brand-usage-rules-change-not-approved` | The current usage rules stay as they were (guarantee 4) | Takes the change to approval |
-| A change to the rules is to be approved and no rule says whether a role holder or the Management Team by consensus decides | `mgmt.undecided.brand-usage-rules-change-approver` | No change takes effect on an assumed approval | Stops and raises the open question (entry, open question 4) |
 | A change to the rules is decided against | `mgmt.declined.brand-usage-rules-change-declined` | The change is not made; the reasons are recorded | Revises the change and proposes it again, or drops it |
 
 ## Rules enforced

@@ -26,7 +26,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
-  - ontologies/management/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
 ---
 
 # Team vendor exit planning: capability contract
@@ -121,7 +121,7 @@ Not reported: an edge with `pt:capability/product-retirement-execution` (stage 2
 For the steward:
 
 1. Settled (Finance 15, with Finance 7): the accountable role approves the plan in this capability.
-2. **What the capability does when the product ends**, where nothing is replaced, and what it hands to Payables and Company card administration at stage 3. Shared vendors are left untouched (Finance 13). Settled in part (Management Finance 8): the product's retirement execution ends the vendors and hands final invoices and cards to Payables, so this plan hands Payables nothing itself (guarantee 5). Whether the stage moves to another capability is still open.
+2. **What the capability does when the product ends**, where nothing is replaced, and what it hands to Payables and Company card administration at stage 3. Shared vendors are left untouched (Finance 13). Settled in part (Finance & Investor Relations 8): the product's retirement execution ends the vendors and hands final invoices and cards to Payables, so this plan hands Payables nothing itself (guarantee 5). Whether the stage moves to another capability is still open.
 3. **Who carries out the exit** (notice, ending of the contract, return of data): the Product Team or the Management Team, and where.
 
 Parked:

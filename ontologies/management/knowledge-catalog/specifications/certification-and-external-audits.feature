@@ -12,10 +12,8 @@
 # The review of evidence by the Standards steward rests on the capability's candidate mode and provider
 # (AI-assisted, third-party; the graph: "a Durion role holder works closely with them, with AI gathering the
 # evidence"). It is not a recorded decision.
-# Not covered, because undecided: who decides which certifications Durion pursues; whether Compliance is the
-# single point of contact with a certification body; the context-map row that carries findings to Compliance;
-# who signs the engagement; what follows a certification that is not granted or is lost; a body that does
-# not take the audit or does not give an outcome.
+# Not covered, because undecided: the context-map row that carries findings to Compliance;
+# who signs the engagement; a body that does not take the audit or does not give an outcome.
 # See Open questions in capabilities/certification-and-external-audits.md.
 Feature: Certification and external audits
 
@@ -48,6 +46,17 @@ Feature: Certification and external audits
     When the findings are to be followed up
     Then they go to Compliance for control remediation follow-up
     And they are not handled as shortfalls in Standards
+
+  Scenario: A refusal or a loss of a certification goes to Compliance
+    Given a certification body has refused a certification or Durion has lost one
+    When the refusal or the loss is to be followed up
+    Then it reaches Compliance as a shortfall that starts remediation and a retest
+
+  Scenario: The Management Team decides which certifications to pursue on Standards' proposal
+    Given Standards proposes a certification for Durion to pursue
+    When the Management Team decides
+    Then the certification is pursued only on that decision
+    And Standards deals with the certification body, not Compliance
 
   Scenario: The certification body is bought in Procurement
     Given Durion seeks a certification

@@ -59,6 +59,7 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 5. It never changes another team's processes and never adopts anything on another team's behalf ("No other team's processes are changed here"; Technical domain map, "Each team improves its own processes. ... There is no central quality function.").
 6. At a walk the Technical Team shows what it chooses to offer; it is never required to show an improvement ("The team shows only what it chooses to offer"; Team Management 13).
 7. A lesson brought back goes first to Team process improvement, never straight to a consensus decision; Team process improvement puts any change to the team's consensus ("An improvement another team showed is brought back, not adopted"; Team Management 13).
+8. Only a process change the team offers reaches a walk, and the offer says the change is in use; a change the team has agreed but not offered, or offered without saying it is in use, is not shown ("Only an offered process change that is in use reaches a walk"; Coaching & Advice 10).
 
 ## Error behaviour
 

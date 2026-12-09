@@ -19,6 +19,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Cross-team improvement sharing
@@ -64,6 +65,7 @@ Settled by a source:
 - **The walk is not organized or hosted here.** Business Support's Team & individual coaching organizes the walks (Technical domain map, Decisions from review).
 - **Another team's processes are not changed here.** "Each team improves its own processes" (Technical domain map, Decisions from review).
 - **The team shows what it chooses, and a lesson goes first to Team process improvement.** At a walk the Technical Team shows what it chooses to offer; a lesson it brings back goes first to Team process improvement, which puts any change to the team's consensus (Technical decisions from the steward survey, Team Management 13).
+- **Only an offered change that is in use reaches a walk.** The team's offer of a process change says the change is in use; "in use" is part of the offer, not a separate record (Business Support decisions from the steward survey, Coaching & Advice 10).
 
 Not settled; each is an open question:
 
