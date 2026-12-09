@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 ---
 
 # Obligations register publication: capability contract

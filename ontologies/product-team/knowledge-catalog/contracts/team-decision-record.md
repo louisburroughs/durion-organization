@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
 ---
 
 # Team decision record: capability contract
@@ -50,7 +51,7 @@ Promises the members of a Product Team that what the team decision record shows 
 
 ## Guarantees
 
-1. A decision the team reached by consensus is held in the team decision record, in the confirmed wording, and the members can find it ("A decision the team reached by consensus is recorded").
+1. A decision the team reached by consensus is held in the team decision record, in the confirmed wording, and the members can find it ("A decision the team reached by consensus is recorded"). The consensus outcome is the entry: it enters the record as part of Consensus decision-making, with no separate recording act after consensus (conflict 8, `OUTCOME.md`, answer A).
 2. A drafted entry whose wording has not been confirmed is not shown as the team's record ("A decision entry does not stand until its wording is confirmed").
 3. A matter the team has not reached consensus on is never shown as a decision of the team ("A matter without consensus is not recorded as a decision"). The capability decides nothing, and records no vote, majority or member's position.
 4. The decision record is not disposed of while a legal hold covers it; the team carries out the hold on the record it keeps ("A legal hold suspends disposal of the decision record").
@@ -106,7 +107,7 @@ Edges to capabilities of `pt:journey/bonus-structure-and-payout` only.
 3. Who confirms the wording: one member, the Consensus facilitator or every member. The tool design names the capability's candidate owner as approver.
 4. No retention period is recorded for the decision record.
 5. Settled: the record holds only the bonus structure and the split; allocations stay in Profit participation allocation (guarantee 7; steward survey, Finance 4).
-6. Whether recording the outcome in Consensus decision-making and the entry here are one act or two. The Management Team decided for its own capability that they are one act (Management steward survey, Team Management 1), asking agreement from `pt-management` for this one; it is not applied here, because this record also holds received decisions that are no consensus act (guarantee 5; steward survey, Management 7).
+6. Settled (conflict 8, `OUTCOME.md`, answer A, 9 December 2026): recording the outcome and the entry here are one act, as in the Management Team (Team Management 1). This capability stays, because it also holds received decisions that are no consensus act (guarantee 5; steward survey, Management 7). The Management Team keeps `mgmt:capability/team-decision-recording`, narrowed; the edge from `consensus-decision-making` is for the Management domain agent.
 7. Whether Records management & retention is told that a record was disposed of or kept under a hold.
 8. Settled: Bonus payout relies on the allocations Profit participation allocation sends from its own record, not on this record (steward survey, Finance 4).
 9. Whether the record shows a declared personal stake or a member standing aside (journey gap at stage 3; the conflict-of-interest rule's content is not in a catalog).

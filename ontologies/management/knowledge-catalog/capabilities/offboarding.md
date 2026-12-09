@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
 ---
 
 # Offboarding
@@ -58,7 +60,7 @@ Settled by recorded decisions:
 - A resignation starts in the member's own team, in Membership & hiring, and passes to Employment & separation for the employment side (Management domain map, Decisions from review).
 - Offboarding ends nobody's employment by decision. A team's removal of a member is not a departure from the company, and a termination reaches offboarding only once decided ([Only the Management Team ends employment](../invariants/only-management-ends-employment.md)).
 - Access is revoked in Business Support's Identity & access management; accounts and devices are administered in Workplace technology & support (Decisions from review, 4 December 2026).
-- Offboarding hands final pay to Payroll & benefits for every leaver, whatever the reason for leaving, and gives the leaver signal that triggers joiner-and-leaver setup, device recovery and access revocation. Termination execution does not hand over final pay: it only carries out a recorded termination, which then reaches offboarding (steward survey Human Resources 2).
+- Offboarding hands final pay to Payroll & benefits for every leaver, whatever the reason for leaving, and gives the leaver signal through joiner-and-leaver setup in Workplace technology & support, which sends the one signal to Identity & access management; there is no direct edge from offboarding to access revocation (conflict 1). Termination execution does not hand over final pay: it only carries out a recorded termination, which then reaches offboarding (steward survey Human Resources 2).
 - A retirement follows the resignation route. Every resignation, a C-suite member's included, starts in the member's own team in Membership & hiring and passes to Employment & separation; for the CEO and CTO founder roles, Governance also takes it to the board (steward survey Human Resources 2, as amended).
 - Exit feedback is not part of offboarding. It sits beside it, in [Exit feedback collection](exit-feedback-collection.md): voluntary, and asked before access is recovered (steward survey Human Resources 4).
 

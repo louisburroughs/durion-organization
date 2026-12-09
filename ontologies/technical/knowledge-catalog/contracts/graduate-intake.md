@@ -23,11 +23,13 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 17)
 ---
 
 # Graduate intake: capability contract
 
-Promises a graduate hire whose placement in the Technical Team was proposed and whom the team has admitted by consensus, and the Management Team that employs the person, that the graduate hire enters onboarding with an Onboarding guide assigned and an initial assessment scheduled; and that intake hires nobody, places nobody, assesses nobody and changes nothing about the person's employment. The grouping of inputs and outputs is *Proposed*.
+Promises a graduate hire whose placement in the Technical Team the role holder decided and whom the team has admitted by consensus, and the Management Team that employs the person, that the graduate hire enters onboarding with an Onboarding guide assigned and an initial assessment scheduled; and that intake hires nobody, places nobody, assesses nobody and changes nothing about the person's employment. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 

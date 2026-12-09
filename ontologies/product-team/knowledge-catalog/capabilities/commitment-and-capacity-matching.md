@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 9)
 ---
 
 # Commitment and capacity matching
@@ -83,7 +84,7 @@ Which member has committed to what, and which work is matched to which member, a
 1. **What the capability gives the operating budget.** Stage 2 of `pt:journey/operating-budget-setting` collects "people, purchasing and Business Support usage costs" and lists this capability, but the graph describes it as matching work to commitments, not as costing people. No source says whether the stage takes from it the people the planned work needs, a cost of those people, or nothing but a check of capacity; the stage's roles do not include the capability's accountable role; and no context-map row links Project management with Team budget & P&L. For the steward: it would change the stage.
 2. **What "capacity" is.** The label and the mode reason name capacity; no source says what a member's capacity is, how it is measured or where it is read from.
 3. **What follows for unmatched work**, and whether it passes to Trade-off reporting with no separate request.
-4. **Whether the member's acceptance is the approval the mode asks for**, or the Work coordinator also approves. A Work coordinator has no project manager authority (graph), so an approval that could override a member would contradict the role. The contract takes both, as a proposal.
+4. Settled (conflict 9, `OUTCOME.md`, 9 December 2026): **a match or cover arrangement stands on the member's agreement** (and the covering member's); a disagreement goes to the team. The Work coordinator's approval becomes optional recording. Finance 7 applies only where a match changes spending. Which role records a match stays open (question 9).
 5. **What an AI agent may read of a TMLU** to compare; TMLUs are confidential to the team.
 6. **How notice of a leave or a long absence reaches the team** for planning, and what it holds. Needs agreement from `mgmt-human-resources`.
 7. **Where a match is recorded, and for how long**; what happens to a match when the member's TMLU is revised or the member leaves the team.

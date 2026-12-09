@@ -16,6 +16,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 ---
 
 # Obligations register publication
@@ -59,7 +60,7 @@ Settled by the sources:
 - An obligation is put forward without its required controls: it is not published (graph description; [policy](../policies/obligations-published-once-for-every-domain.md), point 1).
 - Translation of an obligation into working standards starts only after the obligation is published (steward survey Risk & Compliance 12, 7 December 2026). In `mgmt:journey/obligation-adoption`, publication is to come before translation.
 - A version is not approved, or is declined at approval: nothing is published and the last published version stands (graph mode, candidate).
-- The register is the single source. Regulatory & compliance advisory watches the law and passes changes to Compliance, which updates the register and declares any mandatory change; Legal's obligation tracking only feeds the register, and Privacy & data protection reads it (steward survey, Business Support, Legal 14). Who declares a mandatory cross-team change is recorded differently in the policy on mandatory cross-team changes (Shared services management); that is left open.
+- The register is the single source. Regulatory & compliance advisory watches the law and passes changes to Compliance, which updates the register and declares any mandatory change; Legal's obligation tracking only feeds the register, and Privacy & data protection reads it (steward survey, Business Support, Legal 14). *Decided 9 December 2026 (conflicts outcome, conflict 13, B):* Compliance declares a mandatory change that comes from a legal obligation and fixes its date; Shared services management publishes it to the teams, tracks progress and takes requests for a later date (Risk & Compliance other 19). Compliance does not run delivery tracking. A change that comes from a standard or a vendor exit is not declared here.
 - People-practice training & materials reads the published register directly and asks Regulatory & compliance advisory only when it needs an explanation; its revision does not wait for one (steward survey, Business Support, People Enablement 3).
 
 Not settled; each is an open question:

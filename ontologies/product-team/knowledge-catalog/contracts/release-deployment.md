@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
 ---
 
 # Release deployment: capability contract
@@ -32,6 +33,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 | A release | The changes to go to production, built and verified in the pipeline | Product engineering (row "Product engineering \| DevOps \| releases"); Product engineer | no | always |
 | The release's approval | That the release is approved for deployment | Product engineer (Product Development 9); how a higher-risk release is agreed is open (open question 1) | no | always |
 | The mandatory change and its date | That the Management Team has declared a change every Product Team must make by a fixed date, here a switch to a replacement vendor | Shared services management (Management Team), through Project management (row "Project management \| Mandatory cross-team changes and their dates from the Management Team; progress back") | no | when the release carries a mandatory change |
+| The team's recorded consensus to switch | That the team has agreed by consensus to switch to the replacement vendor, and when (conflict 14; Architecture & Standards 15) | The team (its recorded consensus) | no | when the release carries a switch-over |
 | The pipeline tooling | The tooling the deployment runs on, including any tooling for a mandatory change | Technical Team (row "DevOps \| pipeline tooling, CI checks") | no | always |
 
 ## Outputs
@@ -47,6 +49,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 
 1. The release has been approved for deployment by the Product engineer (scenarios "An approved release is deployed to production by the pipeline", "A release that has not been approved is not deployed" and "Every change bound for production counts as done only once deployed here"; graph mode reason; Product Development 9). How a higher-risk release is agreed is open.
 2. For a switch-over to a replacement vendor: the Management Team has declared the mandatory change and its date (scenario "The team switches its own product to a replacement vendor's integration"; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, point 1).
+3. For a switch-over to a replacement vendor: the team has recorded its consensus to switch, in addition to the Product engineer's approval of precondition 1 (scenarios "A switch-over release without the team's recorded consensus is not deployed" and "The team's consensus to switch does not replace the Product engineer's approval"; conflict 14).
 
 ## Guarantees
 
@@ -57,6 +60,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 5. It does not roll a failed release back, track a mandatory change to its date or select a vendor (capability entry, Exceptions; no scenario).
 6. Every change bound for production, customer integrations and mandatory changes included, goes through this capability; it is handed back or reported as carried out only once deployed here, and afterwards DevOps runs it and SRE supports it like the rest of the product (scenarios "Every change bound for production counts as done only once deployed here" and "A change not yet deployed is not handed back or reported as carried out"; Product Development 9).
 7. For a contract change, the Documentation and permissions checks run in the team's own pipeline after the documentation is updated and before the release is deployed (scenario "For a contract change the documentation and permissions checks run before deployment"; Delivery Practices & Tooling 5). Whether a check's result blocks the release is not decided here: it blocks only under an approved standard or a check the team adopted (Product Ontology 10).
+8. A switch-over release is deployed only with both the team's recorded consensus to switch and the Product engineer's approval; the approval cannot override a consensus not to switch, and no Technical Team, Procurement or Standards approval is needed (scenarios "The Product engineer's approval does not override a consensus not to switch" and "No Technical Team, Procurement or Standards approval is needed for a product's switch-over release"; conflict 14).
 
 It promises nothing about how a higher-risk release is agreed, what delivery risk is reported, or what happens when the date will be missed (open questions 1, 2 and 4).
 
@@ -68,6 +72,7 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | --- | --- | --- | --- |
 | Deployment is asked for a release that has not been approved (precondition 1) | `pt.not-ready.release-not-approved-for-deployment` | Nothing is deployed (guarantee 2) | Have the release approved |
 | The release asked for does not exist | `pt.not-found.release-not-found` | Nothing is deployed | Check which release is meant |
+| A switch-over release is asked for and the team has not recorded its consensus to switch (precondition 3) | `pt.not-ready.switch-over-consensus-not-recorded` (new, proposed) | Nothing is deployed as a switch-over (guarantee 8) | Have the team reach and record its consensus |
 | A release is to carry a mandatory change and no change has been declared (precondition 2) | `pt.not-ready.mandatory-change-not-declared` | Nothing is deployed as a mandatory change | Wait for the Management Team's declaration, through Project management |
 | A cloud or technology provider the product runs on is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | The release is not recorded as running | Try again; a failing product is handled as a product incident |
 | It must be said how a higher-risk release is agreed | `pt.undecided.release-approval-not-defined` | Nothing is deployed on an assumed approval | Stop and raise the open question (open question 1) |

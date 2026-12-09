@@ -10,7 +10,9 @@
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -49,6 +51,18 @@ Feature: Signature routing
     When it asks for the contract to be checked against the delegated signature limit
     Then the check is made here, against the limit Governance set and the service catalog published
     And the Product Team keeps no second check of its own
+    And the Product Team keeps the request, the customer relationship and the hand-over of an above-limit contract to Governance
+
+  Scenario: Sales receives the signed result of a contract signed within the limit
+    Given a customer contract was signed within the limit by a Contract support role on Governance's list of signatories
+    When the signing is complete
+    Then Sales & customer contracts receives the signed result
+
+  Scenario: Supplier risk is checked only for being on record
+    Given a vendor contract whose type requires the supplier risk result Procurement records
+    When the contract is put forward for signature routing
+    Then the check confirms only that the supplier risk result is on record
+    And it does not judge the result
 
   Scenario: A sale's terminations and assignments go straight to Management Team signature
     Given a termination or an assignment prepared for a product's sale

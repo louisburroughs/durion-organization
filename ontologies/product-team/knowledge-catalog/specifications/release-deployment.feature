@@ -49,7 +49,36 @@ Feature: Release deployment
   # Journey tech:journey/shared-vendor-reselection, stage 6. Rules: mgmt policies/mandatory-cross-team-change-declared-in-shared-services-management (points 2 and 3); tech policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement (point 4).
   Scenario: The team switches its own product to a replacement vendor's integration
     Given the Management Team has declared a mandatory change to a replacement vendor for a shared component, with its date
-    And the team's release carrying the switch-over has been approved for deployment
+    And the team has recorded its consensus to switch
+    And the Product engineer has approved the release carrying the switch-over for deployment
     When the release is deployed
     Then the product runs on the replacement vendor's integration
     And the Technical Team has deployed nothing in the product
+
+  # OUTCOME.md, conflict 14.
+  Scenario: A switch-over release without the team's recorded consensus is not deployed
+    Given the Product engineer has approved a release carrying a switch-over to a replacement vendor
+    And the team has not recorded its consensus to switch
+    When its deployment is asked for
+    Then nothing is deployed
+    And production runs as before
+
+  # OUTCOME.md, conflict 14.
+  Scenario: The team's consensus to switch does not replace the Product engineer's approval
+    Given the team has recorded its consensus to switch
+    And the Product engineer has not approved the release carrying the switch-over
+    When its deployment is asked for
+    Then nothing is deployed
+
+  # OUTCOME.md, conflict 14.
+  Scenario: The Product engineer's approval does not override a consensus not to switch
+    Given the team has recorded its consensus not to switch yet
+    And the Product engineer has approved a release carrying the switch-over
+    When its deployment is asked for
+    Then nothing is deployed as a switch-over
+
+  # OUTCOME.md, conflict 14.
+  Scenario: No Technical Team, Procurement or Standards approval is needed for a product's switch-over release
+    Given the team has recorded its consensus to switch and the Product engineer has approved the release
+    When the release is deployed
+    Then no approval from the Technical Team, Procurement or Standards was needed

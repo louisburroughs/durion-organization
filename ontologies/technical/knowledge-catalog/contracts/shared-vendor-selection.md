@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
 ---
 
 # Shared vendor selection: capability contract
@@ -62,6 +63,7 @@ Promises Procurement, and every team whose product will depend on the vendor, th
 5. When a vendor must be replaced, the replacement is selected and handed over in the same way, and reselecting closes no contract: the earlier contract stays held in Procurement until it is closed there ("A replacement vendor is selected when the vendor of a shared component must be replaced"). Under Architecture & Standards 15 the new contract is signed before any product switches over, and the old one ends only when every product has switched or has an agreed fallback; each team approves its own release by consensus. None of that is done here.
 6. A Product Team's own outside service provider is never selected here ("A Product Team's own outside service provider is not selected here"; `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2).
 7. The selected vendor's service is made known for integration in Reusable frameworks & components (first scenario; context-map row "sourced or built components").
+8. The Technical Team's choice binds on technical fit. Procurement selects only among vendors the Technical Team has evaluated, holds the contract and signs; the supplier risk assessment and exit plan stay conditions of signing, and a vendor that fails them, or a different vendor Procurement wants, goes back to the Technical Team. Nothing is contracted that skips the vendor checks (decided 9 December 2026, conflict 22; "Procurement selects only among vendors the Technical Team has evaluated" and "A vendor that fails the vendor checks returns to the Technical Team"). The verb on Procurement's step is not decided.
 
 ## Error behaviour
 
@@ -106,7 +108,7 @@ No edge to Corporate vendor management (`mgmt:capability/corporate-vendor-manage
 
 1. What makes a vendor one every product depends on (entry, open question 1): precondition 1 and guarantee 6 rest on it.
 2. Whether the Sourcing analyst's decision is enough for a selection to stand (entry, open question 2).
-3. What follows when a selected vendor fails a later check or cannot be contracted, and how Procurement learns that a selection no longer stands (entry, open question 3).
+3. Decided (conflict 22): a vendor that fails a later check returns to the Technical Team (guarantee 8). Not decided: whether the earlier selection then falls automatically, and how Procurement learns that a selection no longer stands (entry, open question 3).
 4. Decided (steward survey, Architecture & Standards 13): the watch's finding triggers Build-or-buy evaluation, which approves a changed recommendation; that is what starts a reselection (entry, open question 4). The reused code's meaning in `errors.md` names the watch as its source contract and is to be widened.
 5. `pt:journey/outside-service-contracting`, stage 1, uses this capability, and nothing here promises a Product Team anything: no context-map row runs from Component sourcing to a Product Team for selections (entry, open question 5).
 6. The graph relates the capability to Contract support for the drafting of the vendor contract; no context-map row runs between the two, so nothing is handed to Contract support under this contract (entry, open question 6).

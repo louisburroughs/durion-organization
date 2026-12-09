@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/contract/above-limit-contract-signature
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Contract signature routing
@@ -25,7 +26,7 @@ Gets each customer contract signed under delegated authority when within limits,
 
 ## Where it sits
 
-Sales & customer contracts subdomain, Go-to-Market domain, Product Team: "contracts within delegated limits are signed under that authority, and the Management Team signs above them" (domain map). (A subdomain says where the responsibility lives; it does not act.) By decision, the delegated authority to sign a customer contract within the limit sits here: this capability checks the contract against the delegated limit, has it signed within the limit, and sends a contract above the limit to Governance; Business Support's Signature routing only checks the draft and returns it to the team (steward survey, Go-to-Market 1). The graph relates it to Consensus decisions & escalation, the "route for limits and above-limit signature requests to the Management Team", and to the Management Team's Strategy & Governance, which sets the delegated signature limits.
+Sales & customer contracts subdomain, Go-to-Market domain, Product Team: "contracts within delegated limits are signed under that authority, and the Management Team signs above them" (domain map). (A subdomain says where the responsibility lives; it does not act.) By decision (conflict 10, confirmed by The Board on 9 December 2026, which supersedes the part of steward survey Go-to-Market 1 that placed the limit check here), the one delegated-limit check is made in Business Support's Signature routing (`bss:capability/signature-routing`); this capability `requires` it, calls it and has no check of its own. Signature routing routes and never approves. Within the limit the contract is signed by a Contract support role named on Governance's list of delegated signatories; Sales & customer contracts receives the signed result. A contract above the limit is sent by this capability to Governance; nobody signs it in the team. The graph relates it to Consensus decisions & escalation, the "route for limits and above-limit signature requests to the Management Team", and to the Management Team's Strategy & Governance, which sets the delegated signature limits.
 
 ## Roles
 
@@ -33,7 +34,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Account executive (`pt:role/account-executive`).
 - Contributing: none recorded in the graph. In the journey *Getting an above-limit contract signed*, stage 2, the Team governance liaison (`pt:role/team-governance-liaison`) prepares the signature request with the Account executive.
-- Within the limit the contract is signed in Sales & customer contracts under the delegated authority (decided); which role holds that authority is a role question, parked in the Management domain map. Above the limits a person on Governance's list of who may bind the company signs (Management Team).
+- Within the limit the contract is signed by a Contract support role named on Governance's list of delegated signatories (decided, conflict 10); the Account executive receives the signed result. Above the limits a person on Governance's list of who may bind the company signs (Management Team).
 
 ## How it is done
 
@@ -52,10 +53,10 @@ The team knows the result: the contract is signed (under the delegated authority
 Settled by a recorded rule:
 
 - A contract above the delegated signature limit is never signed in the team; it goes to the Management Team, in Governance ([Management policy](../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md), points 1 and 2; domain map, reserved column).
-- A contract within the limit is not signed by the Management Team's above-limit signature; it is signed under the delegation ([Above-limit contract signature contract](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), error for a contract within the limit).
+- A contract within the limit is not signed by the Management Team's above-limit signature; it is signed by the Contract support signatory on Governance's list, and Sales receives the signed result ([Above-limit contract signature contract](../../../management/knowledge-catalog/contracts/above-limit-contract-signature.md), error for a contract within the limit).
 - The Management Team may return a contract unsigned with reasons; a returned contract binds nobody (same contract, guarantee 4).
 - Routing signs nothing. Only a person signs, and above the limit only a person on the list of who may bind the company ([signing authority rule](../../../management/knowledge-catalog/policies/signing-authority-kept-in-governance.md)).
-- The check against the delegated limit for a customer contract is made here, not in Business Support's Signature routing, which only checks the draft and returns it (steward survey, Go-to-Market 1).
+- The check against the delegated limit for a customer contract is the one check in Business Support's Signature routing; this capability calls it and makes no check of its own (conflict 10, replacing steward survey Go-to-Market 1 on this point).
 - No contract is signed while the customer's trade-screening result is pending; a blocked result binds, and the contract is not signed (steward survey, Go-to-Market 2).
 
 Not settled; each is an open question:

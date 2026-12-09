@@ -7,7 +7,8 @@
 #          section 3, External legal counsel and Compliance; Business Support Team and Compliance),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate description and mode),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14; People Enablement 3)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14; People Enablement 3),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: what happens when outside counsel cannot say whether an obligation binds;
 # obligations of US states and Canadian provinces (the places are not listed); when a published version
@@ -60,3 +61,10 @@ Feature: Obligations register publication
     Then Compliance updates the obligations register
     And no Business Support view of the obligations stands beside the register
     And Privacy & data protection and People-practice training & materials read the published version directly
+
+  Scenario: Compliance declares a legal change and Shared services management carries it to the teams
+    Given an obligation in the published obligations register has changed and requires a change from the teams
+    When Compliance declares the change as mandatory and fixes its date
+    Then Shared services management publishes the change to the teams
+    And Shared services management tracks progress and takes requests for a later date
+    And Compliance does not track delivery
