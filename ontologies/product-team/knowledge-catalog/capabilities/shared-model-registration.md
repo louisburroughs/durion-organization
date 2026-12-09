@@ -17,6 +17,9 @@ sources:
   - mgmt:rag/organizational-operating-model
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
 ---
 
 # Shared model registration
@@ -68,14 +71,15 @@ Settled by a recorded decision or by the sources:
 - **A registered model's domain or meanings are not compatible with the product.** It is not adopted: reuse is "where the underlying domain and its meaning are compatible" (guide 2, "Reuse across products", Established; operating model). The method for judging is the Technical Team's (`tech:capability/model-reuse-compatibility-assessment`).
 - **AI has prepared an offer or an adoption that the Domain modeler has not approved.** Nothing is offered or adopted (graph mode reason).
 - **A model is to be offered that is not consistent with the team's approved catalog.** It is not offered (the Catalog steward's contribution in the graph: "Consistency of registered models with the approved catalog").
+- **A model is to be offered before its meaning is approved.** It is not offered: contributions to the shared model registry wait for approved meaning (steward survey, Product Ontology 2, decided 7 December 2026). Reuse of others' models may come earlier.
+- **Another product is to reuse a model this team governs.** The governing team authorizes reuse inside Durion, with Business Support's Intellectual property support advising; reuse inside Durion is not an assignment of IP (Product Ontology 15; needs agreement from `bss-legal`).
+- **The team decides not to adopt a registered model.** The decision is recorded in the Shared semantic model registry only when the team chooses to share it, with its reason (steward survey, Knowledge Engineering 6, Technical Team, decided 7 December 2026).
 
 Not settled; each is an open question:
 
-- Whether contributing a model to another team needs an IP step (1).
 - How the governing team consults the teams that reuse its model before a change (2).
 - What makes a model registrable (3).
 - Whether the Technical Team's generalization of a model's terms changes the model (4).
-- Whether, in the build journey, the team may offer a model before its meaning is approved (5).
 
 ## Rules it depends on
 
@@ -114,11 +118,11 @@ Only the first journey has been taken through phases 5 to 8 for this capability.
 
 ## Open questions
 
-1. **IP.** Whether contributing a model to another team needs any IP step is not decided (gap on stage 3 of `pt:journey/shared-model-contribution`). Guidelines rule 15 allows sharing only "where authorized" without saying who authorizes between Durion teams.
+1. *Decided 7 December 2026 (Product Ontology 15):* the governing team authorizes reuse inside Durion, with Intellectual property support advising; the bundle is recorded as Durion IP by notice after the inventory. How the authorization is recorded is not stated.
 2. **Consulting reusers.** How the originating team consults teams that reuse its model before a change is not defined (gap on stage 5 of the same journey).
 3. **Registrability.** Registration criteria are not defined (gap on stage 3 of `tech:journey/shared-model-registration`); they are the Technical Team's to set.
 4. **Generalization.** Whether the Technical Team's generalization of a model's terms changes the model, given that the building team governs it, is not decided (gap on stage 2 of the same journey).
-5. **Offering before approval.** In the build journey, reuse is at stage 9 and approval of first meaning at stage 16. Offering a model needs it to be consistent with the approved catalog, so a team building its ontology could reuse at stage 9 but not offer until after stage 16. Whether that is intended is not recorded.
+5. *Decided 7 December 2026 (Product Ontology 2):* a team may reuse at stage 9 but offers a model only after its meaning is approved (stage 16).
 6. **The cross-domain contract.** The two-way row "shared model registry; originating team governs" has no cross-domain contract. Which side owns it (the Technical Team's registry, or the originating team's model) is not recorded; none is written here.
 7. **Versioning.** The versioning convention for registered models is not defined (gap on stage 2 of `tech:journey/shared-model-version-update`).
 8. **The roles are candidates.** Who holds "Domain modeler" is a role question, parked in the Management domain map's open questions.

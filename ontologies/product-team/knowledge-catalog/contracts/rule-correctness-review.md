@@ -20,6 +20,10 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
 ---
 
 # Rule correctness review: capability contract
@@ -33,7 +37,7 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 | The rule under review | An approved policy, invariant, state model or term of the product's catalog | Catalog stewardship & change control | no | always |
 | Why the rule is reviewed | A suspected error (from a rule review, incident, support question or customer dispute), a flag from coverage or freshness measures, a due review, or a defect that may lie in the catalog | Catalog steward. From Customer support or Product engineering no context-map row carries it (open question 4) | Open: a support question or an incident report may hold a customer's details, held in Customer support or SRE (open question 5) | always |
 | Practitioner evidence and real cases | Findings of practitioner research and RAG sources, each with its provenance, and cases where the rule applied | Knowledge acquisition & practitioner research (row "evidence"; Evidence handoff, `pt:capability/evidence-handoff`); Practitioner researcher | Open (open question 5) | always |
-| The method for checking that a rule is right | How to check that a rule is right in practice, not only consistent | Ontology quality & validation tooling, Technical Team (row "The method for checking that a rule is right"). Which Technical Team method applies at stage 2 of `pt:journey/catalog-error-correction` is Open (open question 1) | no | always |
+| The method for checking that a rule is right | How to check that a rule is right in practice, not only consistent | Ontology quality & validation tooling, Technical Team (row "The method for checking that a rule is right"): the rule correctness review method governs; the rule correction method is optional coaching (Product Ontology 12) | no | when the team uses it; a review without it is recorded as such (Product Ontology 12) |
 | Consistency checks | Whether the rule is consistent with the rest of the catalog | Ontology quality & validation tooling, Technical Team (row "ontology validation tooling"), run by the team | no | when available; never enough on its own (guarantee 3) |
 | The rule's fit with the domain model | How the rule sits in the agreed domain model | Domain modeler (graph contributing edge) | no | always |
 | The Catalog steward's judgement | Confirmed, found wrong, or to be remodeled | Catalog steward | Open: whether the role or the person judging is recorded is not decided (`pt:catalog/contract/catalog-version-history`, open question 4) | always, before an outcome stands |
@@ -45,14 +49,16 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 | The comparison of evidence with the rule | How the evidence and cases agree or disagree with the rule, prepared by AI | Catalog steward | Open (open question 5) |
 | The review outcome | That the rule is confirmed, found wrong, or to be remodeled | Catalog steward; recorded where is Open (open question 3) | no |
 | The rule found wrong, with the evidence | The finding that an approved entry is wrong and what shows it | Catalog stewardship & change control (Catalog error correction, `pt:capability/catalog-error-correction`); Product engineer at stage 3 of `pt:journey/defect-resolution` (no row, open question 4) | Open (open question 5) |
-| The rule to be remodeled, with the evidence | The finding that the rule cannot be put right without remodeling the domain | Domain modeling & context mapping (same domain); entry point Open (open question 6) | Open (open question 5) |
+| The rule to be remodeled, with the evidence | The finding that the rule cannot be put right without remodeling the domain | Product roadmap & improvement (`pt:subdomain/product-roadmap-improvement`), as a scope change that then reaches Domain modeling & context mapping (Product Ontology 13). Open: no context-map row carries it there | Open (open question 5) |
+
+Added 9 December 2026 (open register pt-006): an accepted catalog entry that cites evidence handed over from a withdrawn source is passed to this review (route from `pt:catalog/contract/evidence-handoff`, guarantee 8); the review changes no meaning, and any change goes through the normal approval and version route.
 
 ## Preconditions
 
 1. The rule is part of the approved catalog (graph description, "an approved rule"; entry, Exceptions; Background of the specification).
-2. A reason for the review is stated: a suspected error, a flag from coverage or freshness measures, a due review or a defect (`pt:journey/catalog-error-correction`, trigger and stage 1; `pt:journey/rule-correctness-review`, trigger; `pt:journey/defect-resolution`, stage 3). What selects a rule for a due review is Open (open question 2).
+2. A reason for the review is stated: a suspected error, a flag from coverage or freshness measures, a due review or a defect (`pt:journey/catalog-error-correction`, trigger and stage 1; `pt:journey/rule-correctness-review`, trigger; `pt:journey/defect-resolution`, stage 3). A rule is selected for a due review by the criteria of the Technical Team's rule correctness review method (Product Ontology 12).
 3. Practitioner evidence and real cases are held to review the rule against, each with its provenance (Background; graph description; `pt:catalog/contract/evidence-handoff`, guarantee 1).
-4. The Technical Team's method for checking that a rule is right is available (Background; Product Team domain map, Decisions from review; context-map row "The method for checking that a rule is right").
+4. The review is done with the Technical Team's rule correctness review method, or the team records that it reviewed without it (scenario "A review without the Technical method is recorded as such"; Product Ontology 12).
 
 ## Guarantees
 
@@ -62,6 +68,8 @@ Promises the team, and Catalog error correction in the same subdomain, that an a
 4. The review corrects, approves and removes nothing in the approved catalog or the domain model; a confirmed rule leaves the catalog unchanged (scenarios "A rule found right in practice is confirmed", "A rule found wrong in practice is passed to Catalog error correction" and "A rule that cannot be put right without remodeling is passed to remodeling"; `pt:catalog/contract/catalog-error-correction`, precondition 2).
 5. A rule found wrong or to be remodeled is passed on with the evidence that shows it (scenarios "A rule found wrong in practice is passed to Catalog error correction" and "A rule that cannot be put right without remodeling is passed to remodeling").
 6. The evidence and the comparison are not treated as a rule of the product (scenario "AI compares the evidence and the Catalog steward judges"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`, points 1 to 3).
+7. A review done without the Technical Team's method is not held back; that it was done without the method is recorded with its outcome (scenario "A review without the Technical method is recorded as such"; Product Ontology 12).
+8. A rule to be remodeled goes in as a scope change through Product roadmap & improvement (scenario "A rule that cannot be put right without remodeling is passed to remodeling"; Product Ontology 13).
 
 ## Error behaviour
 
@@ -71,11 +79,9 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | --- | --- | --- | --- |
 | A review is asked for something that is not part of the approved catalog | `pt.not-permitted.correctness-review-only-of-approved-rules` (new) | Nothing is reviewed (precondition 1) | Take a draft or proposal to Meaning approval |
 | A review is asked with no reason stated | `pt.not-ready.rule-review-reason-not-stated` (new) | Nothing is reviewed (precondition 2) | State the suspected error, flag, due review or defect |
-| A rule is to be selected for a due review and no rule says what selects it | `pt.undecided.rule-review-selection-not-defined` (new) | Open: no rule is selected on an assumed criterion | Stop and raise the open question (open question 2) |
 | A suspected error from Customer support is to reach the review | `pt.undecided.support-patterns-to-catalog-handover-not-agreed` (existing) | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 4) |
 | No practitioner evidence or real cases are held to review the rule against | `pt.not-ready.rule-review-evidence-not-held` (new) | No outcome is judged (precondition 3) | Have evidence gathered (Practitioner interviews and observation, Evidence handoff) |
-| The Technical Team's method is not available | `pt.provider-unavailable.rule-correctness-method-unavailable` (new) | No outcome is judged (precondition 4) | Ask Ontology quality & validation tooling for the method |
-| Which Technical Team method applies is needed and not decided | `pt.undecided.rule-correctness-method-for-correction-not-defined` (new) | Open | Stop and raise the open question (open question 1) |
+| The Technical Team's method is not available | `pt.provider-unavailable.rule-correctness-method-unavailable` (new) | The review may go on without it, recorded as such (guarantee 7) | Ask Ontology quality & validation tooling for the method, or review without it and record that |
 | A rule is to be confirmed on consistency checks alone | `pt.not-permitted.consistency-is-not-correctness` (new) | The rule is not confirmed (guarantee 3) | Weigh the practitioner evidence and real cases |
 | An outcome is to stand or be passed on and the Catalog steward has not judged it | `pt.not-ready.rule-review-outcome-not-judged` (new) | No outcome stands and nothing is passed on (guarantee 2) | Take the comparison to the Catalog steward |
 | The review is asked to correct, approve or remove an entry, or to change the domain model | `pt.not-permitted.rule-review-changes-no-meaning` (new) | Nothing is changed (guarantee 4) | Take it to Catalog error correction, Meaning approval or Domain modeling & context mapping |
@@ -98,7 +104,8 @@ Edges to capabilities of `pt:journey/catalog-error-correction` only. Proposed; n
 | --- | --- | --- | --- |
 | `pt:capability/support-issue-pattern-capture` | precedes | `pt:capability/rule-correctness-review` | Stage 1 before stage 2; order only. No context-map row carries the suspected error (open question 4) |
 | `pt:capability/incident-intake-and-reporting` | precedes | `pt:capability/rule-correctness-review` | Stage 1 before stage 2; order only, as above |
-| `pt:capability/rule-correctness-review` | parallel_with | `tech:capability/ontology-rule-correction-method` | Both at stage 2, "Confirmation against evidence"; which method applies is open (open question 1) |
+| `pt:capability/rule-correctness-review` | parallel_with | `tech:capability/ontology-rule-correction-method` | Withdrawn 9 December 2026 (open register pt-007): the optional correction method moves to stage 5, "Correction of the entry"; stage 2 keeps the required review capability only. The correction method stays optional coaching (Product Ontology 12) |
+| `pt:capability/rule-correctness-review` | relates_to | `tech:capability/rule-correctness-review-method` | The method that governs the review (Product Ontology 12). Proposed; graph not yet changed |
 | `pt:capability/rule-correctness-review` | precedes | `pt:capability/catalog-version-history` | Stage 2 before stage 3: when the error was in force is established once it is confirmed |
 | `pt:capability/rule-correctness-review` | triggers | `pt:capability/catalog-error-correction` | A rule found wrong is passed to error correction (`pt:journey/rule-correctness-review`, outcome; guarantee 5). Not `requires`: in `pt:journey/ai-agent-misbehaviour` the finding comes from finding the cause, not from this review |
 
@@ -107,15 +114,15 @@ Edges to capabilities of `pt:journey/catalog-error-correction` only. Proposed; n
 - Capability entry: [`../capabilities/rule-correctness-review.md`](../capabilities/rule-correctness-review.md)
 - Specification: [`../specifications/rule-correctness-review.feature`](../specifications/rule-correctness-review.feature)
 - Rules: [`evidence-becomes-knowledge-only-through-the-catalog`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md), [`domain-agents-propose-stewards-decide`](../policies/domain-agents-propose-stewards-decide.md)
-- Decisions: Product Team domain map, Decisions from review, "Where does the method for checking that an ontology rule is right, not only consistent, come from?"
+- Decisions: Product Team domain map, Decisions from review, "Where does the method for checking that an ontology rule is right, not only consistent, come from?"; steward survey, Product Ontology 12 and 13 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling`](../../../technical/knowledge-catalog/contracts/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling.md) (consistency checks). The row "The method for checking that a rule is right" has no cross-domain contract yet; the Technical Team owns what it exposes. No event is emitted here.
 
 ## Open questions
 
-1. Which Technical Team method applies at stage 2 of `pt:journey/catalog-error-correction`: the rule correctness review method (Ontology quality & validation tooling, as the domain-map decision says) or the ontology rule correction method (Ontology engineering methods, as the journey has it), or both.
-2. What selects a rule for a due review (gap on stage 1 of `pt:journey/rule-correctness-review`).
+1. *Decided* (Product Ontology 12): the rule correctness review method governs; the rule correction method is optional coaching.
+2. *Decided* (Product Ontology 12): the method's criteria select rules for a due review.
 3. Where a review outcome is recorded, especially a confirmation, which changes no meaning; Catalog version history records only approved meaning.
 4. No context-map row carries a suspected error from Customer support, or a defect from Product engineering, into Catalog stewardship & change control, or the outcome back to Product engineering.
 5. Whether the evidence (a customer's question, an incident's details, a practitioner's account) may hold personal data, and where it is kept. No privacy requirement is published for it and no law is stated (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).
-6. How a rule passed to remodeling enters *Remodeling the domain for a change of scope*, which starts from a scope change in Product roadmap & improvement.
+6. *Decided* (Product Ontology 13): as a scope change through Product roadmap & improvement (guarantee 8); no context-map row carries it there yet.
 7. Whether the Catalog steward judges alone, or the Domain modeler or the team shares the judgement.

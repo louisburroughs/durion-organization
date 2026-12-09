@@ -3,8 +3,11 @@
 # Written from pt:catalog/contract/subscription-order-handling, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: nothing is activated without card on file or prepayment; order
-# handling sets no price, agrees no term and decides no credit or refund.
+# Kept visible: an order is taken on a signed contract, then activated once a
+# payment method is usable and the screening result is clear; a failed
+# activation leaves the order taken and not active. Order handling sets no
+# price, agrees no term and decides no credit or refund. Steward-survey
+# decisions Go-to-Market 2, 3, 4, 5, 14 and 15 are carried here.
 
 id: "pt:tools/operations/subscription-order-handling"
 status: draft
@@ -18,48 +21,36 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: the standard billing service."
+realization_note: "Durion's own work on a bought billing service (steward survey, Go-to-Market 4): the standard billing service."
 
 operations:
   - id: "pt:operation/subscription-order-handling/record-subscription-order"
-    purpose: "Take an agreed order and activate the subscription on the plan and price agreed."
+    purpose: "Take an order on a signed contract with a confirmed register entry, or on a self-service sign-up, as taken and not active."
     kind: command
     when_to_use: >-
-      Use it when an order has been agreed, the plan and price are set up in the billing service and the subscription is set up for card on file or prepayment.
+      Use it when a customer contract is signed and confirmed in the register, or a customer signs up by self-service on a published plan.
+      Payment terms are set after the order is taken.
     when_not_to_use: >-
-      Never use it to agree a price or a term, or for a customer with no card on file and no prepayment.
+      Never use it to agree a price or a term. It activates nothing and bills nothing.
       It does not enter the contract in the register.
     inputs:
-      - fact: "The agreed order"
+      - fact: "The signed contract in the register"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
         required: always
         note: "For self-service the order comes from the customer; how acceptance of standard terms is captured is open."
-      - fact: "The plans and prices as set up in the billing service"
-        from: "pt:subdomain/pricing-subscriptions"
-        personal_data: false
-        required: always
-      - fact: "The subscription's payment terms"
-        from: "pt:subdomain/pricing-subscriptions"
-        personal_data: false
-        required: always
     outputs:
-      - fact: "The active subscription, or the subscription as changed or ended"
+      - fact: "The taken order"
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: true
-      - fact: "Billing data"
-        to: "mgmt:subdomain/revenue-collection-billing-operations"
-        personal_data: true
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 3, 5, 6]
+    preconditions: [1]
+    guarantees: [3, 7]
     errors:
       - "pt.not-ready.no-agreed-order"
-      - "pt.not-ready.plan-not-configured-in-billing"
-      - "pt.not-ready.payment-method-not-given"
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.register-entry-not-confirmed"
       - "pt.not-permitted.order-handling-sets-no-terms-or-prices"
       - "pt.undecided.self-service-terms-in-register"
-      - "pt.undecided.terms-before-screening-result"
-      - "pt.provider-unavailable.billing-service-not-reachable"
     permission: "pt:permission/subscription-order-handling/record-subscription-order"
     callers:
       roles:
@@ -69,22 +60,77 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The agreed order for a self-service customer, and activation before a screening result, are open (contract open questions 2 and 5)."
+    open_note: "The agreed order for a self-service customer is open (contract open question 2). Settled: an order is taken on a signed contract in the register (steward survey, Go-to-Market 3)."
 
-  - id: "pt:operation/subscription-order-handling/record-subscription-change"
-    purpose: "Carry out an upgrade, a downgrade, a cancellation, a renewal or an expansion as the plan's rules say."
+  - id: "pt:operation/subscription-order-handling/record-subscription-activation"
+    purpose: "Activate a taken order and put the subscription in place in the billing service, or record that activation failed and tell Customer success & accounts."
     kind: command
     when_to_use: >-
-      Use it when a change to an active subscription is asked for and the plan's rules cover it.
+      Use it when an order has been taken, its payment terms are set with a usable method, the plan and price are configured in the billing service and the trade-screening result is clear.
+      A self-service order and its first fee by card or prepayment run with no person from Durion present.
+    when_not_to_use: >-
+      Never use it while the screening result is pending or blocked, or with no usable card on file or prepayment.
+      A failed activation does not undo the order or the win: the order stays taken and not active.
+    inputs:
+      - fact: "The taken order"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+        required: always
+      - fact: "The plans and prices as configured in the billing service"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+        required: always
+      - fact: "The subscription's payment terms"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+      - fact: "The customer's trade-screening result"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The active subscription, or the subscription as changed or ended"
+        to: "pt:subdomain/pricing-subscriptions"
+        personal_data: true
+      - fact: "That activation failed"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+      - fact: "Billing data"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [2, 3, 4, 6]
+    guarantees: [1, 5, 6, 8, 9, 10]
+    errors:
+      - "pt.not-ready.plan-not-configured-in-billing"
+      - "pt.not-ready.payment-method-not-given"
+      - "pt.not-ready.screening-not-cleared"
+      - "pt.declined.prospect-blocked-by-screening"
+      - "pt.provider-unavailable.billing-service-not-reachable"
+    permission: "pt:permission/subscription-order-handling/record-subscription-activation"
+    callers:
+      roles:
+        - "pt:role/pricing-steward"
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: "Settled: this capability activates and puts the subscription in place; Billing integration operation only keeps the integration running; a failed activation leaves the order taken (steward survey, Go-to-Market 3). Activation waits for a clear screening result (Go-to-Market 2); a self-service first fee runs unattended (Go-to-Market 4)."
+
+  - id: "pt:operation/subscription-order-handling/record-subscription-change"
+    purpose: "Carry out an upgrade, a downgrade, a cancellation, a renewal, an agreed expansion or a move at renewal as the plan's rules say."
+    kind: command
+    when_to_use: >-
+      Use it when a change to an active subscription is asked for and the plan's rules cover it: a self-service upgrade within the plan's rules comes straight here;
+      a negotiated expansion comes once signed and its setup agreed; a move to a changed price or plan comes at renewal from Customer success & accounts.
     when_not_to_use: >-
       Never use it to decide a service credit or refund: Customer success & accounts decides those.
-      Do not use it to move existing subscribers on a price or plan change; no rule covers that.
+      Never use it to move an existing customer to a changed price or plan before its renewal.
     inputs:
       - fact: "A change asked for"
         from: "pt:subdomain/customer-success-accounts"
         personal_data: true
         required: always
-        note: "Also from the customer directly. Open: no context-map row carries it from Customer success & accounts."
+        note: "Also from the customer directly (a self-service upgrade) and, for a negotiated expansion, from Sales & customer contracts. Open: no context-map row carries it from Customer success & accounts."
     outputs:
       - fact: "The active subscription, or the subscription as changed or ended"
         to: "pt:subdomain/pricing-subscriptions"
@@ -92,14 +138,15 @@ operations:
       - fact: "Billing data"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: true
-    preconditions: [2, 4, 5]
-    guarantees: [2, 3, 5]
+    preconditions: [2, 4, 5, 7]
+    guarantees: [2, 3, 5, 11, 12]
     errors:
       - "pt.not-found.subscription-not-found"
       - "pt.not-ready.plan-not-configured-in-billing"
       - "pt.not-permitted.order-handling-sets-no-terms-or-prices"
       - "pt.undecided.subscription-change-outside-plan-rules"
-      - "pt.undecided.subscriber-notice-and-migration"
+      - "pt.not-ready.expansion-setup-not-agreed"
+      - "pt.not-ready.change-before-renewal"
       - "pt.undecided.subscription-change-handover-not-agreed"
       - "pt.provider-unavailable.billing-service-not-reachable"
     permission: "pt:permission/subscription-order-handling/record-subscription-change"
@@ -110,7 +157,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Notice to and migration of existing subscribers, and changes arriving from Customer success & accounts, are open (contract open questions 1 and 3)."
+    open_note: "Settled: existing customers move at renewal (steward survey, Go-to-Market 14); self-service upgrades come straight here and negotiated expansions only once setup is agreed (Go-to-Market 15). Still open: changes arriving from Customer success & accounts have no context-map row (contract open question 3)."
 
   - id: "pt:operation/subscription-order-handling/record-subscription-end"
     purpose: "End a customer's subscription when the customer is off-boarded or the product is retired."
@@ -152,7 +199,7 @@ operations:
     open_note: "How an off-boarding or a retirement reaches Pricing & subscriptions is open (contract open question 3)."
 
   - id: "pt:operation/subscription-order-handling/read-subscription"
-    purpose: "Read a customer's subscription: its plan, its price and whether it is active, changed or ended."
+    purpose: "Read a customer's subscription: its plan, its price and whether it is taken, active, changed or ended."
     kind: query
     when_to_use: >-
       Use it to see what a customer is subscribed to, before a change, a renewal, a handover or an off-boarding.
@@ -191,9 +238,9 @@ events:
     personal_data: true
     cross_domain_contract: "pt:catalog/contract/pricing-subscriptions-to-revenue-collection-billing-operations-billing-data"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
-    operation: "pt:operation/subscription-order-handling/record-subscription-order"
+    operation: "pt:operation/subscription-order-handling/record-subscription-activation"
 
 open_questions:
-  - "No operation tells existing subscribers of a price or plan change or moves them between plans: no capability covers it (journey gap)."
-  - "Billing data is emitted on a change and an ending as well as on activation; one event is defined and tied to the order operation."
+  - "Billing data is emitted on a change and an ending as well as on activation; one event is defined and tied to the activation operation."
+  - "That activation failed goes to Customer success & accounts in another domain of the team; no context-map row carries it, so no event is defined."
   - "The personal-data flags assume a customer can be a person; not reviewed by Data Management & Security."

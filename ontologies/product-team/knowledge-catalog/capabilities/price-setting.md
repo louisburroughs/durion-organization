@@ -14,6 +14,13 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/contract/pricing-advice
   - bss:catalog/contract/delegated-limits-publication
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
 ---
 
 # Price setting
@@ -22,7 +29,7 @@ Sets and revises the product's prices within the Management Team's pricing limit
 
 ## Where it sits
 
-Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Advice on pricing comes from Pricing, budgeting & expense advisory (Business Support Team), "with the decision left to the team"; the team pricing limit is set in Governance (Management Team) and published in the service catalog by Service catalog & service levels (Business Support Team); Customer success & accounts decides service credits and refunds under the same limit (graph).
+Pricing & subscriptions subdomain, Go-to-Market domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Advice on pricing comes from Pricing, budgeting & expense advisory (Business Support Team), "with the decision left to the team"; the team pricing limit is set in Governance (Management Team) and published in the service catalog by Service catalog & service levels (Business Support Team); Customer success & accounts decides service credits and refunds under the same limit (graph). Financial Advisory's explanations and analyses reach the team as one message, "team P&L explained", landing in Team budget & P&L; Pricing & subscriptions reads it there (steward survey, Financial Advisory 3).
 
 ## Roles
 
@@ -34,29 +41,32 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: prices drive the team's profit and are agreed by consensus; AI analyses options and checks them against the pricing limits.
+Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: prices drive the team's profit and are agreed by consensus; AI analyses options and checks them against the pricing limits. By decision every new price and every price change is agreed by the team's consensus (steward survey, Go-to-Market 6), and the check against the team pricing limit is this capability's own step, at stage 4 of the journey (Go-to-Market 7).
 
 ## Starts when
 
-A new product, a market or cost change, analysis findings or a launch calls for new or revised prices (trigger of *Introducing or changing prices and plans*), or the team pricing limit is set or changed (*Responding to a change in the team pricing limit*, stage 2).
+A new product, a market or cost change, analysis findings or a launch calls for new or revised prices (trigger of *Introducing or changing prices and plans*), or the team pricing limit is set or changed (*Responding to a change in the team pricing limit*, stage 2), including when Governance first publishes a value and prices that stood without one are re-checked (Go-to-Market 7).
 
 ## Ends when
 
-The team has agreed the prices and they stand as the product's prices, within the team pricing limit; or the proposal is dropped. Agreed prices are then set up in billing ([Billing service configuration](billing-service-configuration.md)) and feed [Revenue expectation forecasting](revenue-expectation-forecasting.md).
+The team has agreed the prices by consensus and they stand as the product's prices, within the team pricing limit or, while the limit has no value, marked for re-check; or a price outside the limit has gone to Governance as a request; or the proposal is dropped. Agreed prices are then handed over for configuration in the billing service ([Billing service configuration](billing-service-configuration.md); Revenue collection & billing operations configures them, Go-to-Market 5) and feed [Revenue expectation forecasting](revenue-expectation-forecasting.md).
 
 ## Exceptions
 
-Settled by a recorded rule ([policy](../policies/prices-and-plans-within-the-team-pricing-limit.md)):
+Settled by a recorded rule ([policy](../policies/prices-and-plans-within-the-team-pricing-limit.md)) or decision:
 
-- A price outside the team pricing limit is not set by the team.
+- A price outside the team pricing limit is not set by the team; the team may send it to Governance as a request (steward survey, Go-to-Market 7).
+- While the limit has no value, prices stand and are re-checked once Governance publishes one (Go-to-Market 7).
+- Every new price and every price change is agreed by the team's consensus; the Pricing steward sets none alone (Go-to-Market 6).
+- The team agrees each plan's prices and the discount range a role may grant on them by consensus; a discount inside the range is granted in Customer terms negotiation, anything outside needs consensus (steward survey, Legal 10).
+- A revised price does not change existing customers' terms before renewal; Customer success & accounts tells them and moves them at renewal (Go-to-Market 14).
 - Business Support's pricing advice is advice; the team decides.
 - The team does not set, change or waive the limit.
+- Governance's answer to a price request approves that one price (or credit or refund) as a recorded exception and does not change the team pricing limit; a change of the limit is a separate reserved act (`mgmt:capability/delegated-limit-setting`), published through `bss:capability/delegated-limits-publication`, after which prices are re-checked (open register pt-022).
 
 Not settled; each is an open question:
 
-- What follows when the team's preferred price falls outside the limit (journey gap, stage 4).
-- The limit has no value, and what it measures is not defined.
-- A revised price for existing subscribers (journey gap, stage 7).
+- What the limit measures is not defined.
 - The team cannot reach consensus on a price: the general route applies ([Consensus decision-making](consensus-decision-making.md)); nothing specific to prices is recorded.
 
 ## Rules it depends on
@@ -68,7 +78,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `pt:journey/price-and-plan-change` (*Introducing or changing prices and plans*), stage 3, "Setting of prices with pricing advice".
+- `pt:journey/price-and-plan-change` (*Introducing or changing prices and plans*), stage 3, "Setting of prices with pricing advice", and, by decision, stage 4, "Check against the team pricing limit" (steward survey, Go-to-Market 7; the graph does not yet show stage 4).
 - Product Team journey map: *Responding to a change in the team pricing limit*, stage 2, "Review of current prices and plans against it".
 - Business Support journey map: the pricing advice journey (stage 5, "Decision on prices by the team") and the limit change journey (stage 4, "Adjustment of prices or budgets by the teams").
 - Management journey map: the plan and price journey of Revenue collection & billing operations, stage 1, "Design of the plan and price".
@@ -83,9 +93,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The team pricing limit has no value and nothing says what it measures (Product Team domain map, open question 1). Until it does, no check against it can give a result.
-2. What happens when the preferred price falls outside the limit: no request route to Governance is described (journey gap; `bss.undecided.price-outside-pricing-limit`).
-3. Whether every price is agreed by the team's consensus, or the Pricing steward may set some alone. The graph's mode reason and the journey say prices are agreed by the team; no domain-map line or decision says which.
+1. The team pricing limit has no value and nothing says what it measures (Product Team domain map, open question 1). By decision, until it has a value prices stand and are re-checked once one is published (steward survey, Go-to-Market 7).
+2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request; the answer approves that one price as a recorded exception and leaves the limit unchanged. Still open: no context-map row carries the request from Pricing & subscriptions to Governance.
+3. Settled (steward survey, Go-to-Market 6): every new price and every price change is agreed by the team's consensus.
 4. No context-map row lands pricing advice or the published limit in Pricing & subscriptions: the advice row lands in Team budget & P&L, the service catalog row in Purchasing & outside services, and the Management row on limits in Consensus decisions & escalation.
-5. How a revised price applies to existing subscribers (journey gap, stage 7), and what law governs price changes and how prices are shown to customers (US federal and the customers' states, which are not listed; then Canada). Not in the RAG; no rule is stated.
+5. Settled (steward survey, Go-to-Market 14): existing customers keep their terms until renewal. What law governs price changes and how prices are shown to customers (US federal and the customers' states, which are not listed; then Canada) is not in the RAG; no rule is stated.
 6. Whether a price needs anything from the Management Team on sales tax (the journey "leads to" sales tax oversight on new plans).

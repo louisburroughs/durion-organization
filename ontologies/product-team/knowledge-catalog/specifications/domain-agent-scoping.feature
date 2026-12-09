@@ -4,11 +4,13 @@
 # capability: pt:capability/domain-agent-scoping
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, contributing roles);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product,
-#          stage 21); guidelines/product-ontology/07-domain-agents.md and 08-how-to-build.md, step 9 (Proposed)
+#          stage 21); guidelines/product-ontology/07-domain-agents.md and 08-how-to-build.md, step 9 (Proposed);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
 # rules: pt:catalog/policy/domain-agents-propose-stewards-decide
-# Not covered, because undecided: whether the approved AI agent standards apply to these agents; whether an agent
-# may conduct practitioner interviews; who the steward is per domain. See Open questions in
-# capabilities/domain-agent-scoping.md.
+# Decided 7 December 2026 (Product Ontology 9): the approved AI agent standards cover the product's production agent;
+# the agents that draft the ontology follow guide 7.
+# Not covered, because undecided: whether an agent may conduct practitioner interviews; who the steward is per
+# domain. See Open questions in capabilities/domain-agent-scoping.md.
 Feature: Domain agent scoping
 
   Scenario: Each domain of the domain map has one domain agent scoped to its subdomains
@@ -40,3 +42,9 @@ Feature: Domain agent scoping
     When the domain map changes that domain's subdomains
     Then the agent's scope is drafted again from the new domain map
     And the new scope stands only once the Domain modeler approves it
+
+  Scenario: Drafting agents are scoped to guide 7, not to the production agent standards
+    Given an agent's contract is drafted for an agent that drafts the ontology
+    When the rules it must follow are stated
+    Then the contract follows guide 7 of the product ontology guidelines
+    And the approved AI agent standards are not applied to it, as they cover the product's production agent

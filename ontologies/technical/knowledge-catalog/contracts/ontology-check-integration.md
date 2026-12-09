@@ -18,6 +18,10 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Ontology check integration: capability contract
@@ -37,7 +41,7 @@ Promises Ontology quality & validation tooling that a release of its pipeline on
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | Packaged pipeline steps, awaiting approval | The released checks (or automation) packaged to run as steps in a pipeline, each step tied to the check it runs | Pipeline tooling engineer | no |
-| Approved pipeline steps | The packaged pipeline steps, once approved, held in CI/CD practices & pipeline tooling ready to be offered to Product Teams | CI/CD practices & pipeline tooling; to Product Teams: open, which row carries them (open question 1) | no |
+| Approved pipeline steps | The packaged pipeline steps, once approved, held in CI/CD practices & pipeline tooling ready to be offered to Product Teams | CI/CD practices & pipeline tooling; to the Product Teams' DevOps on the row "pipeline tooling, CI checks" (decision, Knowledge Engineering 3; [cross-domain contract](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md)) | no |
 | That the packaging was declined | That the packaged steps stand for nothing | Pipeline tooling engineer | no |
 
 ## Preconditions
@@ -55,7 +59,11 @@ Promises Ontology quality & validation tooling that a release of its pipeline on
 4. The Technical Team runs no team's pipeline and nothing in production; whatever it runs while packaging runs only in its own tools-development sandboxes (scenario "The Technical Team offers the steps and runs none of them"; Technical domain map, scope decisions; `tech:catalog/policy/tools-development-sandboxes-are-non-production`).
 5. No Product Team is required to adopt the steps; they change nothing in a team's ontology; the Technical Team approves or blocks nothing in a team's release (same scenario; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`; Technical context map, Domain coupling, open host service).
 
-Not promised, because nothing recorded supports it: the row by which the steps reach a Product Team (open question 1); that a failed step stops a team's pipeline or release (open question 2); that teams running a faulty version are warned (open question 5).
+6. Approved steps are offered to the Product Teams' DevOps on the row "pipeline tooling, CI checks"; the ontology quality tools themselves reach Catalog stewardship & change control on "ontology validation tooling" (decision, Knowledge Engineering 3).
+7. A failed step is a finding the Product Team weighs; whether it blocks the team's pipeline is set by the team, and an adopted step is enforced by the team's own pipeline as one of Delivery pipeline operation's checks. No step is packaged with a blocking effect set by the Technical Team, and a failure is a non-conformance only where an approved standard requires the check (decisions, Knowledge Engineering 2; Product Development 8).
+8. Approved steps are released like any pipeline tooling: directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder; a release without a Semantic Versioning number is not available (decision, Delivery Practices & Tooling 4; open register, tech-033).
+
+Not promised, because nothing recorded supports it: how teams running a faulty version are given a corrected one (open question 5). The supplying subdomain warns adopters using the one register (decision, Experimentation & Innovation 4).
 
 ## Error behaviour
 
@@ -70,9 +78,7 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | The Pipeline tooling engineer declines the packaged steps | `tech.declined.pipeline-steps-not-accepted` | They stand for nothing; approved steps already held are unchanged (guarantee 1) | Changes the packaging and puts it again |
 | Packaging is asked to change what a check tests | `tech.declined.packaging-changes-no-check` | The step tests what its check tests (guarantee 3) | Asks Ontology quality & validation tooling for a new release |
 | Approved steps are asked for and none exist | `tech.not-found.pipeline-steps-not-found` | Nothing is returned in their place | Waits for, or asks for, a packaging |
-| The Technical Team is asked to run a team's pipeline or the steps for a team, change a team's ontology, approve or block a release, or require a team to adopt the steps | `tech.declined.outside-pipeline-ontology-checks` (existing) | Nothing of it is done (guarantees 4 and 5) | The team runs its own pipeline and decides its own release; only an approved standard binds a team |
-| Approved steps are to reach a Product Team and the row is not recorded | `tech.undecided.pipeline-ontology-checks-route-to-teams` (existing) | Nothing crosses on an assumed route; the steps stay held in CI/CD practices & pipeline tooling | Stops and raises the open question (open question 1) |
-| A step is to be packaged so that a failed check stops, or does not stop, a team's pipeline or release | `tech.undecided.ontology-check-failure-effect-not-defined` (existing) | No step is packaged to stop a pipeline; the findings stand as findings | Stops and raises the open question (open question 2) |
+| The Technical Team is asked to run a team's pipeline or the steps for a team, change a team's ontology, approve or block a release, set whether a failed step blocks a team's pipeline, or require a team to adopt the steps | `tech.declined.outside-pipeline-ontology-checks` (existing) | Nothing of it is done (guarantees 4, 5 and 7) | The team runs its own pipeline, sets whether a failed step blocks it and decides its own release; only an approved standard binds a team |
 
 ## Rules enforced
 
@@ -87,7 +93,7 @@ Edges to other capabilities of `tech:journey/ontology-quality-tool-release` only
 | --- | --- | --- | --- |
 | `tech:capability/ontology-check-integration` | requires | `tech:capability/pipeline-ontology-checks` | Precondition 1 holds only because Pipeline ontology checks made a release available (its guarantee 2; cross-domain contract, Exposed) |
 | `tech:capability/cross-context-validation` | precedes | `tech:capability/ontology-check-integration` | Journey order (stage 3, then stage 4). Not `requires`: validation is a precondition of the release, not of the packaging |
-| `tech:capability/ontology-check-integration` | precedes | `pt:capability/delivery-pipeline-operation` | Journey order (stage 4, then stage 5). Not `requires`: a team adopts the steps by its own choice, and the route to it is open (open question 1) |
+| `tech:capability/ontology-check-integration` | precedes | `pt:capability/delivery-pipeline-operation` | Journey order (stage 4, then stage 5). Not `requires`: a team adopts the steps by its own choice; they reach it on "pipeline tooling, CI checks" (guarantee 6) |
 
 ## Links
 
@@ -95,13 +101,13 @@ Edges to other capabilities of `tech:journey/ontology-quality-tool-release` only
 - Specification: [`../specifications/ontology-check-integration.feature`](../specifications/ontology-check-integration.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md); [`tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md)
 - Decisions: Technical domain map, purpose; Delivery Practices & Tooling; scope decisions "DevOps, CI/CD & reliability" and "Production operations"
-- Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks`](ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks.md) (inbound). Onward, possibly [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (open question 1).
+- Cross-domain contracts it relies on: [`ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks`](ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks.md) (inbound). Onward, [`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md) (guarantee 6).
 
 ## Open questions
 
-1. The route to Product Teams: "pipeline tooling, CI checks" (this subdomain to DevOps) or "ontology validation tooling" (Ontology quality & validation tooling to Catalog stewardship & change control). Needs agreement from `tech-knowledge-engineering` and `pt-product-ontology`.
-2. Whether a failed step stops a team's pipeline or release (`pt:journey/pre-release-ontology-check`, stage 6, gap).
+1. *Closed* (Knowledge Engineering 3): both routes; the packaged steps go on "pipeline tooling, CI checks" to DevOps (guarantee 6).
+2. *Closed* (Knowledge Engineering 2; Product Development 8): the team sets whether a failed step blocks its pipeline (guarantee 7).
 3. The line with Pipeline ontology checks (entry, open question 3).
 4. The "automation" row has no cross-domain contract; what makes automation ready to package is not recorded.
-5. Fault warnings and corrected versions (entry, open question 5).
+5. Corrected versions after a fault (entry, open question 5); the warning sits with the supplying subdomain (Experimentation & Innovation 4).
 6. The approving role is the graph owner, taken as *Proposed* (entry, open question 6).

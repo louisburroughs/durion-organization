@@ -5,6 +5,9 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/corporate-continuity-planning]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Decisions from review, "Who owns business continuity?", "Which Management subdomain declares and coordinates an emergency?", "Who holds emergency (break-glass) access to critical accounts held by one person or one team?", "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?", "Who holds the company-wide view of key-person dependency?")
   - ontologies/management/domain-models/context-map.md (section 1, Capital planning to Enterprise risk; section 2, All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor, stage 2; Keeping the corporate continuity plan ready, stages 1 and 3; Declaring and coordinating an emergency, stage 3)
@@ -67,7 +70,7 @@ Following from the capability's candidate mode (not a decision):
 
 Following from a recorded gap (not a decision):
 
-- The plan is not the decision to exit a vendor: who decides to exit a shared vendor is not set (gap, *Exiting or replacing a critical vendor*, stage 4).
+- The plan is not the decision to exit a vendor: the Management Team decides the exit of a vendor every product depends on by consensus, after Enterprise risk has checked the continuity plan for its loss (steward survey Shared Operations 5).
 
 Not settled; each is an open question:
 
@@ -105,5 +108,5 @@ Not settled; each is an open question:
 4. Whether the plan is made known to Product Teams, the Business Support Team and the Technical Team, and in what form: the Product Team's backup and recovery journey "comes from" the plan, but no context-map row carries it.
 5. How the plan joins Brand & corporate communications when it is in use: the graph names the coordination; the only row (Enterprise risk to Brand & corporate communications, "Declared emergencies") carries declared emergencies, not the plan.
 6. In *Exiting or replacing a critical vendor*, what the continuity planning step adds to the report to the risk register: whether the plan is revised for each critical vendor's assessed risk, or only checked. The journey names the capability without saying.
-7. Whether the plan names roles only, or also people who hold them (personal data). Treated here as roles only.
+7. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* continuity input names responsibilities only, never the people who hold them. Each team's continuity input and residual key-person dependency arrive in its approved risk report for the cycle (steward survey Risk & Compliance 5).
 8. Whether any law, insurer or customer contract requires a continuity plan of a given form (US federal and the states involved, which are not listed; Canada). No source is in the RAG.

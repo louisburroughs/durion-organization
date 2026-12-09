@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # Technical standards approval: capability contract
@@ -33,38 +35,40 @@ Promises the Technical Team that every proposal it submits to Standards gets a d
 | A proposed standard or revision | The Technical Team's proposal, as the Standards proposer approved it | Technical standards (Technical Team), on the row "proposed ⇄ approved standards (Standards)" (`tech:catalog/contract/technical-standards-to-standards-proposed-and-approved-standards`) | no | for a standard or a revision |
 | A proposal to retire a standard | That the Technical Team proposes an approved standard be retired | Technical standards, on the row "Proposals to retire a standard, and advice on a team's request for an exception" (`tech:catalog/contract/technical-standards-to-standards-retirement-proposals-and-exception-advice`) | no | for a retirement |
 | The approved standard concerned | The standard and version in force | Standards (`mgmt:capability/standards-publication-and-versioning`) | no | for a revision or a retirement |
-| The published security policies | The security policies a proposal must carry unchanged | Open: Security policy & risk (Business Support) publishes them; no context-map row carries them to Standards (open question 3) | no | Open |
-| Regulatory requirements | Obligations with their required controls, as Compliance published them | Compliance (context map, Compliance to Standards, "Regulatory requirements") | no | when a proposal bears on an obligation |
-| Technical judgement | The CTO's judgement on the proposal (graph, contributing role) | Chief technology officer (`mgmt:role/chief-technology-officer`) | no | Open: whether it is a condition of approval (open question 1) |
-| The Standards steward's decision | Approval, or a return with reasons | Standards steward (`mgmt:role/standards-steward`) | no | always, before anything has effect |
+| The published security policies | The security policies a proposal must carry unchanged, and is checked against before the decision | Security policy & risk (Business Support) publishes them; no context-map row yet carries them to Standards (open question 3) | no | always, for the check (Shared Operations 2) |
+| Regulatory requirements | Obligations with their required controls, as Compliance published them | Compliance (context map, Compliance to Standards, "Regulatory requirements") | no | always, for the check (Shared Operations 2) |
+| The CTO's agreement | That the CTO agrees with the decision | Chief technology officer (`mgmt:role/chief-technology-officer`) | no | always, for an approval (Shared Operations 1) |
+| The Management Team's decision | Approval, or a return with reasons, reached by consensus | Management Team, in Standards | no | always, before anything has effect |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The review of the proposal, awaiting a decision | Conflicts with the approved standards in force and the impact on teams, prepared with AI help, with a recommendation | Standards steward | no |
-| The approved standard, revision or retirement | What the Standards steward approved, with any successor a retirement names | Standards publication and versioning (same subdomain) | no |
+| The review of the proposal, awaiting a decision | Conflicts with the approved standards in force and the impact on teams, the result of the check against security policies and obligations, and the Product Teams' comments the proposal records, prepared with AI help, with a recommendation | Standards steward, for the Management Team | no |
+| The approved standard, revision or retirement | What the Management Team approved, with any successor a retirement names | Standards publication and versioning (same subdomain) | no |
 | Standards' decision on the proposal | Approved, or returned to the Technical Team with reasons | Technical standards (Technical Team), on the row "proposed ⇄ approved standards (Standards)" | no |
-| The decision record | Which proposal was decided, how, and the reasons for a return | Standards | no |
+| The decision record | Which proposal was decided, how, with its reasons (Shared Operations 1) | Standards | no |
 
 ## Preconditions
 
 1. A proposal exists: the Technical Team has submitted a proposed standard, revision or retirement that the Standards proposer approved (`tech:catalog/contract/standards-proposal-drafting`, guarantees 1 and 2; scenarios "An approved proposal becomes an approved standard ..." and "An approved retirement passes to publication ...", Given).
 2. For a revision or a retirement: the standard concerned is approved and published (`mgmt:catalog/contract/standards-publication-and-versioning`, preconditions 2 and 3).
-3. For a decision to have effect: the Standards steward has made it (graph mode reason; scenario "A review prepared with AI help is not a decision").
+3. For a decision to have effect: the Management Team has made it by consensus, and for an approval the CTO has agreed (Shared Operations 1; scenarios "A review prepared with AI help is not a decision" and "Without the CTO's agreement nothing is approved").
 4. For a decision to be read: one has been made (guarantee 7).
+5. For any decision: the proposal has been checked against Business Support's security policies and Compliance's obligations (Shared Operations 2; scenario "Nothing is decided before the check against security policies and obligations").
 
 ## Guarantees
 
-1. A proposal the Standards steward approves is an approved standard or revision and passes to Standards publication and versioning (scenario "An approved proposal becomes an approved standard and passes to publication"; publication contract, precondition 1).
-2. A proposal the Standards steward does not approve is returned to the Technical Team with reasons; it binds no team and the approved standards in force are unchanged (scenario "A proposal that is not approved is returned with reasons and binds no team"; Management journey map, *Approving a technical standard*, outcome).
-3. Nothing is approved, returned or passed to publication on a review prepared with AI help alone (scenario "A review prepared with AI help is not a decision"; graph mode reason).
-4. A retirement the Standards steward approves passes to publication with any successor it names; until a retirement is approved, the standard still applies (scenario "An approved retirement passes to publication and the standard applies until then"; domain map, Decisions from review, retirement).
+1. A proposal the Management Team approves by consensus with the CTO's agreement is an approved standard or revision and passes to Standards publication and versioning (scenario "An approved proposal becomes an approved standard and passes to publication"; publication contract, precondition 1; Shared Operations 1).
+2. A proposal the Management Team does not approve is returned to the Technical Team with reasons; it binds no team and the approved standards in force are unchanged (scenario "A proposal that is not approved is returned with reasons and binds no team"; Management journey map, *Approving a technical standard*, outcome).
+3. Nothing is approved, returned or passed to publication on a review prepared with AI help alone, without the CTO's agreement, or before the check against security policies and obligations (scenarios "A review prepared with AI help is not a decision", "Without the CTO's agreement nothing is approved" and "Nothing is decided before the check against security policies and obligations"; graph mode reason; Shared Operations 1 and 2).
+4. A retirement the Management Team approves passes to publication with any successor it names; until a retirement is approved, the standard still applies (scenario "An approved retirement passes to publication and the standard applies until then"; domain map, Decisions from review, retirement).
 5. Approval changes no published security policy and Standards keeps no version of one; a change to a security policy is for Security policy & risk (scenario "Approval changes no published security policy"; `bss:catalog/policy/security-policies-published-once-for-every-team`, points 1, 3 and 4).
 6. This capability publishes nothing and decides no exception (entry, Where it sits; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 6).
-7. Each decision is recorded with the proposal it decides and, for a return, its reasons (entry, Ends when). *Proposed* shape.
+7. Each decision is recorded in Standards with the proposal it decides and its reasons (entry, Ends when; Shared Operations 1). *Proposed* shape.
+8. Product Teams' comments reach the decision only through the Technical Team's proposal; Standards runs no consultation of its own (scenario "Product Teams are heard through the Technical Team's proposal"; Shared Operations 2).
 
-Not promised, because nothing recorded supports it: who besides the Standards steward must agree (open question 1); that teams are consulted before approval (open question 2); a time by which Standards decides (open question 10); that an approved standard binds before it is published (open question 9).
+Not promised, because nothing recorded supports it: a time by which Standards decides (open question 10); that an approved standard binds before it is published (open question 9).
 
 ## Error behaviour
 
@@ -77,12 +81,12 @@ New codes are reported in the run notes; the others exist in a team's `errors.md
 | A revision or retirement names a standard that is not approved and published | `mgmt.not-found.standard-not-published` (existing) | Nothing is decided | Checks which standard is meant |
 | A review prepared with AI help is to be acted on, or a proposal passed to publication, before the Standards steward decides | `mgmt.not-ready.standard-decision-not-made` (new) | Nothing is approved, returned or published (guarantee 3) | Puts the review to the Standards steward |
 | A proposal is relied on as binding before it is approved | `mgmt.not-ready.standard-not-approved` (existing) | It binds no team (guarantee 2) | Waits for the decision in Standards |
-| The Standards steward does not approve a proposed standard or revision | `mgmt.declined.standard-proposal-returned` (new) | Returned with reasons; the standards in force are unchanged (guarantee 2) | The Technical Team considers the reasons; whether it may send it again is open |
-| The Standards steward does not approve a proposed retirement | `mgmt.declined.standard-retirement-not-approved` (new) | The standard still applies (guarantee 4) | Meets the standard; how the refusal reaches the Technical Team is open |
+| The Management Team does not approve a proposed standard or revision | `mgmt.declined.standard-proposal-returned` (new) | Returned with reasons; the standards in force are unchanged (guarantee 2) | The Technical Team considers the reasons; whether it may send it again is open |
+| The Management Team does not approve a proposed retirement | `mgmt.declined.standard-retirement-not-approved` (new) | The standard still applies (guarantee 4) | Meets the standard; how the refusal reaches the Technical Team is open |
 | Approval is asked to change, restate or keep a version of a published security policy | `mgmt.not-permitted.security-policy-changed-only-in-security-policy-risk` (new) | The security policy is unchanged (guarantee 5) | Takes the change to Security policy & risk |
 | A published security policy is needed in the review and no context-map row carries it to Standards | `bss.undecided.security-policy-handover-message` (existing, Business Support) | Nothing is decided on an assumed link | Stops and raises the open question (open question 3) |
-| It must be known who approves (Management Team consensus or the CEO or the CTO) or whether the CTO must agree | `mgmt.undecided.standard-approval-authority` (new) | Nothing is approved on an assumed authority | Stops and raises the open question (open question 1) |
-| It must be known who is consulted before approval, or whether Product Teams comment | `mgmt.undecided.standard-review-consultation` (new) | Nothing is approved on an assumed rule | Stops and raises the open question (open question 2) |
+| A decision is asked for before the proposal has been checked against Business Support's security policies and Compliance's obligations | `mgmt.not-ready.standard-check-not-made` | Nothing is approved or returned (guarantee 3) | Has the check made, then asks again |
+| An approval is asked for without the Management Team's consensus or without the CTO's agreement `mgmt.not-ready.standard-decision-not-made` (existing) for no consensus; for the CTO, `mgmt.not-ready.cto-agreement-not-given` | Nothing is approved (guarantee 3) | Takes the proposal to the Management Team's consensus, or to the CTO |
 | A proposal carries a security standard and it must be known whether it binds as Business Support's policy or only once approved here | `mgmt.undecided.security-standard-binding-route` (new) | The security policy stands as published; nothing is decided on an assumed rule | Stops and raises the open question (open question 4) |
 | A returned proposal is sent again | `tech.undecided.standard-proposal-resubmission-after-decline` (existing, Technical) | The returned proposal stays as returned | Stops and raises the open question (open question 5) |
 | What a proposal must hold, including a successor, is needed to decide it | `tech.undecided.standard-proposal-content-not-defined` (existing, Technical) | Nothing is decided on an assumed content | Stops and raises the open question (open question 6) |
@@ -119,9 +123,9 @@ Not reported: an edge with Security risk assessment, Post-incident review, Legal
 
 ## Open questions
 
-1. Who approves, and whether the CTO must agree (entry, open question 1; domain map, open question 6).
-2. Consultation before approval (entry, open question 2).
-3. No row carries Business Support's security policies to Standards (entry, open question 3).
+1. Decided: Management Team consensus with the CTO's agreement (Shared Operations 1). Still open: which role holds the decision record for a consensus decision (entry, open question 1).
+2. Decided: no consultation of Standards' own (Shared Operations 2).
+3. The check is required (Shared Operations 2); no row yet carries Business Support's security policies to Standards (entry, open question 3).
 4. Whether a security standard binds only once approved here (entry, open question 4).
 5. Resubmission after a return (entry, open question 5).
 6. What a proposal holds (entry, open question 6).

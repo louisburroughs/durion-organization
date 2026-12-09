@@ -6,7 +6,8 @@
 # Written for mgmt:journey/engagement-and-retention-review, stage 3. No scenario hands a pattern
 # to the Management Team's Talent retention (no context-map row carries it), states the test
 # for adequate anonymisation, or says whether a privacy check is required before sharing:
-# all are open questions in the capability entry.
+# all are open questions in the capability entry. What crosses the wall follows the steward
+# survey, Coaching & Advice 2, and what a pattern may hold Coaching & Advice 11.
 Feature: Anonymised pattern sharing
   Recurring themes from coaching are distilled into anonymised patterns
   that can cross the confidentiality wall without naming people.
@@ -33,4 +34,17 @@ Feature: Anonymised pattern sharing
     Given the Management Team is reviewing engagement and retention
     When somebody outside coaching asks what was said in coaching, or about a person or an engagement
     Then nothing that was said is passed on
-    And only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the confidentiality wall
+    And no outcome is passed on
+    And only anonymised patterns and, on escalation to the Management Team, the list of steps already taken cross the confidentiality wall
+
+  Scenario: A pattern reaches Organizational well-being only after a privacy check
+    Given the Self-management coach has an anonymised pattern judged not to identify anyone
+    When the pattern is to go to the Management Team's Organizational well-being
+    Then it is handed over only once a privacy check has passed
+    And a pattern without a passed privacy check is not handed over
+
+  Scenario: What a pattern may hold follows one rule for every team
+    Given the coach has stripped a recurring theme into a pattern
+    When the pattern is to be shared
+    Then customer, personal and confidential material is withheld or redacted under Business Support's security and privacy rule
+    And the pattern is also bound by the Management Team's aggregate-only policy

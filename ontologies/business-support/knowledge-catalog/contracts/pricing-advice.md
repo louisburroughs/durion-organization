@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
 ---
 
 # Pricing advice: capability contract
@@ -30,8 +33,9 @@ Promises those who ask for it pricing options and their effect, set out as advic
 | --- | --- | --- | --- | --- |
 | Request for pricing advice | That those who will decide a price ask for pricing advice (entry, "Starts when") | In this journey: candidate role Venture proposer (Product Team). The context-map row names Team budget & P&L; where a proposer's request comes from is Open (Open question 3) | no | always |
 | The pricing question | What is to be priced and what is being considered for it. In this journey, the proposed business model; whether the business model outline is what is handed over is Open (entry, open question 6) | Open (Open question 3) | no | always |
-| The published team pricing limit | The limit for team pricing, set by the Management Team and published in the service catalog (domain map, Decisions from review; Management glossary, "Delegated limits") | Service catalog & service levels (Business Support) | no | always; its value is not yet defined, see Error behaviour |
-| Product results | The product's actual figures (glossary, "Product results"); the graph names "product margin and cost figures" | Product economics & profit participation (Business Support; same domain) | no | always; when none exist (a proposed product), see Error behaviour |
+| The published team pricing limit | The limit for team pricing, set by the Management Team and published in the service catalog (domain map, Decisions from review; Management glossary, "Delegated limits"); for a proposed product, as it would apply (Financial Advisory 10) | Service catalog & service levels (Business Support) | no | always; its value is not yet defined, see Error behaviour |
+| Cost driver analysis | The reviewed analysis of what drives the product's costs, built on the product-level P&L view for a closed period (Cost driver analysis contract) | Product economics & profit participation (Business Support; same domain) | no | for an existing product: always (Financial Advisory 1) |
+| Cost estimates and comparable products | Estimated costs of the proposed product and the prices of comparable products (Financial Advisory 10). Where the estimates come from is Open (entry, open question 3) | Open | no | for a proposed or pre-profit product with no product results: always |
 
 ## Outputs
 
@@ -46,7 +50,7 @@ Promises those who ask for it pricing options and their effect, set out as advic
 1. Pricing advice has been asked for. Nothing requires anyone to ask (policy `financial-advice-is-advisory`; entry, open question 7).
 2. The pricing question has been stated (specification, Background). In this journey it rests on the proposed business model; no source says which capability hands it over (entry, open question 6).
 3. The team pricing limit is published in the service catalog (specification, Background; domain map, Decisions from review, "Who sets the limits ...?"). Publication sits in Service catalog & service levels. The limit has no value yet.
-4. Product results for the product are available from Product economics & profit participation (context map, row "Product economics & profit participation → Pricing, budgeting & expense advisory: product results"; Product P&L reporting contract, guarantee 2). For a proposed product this does not hold; see Error behaviour.
+4. For an existing product, a reviewed cost driver analysis is available from Product economics & profit participation (Financial Advisory 1; made true by Cost driver analysis, its guarantees 2 and 3). For a proposed or pre-profit product with no product results, cost estimates and comparable products are available instead (Financial Advisory 10).
 
 ## Guarantees
 
@@ -57,8 +61,11 @@ Promises those who ask for it pricing options and their effect, set out as advic
 5. No charge is made for the advice. Scenario: "The advice is not charged"; domain map, scope decision "Funding".
 6. It never sets a price, a plan or a subscription anywhere, and records no finance transaction (entry, "Rules it depends on"; domain map, Decisions from review, "Who handles finance transactions?").
 7. Nothing is given as advice until the accountable role has approved the proposed options. This follows the capability's candidate mode in the graph, not a rule; no scenario covers it (entry, open question 11).
+8. For a proposed or pre-profit product, the options are grounded in cost estimates and comparable products, checked against the team pricing limit as it would apply, and no profit participation figure is given. Scenario: "Pricing advice for a proposed product rests on cost estimates and comparable products" (Financial Advisory 10).
+9. For an existing product, the options are grounded in the reviewed cost driver analysis (precondition 4; Financial Advisory 1). No scenario in this journey.
+10. A preferred price outside the published team pricing limit is not settled by the advice and is never offered as an option: those who decide the price send it to Governance (Management Team) as a request, from Price setting (Product Team); the advice never makes the request on their behalf. Scenario: "A preferred price outside the limit goes to Governance as a request" (Product Team decisions, Go-to-Market 7).
 
-It does not guarantee that an option within the limit exists, nor that any option rests on actual figures when there are no product results (Open questions 1 and 2).
+It does not guarantee that an option within the limit exists (Open question 1).
 
 ## Error behaviour
 
@@ -68,9 +75,8 @@ Codes are defined in [`errors.md`](errors.md), or are new and listed in this run
 | --- | --- | --- | --- |
 | No pricing question has been stated (precondition 2) | `bss.not-ready.pricing-question-not-stated` | No options are worked out; nothing is decided for those who asked | States what is to be priced, then asks again |
 | The team pricing limit has no value (precondition 3) | `bss.undecided.delegated-limit-values` (existing) | No option is presented as within the limit | Open: the limits have no values yet (Open question 1) |
-| No actual product results exist, for example a proposed product (precondition 4) | `bss.undecided.no-product-results-baseline` (existing) | No effect is given as if a baseline of actual figures existed | Open: waits on Open question 2 |
-| Advice is asked for a product that is only proposed, and no source says whether a team pricing limit applies to it or where the advice arrives | `bss.undecided.pricing-advice-for-proposed-product` | No option is presented as within a limit that may not apply; the Management Team's decision on the proposal is untouched (guarantee 4) | Open: waits on Open questions 1 and 3 |
-| The preferred price falls outside the published limit | `bss.undecided.price-outside-pricing-limit` | No option outside the limit is given (guarantee 2); nothing is escalated on the askers' behalf | Open: waits on Open question 4 |
+| An existing product has no reviewed cost driver analysis (precondition 4) | `bss.not-found.no-cost-driver-analysis-made` (existing) | No options are worked out as if grounded in an analysis | Waits for the analysis, which needs the view for a closed period |
+| Advice is asked for a product that is only proposed, and no source says where the advice arrives | `bss.undecided.pricing-advice-for-proposed-product` | The advice is given only over the recorded row; the Management Team's decision on the proposal is untouched (guarantee 4) | Open: waits on Open question 3. Whether the limit applies and what grounds the advice are settled (Financial Advisory 10) |
 | The accountable role does not accept the proposed options | `bss.declined.pricing-options-not-accepted` | Nothing is given as advice (guarantee 7) | The options are prepared again |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 8 |
 
@@ -92,7 +98,7 @@ Edges within `bss:journey/new-product-economics` only.
 | `bss:capability/pricing-advice` | parallel_with | `pt:capability/new-venture-proposal` | Same stage 1; neither is named as the other's input |
 | `bss:capability/pricing-advice` | precedes | `mgmt:capability/investment-case-management` | Stage 1 comes before stage 2. Not `requires`: nothing says an investment case cannot be made without the advice (Open question 6) |
 
-No edge is reported to `bss:capability/product-p-l-reporting` (stage 4): precondition 4 would make this capability `require` it, but for a proposed product the view cannot exist at stage 1, so the edge is not claimed for this journey.
+No edge is reported to `bss:capability/product-p-l-reporting` (stage 4): for a proposed product the view cannot exist at stage 1, and the advice rests on cost estimates and comparable products (Financial Advisory 10). Outside this journey, for an existing product, this capability `requires` `bss:capability/cost-driver-analysis` (Financial Advisory 1; listed for the graph in the survey knock-on notes).
 
 ## Links
 
@@ -106,10 +112,10 @@ No edge is reported to `bss:capability/product-p-l-reporting` (stage 4): precond
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. The team pricing limit has no value, and whether it applies at all to a proposed product is not recorded (entry, open questions 1 and 2). Would change guarantee 2 and the first scenario for this journey.
-2. What the advice is grounded in when no product results exist (entry, open question 3; Product Team domain map, open question 4).
+1. The team pricing limit has no value (entry, open question 1). Whether it applies to a proposed product is decided: as it would apply (Financial Advisory 10).
+2. *Decided 7 December 2026 (Financial Advisory 10):* without product results the advice rests on cost estimates and comparable products (guarantee 8). Where the estimates come from is still open (entry, open question 3).
 3. Where the advice arrives, and where the request comes from, when the asker is a Venture proposer: the only row ends in Team budget & P&L (entry, open question 5).
-4. What happens when the preferred price falls outside the limit (entry, open question 4).
+4. *Decided 7 December 2026 (Product Team, Go-to-Market 7):* a preferred price outside the limit goes from Price setting to Governance as a request (guarantee 10); it is not an error of this capability. What Governance's answer does is not decided.
 
 Parked:
 

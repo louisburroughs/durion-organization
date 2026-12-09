@@ -162,11 +162,14 @@ operations:
       - fact: "The approved data rules"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: false
+      - fact: "The approved data rules"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
       - fact: "The record of the approval"
         to: "bss:subdomain/records-management-retention"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 7]
+    guarantees: [1, 2, 3, 4, 5, 7, 8, 9]
     errors:
       - "bss.declined.off-boarding-data-rules-not-accepted"
       - "bss.declined.customer-data-handled-by-its-holder"
@@ -184,7 +187,7 @@ operations:
       moment: before_effect
       what_is_approved: "The data rules for the product, before they are supplied to anyone who carries out an off-boarding."
     open: true
-    open_note: "Whether more than this role's approval is needed, for example the Privacy officer's for rules on personal data, is open (contract open question 8). Only the hand-over to Customer success & accounts has a context-map row (1)."
+    open_note: "Decided (Data Management & Security 15): the rules go to Contract support, whose off-boarding process carries them and the privacy check to Automation & agent tooling; no context-map row to Contract support exists yet (contract open question 1). Whether more than this role's approval is needed, for example the Privacy officer's for rules on personal data, is open (contract open question 8)."
 
 events:
   - id: "bss:event/subscription-end-data-handling/data-rules-for-customer-off-boarding"
@@ -197,7 +200,7 @@ events:
 
 open_questions:
   - "No operation records or reads evidence of return, keeping or deletion: what the evidence is, who keeps it and whether it is checked are open (contract open question 4), although the capability's description says 'with evidence'."
-  - "No event carries the data rules to Product succession & continuity, Contract support or Automation & agent tooling, and none brings the retirement decision or the customer data in scope in: no context-map row exists (contract open question 1)."
+  - "No event carries the data rules to Product succession & continuity or Contract support (which carries them on to Automation & agent tooling, Data Management & Security 15), and none brings the retirement decision or the customer data in scope in: no context-map row exists (contract open question 1)."
   - "No operation covers a product that is succeeded or transferred (contract open question 2)."
   - "No decline or withdraw operation is designed: a draft the Records manager does not accept is returned by approve-data-rules as declined, and how approved rules are replaced or withdrawn is not recorded."
   - "The secondary mode is deterministic (execution and evidence follow rules once approved); that work is done by the Product Team that holds the data, outside these operations."

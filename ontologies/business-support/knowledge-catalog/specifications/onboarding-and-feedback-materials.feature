@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/onboarding-and-feedback-materials
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)
 Feature: Onboarding and feedback training and materials
   Teams are trained in onboarding new members and giving each other
   feedback, and are given the materials they use to do both.
@@ -37,3 +38,20 @@ Feature: Onboarding and feedback training and materials
     And the people-practice trainer has not approved it
     When a team picks up the onboarding and feedback materials
     Then the team receives the last approved release
+
+  Scenario: A changed obligation is read from the register and revision does not wait
+    Given the current onboarding and feedback materials rest on an employment obligation
+    When Compliance's published obligations register shows that the obligation has changed
+    Then the current release is marked "under revision" and stays available to teams
+    And revision of the materials starts from the register
+    And it does not wait for an explanation from Regulatory & compliance advisory
+
+  Scenario: Teams and screeners are told what changed
+    Given a revised release of the onboarding and feedback materials has been approved
+    When the release is published
+    Then teams and screeners are told what changed
+
+  Scenario: A release is checked against the published privacy requirements at approval
+    Given Privacy & data protection has published privacy requirements that apply to the materials
+    When the people-practice trainer approves a release
+    Then the release has been checked against the published privacy requirements

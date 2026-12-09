@@ -89,8 +89,7 @@ operations:
       the cause, including a failing service of a team vendor.
     when_not_to_use: >-
       It handles no incident and reaches nobody on call; those are Incident
-      response and On-call and operating procedures. It passes no notice of a
-      vendor's failure outside SRE while that link is open.
+      response and On-call and operating procedures.
     inputs:
       - fact: "Operational signals"
         from: "pt:subdomain/devops"
@@ -102,14 +101,19 @@ operations:
         to: "pt:subdomain/sre"
         personal_data: false
       - fact: "Notice of a vendor's failure"
-        to: "open"
+        to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
+      - fact: "Notice of a vendor's failure"
+        to: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+      - fact: "Agreed security events"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: true
     preconditions: [1]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 6, 8]
     errors:
       - "pt.not-ready.operational-signals-not-available"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
-      - "pt.undecided.vendor-failure-notice-not-agreed"
       - "pt.not-permitted.reliability-monitoring-observes-only"
     permission: "pt:permission/reliability-monitoring/record-detected-degradation"
     callers:
@@ -123,7 +127,7 @@ operations:
       moment: after_effect
       what_is_approved: "The recorded detection, looked at afterwards."
     open: true
-    open_note: "Contract open questions 1 and 7: how a vendor's failure is recognised and passed on, and where detection ends and incident handling starts."
+    open_note: "Contract open question 7: where detection ends and incident handling starts. The vendor failure notice was settled 7 December 2026 (Product Development 11); its context-map rows are still to be added. Agreed security events go to Security monitoring (Data Management & Security 1); which events are agreed is Business Support's to decide, so the personal-data flag is provisional."
 
   - id: "pt:operation/reliability-monitoring/record-reliability-review"
     purpose: "Record that the accountable role has reviewed the recorded reliability measurements against the targets."
@@ -209,6 +213,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: this capability is the receiving side of the one cross-domain contract it relies on (promised service levels), and no context-map row carries notice of a vendor's failure out of SRE (contract open question 1)."
+  - "No event is written: this capability is the receiving side of the one cross-domain contract it relies on (promised service levels). The vendor failure notice and the published vendor services were decided (Product Development 11), but no context-map row or cross-domain contract carries them yet, so no event is written for them."
   - "The team's own reliability targets have no recorded source (contract open question 2)."
   - "Measurements against a customer's promised level are by customer; whether that is personal data where a customer is a person has not been reviewed by Data Management & Security."

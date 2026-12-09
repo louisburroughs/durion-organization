@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/ip-registration-preparation]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/capability/ip-recording, bss:catalog/capability/ip-assignment-preparation, mgmt:catalog/contract/ip-ownership-and-assignment-approval]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/capability/ip-recording, bss:catalog/capability/ip-assignment-preparation, mgmt:catalog/contract/ip-ownership-and-assignment-approval, "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)"]
 ---
 
 # IP registration preparation
@@ -46,15 +46,16 @@ Settled by a recorded source:
 - **The preparation judgement is the outside service's;** the IP recorder instructs it and checks what comes back ([policy](../policies/legal-advice-from-third-party-expert-service.md)).
 - **The offices' terms are translated at the edge** and never become Business Support's model (context map, section 3).
 - **A licence of Durion's IP to others is not prepared here.** Licensing is out of scope for now (Management domain map, Decisions from review; Management policy, point 5).
+- **Registrations are approved in Product portfolio management** (decided 7 December 2026, Strategy & Governance 13, Management Team): on Legal's advice, with a decline recorded; approval ends at "approved".
+- **A filing waits for an executed assignment** (same decision), where the asset needs one to be Durion's.
 
 Not settled; each is an open question:
 
-- Whether a registration goes to Management Team approval at all, and where (open question 1).
-- The Management Team declines a registration.
+- By which message a registration goes to Product portfolio management for approval, and the decision comes back (open question 1).
+- What follows a decline, beyond its record.
 - The offices object to or ask for changes to an application (prosecution).
 - The outside service cannot deliver, or delivers late.
 - The IP recorder does not accept the prepared application.
-- The asset is not yet Durion's (an assignment is needed first).
 - Office fees are to be paid.
 
 ## Rules it depends on
@@ -83,9 +84,9 @@ The RAG holds no source on: which offices register patents, trademarks and simil
 
 ## Open questions
 
-1. **Do registrations go to Management Team approval, and where?** The Business Support domain map and the graph description say "for Management Team approval", and the Management policy, point 3, repeats it; the Management domain map's decision, the Management capability `mgmt:capability/ip-ownership-and-assignment-approval` and both context maps name assignments only, and the Management contract raises `mgmt.undecided.ip-registration-approval`. No row carries an application to the Management Team or the decision back.
+1. *Partly closed by Strategy & Governance 13:* registrations go to approval in Product portfolio management. No context-map row yet carries an application there or the decision back. Earlier text: the Business Support domain map and the graph description say "for Management Team approval", and the Management policy, point 3, repeats it; the Management domain map's decision, the Management capability `mgmt:capability/ip-ownership-and-assignment-approval` and both context maps name assignments only, and the Management contract raises `mgmt.undecided.ip-registration-approval`. No row carries an application to the Management Team or the decision back.
 2. **Which IP Durion registers, and in which jurisdictions**, is not decided (gap on `mgmt:journey/ip-assignment-approval`, stage 4). Who chooses is not recorded.
-3. Does filing wait for an executed assignment where the asset is not yet Durion's? The Management journey puts registration after assignment and signature, and names "a registration" among the reasons an assignment is needed; no source makes it a condition.
+3. *Closed by Strategy & Governance 13:* a filing waits for an executed assignment where the asset is not yet Durion's.
 4. Is the third-party expert service the context map's "External law firms" party, and does `bss:capability/outside-counsel-engagement` (used at stage 2 of `bss:journey/ip-registration`) put it in place? (Policy, open question 1.)
 5. Who files with the offices: the outside service on Durion's behalf, or Intellectual property support? "Handling the filings" is in the graph description; the mode reason says practitioners may be required by law.
 6. How prosecution is handled (the offices' objections and requests), and who approves a response.

@@ -15,6 +15,9 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/contract/pay-and-reward-decisions
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
 ---
 
 # Advancement outcome intake
@@ -55,12 +58,15 @@ Settled by recorded statements:
 
 - Intake does not decide or reopen a transfer. Moving to another team needs that team to select the member ([Transfer needs selection by the receiving team](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md), Technical Team); the outcome arrives already agreed.
 - Intake decides no pay. The decision sits in Pay and reward decisions, and base pay stays the published rate for the role ([Published roles and base pay](../policies/published-roles-and-base-pay.md)).
+- Intake receives every agreed move between teams, not only the Technical Team's outcomes: member exchanges, rebuilds of a team and moves to the Management Team included (steward survey Human Resources 10).
+- Intake records the published role the employee holds after the move; pay changes only if the role does (steward survey Human Resources 10).
+- The member must agree to the move, and a move may be withdrawn before it takes effect (steward survey Human Resources 10).
+- Only outcomes that change a person's role cross from the Technical Team by name; its assessments, plans and findings stay with that team (steward survey Human Resources 9).
 
 Not settled; each is an open question:
 
-- The move is not a Technical Team advancement or transfer: a member exchange between Product Teams, or another move between teams. No Human Resources capability receives it explicitly (gap in `mgmt:journey/employee-transfer-between-teams`, stage 1).
-- The outcome does not say which published role the employee holds after it. Whether a transfer changes the member's role and pay is not stated (gap in `tech:journey/transfer-to-product-team`, stage 7).
-- The outcome arrives only as an aggregate report (`tech:journey/advancement-and-transfer-reporting`, stage 2), which names no employee.
+- Stage 1 of `mgmt:journey/pay-change-after-advancement` keeps this capability and the Technical report; `tech:capability/readiness-review` leaves that stage. The Technical report also tells the Management Team of agreed advancement criteria (no member names) and is also sent to Talent acquisition's role and pay frameworks (open register tech-063, condition of Human Resources).
+- The outcome arrives only as an aggregate report (`tech:journey/advancement-and-transfer-reporting`, stage 2), which names no employee and changes no one's role.
 
 ## Rules it depends on
 
@@ -89,9 +95,9 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. **What receives a move between teams that is not a Technical Team outcome.** The journey map records the gap: "No HR capability receives a transfer explicitly; it falls between New-hire intake and Advancement outcome intake." The graph description covers only "the Technical Team's advancement and transfer outcomes". Whether this capability also receives a member exchange and other moves between teams, or a capability of its own is needed, is not decided. No context-map row carries a move from a Product Team's Membership & hiring to Human Resources.
-2. **Whether an advancement or a transfer changes the published role and pay.** The pay and reward decisions contract expects "into which published role"; the Technical Team's journey map says it is not stated whether a transfer changes the member's role and pay, and nothing records how a level in the Technical Team's skills framework relates to a published role.
-3. **Individual or aggregate.** The Technical Team's reporting journey prepares an aggregate report so that individual personnel data stays out of shared records; a pay decision about an employee needs an outcome about that employee. Which of the two crosses on the context-map row, and for which use, is not recorded.
+1. **Closed** (steward survey Human Resources 10): this capability receives every agreed move between teams. The graph description still says only "the Technical Team's advancement and transfer outcomes", and no context-map row carries a move from a team's Membership & hiring to Talent retention.
+2. Partly closed (steward survey Human Resources 10): intake records the role after the move, and pay changes only if the role does. How a level in the Technical Team's skills framework relates to a published role is still not recorded.
+3. **Closed** (steward survey Human Resources 9): role-changing outcomes cross by name; aggregate reports serve other uses.
 4. How the change of team is recorded, and where (the journey has Employee record keeping in stage 4; the Technical Team's map says how the Management Team records the change of team is not stated). Whether intake passes the outcome to Employment & separation as well as to pay decisions is open.
 5. From what date an outcome takes effect, and whether intake comes before or after the member has moved (the Technical Team's transfer journeys report the outcome last, after onboarding into the new team).
 6. The use of outcomes in placement and workforce planning (the contributing role's edge in the graph) and in the check of advancement criteria against the pay frameworks (`tech:journey/advancement-criteria-setting`, stage 3) is not described by any source beyond those lines.

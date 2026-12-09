@@ -4,9 +4,9 @@
 # capability: bss:capability/individual-management-coaching
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for bss:journey/quarterly-tmlu-review, stage 4, for a member of a Product Team who asks.
-# No scenario covers a team asking on a member's behalf, when an engagement ends, whether the
-# team may be told that the member is coached, or what AI may be given of what the member says:
-# all are open questions in the capability entry.
+# Who may start coaching, what the team is told and how help ends follow the steward survey,
+# Coaching & Advice 2 to 4. No scenario covers what else is kept of an engagement, or what AI may
+# be given of what the member says: both are open questions in the capability entry.
 Feature: Individual management coaching
   A colleague who asks is coached on self-management
   and builds their own sustainable solutions.
@@ -36,6 +36,24 @@ Feature: Individual management coaching
     When the team records the result of the review
     Then nothing waits for coaching
     And no approval from Team & individual coaching is needed
+
+  Scenario: The team may suggest coaching but only the member starts it
+    Given a member's TMLU review has shown a self-management need
+    When the team or its TMLU steward asks for coaching on the member's behalf
+    Then no coaching starts on that request
+    And the team may suggest coaching to the member, who may ask for it
+
+  Scenario: The team is not told that a member is being coached
+    Given a member is being coached at the member's own request
+    When the member's team or its TMLU steward asks whether the member is being coached
+    Then nothing is told
+    And the member may tell the team themselves
+
+  Scenario: Business Support reports when its help ends
+    Given a member has been coached at the member's own request
+    When the coaching ends
+    Then Business Support reports to the member that its help has ended, so that the record of the request closes
+    And nothing said and no solution is recorded as an outcome
 
   Scenario: A person coaches and AI only helps to prepare
     Given a member has asked for coaching on self-management

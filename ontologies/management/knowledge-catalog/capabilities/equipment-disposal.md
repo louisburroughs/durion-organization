@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:rag/research-note-background-checks
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 ---
 
 # Equipment disposal
@@ -56,11 +57,13 @@ The equipment is out of use, company data has been removed from it, it has been 
 Settled by a recorded decision:
 
 - A legal hold covers company data on the equipment: the hold reaches everything Durion holds, and the holder carries it out, so that data is not removed while the hold applies (Business Support and Management domain maps, Decisions from review, "How far do legal holds and the retention schedule reach?").
+- Wiping equipment is the disposal of copies, started by the retirement schedule once the records on it are preserved; it waits until they are (Business Support decisions, Data Management & Security 14).
+- Legal hold handling in Records management & retention notifies every holder, Workplace technology & support among them; the disposal checks for holds again when it takes effect, so a hold placed after the disposal was put forward still stops it (Data Management & Security 14).
 
 Not settled; each is an open question:
 
 - Company data cannot be removed, or the role holder does not accept that it has been.
-- The equipment holds the only copy of a record whose retention period has not passed.
+- The records on the equipment have not been preserved: the wipe waits (above); how preservation is confirmed and by whom is not recorded.
 - An outside disposal vendor does not take the equipment or does not confirm the disposal.
 - The equipment is not in the workplace asset register.
 
@@ -92,8 +95,8 @@ Still missing: rules on removing data from equipment and on electronic-waste dis
 
 ## Open questions
 
-1. Whether removing company data from equipment is the disposal of records under the retention schedule (so that a retention period must have passed) or of copies only. It decides whether a retention check is a precondition.
-2. How a legal hold, or the absence of one, reaches Workplace technology & support: no context-map row carries the notice or the check between Records management & retention and Workplace technology & support (also raised by `bss:catalog/contract/legal-hold-handling`, open question 2).
+1. Decided (Data Management & Security 14): removing company data from equipment is the disposal of copies, once the records are preserved, not the disposal of records under the retention schedule; no retention period has to pass. How preservation is confirmed is not recorded.
+2. Decided (Data Management & Security 14): Legal hold handling notifies every holder, and each disposal checks again when it takes effect. Still no context-map row carries the notice or the check between Records management & retention and Workplace technology & support (also raised by `bss:catalog/contract/legal-hold-handling`, open question 2).
 3. What evidence of disposal goes back to Records management & retention (retention journey, stage 6 gap), and by what hand-over: no context-map row.
 4. How the disposal reaches Accounting & financial reporting for the books: no context-map row between Workplace technology & support and Accounting & financial reporting carries it (also open in `mgmt:catalog/contract/fixed-asset-accounting`).
 5. The method of removing company data: the security policies it works within are not in the repository.

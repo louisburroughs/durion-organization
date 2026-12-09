@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)
 ---
 
 # Work coordination: capability contract
@@ -98,7 +99,7 @@ Edges to capabilities of `tech:journey/team-work-planning-cycle` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/work-coordination` | requires | `tech:capability/team-work-planning` | Precondition 1: coordination works only on the dependencies in the team's work plan, which Team work planning produces (stages 1 and 2) |
-| `tech:capability/consensus-decision-making` | precedes | `tech:capability/work-coordination` | Stage 4 ("Team agreement of the plan") before stage 5. Order only: whether a plan needs the team's consensus is undecided (`tech.undecided.work-plan-agreement-not-defined`) |
+| `tech:capability/consensus-decision-making` | precedes | `tech:capability/work-coordination` | Stage 4 ("Team agreement of the plan") before stage 5. Order only. The cycle's plan needs the team's consensus; a replanning within the cycle needs the agreement of the members whose commitments change (open register tech-065) |
 | `tech:capability/work-coordination` | precedes | `tech:capability/progress-tracking` | Stage 5 before stage 6. Order only: tracking rests on the work plan, not on coordination; *Proposed:* coordination reads tracking's output, so the two then run side by side |
 
 Not reported: an edge to `tech:capability/commitment-matching` or `tech:capability/responsibility-allocation` (stage 3): no source says coordination rests on the matches or the allocation. No `triggers` edge to Consensus decision-making for a clash: whether a clash goes to the team's consensus is open question 1. No edge to Team work planning at stage 6 for replanning: what follows an unmet dependency is open question 2.

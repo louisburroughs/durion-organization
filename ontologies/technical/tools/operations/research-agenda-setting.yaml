@@ -58,17 +58,18 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Open: no context-map row from MCP specification tracking or Model provider watch (contract open question 5)."
+        note: "A model change only: a change to the MCP specification is not a scouting signal (Experimentation & Innovation 13). Open: no context-map row from Model provider watch (contract open question 5)."
     outputs:
       - fact: "A candidate topic from scouting"
         to: "tech:role/technology-researcher"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 7]
     errors:
       - "tech.not-ready.no-candidate-topics"
       - "tech.undecided.candidate-topic-ranking-not-defined"
       - "tech.undecided.scouting-candidate-handover-not-agreed"
+      - "tech.declined.outside-research-agenda-setting"
     permission: "tech:permission/research-agenda-setting/list-candidate-topics"
     callers:
       roles:
@@ -78,7 +79,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Ranking is not decided and signals from AI & Agent Engineering have no context-map row (contract open questions 2 and 5)."
+    open_note: "Ranking is not decided and model-change signals have no context-map row (contract open questions 2 and 5). MCP specification changes are not taken in (Experimentation & Innovation 13)."
 
   - id: "tech:operation/research-agenda-setting/propose-agenda-topic"
     purpose: "Put a candidate topic the Technology researcher has chosen on the agenda draft, with where it came from."
@@ -145,12 +146,17 @@ operations:
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
+      - fact: "Facilitation and escalation when consensus fails"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When consensus on a new agenda fails: the previous agenda stands until the team agrees itself (Experimentation & Innovation 12). The context-map rows carry facilitation and escalation for hiring only (contract open question 7)."
     outputs:
       - fact: "The agreed research agenda"
         to: "tech:subdomain/technology-research-experiments"
         personal_data: false
     preconditions: [3]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6]
     errors:
       - "tech.not-ready.research-agenda-not-agreed"
       - "tech.undecided.research-agenda-link-not-agreed"
@@ -162,28 +168,34 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How the agreed agenda reaches Team work planning has no context-map row (contract open question 4)."
+    open_note: "How the agreed agenda reaches Team work planning has no context-map row (contract open question 4); facilitation and escalation for a failed agenda consensus are carried by hiring-only rows (contract open question 7)."
 
   - id: "tech:operation/research-agenda-setting/hand-over-topic-to-experiment"
-    purpose: "Pass a topic on the agreed research agenda to Practical experimentation as the item to investigate."
+    purpose: "Pass a topic on the agreed research agenda, or a scouted topic within the reserved share, to Practical experimentation as the item to investigate."
     kind: command
     when_to_use: >-
-      Use it when a topic on the agreed research agenda is to be investigated, as in stage 2 of
-      Scouting a new technology into an experiment. Practical experimentation is in the same subdomain.
+      Use it when a topic on the agreed research agenda is to be investigated, or when the Technology
+      researcher takes up a scouted topic alone within the share the agreed agenda reserves for scouted
+      work. Practical experimentation is in the same subdomain.
     when_not_to_use: >-
-      Do not use it for a topic chosen outside an agreed agenda: whether that needs the team's consensus
-      is not decided. It accepts no licence, starts no trial and readies no sandbox.
+      Do not use it for a topic beyond the reserved share without the team's consensus. It accepts no
+      licence, starts no trial and readies no sandbox.
     inputs:
       - fact: "The agreed research agenda"
         from: "tech:subdomain/technology-research-experiments"
         personal_data: false
         required: always
+      - fact: "The reserved share for scouted work"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "For a scouted topic taken up alone (Experimentation & Innovation 12). Its size is policy content not yet written."
     outputs:
       - fact: "A chosen topic to investigate"
         to: "tech:subdomain/technology-research-experiments"
         personal_data: false
     preconditions: [4]
-    guarantees: [4]
+    guarantees: [4, 5]
     errors:
       - "tech.undecided.topic-selection-outside-agreed-agenda"
       - "tech.not-found.candidate-topic-not-found"
@@ -195,7 +207,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a topic chosen between planning cycles may go on without the team's consensus is open (contract open question 1)."
+    open_note: "A scouted topic may go on alone within the reserved share (Experimentation & Innovation 12), but the size of the share is policy content not yet written (contract open question 1); until it is, such a topic stops on tech.undecided.topic-selection-outside-agreed-agenda. The code for a used-up share is to be defined (survey knock-on notes)."
 
   - id: "tech:operation/research-agenda-setting/read-research-agenda"
     purpose: "Read the agreed research agenda, or the agenda draft marked as a draft."

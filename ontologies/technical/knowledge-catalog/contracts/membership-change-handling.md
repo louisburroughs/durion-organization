@@ -19,6 +19,9 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
 ---
 
 # Membership change handling: capability contract
@@ -33,6 +36,7 @@ Promises the Technical Team that a member's resignation received in the team is 
 | The receiving team's selection | That a Product Team or the Business Support Team has selected the member, and which team | Advancement & transfer pathways (Talent pathway steward; graph, "source of transfer outcomes" and "Transfer outcomes from the advancement and transfer pathways"). No context-map row inside the team (open question 1) | yes; held in Advancement & transfer pathways | when a selection starts it |
 | The move date | From when the member is no longer a member of the Technical Team | Open: `tech:journey/membership-adjustment-after-transfer`, stage 2, "Agreement of the move date and handover", names the Membership coordinator and the Mentor; how and with whom it is agreed is not recorded (open question 2) | Open | Open |
 | The team's membership | Who the members of the Technical Team are | Membership & hiring. Where it is recorded is Open (open question 6) | yes; held in Membership & hiring | always |
+| That the hand-over has been made | That the member's work and knowledge have been handed over for the move (`tech:capability/member-transfer-handover`) | Advancement & transfer pathways (Talent Development) | yes | for a transfer, before the membership is adjusted (Team Management 6) |
 
 ## Outputs
 
@@ -43,13 +47,14 @@ Promises the Technical Team that a member's resignation received in the team is 
 | Notice that a member is leaving | That the member's responsibilities need reallocating | Responsibilities & TMLUs (TMLU steward; graph, "Reallocation of a departing member's responsibilities") | yes |
 | The adjusted membership, for reporting | That the member has left the team's membership after a selection | Advancement & transfer pathways (`tech:journey/membership-adjustment-after-transfer`, "Hands to": advancement and transfer reporting). No context-map row inside the team (open question 1) | yes |
 
-Nothing is passed from here to the Management Team for a move between teams: the transfer outcome goes from Advancement & transfer pathways to Talent retention (open question 3).
+Nothing is passed from here to the Management Team for a move between teams: every agreed move is reported to Advancement outcome intake (Talent retention), with the member's agreement and any withdrawal (Human Resources 10), and in the Technical Team that report comes from Advancement and transfer reporting in Advancement & transfer pathways, not from here (open question 3).
 
 ## Preconditions
 
 1. The person concerned is a member of the Technical Team (specification, all scenarios, Given).
 2. To pass a resignation on: the member has told the team the member is resigning, and the Membership coordinator has received it ("A member's resignation is received in the team and passed on for the employment side"; `tech:journey/member-resignation`, stage 1).
 3. To adjust the membership for a transfer: a Product Team or the Business Support Team has selected the member ("A member selected by another team leaves the Technical Team's membership"; made true for a Product Team by `pt:capability/technical-team-member-selection`, `pt:catalog/contract/technical-team-member-selection`, guarantee 1; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`).
+4. To adjust the membership for a transfer: the hand-over has been made in Member transfer handover; a hand-over that stopped does not let the membership be adjusted ("The membership is not adjusted before the hand-over is made"; Team Management 6).
 
 ## Guarantees
 
@@ -60,6 +65,7 @@ Nothing is passed from here to the Management Team for a move between teams: the
 5. When a member is leaving, by resignation or by selection, the TMLU steward is told, so that the member's responsibilities can be reallocated (first and third scenarios; graph edge from `tech:role/tmlu-steward`). The capability reallocates nothing and closes no TMLU record itself.
 6. The capability changes nothing of the member's role, pay, profit-share eligibility, employment record or access ("A member selected by another team leaves the Technical Team's membership"; `mgmt:journey/employee-transfer-between-teams`, stages 2 to 5, which sit in the Management Team and Business Support).
 7. No resignation is passed on and no membership is adjusted with no person present: a person holding the Membership coordinator role does it, with or without AI help (entry, How it is done; graph mode AI-assisted, a candidate; no scenario).
+8. The membership is adjusted for a move only when the member has agreed to it; a move withdrawn before it takes effect leaves the member a member of the Technical Team (Human Resources 10: the member must agree, and a move may be withdrawn before it takes effect).
 
 ## Error behaviour
 
@@ -72,6 +78,8 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | The membership is to be adjusted for a transfer and no receiving team has selected the member | `tech.not-ready.transfer-selection-not-received` | The membership is unchanged; the member remains a member (guarantee 4) | Wait for a receiving team's selection; the Technical Team decides no transfer |
 | The capability is asked to end, settle or change the employment side (ending the employment, final pay, benefits, role, pay, the employment record, access) | `tech.not-permitted.employment-side-outside-the-team` | Nothing of the employment side is changed (guarantees 2 and 6) | Employment & separation for a resignation; the stages of `mgmt:journey/employee-transfer-between-teams` for a move |
 | A member withdraws a resignation that has been passed on | `tech.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded | Open; tell Employment & separation and raise the open question (open question 5) |
+| The membership is to be adjusted for a transfer and the hand-over has not been made, or has stopped | No code is defined (see the notes of the survey knock-on) | The membership is unchanged; the member remains a member (precondition 4) | Complete the hand-over in Member transfer handover first |
+| The membership is to be adjusted for a move the member has not agreed to, or that was withdrawn before it took effect | No code is defined (see the notes of the survey knock-on) | The membership is unchanged; the person remains a member (guarantee 8) | Nothing; a move the member agrees later starts again |
 | The membership is to be adjusted for a transfer and the move date is not agreed, or the team would delay or decline the move | `tech.undecided.transfer-move-date` | Open: no rule says how the date is agreed or whether the team can delay a move | Stop and raise the open question (open question 2) |
 | A member leaves, or a person joins, by a route no source describes (a departure other than by resignation or selection; an arrival from another team, including by a member exchange) | `tech.undecided.membership-change-route-not-defined` | Open; the membership is unchanged | Stop and raise the open question (open questions 5 and 7) |
 
@@ -89,7 +97,7 @@ Edges to capabilities of `mgmt:journey/employee-transfer-between-teams` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `tech:capability/membership-change-handling` | requires | `pt:capability/technical-team-member-selection` | Precondition 3: for a move to a Product Team, the selection is that capability's (`tech:journey/membership-adjustment-after-transfer`, stage 1 and "Comes from"). Not for a resignation, and not for a selection by the Business Support Team |
-| `tech:capability/member-transfer-handover` | precedes | `tech:capability/membership-change-handling` | The membership is adjusted "after the move" (graph relation of Member transfer handover to Membership & hiring; `tech:journey/transfer-to-product-team`, stages 4 and 5). `tech:journey/membership-adjustment-after-transfer` puts both in one stage (stage 2); mere order, no precondition |
+| `tech:capability/membership-change-handling` | requires | `tech:capability/member-transfer-handover` | Precondition 4: membership adjustment requires the hand-over to be made (Team Management 6). Replaces the `precedes` edge; the graph change is for pass 2. For a transfer only, not a resignation |
 
 Not reported: an edge to `pt:capability/member-exchange` (same stage; no source relates the two, open question 7), and any edge to `mgmt:capability/advancement-outcome-intake` or the later stages (nothing from this capability reaches them; open question 3).
 
@@ -105,10 +113,10 @@ Not reported: an edge to `pt:capability/member-exchange` (same stage; no source 
 
 1. No context-map row links Membership & hiring with Advancement & transfer pathways (the selection in; the adjusted membership back for reporting), nor with a receiving team's Membership & hiring. Those rows of the tables above rest on the graph and the journeys only.
 2. How the move date is agreed and with whom, whether the Technical Team can delay or decline the move of a selected member, and whether either is a consensus decision of the team.
-3. Whether, in stage 1 of `mgmt:journey/employee-transfer-between-teams`, this capability gives the Management Team anything. The stage's gap says no Human Resources capability receives a transfer explicitly; the only row from Membership & hiring to the Management Team carries a resignation.
+3. *Settled in part (Human Resources 10):* Advancement outcome intake in Talent retention receives every agreed move, with the member's agreement and any withdrawal. For the Technical Team the report comes from Advancement and transfer reporting, so this capability gives the Management Team nothing for a move. A move into the Technical Team (an exchange or a rebuild) has no context-map row.
 4. What a resignation passed on holds, whether the member's reason is ever taken in, and any time within which it is passed on.
 5. A withdrawn resignation; a departure other than by resignation or selection, and how the team learns of it.
 6. Where the team's membership is recorded.
 7. Whether this capability adjusts the membership for a person coming into the team, including the other half of a member exchange.
-8. Whether the member's TMLU record moves with the member or stays closed in the team (journey gap; it sits with TMLU record keeping).
+8. *Closed (Talent Development 4):* the member's Technical Team TMLU ends and its record stays closed in the team; closing finishes before the outcome is reported (TMLU record keeping).
 9. Law on resignation and internal transfer: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

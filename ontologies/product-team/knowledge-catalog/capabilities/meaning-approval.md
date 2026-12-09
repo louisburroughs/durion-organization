@@ -14,6 +14,7 @@ sources:
   - pt:catalog/contract/catalog-version-history
   - guidelines/product-ontology/03-knowledge-authority.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
 ---
 
 # Meaning approval
@@ -31,7 +32,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Catalog steward (`pt:role/catalog-steward`).
 - Contributing: Domain modeler (`pt:role/domain-modeler`), "agreed model as the source of proposed meaning"; Practitioner researcher (`pt:role/practitioner-researcher`), "evidence behind each proposed entry".
 
-Who gives the approval itself is not decided (open question 1).
+Who gives the approval was decided on 7 December 2026 (steward survey, Product Ontology 1): the team agrees its decision rights once, by consensus, in Ontology bundle setup (`pt:capability/ontology-bundle-setup`); the first model needs the team's consensus; ordinary entries are approved here under those rights. Which role the rights name for ordinary entries is the team's own choice and is not recorded here.
 
 ## How it is done
 
@@ -54,11 +55,11 @@ Settled by a source:
 - An external constraint or invariant with no cited source is not approved, and an external constraint must also record the jurisdiction it applies in (guide 3, "Four kinds of rule", *Established*).
 - A declined entry is not part of the approved catalog; earlier approved meaning is unchanged.
 - Evidence and proposals are not approved meaning until approved ([evidence becomes knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)).
+- The first model of the product is approved only by the team's consensus; an ordinary entry is approved under the decision rights the team agreed in Ontology bundle setup; with no agreed decision rights, no ordinary entry is approved (steward survey, Product Ontology 1).
 
 Not settled (open questions):
 
-- Who approves: the Catalog steward alone or the team by consensus (gap on stage 4 of `pt:journey/meaning-approval`; stage 4 of this journey).
-- What agreement of the model is needed before meaning is approved, and who in the team gives it (gap on stage 15 of this journey).
+- Where the line between an ordinary entry and a substantive change falls beyond the three the decision names (first model, context map, agent tool exposures); the team's decision rights set it.
 
 ## Rules it depends on
 
@@ -86,8 +87,8 @@ Also, per the graph, `pt:journey/catalog-first-behavior-change`, `pt:journey/cat
 
 ## Open questions
 
-1. **Who approves meaning:** the Catalog steward alone, or the team by consensus. The graph makes the Catalog steward accountable; guide 3 puts substantive changes under the team's decision rights, reached by consensus; the guidelines leave the approval step to each team (journey gaps on stage 4 of `pt:journey/meaning-approval` and stage 4 of this journey). The specification therefore names no approver.
-2. **What agreement of the model comes first:** whether the team's consensus on the model (stage 15) is a condition of approving meaning (stage 16), and who in the team gives it (journey gap on stage 15). No context-map row carries the team's agreement from Consensus decisions & escalation to Catalog stewardship & change control.
+1. *Decided 7 December 2026 (steward survey, Product Ontology 1):* the team agrees its decision rights once by consensus in Ontology bundle setup; the first model, the context map and agent tool exposures need team consensus; ordinary entries are approved in this subdomain under those rights. The specification names no role, since the rights are the team's.
+2. *Decided for the first model (Product Ontology 1):* the team's consensus on the model (stage 15) is a condition of approving first meaning (stage 16). Still open: no context-map row carries the team's agreement from Consensus decisions & escalation to Catalog stewardship & change control.
 3. Whether an application or configurable policy also needs a cited source or evidence before approval (guide 3 asks it only of external constraints and invariants).
 4. Whether a proposal must have passed the consistency check before it can be approved, or the result is only put before the approver (`pt:journey/meaning-approval` orders the check at stage 3; this journey runs consistency checking at stage 17, after approval).
 5. Whether approved entries need a recorded decision (a DDR, guidelines rule 12, *Proposed*) for material behavioural choices.

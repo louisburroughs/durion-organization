@@ -6,12 +6,13 @@
 #          ontologies/business-support/domain-models/domain-map.md (Intellectual property support),
 #          ontologies/business-support/domain-models/journey-map.md (Recording of a new IP asset),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 4),
-#          guidelines/product-ontology/03-knowledge-authority.md (Intellectual capital, Established)
+#          guidelines/product-ontology/03-knowledge-authority.md (Intellectual capital, Established),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
 # rules: mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
 #        pt:catalog/policy/reference-material-rights-not-assumed
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: how Intellectual property support learns of a new asset; whether a product's
-# ontology bundle must be recorded; where the IP record is kept; an origin that is unknown or names a person;
+# Not covered, because undecided: by which route notice of a new asset reaches Intellectual property support; an origin that is unknown or names a person;
 # what follows an entry the review finds wrong; reporting the record to Product portfolio management.
 # See Open questions in capabilities/ip-recording.md.
 Feature: IP recording
@@ -48,3 +49,21 @@ Feature: IP recording
     Given an asset is in Durion's IP record
     When nobody has prepared a registration for it
     Then no registration has been prepared or filed for the asset
+
+  Scenario: Durion's IP record is one record, kept in Intellectual property support
+    Given Product portfolio management owns Durion's intellectual property and approves assignments
+    When anyone looks for Durion's IP record
+    Then there is one record, kept in Intellectual property support for Product portfolio management
+    And no second register of Durion's intellectual property is kept elsewhere
+
+  Scenario: A product's ontology bundle is recorded by notice after the inventory and updated when its origin changes
+    Given a Product Team has made the inventory of its product's existing knowledge
+    When the team gives notice of its ontology bundle
+    Then the bundle is recorded as Durion IP with its origin
+    And when the team later gives notice that the bundle's origin has changed, the entry is updated
+
+  Scenario: Reuse inside Durion is authorized by the governing team, with Intellectual property support advising
+    Given a registered model recorded as Durion IP is to be reused in another product
+    When the reuse is considered
+    Then the team that governs the model authorizes the reuse
+    And Intellectual property support advises and authorizes nothing

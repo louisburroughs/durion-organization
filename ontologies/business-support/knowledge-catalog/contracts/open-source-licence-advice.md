@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/open-source-licence-advice
 graph_nodes: [bss:capability/open-source-licence-advice]
-sources: [bss:catalog/capability/open-source-licence-advice, bss:catalog/specification/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md]
+sources: [bss:catalog/capability/open-source-licence-advice, bss:catalog/specification/open-source-licence-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/domain-models/domain-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)"]
 ---
 
 # Open-source licence advice: capability contract
@@ -36,7 +36,7 @@ Keeping the advice as a record of clearance is not an output of this contract: i
 
 ## Preconditions
 
-1. A team has asked for advice on the licence terms of a component, and has named the component, its licence terms and the use it intends (entry, "Starts when"; scenario "A team is advised on the licence terms of a component it wants to use"). The request is the team's; no source obliges a team to ask (entry, open question 3).
+1. A team has asked for advice on the licence terms of a component, and has named the component, its licence terms and the use it intends (entry, "Starts when"; scenario "A team is advised on the licence terms of a component it wants to use"). The request is the team's; nothing obliges a team to ask (Legal 6).
 2. The third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
 
 ## Guarantees
@@ -46,6 +46,7 @@ Keeping the advice as a record of clearance is not an output of this contract: i
 3. The advice is advice: it never approves or refuses the use, the purchase, or the build-or-buy position, which are decided where they sit (scenario "Licence advice informs a build-or-buy position and does not decide it").
 4. It changes nothing but what the team knows: it keeps no record of what a product ships, changes no register of recommended components, places no order and accepts no licence terms on anyone's behalf (scenario "Licence advice changes no record of what a product ships").
 5. Each legal point names the jurisdiction it comes from. Where the advice depends on a jurisdiction that is not recorded, the advice names that as an open point and none is chosen for the team (scenario "A jurisdiction that is not known is named as an open point").
+6. Licence advice is given only on request and is never a precondition of using, shipping or buying a component; the licence binds whether or not advice was asked (Legal 6; scenario "Licence advice is never a precondition, and the licence binds without it").
 
 ## Error behaviour
 
@@ -90,7 +91,7 @@ None reported. No edge is reported to `tech:capability/build-or-buy-evaluation` 
 3. The order of this capability, Build-or-buy evaluation and Vendor and licence assessment in stage 2, and where a legal doubt from the assessment is referred (entry, open questions 1 and 6).
 4. Whether the third-party expert service is the "External law firms" party, and which capability puts it in place.
 5. What happens when the service cannot deliver, and whether any time limit applies.
-6. Whether a team is obliged to ask (entry, open question 3).
+6. *Closed by Legal 6:* no team is obliged to ask (guarantee 6).
 7. Whether accepting a component's licence terms falls under the delegated signature limits (entry, open question 8).
 8. Personal data in a question (entry, open question 10).
 9. Outside law on licences, copyright and on who may give legal advice: no source in the RAG (US federal and states first, then Canada).

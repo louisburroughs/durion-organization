@@ -47,27 +47,22 @@ operations:
     purpose: "Write the catalog text of a decided operating rule or procedure from the recorded decision."
     kind: command
     when_to_use: >-
-      Use it when a rule or procedure has been decided and is to be documented, or when a change
-      need is to be recorded against the rule it concerns. The result is a text awaiting approval.
+      Use it when a rule or procedure has been drafted by the capability that sets it and agreed by
+      the Management Team, and is to be documented. The result is a text awaiting approval.
     when_not_to_use: >-
-      Do not use it to decide or reword a rule; the text states the recorded decision. Never put
-      a fact about a person into the text.
+      Do not use it to take in a change need or to draft a change: the capability that sets the
+      rule does both. Do not use it to decide or reword a rule. Never put a fact about a person into the text.
     inputs:
-      - fact: "A change need"
-        from: "mgmt:subdomain/governance"
-        personal_data: false
-        required: conditional
-        note: "At the intake of a revision; a team's request arrives as this fact."
       - fact: "The decided rule or procedure"
         from: "mgmt:subdomain/governance"
         personal_data: false
-        required: conditional
-        note: "For documentation."
+        required: always
+        note: "Drafted by the capability that sets the rule (Strategy & Governance 3)."
       - fact: "That the rule is decided"
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-        required: open
-        note: "Open: who decides each rule, and which rules need the board."
+        required: always
+        note: "The Management Team's agreement (Strategy & Governance 3); for a rule defining reserved authority, the board's approval as well (Strategy & Governance 1)."
     outputs:
       - fact: "The written text, awaiting approval"
         to: "mgmt:role/governance-rules-steward"
@@ -90,8 +85,8 @@ operations:
       approver_role: "mgmt:role/governance-rules-steward"
       moment: before_effect
       what_is_approved: "That a text is written for this rule from this recorded decision; the text itself is approved separately by its named owner."
-    open: true
-    open_note: "Whether taking in a change need belongs here is open (contract open question 2)."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/operating-procedure-documentation/approve-rule-text"
     purpose: "Approve the written text of a rule as its named owner, so that it is authoritative."
@@ -189,7 +184,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "mgmt.not-ready.operating-rule-text-not-approved-by-owner"
       - "mgmt.not-ready.operating-rule-not-decided"

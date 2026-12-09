@@ -1,0 +1,144 @@
+# Tool design for the capability "Financing counsel instruction" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/financing-counsel-instruction, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: no firm is instructed on a comparison or a draft alone; Governance, Legal and
+# Disputes & claims instruct no financing counsel; the engagement is bought through Procurement.
+
+id: "mgmt:tools/operations/financing-counsel-instruction"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/financing-counsel-instruction"
+contract: "mgmt:catalog/contract/financing-counsel-instruction"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Not proposed by the Technical Team: this design follows its neighbour outside-counsel-instruction (a matter register); to be confirmed by Component sourcing."
+
+operations:
+  - id: "mgmt:operation/financing-counsel-instruction/propose-financing-counsel-instruction"
+    purpose: "Compare firms for a financing and draft the instruction to counsel, for a role holder to choose and confirm."
+    kind: command
+    when_to_use: >-
+      Use it when a financing (a raise, a credit facility, other planned capital or an offering
+      filing) needs outside counsel.
+    when_not_to_use: >-
+      It chooses no firm and instructs nobody. It is not for counsel for a dispute or a
+      government inquiry, which is instructed from Disputes & claims.
+    inputs:
+      - fact: "The financing that needs counsel"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: always
+        note: "Or New investor relations or Existing investor relations, whichever is named for the matter."
+      - fact: "Durion-side constraints"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When Legal has explained them on request."
+    outputs:
+      - fact: "The comparison of firms and the draft instruction"
+        to: "mgmt:role/treasurer"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors:
+      - "mgmt.not-ready.financing-instructing-subdomain-not-named"
+    permission: "mgmt:permission/financing-counsel-instruction/propose-financing-counsel-instruction"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Which role instructs is a parked role question (open register item mgmt-111); the callers are candidates from the neighbouring capabilities. Added from open register item mgmt-056."
+
+  - id: "mgmt:operation/financing-counsel-instruction/issue-financing-counsel-instruction"
+    purpose: "Instruct the firm a role holder has chosen to act for the corporation in a financing, record the engagement with its instructing subdomain, and hand the engagement to Procurement as a purchase."
+    kind: command
+    when_to_use: >-
+      Use it when a role holder has chosen the firm and confirmed the instruction.
+    when_not_to_use: >-
+      Never on a comparison or a draft alone, and never from Governance, Legal or Disputes &
+      claims. It signs no engagement and places no order: the engagement is bought through
+      Corporate purchasing in Procurement.
+    inputs:
+      - fact: "The comparison of firms and the draft instruction"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: always
+      - fact: "The choice of firm and the confirmed instruction"
+        from: "mgmt:role/treasurer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The instruction to counsel"
+        to: "external party: external legal counsel"
+        personal_data: true
+      - fact: "The record of the engagement"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "The engagement, as a purchase"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "mgmt.not-ready.financing-counsel-instruction-not-confirmed"
+      - "mgmt.not-permitted.financing-counsel-instructed-outside-finance-investor-relations"
+      - "mgmt.not-ready.financing-instructing-subdomain-not-named"
+      - "mgmt.provider-unavailable.outside-counsel-not-delivering"
+      - "mgmt.undecided.purchase-need-handover-not-agreed"
+      - "mgmt.undecided.purchase-contract-and-signature"
+    permission: "mgmt:permission/financing-counsel-instruction/issue-financing-counsel-instruction"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who signs and the limit are open; the engagement goes to Corporate purchasing on Procurement's Suppliers row. The record of the engagement is held in the instructing subdomain named for the matter (shown here as Capital planning)."
+
+  - id: "mgmt:operation/financing-counsel-instruction/hand-over-financing-dispute"
+    purpose: "Hand a financing that has become a dispute to Disputes & claims, with the facts and records."
+    kind: command
+    when_to_use: >-
+      Use it when a financing for which counsel is instructed becomes a dispute.
+    when_not_to_use: >-
+      Disputes & claims does not reinstruct financing counsel unless the dispute takes the matter
+      over. A regulator inquiry is led by Compliance, not handed here.
+    inputs:
+      - fact: "The record of the engagement"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Facts and records of the financing"
+        to: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [6]
+    errors:
+      - "mgmt.not-ready.financing-instructing-subdomain-not-named"
+    permission: "mgmt:permission/financing-counsel-instruction/hand-over-financing-dispute"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added from conflict 26 as restated by open register item mgmt-056. No context-map row carries it from the instructing subdomain to Disputes & claims."
+
+open_questions:
+  - "No operation records a review of counsel's bill: who approves it and the route to Payables are open (entry, open question 4)."
+  - "No event is defined: the engagement goes to Procurement on the existing Suppliers row, and External legal counsel is an external party."
+  - "The capability is AI-assisted: no operation allows an AI agent without a person."
+  - "The permissions are not yet in permissions.yaml: they are added with scripts/generate_tools.py."

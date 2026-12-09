@@ -6,30 +6,50 @@
 #          Decisions from review, "Who owns employee expenses, company cards and financial fraud?"),
 #          ontologies/management/domain-models/context-map.md (Payables rows for Product Teams, the
 #          Business Support Team and the Technical Team; Payables to Accounting & financial reporting),
-#          ontologies/business-support/domain-models/journey-map.md (Advising a team on its budget, stage 2)
+#          ontologies/business-support/domain-models/journey-map.md (Advising a team on its budget, stage 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1;
+#          Finance & Investor Relations other 17),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5; conflict 6)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team
-# Not covered, because undecided: whether supplier spend is in the report; how the team's budget
-# reaches the report; the schedule and the period, and spend of a period that is not closed; who
-# besides the team may read its report (including Business Support's advisors); whether the report
-# shows which person claimed or spent; the Management Team's own report (no context-map row).
+# Not covered, because undecided: how the team's budget reaches the report; the schedule and the
+# period, and spend of a period that is not closed; whether the minimum personal data in a report
+# ever includes who claimed or spent; the Management Team's own report (no context-map row).
 # See Open questions in capabilities/team-spend-reporting.md.
 Feature: Team spend reporting
 
-  Scenario: A team's expense and company-card spend is reported back to it against its budget
+  Scenario: A team's supplier, expense and company-card spend is reported back to it against its budget
     Given a team has its accounts in the books
-    And expense and company-card spend that belongs to the team is recorded in those books
+    And supplier, expense and company-card spend that belongs to the team is recorded in those books
     And the team's budget is available to set the spend against
     When the spend report for the team is issued
-    Then the team has its expense and company-card spend reported against its budget
+    Then the team has its supplier, expense and company-card spend reported against its budget in one report
+
+  Scenario: The spend report goes to the team, which shares it with Financial Advisory
+    Given the spend report for a team has been issued
+    When the report is sent out
+    Then the team receives it
+    And Business Support's Financial Advisory does not receive it from Payables
+    And Financial Advisory sees the report only when the team shares it with its request for advice
+
+  Scenario: The spend report is set against the budget held in the books
+    Given a team has registered its agreed budget in the books
+    When the spend report for the team is issued
+    Then the spend is set against the budget held in the books
+    And Payables holds no register of the team's budget
+
+  Scenario: The spend report passes on only aggregates or the minimum needed
+    Given spend that belongs to a team includes employee expense claims and company-card spend
+    When the spend report for the team is issued
+    Then the report carries only aggregates or the minimum personal data needed
 
   Scenario: The spend report agrees with the team's books
-    Given expense and company-card spend that belongs to a team is recorded in the team's books
+    Given supplier, expense and company-card spend that belongs to a team is recorded in the team's books
     When the spend report for the team is issued
     Then the spend in the report is the spend recorded in the team's books
     And nothing in the books is changed by the report
 
   Scenario Outline: Every team is reported its own spend
-    Given expense and company-card spend that belongs to <team> is recorded in its books
+    Given supplier, expense and company-card spend that belongs to <team> is recorded in its books
     When the spend report for <team> is issued
     Then the report goes to <team>
 

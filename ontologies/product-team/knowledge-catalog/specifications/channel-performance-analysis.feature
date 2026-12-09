@@ -4,10 +4,10 @@
 # capability: pt:capability/channel-performance-analysis
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, destinations and mode reason),
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, sales partners),
-#          ontologies/product-team/domain-models/journey-map.md (sales channel review; commercial goal setting)
-# Not covered, because undecided: what baselines are measured against before measures are agreed; which
-# channels and measures; whether a finding may name a person. See Open questions in
-# capabilities/channel-performance-analysis.md.
+#          ontologies/product-team/domain-models/journey-map.md (sales channel review; commercial goal setting),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+# Not covered, because undecided: which channels and measures; whether a finding may name a person.
+# See Open questions in capabilities/channel-performance-analysis.md.
 Feature: Channel performance analysis
 
   Scenario: Each channel's performance is measured and the findings are reported
@@ -21,6 +21,30 @@ Feature: Channel performance analysis
     Given the data about the channels has not been prepared for analysis
     When channel findings are asked for
     Then no findings are produced
+
+  Scenario: Every finding records the method and version used
+    Given channel data has been prepared for analysis
+    When channel findings are recorded
+    Then each finding states the analytics method and the version used
+
+  Scenario: Baselines are recorded as starting values before measures are agreed
+    Given channel data has been prepared for analysis
+    And the team has agreed no measures yet
+    When baselines are prepared
+    Then they are recorded as starting values
+    And no judgement against a measure is recorded
+
+  Scenario: A new product's channel review starts from market evidence and baselines
+    Given the product is new and has no channel history
+    When its sales channels are first reviewed
+    Then the analysis produces market evidence and baselines
+    And no channel findings are invented
+
+  Scenario: Work in progress on a retired method may finish, marked
+    Given channel analysis is in progress on a published method
+    When the team receives notice that the method is retired
+    Then the analysis in progress may finish
+    And its findings are marked as done with a retired method
 
   Scenario: The team reviews the findings when it receives them
     Given channel findings have been recorded with no person present

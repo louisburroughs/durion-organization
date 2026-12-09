@@ -42,12 +42,17 @@ operations:
         personal_data: true
         required: conditional
         note: "When terms change or the contract ends; brought by the Account executive, the Customer success partner or the Retirement coordinator."
+      - fact: "A customer non-renewal"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "When a contract is not renewed: recorded only on the team's consensus or as a renewal not agreed or not signed returned from Renewal management; a written notice only where the contract requires one; then it goes to off-boarding (steward survey, Legal 9 and 10; contract guarantee 8)."
     outputs:
       - fact: "The proposed entry"
         to: "pt:role/account-executive"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 8]
     errors:
       - "pt.not-ready.customer-contract-not-signed"
       - "pt.undecided.register-entry-content"
@@ -170,6 +175,9 @@ operations:
       - fact: "The service levels promised to each customer"
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
+      - fact: "The service levels promised to each customer"
+        to: "pt:subdomain/customer-support"
+        personal_data: false
     preconditions: [2]
     guarantees: [2, 4]
     errors:
@@ -183,10 +191,11 @@ operations:
         - "pt:role/pricing-steward"
         - "pt:role/account-executive"
         - "pt:role/customer-success-partner"
+        - "pt:role/support-specialist"
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed)."
+    open_note: "The personal-data flag assumes customers are organizations; where a customer is a person it is open (cross-domain contract, Exposed). Customer support reads the promised service levels by decision (steward survey, Customer Experience 6); its context-map row is to be added."
 
   - id: "pt:operation/customer-contract-register/read-register-entry"
     purpose: "Read a confirmed entry: the signed contract and what it obliges the team to do."
@@ -255,6 +264,44 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "No retention period is written and no row carries the schedule or a hold notice (contract open question 3)."
+
+  - id: "pt:operation/customer-contract-register/hand-over-chargeback-evidence"
+    purpose: "Supply evidence for a card chargeback from the confirmed register entries, for central billing's response through the billing provider."
+    kind: command
+    when_to_use: >-
+      Use it when Revenue collection & billing operations asks for evidence on a chargeback (stage 2 of the card chargeback journey; steward survey, Go-to-Market 16).
+    when_not_to_use: >-
+      Never draw evidence from a proposed entry that is not confirmed.
+      It refers nothing to Disputes & claims and decides nothing about the chargeback; Customer dispute referral never refers a chargeback.
+    inputs:
+      - fact: "A request for chargeback evidence"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it (contract open question 7)."
+    outputs:
+      - fact: "Chargeback evidence"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [2, 7]
+    errors:
+      - "pt.not-found.customer-contract-not-in-register"
+      - "pt.not-ready.register-entry-not-confirmed"
+      - "pt.undecided.chargeback-evidence-handover-not-agreed"
+    permission: "pt:permission/customer-contract-register/hand-over-chargeback-evidence"
+    callers:
+      roles:
+        - "pt:role/account-executive"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/account-executive"
+      moment: before_effect
+      what_is_approved: "The evidence drawn from the register, before it leaves the team."
+    open: true
+    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16) and settled as this operation, not a separate capability (open register pt-057, Board choice B; stage 2 of the card chargeback journey still names the hand-over to Revenue collection & billing operations). No context-map row carries the request or the evidence (contract open question 7), and the role that supplies it is a parked role question (pt-058)."
 
 events:
   - id: "pt:event/customer-contract-register/promised-service-levels"

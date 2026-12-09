@@ -5,8 +5,9 @@
 # sources: ontologies/management/knowledge-graph/graph.yaml (candidate capability and its edges; basis: proposal),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-strategy-cycle, stage 7;
 #          mgmt:journey/board-reporting-cycle, stage 1),
-#          ontologies/management/domain-models/domain-map.md (Strategy; Governance; Accounting & financial reporting)
-# Not covered, because undecided: which measures are chosen and who decides them; how often they are
+#          ontologies/management/domain-models/domain-map.md (Strategy; Governance; Accounting & financial reporting),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1 and 2)
+# Not covered, because undecided: which measures are chosen; how often they are
 # monitored; a source that is missing or a period that is not closed; a corporate measure that differs
 # from a common metric definition; a goal changed while a measure rests on it.
 # The second and fourth scenarios rest on the capability's candidate mode (deterministic; AI-assisted
@@ -34,7 +35,14 @@ Feature: Corporate performance measurement
 
   Scenario: A measure is chosen or changed by a person, not by its computation
     Given a draft definition of a measure or a change to one has been prepared
-    And no person holding an accountable role has decided it
+    And the Management Team has not decided it by consensus
     When the measures are monitored
     Then the draft is not monitored as a corporate performance measure
     And the measures already defined stay as they are
+
+  Scenario: Measures are decided before board submission
+    Given the Management Team has agreed the corporate themes and goals
+    And it has decided the measures for them by consensus
+    When the strategy is submitted to the board
+    Then the measures go with it for the board's oversight
+    And the measures are not put to the board for approval

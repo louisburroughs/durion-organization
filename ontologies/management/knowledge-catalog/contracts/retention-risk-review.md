@@ -25,6 +25,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
 ---
 
 # Retention risk review: capability contract
@@ -36,10 +38,10 @@ Promises the capabilities that decide retention actions that what reaches them f
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What calls for a review | An engagement survey or review point, or a rise in departures (`mgmt:journey/engagement-and-retention-review`, trigger); Enterprise risk's reporting cycle or a people-risk signal that cannot wait (`mgmt:journey/people-risk-reporting`, trigger); a Technical Team report of ready members long unselected (`tech:journey/unselected-ready-member`, stage 5) | Reward and retention specialist (Talent retention); Organizational well-being; Advancement & transfer pathways (Technical Team) | no | always |
-| Engagement signals | Engagement signals, in aggregate (engagement measurement contract, output "Engagement signals shared with retention"). Open: whether anything other than aggregates is shared (entry, open question 6) | Organizational well-being (Well-being and safety coordinator) | no, while aggregate | Open: which signals a review must draw on (entry, open question 5) |
+| Engagement signals | Engagement signals, in aggregate only, from anonymous surveys (engagement measurement contract, output "Engagement signals shared with retention"; steward survey Human Resources 17) | Organizational well-being (Well-being and safety coordinator) | no, while aggregate | Open: which signals a review must draw on (entry, open question 5) |
 | Exit feedback | The reasons people gave for leaving, as recorded (exit feedback collection contract, first output) | Exit feedback collection, same subdomain; held in Talent retention | yes | Open (entry, open question 5) |
 | Ready members long unselected | That ready members have remained unselected for a long time, from an approved report. Open: named or counted (entry, open question 2) | Advancement & transfer pathways (Technical Team), reported by the Talent pathway steward, on the context-map row "Advancement and transfer outcomes"; held in Talent retention once received | Open | when the review is called for by the Technical Team's report |
-| Anonymised coaching patterns | Patterns only, never coaching content (`mgmt:journey/engagement-and-retention-review`, stage 3) | Business Support (Coaching & Advice). Open: no context-map row carries them to Talent retention (entry, open question 5) | no | Open |
+| Anonymised coaching patterns | Patterns only, never coaching content, after a privacy check (`mgmt:journey/engagement-and-retention-review`, stage 3; steward survey Human Resources 17) | Business Support (Coaching & Advice). Open: no context-map row carries them to Talent retention (entry, open question 5) | no | Open |
 
 ## Outputs
 
@@ -65,6 +67,8 @@ Promises the capabilities that decide retention actions that what reaches them f
 5. No fact about one person that the review uses or produces leaves Human Resources, whoever asks (same scenario; Management domain map, "Personal data stays inside this domain"; policy, point 2).
 6. A review of ready members long unselected requires no team to select a member and decides no advancement or transfer; the member remains a member of the Technical Team until a team selects the member ("A report of a ready member long unselected is reviewed without requiring any team to select"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`; `pt:catalog/policy/team-selects-its-own-members`; `tech:catalog/contract/advancement-and-transfer-reporting`, guarantee 5).
 7. Nothing a member said in coaching is taken into a review (same scenario; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
+8. A report of a ready member long unselected is answered by one of three responses only: the report is noted, a suggestion is made, or action is taken within the published pay rates ("The response to a ready member long unselected is noting, a suggestion, or action within published rates"; steward survey Human Resources 17).
+9. Engagement signals are used in aggregate only, and coaching patterns only after a privacy check (steward survey Human Resources 17). Anonymised coaching patterns are bound by `mgmt:catalog/policy/people-risk-reported-in-aggregate-only` (point 4) as well as by Business Support's rule on what may be shared as a pattern (steward survey Coaching & Advice 11).
 
 ## Error behaviour
 
@@ -76,15 +80,13 @@ Promises the capabilities that decide retention actions that what reaches them f
 | A review is asked for and none is held for what is asked | `mgmt.not-found.retention-risk-review-not-found` | Nothing is returned; the absence is not a finding that there is no retention risk. *Proposed shape*; no scenario covers it | Checks what is asked for |
 | Anything about one person from a review is asked for from outside Human Resources | `mgmt.not-permitted.individual-retention-risk-requested` | Nothing about the person is returned (guarantee 5) | Asks for retention-risk trends in aggregate |
 | The review is asked to decide pay, reward, a benefit or a programme, or to have a ready member selected, placed or moved | `mgmt.declined.outside-retention-risk-review` | Nothing changes (guarantees 3 and 6) | Pay and reward decisions, Well-being programmes or Benefits programme design decide; the receiving team selects |
-| The review needs engagement signals that are not aggregate | `mgmt.undecided.engagement-signals-shared-within-human-resources` | Only aggregates are used meanwhile | Stops and raises the open question (entry, open question 6) |
 | A group is so small that a retention-risk trend could point to one person | `mgmt.undecided.people-risk-aggregation-level` | No trend for that group is passed on (guarantee 4) | Stops and raises the open question (entry, open question 4) |
 | The review of a ready member long unselected needs to know whether the report names or counts | `mgmt.undecided.individual-or-aggregate-outcome` | No member is identified from a count | Stops and raises the open question (entry, open question 2) |
-| An action about a ready member long unselected is to be suggested and nothing says what the Management Team may do | `mgmt.undecided.response-to-long-unselected-member` | No action specific to the member is suggested; the report stays received | Stops and raises the open question (entry, open question 1) |
 | The Technical Team, or another team, asks what came of a review | `mgmt.undecided.retention-risk-findings-to-a-team` | Nothing is passed to the team | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
 
-- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 4 and 5; the aggregation-level error.
+- `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`: guarantees 4, 5 and 9 (anonymised patterns, point 4); the aggregation-level error.
 - `mgmt:catalog/policy/published-roles-and-base-pay`: guarantee 3 (the review sets no pay).
 - `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team` and `pt:catalog/policy/team-selects-its-own-members`: guarantee 6 and the `declined` error.
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 7.
@@ -113,7 +115,7 @@ Also shown by the sources and reported in the run notes, from the other two jour
 
 ## Open questions
 
-1. What the Management Team may do about a ready member who stays unselected (entry, open question 1). The `undecided` error stops rather than assume.
+1. Settled (guarantee 8; steward survey Human Resources 17). `mgmt.undecided.response-to-long-unselected-member` and `mgmt.undecided.engagement-signals-shared-within-human-resources` are no longer used here.
 2. Named or counted (entry, open question 2): the fourth input and the "Personal data" column of the first two outputs rest on it.
 3. Whether anything goes back to the Technical Team (entry, open question 3). No output is written for it.
 4. Which signals a review must draw on, and whether anonymised coaching patterns reach Talent retention on any row (entry, open question 5): preconditions 2 and the last input are open.

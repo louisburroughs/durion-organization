@@ -3,8 +3,9 @@
 # Written from bss:catalog/contract/tmlu-record-keeping, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the mode is deterministic. The one approval block is on the legal hold,
-# which the graph's mode reason asks for. The rules that would drive the rest (retention
+# Kept visible: the mode is deterministic. No operation carries an approval: a legal hold
+# needs no approval in the team (steward survey, Coaching & Advice 12), though the graph's
+# mode reason still asks for one. The rules that would drive the rest (retention
 # period, access inside the team, the TMLU procedures) are not recorded, so most
 # operations are marked open. No operation carries the content of a TMLU out of the
 # team's own TMLU records, and no AI agent may call one that reads or changes content.
@@ -40,11 +41,11 @@ operations:
         personal_data: true
         required: always
         note: "From TMLU negotiation."
-      - fact: "That the team has agreed the TMLU"
-        from: "open"
+      - fact: "That the member and the team agreed the TMLU by consensus"
+        from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
-        required: open
-        note: "Whether the team agrees a TMLU by consensus before it is recorded is open (contract open question 5)."
+        required: always
+        note: "A TMLU is agreed by consensus before it is recorded (steward survey, Team Management 5)."
       - fact: "The procedures a TMLU record follows"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -59,7 +60,7 @@ operations:
     errors:
       - "bss.not-ready.own-tmlu-record-person-not-a-team-member"
       - "bss.not-ready.own-tmlu-commitments-not-passed-on"
-      - "bss.undecided.own-tmlu-agreement-before-recording"
+      - "bss.declined.own-consensus-not-reached"
     permission: "bss:permission/tmlu-record-keeping/record-negotiated-tmlu"
     callers:
       roles:
@@ -67,7 +68,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What a record holds, how agreement is shown and whether earlier versions are kept depend on the TMLU procedures and on contract open questions 4 and 5."
+    open_note: "What a record holds and whether earlier versions are kept depend on the TMLU procedures (contract open question 4). Agreement by consensus before recording is settled (steward survey, Team Management 5)."
 
   - id: "bss:operation/tmlu-record-keeping/read-tmlu-record"
     purpose: "Read the content of a member's current TMLU from the team's own TMLU records."
@@ -94,7 +95,6 @@ operations:
       - "bss.not-found.own-tmlu-record-not-found"
       - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
       - "bss.undecided.own-tmlu-record-access-within-the-team"
-      - "bss.undecided.own-tmlu-commitments-for-matching"
     permission: "bss:permission/tmlu-record-keeping/read-tmlu-record"
     callers:
       roles:
@@ -102,7 +102,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who in the team may see what, the member's own reading of the record, and what Project management reads for matching are not decided (contract open questions 3 and 8)."
+    open_note: "Who in the team may see what, and the member's own reading of the record, are not decided (contract open question 3). Project management reads commitment facts only, never this content (steward survey, Team Management 8)."
 
   - id: "bss:operation/tmlu-record-keeping/check-tmlu-record"
     purpose: "Tell whether a member has a current TMLU in the team's records and when it was last recorded, never its content."
@@ -137,6 +137,73 @@ operations:
       on_behalf_of: required
     open: false
     open_note: ""
+
+  - id: "bss:operation/tmlu-record-keeping/read-commitment-facts"
+    purpose: "Give Work-to-commitment matching the facts about a member's commitments that matching may read: capacity and availability, never the content of the TMLU."
+    kind: query
+    when_to_use: >-
+      Use it when Project management matches planned work to members' commitments and needs a member's capacity and
+      availability (open register, bss-092; steward survey, Team Management 8).
+    when_not_to_use: >-
+      Never to give the content of a TMLU or what a commitment says, and never to a capability other than Work-to-commitment
+      matching. Use read-tmlu-record inside the team for content, which matching never receives.
+    inputs:
+      - fact: "That the person is a member of the Business Support Team"
+        from: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The member's capacity and availability, as commitment facts"
+        to: "bss:subdomain/project-management"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 8]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
+    permission: "bss:permission/tmlu-record-keeping/read-commitment-facts"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+        - "bss:role/bss-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Settled: matching reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8; contract guarantee 8). Still open: which facts beyond capacity and availability count (contract open question 8), and Data Management & Security's agreement that an AI agent proposing matches reads these facts only."
+
+  - id: "bss:operation/tmlu-record-keeping/record-delivered-work-evidence"
+    purpose: "Record, with the team's own TMLU records, evidence of work a member has delivered, for the member's TMLU review."
+    kind: command
+    when_to_use: >-
+      Use it when Project management passes on evidence of delivered work: it goes to the TMLU record keeper in Responsibilities &
+      TMLUs (open register, bss-092; steward survey, Team Management 8).
+    when_not_to_use: >-
+      Never to record a TMLU or change a commitment, and never to pass the evidence to anyone outside the team. It judges nothing:
+      whether a commitment is met is for the members in a TMLU review.
+    inputs:
+      - fact: "Evidence of work the member has delivered"
+        from: "bss:subdomain/project-management"
+        personal_data: true
+        required: always
+        note: "From Progress tracking and Work-to-commitment matching."
+    outputs:
+      - fact: "Evidence of delivered work, kept with the member's TMLU record"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: []
+    guarantees: [2, 9]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
+    permission: "bss:permission/tmlu-record-keeping/record-delivered-work-evidence"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Settled: evidence of delivered work goes to the TMLU record keeper (steward survey, Team Management 8; contract guarantee 9). Still open: when Project management passes it on (Work-to-commitment matching contract, open question 7) and how long it is kept (contract open question 2)."
 
   - id: "bss:operation/tmlu-record-keeping/record-tmlu-record-closed"
     purpose: "Record that the TMLU record of a member who has left the team is closed and no longer current."
@@ -195,20 +262,14 @@ operations:
     guarantees: [3, 5, 6]
     errors:
       - "bss.not-found.own-tmlu-record-not-found"
-      - "bss.not-ready.own-tmlu-legal-hold-not-approved"
     permission: "bss:permission/tmlu-record-keeping/record-legal-hold"
     callers:
       roles:
         - "bss:role/bss-tmlu-record-keeper"
       ai_agent: with_person
       on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "bss:role/bss-tmlu-record-keeper"
-      moment: before_effect
-      what_is_approved: "That the legal hold is applied to, or lifted from, the TMLU records it covers."
     open: true
-    open_note: "What the approval covers and whether it can be withheld, how the hold reaches the team and how the team confirms it are open (contract open questions 1, 9 and 10)."
+    open_note: "A legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12). How the hold reaches the team and how the team confirms it are open (contract open questions 1 and 9)."
 
   - id: "bss:operation/tmlu-record-keeping/dispose-tmlu-record"
     purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."
@@ -256,7 +317,7 @@ events: []
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links the team's own Responsibilities & TMLUs with Records management & retention or with Governance (contract open question 1)."
   - "No operation hands an original to Governance for a termination case: when and how custody passes is not decided (contract open question 7); the contract stops on bss.undecided.own-original-tmlu-custody."
-  - "No operation gives members' commitments to Work-to-commitment matching: what Project management may read is open (contract open question 8)."
+  - "Two operations were added by the open register (bss-092): read-commitment-facts (capacity and availability to Work-to-commitment matching, contract guarantee 8) and record-delivered-work-evidence (contract guarantee 9). Which facts beyond capacity and availability count is still not listed (contract open question 8). Their permissions, access capabilities and lexicon entries need generate_tools.py."
   - "Every command but the fact check is closed to unattended AI agents although the mode is deterministic: the rules that would let it run by rule alone are not recorded."
   - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."
   - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

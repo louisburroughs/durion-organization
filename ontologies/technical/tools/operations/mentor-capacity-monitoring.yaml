@@ -65,11 +65,11 @@ operations:
         personal_data: true
         required: always
         note: "Open: who counts as a person in development (contract Inputs)."
-      - fact: "What counts as enough experienced mentors"
-        from: "open"
+      - fact: "What counts as enough experienced mentors, and when a shortfall persists"
+        from: "tech:team"
         personal_data: false
         required: always
-        note: "Open: no source sets the measure or says who does (contract precondition 3)."
+        note: "The team sets the measure (Talent Development 6); no value is recorded (contract precondition 3)."
     outputs:
       - fact: "The result of the comparison"
         to: "tech:role/talent-pathway-steward"
@@ -86,17 +86,19 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No measure of enough experienced mentors exists, so the check stops on tech.undecided.mentor-sufficiency-not-defined until one is set (contract open question 2). When the comparison is made is open (open question 5)."
+    open_note: "The team sets the measure (Talent Development 6) but has set none, so the check stops on tech.undecided.mentor-sufficiency-not-defined until it does (contract open question 2). When the comparison is made is open (open question 5)."
 
   - id: "tech:operation/mentor-capacity-monitoring/record-mentor-shortfall"
-    purpose: "Record a mentor shortfall the comparison shows and raise it to where the staffing need is worked out."
+    purpose: "Record a mentor shortfall the comparison shows and raise it to where the staffing need is worked out; where it persists against the team's measure, state so for reporting."
     kind: command
     when_to_use: >-
       Use it when the comparison shows fewer experienced mentors than enough. The shortfall goes
       to the Membership coordinator as one of the things the staffing need is worked out from.
+      Where a raised shortfall persists against the team's measure, the statement goes to
+      Advancement and transfer reporting.
     when_not_to_use: >-
-      Do not use it when the comparison shows enough, or to state a staffing need, open a vacancy
-      or ask for a hire: it does none of these. It names no member.
+      Do not use it when the comparison shows enough, or to state a staffing need, open a vacancy,
+      ask for a hire or escalate: it does none of these. It names no member.
     inputs:
       - fact: "The result of the comparison"
         from: "tech:subdomain/mentoring-skill-growth"
@@ -109,8 +111,11 @@ operations:
       - fact: "A mentor shortfall"
         to: "tech:role/talent-pathway-steward"
         personal_data: false
+      - fact: "A persistent mentor shortfall"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "tech.undecided.mentor-sufficiency-not-defined"
       - "tech.not-ready.mentor-capacity-facts-not-noted"
@@ -122,13 +127,13 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the shortfall from Mentoring & skill growth to Membership & hiring (contract open question 1). Whether the Talent pathway steward confirms a shortfall before it is raised, and what withdraws or closes one, are open (open questions 3 and 4)."
+    open_note: "No context-map row carries the shortfall from Mentoring & skill growth to Membership & hiring (contract open question 1). A shortfall is raised in one act with no separate approval (Management steward survey, Team Management 7), so the operation carries no approval; what withdraws or closes one is open (open question 4)."
 
 events: []
 
 open_questions:
   - "No cross-domain contract exists for a raised shortfall (no context-map row between Mentoring & skill growth and Membership & hiring), so no event is defined; the shortfall is named as an output fact only."
-  - "The deterministic mode rests on 'a set threshold' (graph mode reason). None is set, and nothing here supplies an operation to set it: where the measure sits and which role sets it are not decided."
+  - "The deterministic mode rests on 'a set threshold' (graph mode reason). The team sets it, including when a shortfall persists (Talent Development 6); none is set, and nothing here supplies an operation to record it, since where the measure is recorded is not stated."
   - "No operation withdraws or closes a raised shortfall; what closes one is not recorded."
   - "The Membership coordinator is not a caller: the shortfall reaches that role as an output. Whether that role may also read the result of the comparison (as the placement journey's stage 2 suggests) is not decided."
   - "Mentor load and availability and the people in development are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

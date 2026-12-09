@@ -9,12 +9,25 @@
 #          ontologies/management/knowledge-graph/graph.yaml (capability description, edges and candidate mode)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy,
 #        mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Not covered, because undecided: who investigates when the suspicion concerns the Financial controller or
-# someone on the investigation; how an investigation involving an employee joins HR's investigation; how
-# findings cross to Compliance, Employment & separation, Disputes & claims and Enterprise risk; how records are
-# preserved; when a finding becomes a claim; reporting to an authority; use of an outside investigator.
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+# Not covered, because undecided: how an investigation involving an employee joins HR's investigation; how
+# findings cross to Employment & separation, Disputes & claims and Enterprise risk; how records are
+# preserved; when a finding becomes a claim; reporting to an authority.
 # See Open questions in capabilities/financial-fraud-investigation.md.
 Feature: Financial fraud investigation
+
+  Scenario: A suspicion that implicates someone in Accounting & financial reporting is handed to Compliance
+    Given a suspicion of financial fraud implicates someone in Accounting & financial reporting
+    When it is taken up
+    Then it is not investigated in Accounting & financial reporting
+    And it passes to Compliance by named hand-over
+    And Compliance has it investigated by an outside investigator
+
+  Scenario: Findings reach Compliance without names
+    Given an investigation has established its findings
+    And they implicate nobody in Accounting & financial reporting
+    When they are reported to Compliance
+    Then no person is named in them
 
   Scenario: Suspected fraud is investigated with a person leading and AI analysing the transactions
     Given a fraud control has raised a fraud alert, or someone has reported suspected financial fraud

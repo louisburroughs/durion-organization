@@ -62,9 +62,9 @@ operations:
         to: "mgmt:role/governance-rules-steward"
         personal_data: false
     preconditions: []
-    guarantees: [2, 6]
+    guarantees: [2, 6, 7]
     errors:
-      - "mgmt.undecided.tmlu-procedure-change-authority"
+      - "mgmt.not-ready.tmlu-procedure-change-not-approved"
     permission: "mgmt:permission/tmlu-procedure-stewardship/propose-procedure-change"
     callers:
       roles:
@@ -77,7 +77,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the draft goes forward for approval; never that it is in force."
     open: true
-    open_note: "The content of the procedures and who decides a change are not recorded (contract open question 4)."
+    open_note: "Who decides a change is settled (Strategy & Governance 3) and interim procedures are issued now (Strategy & Governance 4). The content of the full procedures is not recorded (contract open question 4)."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change"
     purpose: "Approve a drafted change so that it becomes part of the TMLU procedures in force and is made known."
@@ -92,19 +92,18 @@ operations:
         personal_data: false
         required: always
       - fact: "The approval of the change"
-        from: "mgmt:role/governance-rules-steward"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: who decides a change (contract Inputs)."
+        note: "The Management Team's agreement; the change is in force once Operating procedure documentation publishes it (Strategy & Governance 3)."
     outputs:
       - fact: "The TMLU procedures in force"
         to: "bss:subdomain/tmlu-facilitation"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 7]
     errors:
       - "mgmt.not-ready.tmlu-procedure-change-not-approved"
-      - "mgmt.undecided.tmlu-procedure-change-authority"
       - "mgmt.undecided.tmlu-procedures-changed-mid-negotiation"
     permission: "mgmt:permission/tmlu-procedure-stewardship/approve-procedure-change"
     callers:
@@ -118,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the change is part of the TMLU procedures in force."
     open: true
-    open_note: "Who decides a change, and what happens to a negotiation under way, are open (contract open question 4)."
+    open_note: "Who decides a change is settled (Strategy & Governance 3). What happens to a negotiation under way is open."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/record-original-custody"
     purpose: "Record that Governance holds the original TMLU of the member a termination case concerns."

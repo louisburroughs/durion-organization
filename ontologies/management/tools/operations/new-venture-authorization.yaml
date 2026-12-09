@@ -93,7 +93,6 @@ operations:
       - "mgmt.not-ready.venture-proposal-not-submitted"
       - "mgmt.not-found.themes-and-goals-not-set"
       - "mgmt.undecided.venture-authorization-criteria"
-      - "mgmt.undecided.venture-proposal-from-other-team"
     permission: "mgmt:permission/new-venture-authorization/propose-proposal-evaluation"
     callers:
       roles:
@@ -125,12 +124,11 @@ operations:
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.venture-proposal-not-submitted"
       - "mgmt.not-ready.venture-decision-not-made"
       - "mgmt.not-permitted.venture-authorization-outside-management-team"
-      - "mgmt.undecided.venture-decision-authority"
       - "mgmt.undecided.venture-decision-other-than-authorized-or-declined"
       - "mgmt.undecided.personal-stake-in-decision"
     permission: "mgmt:permission/new-venture-authorization/record-venture-decision"
@@ -140,7 +138,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whose decision the authorization is (contract open question 1), and how this record sits beside the Management Team's own decision record (contract open question 6)."
+    open_note: "The authorization is the Management Team's consensus decision (Strategy & Governance 1, 12). How this record sits beside the Management Team's own decision record is open (contract open question 6)."
 
   - id: "mgmt:operation/new-venture-authorization/hand-over-venture-decision"
     purpose: "Return the recorded venture decision, with the reasons for a decline, to the proposing team."

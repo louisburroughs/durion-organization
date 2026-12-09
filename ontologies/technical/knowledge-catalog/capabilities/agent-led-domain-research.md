@@ -19,6 +19,8 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/capability/rule-proposal-for-stewards
   - tech:catalog/contract/domain-agent-methods-to-knowledge-acquisition-practitioner-research-domain-agent-methods
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
 ---
 
 # Agent-led domain research
@@ -48,7 +50,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Starts when
 
-- In this journey (`tech:journey/ontology-method-development`), stage 4, "Alignment with domain agent methods": an ontology engineering method has been drafted or revised (stage 3, Domain modeling and context mapping method, Knowledge graph and catalog method, Reverse engineer existing product), and the research method agents follow is to be aligned with it. How the method change reaches Domain agent methods is a recorded gap ("no hand-off step is defined"; Open questions 1).
+- In this journey (`tech:journey/ontology-method-development`), stage 4, "Alignment with domain agent methods": an ontology engineering method has been drafted or revised (stage 3, Domain modeling and context mapping method, Knowledge graph and catalog method, Reverse engineer existing product), and the research method agents follow is to be aligned with it. The method change reaches Domain agent methods as an agreed "method revised" message on the existing row "knowledge-engineering method" (Technical decisions-steward-survey, Knowledge Engineering 11; Open questions 1).
 - Also in `tech:journey/domain-agent-method-release`, stage 3, "Design of the research, ambiguity-detection and rule-proposal steps", after alignment with the knowledge-engineering lifecycle (stage 2).
 
 ## Ends when
@@ -72,6 +74,10 @@ Not settled; each is an open question:
 - How a change of an ontology engineering method reaches Domain agent methods (Open questions 1).
 - How a version of the research method is tested, and on whose domains (Open questions 4).
 - Whether research the method guides with practitioners falls under the practitioner research safeguards (Open questions 5).
+
+## Trial and test
+
+A version of this method is tried in a tools-development sandbox (stage 4 of `tech:journey/domain-agent-method-release`) before it is approved. The missed-ambiguity test applies to Ambiguity detection only; no test is invented for domain research (open-register tech-041).
 
 ## Rules it depends on
 
@@ -100,7 +106,7 @@ None is needed to define the method. A team applying it may gather evidence that
 
 ## Open questions
 
-1. **Hand-off from ontology methods.** "Needs agreement from tech-ai-agent-engineering on how a method change reaches the agent methods; the partnership exists in the context map but no hand-off step is defined" (gap, this journey, stage 4). From this side: the row "knowledge-engineering method" carries the method, but no step says when a revised method is handed over or what a revision obliges the agent methods to change. Needs agreement from `tech-knowledge-engineering`.
+1. **Hand-off from ontology methods.** Decided: a revised ontology engineering method reaches Domain agent methods as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (Knowledge Engineering 11; this domain agrees). Still open: what a revision obliges the agent methods to change.
 2. **Testing the method.** "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards" (gap, `tech:journey/domain-agent-method-release`, stage 5); nothing records how the research method is tested for citing and keeping evidence apart either.
 3. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.
 4. **Trial domains.** The mode reason says AI tests the method "on real domains". Whether that means the Technical Team's own sandboxes (`tech:journey/domain-agent-method-release`, stage 4) or a Product Team's domain, and on what consent, is not recorded.

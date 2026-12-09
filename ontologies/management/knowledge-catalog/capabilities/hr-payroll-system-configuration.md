@@ -11,6 +11,9 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/capability/role-and-pay-frameworks
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
 ---
 
 # HR/payroll system configuration
@@ -50,11 +53,12 @@ Settled by a recorded decision or an existing rule:
 - The roles and rates are not published (a draft, or a revision not yet approved): nothing is loaded. Only the Management Team's published rates exist to load ([Published roles and base pay](../policies/published-roles-and-base-pay.md), points 1 and 2).
 - A prepared change holds a rate that differs from the published one: it is not loaded. Rates are determined in Talent acquisition and base pay stays the published rate (same policy, points 1 and 6).
 - What is asked for is platform work (accounts, integrations, vendor contact): it is not done here; it sits in Workplace technology & support (decision above).
+- Employees already hold a role whose rate changes: their pay moves when the loaded rate takes effect, with no case approval; a role's one published rate is applied by rule (steward survey Human Resources 11).
+- A change is tested before it takes effect; a loaded rate pays nobody until the system change is tested (steward survey Human Resources 11). The testing sits in this capability (open register mgmt-067).
+- The employee record is held in the HR/payroll system; Payroll & benefits owns its data and Employment & separation records the employment facts (steward survey Human Resources 9).
 
 Not settled; each is an open question:
 
-- Employees already hold a role whose rate changes. Pay and reward decisions sit in Talent retention and "payroll pays what retention decides" (Management context map); whether a current employee's pay moves when the rate is loaded, or only on a pay and reward decision, is not recorded.
-- A change has to be tested before it can pay anyone. No capability covers that (gap in `mgmt:journey/hr-payroll-system-change`, stage 4).
 - The form of a rate is not recorded (one figure or a range; a yearly or an hourly figure), so what exactly is loaded for a role is open.
 - A load needs platform work first (for example an integration) and that work is not done.
 - The person will work in a high-wage area of the US: whether adjustment bands exist, and so whether more than one rate per role is loaded, is not decided (Management domain map, open question 4).
@@ -83,12 +87,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether loading a changed rate changes the pay of employees who already hold the role, or whether each employee's pay changes only on a pay and reward decision from Talent retention. No scenario assumes either.
-2. Whether a change must be tested before it is released, and where that sits: no capability covers testing a payroll change before it pays anyone (`mgmt:journey/hr-payroll-system-change`, stage 4 gap).
+1. **Closed** (steward survey Human Resources 11): pay moves when a loaded rate takes effect, with no case approval.
+2. **Closed** (steward survey Human Resources 11; open register mgmt-067): a change is tested before it takes effect, and the testing sits in this capability as a precondition (contract precondition 4); no new capability, and the load stays with Role and pay frameworks. The gap in `mgmt:journey/hr-payroll-system-change`, stage 4, should name this capability.
 3. The form of a published rate (a single figure or a range; yearly or hourly): Role and pay frameworks entry, open question 5; Payroll processing entry, open question 2.
 4. Who approves a change: the graph says "a role holder approves each" and names only the accountable role. Whether the role holder who approves may be the one for whom the change was prepared is not recorded (a role question; Management domain map, open question 7).
 5. How a need for platform work reaches Workplace technology & support, and what a load does while it waits. The context-map row carries platform administration to Payroll & benefits; its cross-domain contract is not written (it belongs to Workplace technology & support, the side that owns what is exposed).
 6. Whether a load of rates needs the privacy and security check that `mgmt:journey/hr-payroll-system-change` (stage 3) places in Business Support. The rates themselves are not personal data.
-7. Where the line runs between the employment record (Employment & separation) and the HR/payroll system's data (Payroll & benefits): Employee record keeping entry, open question 3.
+7. **Closed** (steward survey Human Resources 9): the employee record is held in the HR/payroll system; Payroll & benefits owns its data and Employment & separation records the employment facts.
 8. Whether rates for a country or region outside the US are loaded the same way: no corporate headquarters is named there (Role and pay frameworks entry, open question 3).
 9. Outside evidence is missing: whether a law requires notice to an employee before a rate of pay changes, and what privacy law requires of an employer's HR system, depends on the US states where people work (not listed) and, in Canada, on the province. Nothing here states it.

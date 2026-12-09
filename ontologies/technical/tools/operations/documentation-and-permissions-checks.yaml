@@ -136,7 +136,7 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 8]
     errors:
       - "tech.not-ready.documentation-check-rules-not-approved"
       - "tech.undecided.standards-check-mandatory-or-offered"
@@ -147,16 +147,22 @@ operations:
         - "tech:role/pipeline-tooling-engineer"
       ai_agent: with_person
       on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the release, with its Semantic Versioning version number, is made available directly on the row 'pipeline tooling, CI checks'; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
     open: true
-    open_note: "What makes a release available, whether a sandbox trial comes first, and whether a check may be made mandatory are open (contract open questions 3 and 4)."
+    open_note: "Whether a sandbox trial comes first, and whether a check may be made mandatory, are open (contract open questions 3 and 4)."
 
   - id: "tech:operation/documentation-and-permissions-checks/check-documentation-and-permissions"
     purpose: "Check a product's OpenAPI document and permissions file against the released rules and give a pass or a rejection naming what is missing."
     kind: query
     when_to_use: >-
-      Use it in the team's own pipeline on every build and before a release, on the team's
-      current OpenAPI document and permissions file. The result is by rule and the same each time
-      on the same files.
+      Use it in the team's own pipeline on every build, before a release, and after a contract
+      change once the API documentation is updated and before deployment, on the team's current
+      OpenAPI document and permissions file. The result is by rule and the same each time on the
+      same files.
     when_not_to_use: >-
       It corrects no documentation, adds or decides no permission, and does not by itself stop
       the team's pipeline or release; that effect is undecided. It reports nothing as stale
@@ -180,7 +186,7 @@ operations:
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: [3, 4, 5]
-    guarantees: [1, 2, 5, 6]
+    guarantees: [1, 2, 5, 6, 7]
     errors:
       - "tech.not-ready.documentation-and-permissions-checks-not-published"
       - "tech.not-found.openapi-document-not-found"

@@ -9,11 +9,11 @@
 #          changes a model or ends support"),
 #          ontologies/product-team/domain-models/context-map.md (Technical Team, Product engineering),
 #          ontologies/technical/domain-models/journey-map.md (Notice of a model change or end of support),
-#          ontologies/product-team/domain-models/journey-map.md (Exiting or replacing a team vendor)
+#          ontologies/product-team/domain-models/journey-map.md (Exiting or replacing a team vendor),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
 # rules: tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
-# Not covered, because undecided: how it is known which team depends on which model beyond the register of
-# adopted integrations; whether the notice also reaches Purchasing & outside services for a vendor exit; the
-# limits within which notice is given unattended; how soon a team is told and whether migration guidance is
+# Not covered, because undecided: the limits within which notice is given unattended; how soon a team is told and whether migration guidance is
 # part of the notice; what follows a missed or false alert found at the review; receivers outside Product
 # engineering; what happens when a provider's announcements cannot be read.
 # See Open questions in capabilities/model-provider-watch.md.
@@ -44,3 +44,16 @@ Feature: Model provider watch
     When the risk of the Product Team's AI agents is reported to Enterprise risk
     Then the report is the Product Team's own
     And the model provider watch has reported no Product Team's agent risk in its place
+
+  Scenario: The teams to tell are read from the products' shipped-component records
+    Given an AI model provider has announced a change to a model
+    And a Product Team records the AI models it depends on with the components it ships
+    When the watch finds whom to tell
+    Then it reads the products' shipped-component records
+    And it does not read model dependencies from the one register of recommendations and adoptions
+
+  Scenario: The notice goes to Product engineering, which passes it on inside the team
+    Given a Product Team is known to depend on a model whose provider has announced its end of support
+    When the model change notice is given
+    Then it goes to Product engineering
+    And passing it to Purchasing & outside services and SRE is the Product Team's own, inside the team

@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
 ---
 
 # Product health assessment: capability contract
@@ -31,7 +32,7 @@ Promises the team that the judgement of whether its product and the team remain 
 | --- | --- | --- | --- | --- |
 | Product health: the roadmap and the product results | The agreed roadmap and the product's results, as evidence of health | Product roadmap & improvement; Roadmap steward (context-map row "product health"; graph edge "source of product health") | no | always |
 | Usage and results analysis | The team's own analysis of usage and results | Business analytics; Business analyst (contributing role). The context-map row "usage insights" ends in Product roadmap & improvement, so it arrives through that subdomain (open question 3) | no (*Proposed*: stated by kind) | Open (open question 3) |
-| Other health signals | Account health, reliability and the product P&L, as `pt:journey/product-health-and-continuity-review`, stage 1, collects them | Customer success & accounts; SRE; Team budget & P&L. No context-map row carries them here (open question 3) | no | Open (open question 3) |
+| Other health signals | Account health, reliability and the product P&L, as `pt:journey/product-health-and-continuity-review`, stage 1, collects them | Customer success & accounts; SRE; Team budget & P&L. Account health crosses into Product roadmap & improvement aggregated, without personal data, and the P&L reaches it as an agreed message from Team budget & P&L (Product Evolution 19); both then arrive here through that subdomain, inside the domain. Reliability has no row (open question 3) | no | Open (open question 3) |
 | The Continuity steward's judgement | Whether the product and its team remain sustainable, in the accountable role's judgement | Continuity steward | Open: it is a judgement about people (open question 5) | for a health judgement to stand |
 
 ## Outputs
@@ -105,7 +106,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `mgmt:journey/po
 
 1. How the health judgement reaches the Management Team: inside the product results report, as its own message, inside a succession case, or not at all. No context-map row leaves Product succession & continuity.
 2. What "sustainable" and "failing" mean for a product and for a team (Product Team domain map, open question 5).
-3. Which indicators are computed, from which results and period, and whether account health, reliability, the product P&L and usage analysis are inputs; no context-map row carries the first three to Product succession & continuity.
+3. Which indicators are computed, from which results and period, and whether account health, reliability, the product P&L and usage analysis are inputs. *Partly settled (Product Evolution 19):* account health (aggregated, without personal data) and the P&L reach Product roadmap & improvement on agreed rows, so they can reach this capability inside the domain; reliability still has no row.
 4. Whether the judgement stands on the Continuity steward's word or on the team's consensus, and what follows when members or the Management Team disagree.
 5. What the judgement may say about named members, who may see it and how long it is kept. No legal point is stated here; US federal and state law (states not listed) and Canadian law on employee personal information would bear on it and no source is in the RAG.
 6. Whether the capability is agreed: its basis in the graph is a proposal.

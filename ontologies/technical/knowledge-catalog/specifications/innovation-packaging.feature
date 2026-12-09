@@ -7,11 +7,15 @@
 #          ontologies/technical/domain-models/context-map.md (rows "validated innovations" and "reusable components"),
 #          ontologies/technical/domain-models/journey-map.md (Turning agent methods into reusable tooling, stage 5),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
-#          tech:catalog/contract/cross-context-validation (guarantees 1, 2 and 4)
+#          tech:catalog/contract/cross-context-validation (guarantees 1, 2 and 4),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7;
+#          AI & Agent Engineering 11; Delivery Practices & Tooling 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046, tech-045)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: what a package holds; whether a readiness judgement comes first; whether released
-# tooling goes to Component intake; whether the Technical Team's own tooling is a recommendation; a licence check.
+# Not covered, because undecided: what a package holds; where packaging falls relative to reuse readiness and the
+# licence check; whether packaged innovations other than agent tooling go to Component intake; whether the
+# Technical Team's own tooling is a recommendation.
 # See Open questions in capabilities/innovation-packaging.md.
 Feature: Innovation packaging
 
@@ -38,3 +42,32 @@ Feature: Innovation packaging
     When it passes on from Packaging & dissemination
     Then nothing is recorded in the recommendation and adoption register by packaging itself
     And adopting it is each team's own choice, and the Technical Team runs it in no product
+
+  Scenario: A packaged innovation goes towards a standard only through the pattern catalog
+    Given a packaged innovation has been released
+    When it is put forward as a possible standard
+    Then packaging drafts no standard proposal and sends nothing straight to Technical standards
+    And the item can go towards a standard proposal only through the pattern catalog, once it is proven in use
+
+  Scenario: A packaged innovation outside the maintained reusable set is corrected only on approval
+    Given a packaged innovation is not in the maintained reusable set
+    And adopters have been told of a fault in it
+    When a correction is proposed
+    Then the packaged innovation is corrected only once the Innovation disseminator has approved the correction
+
+  Scenario: A packaged innovation outside the maintained reusable set is withdrawn only on approval
+    Given a packaged innovation is not in the maintained reusable set
+    When its withdrawal is proposed
+    Then it is withdrawn only once the Innovation disseminator has approved the withdrawal
+
+  Scenario: A packaged innovation in the maintained set is not corrected here
+    Given a packaged innovation is in the maintained reusable set
+    When a correction or withdrawal is asked for in Innovation packaging
+    Then nothing is corrected or withdrawn there
+    And the request goes through Component advisory and withdrawal
+
+  Scenario: Agent tooling follows the full innovation path
+    Given agent tooling built from a domain agent method or from another team's process has been validated beyond its origin
+    When it is packaged
+    Then it also goes through reuse readiness, the licence check, component intake and adoption documentation
+    And teams are helped to adopt it in Component adoption support, not in Adoption support

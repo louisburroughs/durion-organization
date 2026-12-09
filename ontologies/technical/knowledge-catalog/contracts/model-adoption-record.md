@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
 ---
 
 # Model adoption record: capability contract
@@ -34,12 +35,14 @@ Promises the registry's own capabilities, and the teams that adopt registered mo
 | An adopted model | That a registered model, in a version, is part of an adopting team's product model, approved by its Domain modeler | Domain modeling & context mapping of the adopting Product Team (Shared model registration, output "An adopted model", `pt:catalog/contract/shared-model-registration`). An input fact, not a request to approve | no | to record |
 | The registry entry | The registered model with its governing team (and its version, once a versioning convention exists) | Shared semantic model registry (Semantic model registration) | no | always |
 | A request for the recorded adopters | Which registered model is asked about | Shared semantic model registry (Shared model fault notification; Semantic registry curator) | no | to read |
+| A shared decision not to adopt | That a team decided not to adopt a registered model, with its reason, put forward by the team's own choice | Domain modeling & context mapping of the Product Team (Knowledge Engineering 6). Open: how it reaches the record, as for an adoption (open question 2) | no | only when the team chooses to share it |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The adoption record entry | That a named team has adopted a registered model, in a version | Shared semantic model registry; readable by the Semantic registry curator | no |
+| A recorded decision not to adopt | That a named team decided not to adopt a registered model, with its reason, as the team shared it | Shared semantic model registry; readable by the Semantic registry curator and the model's governing team | no |
 | The recorded adopters of a model | Every team recorded as having adopted the model, each with its version, or that none is recorded | Shared semantic model registry (Shared model fault notification, `tech:catalog/contract/shared-model-fault-notification`, input "The recorded adopters"; Semantic registry curator) | no |
 
 ## Preconditions
@@ -56,8 +59,9 @@ Promises the registry's own capabilities, and the teams that adopt registered mo
 3. Adoptions of registered models are recorded only here, never in the recommendation and adoption register, and adoptions of recommended items are never recorded here (scenario "Shared model adoptions and recommended item adoptions are kept in separate records"; policy points 1 and 2).
 4. Recording never changes the model or who governs it, and never changes, approves, requires or stops anything in the adopting team's ontology (scenario "Recording an adoption governs nothing"; `tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them`, point 1; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2; context-map design rules).
 5. The recorded adopters of a model can be read, each with its version, and a model with none is shown as having no recorded adopter (scenario "The recorded adopters of a model can be read"; `tech:catalog/contract/shared-model-fault-notification`, precondition 3).
+6. A decision not to adopt is recorded, with its reason, only when the team chooses to share it; nothing is asked of a team that does not, and a recorded decision is not counted as an adopter ("A decision not to adopt is recorded only when the team shares it"; Knowledge Engineering 6).
 
-Not promised, because nothing recorded supports it: a record of a decision not to adopt (entry, open question 1); a version named by any convention other than the registry entry's (entry, open question 3); removal or change of an adopter when a team stops using a model or its product changes hands (entry, open question 4); a retention period (entry, open question 5); reading by anyone outside the registry (entry, open question 6).
+Not promised, because nothing recorded supports it: a version named by any convention other than the registry entry's (entry, open question 3); removal or change of an adopter when a team stops using a model or its product changes hands (entry, open question 4); a retention period (entry, open question 5); reading by anyone outside the registry (entry, open question 6).
 
 ## Error behaviour
 
@@ -71,7 +75,7 @@ Not promised, because nothing recorded supports it: a record of a decision not t
 | An adoption of a registered model is put forward for the recommendation and adoption register | `tech.declined.shared-semantic-models-are-registered-separately` (existing) | It is not entered there (guarantee 3) | Has it recorded here |
 | A version must be recorded, the registry entry names none, and no versioning convention exists | `tech.undecided.registered-model-versioning-not-defined` (existing) | Nothing is recorded on an assumed version | Stops and raises the open question (entry, open question 3) |
 | The record is asked to approve, require or stop an adoption, judge compatibility, change a model or its governing team, or change a team's ontology | `tech.declined.outside-model-adoption-record` | Nothing is approved, judged or changed (guarantee 4) | The adopting team decides in Shared model registration; the governing team changes its model; compatibility is judged in Model reuse compatibility assessment |
-| A team's decision not to adopt is put forward for the record | `tech.undecided.decision-not-to-adopt-recording-not-defined` | Nothing is recorded on an assumed rule | Stops and raises the open question (entry, open question 1) |
+| A team's decision not to adopt is to be recorded and the team has not chosen to share it | `tech.declined.outside-model-adoption-record` | Nothing is recorded and nothing is asked of the team (guarantee 6) | The team shares it, with its reason, if it chooses |
 | A team is to be removed from, or have its adoption ended in, the record (it stopped using the model, or its product was handed over, retired or sold) | `tech.undecided.model-adoption-end-not-defined` | The record stands unchanged | Stops and raises the open question (entry, open question 4) |
 | An adoption is asked for that is not recorded | `tech.not-found.model-adoption-not-found` | Nothing changes | Checks which model and team are meant |
 
@@ -104,7 +108,7 @@ Outside this journey and not reported as an edge here: `tech:capability/shared-m
 
 ## Open questions
 
-1. Whether a decision not to adopt is recorded (entry, open question 1).
+1. Settled 7 December 2026 (Knowledge Engineering 6): a decision not to adopt is recorded only when the team chooses to share it, with its reason (guarantee 6).
 2. How an adoption reaches this record: the cross-domain contract's "Required" table lists the team's decision to adopt only for adoption help; adding "An adopted model" there needs agreement from `pt-product-ontology` (entry, open question 2).
 3. The versioning convention (entry, open question 3).
 4. How a team leaves the record or changes its version outside `tech:journey/shared-model-version-update` (entry, open question 4).

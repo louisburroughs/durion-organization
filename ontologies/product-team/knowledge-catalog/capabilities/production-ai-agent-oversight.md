@@ -17,6 +17,11 @@ sources:
   - bss:catalog/contract/legal-hold-handling
   - tech:catalog/policy/model-providers-watched-in-automation-agent-tooling
   - mgmt:catalog/capability/enterprise-risk-register
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
 ---
 
 # Production AI agent oversight
@@ -34,7 +39,7 @@ The graph relates the capability to:
 - **Technical standards** (Technical Team), proposal of the AI agent standards, and **Standards** (Management Team), their approval. Rows "Product engineering | approved standards" and "technical standards", into the Product Team (they land in Product engineering, not SRE).
 - **Automation & agent tooling** (Technical Team): agent tooling, watch on AI model providers and notice of a model change. Rows "SRE | observability practices & tooling" (Reliability & observability practices) and "Product engineering | Notice when an AI model provider changes a model or ends support".
 - **Catalog stewardship & change control** (Product Team, Product Ontology): correction of the catalog rule an agent acted on. No context-map row links SRE with it.
-- **Enterprise risk** (Management Team): the team's report of its own agents' risk. Row "SRE | The risk from the team's own AI agents | Out to the Management Team", carried by [`sre-to-enterprise-risk-risk-from-own-ai-agents`](../contracts/sre-to-enterprise-risk-risk-from-own-ai-agents.md).
+- **Enterprise risk** (Management Team): the team's report of its own agents' risk. Row "SRE | The risk from the team's own AI agents | Out to the Management Team", carried by [`sre-to-enterprise-risk-risk-from-own-ai-agents`](../contracts/sre-to-enterprise-risk-risk-from-own-ai-agents.md). Decided (open register, pt-029; confirmed 9 December 2026): AI-agent risk also joins the team's periodic risk report (`pt:capability/team-risk-reporting`) as a periodic input from this capability, sent through Project management; an event (an AI-agent incident, customer data loss, an emergency) keeps its own route to Enterprise risk. What the periodic report holds is Enterprise risk's policy content (P) and is not fixed here.
 - **Records management & retention** (Business Support Team): the retention schedule and legal holds the agent's logs are kept under. No context-map row carries either to the Product Team.
 
 ## Roles
@@ -72,7 +77,7 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - When the agent is halted automatically: the rules for an automatic halt are not recorded.
-- Who agrees that the agent may return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5).
+- Who agrees that the agent may return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Settled on 7 December 2026 is what must be in place first: a halted agent returns to full service only after its rule is corrected and the tools are released, and may run restricted meanwhile (Product Development 5). Agent activity feeds Business Support's Security monitoring; the team, as holder, forwards the agreed security events, and how they get there is Business Support's to decide (Product Development other 18; Data Management & Security 1). In a security incident the team's halt control stops the agent first, and the team restores it once the Security incident responder agrees (Data Management & Security 3); after any other halt, the further approver is still open.
 - The AI standards are not written.
 
 ## Rules it depends on
@@ -104,7 +109,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Who agrees the agent's return to service** after a halt (journey gap). The graph's mode reason makes the Site reliability engineer accountable for restoring; the journey says it is not decided. For the steward.
+1. **Who agrees the agent's return to service** after a halt (journey gap). The graph's mode reason makes the Site reliability engineer accountable for restoring; the journey says it is not decided. Product Development 5 (7 December 2026) settles the conditions (rule corrected, tools released, restricted running meanwhile) but names no further approver. Data Management & Security 3 names the Security incident responder for a halt in a security incident; open for any other halt.
 2. **Automatic halts.** Which wrong actions halt the agent with no person's approval; the mode reason calls them "rule-based" and no rule is written. Needs agreement from `tech-ai-agent-engineering` (proposal) and `mgmt-shared-operations` (Standards).
 3. **The AI standards** that oversight works within are not written.
 4. **How the schedule and holds reach SRE.** No context-map row carries them (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.

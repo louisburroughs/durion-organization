@@ -103,10 +103,10 @@ operations:
         required: always
     outputs:
       - fact: "The request for evidence"
-        to: "pt:team"
+        to: "pt:subdomain/sales-customer-contracts"
         personal_data: true
     preconditions: [1]
-    guarantees: [6]
+    guarantees: [6, 7]
     errors:
       - "mgmt.not-found.payment-dispute-not-found"
       - "mgmt.undecided.chargeback-evidence-route"
@@ -122,7 +122,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was asked of the team was only what the response needs."
     open: true
-    open_note: "No context-map row carries the request or the evidence, and who in the team answers is a parked role question (contract open question 2)."
+    open_note: "The request goes to Sales & customer contracts, whose evidence-supply step draws on the contract register (Go-to-Market 16). No context-map row carries the request or the evidence, and which role answers is a parked role question (contract open question 2)."
 
   - id: "mgmt:operation/payment-dispute-handling/issue-chargeback-response"
     purpose: "Send the response to a routine chargeback, with its evidence, through the billing provider."
@@ -134,7 +134,7 @@ operations:
       It never sends customer data beyond what is settled for the provider.
     inputs:
       - fact: "The facts of the customer's account and service"
-        from: "pt:team"
+        from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
         required: always
         note: "No context-map row carries it (contract open question 2)."
@@ -248,7 +248,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that only chargebacks the provider handed back were handed over, with their evidence."
     open: true
-    open_note: "Which Disputes & claims capability receives it and whether a hand-over needs approval before effect are open (contract open questions 1 and 4)."
+    open_note: "Lawsuit and claim intake receives it and records the claim on the hand-back alone (Go-to-Market 17). Whether a hand-over needs approval before effect on this side is open (contract open question 4)."
 
 events:
   - id: "mgmt:event/payment-dispute-handling/chargeback-handed-back"

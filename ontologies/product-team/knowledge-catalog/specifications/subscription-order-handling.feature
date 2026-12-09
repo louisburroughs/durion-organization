@@ -4,32 +4,90 @@
 # capability: pt:capability/subscription-order-handling
 # sources: ontologies/product-team/domain-models/domain-map.md (Decisions from review: off-boarding; customer
 #          credit; service credits and refunds), ontologies/product-team/knowledge-graph/graph.yaml
-#          (description and mode reason), ontologies/product-team/domain-models/context-map.md (billing data)
+#          (description and mode reason), ontologies/product-team/domain-models/context-map.md (billing data),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2, 3, 4, 14, 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-# Not covered, because undecided: notice to existing subscribers and their migration between plans; a change
-# the plan's rules do not cover; a self-service customer's acceptance of standard terms; an order before a
-# trade-screening result. See Open questions in capabilities/subscription-order-handling.md.
+# Not covered, because undecided: a change the plan's rules do not cover; a self-service customer's
+# acceptance of standard terms. See Open questions in capabilities/subscription-order-handling.md.
 Feature: Subscription order handling
 
-  Scenario: An agreed order becomes an active subscription
-    Given an order has been agreed with a customer
-    And the plan and price ordered are set up in the billing service
-    And the subscription is set up to be paid by card on file or prepayment
+  Scenario: An order is taken on a signed contract in the register
+    Given a customer contract is signed
+    And it has a confirmed entry in the customer contract register
     When the order is taken
-    Then the subscription is active on the plan and price agreed
+    Then the order is recorded as taken and not active
+    And its payment terms are set after it is taken
+
+  Scenario: A taken order becomes an active subscription once a payment method is usable
+    Given an order has been taken
+    And the plan and price ordered are configured in the billing service
+    And the subscription's payment terms are set and the payment method is usable
+    And the customer's trade-screening result is clear
+    When the subscription is activated
+    Then the subscription is active on the plan and price agreed and in place in the billing service
     And its billing data reaches Revenue collection & billing operations
 
   Scenario: No subscription is activated without card on file or prepayment
-    Given an order has been agreed with a customer
-    And the customer has given no card on file and chosen no prepayment
-    When the order is taken
+    Given an order has been taken
+    And the customer has given no card on file and chosen no prepayment, or the method given cannot be used
+    When the subscription is to be activated
     Then the subscription is not activated
+
+  Scenario: A failed activation leaves the order taken and the customer won
+    Given an order has been taken on a signed contract
+    When activation fails because the payment method cannot be used or the billing service does not put the subscription in place
+    Then the order stays taken and not active
+    And the customer is still won
+    And Customer success & accounts is told
+
+  Scenario: No subscription is activated or billed before a clear screening result
+    Given an order has been taken, or a customer has signed up by self-service
+    And the customer's trade-screening result is pending or has not come back
+    When the subscription is to be activated or the first fee billed
+    Then the subscription is not activated
+    And nothing is billed
+
+  Scenario: A self-service first fee runs with no person present
+    Given a customer has signed up by self-service on a published plan
+    And its trade-screening result is clear
+    And it has given a card on file or chosen prepayment
+    When the order is taken and activated
+    Then no person from Durion needs to be present
+    And a person confirms any irreversible or outward effect beyond the approved offering
+
+  Scenario: A self-service start outside the approved offering goes to a person
+    Given a customer starts a subscription by self-service
+    And the plan or first fee asked for is outside the approved offering
+    When the order is to be taken and activated
+    Then it is not charged unattended
+    And a person confirms it
 
   Scenario: A change to a subscription follows the plan's rules
     Given a customer has an active subscription
     When an upgrade, a downgrade or a cancellation is asked for
     Then the change is carried out as the plan's rules say
     And nothing about the change is decided case by case
+
+  Scenario: A self-service upgrade within the plan's rules comes straight to order handling
+    Given a customer has an active subscription
+    When the customer upgrades by itself within the plan's rules
+    Then the upgrade is carried out here
+    And it does not pass through Account expansion or Sales & customer contracts
+
+  Scenario: A negotiated expansion changes the subscription only once its setup is agreed
+    Given a negotiated expansion has been signed through Sales & customer contracts
+    And its setup has not been agreed
+    When the subscription change is asked for
+    Then the subscription is not changed
+
+  Scenario: Existing customers keep their terms until renewal
+    Given the team has changed a price or a plan
+    And a customer holds a subscription on the old price or plan
+    When the change is published
+    Then the customer's subscription is not changed before its renewal
+    And at renewal the subscription is changed when Customer success & accounts moves the customer
 
   Scenario: Order handling sets no price and decides no refund
     Given a change to a subscription is asked for

@@ -15,6 +15,12 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - bss:catalog/capability/marketing-method-library
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
 ---
 
 # Marketing template provision
@@ -31,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Marketing methods steward (`bss:role/marketing-methods-steward`).
 - Contributing: Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`): "Use of the templates as training material and report of adaptation difficulties".
-- Users, not roles of this capability: the Product marketer (`pt:role/product-marketer`) adapts the templates for the team's product (graph: `relates_to` Marketing, "adaptation of the templates to its product"; `pt:journey/marketing-campaign`, stage 2; `bss:journey/marketing-method-lifecycle`, stage 6). In the lifecycle's stage 6 the Brand and communications steward (`mgmt:role/brand-communications-steward`) also uses what the library publishes; whether templates reach the Management Team is open (open question 4).
+- Users, not roles of this capability: the Product marketer (`pt:role/product-marketer`) adapts the templates for the team's product (graph: `relates_to` Marketing, "adaptation of the templates to its product"; `pt:journey/marketing-campaign`, stage 2; `bss:journey/marketing-method-lifecycle`, stage 6). In the lifecycle's stage 6 the Brand and communications steward (`mgmt:role/brand-communications-steward`) also uses what is published; templates cross on the rows "marketing methods, training" to Product Teams and to the Management Team (decided, Marketing & Analytics Enablement 5).
 
 ## How it is done
 
@@ -44,10 +50,11 @@ One of these, each from a journey map (candidates):
 - A Product Team or the Management Team asks for a marketing template the library lacks, or one in use no longer fits (`bss:journey/marketing-method-lifecycle`, trigger and stage 2, "Drafting of the method or template").
 - A change in advertising, consent or privacy law affecting marketing has been identified and the affected templates are to be updated (`bss:journey/marketing-rule-change-update`, stage 3, "Update of methods and templates").
 - A team picks up a published template for its own campaign (`pt:journey/marketing-campaign`, stage 2, "Campaign planning"). Picking one up needs no request.
+- A checked template is to be published (`bss:journey/marketing-method-lifecycle`, stage 5), or the library's scheduled review point is reached and the templates are reviewed (`bss:journey/method-library-review`, stage 2). Both decided (Marketing & Analytics Enablement 5); the graph does not yet show this capability at either stage.
 
 ## Ends when
 
-An approved marketing template is published for teams to adapt for their own products, kept current and, in the end, retired (`bss:journey/marketing-method-lifecycle`, outcome: "A compliant marketing method or template is published in the shared library, kept current and retired when no longer useful"). After a change in marketing rules: the affected templates are updated and teams using them are told (`bss:journey/marketing-rule-change-update`, outcome). Retirement and telling teams are not covered by any capability (see Open questions).
+An approved marketing template is published by this capability for teams to adapt for their own products, kept current and, in the end, retired (`bss:journey/marketing-method-lifecycle`, outcome: "A compliant marketing method or template is published in the shared library, kept current and retired when no longer useful"). A template is retired when a scheduled review marks it to retire; it stays readable, marked retired, for a notice period (Marketing & Analytics Enablement 4). After a change in marketing rules: the affected templates stay available, flagged as carrying a superseded constraint, until updated; teams using them are told and each re-checks its own material (`bss:journey/marketing-rule-change-update`, outcome; Marketing & Analytics Enablement 3). The route by which teams are told is not recorded (see Open questions).
 
 ## Exceptions
 
@@ -56,16 +63,21 @@ Settled by recorded text:
 - Business Support is asked to adapt a template for a team's product, or to produce the team's marketing material or campaign: it declines; the team adapts the template and produces its own marketing ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
 - A team adapts a published template for its own product without approval from Business Support: methods, templates and training are published once and each team produces its own marketing with them (Business Support context map, section 2, open host service; design principles 1 and 2). The product brand the team adapts to stays with the team (Management domain map, Brand & corporate communications row).
 
+Settled by decision (Business Support, `decisions-steward-survey.md`):
+
+- **Check before publication** (Marketing & Analytics Enablement 1): a new or changed template is published only after its advertising, consent and privacy check passes; an unchecked or failed template is not published.
+- **A built-in rule changes** (Marketing & Analytics Enablement 3): the template stays available, flagged as carrying a superseded constraint; teams are told and each re-checks its own material.
+- **Retirement** (Marketing & Analytics Enablement 4): a scheduled review may mark a template to keep, revise or retire; a retired template stays readable, marked retired, for a notice period.
+- **Publication and review by this capability** (Marketing & Analytics Enablement 5): this capability publishes templates at lifecycle stage 5 and reviews them at review stage 2; templates cross on the rows "marketing methods, training".
+- **Corporate brand rules** (Marketing & Analytics Enablement 9): a template may carry them as advice; they bind only if approved as a standard. Needs agreement from `mgmt-strategy-governance`.
+
 Resting on the graph's mode (candidate):
 
 - A drafted or revised template has not been approved by the Marketing methods steward: it is not published, and the last approved release stays the published one.
 
 Not settled; each is an open question:
 
-- A published template is to be retired, or teams still using it are to be told.
-- A template is updated after a change in marketing rules and the teams using it are to be told.
-- A template is to carry the corporate brand's usage rules.
-- A template is to be published before it has been through the advertising, consent and privacy stage.
+- By which route teams using a flagged, updated or retired template are told, and how long the notice period is.
 - A draft template is to be tried with a team before it is published.
 
 ## Rules it depends on
@@ -76,7 +88,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `bss:journey/marketing-method-lifecycle`, stage 2, "Drafting of the method or template".
+- `bss:journey/marketing-method-lifecycle`, stage 2, "Drafting of the method or template", and stage 5, "Publication of the method in the shared library" (stage 5 decided, Marketing & Analytics Enablement 5; not yet in the graph).
+- `bss:journey/method-library-review`, stage 2, "Review of methods, templates, standards and training" (decided, Marketing & Analytics Enablement 5; not yet in the graph).
 - `bss:journey/marketing-rule-change-update`, stage 3, "Update of methods and templates".
 - `pt:journey/marketing-campaign`, stage 2, "Campaign planning".
 
@@ -90,12 +103,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Where a template is published.** `bss:journey/marketing-method-lifecycle` uses this capability at drafting (stage 2) and only the Marketing method library at publication (stage 5). Whether templates are published through the library or by this capability is not recorded (the same question is open for research methods in `bss:catalog/capability/market-and-competitor-research-methods`, open question 3).
-2. Retirement: no capability covers versioning, deprecation notice or retirement of a template, and how teams still using a retired template are told is open (gap in `bss:journey/marketing-method-lifecycle`, stage 7).
-3. How teams using a template are reached when it is updated after a change in marketing rules is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4), and no register links templates to the obligations they carry (same journey, stage 2).
-4. **Whether templates cross on the context-map rows.** The rows to Product Teams and to the Management Team read "marketing methods, training"; the domain-coupling row reads "Methods, templates and training are published once". Whether the rows carry templates is not stated (also open question 5 of `bss:catalog/contract/marketing-methods-training-to-brand-corporate-communications-marketing-methods-training`). The graph links this capability only to a Product Team's Marketing.
-5. How far templates carry the corporate brand's usage rules is not decided (gap in `bss:journey/marketing-method-lifecycle`, stage 4; needs agreement from `mgmt-strategy-governance`).
-6. Whether a template must pass the advertising, consent and privacy stage (stage 3, Marketing compliance guidance) before it is published, or only may: the journey orders the stages, but no rule states the order.
+1. Settled (Marketing & Analytics Enablement 5): this capability publishes templates at stage 5 of `bss:journey/marketing-method-lifecycle` and reviews them at stage 2 of `bss:journey/method-library-review`; the graph's journey stages do not show it there yet. (Whether research methods are published through the library is still open in `bss:catalog/capability/market-and-competitor-research-methods`, open question 3.)
+2. Retirement (decided, Marketing & Analytics Enablement 4): the notice period's length and who marks a template to retire are not recorded.
+3. Teams using a flagged or updated template are told (Marketing & Analytics Enablement 3), but by which route is not set out (gap in `bss:journey/marketing-rule-change-update`, stage 4), and no register links templates to the obligations they carry (same journey, stage 2).
+4. Settled (Marketing & Analytics Enablement 5): templates cross on the rows "marketing methods, training" to Product Teams and to the Management Team. The context-map rows' wording does not yet name templates, and the graph links this capability only to a Product Team's Marketing.
+5. Settled (Marketing & Analytics Enablement 9): the corporate brand's usage rules are advice for templates unless approved as a standard.
+6. Settled (Marketing & Analytics Enablement 1): a template must pass the advertising, consent and privacy stage before it is published.
 7. How a draft template is tried with a team before publication is not described (gap in `bss:journey/marketing-method-lifecycle`, stage 2).
 8. How a template need reaches this subdomain from Service request intake: no context-map row carries it (`bss:journey/marketing-method-lifecycle`, stage 1).
 9. What the "report of adaptation difficulties" from training holds and whether it names anyone is not recorded; it is treated here as feedback about a template, never about an individual.

@@ -35,7 +35,7 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: always
-        note: "Open: how a need from a Product Team or Business Support arrives (contract open question 4)."
+        note: "A need from a Product Team or Business Support arrives by service request (Procurement Advisory 4)."
       - fact: "Estimate of the build and upkeep effort"
         from: "tech:role/component-maintainer"
         personal_data: false
@@ -54,12 +54,10 @@ operations:
         to: "tech:role/sourcing-analyst"
         personal_data: false
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 10, 11]
     errors:
       - "tech.not-ready.component-need-not-stated"
       - "tech.undecided.build-or-buy-criteria-not-defined"
-      - "tech.undecided.billing-third-party-not-decided"
-      - "tech.undecided.evaluation-for-a-team-own-purchase"
     permission: "tech:permission/build-or-buy-evaluation/check-build-or-buy-options"
     callers:
       roles:
@@ -69,7 +67,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the options are weighed against, and what another team may ask of this capability, are open (contract open questions 4 and 6)."
+    open_note: "What the options are weighed against is open (contract open question 6). Another team reaches this capability by service request (Procurement Advisory 4); building the billing service is not weighed (Coaching & Advice 15)."
 
   - id: "tech:operation/build-or-buy-evaluation/record-build-or-buy-outcome"
     purpose: "Record the Sourcing analyst's decision on whether a technical component is to be sourced or built, with the options compared."
@@ -88,6 +86,16 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: always
+      - fact: "Recorded licence advice"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: conditional
+        note: "When advice was given; recorded on receipt in Business Support's licence clearance record (steward survey, Architecture & Standards 7). No context-map row yet."
+      - fact: "A watch finding"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "From Recommended component watch, for a review; the changed recommendation is approved here (steward survey, Architecture & Standards 13). A vendor returned by Procurement for a failed check is reviewed here too: confirm the same vendor after a remedy or approve a changed recommendation, which goes back on the existing selection row (L4, 9 December 2026)."
     outputs:
       - fact: "The build-or-buy outcome"
         to: "tech:subdomain/component-sourcing-build-or-buy"
@@ -95,13 +103,15 @@ operations:
       - fact: "The outcome, for the destination of the component"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
+      - fact: "A changed recommendation"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 8, 9, 11, 12]
     errors:
       - "tech.not-ready.component-need-not-stated"
       - "tech.declined.evaluation-buys-and-builds-nothing"
       - "tech.undecided.build-or-buy-outcome-standing"
-      - "tech.undecided.billing-third-party-not-decided"
     permission: "tech:permission/build-or-buy-evaluation/record-build-or-buy-outcome"
     callers:
       roles:
@@ -130,12 +140,11 @@ operations:
         to: "tech:role/component-maintainer"
         personal_data: false
     preconditions: [3]
-    guarantees: [1]
+    guarantees: [1, 9]
     errors:
       - "tech.not-found.no-build-or-buy-outcome"
       - "tech.not-ready.build-or-buy-not-decided"
       - "tech.withdrawn.build-or-buy-outcome-withdrawn"
-      - "tech.undecided.shared-component-buyer-not-defined"
     permission: "tech:permission/build-or-buy-evaluation/read-build-or-buy-outcome"
     callers:
       roles:
@@ -145,17 +154,18 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a Product Team or Business Support role may read outcomes is open (contract open question 4); none is a caller."
+    open_note: "A Product Team or Business Support reaches this capability by service request (Procurement Advisory 4), but which of their roles may read an outcome is not named; none is a caller yet."
 
   - id: "tech:operation/build-or-buy-evaluation/withdraw-build-or-buy-outcome"
     purpose: "Record that a build-or-buy outcome no longer stands."
     kind: command
     when_to_use: >-
       Use it when the need falls away, or when a recommended component is reviewed and the earlier
-      outcome is no longer to be acted on.
+      outcome is no longer to be acted on. Reusable frameworks & components is told: pending intake
+      stops and a review of the component already in the set starts.
     when_not_to_use: >-
-      Never called by an AI agent. It ends no contract and withdraws no component from the reusable
-      set. It records no new outcome; record one for that.
+      Never called by an AI agent. It ends no contract and removes no component from the reusable
+      set automatically. It records no new outcome; record one for that.
     inputs:
       - fact: "The build-or-buy outcome"
         from: "tech:subdomain/component-sourcing-build-or-buy"
@@ -169,8 +179,11 @@ operations:
       - fact: "That no outcome stands"
         to: "open"
         personal_data: false
+      - fact: "A withdrawn outcome"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [3]
-    guarantees: [3]
+    guarantees: [3, 7]
     errors:
       - "tech.not-found.no-build-or-buy-outcome"
       - "tech.declined.evaluation-buys-and-builds-nothing"
@@ -180,11 +193,11 @@ operations:
         - "tech:role/sourcing-analyst"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Who is told when an outcome is withdrawn is open (contract, error behaviour, last row)."
+    open: false
+    open_note: "Closed by the steward survey (Architecture & Standards 8): Reusable frameworks & components is told; pending intake stops and a review starts, without automatic removal. Closed by tech-044 (9 December 2026): this capability holds the review; it re-evaluates the components in the maintained set that rest on the withdrawn outcome, and no new capability or operation is added."
 
 open_questions:
-  - "No operation serves a Product Team or Business Support: four of their journeys use the capability and no context-map row carries a request or an answer (contract open question 4)."
-  - "No operation buys or hands a purchase to anyone: who buys a component sourced for shared use is not decided (contract open question 2)."
+  - "Teams reach this capability by service request (Procurement Advisory 4), but no context-map row yet carries the request or the answer, and no operation takes a service request (contract open question 4)."
+  - "No operation buys or hands a purchase to anyone: a component used across teams is bought in Procurement (Procurement Advisory 4; contract guarantee 9)."
   - "No events: the only hand-over is inside the Architecture & Standards domain."
   - "No review of the personal-data flags by Data Management & Security has been done."

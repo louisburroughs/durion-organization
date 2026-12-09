@@ -17,19 +17,21 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-078)
 ---
 
 # Scope change modeling: capability contract
 
-Promises the team, Product roadmap & improvement and Catalog stewardship & change control that the product's domain model is reworked only for a confirmed scope change or an approved proposed ontology, that the reworked model is the agreed model only once the team has agreed it by consensus, and that reworking the model decides no change of mandate and changes nothing in the catalog.
+Promises the team, Product roadmap & improvement and Catalog stewardship & change control that the domain model of an existing product is reworked only for a confirmed scope change (a proposed ontology for a new product is drafted in Strategic domain modeling, Product Evolution 2; open register pt-078), that the reworked model is the agreed model only once the team has agreed it by consensus, and that reworking the model decides no change of mandate and changes nothing in the catalog.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The confirmed scope change | A change to what the product covers, recognised and confirmed in Scope change initiation | Product roadmap & improvement (context map, "scope changes"); Roadmap steward (`pt:role/roadmap-steward`) | no | when the roadmap changes scope (one of the two triggers) |
-| The proposed ontology | The outline of the ontology a new product would start from, approved by the Venture proposer | New product & ontology proposals (cross-domain contract, Exposed); Venture proposer (`pt:role/venture-proposer`) | no | when a new ontology is proposed (one of the two triggers). Open: whether this capability receives it (entry, open question 2) |
-| The model of the product's domain | The product's business scope and its division into subdomains, draft or agreed | Domain modeling & context mapping (Strategic domain modeling, `pt:catalog/contract/strategic-domain-modeling`, outputs) | no | always for a scope change; Open for a new product (entry, open question 2) |
+| The confirmed scope change | A change to what the product covers, recognised and confirmed in Scope change initiation | Product roadmap & improvement (context map, "scope changes"); Roadmap steward (`pt:role/roadmap-steward`) | no | when the roadmap changes scope (the one trigger) |
+| ~~The proposed ontology~~ | Removed 9 December 2026 (Product Evolution 2; open register pt-078): a proposed ontology is drafted in Strategic domain modeling and is not an input of this capability | | | |
+| The model of the product's domain | The product's business scope and its division into subdomains, draft or agreed | Domain modeling & context mapping (Strategic domain modeling, `pt:catalog/contract/strategic-domain-modeling`, outputs) | no | always, for a scope change of an existing product |
 | Impact on catalog entries | Which catalog entries the reworked model touches | Catalog steward (`pt:role/catalog-steward`), Catalog stewardship & change control (graph, contributing role) | no | when catalog entries exist |
 | The team's agreement | That the team has agreed the reworked model by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row runs this way | no | always, for the reworked model to be the agreed model |
 
@@ -37,21 +39,21 @@ Promises the team, Product roadmap & improvement and Catalog stewardship & chang
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| A drafted reworked model | The domain model and its division into subdomains, revised for one scope change or one proposed ontology | Domain modeler (`pt:role/domain-modeler`), Domain modeling & context mapping | no |
+| A drafted reworked model | The domain model and its division into subdomains, revised for one scope change | Domain modeler (`pt:role/domain-modeler`), Domain modeling & context mapping | no |
 | The agreed reworked model | The reworked model the team has agreed, as the product's agreed model | Catalog stewardship & change control (context map, "agreed model"); Catalog steward | no |
 
 No input or output is personal data.
 
 ## Preconditions
 
-1. A scope change has been confirmed in Scope change initiation (`pt:capability/scope-change-initiation`; context map, "scope changes"), or a proposed ontology approved by the Venture proposer is available (`pt:catalog/contract/proposed-ontology-drafting`, guarantees 1 and 3). Specification, "Nothing is reworked without a confirmed scope change or an approved proposed ontology".
-2. For a scope change: a model of the product's domain exists, draft or agreed (`pt:capability/strategic-domain-modeling`). Specification, "A reworked model the team agrees becomes the agreed model", second Given. Open for a new product (entry, open question 2).
+1. A scope change has been confirmed in Scope change initiation (`pt:capability/scope-change-initiation`; context map, "scope changes"). Specification, "Nothing is reworked without a confirmed scope change". (The second condition, an approved proposed ontology, is withdrawn: Product Evolution 2; open register pt-078.)
+2. A model of the product's domain exists, draft or agreed (`pt:capability/strategic-domain-modeling`). Specification, "A reworked model the team agrees becomes the agreed model", second Given.
 3. For the reworked model to be the agreed model: the team has agreed it by consensus (`pt:capability/consensus-decision-making`; `pt:catalog/invariant/consensus-not-voting`, point 1; stage 5 of `pt:journey/product-scope-change`). Specification, same scenario. Open: what that agreement requires (entry, open question 3).
 
 ## Guarantees
 
 1. A reworked model the team has agreed is the product's agreed model and is available to Catalog stewardship & change control ("A reworked model the team agrees becomes the agreed model").
-2. No reworked model is drafted without a confirmed scope change or an approved proposed ontology ("Nothing is reworked without a confirmed scope change or an approved proposed ontology").
+2. No reworked model is drafted without a confirmed scope change ("Nothing is reworked without a confirmed scope change").
 3. Nothing passes as the agreed model until the team has agreed it; a draft is a draft whoever or whatever drafted it ("A drafted rework is a draft until the team has agreed it").
 4. A vote or a tie-breaker agrees no reworked model ("A vote does not agree a reworked model").
 5. The capability does not decide whether a change stays within the product mandate, authorizes no reserved change, approves no meaning and changes nothing in the catalog ("Reworking the model authorizes no change of mandate and records nothing in the catalog").
@@ -63,9 +65,8 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A rework is asked for and no scope change has been confirmed in Scope change initiation | `pt.not-ready.scope-change-not-confirmed` (*new*) | Nothing is drafted (guarantee 2) | Has the scope change confirmed in Scope change initiation |
-| A rework is asked for from a proposed ontology the Venture proposer has not approved | `pt.not-ready.proposed-ontology-not-approved` | Nothing is drafted (guarantee 2) | Waits for the Venture proposer's approval |
 | A rework for a scope change is asked for and no model of the product's domain exists | `pt.not-found.domain-model-not-found` | Nothing is drafted (precondition 2) | Has the domain modelled first (Strategic domain modeling) |
-| A reworked model is asked for and none, draft or agreed, exists for that scope change or proposed ontology | `pt.not-found.reworked-model-not-found` (*new*) | Nothing is returned as a reworked model | Checks which change is meant, or has the rework drafted |
+| A reworked model is asked for and none, draft or agreed, exists for that scope change | `pt.not-found.reworked-model-not-found` (*new*) | Nothing is returned as a reworked model | Checks which change is meant, or has the rework drafted |
 | The agreed reworked model is asked for, or to be passed on, and the team has not agreed it | `pt.not-ready.domain-model-not-agreed` | Nothing passes as the agreed model (guarantee 3) | Puts the drafted rework to the team |
 | The team has not reached consensus on the reworked model | `pt.declined.consensus-not-reached` | The rework stays a draft (guarantees 3 and 4) | Keeps working on it, asks Business Support for coaching, or escalates an unresolved issue (invariant, point 3) |
 | A vote or tie-breaker is offered as the team's agreement | `pt.declined.vote-or-tie-breaker` | No reworked model is agreed by it (guarantee 4) | Returns to seeking consensus |
@@ -89,7 +90,7 @@ Only capabilities of `pt:journey/product-scope-change` are listed.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Scope change initiation (`pt:capability/scope-change-initiation`) | triggers | Scope change modeling | A confirmed scope change starts the rework (graph description of Scope change initiation, "starting that change with the domain model"; context map, "A change of scope starts with the model"). Not `requires`: precondition 1 also holds from an approved proposed ontology |
+| Scope change initiation (`pt:capability/scope-change-initiation`) | triggers | Scope change modeling | A confirmed scope change starts the rework (graph description of Scope change initiation, "starting that change with the domain model"; context map, "A change of scope starts with the model"). The edge is `triggers` (as in the graph) |
 | Scope change modeling | parallel_with | Bounded context mapping (`pt:capability/bounded-context-mapping`) | Both at stage 2, no order; the model and its contexts are reworked together (`pt:journey/scope-change-remodeling`, stage 2, "Rework of the model and contexts") |
 | Scope change modeling | precedes | Roadmap prioritization (`pt:capability/roadmap-prioritization`) | Order only: stage 2 before stage 3, "Check against the product mandate" |
 | Scope change modeling | precedes | Consensus decision-making (`pt:capability/consensus-decision-making`) | Order only: the rework drafted at stage 2 is decided at stage 5, "Team decision and model record" |
@@ -103,12 +104,12 @@ Not reported: Change impact tracing (`pt:capability/change-impact-tracing`), als
 - Specification: [`../specifications/scope-change-modeling.feature`](../specifications/scope-change-modeling.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): none.
-- Cross-domain contracts it relies on: [`proposed ontology`](new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology.md) (owned by New product & ontology proposals). None exists yet for "scope changes" (it would be owned by Product roadmap & improvement).
+- Cross-domain contracts it relies on: none now. The `proposed ontology` contract no longer reaches this capability (Product Evolution 2; open register pt-078). None exists yet for "scope changes" (it would be owned by Product roadmap & improvement).
 
 ## Open questions
 
 1. Where a scope change becomes a replacement of the product mandate (gap on stage 3).
-2. Whether this capability or Strategic domain modeling receives the proposed ontology, and what is reworked for a new product.
+2. *Decided (Product Evolution 2; open register pt-078):* Strategic domain modeling drafts a new product idea's ontology outline; this capability stays for changes to an existing product.
 3. What agreement a reworked model needs; if less than the whole team's consensus, precondition 3 and guarantee 1 change.
 4. What becomes of a reworked model when a reserved change is declined (gap on stage 4).
 5. The team's agreement crosses from the team's Management domain to Product Ontology with no context-map row.

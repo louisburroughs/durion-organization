@@ -9,6 +9,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # People strategy
@@ -37,7 +38,7 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: str
 
 ## Starts when
 
-The corporate strategy, the product portfolio plan or the funding envelopes change, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`). In that journey the drafting is stage 3, after the intake of corporate themes, portfolio plans and funding envelopes (stage 1) and the collection of the teams' own staffing intentions (stage 2).
+The corporate strategy or the product portfolio plan changes, or the planning cycle comes round (trigger of `mgmt:journey/people-strategy-and-workforce-planning`). Funding envelopes are not taken in: the plan takes the portfolio's team capacity needs, not funding envelopes (steward survey Human Resources 15); the journey's trigger and stage 1 still name them. In that journey the drafting is stage 3, after the intake of corporate themes and portfolio plans (stage 1) and the collection of the teams' own staffing intentions (stage 2).
 
 ## Ends when
 
@@ -45,11 +46,15 @@ The people strategy is agreed by the Management Team (stage 5 of the journey, by
 
 ## Exceptions
 
-None of these is settled by a recorded decision; each is an open question.
+Settled by recorded decisions:
+
+- The people strategy is agreed by the Management Team's consensus alone; no other approval comes before or after it (steward survey Human Resources 15).
+- The people strategy and the workforce plan inform the teams and bind none: neither bears on a team's own hiring decision (steward survey Human Resources 15).
+
+Not settled; each is an open question:
 
 - No corporate themes and goals are set to follow.
 - The Management Team does not reach consensus on the drafted strategy. The route for the Management Team's own deadlocks is recorded (Business Support coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the domain and the weight of the matter); whether the people strategy is weighty enough, and which of the two would decide, is not.
-- The drafted strategy would bear on a team's own hiring decision. Hiring decisions stay with the teams (Management domain map, Human Resources); how far a company-wide people strategy reaches a team is not recorded.
 
 ## Rules it depends on
 
@@ -77,8 +82,8 @@ No catalog policy or invariant covers the people strategy. Recorded statements t
 ## Open questions
 
 1. What a people strategy holds (its subjects, its period, its form) is not recorded anywhere. Nothing here states it.
-2. That the Management Team agrees the strategy by consensus rests on the candidate journey (stage 5) and on the domain map's statement that the team makes its own collective decisions by consensus. No recorded decision says the people strategy is such a decision, and Governance's list of decisions that belong to the CEO or the CTO names only one entry so far (Management domain map, open question 6).
-3. How far the strategy reaches the teams. Hiring decisions stay with the teams, and Product Teams accept as they are only Management-approved standards, Business Support's security and privacy policies and legal and financial obligations (context-map design rules). Whether the people strategy is published to the teams at all, and as what, is not recorded.
+2. **Closed** (steward survey Human Resources 15): the Management Team's consensus is the only approval of the strategy.
+3. How far the strategy reaches the teams: it informs them and binds none (steward survey Human Resources 15). Whether it is published to the teams at all, and as what, is not recorded.
 4. The journey's stage 2 gap: how the teams' own staffing intentions are gathered without becoming an approval gate is not decided. Whether the people strategy uses those intentions, or only the workforce plan does, is not stated.
 5. No context-map row carries the corporate themes and goals from Strategy to Talent acquisition (the rows from Strategy go to Product portfolio management, Capital planning and the Product Teams), and none carries the drafted strategy to Consensus decisions & escalation. The domain-level pattern (Strategy & Governance to Human Resources: published language, anti-corruption layer in Human Resources) speaks of the portfolio's capacity requests only.
 6. How the people strategy relates to the workforce plan: the journey drafts the strategy first (stage 3) and the plan second (stage 4), and agrees both together (stage 5). Whether the plan must follow the strategy is not stated.

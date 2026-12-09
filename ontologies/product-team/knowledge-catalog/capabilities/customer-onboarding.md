@@ -16,6 +16,10 @@ sources:
   - pt:catalog/contract/account-expansion
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 10)
 ---
 
 # Customer onboarding
@@ -47,11 +51,11 @@ Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "Custo
 A customer has agreed terms that call for customer-specific setup:
 
 - a won customer and its agreed terms are handed over from sales (`pt:journey/customer-onboarding`, trigger and stage 1); or
-- an existing customer's subscription has been changed on expanded terms (`pt:journey/account-expansion`, stage 4, Subscription order handling) and the expansion calls for additional setup (stage 5). The journey's outcome is "any extra setup is done": not every expansion calls for setup, and no source says who decides that one does (open question 2).
+- an existing customer's expansion calls for additional setup (`pt:journey/account-expansion`, stage 5 in the graph, after Subscription order handling at stage 4; the setup is agreed before the subscription changes, steward survey, Go-to-Market 15). Only an expansion that needs new configuration, data migration or integration goes through setup: Customer success & accounts asks for it, and the scope is confirmed here, in Customer onboarding & education (Decisions from review, steward survey, Customer Experience 2).
 
 ## Ends when
 
-The customer has accepted its setup and the ongoing relationship sits with Customer success & accounts (`pt:journey/customer-onboarding`, outcome). Both halves are open: what acceptance requires and what follows a customer that does not accept (gap at stage 6), and when onboarding ends (gap at stage 8) (open questions 1 and 3). For an expansion, the additional setup is done (`pt:journey/account-expansion`, outcome).
+Onboarding of a new customer ends when the customer has accepted its setup and its users have had their first training; the ongoing relationship then sits with Customer success & accounts (`pt:journey/customer-onboarding`, outcome; Decisions from review, steward survey, Customer Experience 1). Acceptance is the customer's sign-off against acceptance criteria agreed when setup starts. For an expansion, the additional setup has been accepted and the training that follows it given; the customer never left Customer success & accounts, so nothing is handed over (`pt:journey/account-expansion`, outcome; Customer Experience 1 and 2).
 
 ## Exceptions
 
@@ -61,12 +65,12 @@ Settled by a recorded decision, the maps or a catalog contract:
 - A setup is not offered for the customer's acceptance while a migration result the Delivery engineer has not approved is outstanding (`pt:catalog/contract/customer-environment-and-data-migration`, guarantee 2).
 - Onboarding agrees no terms and changes no subscription: terms are agreed in Customer terms negotiation and the subscription changed in Subscription order handling (`pt:journey/account-expansion`, stages 3 and 4; `pt:catalog/contract/account-expansion`, guarantee 4). Something the customer asks for that its agreed terms do not cover is brought to the Customer success partner, where an expansion opportunity may start (`pt:journey/account-expansion`, trigger: "a customer request").
 - Access to the customer's environment is not granted here ([access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md)).
+- **Customer acceptance** is a sign-off against criteria agreed with the customer when setup starts. A first non-acceptance returns the setup with a defect list; a second refusal goes to Customer success & accounts for a remedy (Decisions from review, steward survey, Customer Experience 1). Remedies such as service credits and refunds are decided there, within the team pricing limit.
+- **An expansion with no new configuration, migration or integration** does not pass through setup. One that does is asked for by Customer success & accounts, and its scope is confirmed here (Customer Experience 2).
+- **Training follows acceptance**, for a new customer and for an expansion alike (Customer Experience 1 and 2).
 
 Not settled; each is an open question:
 
-- What customer acceptance requires, and what follows when the customer does not accept (open question 1).
-- Whether every expansion passes through this capability, and who decides that one calls for additional setup (open question 2).
-- When onboarding ends and passes to Customer success & accounts (open question 3).
 - How the agreed terms reach this subdomain (open question 4).
 - Which rules govern the customer's data on its way to migration (open question 5).
 
@@ -94,12 +98,12 @@ Jurisdiction: a customer's data moved into its environment may be personal data.
 
 ## Open questions
 
-1. **Customer acceptance.** What the customer accepts, against what criteria, and what follows when it does not (gap at stage 6 of `pt:journey/customer-onboarding`; `pt.undecided.failed-migration-or-unaccepted-setup` on the DevOps side).
-2. **Additional setup on an expansion.** Whether every expansion passes through stage 5 of `pt:journey/account-expansion` or only one that calls for setup, and whether the Customer success partner or the Onboarding specialist decides that it does. The domain-map decision is worded for "a new customer".
-3. **End of onboarding.** When it ends and the relationship passes to Customer success & accounts (gap at stage 8 of `pt:journey/customer-onboarding`); for an existing customer the relationship never left it.
+1. **Customer acceptance.** Settled (steward survey, Customer Experience 1): a sign-off against criteria agreed when setup starts; a non-acceptance returns setup with a defect list, a second refusal goes to Customer success & accounts for a remedy. Still open: what remedies other than a service credit or refund exist.
+2. **Additional setup on an expansion.** Settled (Customer Experience 2): only an expansion that needs new configuration, migration or integration goes through setup, asked for by Customer success & accounts with its scope confirmed here.
+3. **End of onboarding.** Settled (Customer Experience 1): onboarding ends at acceptance plus first training; an existing customer stays with Customer success & accounts.
 4. **How the agreed terms arrive.** No context-map row from Sales & customer contracts or Pricing & subscriptions to Customer onboarding & education (`pt.undecided.handover-to-onboarding-not-agreed`, already raised by New account handover). Through Customer success & accounts (shared kernel) is possible but not recorded.
 5. **The customer's data on its way to migration.** How it arrives from the customer and which classification and privacy rules apply (journey gap at stage 3 of `pt:journey/customer-environment-setup`).
-6. **Order of setup and training.** In `pt:journey/customer-onboarding` training (stage 7) follows acceptance (stage 6); in `pt:journey/account-expansion` both are at stage 5 with no order.
-7. **What comes back from Product engineering.** Customer integration building has no catalog contract; whether an integration is approved before it is handed back is stated only in the graph's mode reason.
+6. **Order of setup and training.** Settled (Customer Experience 2): training follows acceptance in an expansion as for a new customer. The graph still puts both at stage 5 of `pt:journey/account-expansion`.
+7. **What comes back from Product engineering.** Settled (steward survey, Product Development 9): an integration is approved by the Product engineer role and deployed by DevOps through Release deployment before it is handed back. Still open: what the hand-back carries. Customer onboarding & education leads and arranges contact with the customer's people; Product engineering connects to the customer's systems on its own row (Product Development 10).
 8. **The customer's users' access** to the environment: Identity & access management or the Product Team alone (`pt.undecided.customer-access-on-environment-setup`).
 9. **No context-map row runs from Customer onboarding & education to Customers**: the setup is put to the customer for acceptance on no recorded link.

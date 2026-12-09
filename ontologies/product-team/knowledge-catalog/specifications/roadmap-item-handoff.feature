@@ -2,13 +2,31 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/roadmap-item-handoff
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; pt:catalog/contract/work-planning
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; pt:catalog/contract/work-planning; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3 and 18)
 # Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
 # "Drafted roadmap item" is a proposed name (shape only).
-# Not specified because undecided: what a defined item holds (including the intended result); what happens to items already
-#          handed on when a new order is agreed; what follows when a draft cannot be made to say what the team meant.
+# Not specified because undecided: what else a defined item holds, and the form of a measurable intended result; what
+#          happens to items already handed on when a new order is agreed; what follows when a draft cannot be made to say
+#          what the team meant.
 Feature: Roadmap item handoff
   Turning agreed roadmap items into defined items the team can plan into work.
+
+  # Decisions from the steward survey, Product Evolution 18.
+  Scenario: An item is handed on only with a measurable intended result
+    Given the Product Team has agreed its roadmap by consensus
+    And the Roadmap steward has confirmed a drafted roadmap item
+    And the item states no measurable intended result
+    When the item is to be handed to Project management
+    Then it is not handed on
+    And once its measurable intended result is stated it is handed on, and Improvement outcome review can later compare against it
+
+  # Decisions from the steward survey, Product Evolution 3.
+  Scenario: An imposed change is handed on with its binding date
+    Given an imposed change that is not a declared mandatory change has been placed in the agreed roadmap
+    And the change carries a binding date
+    When the item for it is handed on
+    Then the roadmap item carries the binding date to Project management
+    And a declared mandatory change is not handed on here but goes to Mandatory change planning
 
   # Journey: pt:journey/roadmap-cycle stage 8. Context map: "roadmap items". Graph mode reason.
   Scenario: Confirmed roadmap items are handed to Project management

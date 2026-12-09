@@ -40,21 +40,31 @@ operations:
         required: always
         note: "Counsel's advice as recorded with the case in Defence direction."
       - fact: "The decision to settle or withdraw"
-        from: "open"
+        from: "mgmt:subdomain/disputes-claims"
         personal_data: false
         required: always
-        note: "Open: who decides (contract open question 1)."
+        note: "Within delegated limits, decided in Disputes & claims; above a limit the CEO decides (through Governance); a material matter, the board (steward survey Risk & Compliance 13). The limits are not set."
       - fact: "The insurer's position"
         from: "mgmt:subdomain/enterprise-risk"
         personal_data: false
-        required: open
-        note: "Open: whether the insurer must agree (contract open question 5)."
+        required: conditional
+        note: "When the claim is insured."
+      - fact: "The consent check for an insured claim"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: conditional
+        note: "When the claim is insured: the policy's consent terms, checked through Insurance programme management (steward survey Risk & Compliance 14)."
+      - fact: "A service credit decision"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: false
+        required: conditional
+        note: "When the settlement includes a service credit (steward survey Risk & Compliance 13). No context-map row yet."
     outputs:
       - fact: "The outcome of the dispute"
         to: "mgmt:subdomain/disputes-claims"
         personal_data: true
-    preconditions: [1, 2, 3]
-    guarantees: [2, 3]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-found.claim-not-found"
       - "mgmt.not-ready.dispute-end-not-reached"
@@ -71,7 +81,81 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who decides to settle, whether the settlement is signed in Governance against a delegated limit, and the insurer's say are open (contract open questions 1, 2 and 5). The calling role records a decision; it is not thereby the decider."
+    open_note: "Decided (steward survey Risk & Compliance 13, 14): within limits Disputes & claims decides, above a limit the CEO with signature in Governance, the board for material matters; an insured claim follows the policy's consent terms. Open: the limits, signature within limits and the consent terms (contract open questions 1, 2 and 5). The hand-over of an above-limit settlement to Governance is `hand-over-above-limit-settlement` (open register, mgmt-041). The calling role records a decision; it is not thereby the decider."
+
+  - id: "mgmt:operation/dispute-settlement-and-resolution/hand-over-above-limit-settlement"
+    purpose: "Hand a settlement, pursuit or agency penalty that is above a delegated limit to Governance for the CEO's decision and signature, or a material matter for the board."
+    kind: command
+    when_to_use: >-
+      Use it when a settlement or withdrawal is above a delegated limit, or the matter is
+      material, so the decision is not Disputes & claims' to take.
+    when_not_to_use: >-
+      Never called by an AI agent. It decides nothing and signs nothing: the CEO decides once
+      Governance has listed the matter, the settlement is signed in Governance, and a material
+      matter is decided by the board.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+      - fact: "The matter, for its end"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A settlement above a limit, for the CEO's decision and signature"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "A material matter, for the board"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [6]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-ready.dispute-end-not-reached"
+      - "mgmt.not-ready.settlement-awaits-ceo-decision"
+      - "mgmt.undecided.settlement-decision-authority"
+    permission: "mgmt:permission/dispute-settlement-and-resolution/hand-over-above-limit-settlement"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 13. The limits and what makes a matter material have no values (policy content, mgmt-102); the calling role is the candidate coordinator, and a 'Disputes and claims lead' role is a role question (mgmt-112). The permission is assembled by `generate_tools.py`."
+
+  - id: "mgmt:operation/dispute-settlement-and-resolution/request-service-credit-decision"
+    purpose: "Ask the Product Team's Customer success & accounts to decide a service credit that a settlement would include."
+    kind: command
+    when_to_use: >-
+      Use it when a settlement would include a service credit to a customer. The credit is decided
+      within the team pricing limit, and a credit above the limit goes to the Management Team.
+    when_not_to_use: >-
+      Never called by an AI agent. It decides no credit itself and agrees nothing with the other
+      party.
+    inputs:
+      - fact: "The claim record"
+        from: "mgmt:subdomain/disputes-claims"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A request for a service credit decision"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-found.claim-not-found"
+      - "mgmt.not-ready.service-credit-not-decided"
+    permission: "mgmt:permission/dispute-settlement-and-resolution/request-service-credit-decision"
+    callers:
+      roles:
+        - "mgmt:role/disputes-and-claims-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the open register (mgmt-041) from steward survey Risk & Compliance 13; the row to Customer success & accounts is in the context map. The permission is assembled by `generate_tools.py`."
 
   - id: "mgmt:operation/dispute-settlement-and-resolution/record-dispute-outcome"
     purpose: "Record how a dispute ended (settlement, judgment or withdrawal) and what the corporation owes or is owed, and pass that to Enterprise risk."

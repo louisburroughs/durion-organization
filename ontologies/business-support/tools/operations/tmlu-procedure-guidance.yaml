@@ -13,7 +13,7 @@ version: 0.1.0
 capability: "bss:capability/tmlu-procedure-guidance"
 contract: "bss:catalog/contract/tmlu-procedure-guidance"
 
-mode: "ai-autonomous"
+mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
@@ -91,9 +91,6 @@ operations:
       - "bss.not-permitted.tmlu-record-not-held-in-business-support"
       - "bss.undecided.tmlu-procedure-explanation-record"
       - "bss.undecided.tmlu-procedure-change-after-explanation"
-      - "bss.undecided.tmlu-facilitation-for-team-without-link"
-      - "bss.undecided.tmlu-facilitation-of-own-team"
-      - "mgmt.undecided.management-tmlu-not-ratified"
     permission: "bss:permission/tmlu-procedure-guidance/issue-procedure-explanation"
     callers:
       roles:
@@ -103,17 +100,18 @@ operations:
     approval:
       required: true
       approver_role: "bss:role/tmlu-facilitator"
-      moment: after_effect
-      what_is_approved: "The explanation given, reviewed afterwards against the TMLU procedures; never the team's TMLU."
+      moment: before_effect
+      what_is_approved: "The AI's explanation, reviewed by a person in the TMLU facilitator role against the TMLU procedures (steward survey, Coaching & Advice 7); never the team's TMLU."
     open: true
-    open_note: "The procedures are not recorded (contract open question 1); whether an explanation may reach a team before a person has seen it is open (contract open question 8); what is kept of it is open (contract open question 6); the Technical Team has no context-map row (contract open question 5)."
+    open_note: "The procedures are not recorded (contract open question 1); what is kept of an explanation is open (contract open question 6); the Technical and Management Teams have no context-map row (contract open question 5)."
 
   - id: "bss:operation/tmlu-procedure-guidance/request-facilitator-help"
     purpose: "Pass an unusual case to the TMLU facilitator, who helps the team apply the procedures."
     kind: command
     when_to_use: >-
-      Use it when a team's question is recognised as an unusual case, or when it cannot be
-      told whether it is one.
+      Use it when a team's question is an unusual case, or when it cannot be told whether it
+      is one: an uncertain case passes to the TMLU facilitator with no stop (steward survey,
+      Coaching & Advice 7).
     when_not_to_use: >-
       Do not use it for a question the procedures do not answer at all: that is one for
       Governance. The facilitator helps the team apply the procedures and decides nothing
@@ -132,7 +130,6 @@ operations:
     guarantees: [4]
     errors:
       - "bss.not-ready.tmlu-procedures-not-received"
-      - "bss.undecided.tmlu-procedure-unusual-case"
     permission: "bss:permission/tmlu-procedure-guidance/request-facilitator-help"
     callers:
       roles:
@@ -142,10 +139,10 @@ operations:
     approval:
       required: true
       approver_role: "bss:role/tmlu-facilitator"
-      moment: after_effect
-      what_is_approved: "That the case was rightly passed on as unusual, reviewed when the facilitator takes it up."
-    open: true
-    open_note: "What makes a case unusual is not recorded (contract open question 4)."
+      moment: before_effect
+      what_is_approved: "That the case was passed on, reviewed when the facilitator takes it up."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/tmlu-procedure-guidance/read-procedure-explanation"
     purpose: "Read an explanation that was given to the team that asked."
@@ -187,5 +184,5 @@ open_questions:
   - "No cross-domain contract carries the TMLU procedures from Governance; it is Governance's to write, so no event is defined."
   - "No context-map row carries a question the procedures do not answer back to Governance (contract open question 3)."
   - "The facilitator's own help with an unusual case has no operation: the mode makes every command unattended, and the secondary mode (AI-assisted) cannot be expressed in this file."
-  - "No context-map row carries TMLU facilitation to the Technical Team, so no Technical Team caller is defined, though this design was written for its journey (contract open question 5)."
+  - "No context-map row carries TMLU facilitation to the Technical or Management Teams, so no caller is defined for them, though this design was written for the Technical Team's journey (contract open question 5). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6)."
   - "Whether explanations and questions are kept, where and for how long is not decided (contract open question 6)."

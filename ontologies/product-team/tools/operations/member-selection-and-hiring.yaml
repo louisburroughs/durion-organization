@@ -47,15 +47,14 @@ operations:
     guarantees: [2]
     errors:
       - "pt.not-ready.vacancy-not-opened"
-      - "pt.undecided.hire-outside-corporate-procedures"
     permission: "pt:permission/member-selection-and-hiring/check-selection-readiness"
     callers:
       roles:
         - "pt:role/membership-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 4: corporate personnel and budget procedures are not defined, so fit with them cannot be checked."
+    open: false
+    open_note: "Settled by the steward survey, Management 2 (7 December 2026): corporate procedures bind at intake only once published as conditions, so no fit with them is checked here; a decline at intake comes back to the hand-over."
 
   - id: "pt:operation/member-selection-and-hiring/list-candidates"
     purpose: "List the candidates for the vacancy with what interviews and any requested screening show, for the members' own deliberation."
@@ -102,7 +101,7 @@ operations:
     when_to_use: >-
       Use it once the team's consensus decision on the interviewed candidates has ended, in a selection or in no decision.
     when_not_to_use: >-
-      Never use it to record a selection made by vote, by one member alone, by a screening result or by an AI agent: without consensus the only record is that nobody was selected.
+      Never use it to record a selection made by vote, by one member alone, by a screening result or by an AI agent: without consensus the only record is that nobody was selected. The selection is never delegated to one member (steward survey, Management 1); a reference check is part of the team's selection, and no Business Support role takes part in it (Management 4).
       Never use it to record the outcome of consensus facilitation or of an escalation as the team's selection: that outcome is direction and only returns the matter to the team, which must then reach consensus on a candidate itself (decision of 5 December 2026).
       It does not employ the person and makes no offer of employment.
     inputs:
@@ -124,7 +123,7 @@ operations:
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6, 7, 8]
     errors:
       - "pt.not-ready.vacancy-not-opened"
       - "pt.declined.consensus-not-reached"
@@ -147,6 +146,7 @@ operations:
       Never use it on the outcome of consensus facilitation or of an escalation alone: nobody is handed over until the team itself has reached consensus on a candidate (decision of 5 December 2026).
       It needs no budget confirmation and asks for none: there is no budget condition on the hand-over.
       It does not make the offer, employ the person or carry the findings of any check.
+      It never carries the applicant record: the hand-over only triggers its direct transfer from Candidate screening support to Human Resources (steward survey, Management 3).
     inputs:
       - fact: "The selected person's identity and the vacancy (published role) the person was selected for"
         from: "pt:subdomain/membership-hiring"
@@ -162,11 +162,13 @@ operations:
       - fact: "The selected person's identity and the vacancy (published role) the person was selected for"
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
+      - fact: "That the selected person has been handed over, which triggers the direct transfer of that person's applicant record to Human Resources"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: true
     preconditions: [2, 3]
-    guarantees: [1, 3, 4, 5]
+    guarantees: [1, 3, 4, 5, 8, 9]
     errors:
       - "pt.not-ready.member-not-selected"
-      - "pt.undecided.hire-outside-corporate-procedures"
       - "mgmt.declined.published-condition-not-met"
       - "mgmt.withdrawn.selected-person-withdrew"
     permission: "pt:permission/member-selection-and-hiring/hand-over-selected-hire"
@@ -176,7 +178,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1 (what is handed over) and open question 3 (what the team does when a hire is declined at intake on a published condition, or the selected person withdraws)."
+    open_note: "Contract open question 1 (what is handed over beyond the identity and the vacancy). Settled by the steward survey (7 December 2026): a decline at intake or a withdrawal returns the hiring to the selection, then to sourcing (Management 2); the hand-over carries no applicant record and triggers its transfer (Management 3). The trigger to Candidate screening support has no cross-domain contract or context-map row yet, so no event is written."
 
 events:
   - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"

@@ -8,8 +8,9 @@
 #          section 3, external parties, Banks & lenders, and the rule on external interfaces),
 #          ontologies/management/domain-models/journey-map.md (Allocating capital and funding envelopes
 #          across the product portfolio, stage 2; Arranging and maintaining a credit facility),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
-# Not covered, because undecided: who may approve borrowing; how the borrowing capacity enters the cash
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+# Not covered, because undecided: what follows a board refusal to borrow; how the borrowing capacity enters the cash
 # forecast; how the disclosure gate works for a covenant report; what follows a covenant at risk or not
 # met; whether covenant figures may come from an open period.
 # See Open questions in capabilities/credit-facility-management.md.
@@ -29,6 +30,19 @@ Feature: Credit facility management
   Scenario: A facility counts as in place only when signed under the authority Governance records
     Given a facility agreement has been arranged with a lender
     When it is signed by someone who is not on Governance's list of who may bind the corporation
+    Then the facility is not recorded as in place
+
+  Scenario: Borrowing is agreed by the Management Team and approved by the board
+    Given a facility agreement has been arranged with a lender
+    And the Management Team has agreed the borrowing by consensus
+    And the board has approved it through Board reporting
+    And outside legal counsel has supported the facility documents
+    When the agreement is signed by someone on Governance's list of who may bind the corporation
+    Then the facility is recorded as in place
+
+  Scenario: Borrowing the board has not approved is not recorded as in place
+    Given a facility agreement has been arranged with a lender
+    When the Management Team has not agreed the borrowing by consensus or the board has not approved it
     Then the facility is not recorded as in place
 
   Scenario: A covenant report goes to the lender only after a role holder approves it

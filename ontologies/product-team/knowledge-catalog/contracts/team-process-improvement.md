@@ -16,6 +16,9 @@ sources:
   - pt:catalog/contract/responsibility-allocation
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 13)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -55,6 +58,7 @@ Promises the Product Team's members that a review of how the team works, or a pr
 3. An agreed change is passed to Team decision record to be recorded, and any part of it that alters who does what is passed to Responsibilities & TMLUs; this capability changes no member's responsibilities itself (scenario 3; graph relation to Responsibilities & TMLUs; `pt:journey/team-process-improvement`, stages 2 and 3).
 4. An agreed change is available to Cross-team improvement sharing for the kaizen and gemba walks; this capability runs no walk (scenario 4; domain map, Decisions from review; `bss:journey/kaizen-gemba-walk`, stage 1).
 5. It changes no other team's processes, and no one outside the team approves the team's own process change (scenario 5; domain map, Decisions from review, "Each team improves its own processes ... There is no central quality function").
+6. An agreed change made available to show at a walk carries no coaching content (scenario "No coaching content is passed on to show at a walk"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; steward survey, Management 13).
 
 ## Error behaviour
 
@@ -74,6 +78,8 @@ Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). M
 
 - `pt:catalog/invariant/consensus-not-voting`: precondition 2, guarantee 2, the consensus and vote codes.
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches the process changes the team keeps; no period is set (entry, open question 6).
+- `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 6 (steward survey, Management 13).
+- Precondition 2 is a precondition, not an ordering: a process change binds the team (steward survey, Management 6).
 - "Each team improves its own processes ... There is no central quality function" (domain map, Decisions from review); no catalog rule entry. Shows as precondition 3 and guarantee 5.
 
 Guarantee 1 rests on the graph's mode reason, which is a candidate.
@@ -90,7 +96,9 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 | `pt:capability/team-process-improvement` | parallel_with | `tech:capability/team-process-improvement` | Same stage; same reason |
 | `pt:capability/team-process-improvement` | parallel_with | `mgmt:capability/team-process-improvement` | Same stage; same reason |
 
-Not reported: `pt:capability/team-process-improvement` requires `pt:capability/consensus-decision-making` (precondition 2) and triggers Team decision record and Responsibility allocation (guarantee 3); they belong to `pt:journey/team-process-improvement`, not taken through this run. A lesson adopted at stage 4 coming back here starts a new cycle and is not an edge of this journey.
+Added by the steward survey decision Management 6 (7 December 2026), not in the graph yet: `pt:capability/team-process-improvement` requires `pt:capability/consensus-decision-making` (precondition 2), because a process change binds the team.
+
+Not reported: `pt:capability/team-process-improvement` triggers Team decision record and Responsibility allocation (guarantee 3); they belong to `pt:journey/team-process-improvement`, not taken through this run. A lesson adopted at stage 4 coming back here starts a new cycle and is not an edge of this journey.
 
 ## Links
 
@@ -103,7 +111,7 @@ Not reported: `pt:capability/team-process-improvement` requires `pt:capability/c
 
 ## Open questions
 
-1. Whether every agreed process change is available to show at a walk, or the team decides which.
+1. Settled; no longer open: every agreed process change may be offered to show at a walk without a further consensus (steward survey, Management 6).
 2. Whether a review may concern an individual member's work, and what an AI agent may read.
 3. How often the team reviews how it works.
 4. Whether "no change needed" is a recorded outcome.

@@ -8,9 +8,10 @@
 #          Investigating a complaint about a Management Team member)
 # rules: mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance,
 #        mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
-# Not covered, because undecided: what a complaint holds and who receives it; a complaint about several members at
-# different levels; a withdrawn complaint; a decider who is party to the matter; protection of the complainant from
-# intake; where the complaint is kept. See Open questions in capabilities/management-member-complaint-intake.md.
+# Decided in Strategy & Governance 14 and Human Resources 5 (decisions-steward-survey.md): the Corporate secretary role
+# receives; a complaint about several members goes wholly to the board; protection starts at intake; a party is replaced.
+# Not covered, because undecided: what a complaint holds; a withdrawn complaint; a decider who is party to the matter;
+# where the complaint is kept. See Open questions in capabilities/management-member-complaint-intake.md.
 Feature: Management member complaint intake
 
   Scenario: A complaint about a member below C-level is passed to Employment & separation for investigation
@@ -26,6 +27,22 @@ Feature: Management member complaint intake
     Then it is taken to the board, which manages an external investigator and decides the outcome
     And it is not passed to Employment & separation for investigation
     And its outcome is given to neither the CEO nor the CTO
+
+  Scenario: A complaint about several members goes wholly to the board
+    Given someone raises a complaint about several Management Team members, some at C-level and some below
+    When the complaint is received in Governance
+    Then the whole complaint is taken to the board
+
+  Scenario: Protection of the complainant starts at intake
+    Given a complaint about a Management Team member has been received in Governance
+    When the complaint is recorded
+    Then protection of the complainant is started with Organizational well-being
+    And for a C-level case the board does the same
+
+  Scenario: A coordinator or investigator who is party to the matter is replaced
+    Given a named coordinator or investigator is party to a complaint
+    When the complaint is handled
+    Then another person takes the part
 
   Scenario: A report about Governance itself is not received in Governance
     Given someone raises a report about Governance itself

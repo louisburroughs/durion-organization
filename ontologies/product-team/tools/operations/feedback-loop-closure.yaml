@@ -78,7 +78,7 @@ operations:
     when_not_to_use: >-
       Never called by an AI agent.
       Approving a reply changes nothing on the roadmap.
-      Do not approve a reply for a customer who is not an account customer while no channel is agreed.
+      A reply goes to customers through Customer success & accounts and Customer support, not directly (steward survey, Product Evolution 19).
     inputs:
       - fact: "The drafted reply"
         from: "pt:subdomain/customer-feedback-discovery"
@@ -93,14 +93,13 @@ operations:
         to: "pt:role/customer-success-partner"
         personal_data: true
       - fact: "The feedback reply"
-        to: "external party: customers"
+        to: "pt:subdomain/customer-support"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 7]
     errors:
       - "pt.not-ready.feedback-reply-not-approved"
       - "pt.not-found.feedback-reply-not-found"
-      - "pt.undecided.customer-reply-channel-not-agreed"
       - "pt.undecided.feedback-reply-content"
     permission: "pt:permission/feedback-loop-closure/approve-feedback-reply"
     callers:
@@ -114,7 +113,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this reply is given to the customer."
     open: true
-    open_note: "How customers other than account customers are reached is open (contract open question 3)."
+    open_note: "Settled (steward survey, Product Evolution 19): replies reach customers through Customer success & accounts and Customer support. How customers are split between the two, and the context-map rows, are open (contract open question 3)."
 
   - id: "pt:operation/feedback-loop-closure/decline-feedback-reply"
     purpose: "Decline a drafted reply that is wrong or should not be given."

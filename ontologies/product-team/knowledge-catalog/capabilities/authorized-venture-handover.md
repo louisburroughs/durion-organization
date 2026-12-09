@@ -13,6 +13,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 ---
 
 # Authorized venture handover
@@ -49,6 +50,7 @@ Settled by the maps:
 
 - The venture has not been authorized, or was declined: nothing is handed over as an authorized venture.
 - Intellectual property is to be assigned with the hand-over: assigning IP is reserved outside the team (Product Team domain map, reserved column), and Product portfolio management owns Durion's intellectual property and approves the assignments Business Support prepares (Management domain map, Decisions from review). The hand-over assigns none.
+- Intellectual property the venture needs comes from outside Durion: the hand-over waits until its assignment to Durion has been executed (approved in Product portfolio management and signed by a listed signatory) (Management Team's decisions from the steward survey, Strategy & Governance 13).
 
 Not settled; each is an open question:
 
@@ -85,6 +87,6 @@ Not settled; each is an open question:
 3. No context-map row carries the hand-over. The row to the Management Team reads "proposals ⇄ venture, succession & failure decisions", and a new Product Team has no row to the team that proposed it.
 4. What "what the proposing team learned" holds, where it is kept, and whether it may contain personal data (customers, practitioners). *Proposed:* it is passed on by kind of finding and names no person.
 5. Whether the receiver acknowledges the hand-over, and what shows it is complete.
-6. The order of the hand-over and the recording and assignment of IP: `pt:journey/authorized-venture-handover` places IP after the transfer; the Management journey places both in stage 6.
+6. The order of the hand-over and the recording and assignment of IP: `pt:journey/authorized-venture-handover` places IP after the transfer; the Management journey places both in stage 6. *Partly settled (Strategy & Governance 13):* the hand-over waits for the assignment of IP from outside Durion; the order for IP Durion already owns is not stated.
 7. Whether the hand-over of the modelled proposed ontology to the new team's Domain modeling & context mapping is part of this capability or of Proposed ontology drafting (the graph links both to that subdomain).
 8. What the proposing team still owes the venture after the hand-over, and how its roadmap and responsibilities are rebalanced (stage 5 of the Product Team journey).

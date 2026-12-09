@@ -13,11 +13,16 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
 ---
 
 # Revenue and cost forecasting
 
-Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend. In the journey "Advising a team on its budget" it supplies the forecast that is assembled with the product's results and recorded spend before Business Support reviews the team's draft budget.
+Projecting the product's revenue and costs, including the cost of running it in production, for the coming periods from prices, subscriptions and planned spend. It is the one way in for the draft budget's inputs: capacity cost, the agreed roadmap as it stands and the people the work needs reach the draft through the forecast, and Operating budget planning requires only the forecast (steward survey, Finance 6). In the journey "Advising a team on its budget" it supplies the forecast that is assembled with the product's results and recorded spend before Business Support reviews the team's draft budget.
 
 This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -63,13 +68,14 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 - A forecast of the product's revenue and costs for the coming periods, with the assumptions it rests on, has been approved by the accountable role and is available in Team budget & P&L (graph mode reason; outcome of `pt:journey/revenue-and-cost-forecast`).
 - In "Advising a team on its budget": the forecast is at hand, with the product's results and the recorded spend, for the review of the draft budget at stage 3.
 
-The journey "Forecasting the product's revenue and costs" names its outcome "an agreed forecast" and ends with "Sharing of the forecast with the team", which uses Consensus decision-making. Whether a forecast stands on the accountable role's approval alone, or only once the team has agreed it by consensus, is not recorded (open question 1).
+A forecast stands on the accountable role's approval alone; only the budget and any change to it are agreed by consensus (Finance 7). The journey "Forecasting the product's revenue and costs" still names its outcome "an agreed forecast" and uses Consensus decision-making at its last stage; both are listed for the graph.
 
 ## Exceptions
 
 - **The draft is not approved.** A drafted forecast whose assumptions the accountable role does not approve is not the forecast; the draft does not stand (graph mode reason; candidate).
 - **An input is missing.** Without revenue expectations or planned spend there is nothing to project from (graph description).
 - **The inputs change materially.** A change in prices, plans, usage or infrastructure costs is a trigger for a new forecast (journey trigger). What happens to the earlier approved forecast is not recorded (open question 4).
+- **Sales targets.** Agreed sales targets reach the forecast only as the single revenue expectation from Pricing & subscriptions, never directly (Marketing & Analytics Enablement other 18, Business Support).
 - **Business Support's advice differs from the forecast.** The advice is advice: Business Support advises and the team decides ([`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)).
 
 ## Rules it depends on
@@ -114,12 +120,12 @@ Other teams' journeys (from their graphs):
 
 ## Open questions
 
-1. **Approval by the role, or agreement by the team.** The graph's mode reason gives approval of the assumptions to a role holder; the journey "Forecasting the product's revenue and costs" has "an agreed forecast" as its outcome and a last stage that uses Consensus decision-making. Whether a forecast may be used (for the budget, for advice, for the Management Team) on the role's approval alone is not recorded. For the steward.
+1. Settled (Finance 7): a forecast stands on the Team finance steward's approval; the team's consensus is needed only for the budget.
 2. **The periods a forecast covers** ("the coming periods") and how they relate to the budget period are not recorded; the budget period itself is not recorded (`operating-budget-planning`, open question 7).
-3. **What a forecast must contain.** Whether it includes people costs (the cost of members and planned hires enters the budget at stage 2 of "Setting the team's operating budget", not through this capability), Business Support usage, service credits and refunds, or profit participation is not recorded. If people costs are included, whether a forecast can show any member's own pay, which would be personal data, is not recorded.
+3. **What a forecast must contain.** It carries capacity cost, the agreed roadmap as it stands and the people the work needs (Finance 6). Whether it includes Business Support usage, service credits and refunds, or profit participation is not recorded, nor whether the people the work needs are costed in a form that shows any member's own pay, which would be personal data.
 4. **What happens to an approved forecast when a new one is approved**, and whether earlier forecasts are kept, is not recorded. The retention schedule reaches "the records each team keeps itself" (Product Team domain map, Decisions from review); no period is set for a forecast.
 5. **Whether advice on the forecast is required or optional.** Nothing requires a team to ask (Business Support's entry `budget-planning-advice`, open question 2).
-6. **No context-map row carries** the usage and customer analysis from Business analytics, or the production and infrastructure cost forecasts from DevOps, into Team budget & P&L, though the graph and three journeys show both. Nor does a row carry the forecast to Product succession & continuity (`pt:journey/succession-decision`), back to Pricing & subscriptions (the journey "leads to" price setting), or to the Management Team for capital allocation (`mgmt:journey/portfolio-capital-allocation`, stage 3). No link is invented here.
-7. **How the forecast reaches Business Support for the budget advice.** The context-map row for advice is two-way, but the cross-domain contract `bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice` names only the request and the draft operating budget as what the team hands over, and Business Support's contract for the advice names no forecast as a precondition. Needs agreement from `bss-financial-advisory`.
+6. **No context-map row carries** the usage and customer analysis from Business analytics, the production and infrastructure cost forecasts from DevOps, the agreed roadmap from Product roadmap & improvement or the people the work needs from Membership & hiring into Team budget & P&L, though the graph, three journeys and Finance 6 show them. Nor does a row carry the forecast to Product succession & continuity (`pt:journey/succession-decision`), back to Pricing & subscriptions (the journey "leads to" price setting), or to the Management Team for capital allocation (`mgmt:journey/portfolio-capital-allocation`, stage 3). No link is invented here.
+7. Settled (Financial Advisory 5 and 7, Business Support): the team assembles its product results, forecast and recorded spend and shares them with its request for advice; the forecast is used when it exists and is not required, and Business Support reads nothing directly. The cross-domain contract `bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice` is still to name it.
 8. **A product with no revenue yet.** Funding for products that are not yet profitable is open (domain map, open question 4); what a forecast for a newly authorized product rests on is not recorded.
 9. **The role "Team finance steward" is a candidate.** Who holds it is a role question, parked in the Management domain map's open questions.

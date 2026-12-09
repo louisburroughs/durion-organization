@@ -54,6 +54,11 @@ operations:
         personal_data: false
         required: open
         note: "Not linked to the capability (contract open question 2)."
+      - fact: "The defect list"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: true
+        required: conditional
+        note: "When the customer does not accept the setup: the setup returns with a defect list to correct (Customer Experience 1). A second refusal goes to Customer success & accounts, not here."
     outputs:
       - fact: "The migration result"
         to: "pt:role/delivery-engineer"
@@ -62,7 +67,7 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "pt.not-ready.customer-setup-not-stated"
       - "pt.not-permitted.customer-setup-step-done-where-it-sits"
@@ -85,7 +90,7 @@ operations:
       moment: before_effect
       what_is_approved: "The environment and the migrated data, before they are handed back for the customer's acceptance."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: a vendor exit, the data handling rules, customer user accounts and a failed migration."
+    open_note: "Contract open questions 1, 2, 3 and 5: a vendor exit, the data handling rules, customer user accounts and a failed migration. A setup the customer does not accept is settled (Customer Experience 1, guarantee 6)."
 
   - id: "pt:operation/customer-environment-and-data-migration/approve-migration-result"
     purpose: "Approve a migration result, so that the environment and the migrated data are handed back to Customer onboarding for the customer's acceptance."

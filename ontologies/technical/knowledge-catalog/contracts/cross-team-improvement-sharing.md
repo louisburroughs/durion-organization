@@ -20,6 +20,8 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Cross-team improvement sharing: capability contract
@@ -31,7 +33,7 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The planned walk | That a kaizen and gemba walk has been planned, and its plan | Team & individual coaching, Business Support (`bss:capability/kaizen-and-gemba-walk-organization`; Improvement walk host) | no | always |
-| The agreed process change | A change to how the Technical Team works that the team agreed by consensus | Project management (`tech:capability/team-process-improvement`, guarantee 4) | no; Open whether material about it may concern a member (open question 4) | to show an improvement |
+| The agreed process change | A change to how the Technical Team works that the team agreed by consensus, and that the team says is in use; "in use" is part of the offer, not a separate record (Coaching & Advice 10) | Project management (`tech:capability/team-process-improvement`, guarantee 4) | no; Open whether material about it may concern a member (open question 4) | to show an improvement |
 | An improvement another team showed | A process improvement another team showed at the walk | The other team's own Project management, through the walk (Team & individual coaching) | no | to bring a lesson back |
 
 ## Outputs
@@ -39,7 +41,7 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The Technical Team's improvements shown | The agreed process changes the team shows at the walk, as its own | The walk, in Team & individual coaching (Improvement walk host); the other teams taking part | no |
-| A lesson from another team's walk | An improvement another team showed, brought back as input; changes nothing by itself | Project management (`tech:capability/team-process-improvement`), and Consensus decisions & escalation for the team's decision on what to adopt | no |
+| A lesson from another team's walk | An improvement another team showed, brought back as input; changes nothing by itself | Project management (`tech:capability/team-process-improvement`) first, which puts any change to the team's consensus in Consensus decisions & escalation (Team Management 13) | no |
 
 ## Preconditions
 
@@ -55,6 +57,9 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 3. Material an AI agent prepared is shown or kept as the team's lesson only once the Work coordinator has taken it up; no AI agent shows or brings back an improvement with no person present ("Material an AI agent prepared is not shown or brought back on its own"; graph mode and mode reason).
 4. This capability neither schedules nor hosts a walk, and judges no walk; with no planned walk, nothing is shown through it ("The walk is organized and hosted by the Business Support Team"; Technical domain map, Decisions from review).
 5. It never changes another team's processes and never adopts anything on another team's behalf ("No other team's processes are changed here"; Technical domain map, "Each team improves its own processes. ... There is no central quality function.").
+6. At a walk the Technical Team shows what it chooses to offer; it is never required to show an improvement ("The team shows only what it chooses to offer"; Team Management 13).
+7. A lesson brought back goes first to Team process improvement, never straight to a consensus decision; Team process improvement puts any change to the team's consensus ("An improvement another team showed is brought back, not adopted"; Team Management 13).
+8. Only a process change the team offers reaches a walk, and the offer says the change is in use; a change the team has agreed but not offered, or offered without saying it is in use, is not shown ("Only an offered process change that is in use reaches a walk"; Coaching & Advice 10).
 
 ## Error behaviour
 
@@ -88,7 +93,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `pt:capability/cross-team-improvement-sharing` | Same stage 3; each team's own side of the walk (graph relations; "Each team improves its own processes") |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `mgmt:capability/cross-team-improvement-sharing` | As above |
 | `tech:capability/cross-team-improvement-sharing` | parallel_with | `bss:capability/cross-team-improvement-sharing` | As above |
-| `tech:capability/cross-team-improvement-sharing` | precedes | `tech:capability/consensus-decision-making` | Stage 3 before stage 4, "Each team's decision on what to adopt". Order only: the lesson is input to the team's own process improvement, and nothing says the walk starts a consensus decision |
+| `tech:capability/cross-team-improvement-sharing` | triggers | `tech:capability/team-process-improvement` | Guarantee 7: a lesson brought back goes first to Team process improvement (Team Management 13). Proposed for pass 2, in place of the `precedes` edge to `tech:capability/consensus-decision-making`: the consensus follows from Team process improvement, not from the walk |
 
 ## Links
 
@@ -103,7 +108,7 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 
 1. How often walks happen (journey stage 1 gap).
 2. What form a walk takes for a remote US workforce (journey stage 2 gap).
-3. Whether the Technical Team must show an improvement at a walk or shows only what it offers.
+3. *Closed (Team Management 13, 7 December 2026):* the team shows only what it chooses to offer (guarantee 6).
 4. What may not be shown: material about individual members, or practice that is sensitive for a product or another team.
 5. No cross-domain contract for the two-way walks row; which side writes it is not decided, so no event is designed.
 6. Where the material shown and the lessons brought back are kept, and for how long.

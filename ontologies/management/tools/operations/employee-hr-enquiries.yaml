@@ -65,8 +65,9 @@ operations:
       question is neither sensitive nor disputed.
     when_not_to_use: >-
       Never use it to state what neither a record nor a published rule holds, to answer a
-      complaint, or to settle a sensitive or disputed question. It changes no pay, leave,
-      benefit or agreement and is not legal advice.
+      complaint, or to settle a sensitive or disputed question. Never use it first for a
+      question about health or leave: that goes to a person first (steward survey Human
+      Resources 16). It changes no pay, leave, benefit or agreement and is not legal advice.
     inputs:
       - fact: "The employee's question"
         from: "mgmt:subdomain/payroll-benefits"
@@ -152,7 +153,7 @@ operations:
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "mgmt.not-found.enquiry-not-recorded"
       - "mgmt.undecided.sensitive-or-disputed-enquiry-not-defined"
@@ -170,7 +171,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that every sensitive, disputed or unanswerable question reached a person, and every notice the capability that records it."
     open: true
-    open_note: "Which role a question goes to, and what a notice must hold, are open (contract open questions 4 and 5). A privacy request has no route (entry open question 6)."
+    open_note: "Health and leave questions go to a person first (steward survey Human Resources 16). Which role a question goes to, and what a notice must hold, are open (contract open questions 4 and 5). A privacy request has no route (entry open question 6)."
 
   - id: "mgmt:operation/employee-hr-enquiries/hand-over-complaint"
     purpose: "Pass an enquiry that is really a complaint about conduct or pay to complaint intake."

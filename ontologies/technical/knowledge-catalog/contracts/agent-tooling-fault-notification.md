@@ -20,6 +20,12 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-039)
 ---
 
 # Agent tooling fault notification: capability contract
@@ -30,10 +36,10 @@ Promises the teams that adopted an agent framework, automation tool or model int
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The suspected fault | Which recommended agent tooling (framework, automation tool or model integration) and which version, what is wrong with it and what shows it; in this journey, the analysis of a Product Team's post-incident findings (stage 3) | Automation & agent tooling, same subdomain (Agent evaluation tooling, Model integration); Domain agent methods, same domain (Agent-led domain research). Open: the findings themselves come from a Product Team's SRE on no context-map row (entry, open question 1) | no | always |
+| The suspected fault | Which recommended agent tooling (framework, automation tool or model integration) and which version, what is wrong with it and what shows it; in this journey, the analysis of a Product Team's post-incident findings (stage 3) | Automation & agent tooling, same subdomain (Agent evaluation tooling, Model integration); Domain agent methods, same domain (Agent-led domain research). A Product Team's lesson from the incident goes directly into Incident practice guidance (Reliability & observability practices), not through Product Team innovation intake (decisions-steward-survey, Delivery Practices & Tooling 3). Open: no context-map row carries the findings on to this subdomain (entry, open question 1) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing the corrected version | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build the corrected version |
-| Incident data to reproduce the fault | Data from the incident used to reproduce the fault in a sandbox | Open: which data may enter a sandbox is not stated (sandbox policy, Not settled; entry, open question 9) | Open | Open |
-| The adopting teams | Which teams the register shows as having adopted the tooling | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"). Open: no context-map row between the domains, and whether agent tooling is in the register (entry, open questions 4 and 6) | no | to send |
+| Incident data to reproduce the fault | Data from the incident used to reproduce the fault in a sandbox | No customer or personal data unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12). Open: what that policy allows is not recorded (entry, open question 9) | Open | Open |
+| The adopting teams | Which teams the register shows as having adopted the tooling | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"). Every released version of agent tooling is in the register (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row between the domains yet (entry, open question 4) | no | to send |
 | The decision on the draft | The Agent tooling engineer's confirmation of the fault and approval of the warning and corrected version, or the decline | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before anything is sent |
 
 ## Outputs
@@ -53,7 +59,7 @@ The notice names teams, never a person.
 1. The tooling is an agent framework, automation tool or model integration that the Technical Team recommended and teams adopted (graph description; entry, Exceptions; `tech:journey/agent-tooling-fault-correction`, description, "found faulty after adoption").
 2. To draft: the suspected fault is stated, with what shows it (specification, first scenario, Given; journey stage 3).
 3. To build or test the corrected version: a tools-development sandbox is ready (sandbox policy, point 1).
-4. To send: the register shows the teams that adopted the tooling (third scenario, Given; register contract, guarantee 3). Open: whether agent tooling is in the register (entry, open question 6).
+4. To send: the register shows the teams that adopted the tooling (third scenario, Given; register contract, guarantee 3). Every released version of agent tooling is entered there (decisions-steward-survey, AI & Agent Engineering 1).
 5. To send: the Agent tooling engineer has confirmed the fault and approved the warning and the corrected version (first and third scenarios; graph mode reason).
 
 ## Guarantees
@@ -62,15 +68,17 @@ The notice names teams, never a person.
 2. A fault the Agent tooling engineer does not confirm, or a draft declined, is not notified, and the recommended tooling stands as it was ("A fault the Agent tooling engineer does not confirm is not notified").
 3. An approved notice is sent to every adopting team the register shows, with the corrected version, and names teams, never a person ("An approved notice reaches every team the register shows as having adopted the tooling"; graph description).
 4. The corrected version is built and tested only in the Technical Team's tools-development sandboxes; the Technical Team changes nothing in any product, and the adopting team applies the correction itself ("The adopting team applies the correction in its own product"; sandbox policy, point 1; graph relation to Product engineering).
-5. The notice by itself requires nothing of a team (same scenario; Technical domain map, purpose, "Demonstrate, don't police").
+5. The notice by itself requires nothing of a team: it is advised, not required, to take up the corrected version (same scenario; decisions-steward-survey, AI & Agent Engineering 2; Technical domain map, purpose, "Demonstrate, don't police").
 6. The notice judges no team's agent, reviews no incident and does not stand in for the Product Team's own report of its agent risk ("The team keeps oversight of its own agent and its own risk report"; Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?" and "Who watches the risk from AI agents...").
 7. Tracking a vulnerability and responding to a security incident are not done here (Technical domain map, scope decision "Security, identity & compliance"). No scenario states it.
+8. An approved warning goes at once, with the risk and a workaround, without waiting for the corrected version, which follows when it is ready ("The warning goes at once with the risk and a workaround, before the corrected version"; decisions-steward-survey, AI & Agent Engineering 2).
+9. A fault confirmed from a Product Team's agent incident is handed to the correction of faulty agent tooling (`tech:journey/agent-tooling-fault-correction`) ("A fault confirmed from an incident goes on to fault correction"; decisions-steward-survey, AI & Agent Engineering 2).
 
-It promises nothing about how soon a notice is sent, whether one may go before a corrected version exists, how teams the register does not show are reached, or how a fault with a security effect reaches Business Support (entry, open questions 5, 6 and 8).
+It promises nothing about when the recommendation is withdrawn instead of corrected, how teams the register does not show are reached, or how a fault with a security effect reaches Business Support (entry, open questions 5, 6 and 8).
 
 ## Error behaviour
 
-`tech.not-found.recommendation-not-in-register`, `tech.undecided.what-counts-as-a-recommendation`, `tech.not-ready.tooling-sandbox-not-ready`, `tech.undecided.sandbox-data-rules-not-stated` and `tech.declined.vulnerability-handling-sits-in-security-operations` exist. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-found.recommendation-not-in-register`, `tech.not-ready.tooling-sandbox-not-ready`, `tech.undecided.sandbox-data-rules-not-stated` and `tech.declined.vulnerability-handling-sits-in-security-operations` exist. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -79,13 +87,12 @@ It promises nothing about how soon a notice is sent, whether one may go before a
 | A corrected version is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 4) | Asks the Sandbox steward for a sandbox and tries again |
 | Incident data is to be used to reproduce the fault and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No data is used on an assumption | Stops and raises the open question (entry, open question 9) |
 | The register does not show the tooling | `tech.not-found.recommendation-not-in-register` | No recipients are given (precondition 4) | Has the recommendation entered, if the Technical Team recommends the tooling |
-| It is needed whether agent tooling is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` | Nobody is warned on an assumed list | Stops and raises the open question (entry, open question 6) |
 | A team that uses the tooling is not shown in the register, or the register shows none | `tech.undecided.agent-tooling-adopters-beyond-register` | Nobody is warned on an assumed list | Stops and raises the open question (entry, open question 6) |
 | A notice is to be sent and the Agent tooling engineer has not confirmed the fault and approved it | `tech.not-ready.agent-tooling-fault-notice-not-approved` | Nothing is sent (guarantee 1) | Puts the draft to the Agent tooling engineer |
 | The Agent tooling engineer does not confirm the fault | `tech.declined.agent-tooling-fault-not-confirmed` | Nothing is sent; the tooling stands as it was (guarantee 2) | Closes the report, or gathers more evidence and proposes again |
 | The Agent tooling engineer declines the drafted warning or corrected version | `tech.declined.agent-tooling-fault-notice-not-accepted` | Nothing is sent (guarantee 2) | Changes the draft and proposes it again |
 | A drafted or issued notice is asked about, approved or declined and none exists | `tech.not-found.agent-tooling-fault-notice-not-found` | Nothing is changed or returned | Checks what is meant, or has the notice drafted |
-| A notice is to be sent and no corrected version exists, or withdrawing the recommendation is proposed instead | `tech.undecided.agent-tooling-notice-without-corrected-version` | Nothing is sent or withdrawn on an assumption | Stops and raises the open question (entry, open question 5) |
+| Withdrawing the recommendation is proposed instead of a corrected version | `tech.undecided.agent-tooling-notice-without-corrected-version` | Nothing is withdrawn on an assumption; an approved warning is still sent at once (guarantee 8) | Stops and raises the open question (entry, open question 5) |
 | The notice is to go to a Product Team, or the corrected version to Packaging & dissemination, or the adopting teams to come from the register, and no context-map row carries it | `tech.undecided.agent-tooling-fault-notice-route` | Nothing crosses on an assumed link; the approved notice stays recorded here | Stops and raises the open question (entry, open questions 3 and 4) |
 | Post-incident findings are to come from a Product Team and no context-map row carries them | `tech.undecided.agent-incident-findings-route` | Nothing is taken in on an assumed link | Stops and raises the open question (entry, open question 1) |
 | The fault has a security effect and it is needed whether, and by which row, it goes to Business Support | `tech.undecided.agent-tooling-fault-security-referral` | Nothing is passed on an assumed link; the notice is not held back on an assumption either | Stops and raises the open question (entry, open question 8) |
@@ -110,7 +117,7 @@ Edges to other capabilities of `tech:journey/agent-incident-learning` only. Repo
 | Model integration (`tech:capability/model-integration`) | precedes | Agent tooling fault notification | Order only: stage 3 before stage 4; same reason |
 | Agent tooling fault notification | precedes | Agent requirements drafting (`tech:capability/agent-requirements-drafting`) | Order only: stage 4 before stage 5. The journey's outcome is revised tooling, methods "or" a proposal to revise the requirements; no source shows either using the other's output |
 
-Not reported: an edge with Product Team innovation intake (stage 2), because the findings reach this capability through no recorded route (entry, open question 1); and with Recommendation and adoption register, which this journey does not use (precondition 4 is shown by `tech:journey/agent-tooling-fault-correction`, stage 3, not here).
+Not reported: an edge with Incident practice guidance, which replaces Product Team innovation intake at stage 2 (Delivery Practices & Tooling 3 and 7), because the findings reach this capability from there through no recorded route (entry, open question 1); and with Recommendation and adoption register, which this journey does not use (precondition 4 is shown by `tech:journey/agent-tooling-fault-correction`, stage 3, not here).
 
 ## Links
 
@@ -123,11 +130,11 @@ Not reported: an edge with Product Team innovation intake (stage 2), because the
 ## Open questions
 
 1. How a Product Team's post-incident findings reach this subdomain (entry, open question 1); the first input's source is open.
-2. Whether stage 4 hands the fault to `tech:journey/agent-tooling-fault-correction` or warns adopters itself (entry, open question 2).
+2. Decided: stage 4 hands a confirmed fault to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2); the graph's stage name is not yet changed (entry, open question 2). Closed (open-register tech-039): no new capability `agent-tooling-fault-correction`; the correction is the existing journey, using this capability.
 3. The route of the notice to Product engineering (entry, open question 3); the second output is open.
 4. The rows to Reusable frameworks & components and Packaging & dissemination (entry, open question 4).
-5. A warning before a corrected version exists, or a withdrawal instead (entry, open question 5).
-6. Whether agent tooling is in the register, and adopters it does not show (entry, open question 6).
+5. Decided: a warning goes before a corrected version exists (decisions-steward-survey, AI & Agent Engineering 2); when a withdrawal comes instead is open (entry, open question 5).
+6. Decided: agent tooling is in the register (decisions-steward-survey, AI & Agent Engineering 1); adopters it does not show are open (entry, open question 6).
 7. Who approves besides the Agent tooling engineer (entry, open question 7).
 8. Referral of a security effect to Business Support (entry, open question 8).
 9. Which incident data may be used in a sandbox; the third input is open.

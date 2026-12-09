@@ -13,6 +13,7 @@ sources:
   - bss:catalog/capability/data-catalog-maintenance
   - bss:catalog/capability/data-loss-recovery-support
   - bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 ---
 
 # Business data ownership assignment
@@ -61,10 +62,9 @@ Settled by a recorded source:
 - **The loss stays with the Product Team.** Customer data lost or corrupted inside a product without a breach is owned by "the Product Team, with Business Support, reporting the actions taken back to the Management Team" (both domain maps, Decisions from review). Naming an asset's owner here moves neither the loss, the restoration nor the report away from the team.
 - **Product ontologies stay with their teams.** Naming an owner describes accountability for a business data asset; it takes over no product ontology ([policy](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md)).
 - **The asset is in the catalog first.** Owners are suggested "from the catalog" (graph mode reason); an asset not in the catalog has nothing to be assigned to (*Proposed* reading).
+- **Customer data inside a product is recorded as the Product Team's** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 16). Management data is fixed in its owning Management subdomain; Data governance & stewardship agrees quality expectations with the owner as advice.
 
 Not settled; each is an open question:
-
-- Whether customer data inside a product is a "business data asset" given an owner here at all, and how that owner relates to the business customer and to the Product Team that owns the loss.
 - What an owner and a steward are: a team, a subdomain or a role, and whether the steward is the Data steward role.
 - What follows when no owner is recorded for the lost data, beyond establishing it with the team.
 
@@ -92,7 +92,7 @@ Nothing in the RAG covers who must be accountable for customer data a business h
 
 ## Open questions
 
-1. **Customer data as a business data asset.** Whether customer data inside a product is a business data asset given an owner here, or whether "whose it is" in this journey means the business customer, the Product Team, or an owner assigned here (also `bss:catalog/capability/data-loss-recovery-support`, open question 3). Where the line falls is the policy's own open question 1.
+1. **Customer data as a business data asset.** Decided (Data Management & Security 16): customer data inside a product is recorded as the Product Team's. The question as first put: whether customer data inside a product is a business data asset given an owner here, or whether "whose it is" in this journey means the business customer, the Product Team, or an owner assigned here (also `bss:catalog/capability/data-loss-recovery-support`, open question 3). Where the line falls is the policy's own open question 1.
 2. **What an owner and a steward are**: a team, a subdomain or a role; whether the asset's steward is the Data steward role; and whether a name of a person is ever recorded (assumed not; to be reviewed with Privacy & data protection).
 3. **What starts an assignment** and how assignments are kept current when teams or responsibilities change.
 4. **When agreement fails.** Who settles it when nobody accepts accountability for an asset is not recorded.

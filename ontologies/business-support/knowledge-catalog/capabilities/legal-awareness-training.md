@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/legal-awareness-training]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management, bss:catalog/capability/legal-obligation-tracking, bss:catalog/contract/legal-obligation-tracking, mgmt:catalog/capability/mandatory-cross-team-change-coordination, pt:catalog/capability/mandatory-change-planning]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management, bss:catalog/capability/legal-obligation-tracking, bss:catalog/contract/legal-obligation-tracking, mgmt:catalog/capability/mandatory-cross-team-change-coordination, pt:catalog/capability/mandatory-change-planning, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)"]
 ---
 
 # Legal awareness training
@@ -50,7 +50,7 @@ Settled by a recorded source:
 - **The legal content is the outside service's; a release stands only once the Regulatory advisor has approved it.** Training that is not approved is not delivered; the last approved release stays the one teams take ([policy](../policies/legal-advice-from-third-party-expert-service.md); graph mode reason).
 - **Training is offered, never a gate.** Interfaces to Product Teams carry advice, options and services; even non-negotiable legal constraints "come with an explanation and help to meet them" (Business Support context map, design principles 1 and 2). The Regulatory advisor holds the responsibility "without holding a veto" (graph, role description).
 - **Training states no obligation of its own.** Obligations are published once by the Management Team's Compliance, and other domains "do not keep a version of their own" ([Management policy](../../../management/knowledge-catalog/policies/obligations-published-once-for-every-domain.md), points 1 and 2). A change in the law is taught only once it stands in the obligations view ([legal obligation tracking contract](../contracts/legal-obligation-tracking.md), guarantee 2).
-- **A notice of a change in the law declares no mandatory change.** A change every Product Team must make by a fixed date is declared and tracked in Shared services management (Management Team), and the change and its date reach teams from there ([Management policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 and 4).
+- **A notice of a change in the law declares no mandatory change.** Compliance declares a change that comes from a legal obligation; Shared services management (Management Team) publishes it, tracks progress and takes later-date requests, and the change and its date reach teams from there (conflict 13, answer B; Legal advice alone never makes a change mandatory; the Management Team brings its policy into line: [Management policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 and 4).
 
 Not settled; each is an open question:
 
@@ -87,10 +87,10 @@ The repository holds no source on laws that require particular training of team 
 
 ## Open questions
 
-1. How a legal change becomes a mandatory change for teams (gap in `bss:journey/legal-obligation-tracking`, stage 5), and whether stage 5's "notice" is training at all, a published constraint with help, or a hand-over to Shared services management or Compliance.
+1. *Closed by Legal 14 and conflict 13:* Compliance declares a mandatory change that comes from a legal obligation, from its obligations register; Shared services management publishes it, tracks it and takes later-date requests; stage 5's notice is not training given here.
 2. No context-map row carries the training, or a notice of a change in the law, from Regulatory & compliance advisory to Product Teams, the Technical Team or the Management Team; the rows that exist are "compliant-path design" (Product Teams, two-way) and "obligations" (Compliance, two-way). Whether "compliant-path design" covers training is not recorded.
 3. No row carries recurring questions from Service usage & demand reporting, the training format from People-practice training & materials, or the advertising and consent constraints to Marketing methods & training.
-4. Whether any training may be required of a team (a law, a published obligation or a Management decision). If so, the scenario "Training is offered and is not a condition of a team's work" changes.
+4. *Closed by Legal 6:* training is required only where the law requires it and Compliance publishes it; otherwise it is offered on request. The specification adds that case.
 5. Whether the third-party expert service supplies the content, checks content drafted in-house, or both (the mode reason says "supplies or checks"), and whether it is the same party as the context map's External law firms or the Training & coaching providers.
 6. What happens when the outside service cannot deliver, or the Regulatory advisor declines its content.
 7. What is recorded about the people who took part, whether it is personal data and which subdomain holds it.

@@ -18,21 +18,26 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - mgmt:catalog/policy/tax-withholding-on-a-bonus
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
 ---
 
 # Bonus payout: capability contract
 
-Promises a Product Team that the bonuses it has allocated from its profit participation and passed to Payroll & benefits are paid through payroll as allocated, without the payout deciding or approving the allocation. It covers a Product Team's allocations only (`pt:journey/bonus-structure-and-payout`, stage 4). It states no law: none on bonuses is in the RAG.
+Promises every team that the bonuses it has allocated from its profit participation and passed to Payroll & benefits are paid through payroll as allocated, by one route and on the same terms for every team, as each allocation arrives, without the payout deciding or approving the allocation (steward survey Human Resources 13). It was written for a Product Team's allocations (`pt:journey/bonus-structure-and-payout`, stage 4); the inputs from the other teams have no context-map row yet. Tax rules govern the payout ([Tax withholding on a bonus](../policies/tax-withholding-on-a-bonus.md), external constraint, draft).
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's bonus allocations | Which person is allocated which bonus, from which team's profit participation | Profit participation allocation (Product Team); the Profit participation steward. Held in Payroll & benefits once received | yes | always |
-| That the allocations are the team's consensus decision | A fact about the team's decision | Consensus decisions & escalation (Product Team) | no | Open: the journey has the agreement at stage 3; whether the payout must be shown it is not recorded |
-| That each person named is on payroll | A fact about the employee | Payroll processing (Payroll & benefits) | yes | always |
-| That each person named is a current employee and a member of the allocating team | Facts from the employment record | Employee record keeping (Employment & separation) | yes | Open: what is checked before paying is not decided (entry, open question 1) |
-| The bonus portion of the team's profit participation | An amount for the team | Open: no context-map row carries it to Payroll & benefits (entry, open question 5) | no | Open |
+| The team's bonus allocations | Which person is allocated which bonus, from which team's profit participation; sent from the per-member allocations Profit participation allocation keeps in its own record, or "nothing allocated" when the team allocates nothing; a correction sent before payment replaces the allocation (Product Team Finance 4) | Profit participation allocation (Product Team); the Profit participation steward. Held in Payroll & benefits once received | yes | always |
+| That each person named is a member of the allocating team | A fact about the person (Product Team Finance 3). Open: the source is not named | Open | yes | always |
+| That the allocations are the team's recorded consensus decision | A fact about the team's decision | The team's decision record (Consensus decisions & escalation, each team) | no | always (steward survey Human Resources 13) |
+| That each person named is on payroll | A fact about the employee (payroll status) | Payroll processing (Payroll & benefits) | yes | always |
+| The total the allocations are checked against | The team's bonus portion (Product Team Finance 3). Open: from where it reaches Payroll & benefits (entry, open question 5) | Open: no context-map row carries it to Payroll & benefits | no | always (steward survey Human Resources 13) |
+| For the Management Team's own allocation: the board-approved profit rules | The rules the board has approved | Governance (the board) | no | when the allocation is the Management Team's (steward survey Human Resources 13) |
 | That withholding is set up for each person | A fact about the employee's payroll set-up | Payroll tax withholding (Payroll & benefits) | yes | always |
 
 ## Outputs
@@ -40,14 +45,16 @@ Promises a Product Team that the bonuses it has allocated from its profit partic
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The bonuses to be paid | Bonus amounts per person and the allocating team; the data stays in Payroll & benefits | Payroll processing (Payroll & benefits) | yes |
+| A failing item, with its reasons | Only the allocation that fails a fact check, and why; nothing else is returned (Product Team Finance 3) | The allocating team's Profit participation allocation. No context-map row carries it back | yes |
 | That the team's bonuses have been paid | A fact about the team's allocations as a whole | Open: the journey's outcome is that they are paid, and no context-map row carries anything back to the team (entry, open question 6) | no |
 | The cost of the bonuses, by team | Payroll cost per team (context map: "Payroll costs") | Accounting & financial reporting, with the pay run's payroll costs | no |
 
 ## Preconditions
 
-1. A Product Team has passed bonus allocations from its profit participation to Payroll & benefits (Management context map, Product Teams to Payroll & benefits; "The bonuses a team allocates are paid through payroll").
+1. A team has passed bonus allocations from its profit participation to Payroll & benefits, and the allocation is the team's recorded consensus decision; nothing is paid while the team's consensus fails (Management context map, Product Teams to Payroll & benefits; "The bonuses a team allocates are paid through payroll"; "Nothing is paid while the team's consensus fails"; steward survey Human Resources 13).
 2. Each person the allocations name is on payroll (`mgmt:capability/payroll-processing`, guarantee 1; same scenario). The bonus is paid through payroll, so no other route exists.
 3. Each allocation states the person, the amount and the allocating team (same scenario; "The cost of a team's bonuses can be recorded in that team's books").
+4. For the Management Team's own allocation: the board has approved the profit rules it is made under ("The Management Team's allocation is paid only under board-approved profit rules"; steward survey Human Resources 13).
 
 ## Guarantees
 
@@ -55,18 +62,20 @@ Promises a Product Team that the bonuses it has allocated from its profit partic
 2. The payout sets and changes no allocation and no bonus structure, and is not an approval of the team's decision; the allocation stays the team's own ("Paying a bonus does not decide or approve the team's allocation").
 3. A bonus changes no base pay: base pay stays the published rate for the role ("A bonus leaves base pay unchanged").
 4. The payout states which team allocated the bonuses, so that their cost can be recorded in that team's books ("The cost of a team's bonuses can be recorded in that team's books").
+5. Every team's allocation is paid by the same route and on the same terms, as each allocation arrives ("Every team's allocation is paid by one route"; steward survey Human Resources 13).
+6. Before money moves, payroll checks only facts: that the decision is recorded, that each person named is a current employee on payroll and a member of the allocating team, and that the total is within the team's bonus portion. It weighs nothing else in the team's decision, does not test the allocation against the corporate bonus rules Governance sets, and no role approves the team's choice ("Payroll checks the recorded decision, payroll status and total"; steward survey Human Resources 13; Product Team Finance 3).
+7. An allocation that fails a check is returned to the team as a failing item, with its reasons; the allocations that pass are paid ("Only a failing item is returned, with reasons"; Product Team Finance 3).
+8. "Nothing allocated" is accepted as the team's allocation: nothing is paid and the share is held. A correction sent before payment replaces the allocation it corrects; whether it returns to the team's consensus is the team's own matter (Product Team Finance 4).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No bonus allocations have been received from the team | `mgmt.not-found.bonus-allocation-not-received` | Nothing is paid | The team passes its allocations on |
-| An allocation does not state the person, the amount or the allocating team | `mgmt.not-ready.bonus-allocation-facts-missing` | That allocation is not paid. Open: whether the team's other allocations are paid meanwhile | The team supplies the missing fact |
-| A person an allocation names is not on payroll | `mgmt.not-found.allocated-person-not-on-payroll` | That bonus is not paid. Open: whether the others are, and what applies to a person who has left | Returns the matter to the team; Open |
-| A check before paying would be needed and none is defined (current employee, member of the allocating team) | `mgmt.undecided.bonus-allocation-checks-not-defined` | Open (entry, open question 1) | Stops and raises the open question |
-| The allocations add up to more than the bonus portion of the team's profit participation | `mgmt.undecided.bonus-allocation-exceeds-bonus-portion` | Open: no source says whether Payroll & benefits knows the portion or what follows | Stops and raises the open question |
-| An allocation is questioned against the corporate rules a bonus structure must fit | `mgmt.undecided.bonus-corporate-rules-not-defined` | Guarantee 2 holds: the payout changes nothing in the allocation | Stops and raises the open question |
-| The team withdraws or changes an allocation after passing it on | `mgmt.withdrawn.bonus-allocation-withdrawn` | Open: nothing is recorded for an allocation already taken into a pay run | Open |
+| An allocation does not state the person, the amount or the allocating team | `mgmt.not-ready.bonus-allocation-facts-missing` | That allocation is not paid and is returned as a failing item with its reasons; the team's other allocations are paid (guarantee 7) | The team supplies the missing fact |
+| A person an allocation names is not on payroll | `mgmt.not-found.allocated-person-not-on-payroll` | That bonus is not paid and is returned as a failing item with its reasons; the others are paid (guarantee 7). Open: what applies to a person who has left | The team decides what to do with the item |
+| A person an allocation names is not a member of the allocating team, or the allocations add up to more than the team's bonus portion | Code to be added (see the knock-on notes: a failing item) | The failing item is not paid and is returned with its reasons (guarantee 7); for a total over the portion, nothing is paid on that allocation | The team corrects the allocation and sends it again |
+| The team withdraws or corrects an allocation after passing it on | `mgmt.withdrawn.bonus-allocation-withdrawn` | Before payment, the correction replaces the allocation (guarantee 8). Open: what is recorded for an allocation already taken into a pay run | Sends the correction before payment |
 | The rules for withholding are not published for the place where a person works | `mgmt.not-ready.payroll-rules-not-published-for-work-location` | See the [payroll tax withholding contract](payroll-tax-withholding.md) | See that contract |
 
 ## Rules enforced
@@ -98,8 +107,8 @@ Promises a Product Team that the bonuses it has allocated from its profit partic
 
 ## Open questions
 
-1. What is checked before paying and what follows a failed check (entry, open question 1). Until decided, preconditions 2 and 3 are the only tests, and neither weighs the team's decision.
-2. Whether the payout tests an allocation against corporate bonus rules, which are not defined (entry, open question 2).
+1. What is checked, and what follows a failed check, are settled (guarantees 6 and 7; steward survey Human Resources 13; Product Team Finance 3). `mgmt.undecided.bonus-allocation-checks-not-defined` is no longer used here. No code covers an allocation whose decision is not recorded, a Management Team allocation without board-approved rules (preconditions 1 and 4), or a failing item; they are listed in the knock-on notes.
+2. Settled (guarantee 6; Product Team Finance 3): Governance sets the corporate bonus rules and the payout does not test an allocation against them. `mgmt.undecided.bonus-corporate-rules-not-defined` and `mgmt.undecided.bonus-allocation-exceeds-bonus-portion` are no longer used here.
 3. How the allocations reach Payroll & benefits and which Product Team capability hands them over (entry, open question 3); the first input rests on the context-map row alone.
 4. The pay cycle a bonus is paid in, and where the approval before money moves sits (entry, open question 4).
 5. Who receives "that the team's bonuses have been paid" (Outputs).

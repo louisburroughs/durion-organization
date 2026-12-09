@@ -7,13 +7,17 @@
 #          exception to one?"), ontologies/technical/domain-models/context-map.md (section 2; Management Team rows
 #          "proposed ⇄ approved standards (Standards)" and "Proposals to retire a standard ..."),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode reason, roles),
-#          mgmt:catalog/contract/standards-publication-and-versioning
+#          mgmt:catalog/contract/standards-publication-and-versioning,
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4;
+#          Experimentation & Innovation 7),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1 and 2),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 18),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team; others recorded in domain maps only
 #        (see "Rules it depends on" in the entry)
-# Not covered, because undecided: when a packaged innovation goes forward as a standard proposal (the stage 7
-# gap of tech:journey/innovation-packaging-and-release); how a team's request reaches Technical standards;
-# consultation of the teams before submission; what a proposal holds, including a successor; what follows a
-# decline in Standards. See Open questions in capabilities/standards-proposal-drafting.md.
+# Not covered, because undecided: which capability holds the one intake for teams' requests; what a proposal
+# holds, including a successor; what follows a decline in Standards. See Open questions in
+# capabilities/standards-proposal-drafting.md.
 Feature: Standards proposal drafting
 
   Scenario: An approved draft is submitted to Standards as a proposed standard
@@ -40,7 +44,29 @@ Feature: Standards proposal drafting
     Then it binds no team and stays advice
     And an approved standard it would revise or retire still applies
 
+  Scenario: A product ontology guideline proposal drafted in Knowledge Engineering is submitted through Technical standards
+    Given Knowledge Engineering has drafted a proposed product ontology guideline and Product ontology guideline drafting has handed the draft to Standards proposal drafting
+    When the Standards proposer approves it as the Technical Team's proposal
+    Then it is submitted to Standards by Standards proposal drafting
+    And the submitting capability is Standards proposal drafting, not another Technical standards capability
+    And Standards decides it in its one approval capability
+    And it is not submitted to Standards by any other route
+
   Scenario: A revision or retirement is proposed only for a published standard
     Given a draft revision or retirement names a standard that is not an approved, published standard
     When the Standards proposer is asked to approve it
     Then nothing is submitted to Standards
+
+  Scenario: The teams a proposal would bind are heard before submission
+    Given a draft would bind Product Teams once approved
+    And for a product ontology guideline, the draft would change what Product Teams' stewards follow
+    When the teams, or for a guideline the Product Teams' stewards, comment on the draft
+    Then their comments are recorded in the proposal
+    And no comment approves or rejects the draft
+    And the proposal is submitted only once the comments are recorded
+
+  Scenario: A packaged innovation is drafted only as a proven pattern
+    Given a packaged innovation has been released
+    When it is offered as a candidate for a standard directly
+    Then no draft is prepared from it
+    And it can reach a proposal only through the pattern catalog once proven in use

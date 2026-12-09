@@ -16,7 +16,7 @@ How Product Teams find and request Business Support services. This is what lets 
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Service catalog & service levels | The published list of services, how to request them, the service levels teams can expect, and the limits within which a team may buy a service from outside instead |
+| Service catalog & service levels | The published list of services, how to request them, the service levels teams can expect and how well they are met, and the limits within which a team may buy a service from outside instead |
 | Service usage & demand reporting | What each team uses, reported transparently, to plan Business Support's capacity (not to charge teams) |
 
 ## Read before answering

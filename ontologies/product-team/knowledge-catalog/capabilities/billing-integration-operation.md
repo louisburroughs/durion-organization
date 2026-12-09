@@ -12,11 +12,15 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 ---
 
 # Billing integration operation
 
-Embedding the standard billing service in the product and keeping the integration running. In the journey "Winning a customer" it is what carries a new customer's subscription from the product to the standard billing service when the subscription is activated (stage 7).
+Embedding the standard billing service in the product and keeping the integration running. Billing is Durion's own work with the one standard billing service the Technical Team sources, a bought product, embedded here, with revenue collected centrally (Product Evolution 20; Coaching & Advice 15). Revenue collection & billing operations carries out a non-payment stop in the billing service; this capability applies it in the product. In the journey "Winning a customer" (stage 7) it only keeps the integration running: Subscription order handling, in Pricing & subscriptions, activates the subscription and puts it in place in the standard billing service (Go-to-Market 3). When Revenue collection & billing operations sets a stop or a resumption of a customer's service, the integration applies it automatically and reports back (Finance & Investor Relations 5).
 
 This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -52,14 +56,16 @@ Candidate, from the graph:
 
 Drawn from the journeys that use the capability (candidates):
 
-- A subscription is to be activated for a customer whose contract is signed and recorded (`pt:journey/lead-to-signed-contract`, stage 7).
+- A subscription is to be activated for a customer whose contract is signed and recorded (`pt:journey/lead-to-signed-contract`, stage 7): the integration must be running for Subscription order handling to put the subscription in place.
+- Revenue collection & billing operations sets a stop or a resumption of a customer's service (Finance & Investor Relations 5).
 - A product is about to serve its first customers and the standard billing service is to be embedded (`pt:journey/production-environment-establishment`, stage 5).
 - Pricing & subscriptions changes plans or prices, or the standard billing integration has a new release (`pt:journey/billing-integration-change`).
 - A subscription is to change or end (`pt:journey/subscription-change`, stage 3), or billing is set up for a new customer's environment (`pt:journey/customer-environment-setup`, stage 5).
 
 ## Ends when
 
-- In "Winning a customer": the customer's subscription is in place in the standard billing service through the embedded integration (`mgmt:journey/subscription-billing-to-cash`, stage 1, "Subscription in place in the billing service").
+- In "Winning a customer": the integration is running, so that Subscription order handling can put the customer's subscription in place in the standard billing service (`mgmt:journey/subscription-billing-to-cash`, stage 1, "Subscription in place in the billing service").
+- For a stop or a resumption: the integration has applied it and reported back to Revenue collection & billing operations.
 - For a change to the integration: the change the Delivery engineer approved is carried by the integration (outcome of `pt:journey/billing-integration-change`: "The product's billing integration carries the change and central billing receives correct data").
 
 Keeping the integration running has no end while the product is sold.
@@ -69,12 +75,12 @@ Keeping the integration running has no end while the product is sold.
 Settled by a recorded decision or a domain map:
 
 - **Collecting revenue is not part of it.** "The Management Team collects revenue centrally" (domain map, Pricing & subscriptions).
-- **Stopping and resuming service for non-payment is not part of it.** Revenue collection & billing operations "does all of it, including telling the customer"; "The Product Team does not act but can see what has happened to its customers" (Decisions from review).
+- **Deciding to stop or resume service for non-payment is not part of it.** Revenue collection & billing operations sets the stop or the resumption and tells the customer; the product's billing integration applies it automatically and reports back, and no Product Team role decides it (Finance & Investor Relations 5; Decisions from review).
+- **Activating a subscription and putting it in place in the billing service are not part of it.** Subscription order handling does both, once a payment method is usable (Go-to-Market 3).
 - **Service credits and refunds are not issued here.** Customer success & accounts decides them; Revenue collection & billing operations issues them through central billing (Decisions from review).
 
 Not settled; each is an open question:
 
-- The standard billing service cannot be reached when a subscription is to be put in place.
 - A change to the integration is not approved (rests on the candidate mode only).
 - The configuration a change needs sits partly with central billing (gap on stage 3 of `pt:journey/billing-integration-change`).
 
@@ -120,10 +126,10 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 ## Open questions
 
-1. **What the three capabilities of stage 7 each do.** Subscription order handling, the payment terms capability and this one share "Activation of the subscription". This entry takes the subscription order as coming from Subscription order handling and the integration as carrying it to the standard billing service; no source states the split. For the steward.
-2. **What happens when a subscription cannot be put in place** because the standard billing service cannot be reached or refuses the order: whether the customer is served meanwhile, and where the failure is reported. Not recorded.
+1. **What the three capabilities of stage 7 each do.** Settled (Go-to-Market 3): Subscription order handling activates the subscription and puts it in place; this capability only keeps the integration running. The graph's `requires` edge from this capability to Subscription order handling no longer matches and is listed for the graph.
+2. **What happens when a subscription cannot be put in place** is now Subscription order handling's: a failed activation leaves the order taken and not active (Go-to-Market 3).
 3. **The split between the team's and central billing's configuration of the billing service** (gap on stage 3 of `pt:journey/billing-integration-change`, stage 6 of `pt:journey/price-and-plan-change` and stage 2 of `mgmt:journey/product-billing-setup`). Needs agreement from `pt-go-to-market` and `mgmt-finance-investor-relations`.
 4. **Billing and payment data.** Which facts about a customer and its means of payment pass through the integration, whether any is held in the product, and which security and privacy policy applies, are not recorded. No legal or standards point is stated here: no source is in the RAG for US federal or state law (states not listed), for Canada, or for the payment-card industry's own standards. Needs agreement from `bss-data-management-security`.
 5. **Hand-overs with no context-map row ending in DevOps:** plans, prices and subscriptions from Pricing & subscriptions; billing data to Revenue collection & billing operations (the row starts in Pricing & subscriptions); the standard billing integration from the Technical Team (the row ends in Product engineering). No link is invented here.
 6. **Which changes to the integration need the role's approval.** The graph's reason has a role approve "each one". Whether taking in a new release of the standard billing integration unchanged counts as a change is not recorded.
-7. **Whether the Product Team's view of service stopped for non-payment comes through the integration.** The context map carries that status into Customer support; how it reaches the team is not recorded.
+7. **Whether the Product Team's view of service stopped for non-payment comes through the integration.** The integration applies the stop and reports back to Revenue collection & billing operations (Finance & Investor Relations 5); whether the same report reaches the team's Customer support is not recorded.

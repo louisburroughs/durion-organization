@@ -15,6 +15,8 @@ sources:
   - bss:catalog/contract/team-work-planning
   - mgmt:catalog/contract/team-spend-reporting
   - mgmt:catalog/policy/spend-reported-back-to-each-team
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
 ---
 
 # Budget-to-actuals tracking
@@ -57,13 +59,14 @@ Settled by a source:
 
 - **The comparison is not an approval.** The spend report is information: it never approves or refuses a team's spending, and what to do about the spend remains the team's decision (`mgmt:catalog/policy/spend-reported-back-to-each-team`; Team spend reporting contract, guarantee 4). The comparison built on it decides nothing either.
 - **The budget is not changed by tracking.** The operating budget changes only by the team's consensus (Operating budget management contract, guarantee 4).
-- **The work plan is not changed by tracking.** A revision of the team's work plan changes nothing until it is approved (Team work planning contract, guarantee 2).
+- **The work plan is not changed by tracking.** A revision of the team's work plan changes nothing until it is agreed (Team work planning contract, guarantee 2).
+- **What follows a divergence.** Project management adjusts the work plan under the team's usual planning agreement; any change to the operating budget itself is agreed by the team's consensus in Team budget & profit-share allocation (steward survey, Team Management 10, 7 December 2026).
+- **All actuals come from the books.** Tracking holds all the team's actuals from the books: payroll cost, supplier, expense and card spend. Profit share stays outside the operating budget, in its own allocation (steward survey, Team Management 11).
 
 Not settled; each is an open question:
 
 - What counts as a divergence (no threshold, tolerance or measure is recorded).
 - The period compared, and whether spend of a period that is not closed is compared.
-- Which plans are adjusted (the work plan only, or also the budget), and who agrees an adjustment.
 - The team has no spend report because the Management Team has no budget of the team's to set the spend against.
 
 ## Rules it depends on
@@ -96,10 +99,10 @@ Flagged until decided. The Management Team's spend report may show which person 
 
 1. **What counts as a divergence.** No threshold, tolerance or measure is recorded, so the rule that makes spending "diverge" from the budget cannot be stated.
 2. **The period compared.** The budget period is not recorded (Operating budget management, open question 5), nor are the schedule and period of the spend report (Team spend reporting contract, open question 3).
-3. **How the team's agreed budget reaches the Management Team**, so that spend can be reported "against the team's budget". No agreed message carries it (Team spend reporting contract, open question 2; needs agreement from `mgmt-finance-investor-relations`).
-4. **The team's actuals.** The graph names Accounting & financial reporting as "source of the team's actuals", and the journey puts Team and consolidated bookkeeping in stage 4. The only context-map row into this subdomain is the spend report from Payables; "team books & actuals" flows to Product economics & profit participation. Whether tracking compares anything beyond the spend report (for example payroll cost or supplier spend) is not recorded.
-5. **Which plans are adjusted, and who agrees.** Stage 5 names Team work planning. Whether a divergence can also lead to a change of the budget (stage 2's consensus again), and whether the adjustment of the work plan after a divergence needs the team's consensus, is not recorded (Team work planning contract, open question 2).
-6. **The team's own spending decisions have no capability** (journey map, gap on stage 3). Tracking therefore follows spending that no Business Support capability decides.
+3. **How the team's agreed budget reaches the Management Team.** That it goes to the books as a fact the team owns is settled (steward survey, Team Management 11); no agreed message carries it yet (Team spend reporting contract, open question 2; needs agreement from `mgmt-finance-investor-relations`).
+4. **The team's actuals.** That tracking holds all actuals from the books (payroll cost, supplier, expense and card spend) is settled (steward survey, Team Management 11). Still open: the only context-map row into this subdomain is the spend report from Payables; no row carries payroll cost or supplier spend from the books, and whether payroll cost arrives aggregated or per person is not recorded.
+5. Settled; no longer open: the work plan is adjusted in Project management under the team's usual planning agreement, and the budget itself changes only by the team's consensus (steward survey, Team Management 10, 7 December 2026).
+6. **The team's own spending decisions have no capability** (journey map, gap on stage 3). Where they sit is settled: the team places its own orders and confirms its own claims and card spend against its budget, and Payables pays (steward survey, Team Management 12); the graph still names no capability for it.
 7. **Whether Financial Advisory uses this capability for other teams' spend.** `bss:journey/spend-variance-advice`, stage 1, names it beside Team spend reporting, with the gap that the context map routes spend reports into Business Support's own Team budget subdomain only. Needs agreement from `bss-financial-advisory`.
 8. **Whether the comparison shows which person spent** (Personal data).
 9. **Role question, parked:** who holds the Business Support budget steward role is a role question for the Management domain map's open questions.

@@ -8,21 +8,48 @@
 #          Accounting & financial reporting),
 #          ontologies/management/domain-models/journey-map.md (Allocating capital and funding envelopes
 #          across the product portfolio, stage 6; Changing the finance system's configuration),
-#          ontologies/management/knowledge-graph/graph.yaml (mode reason of the capability; candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (mode reason of the capability; candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Covers only a configuration change needed for funding envelopes to be held in the books
 # (mgmt:journey/portfolio-capital-allocation, stage 6).
-# Not covered, because undecided: testing a change before it is in use; segregating who may change
-# configuration from who posts entries; what is configured for an envelope (its content is not defined);
-# what a change does while it waits for platform work; notice to teams.
+# Not covered, because undecided: what is configured for an envelope (its content is not defined);
+# what a change does while it waits for platform work; notice to teams; how a test is run and recorded.
 # See Open questions in capabilities/finance-system-configuration.md.
 Feature: Finance system configuration
 
   Scenario: An approved change lets the finance system hold funding envelopes
-    Given funding envelopes are to be recorded in the books for products and teams
-    And a change to the finance system's configuration that lets it hold them has been prepared
+    Given the capital allocation has been approved
+    And an approved funding envelope needs accounts or a form the finance system does not yet hold
+    And a change to the finance system's configuration that lets it hold them has been prepared and tested
     When the Financial controller approves the change
     Then the finance system can hold a funding envelope against each of those products and teams
+
+  Scenario: No change is made for an allocation that is not approved
+    Given a capital allocation has not been approved
+    When a change for its funding envelopes is put forward
+    Then no change is made to the finance system's configuration
+
+  Scenario: No change is made when the envelope fits the accounts and forms already held
+    Given the capital allocation has been approved
+    And the finance system already holds the accounts and form each approved envelope needs
+    When the funding envelopes are recorded in the books
+    Then no change is made to the finance system's configuration
+
+  Scenario: An untested change does not take effect
+    Given a change to the finance system's configuration has been prepared
+    When it has not been tested
+    Then it does not take effect
+
+  Scenario: A change in effect can be reversed
+    Given a change to the finance system's configuration has taken effect
+    When it is to be undone
+    Then the finance system can be returned to the configuration it held before the change
+
+  Scenario: Whoever configures does not post entries
+    Given a role holder prepares or makes a change to the finance system's configuration
+    When entries are posted in the books
+    Then that role holder does not post them
 
   Scenario: A prepared change does not take effect until a role holder approves it
     Given a change to the finance system's configuration has been prepared

@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/tax-return-preparation
   - mgmt:catalog/capability/sales-tax-oversight
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; candidate roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
 # Tax planning
@@ -40,7 +41,7 @@ Candidates from the graph; none is agreed.
 - Accountable: Financial controller (`mgmt:role/financial-controller`).
 - Contributing: Treasurer (`mgmt:role/treasurer`; expected tax payments in the cash plan); Billing operations specialist (`mgmt:role/billing-operations-specialist`; where customers are billed, from the billing service).
 - In the journeys: the Compliance officer (`mgmt:role/compliance-officer`) at stage 1 of the filing cycle and stage 2 of the new-jurisdiction journey; the Employment and separation officer (`mgmt:role/employment-and-separation-officer`) at stage 1 of the new-jurisdiction journey.
-- The outside expertise (the graph's "adviser") is a third-party expert service, not a Durion role. Whether it is the same as the outside tax firm of [Tax return preparation](tax-return-preparation.md) is not stated (Open questions 2).
+- The outside expertise (the graph's "adviser") is a third-party expert service, not a Durion role. It is the same one outside tax firm as in [Tax return preparation](tax-return-preparation.md) (Finance & Investor Relations 11).
 
 ## How it is done
 
@@ -105,7 +106,7 @@ No outside evidence is in the RAG for this capability. Nothing here states which
 ## Open questions
 
 1. What a tax plan holds and how often it is made (each filing cycle, yearly, or on a new location). "Tax position" is not defined anywhere (glossary).
-2. Whether an outside adviser is used, and how it is engaged; whether it is the outside tax firm of Tax return preparation. The graph records `provider: third-party`; the filing cycle's stage 4 records that the use of an outside tax preparer is not decided; no context-map row links either to Tax & statutory filings.
+2. **Settled (Finance & Investor Relations 11, 7 December 2026):** the one outside tax firm advises on planning; Durion supplies the records and a Finance role approves; `provider: third-party` stands. Still open: how the firm is engaged, and no context-map row links it to Tax & statutory filings.
 3. How where employees work and are paid reaches Tax & statutory filings from Payroll & benefits (or Employment & separation, which the new-jurisdiction journey names at stage 1). The graph has the link; no context-map row carries it.
 4. What is passed to Capital planning for the cash plan (expected tax payments: amounts, dates, by jurisdiction?) and when. Same domain; nothing records it.
 5. The US states and Canadian provinces where people and customers are located are not listed (CLAUDE.md, known gaps), so no plan can be complete for state or provincial tax.

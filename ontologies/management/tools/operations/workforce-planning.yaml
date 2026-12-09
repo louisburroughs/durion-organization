@@ -46,25 +46,25 @@ operations:
     open_note: "Who may read the plan is open (contract open question 5); the callers listed are the roles the journey maps put beside this capability. No context-map row carries the plan to another team (open question 1)."
 
   - id: "mgmt:operation/workforce-planning/propose-workforce-plan"
-    purpose: "Draft the workforce plan from the team capacity needs, the funding envelopes and the people strategy."
+    purpose: "Draft the workforce plan from the team capacity needs and the people strategy, or size a signalled collective measure in aggregate."
     kind: command
     when_to_use: >-
-      Use it when the corporate strategy, the product portfolio plan or the funding envelopes
-      change, or the planning cycle comes round, and the inputs have been supplied.
+      Use it when the corporate strategy or the product portfolio plan changes, the planning
+      cycle comes round, or a collective measure is signalled, and the inputs have been supplied.
     when_not_to_use: >-
       Do not use it to plan for a named person, to open a vacancy or to rule on a team's hiring
-      intention. A draft is not the plan: it stands only once approved, and is carried forward
-      only once the Management Team has agreed it.
+      intention. The funding envelopes are not an input (steward survey Human Resources 15). A
+      draft is not the plan: it stands only once the Management Team has agreed it by consensus.
     inputs:
       - fact: "Team capacity needs"
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
-      - fact: "The funding envelopes"
-        from: "mgmt:subdomain/capital-planning"
+      - fact: "The signal of a collective measure"
+        from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
-        required: always
-        note: "No context-map row carries it (contract open question 1)."
+        required: conditional
+        note: "Or from Strategy, for a company restructuring (steward survey Human Resources 3). No context-map row carries it to Talent acquisition."
       - fact: "The people strategy"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
@@ -77,15 +77,19 @@ operations:
         note: "An input fact, never a request for approval. Open: how it is gathered and in what form (entry, open question 1)."
     outputs:
       - fact: "The draft workforce plan"
-        to: "mgmt:role/people-and-pay-framework-steward"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+      - fact: "The gap left by a plan cut to fit"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "The sized collective measure"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 8]
     errors:
       - "mgmt.not-ready.workforce-plan-inputs-missing"
-      - "mgmt.undecided.workforce-needs-exceed-funding-envelopes"
       - "mgmt.undecided.staffing-intentions-collection"
-      - "mgmt.undecided.membership-need-and-workforce-planning"
     permission: "mgmt:permission/workforce-planning/propose-workforce-plan"
     callers:
       roles:
@@ -98,46 +102,9 @@ operations:
       required: true
       approver_role: "mgmt:role/people-and-pay-framework-steward"
       moment: before_effect
-      what_is_approved: "That the draft stands as the workforce plan to be put to the Management Team."
+      what_is_approved: "That the AI-drafted plan, cut to fit, is the draft put to the Management Team. This is not an approval of the plan: the Management Team's consensus is the only one (steward survey Human Resources 15)."
     open: true
-    open_note: "How the teams' staffing intentions are gathered, how the plan is drawn from the people strategy and what gives way when the needs do not fit the funding envelopes are open (entry, open questions 1 and 3)."
-
-  - id: "mgmt:operation/workforce-planning/approve-workforce-plan"
-    purpose: "Approve the draft workforce plan and put it to the Management Team for its agreement."
-    kind: command
-    when_to_use: >-
-      Use it when a person holding the approving role confirms that the draft states the roles
-      the company needs and fits the funding envelopes.
-    when_not_to_use: >-
-      Never called by an AI agent. It is not the Management Team's agreement, which the team
-      reaches by consensus, and it approves no team's hiring.
-    inputs:
-      - fact: "The draft workforce plan"
-        from: "mgmt:subdomain/talent-acquisition"
-        personal_data: false
-        required: always
-    outputs:
-      - fact: "The draft workforce plan, approved by the accountable role"
-        to: "mgmt:subdomain/consensus-decisions-escalation"
-        personal_data: false
-    preconditions: [1, 2]
-    guarantees: [3, 4]
-    errors:
-      - "mgmt.declined.workforce-plan-not-accepted"
-      - "mgmt.undecided.workforce-needs-exceed-funding-envelopes"
-    permission: "mgmt:permission/workforce-planning/approve-workforce-plan"
-    callers:
-      roles:
-        - "mgmt:role/people-and-pay-framework-steward"
-      ai_agent: none
-      on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "mgmt:role/people-and-pay-framework-steward"
-      moment: before_effect
-      what_is_approved: "The draft workforce plan, as fit to be put to the Management Team."
-    open: true
-    open_note: "Whether the role holder's approval and the Management Team's agreement are two steps or one is not stated (entry, open question 4)."
+    open_note: "How the teams' staffing intentions are gathered and how the plan is drawn from the people strategy are open (entry, open question 1). A plan that does not fit is cut and the gap goes to Capital planning, and no role holder approves the plan (steward survey Human Resources 15); the approve-workforce-plan operation was removed."
 
   - id: "mgmt:operation/workforce-planning/hand-over-plan-changes"
     purpose: "Pass on what the agreed plan calls for: changes to the role frameworks and hiring procedures and, where it leads to them, collective measures."

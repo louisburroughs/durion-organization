@@ -18,6 +18,8 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
 ---
 
 # Vendor performance review guidance: capability contract
@@ -28,7 +30,7 @@ Promises a team that asks for it guidance on how to track and review a vendor's 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for guidance | That a team asks for guidance on tracking and reviewing a vendor's performance (entry, "Starts when") | Purchasing & outside services (Product Team); the only row to a Product Team, "sourcing and vendor advice", is one-way, out to the team, and names Sourcing & purchasing advice (Open question 3). In this journey: People-practice training & materials, the People-practice trainer; Open, no context-map row (Open questions 1 and 4) | no | always |
+| Request for guidance | That a team asks for guidance on tracking and reviewing a vendor's performance (entry, "Starts when") | Purchasing & outside services (Product Team); the only row to a Product Team, "sourcing and vendor advice", is one-way, out to the team, and names Sourcing & purchasing advice (Open question 3). In this journey: People-practice training & materials, the People-practice trainer, on request (People Enablement 8 and 9); no context-map row yet (Open question 4) | no | always |
 | The vendor under review | Which vendor the team is reviewing (specification, Background) | The asking team | no. Whether a vendor can be one person is not recorded (Open question 9) | always |
 | The standing review method and checklist | The method, checklist and vendor review template the guidance is tailored from (graph, mode reason; Procurement guidance curator's contribution; `bss:journey/vendor-performance-review`, stage 1) | Vendor management advice. None is in the repository (Open question 2) | no | always |
 | What was agreed with the vendor | The measures or service levels the team agreed with the vendor, as the team states them | Open: the team states them itself; no context-map row carries them, and this capability gives no reading of the contract (guarantee 5) | no (subject to Open question 9) | Open |
@@ -37,7 +39,7 @@ Promises a team that asks for it guidance on how to track and review a vendor's 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Vendor performance review guidance | How to track and review the vendor's performance, tailored to the team's case; guidance the team applies or sets aside | Purchasing & outside services (Product Team). In this journey: Open (Open questions 1 and 4) | no (subject to Open question 9) |
+| Vendor performance review guidance | How to track and review the vendor's performance, tailored to the team's case; guidance the team applies or sets aside | Purchasing & outside services (Product Team). In this journey: the People-practice trainer, for Training provider review in People-practice training & materials (People Enablement 8); no context-map row yet (Open question 4) | no (subject to Open question 9) |
 | Record of the guidance | Open (entry, open question 9) | Open | Open |
 
 ## Preconditions
@@ -53,6 +55,7 @@ Promises a team that asks for it guidance on how to track and review a vendor's 
 3. It reviews, rates and judges no vendor, agrees no action with a vendor, and charges the team nothing for the guidance. Same scenario; domain map, scope decisions "Procurement" and "Funding".
 4. Where the team reviews the vendor in a way of its own, the review stands as the team carried it out. Scenario: "The team sets the guidance aside and its own review stands".
 5. It gives no reading of what the signed contract obliges; that is contract obligation advice, in Contract support. Scenario: "The guidance gives no reading of what the signed contract obliges".
+6. For Business Support's own outside training providers, the review is People Enablement's Training provider review, held by the People-practice trainer; this capability gives guidance only when the trainer asks, and the review never waits on it. People Enablement 8 and 9. No scenario yet: the specification's Background is a Product Team's.
 
 ## Error behaviour
 
@@ -64,7 +67,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The capability is asked to review, rate or judge the vendor, to agree actions with it, or to approve or refuse the team's review | `bss.declined.vendor-review-stays-with-team` | No vendor is reviewed, rated or judged, and nothing is approved or refused (guarantees 2 and 3) | The team reviews its own vendor, within its limits |
 | The capability is asked to say what the signed contract obliges the vendor to do | `bss.declined.review-guidance-gives-no-contract-reading` | No reading of the contract is given here (guarantee 5) | Asks Contract support for contract obligation advice |
 | No standing review method, checklist or template is published to tailor from (precondition 3) | `bss.not-found.no-vendor-review-template-published` | No measure or cadence is presented as Durion's standing guidance | Raises the need with the Vendor relationship advisor (Open question 2) |
-| The request comes from a team that is not a Product Team, as in this journey | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 1 |
+| The request comes neither from a Product Team nor from the People-practice trainer for a training provider (People Enablement 8 and 9 settle this journey's case) | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 1 |
 | What was agreed with the vendor, or the result of the team's review, is to cross to or from a subdomain no context-map row links to Vendor management advice | `bss.undecided.vendor-performance-facts-handover` | Nothing is taken from or passed to another subdomain by an unrecorded rule | The team states the facts itself; the open question stays raised (Open questions 4, 5 and 7) |
 | The review afterwards finds guidance already handed over to be wrong | `bss.undecided.vendor-performance-review-guidance-found-wrong-at-review` | Open; the team's review stays its own | Open: Open question 6 |
 | Guidance is looked for and none has been given | `bss.not-found.no-vendor-performance-review-guidance-given` | Nothing is returned as guidance | Asks for the guidance |
@@ -94,9 +97,9 @@ Edges within `bss:journey/external-training-programme-adoption` only.
 
 ## Open questions
 
-Questions 1 and 5 are for the steward (the answer would change a stage or a specification outcome); the rest are parked.
+Question 5 is for the steward (the answer would change a stage or a specification outcome); question 1 was settled for this journey by the steward survey; the rest are parked.
 
-1. Which teams may ask: in this journey the vendor is Business Support's own training provider and the asker is not a Product Team (entry, open question 1). Would add scenarios, or remove this capability from stage 6 if the vendor is managed in the Management Team's Procurement.
+1. Which teams may ask (entry, open question 1). Settled for this journey: the training provider is Business Support's own, bought by the People-practice trainer from the Business Support Team's agreed budget and reviewed in Training provider review, with this guidance on request (guarantee 6; People Enablement 8 and 9). Open for `bss:journey/external-programme-adoption` and `bss:journey/recruiting-partner-performance-cycle`.
 2. The content of the standing guidance: no method, checklist, template, measure or cadence is written (entry, open question 2). Until they are, guarantee 1 has nothing agreed to tailor from.
 3. No context-map row runs from Vendor management advice to a Product Team; the guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 3).
 4. No context-map row joins Vendor management advice and People-practice training & materials (entry, open question 4).

@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/recruiting-partner-search]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 11), ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)]
 ---
 
 # Recruiting partner search
@@ -33,12 +33,13 @@ A team asks for help finding an outside recruiting partner for a hiring need.
 
 ## Ends when
 
-The team has been shown the partners that fit its need. Choosing one is the team's; engaging the chosen partner is `bss:capability/recruiting-partner-engagement-support`.
+The team has been shown the partners that fit its need, with the sourcing advice, in one hand-back (decided 7 December 2026, steward survey People Enablement 11). Choosing one is the team's; engaging the chosen partner is `bss:capability/recruiting-partner-engagement-support`.
 
 ## Exceptions
 
 - No partner fits the need. Business Support says so and helps the team look for another way to fill the need; it does not simply say no (domain map, Purpose).
-- The partner requirements go to Sourcing & purchasing advice: "Recruiting partners are sourced with the same advice as any other service" (context map, section 1).
+- The partner requirements go to Sourcing & purchasing advice: "Recruiting partners are sourced with the same advice as any other service" (context map, section 1). The advice comes back to Recruiting partner sourcing and reaches the team in the same hand-back as the fitting partners, not separately. A vendor the Management Team's Procurement already holds is listed among them; the team may choose it but need not (People Enablement 11).
+- The privacy impact check and the vendor security check are conditions of engaging a partner who will handle personal data (People Enablement 10; [recruiting partner engagement support](recruiting-partner-engagement-support.md)), and they come before the team's choice: the data classification sets which vendor security requirements apply, and the team chooses such a partner only once the check results are known (decided 7 December 2026, steward survey Data Management & Security 12). The search itself does not wait for them and makes neither check; both sit in Data Management & Security.
 - Recruiting partners & agencies are an external party; they connect through an anti-corruption layer (context map, section 3 and the design rules).
 
 ## Rules it depends on
@@ -79,6 +80,6 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 1. What makes a partner "fit" a need is not defined in any source (specialism, geography, fee model, candidate-data handling).
 2. The value of the outside-buying limit a partner's fee must fit is not defined (known gap in `CLAUDE.md`).
-3. The vendor security and privacy check of a partner's candidate-data handling appears in `bss:journey/recruiting-partner-engagement` but belongs to Procurement Advisory and Data Management & Security; whether it comes before the team's choice is not decided.
+3. *Decided 7 December 2026 (People Enablement 10):* the vendor security and privacy checks are conditions of engaging a partner who handles personal data. They belong to Data Management & Security (which security capability holds the check is for `bss-data-management-security`) and are carried here as conditions of engagement, not of the search. *Decided 7 December 2026 (Data Management & Security 12):* they also come before the team's choice. Still open: how the check results reach the team before it chooses (no context-map row or contract carries them to Recruiting partner sourcing or to the team yet).
 4. Whether a partner must hold a licence or registration to place candidates depends on outside law not in the RAG; see the missing-evidence list.
 5. Need a catalog entry in the Procurement Advisory domain for "recruiting partners are sourced like any other vendor"; needs agreement from `bss-procurement-advisory`.

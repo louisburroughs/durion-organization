@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [tech:capability/escalation-to-management]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
@@ -19,11 +20,14 @@ sources:
   - mgmt:catalog/capability/common-consensus-decision-making
   - mgmt:catalog/contract/common-consensus-decision-making
   - tech:catalog/capability/consensus-decision-making
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
 ---
 
 # Escalation to Management
 
-Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. In *Keeping enough experienced mentors* it is used at the last stage, "Report of a persistent shortfall to the Management Team".
+Taking issues the Technical Team cannot resolve by consensus to the Management Team for resolution. *Keeping enough experienced mentors* lists it at its last stage, "Report of a persistent shortfall to the Management Team"; since Talent Development 6 the shortfall is reported by Advancement and transfer reporting and not escalated here.
 
 ## Where it sits
 
@@ -56,7 +60,8 @@ So an AI agent may assemble the steps already taken and draft the referral in a 
 
 The team cannot reach consensus on an issue after the steps available to it (`tech:journey/unresolved-issue-escalation`, trigger). In the journeys that use it:
 
-- `tech:journey/mentor-capacity`, stage 5: a mentor shortfall persists after the team's decision on how to close it (stage 3) and the hiring of experienced mentors (stage 4). Whether a persistent shortfall is "an issue the team cannot resolve by consensus" is not stated (Open questions 2).
+- `tech:journey/mentor-capacity`, stage 5: not a start. A persistent mentor shortfall is carried to the Management Team by Advancement and transfer reporting; escalation follows only a failed consensus (Talent Development 6).
+- A failed consensus on a new research agenda, after Business Support's consensus facilitation has advised; the previous agenda stands meanwhile (Experimentation & Innovation 12).
 - `tech:journey/tmlu-commitment-shortfall`, stage 5: a shortfall or dispute over TMLU commitments is still unresolved.
 - A hiring decision (to open a vacancy, or to select a candidate) on which consensus is still not reached after Business Support's consensus facilitation (Technical domain map, Decisions from review, 5 December 2026).
 
@@ -76,14 +81,12 @@ Settled by a source:
 - **What Business Support tells the Management Team is the process history only.** "The Management Team talks with Business Support on escalation to learn which earlier steps have been taken. Only that process history is shared, not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"). That exchange is between Business Support and the Management Team; it is not this capability.
 - **A matter that crosses teams or cannot wait for consensus** is a different capability: Emergency referral and response (`tech:capability/emergency-referral-and-response`).
 - **A conduct complaint** is not escalated here; complaint intake sits in Employment & separation (Management Team) (`tech:journey/conflict-of-interest-declaration`, stage 3).
+- **Every matter takes the hiring route.** Any matter the Technical Team cannot settle by consensus, an overspend it cannot cover included, goes to Business Support's consensus facilitation, then to Governance, and the outcome returns to the team, which must then agree itself; urgent cross-team issues stay in Emergency referral and response (Technical decisions from the steward survey, Team Management 3).
 
 Not settled; each is an open question:
 
 - When a failed consensus counts as a persistent deadlock, and the escalation procedure ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only).
-- Whether consensus facilitation or conflict coaching must come first for a matter that is not a hiring decision.
-- What the Management Team's resolution is for the team when the matter is not a hiring decision: a binding decision, or direction that returns the matter.
-- What happens if the team still cannot reach consensus after an escalation returns a hiring decision to it.
-- Whether a persistent mentor shortfall is escalated here without a failed consensus.
+- *Settled (open register tech-066, 9 December 2026, Board choice B):* if the team still cannot reach consensus after an escalation returns a matter, there is no second escalation to Governance; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position. Facilitation may be offered again. It applies to every matter, as the hiring route does.
 
 ## Rules it depends on
 
@@ -114,12 +117,12 @@ What an escalated issue holds depends on the matter. A hiring decision concerns 
 
 ## Open questions
 
-1. **No context-map row carries the escalation of a matter that is not a hiring decision.** The domain map says "Unresolved issues go to the Management Team"; the only row is for hiring decisions. No row carries the Management Team's resolution or direction back to the team for any matter; the hiring row's direction is "Out to the team" only.
-2. **Is a persistent mentor shortfall escalated here?** `tech:journey/mentor-capacity`, stage 5, uses this capability to report a persistent shortfall, with Advancement and transfer reporting. The graph description covers "issues the team cannot resolve by consensus". Nothing says a shortfall that persists after the team decided and hired is such an issue, or what the Management Team is asked to resolve.
+1. **No context-map row carries the escalation of a matter that is not a hiring decision.** The domain map says "Unresolved issues go to the Management Team"; the only row is for hiring decisions. The route for every matter is decided (Team Management 3); the rows wait for the context maps. No row carries the Management Team's resolution or direction back to the team for any matter; the hiring row's direction is "Out to the team" only.
+2. *Closed (Talent Development 6):* a persistent mentor shortfall is not escalated here; Advancement and transfer reporting carries it, and escalation follows only a failed consensus. `tech:journey/mentor-capacity`, stage 5, still lists this capability, which the decision changes (survey knock-on notes).
 3. **The escalation procedure and the criteria for persistent deadlock** are still to define (operating model; `mgmt:catalog/contract/common-consensus-decision-making`, open question 2).
-4. **Which steps must come first for a matter that is not a hiring decision.** The decision of 5 December 2026 sets facilitation first for hiring decisions only. The operating model says Business Support "can facilitate and mediate"; `tech:journey/unresolved-issue-escalation` starts with Escalation readiness guidance (Business Support Team).
-5. **What the resolution is for the team when the matter is not a hiring decision.** `tech:journey/unresolved-issue-escalation` says "The Management Team has resolved the issue and the team has recorded and carried out the resolution"; the decision that an outcome only returns the matter speaks of hiring decisions only.
-6. **What happens if the team still cannot reach consensus after a hiring decision is returned to it** (`mgmt:catalog/contract/common-consensus-decision-making`, open question 12).
+4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
+5. *Closed (Team Management 3):* the outcome returns every matter to the team, which must then agree itself. The outcome of `tech:journey/unresolved-issue-escalation` ("The Management Team has resolved the issue") now states the old position (see the survey knock-on notes).
+6. *Closed (open register tech-066):* if the team still cannot reach consensus after a matter is returned to it, there is no second escalation; the status quo stands and the team sends the matter to The Board with each member's position (the slot's open question 12 is the Management catalog's to close).
 7. **What an escalation holds**, and how a matter that rests on a member's TMLU or on candidates is put to Governance without content that stays in the team. Not recorded.
 8. **Which Management role receives and resolves a Technical Team escalation** is not agreed (`tech:journey/unresolved-issue-escalation`, stage 3, gap).
 9. **Whether the team itself tells the Management Team which steps it has taken.** The graph's mode reason has AI "assemble the steps already taken"; the recorded decision has the Management Team learn the process history from Business Support.

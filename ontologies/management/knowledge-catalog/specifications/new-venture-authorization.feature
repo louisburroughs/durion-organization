@@ -8,10 +8,10 @@
 #          portfolio management), ontologies/product-team/domain-models/domain-map.md (New product &
 #          ontology proposals), mgmt:rag/organizational-operating-model ("Product evolution and succession"),
 #          mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
-# The scenarios rest on reading the venture decision as the Management Team's own consensus decision
-# (entry, open question 1) and on the candidate journey's outcome ("authorized ... or declined with reasons").
-# Not covered, because undecided: what a proposal is judged on; whether an approved investment case or a
-# funding envelope is a condition; proposals from the Technical or Management Team; conditions, partial
+# Decided in Strategy & Governance 1 and 12 (decisions-steward-survey.md): the venture decision is the Management Team's
+# consensus; an approved case is required; the authorization lapses without a funding envelope; a proposal from any
+# team carries all three parts.
+# Not covered, because undecided: what a proposal is judged on; conditions, partial
 # authorization or return for rework; a member's personal stake; a decline that is contested.
 # See Open questions in capabilities/new-venture-authorization.md.
 Feature: New venture authorization
@@ -21,6 +21,22 @@ Feature: New venture authorization
     When the Management Team decides by consensus to authorize it
     Then the proposal is recorded as an authorized venture
     And the decision is returned to the proposing team
+
+  Scenario: A venture is authorized only on an approved investment case
+    Given a proposal for a new product or ontology is before the Management Team
+    When the proposal has no approved investment case
+    Then it is not authorized
+
+  Scenario: A funding envelope requires the authorization, and the authorization lapses without one
+    Given a proposal has been authorized as a venture
+    When no funding envelope follows
+    Then the authorization lapses
+    And no funding envelope is set for a proposal that is not authorized
+
+  Scenario: A proposal from any team carries all three parts
+    Given a team proposes a new product, including a proposed ontology
+    When the proposal is submitted
+    Then it carries all three parts
 
   Scenario: A proposal is declined with reasons
     Given a Product Team has submitted a proposal for a new product or ontology

@@ -15,11 +15,15 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
   - pt:catalog/capability/production-ai-agent-oversight
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent action trail tooling
 
-Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions (graph description). It builds the tooling and has it approved; the Product Team keeps and reviews the trail of its own agent.
+Provides tooling that records what a product's agent did, with which tool and on which ontology rule, so the Product Team can trace and review its actions (graph description). It builds the trail and its reader and has them approved (decisions-steward-survey, AI & Agent Engineering 6); the Product Team keeps and reviews the trail of its own agent.
 
 ## Where it sits
 
@@ -27,7 +31,7 @@ Subdomain **Automation & agent tooling**, in the Technical Team's **AI & Agent E
 
 The graph relates it to three other subdomains:
 
-- **Reliability & observability practices** (Delivery Practices & Tooling): "source of the monitoring tooling the trail fits into". No context-map row runs between the two subdomains, and the split with Agent action observability is not settled (gap, `tech:journey/agent-action-observability-provision`, stage 2; Open questions 3).
+- **Reliability & observability practices** (Delivery Practices & Tooling): "source of the monitoring tooling the trail fits into". Decided: this capability builds the trail and its reader; Reliability & observability practices fits it into the monitoring tooling only after sandbox demonstration and release (decisions-steward-survey, AI & Agent Engineering 6). No context-map row runs between the two subdomains yet (Open questions 3).
 - **Records management & retention** (Business Support Team): "the retention and legal-hold rules, which reach AI agent logs, that the trail must allow for". No context-map row carries the schedule into the Technical Team ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), open question 2).
 - **SRE** (Product Team): "keeping and review of the trail for its own product". No context-map row carries agent tooling from Automation & agent tooling to a Product Team (Technical context map, section 4; Open questions 1).
 
@@ -48,13 +52,15 @@ In `bss:journey/agent-and-service-identity-lifecycle` ("Giving an AI agent or se
 
 ## Ends when
 
-The Agent tooling engineer has approved the trail tooling as complete, and it is available for a Product Team to keep and review the trail of its own agent; or has declined it, and it does not stand. In the identity journey, the agent's activity is then monitored (stage 5, Security monitoring and Agent action observability) and, when the agent is withdrawn, its identity is retired (stage 6). The journey's outcome, "its actions are traceable", is reached only once the team keeps the trail in its product.
+The Agent tooling engineer has approved the trail tooling and its reader as complete, they have been demonstrated in a sandbox and released, and are available for a Product Team to keep and review the trail of its own agent and for Reliability & observability practices to fit into the monitoring tooling; or the engineer has declined them, and they do not stand. Every released version is entered in the one register (decisions-steward-survey, AI & Agent Engineering 1, 6 and 8). In the identity journey, the agent's activity is then monitored (stage 5, Security monitoring and Agent action observability) and, when the agent is withdrawn, its identity is retired (stage 6). The journey's outcome, "its actions are traceable", is reached only once the team keeps the trail in its product.
 
 ## Exceptions
 
 Settled by a recorded decision, a domain or context map, the graph (candidate) or a catalog rule:
 
-- **Tooling that is not approved is not relied on.** A role holder approves the recording tooling's completeness (graph mode reason) before any team relies on it.
+- **Tooling that is not approved is not relied on.** A role holder approves the recording tooling's completeness (graph mode reason) before any team relies on it. This capability approves the build and the release; a failed validation or packaging withdraws the approval (decisions-steward-survey, AI & Agent Engineering 8).
+- **The trail and its reader are built here; fitting them into monitoring is not.** Reliability & observability practices fits them into the monitoring tooling, and only after sandbox demonstration and release (decisions-steward-survey, AI & Agent Engineering 6).
+- **Agent activity reaches Security monitoring as Business Support decides.** The tooling decides nothing about what goes to Business Support's Security monitoring (decisions-steward-survey, AI & Agent Engineering 6).
 - **The Product Team keeps and reviews the trail.** "Each Product Team owns and oversees its own agent" (Technical domain map, Decisions from review; [Product Team policy](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md)). The tooling holds no product's trail; the trail lives in the product, kept in SRE ([Production AI agent oversight](../../../product-team/knowledge-catalog/capabilities/production-ai-agent-oversight.md)).
 - **Built and tested only in the Technical Team's tools-development sandboxes; run by the Technical Team on no product** ([policy](../policies/tools-development-sandboxes-are-non-production.md); Technical domain map, scope decision "Production operations").
 - **It must allow for the retention schedule and legal holds.** They reach AI agent logs; Records management & retention sets them and the holder carries them out ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). The tooling sets no period of its own and disposes of nothing.
@@ -65,7 +71,7 @@ Not settled; each is an open question:
 
 - How the tooling reaches a Product Team (Open questions 1).
 - How the retention and legal-hold rules for agent logs reach this subdomain, and what period applies (Open questions 2).
-- Where the trail ends and agent action observability begins (Open questions 3).
+- The context-map rows to Reliability & observability practices and to Business Support's Security monitoring (Open questions 3).
 - Whether the tooling also serves agents and services in corporate systems (Open questions 4).
 
 ## Rules it depends on
@@ -91,13 +97,13 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is needed to build the tooling. A trail kept in a product may hold what a customer or user asked the agent (Product Team glossary, "Action trail (of an AI agent)": whether it holds personal data is not defined); that stays in the team's product, never here. Which data may be used to test the tooling in a sandbox is not stated (sandbox policy, Not settled).
+None is needed to build the tooling. A trail kept in a product may hold what a customer or user asked the agent (Product Team glossary, "Action trail (of an AI agent)": whether it holds personal data is not defined); that stays in the team's product, never here. No customer or personal data is used to test the tooling in a sandbox unless Business Support's policy allows (decisions-steward-survey, AI & Agent Engineering 12); what that policy allows is not recorded.
 
 ## Open questions
 
 1. **Route to the Product Team.** The graph relates the capability to the Product Team's SRE, but no context-map row in either team carries agent tooling to a Product Team, nor a team's need into Automation & agent tooling. Needs agreement from `pt-product-development`.
 2. **Retention rules for agent logs.** No context-map row carries the schedule and legal holds from Records management & retention into the Technical Team, and no period is published for AI agent logs. The journey's gap on stage 6 ("no trigger links withdrawal to retention") also touches what the trail must allow for when an agent is withdrawn. Needs agreement from `bss-data-management-security`.
-3. **Split with Agent action observability.** "The split between agent-action-observability (Reliability & observability) and agent-action-trail-tooling (Automation & agent tooling) is not settled" (graph gap). Internal to the Technical Team; needs agreement from `tech-delivery-practices-tooling`.
+3. **Split with Agent action observability.** Decided: Agent action trail tooling builds the trail and its reader; Reliability & observability practices fits it into the monitoring tooling only after sandbox demonstration and release; agent activity reaches Security monitoring as Business Support decides (decisions-steward-survey, AI & Agent Engineering 6). Still open: no context-map row carries the released trail to Reliability & observability practices, and the graph gap on `tech:journey/agent-action-observability-provision` stage 2 still stands. Needs agreement from `tech-delivery-practices-tooling` and `bss-data-management-security`.
 4. **Agents in corporate systems.** The journey covers agents and services "in a product or in corporate systems"; the graph describes the tooling for "a product's agent". Whether it also serves agents the Management or Business Support Team runs is not recorded.
 5. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role.
 6. **What counts as complete.** The approval is of the tooling's "completeness" (mode reason); what a complete trail must contain beyond the action, the tool and the ontology rule is not stated, and the AI agent requirements that would say so are not approved.

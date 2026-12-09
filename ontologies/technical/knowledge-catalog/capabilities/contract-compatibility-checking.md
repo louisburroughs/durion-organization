@@ -20,6 +20,7 @@ sources:
   - tech:catalog/contract/specification-contract-methods-to-api-documentation-contract-tooling-capability-cross-domain-contracts
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - pt:catalog/contract/contract-definition
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Contract compatibility checking
@@ -100,4 +101,4 @@ Not settled; each is an open question:
 4. **Deliberate breaking changes.** How a breaking change the team intends is versioned and announced is not defined (journey-map gap). No versioning scheme is recorded in the repository.
 5. **Missed or false findings.** The lifecycle ends with "Learning from missed or false findings" (`tech:capability/tooling-needs-gathering`), but no context-map row carries a team's findings back to the Technical Team.
 6. **Which earlier version the change is compared with:** the version last released with the product, or the version tied to the catalog version (`pt:journey/contract-and-tool-release-cycle`, stage 6), is not recorded.
-7. **Who approves a release of the check** before it is made available: not recorded (the same gap as `tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`, open question 3).
+7. *Closed* (Delivery Practices & Tooling 4, applied here under open register tech-033): a release of the check, once integrated as pipeline tooling by CI/CD practices & pipeline tooling, is made available directly on the "pipeline tooling, CI checks" row, versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder (the gap in `tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`, open question 3, is closed). Open question 1 stays open: who runs the check in the Product Team is not decided by DPT 4.

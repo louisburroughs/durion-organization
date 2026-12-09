@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/reporting-standards-definition
 graph_nodes: [bss:capability/reporting-standards-definition]
-sources: [bss:catalog/capability/reporting-standards-definition, bss:catalog/specification/reporting-standards-definition, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/contract/product-p-l-reporting, bss:catalog/contract/cost-allocation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md]
+sources: [bss:catalog/capability/reporting-standards-definition, bss:catalog/specification/reporting-standards-definition, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/contract/product-p-l-reporting, bss:catalog/contract/cost-allocation, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/domain-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)]
 ---
 
 # Reporting standards definition: capability contract
@@ -28,11 +28,13 @@ Promises Product economics & profit participation and the teams that the reporti
 | --- | --- | --- | --- |
 | Published reporting standard | A reporting standard with its common metric definitions, settled by the candidate role `bss:role/analytics-methods-steward` | Product economics & profit participation (context-map row "reporting standards"); Business analytics (Product Team; graph `relates_to`, no context-map row names it: open question 6) | no |
 | Draft reporting standard | A new, changed or clarified standard not yet settled | Analytics methods steward | no |
+| Standard for company-wide reporting, for approval | A settled standard needed for company-wide reporting, put forward for approval as a Management-approved standard | Standards (Management Team; `mgmt:capability/standards-publication-and-versioning`, `bss:journey/reporting-standard-lifecycle`, stage 4; Marketing & Analytics Enablement 10). No context-map row carries it yet | no |
 
 ## Preconditions
 
 1. One of the entry's starting events has occurred (entry, "Starts when"). Using a published standard needs no request and no approval (scenario "A published reporting standard is available to every team without an approval"; Business Support context map, design principles 1 and 2).
-2. For publication: the Analytics methods steward has settled the drafted standard (scenario "A draft standard is not presented as a published one"; graph mode, a person leads). Whether teams' agreement or Management approval is needed as well is Open (open question 1).
+2. For publication as a shared definition: the Analytics methods steward has settled the drafted standard (scenario "A draft standard is not presented as a published one"; graph mode, a person leads). No teams' agreement or Management approval is needed (Marketing & Analytics Enablement 10).
+3. For a standard to bind teams: it is needed for company-wide reporting and the Management Team's Standards has approved it (scenario "A standard needed for company-wide reporting binds once Standards approves it"; Marketing & Analytics Enablement 10).
 
 ## Guarantees
 
@@ -41,8 +43,8 @@ Promises Product economics & profit participation and the teams that the reporti
 3. Product economics & profit participation holds the same published standard the teams report by; the standard decides no team's figures and changes nothing in the books (scenario "Product economics holds the same standard the teams report by").
 4. A reporting inconsistency is cleared by clarifying or correcting the standard; Business Support neither judges nor corrects a team's numbers (scenario "An inconsistency is cleared by clarifying the standard, not by correcting a team's numbers").
 5. Business Support produces no team's report or figures (scenario "The team produces its own report, Business Support does not").
-
-It does not guarantee that a team must report to a published standard: that is Open (open question 1).
+6. A published reporting standard is a shared definition a team adopts by choice; Business Support does not require a team to conform (scenario "A shared reporting standard is adopted by choice"; Marketing & Analytics Enablement 10).
+7. A standard needed for company-wide reporting binds every team once Standards has approved it, and binds none before (scenario "A standard needed for company-wide reporting binds once Standards approves it"; Marketing & Analytics Enablement 10).
 
 ## Error behaviour
 
@@ -54,8 +56,8 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | A drafted standard is to be relied on and has not been settled | `bss.not-ready.reporting-standard-not-published` | Only published standards are given out (guarantee 2) | Uses what is published, or waits for the draft to be settled |
 | Business Support is asked to produce a team's report, analysis or figures | `bss.declined.marketing-and-analysis-stay-with-team` (existing) | The team still holds the standards (guarantee 5) | Produces its own report; may ask for training |
 | Business Support is asked to judge or correct a team's numbers | `bss.declined.team-figures-not-judged-or-corrected` | The numbers stay the team's (guarantee 4) | Corrects its own figures; asks for the standard to be clarified if it is unclear |
-| A standard is to be published and no rule says how teams agree it or whether the Management Team's Standards must approve it | `bss.undecided.reporting-standard-agreement-route` | Nothing is published on a guess beyond what precondition 2 allows | Stops and raises the open question (open question 1) |
-| A team's report differs from a published standard and no rule says whether it must conform | `bss.undecided.reporting-standard-binding` | The standard stands as published; the team's report is not judged | Stops and raises the open question (open question 1) |
+| A standard needed for company-wide reporting is relied on as binding before Standards has approved it | `bss.not-ready.reporting-standard-awaiting-standards-approval` | The standard stays a shared definition; no team is bound by it | Waits for the Standards approval, or uses it by choice meanwhile |
+| A standard is to go to Standards and no one has said whether it is needed for company-wide reporting | `bss.undecided.reporting-standard-company-wide-scope` | The standard is published as a shared definition only | Stops and raises the open question (open question 1) |
 | An inconsistency may come from a team's data rather than from the standard | `bss.undecided.reporting-inconsistency-cause` | The standard is not changed on a guess; no team's data is judged | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
@@ -63,6 +65,7 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: guarantees 3 to 5, errors `bss.declined.marketing-and-analysis-stay-with-team` and `bss.declined.team-figures-not-judged-or-corrected`.
 - Guarantee 1 (no approval to use) rests on the Business Support context map, design principles 1 and 2; no policy entry states them yet.
 - Guarantee 4 also rests on the outcome of `bss:journey/reporting-inconsistency-resolution` (a candidate journey, not a rule).
+- Business Support steward-survey decision Marketing & Analytics Enablement 10: preconditions 2 and 3, guarantees 6 and 7. Needs agreement from `mgmt-shared-operations`.
 
 ## Related capabilities
 
@@ -75,6 +78,8 @@ Edges within `bss:journey/product-pl-explanation`.
 
 The Cost allocation contract also names the reporting standards as an input (Open), while the journey puts Cost allocation at stage 2, before this capability; no edge is reported for that pair (entry, open question 4).
 
+Within `bss:journey/reporting-standard-lifecycle`, the graph's edge `bss:capability/reporting-standards-definition` `precedes` `mgmt:capability/standards-publication-and-versioning` stands: approval at stage 4 applies only to standards needed for company-wide reporting (Marketing & Analytics Enablement 10), so it is not a `requires` for every standard.
+
 ## Links
 
 - Capability entry: [`../capabilities/reporting-standards-definition.md`](../capabilities/reporting-standards-definition.md)
@@ -85,7 +90,7 @@ The Cost allocation contract also names the reporting standards as an input (Ope
 
 ## Open questions
 
-1. How a standard is agreed and whether it binds a team: consensus among teams or a Management-approved standard (entry, open question 1).
+1. Which standards are needed for company-wide reporting, and who says so; the route itself is decided (entry, open question 1). The hand-over to Standards has no context-map row.
 2. No reporting standard has content (entry, open question 2).
 3. The cause of an inconsistency and the hand-off to Data governance & stewardship (entry, open question 3).
 4. The order of this capability and Cost allocation in the P&L cycle (entry, open question 4).

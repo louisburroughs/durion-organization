@@ -17,6 +17,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 ---
 
 # Technical skills framework: capability contract
@@ -27,7 +28,7 @@ Promises everyone who measures against the technical skills framework (capabilit
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The role frameworks and role competencies | The published roles and what they require, as the Management Team has approved them | Talent acquisition (Management Team). Open: no context-map row carries them (entry, open question 6) | no | when a revision is drafted; open how the two are kept in line (entry, open question 1) |
+| The role frameworks and role competencies | The published roles and what they require, as the Management Team has approved them | Talent acquisition (Management Team). Open: no context-map row carries them (entry, open question 6) | no | when a revision is drafted and approved: the framework must fit the competencies published with each role (Human Resources 12) |
 | New technical practices | Practices from experiments and standards that the skills and levels should reflect | Packaging & dissemination; Technical standards (Technical Team). Open: no context-map row carries them to this subdomain (entry, open question 6) | no | when available |
 | Practitioner input on skills and levels | What a Mentor finds the skills and levels should say | Mentor (role); Mentoring & skill growth | no | when available |
 | Alignment with the advancement and transfer criteria | How the skill levels and the criteria bear on each other | Talent pathway steward (role); Advancement & transfer pathways | no | when available |
@@ -50,6 +51,7 @@ No output is about a person: the framework describes skills and levels.
 
 1. To read: a technical skills framework has been approved (specification, "The approved framework can be read when role competencies are defined"; guarantee 1 makes it true).
 2. To approve: a revision has been drafted (specification, "Revised skills and levels stand once they are approved").
+3. To approve: the drafted revision fits the role competencies the Management Team has published with each role in Talent acquisition (specification, "A revision that does not fit the published role competencies is not approved"; Human Resources 12).
 
 No precondition is recorded for drafting a revision: the upkeep journey's trigger is a candidate, and whether stage 2 of *Defining and publishing roles and base pay* starts a revision is open (entry, open question 2).
 
@@ -60,6 +62,7 @@ No precondition is recorded for drafting a revision: the upkeep journey's trigge
 3. The approved framework can be read when the competencies of a technical role are defined, and reading it changes nothing in it ("The approved framework can be read when role competencies are defined"; `mgmt:journey/role-and-pay-framework-publication`, stage 2).
 4. The framework states technical skills and levels. It names no person and assesses, advances and selects nobody ("The framework describes skills and levels and never a person").
 5. The framework determines no role a person is hired into, no competency of a published role and no base pay rate: the Management Team determines the roles and their base pay ("The framework sets no role and no base pay"; `mgmt:catalog/policy/published-roles-and-base-pay`, point 1; for competencies, `mgmt:catalog/contract/role-competency-definition`, guarantee 1).
+6. The approved framework fits the published role competencies. Where the two differ, the competencies stand and the framework is the one revised ("A revision that does not fit the published role competencies is not approved"; Human Resources 12).
 
 ## Error behaviour
 
@@ -70,12 +73,13 @@ No precondition is recorded for drafting a revision: the upkeep journey's trigge
 | A revision is to be approved and none has been drafted | `tech.not-ready.skills-framework-revision-not-drafted` | Nothing is approved; the framework stays as last approved | Drafts the revision first |
 | The drafted revision is declined at approval | `tech.declined.skills-framework-revision-not-accepted` | The draft does not stand; the framework stays as last approved | Changes the draft and proposes it again |
 | A revision is to stand and no rule says whether the accountable role's approval is enough or the team's consensus is needed first | `tech.undecided.skills-framework-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
-| The framework and the Management Team's role competencies say different things | `mgmt.undecided.competencies-and-technical-skills-framework` | No rule says which prevails or whether the Management Team must agree the framework; the framework and the approved competencies both stay as they were | Stops and raises the open question (entry, open question 1) |
+| A revision is to be approved and it does not fit the published role competencies | `tech.not-ready.skills-framework-does-not-fit-competencies` | Nothing is approved; the framework stays as last approved and the competencies are unchanged (guarantee 6) | Revises the draft to fit the published competencies and proposes it again |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/published-roles-and-base-pay`: point 1, the Management Team determines the roles and their base pay (guarantee 5).
 - No policy or invariant on the framework itself exists: no domain map, decision or the operating model states one (entry, Rules it depends on). Guarantee 1 rests on the candidate mode only.
+- Management steward survey decision of 7 December 2026: Human Resources 12 (precondition 3, guarantee 6). Technical steward survey decision of 7 December 2026: Talent Development 2 (the two frameworks are drafted in parallel and neither waits).
 
 ## Related capabilities
 
@@ -83,7 +87,7 @@ Edges to other capabilities of `mgmt:journey/role-and-pay-framework-publication`
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Technical skills framework | parallel_with | Role competency definition (`mgmt:capability/role-competency-definition`) | Both are used in stage 2, "Definition of role competencies". Not `requires` in either direction: the Management contract takes the framework as an input only "when the role is a technical one" and none of its preconditions names it, and the Technical upkeep journey takes the competencies in turn; which follows which is undecided (Open questions, 1) |
+| Technical skills framework | parallel_with | Role competency definition (`mgmt:capability/role-competency-definition`) | Both are used in stage 2, "Definition of role competencies". Not `requires` in either direction: the Management contract takes the framework as an input only "when the role is a technical one" and none of its preconditions names it, and the Technical upkeep journey takes the competencies in turn; the two are drafted in parallel and neither waits (Talent Development 2); the approved framework must fit the published competencies (Human Resources 12) |
 
 No edge is reported to Workforce planning (stage 1) or Role and pay frameworks (stages 3 and 6): nothing in either contract names the technical skills framework, and the order alone says nothing about it.
 
@@ -99,7 +103,7 @@ Outside this journey, and so not reported as edges: Capability assessment (`tech
 
 ## Open questions
 
-1. Whether the Management Team must agree the framework or only be informed, and which prevails where the framework and the role competencies differ (entry, open question 1). The Management contract raises the same point from its side with the same code.
+1. *Partly closed (Human Resources 12):* the framework must fit the published role competencies, so the competencies prevail where they differ (precondition 3, guarantee 6); `mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here. Still open: whether the Management Team must agree the framework or only be informed (entry, open question 1).
 2. No context-map row carries the framework out to Talent acquisition, or the role frameworks and competencies and the lab's new practices in (entry, open question 6). No cross-domain contract was written and no event is defined. The hand-overs to Advancement & transfer pathways and Mentoring & skill growth stay inside Talent Development, whose subdomains may share a model.
 3. Whether the accountable role's approval is enough or the team's consensus is needed first (entry, open question 3). Guarantee 1 and `tech.undecided.skills-framework-agreement-not-defined` stand in for the answer.
 4. Whether stage 2 of *Defining and publishing roles and base pay* only reads the framework or starts a revision (entry, open question 2). Guarantee 3 covers reading only.

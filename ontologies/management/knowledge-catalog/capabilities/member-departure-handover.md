@@ -14,11 +14,14 @@ sources:
   - mgmt:catalog/contract/offboarding
   - mgmt:catalog/capability/responsibility-coverage-review
   - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
 ---
 
 # Member departure handover
 
 Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them.
+
+Since the steward survey decision (Team Management 5), the handover **lists** the member's responsibilities and **carries out** the reallocation; who takes each responsibility is decided in [Responsibility allocation](responsibility-allocation.md), by the team's consensus. The graph description above still says "reallocating" and is to be reworded there.
 
 The capability rests on the domain map (graph `basis: map`): the Responsibilities & TMLUs row reads "Also reallocating responsibilities and planning cover in a member's long absence". Nothing in this entry is agreed until its steward approves it.
 
@@ -57,8 +60,10 @@ Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason given i
 
 The member's responsibilities, knowledge and open commitments are reallocated (`mgmt:journey/mgmt-member-departure-handover`, outcome), or, for a long absence, the absent member's responsibilities are covered for the absence (`mgmt:journey/mgmt-member-long-absence-cover`, outcome). What it passes on when it ends:
 
-- the open commitments to replan, to Project management;
-- a gap that needs a new member, to Membership & hiring, where Membership needs assessment works out the need.
+- the listed responsibilities, to Responsibility allocation, which decides who takes each; the handover then carries the decision out;
+- the open commitments to replan, to Project management, where commitment matching waits for the new allocation;
+- a gap or unmatched work, back to Responsibility allocation; only a gap that reallocation has not closed goes to Membership & hiring, where Membership needs assessment works out the need (steward survey decision, Team Management 5);
+- where the member cannot hand over: undocumented knowledge, reported to Membership & hiring; access nobody else holds, reported to Workplace technology & support (same decision; needs agreement from `mgmt-shared-operations`).
 
 Outside this capability: the employment side of a departure (Employment & separation: offboarding, termination execution); the administration of the leave (Payroll & benefits); closing the member's accounts and recovering devices (Workplace technology & support, joiner and leaver setup); granting, reviewing and revoking access and retiring an identity (Business Support, Identity & access management); emergency access to critical accounts (Workplace technology & support, break-glass access custody); naming deputies ahead of time (Responsibility deputy cover); deciding whether the team needs a new member (Membership needs assessment) and opening a vacancy.
 
@@ -70,13 +75,14 @@ Settled by the sources:
 - **The handover is not the employment side.** A resignation passes to Employment & separation for the employment side; only the Management Team, in Employment & separation, ends employment (Decisions from review, "Where is a team member's resignation handled?"; [only the Management Team ends employment](../invariants/only-management-ends-employment.md)).
 - **The handover is not the leave.** Administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities and planning cover sit in the member's own team (Decisions from review, "Where does a team member's long absence sit?").
 - **The handover grants and removes no access.** Accounts are created and closed in Workplace technology & support, access is granted, reviewed and revoked in Business Support's Identity & access management, and emergency access to critical accounts is held in Workplace technology & support (Decisions from review, the split of 4 December 2026 and "Who holds emergency (break-glass) access ...").
+- **The handover does not decide who takes a responsibility.** Responsibility allocation decides, by the team's consensus; the handover lists and carries out (steward survey decision, Team Management 5).
+- **A member who cannot hand over.** The handover reports undocumented knowledge to Membership & hiring, and access nobody else holds to Workplace technology & support (same decision). It still grants and removes no access itself.
 
 Not settled; each is an open question:
 
-- The member cannot hand over in person (the member has died, is suddenly unavailable or leaves at once).
 - Nobody in the team can take a responsibility on and no new member is in sight.
 - The absent member returns: no capability names the return (`mgmt:journey/mgmt-member-long-absence-cover`, stage 5, gap).
-- Access or a shared secret that only the departing member holds.
+- Whether the handover comes before or after access is removed.
 
 ## Rules it depends on
 
@@ -110,15 +116,15 @@ That a member is leaving or is absent for a long period, which responsibilities 
 
 ## Open questions
 
-1. **How this capability and Responsibility allocation divide the reallocation.** The graph description gives "reallocating a departing or long-absent member's responsibilities" to this capability; `mgmt:journey/mgmt-member-departure-handover` puts the handover at stage 3 and the reallocation at stage 4, in Responsibility allocation with Consensus decision-making. Whether the handover only prepares and carries out what the team decides in Responsibility allocation, or decides itself, is not recorded. The specification says only that each responsibility ends with a named member or is reported as a gap.
-2. **Hand-overs with no context-map row.** No row carries: the notice from Employment & separation that a member's employment is ending for a reason other than resignation; the notice from Payroll & benefits that a member will be absent for a long period; anything from this subdomain to Workplace technology & support or to Business Support's Identity & access management about access and shared secrets the member holds. Reported, not invented.
-3. **Access and shared secrets.** `bss:journey/person-access-lifecycle` uses this capability at stage 6, "Retirement of the identity and handover of shared secrets", and `mgmt:journey/mgmt-member-departure-handover` names its stage 3 "Handover of knowledge, access and open commitments"; the graph description names knowledge and open commitments only, and gives the capability no relation to Workplace technology & support or to Identity & access management. What the handover does about access the member alone holds (say that it exists, ask for a second holder, or nothing) is not recorded.
+1. *Settled (steward survey decision, Team Management 5):* Responsibility allocation decides, by the team's consensus; the handover lists and carries out. The graph description of this capability still says "reallocating" and is to be reworded.
+2. **Hand-overs with no context-map row.** No row carries: the notice from Employment & separation that a member's employment is ending for a reason other than resignation; the notice from Payroll & benefits that a member will be absent for a long period; the report from this subdomain to Workplace technology & support of access nobody else holds, which the decision of Team Management 5 now requires (needs agreement from `mgmt-shared-operations`); anything to Business Support's Identity & access management about shared secrets. Reported, not invented.
+3. *Partly settled (steward survey decision, Team Management 5):* access nobody else holds is reported to Workplace technology & support. What the handover does about a shared secret the member holds but can still hand over, and whether it relates to Identity & access management, is not recorded.
 4. **Order against the removal of access.** In `bss:journey/person-access-lifecycle` the leaver signal and revocation (stage 5) come before this capability (stage 6); in `mgmt:journey/voluntary-separation` (stages 3 and 5) and `mgmt:journey/mgmt-member-departure-handover` (stages 3 and 6) the handover comes before devices are recovered and accounts closed. Which order holds, and whether it differs for a termination, is not recorded.
 5. **What makes an absence long.** No length is defined (the Technical glossary records the same gap).
 6. **What the team is told** about a departure other than a resignation, or about a long absence, by whom and when (offboarding entry, open question 5; no row carries it).
-7. **A member who cannot hand over in person.** The mode reason says tacit knowledge passes between people; no source says what is done when the member is not there to pass it.
+7. *Settled (steward survey decision, Team Management 5):* when the member cannot hand over in person, undocumented knowledge is reported to Membership & hiring and access nobody else holds to Workplace technology & support.
 8. **Where open commitments come from.** A member's commitments would be in the member's TMLU, which is not ratified for Management Team members (Management domain map, open question 2); until then the recorded source is the work plan in Project management.
 9. **Return from a long absence.** No capability names handing responsibilities back (journey gap).
-10. **A responsibility nobody can take and no hire in sight.** Not recorded; a deadlock on it would follow the team's own route (Business Support's coaching, then the CEO or the CTO), which is outside this capability.
+10. **A responsibility nobody can take and no hire in sight.** A gap reallocation has not closed goes to Membership & hiring (steward survey decision, Team Management 5); what is done while no hire is in sight is not recorded. A deadlock on the allocation follows the team's own route, which is outside this capability.
 11. **Role question, parked:** who holds the Management Team responsibilities steward role (Management domain map, open question 7).
 12. **Law.** Whether any law bears on reallocating the work of a person on protected leave, or on what a team may be told about a colleague's absence, is not in the RAG: US federal law and the states involved first, which are not listed; then Canada, federally and by province. No legal point is stated here.

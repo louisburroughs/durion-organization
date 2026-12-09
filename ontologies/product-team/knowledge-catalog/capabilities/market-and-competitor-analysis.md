@@ -13,6 +13,9 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/knowledge-graph/graph.yaml
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
 # Market and competitor analysis
@@ -53,6 +56,12 @@ The accountable role has checked and approved the market study, and it can infor
 
 ## Exceptions
 
+Settled by decision:
+
+- **Approval before use.** A study that informs positioning, pricing or an opportunity assessment is approved by the Business analyst role before it is used (steward survey, Go-to-Market 9).
+- **Method, version and baselines.** A study records the method and version used; for a new product with no history it gives market evidence and baselines, recorded as starting values without judgement; a retired method is a notice, and a study in progress may finish marked as such (Go-to-Market 8).
+- **A new product idea.** Marketing studies the new market; research into the idea among non-customers sits in Customer feedback & discovery. The opportunity assessment uses an approved study where one exists; the study is not a condition of the assessment (steward survey, Product Evolution 9).
+
 Settled by the graph and the maps:
 
 - A study that the accountable role has not checked informs no positioning and no pricing (graph, mode reason; candidate).
@@ -60,7 +69,6 @@ Settled by the graph and the maps:
 
 Not settled; each is an open question:
 
-- The study is asked for a product outside the existing mandate (a new product idea). The graph describes "the product's market"; the journey uses the capability for a product that does not yet exist (open question 1).
 - The evidence found does not support a figure for the market's size, or the sources disagree.
 - A source of evidence about a competitor may not be lawful or permitted to use (open question 4).
 - The market evidence would name a person (open question 5).
@@ -87,8 +95,8 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether this capability covers the market of a new product idea, outside the existing mandate, and how its study reaches the opportunity assessment. The graph describes "the product's market" and links the capability to Pricing & subscriptions, Marketing methods & training and Strategy, not to New product & ontology proposals; no context-map row runs from Marketing to New product & ontology proposals; the contract of [Opportunity assessment](opportunity-assessment.md) names no market study among its inputs. The journey puts both at stage 2. No scenario was written for it.
-2. Who puts the market question and who checks the study at the assessment of an opportunity: the journey names the Venture proposer and the Product marketer, the graph makes the Business analyst accountable. Role questions are parked until roles are agreed.
+1. Settled in part (steward survey, Product Evolution 9): this capability covers the market of a new product idea, and the assessment uses the study where it exists, not as a condition. Still open: how the study reaches the opportunity assessment. The graph describes "the product's market" and links the capability to Pricing & subscriptions, Marketing methods & training and Strategy, not to New product & ontology proposals; no context-map row runs from Marketing to New product & ontology proposals; the contract of [Opportunity assessment](opportunity-assessment.md) names no market study among its inputs. The journey puts both at stage 2. No scenario was written for it.
+2. Who puts the market question at the assessment of an opportunity: the journey names the Venture proposer and the Product marketer. Role questions are parked until roles are agreed. The check is settled: the Business analyst role approves the study before it informs an opportunity assessment (Go-to-Market 9).
 3. What a market study must contain beyond the market, its size and competing or substitute products, and whether it must follow a method published by Business Support (the methods are an open host service the team uses; no source says a study made another way does not stand).
 4. Which sources of market evidence may be used, and what limits apply to gathering and using information about competitors (US federal and state law first, then Canada; the states are not listed). The RAG holds no source; see the notes, evidence needed. The Product Team context map names no external party that supplies market evidence to Marketing (the Management Team's map has "Industry analysts & associations" into Strategy).
 5. Whether market evidence may name a person (for example someone at a competitor or a prospect). *Proposed:* the study states markets, products and organizations by kind and names no person.

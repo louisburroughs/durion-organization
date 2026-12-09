@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 ---
 
 # Corporate capital spending planning: capability contract
@@ -45,7 +46,7 @@ Promises whoever needs a capital item for the corporation that the item is plann
 | The capital spending plan | The corporation's own planned capital items and their expected cost | Team budget & profit-share allocation (Budget spend tracking) | no |
 | The decision on a routine item | That the team has decided to spend, or not, on the item | Team budget & profit-share allocation; whoever stated the need | no |
 | A larger item, for approval | The item and its case, put to the board | Board of directors & advisors (same row); in the journey map, through Board reporting in Governance | no |
-| What the plan provides for | The need for a purchase for the corporation, for a decided or approved item | Procurement (`mgmt:capability/corporate-purchasing`; graph relation). No context-map row | no |
+| What the plan provides for, with the recorded capital decision | The need for a purchase for the corporation, for a decided or approved item, with the recorded decision: the team's, for a routine item; the board's, through Board reporting, for a larger item. Corporate purchasing waits for it (steward survey decision, Shared Operations 9) | Procurement (`mgmt:capability/corporate-purchasing`; graph relation). No context-map row | no |
 | The matter, returned as not for this capability | That the request concerns portfolio capital, corporate retained funds or another team's funding | The requester; Capital planning is where it is taken | no |
 
 ## Preconditions
@@ -63,6 +64,7 @@ Promises whoever needs a capital item for the corporation that the item is plann
 5. Portfolio capital, corporate retained funds and another team's funding are never planned here; such a request is taken to Capital planning ("Portfolio capital and corporate retained funds are not planned here"; portfolio capital policy, points 1 and 4).
 6. A case prepared with the help of AI decides nothing; the members judge the priorities and whether an item is taken to the board ("An AI agent prepares the case and does not decide"; graph mode and mode reason, candidates).
 7. No item is treated as routine on an assumed line: while the line between routine and larger items is not set, the question is raised and not answered here (entry, open question 1; no scenario).
+8. The decision on a routine item is recorded here, and that recorded capital decision is what Corporate purchasing waits for before it buys; for a larger item, the board's approval recorded through Board reporting is ("A recorded capital decision reaches Procurement"; steward survey decision, Shared Operations 9).
 
 ## Error behaviour
 
@@ -97,7 +99,7 @@ Edges to capabilities of `mgmt:journey/corporate-purchase` only.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Corporate capital spending planning | precedes | Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-and-selection`) | Stage 1, confirmation of need and budget, before stage 2, choice of supplier. Mere order |
-| Corporate capital spending planning | precedes | Corporate purchasing (`mgmt:capability/corporate-purchasing`) | Stage 1 before stage 4; the graph relates this capability to Procurement for "buying ... of what the plan provides for" (guarantee 4). Not `requires`: corporate purchasing's own contract leaves "that the need and budget are confirmed" as an open input (open question 3) |
+| Corporate purchasing (`mgmt:capability/corporate-purchasing`) | requires | Corporate capital spending planning | Corporate purchasing waits for a recorded capital decision; for routine spending it is this capability's (guarantee 8; steward survey decision, Shared Operations 9). Replaces the earlier `precedes` from this capability; the graph edge is for the steward |
 
 No edge to Team spending decisions (`mgmt:capability/team-spending-decisions`), in the same stage: one decides operating spending and the other plans capital spending, and no source orders them or says they run together.
 
@@ -113,7 +115,7 @@ No edge to Team spending decisions (`mgmt:capability/team-spending-decisions`), 
 
 1. Where the line between routine and larger items runs. Until decided, guarantees 2 and 3 cannot be applied to a given item (guarantee 7).
 2. What makes an item capital rather than operating spending, and so which of this capability and Team spending decisions takes an item at stage 1.
-3. Whether the decision or approval here is the "confirmation of need and budget" corporate purchasing lists as an open input, and whether it and the Corporate buyer's approval are one or two.
+3. *Settled (steward survey decision, Shared Operations 9):* the recorded capital decision (here for a routine item; the board's through Board reporting for a larger one) is what Corporate purchasing waits for (guarantee 8). Whether it and the Corporate buyer's approval are one or two is for `mgmt-shared-operations`.
 4. What follows when an item does not fit the team's budget or the cash forecast, and whether the corporation's own capital spending is part of the operating budget.
 5. The route to the board: directly (context map) or through Board reporting in Governance (journey map); and what the team may do when the board does not approve.
 6. No context-map rows to Capital planning or Procurement; the tool design has no event.

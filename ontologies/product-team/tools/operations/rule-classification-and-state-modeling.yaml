@@ -67,7 +67,6 @@ operations:
       - "pt.not-ready.external-constraint-jurisdiction-not-stated"
       - "pt.not-permitted.technical-choice-not-a-catalog-rule"
       - "pt.undecided.conflicting-rule-sources"
-      - "pt.undecided.rule-decision-record-scope"
       - "pt.undecided.location-dependent-rule-drafting"
     permission: "pt:permission/rule-classification-and-state-modeling/propose-rule-classification"
     callers:
@@ -83,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The kind given to the rule and the draft, before either goes forward."
     open: true
-    open_note: "What follows when sources disagree, whether rule decisions go to Model decision record, and how location-dependent rules are drafted are open (contract open questions 1, 3 and 5)."
+    open_note: "What follows when sources disagree and how location-dependent rules are drafted are open (contract open questions 3 and 5). Decided 7 December 2026 (Product Ontology 3): rule decisions go to Model decision record as Domain Decision Records."
 
   - id: "pt:operation/rule-classification-and-state-modeling/approve-rule-draft"
     purpose: "Accept a classified rule and its draft as fit to go forward for the team's agreement and approval of meaning."
@@ -113,7 +112,6 @@ operations:
       - "pt.not-found.rule-draft-not-found"
       - "pt.not-ready.rule-source-not-cited"
       - "pt.not-ready.external-constraint-jurisdiction-not-stated"
-      - "pt.undecided.approver-of-meaning-not-defined"
     permission: "pt:permission/rule-classification-and-state-modeling/approve-rule-draft"
     callers:
       roles:
@@ -125,8 +123,8 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: before_effect
       what_is_approved: "That the draft goes forward for the team's agreement and approval of meaning."
-    open: true
-    open_note: "Who then approves the meaning, the Catalog steward alone or the team by consensus, is not decided (contract open question 2)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 1): the meaning is then approved under the team's decision rights, the first model by team consensus."
 
   - id: "pt:operation/rule-classification-and-state-modeling/decline-rule-draft"
     purpose: "Decline a proposed classification or draft; it does not go forward."
@@ -199,7 +197,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the rule is a technical choice, not business meaning."
     open: true
-    open_note: "Where architecture decisions are recorded and by which row they reach Product engineering is not recorded (contract open question 4)."
+    open_note: "Decided 7 December 2026 (Product Ontology 3): technical choices go to Product engineering's ADR set. Still open: by which row they reach Product engineering (contract open question 4)."
 
   - id: "pt:operation/rule-classification-and-state-modeling/list-rules-needing-evidence"
     purpose: "List the rules classified as external constraints or invariants that no held source supports."
@@ -272,5 +270,5 @@ events: []
 
 open_questions:
   - "No event: drafts pass to Meaning approval inside Catalog stewardship & change control, and no context-map row carries technical choices to Product engineering (contract, Links)."
-  - "Whether decisions behind business rules are recorded by Model decision record is open (contract open question 1)."
+  - "Decided 7 December 2026 (Product Ontology 3): decisions behind business rules are recorded by Model decision record as Domain Decision Records; no operation here hands them over yet."
   - "The personal-data flags (none) assume rules found name no person; not reviewed by Data Management & Security."

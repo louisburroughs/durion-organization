@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
 ---
 
 # Team usage reporting
@@ -21,7 +22,7 @@ Reporting each team's service usage back to it transparently. The report is info
 
 Subdomain **Service usage & demand reporting**, in the Business Support Team's **Service Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "What each team uses, reported transparently, to plan Business Support's capacity (not to charge teams)".
 
-The graph relates the capability to Team budget & P&L in the Product Team ("destination of the usage reports"). Both context maps carry the row: "Service usage & demand reporting | usage reports | Out to the team" (Business Support) and "Team budget & P&L | usage reports | Into the Product Team" (Product Team).
+The graph relates the capability to Team budget & P&L in the Product Team ("destination of the usage reports"). Both context maps carry the row: "Service usage & demand reporting | usage reports | Out to the team" (Business Support) and "Team budget & P&L | usage reports | Into the Product Team" (Product Team). Every team receives a usage report readable by every team (Team Management other 17); the rows to the other teams are not in the maps.
 
 ## Roles
 
@@ -53,13 +54,14 @@ Settled by a recorded source:
 
 - **A usage report is asked for as a basis for charging a team.** It is never used for that ([usage is not a basis for charging](../policies/usage-is-not-a-basis-for-charging.md)).
 - **Coaching and TMLU content.** Coaching content stays behind a confidentiality wall and teams keep their own TMLU records (context map, design principle 3). A usage report carries none of it.
+- **Which teams receive a report, and who may read it.** Every team receives a usage report, and every team may read every team's report (steward survey, Team Management other 17).
+- **Named people.** A report counts usage per team and per service only, with no named individuals and so no personal data, subject to confirmation by Data Management & Security (same decision).
 
 Not settled; each is an open question:
 
 - A team used nothing in the reporting period: whether a report is still issued is not recorded.
-- How the use of a confidential service (coaching, conflict coaching) appears in a report beyond "no content": the journey *Reporting service usage to teams* has a gap at stage 2, "No capability covers making sure usage reports show no coaching or TMLU content".
-- Who, other than the team a report is about, may read it.
-- Usage reports for the Technical Team, the Management Team and the Business Support Team itself: only the Product Team row exists in the context maps.
+- How the use of a confidential service (coaching, conflict coaching) appears in a report beyond "no content" and no names: the journey *Reporting service usage to teams* has a gap at stage 2, "No capability covers making sure usage reports show no coaching or TMLU content".
+- How the reports reach the Technical Team, the Management Team and the Business Support Team itself: only the Product Team row exists in the context maps.
 
 ## Rules it depends on
 
@@ -83,12 +85,12 @@ Not settled; each is an open question:
 
 ## Personal data
 
-The sources describe usage by team ("What each team uses"), not by person. Whether a usage record names the person who made a request is not defined; a usage report is written here as holding no personal data. Nothing about a person is stored in this repository.
+A usage report counts usage per team and per service only, with no named individuals and so no personal data, subject to confirmation by Data Management & Security (Team Management other 17). Nothing about a person is stored in this repository.
 
 ## Open questions
 
-1. **Who may read a team's usage report besides that team.** The graph description is "back to it"; the domain map says "reported transparently". The capacity review (stage 1) and several other Business Support journeys read usage reports inside Business Support, and `mgmt:journey/service-performance-review` reads them in the Management Team. No source says whether a team's report is open to every team, to Business Support's own planning, or only to the team it is about. The specification writes only that the Service demand analyst, who issues the reports, has them to hand in the capacity review.
-2. **No context-map row carries usage reports to Team Management** (Project management), or to the Technical Team or the Management Team. "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)". The only rows are the two with the Product Team.
+1. *(Closed, Team Management other 17.)* Every team may read every team's usage report.
+2. **No context-map row carries usage reports to Team Management** (Project management), or to the Technical Team or the Management Team, though every team now receives one (Team Management other 17). The only rows are the two with the Product Team.
 3. **Reporting period:** not defined.
 4. **The rule a report is generated by** (what a report contains and how usage is grouped) is not recorded. The journey *Reporting service usage to teams* uses Reporting standards definition (Marketing & Analytics Enablement) at stage 3; whether usage reports follow those reporting standards is not stated, and no context-map row links the two subdomains.
 5. **The plain-language summary** the graph allows AI to add "needs no approval per report". Whether it is reviewed at all, and against what, is not recorded.

@@ -52,7 +52,6 @@ operations:
     errors:
       - "pt.not-ready.bundle-decisions-not-agreed"
       - "pt.not-ready.domain-stewards-not-allocated"
-      - "pt.undecided.approver-of-meaning-not-defined"
     permission: "pt:permission/ontology-bundle-setup/check-setup-readiness"
     callers:
       roles:
@@ -99,14 +98,13 @@ operations:
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.bundle-decisions-not-agreed"
       - "pt.declined.vote-or-tie-breaker"
       - "pt.not-ready.domain-stewards-not-allocated"
       - "pt.not-permitted.ontology-prefix-change"
       - "pt.not-permitted.matter-reserved-outside-team"
-      - "pt.undecided.approver-of-meaning-not-defined"
       - "pt.undecided.bundle-licence-advice"
     permission: "pt:permission/ontology-bundle-setup/record-bundle-setup"
     callers:
@@ -115,7 +113,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who approves meaning (the decision rights), whether stewards are named members, and licence advice are open (contract open questions 1 to 3)."
+    open_note: "The decision rights' content is decided (Product Ontology 1) and the IP notice follows the inventory (Product Ontology 15). Still open: whether stewards are named members and licence advice at setup (contract open questions 2 and 3)."
 
   - id: "pt:operation/ontology-bundle-setup/record-layer-status"
     purpose: "Record the status of a layer of the bundle (empty, drafted or in use)."

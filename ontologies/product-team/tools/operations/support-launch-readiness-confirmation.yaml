@@ -1,0 +1,106 @@
+# Tool design for the capability "Support launch readiness confirmation". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/support-launch-readiness-confirmation, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
+#
+# Kept visible: readiness is confirmed only by a person, once the three checks hold;
+# the capability does not decide whether the launch waits.
+
+id: "pt:tools/operations/support-launch-readiness-confirmation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/support-launch-readiness-confirmation"
+contract: "pt:catalog/contract/support-launch-readiness-confirmation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Not proposed: no sourcing proposal has been made for this new capability."
+
+operations:
+  - id: "pt:operation/support-launch-readiness-confirmation/record-support-readiness-checks"
+    purpose: "Check from the records that the support service design is agreed, help content is published and the limits for AI answering are set."
+    kind: command
+    when_to_use: >-
+      Use it when a launch or major release is to reach customers and the request has come through release education readiness.
+    when_not_to_use: >-
+      It confirms nothing by itself: that is approve-support-launch-readiness.
+    inputs:
+      - fact: "The agreed support service design"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The state of the help content for the release"
+        from: "pt:subdomain/customer-onboarding-education"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Support readiness confirmed, or not ready with the reason"
+        to: "pt:role/support-specialist"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.support-service-design-not-agreed"
+      - "pt.not-ready.help-content-not-approved"
+      - "pt.not-ready.support-limits-not-set"
+    permission: "pt:permission/support-launch-readiness-confirmation/record-support-readiness-checks"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: before_effect
+      what_is_approved: "The recorded result of the three checks, before it is used to confirm readiness."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/support-launch-readiness-confirmation/approve-support-launch-readiness"
+    purpose: "Confirm support readiness for the launch, or report support as not ready, with the reason."
+    kind: command
+    when_to_use: >-
+      Use it after the checks have been recorded, to give Product launch coordination an explicit statement through release education readiness.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not decide whether the launch waits or goes without a readiness: that is the team's.
+    inputs:
+      - fact: "Support readiness confirmed, or not ready with the reason"
+        from: "pt:subdomain/customer-support"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Support readiness confirmed, or not ready with the reason"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.undecided.launch-readiness-handover-not-agreed"
+    permission: "pt:permission/support-launch-readiness-confirmation/approve-support-launch-readiness"
+    callers:
+      roles:
+        - "pt:role/support-specialist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/support-specialist"
+      moment: before_effect
+      what_is_approved: "The statement of support readiness for the launch, before it goes to launch coordination."
+    open: true
+    open_note: "Contract open question 2: no context-map row carries the result to Product launch coordination."
+
+events: []
+
+open_questions:
+  - "What ready means in full for support is policy content and is not defined here (contract open question 1)."

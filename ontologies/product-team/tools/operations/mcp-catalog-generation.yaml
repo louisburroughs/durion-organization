@@ -23,13 +23,14 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "pt:operation/mcp-catalog-generation/publish-mcp-tool-catalog"
-    purpose: "Generate the MCP tool catalog from the current API documentation and permissions.yaml, and make it available to Product engineering."
+    purpose: "Generate the MCP tool catalog and its lexicon in the delivery pipeline, after implementation, from OpenAPI.yaml and permissions.yaml, holding every documented operation, and make it available to Product engineering."
     kind: command
     when_to_use: >-
       Use it whenever an operation's behaviour, contract, schema or permissions change, and when the
-      product's first catalog is generated.
+      product's first catalog is generated after implementation.
     when_not_to_use: >-
-      It decides no exposure and adds no tool, permission or description the inputs do not hold. The
+      It decides no exposure and adds no tool, permission or description the inputs do not hold. An
+      operation with a missing input is left out and named, never generated on an assumed permission. The
       generated catalog is never access control; authorization is enforced when a tool runs.
     inputs:
       - fact: "The API documentation"
@@ -49,25 +50,27 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row carries it (contract open question 4)."
-      - fact: "Which tools are exposed to the product's AI agent"
+      - fact: "The capability contracts"
         from: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
-        required: open
-        note: "Whether generation uses it is open (contract open question 3)."
+        required: always
+        note: "To report staleness (Product Ontology 8)."
     outputs:
       - fact: "The MCP tool catalog"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+      - fact: "The lexicon"
         to: "pt:subdomain/product-engineering"
         personal_data: false
       - fact: "The generation result"
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.api-documentation-incomplete"
       - "pt.not-ready.permission-entry-missing"
       - "pt.provider-unavailable.mcp-generators-unavailable"
-      - "pt.undecided.tool-exposure-in-generation"
       - "pt.undecided.pipeline-regeneration-handover-not-agreed"
     permission: "pt:permission/mcp-catalog-generation/publish-mcp-tool-catalog"
     callers:
@@ -77,7 +80,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Exposure in generation and the pipeline trigger are open (contract open questions 3 and 4)."
+    open_note: "What the catalog holds, its inputs and missing inputs are decided (Product Ontology 7 and 8). Still open: the pipeline trigger (contract open question 4). The error code for a stale input is `pt.not-ready.generation-input-stale`, defined in errors.md."
 
   - id: "pt:operation/mcp-catalog-generation/check-mcp-catalog-inputs"
     purpose: "Check that every operation has complete API documentation and a permissions.yaml entry before or after generation."
@@ -86,8 +89,9 @@ operations:
       Use it before generating, or when a generation result shows the catalog is not complete, to find the
       operations that lack documentation or a permission entry.
     when_not_to_use: >-
-      It rejects nothing in the pipeline; whether incomplete inputs are rejected is not decided. It changes
-      no documentation or permission.
+      It rejects nothing in the pipeline: it reports findings to the team's release decision, and only an
+      approved standard or a check the team adopted makes one blocking. It changes no documentation or
+      permission.
     inputs:
       - fact: "The API documentation"
         from: "pt:subdomain/contracts-mcp-tool-catalog"
@@ -97,16 +101,19 @@ operations:
         from: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
         required: always
+      - fact: "The capability contracts"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
     outputs:
       - fact: "The generation result"
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: []
-    guarantees: [3]
+    guarantees: [3, 7]
     errors:
       - "pt.not-ready.api-documentation-incomplete"
       - "pt.not-ready.permission-entry-missing"
-      - "pt.undecided.ci-rejection-of-stale-documentation"
     permission: "pt:permission/mcp-catalog-generation/check-mcp-catalog-inputs"
     callers:
       roles:
@@ -114,8 +121,8 @@ operations:
         - "pt:role/product-engineer"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Whether incomplete inputs are rejected in the pipeline is open (contract open question 1; rule 14, Proposed)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 8 and 10): missing inputs are left out and named; stale inputs are reported to the release decision, not rejected."
 
   - id: "pt:operation/mcp-catalog-generation/read-mcp-tool-catalog"
     purpose: "Read the generated MCP tool catalog and whether it was given as complete."
@@ -158,5 +165,5 @@ events:
     operation: "pt:operation/mcp-catalog-generation/publish-mcp-tool-catalog"
 
 open_questions:
-  - "The source of generation (contracts or OpenAPI documentation from implementation metadata) is open (contract open question 2)."
+  - "The source of generation is OpenAPI.yaml and permissions.yaml after implementation (Product Ontology 7); the generation result has no row to the release decision in DevOps (contract open question 4)."
   - "The Technical Team's row 'MCP generators' has no cross-domain contract yet (contract open question 5)."

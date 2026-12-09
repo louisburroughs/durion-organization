@@ -48,7 +48,7 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "After a change in marketing rules; from Regulatory & compliance advisory or the Management Team's obligations register, with no row (contract open question 6)."
+        note: "After a change in marketing rules; from Regulatory & compliance advisory or the Management Team's obligations register, with no row (contract open question 5)."
     outputs:
       - fact: "Constraints proposed for a method or template"
         to: "bss:role/marketing-methods-steward"
@@ -74,34 +74,47 @@ operations:
       moment: before_effect
       what_is_approved: "The constraints built into the method or template, before any team picks it up."
     open: true
-    open_note: "How the constraints reach this subdomain (contract open questions 1 and 6), which jurisdictions they cover (open question 7) and whether the Regulatory advisor or Privacy officer must also confirm (open question 3) are open."
+    open_note: "How the constraints reach this subdomain (contract open questions 1 and 5) and which jurisdictions they cover (open question 6) are open. Who confirms new or changed constraints is decided (Marketing & Analytics Enablement 2)."
 
   - id: "bss:operation/marketing-compliance-guidance/approve-constraints"
     purpose: "Approve the constraints built into a marketing method or template."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed constraints and
-      the explanation or published requirement each rests on. Declining leaves the method or
-      template as last approved.
+      the explanation or published requirement each rests on, and new or changed constraints
+      have been confirmed by Privacy & data protection (privacy) and Regulatory & compliance
+      advisory (advertising and consent). Approving passes the check; declining leaves the
+      method or template as last approved.
     when_not_to_use: >-
       An AI agent never calls it. It approves what a method or template carries, never a
-      team's campaign or material, and it publishes nothing by itself.
+      team's campaign or material, and it publishes nothing by itself. Reused constraints
+      already confirmed need no second confirmation.
     inputs:
       - fact: "Constraints proposed for a method or template"
         from: "bss:subdomain/marketing-methods-training"
         personal_data: false
         required: always
         note: ""
+      - fact: "Confirmation of privacy constraints"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "When a privacy constraint is new or changed (Marketing & Analytics Enablement 2); no context-map row carries it yet."
+      - fact: "Confirmation of advertising and consent constraints"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "When an advertising or consent constraint is new or changed (Marketing & Analytics Enablement 2); no context-map row carries it yet."
     outputs:
       - fact: "Method or template with approved constraints"
         to: "bss:subdomain/marketing-methods-training"
         personal_data: false
     preconditions: [4]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "bss.declined.marketing-constraints-not-accepted"
       - "bss.not-ready.marketing-constraints-not-approved"
-      - "bss.undecided.method-check-before-publication"
+      - "bss.not-ready.marketing-constraints-not-confirmed"
       - "bss.undecided.template-update-notice-to-teams"
     permission: "bss:permission/marketing-compliance-guidance/approve-constraints"
     callers:
@@ -115,7 +128,7 @@ operations:
       moment: before_effect
       what_is_approved: "The constraints built into the method or template, before any team picks it up."
     open: true
-    open_note: "Whether this stage is a condition of publication (contract open question 2), what the approval covers (open question 3) and how teams using an updated method or template are told (open question 5) are open."
+    open_note: "The route by which teams using a flagged or updated method or template are told is open (contract open question 4), and the confirmations have no context-map row (open question 2). The check as a condition of publication and who confirms are decided (Marketing & Analytics Enablement 1 and 2)."
 
   - id: "bss:operation/marketing-compliance-guidance/check-affected-methods-and-templates"
     purpose: "Find which published marketing methods and templates carry a constraint that changed."
@@ -131,7 +144,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "No row carries it to this subdomain (contract open question 6)."
+        note: "No row carries it to this subdomain (contract open question 5)."
     outputs:
       - fact: "Affected methods and templates"
         to: "bss:role/marketing-methods-steward"
@@ -148,7 +161,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No register links methods and templates to the obligations they carry (contract open question 4)."
+    open_note: "No register links methods and templates to the obligations they carry (contract open question 3). An affected method or template is flagged as carrying a superseded constraint until its update is approved (Marketing & Analytics Enablement 3)."
 
   - id: "bss:operation/marketing-compliance-guidance/read-built-in-constraints"
     purpose: "See which approved constraints a published marketing method or template carries, and what each rests on."
@@ -190,5 +203,5 @@ operations:
 
 open_questions:
   - "No event is written: no context-map row carries the constraints into Marketing methods & training, and what crosses to teams goes with the methods and templates (contract open question 1)."
-  - "No operation tells teams using an updated method or template: how they are reached is not set out (contract open question 5)."
-  - "No operation checks a team's campaign material: who checks it is the Product Team's open question (contract open question 8)."
+  - "No operation tells teams using a flagged or updated method or template: the route is not set out (contract open question 4)."
+  - "No operation checks a team's campaign material: a new Product Team capability in Go-to-Market does, using this guidance (Marketing & Analytics Enablement 8; contract open question 7)."

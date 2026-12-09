@@ -5,9 +5,10 @@
 # sources: ontologies/management/domain-models/domain-map.md (Standards row; Decisions from review, retirement and exceptions),
 #          ontologies/management/domain-models/journey-map.md (Approving a technical standard; Retiring an approved standard),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason), tech:catalog/contract/standards-proposal-drafting,
-#          bss:catalog/policy/security-policies-published-once-for-every-team
-# Not covered, because undecided: who approves (Management Team consensus or the CEO or the CTO) and whether the CTO must agree;
-# who is consulted before approval; whether a security standard binds only once approved here; resubmission after a return;
+#          bss:catalog/policy/security-policies-published-once-for-every-team,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-098)
+# Not covered, because undecided: whether a security standard binds only once approved here; resubmission after a return;
 # how a refused retirement reaches the Technical Team; when an approved standard starts to bind.
 # See Open questions in capabilities/technical-standards-approval.md.
 Feature: Technical standards approval
@@ -15,29 +16,56 @@ Feature: Technical standards approval
   Scenario: An approved proposal becomes an approved standard and passes to publication
     Given the Technical Team has submitted a proposed standard or revision that the Standards proposer approved
     And a review of the proposal for conflicts and impact has been prepared
-    When the Standards steward approves the proposal
+    And the proposal has been checked against Business Support's security policies and Compliance's obligations
+    When the Management Team approves the proposal by consensus with the CTO's agreement
     Then it is an approved standard
+    And Standards records the decision with its reasons
     And it passes to Standards publication and versioning
 
   Scenario: A proposal that is not approved is returned with reasons and binds no team
     Given the Technical Team has submitted a proposed standard or revision
-    When the Standards steward does not approve it
+    When the Management Team does not approve it
     Then it is returned to the Technical Team with reasons
     And it binds no team
     And the approved standards in force are unchanged
 
+  Scenario: Without the CTO's agreement nothing is approved
+    Given the Management Team has reached consensus to approve a proposal
+    And the CTO has not agreed
+    When the proposal is to be treated as approved
+    Then nothing is approved
+    And nothing passes to publication
+
+  Scenario: Nothing is decided before the check against security policies and obligations
+    Given a proposal has not been checked against Business Support's security policies and Compliance's obligations
+    When a decision on it is asked for
+    Then nothing is approved and nothing is returned
+
+  Scenario: Product Teams are heard through the Technical Team's proposal
+    Given a Product Team wants to comment on a proposed standard
+    When Standards reviews the proposal
+    Then the team's comments are those the Technical Team's proposal records
+    And Standards runs no consultation of its own
+
   Scenario: A review prepared with AI help is not a decision
     Given a review of a proposal has been prepared with AI help
-    And the Standards steward has not decided the proposal
+    And the Management Team has not decided the proposal
     When the proposal is to be treated as approved or returned
     Then nothing is approved and nothing is returned
     And nothing passes to publication
 
   Scenario: An approved retirement passes to publication and the standard applies until then
     Given the Technical Team has proposed the retirement of an approved, published standard
-    When the Standards steward approves the retirement
+    When the Management Team approves the retirement by consensus with the CTO's agreement
     Then the retirement passes to Standards publication and versioning, with any successor it names
     And until the retirement is approved, the standard still applies
+
+  Scenario: Each of the Technical Team's three proposals is a separate decision
+    Given the Technical Team has proposed a contract template, an error scheme and graph types
+    When Standards takes the proposals
+    Then each is decided separately, by Management Team consensus with the CTO's agreement
+    And each is decided only after the check against Business Support's security policies and Compliance's obligations
+    And until a proposal is decided it is a proposal and not an approved standard
 
   Scenario: Approval changes no published security policy
     Given a proposed standard carries a security policy Security policy & risk has published

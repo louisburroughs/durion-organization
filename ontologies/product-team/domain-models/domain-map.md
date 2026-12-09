@@ -35,7 +35,7 @@ Sales and marketing. The team produces its own marketing and analysis using Busi
 | Subdomain | Responsibility |
 | --- | --- |
 | Marketing | The team's own positioning, materials and campaigns, grounded in the product ontology |
-| Sales & customer contracts | Winning customers and agreeing terms. Business Support drafts contracts; contracts within delegated limits are signed under that authority, and the Management Team signs above them. The contract register includes the service levels promised to each customer. |
+| Sales & customer contracts | Winning customers and agreeing terms. Business Support drafts contracts; contracts within delegated limits are signed under that authority by a Contract support role on Governance's list of delegated signatories (the one limit check is in Business Support's Signature routing, and Sales receives the signed result; conflict 10, 9 December 2026), and the Management Team signs above them. The contract register includes the service levels promised to each customer. |
 | Pricing & subscriptions | Setting prices and plans within the Management Team's pricing limits. Billing runs through the standard billing service embedded in the product; the Management Team collects revenue centrally. |
 | Business analytics | The team's own analysis of usage, customers and results |
 
@@ -47,17 +47,17 @@ Support and customer relationships.
 | Customer support | Answering customers and guiding resolution, using the product ontology to interpret questions |
 | Customer success & accounts | Keeping customers successful, renewals and expansion. Also deciding service credits and refunds within the team pricing limit, and carrying out customer off-boarding. |
 | Customer feedback & discovery | Turning questions, complaints and signals into needs for the roadmap |
-| Customer onboarding & education | Onboarding new customers, and the user guides, help content and training they learn the product from, written from the product ontology. Also leading customer-specific setup (configuration, data migration, integration, customer acceptance), with Product engineering and DevOps. |
+| Customer onboarding & education | Onboarding new customers, and the user guides, help content and training they learn the product from, written from the product ontology. Also leading customer-specific setup (configuration, data migration, integration, customer acceptance), for new customers and for expansions that need it, with Product engineering and DevOps. |
 
 ### Product Ontology
-The team is accountable for its product ontology. The Technical Team supplies the methods and tooling; the [product ontology guidelines](../../../guidelines/product-ontology/README.md) set the rules.
+The team is accountable for its product ontology. The Technical Team supplies the methods and tooling; the [product ontology guidelines](../../../guidelines/product-ontology/README.md) set the rules. Decision rights are agreed once by consensus in Ontology bundle setup; the first model, the context map and agent tool exposures need team consensus; ordinary entries are approved in Catalog stewardship & change control under those rights (steward survey, Product Ontology 1).
 
 | Subdomain | Responsibility |
 | --- | --- |
-| Domain modeling & context mapping | Strategic domain modeling, subdomains, bounded contexts and their relationships |
-| Knowledge acquisition & practitioner research | RAG sources and AI-assisted interviews and observation of practitioners, with the privacy safeguards |
-| Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact. Also reviewing that a rule is right, using the Technical Team's method. |
-| Contracts & MCP tool catalog | Capability and cross-domain contracts, API documentation, `permissions.yaml` and the generated MCP catalog |
+| Domain modeling & context mapping | Strategic domain modeling, subdomains, bounded contexts and their relationships. The Model decision record holds modeling and boundary choices and each business rule's decision as a DDR; ADRs stay in Product engineering's ADR set. |
+| Knowledge acquisition & practitioner research | RAG sources and AI-assisted interviews and observation of practitioners, with the privacy safeguards. Recruitment and any incentive sit here (Practitioner interviews and observation). |
+| Catalog stewardship & change control | The authoritative catalog: approving meaning, updating it before behavior changes, and tracing the impact. Also reviewing that a rule is right, using the Technical Team's method. It gathers all findings into one pre-release report for Release planning. |
+| Contracts & MCP tool catalog | Capability and cross-domain contracts, API documentation, `permissions.yaml` and the generated MCP catalog. Access capabilities are kept in Permissions catalog maintenance and the lexicon is generated in MCP catalog generation. |
 
 ### Management
 How a team without managers governs itself. This is the team's own self-management, not the Management Team.
@@ -65,9 +65,9 @@ How a team without managers governs itself. This is the team's own self-manageme
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it and advise it; unresolved issues go to the Management Team. |
-| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of a member's resignation, before it passes to Employment & separation. |
-| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence. |
-| Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. The team manages its own projects; there is no project manager role above it. |
+| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of every member's departure, before it passes to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence, handing responsibilities back on return, and covering a non-return. |
+| Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. It also assembles the team's one risk report for each cycle, agreed by the team's consensus and sent to Enterprise risk in the Management Team (leftover decision L3, 9 December 2026). The team manages its own projects; there is no project manager role above it. |
 
 ### Finance
 
@@ -136,18 +136,22 @@ From the operating model:
 | Can the Management Team decline to employ a person the team has selected? | **Only against specific published conditions of employment** (for example a background check or the right to work in the jurisdiction, where insurance, risk or the law require them). The Management Team approves each hire at intake on those conditions and **does not otherwise substitute its judgment for the team's**; the choice of person stays with the team. The conditions are still to be defined (see the Management Team's domain map). |
 | Who makes the offer to the person the team has selected? | **The Management Team, in Talent acquisition, on the team's selection.** The team chooses the person and hands the selection over; the offer of employment comes from the corporation as employer, with the published role, base pay and conditions of employment. The offer does not reopen the team's choice. Decided 4 December 2026 (mirrors the Management Team's domain map). |
 | Does the team have its own capability for each slot of the common hiring shape? (5 December 2026) | **Yes: every team fills every slot.** *Membership need identification* and *Vacancy definition* added as candidate capabilities in Membership & hiring. Recorded in the Management domain map for all teams. |
+| What are the answers to the steward survey's questions for this team? (7 December 2026) | **The agent teams' responses, as confirmed by The Board**, recorded question by question in [Decisions from review: steward survey](decisions-steward-survey.md). Each row there is a decision of this table. Their knock-on effects on catalog entries, specifications, contracts, tool designs and context maps are not yet carried through. |
+| How are the conflicts between steward-survey decisions settled? (9 December 2026) | **The agent teams reached consensus and The Board confirmed the answers on 9 December 2026.** Recorded in [Decisions from review: steward survey](decisions-steward-survey.md#conflicts-between-decisions-9-december-2026); where they differ from the earlier rows, they prevail. Conflicts recorded for this team: 3, 6, 8, 9, 10, 14, 15, 16, 18, 19, 24. |
+| How are the five points the conflict decisions left open settled? (9 December 2026) | **The agent teams reached consensus and The Board confirmed the answers on 9 December 2026.** Recorded in [Decisions from review: steward survey](decisions-steward-survey.md#open-points-from-the-conflicts-9-december-2026). Points recorded for this team: 2, 3. |
+| How are the points the open-point decisions left unsettled settled? (9 December 2026) | **The agent teams reached consensus and The Board confirmed the answers on 9 December 2026.** Recorded in [Decisions from review: steward survey](decisions-steward-survey.md#what-the-open-points-left-9-december-2026). Points recorded for this team: L3. |
 
 ## Open questions
 
 The operating model lists these as still to define, and they set the real edges of a team's autonomy:
 
-1. **The limits.** Pricing, spending, outside buying and delegated contract signature. The Management Team sets them; their values aren't defined yet.
-2. **Escalation procedure** and the criteria for persistent deadlock.
+1. **The limits.** Pricing, spending, outside buying and delegated contract signature. The Management Team sets them; their values aren't defined yet. The check method is settled (steward survey, Finance 11): one check against the service catalog, and above it the Management Team decides; the values are still undefined.
+2. **Escalation procedure** and the criteria for persistent deadlock. Partly answered (open register, tech-066 and pt-116, Board choice; `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`): when a matter returned from an escalation still cannot be agreed there is no second escalation to Governance, nothing is decided for the team and the status quo stands, and the matter goes to The Board with each member's position (every matter). The criteria for persistent deadlock stay open (pt-117).
 3. **Hiring and transfer procedures**, including how a team selects a member from the Technical Team.
-4. **Profit definitions:** distributable profit, cost allocation, treatment of losses and reserves, and funding for products that aren't yet profitable.
+4. **Profit definitions:** distributable profit, cost allocation, treatment of losses and reserves, and funding for products that aren't yet profitable. Partly answered (steward survey, Business Support: Financial Advisory 2 and 10): no profit participation figure until a product has profit, and an interim, provisional cost allocation is used until the method is agreed. The definitions themselves stay open.
 5. **Incubation and failure criteria** for new products and failing teams.
 6. **Team constitution:** the proposed document formalizing each team's authority.
-7. **From the contracts for *Hiring a team member*** (first phase 6 slice): where the journey goes after a decline at intake or a withdrawal, what follows when a planned hire does not fit the budget, and whether the need or the selection may be delegated to one member. Listed with the parked points in the [phase 6 review notes](reviews/member-hiring-phase-6.md); none is decided.
+7. **From the contracts for *Hiring a team member*** (first phase 6 slice): where the journey goes after a decline at intake or a withdrawal (still open), what follows when a planned hire does not fit the budget, and whether the need or the selection may be delegated to one member. Listed with the parked points in the [phase 6 review notes](reviews/member-hiring-phase-6.md). Answered (open register, pt-123 and pt-124, `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`): after "does not fit", Budget tracking records a deferral or refusal, a revised draft budget goes to the team's consensus, extra funding is a separate request to Product portfolio management, and the vacancy is not opened while the hire does not fit; the need's approval sits with the membership role (a role, not one person; who holds it is a role question), the role description is agreed inside the consensus to open the vacancy, selection is always collective and never delegated, and only preparing (screening, interviewing, drafting) may be delegated, the consensus then covering the result.
 
 ## Connections and coupling
 

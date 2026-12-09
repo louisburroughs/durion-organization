@@ -7,10 +7,11 @@
 #          (Benefits & wellness providers and Payroll & benefits),
 #          ontologies/management/domain-models/journey-map.md (new-hire-employment, stage 7;
 #          benefits-enrolment-and-claims, outcome and stages 2 and 3),
-#          ontologies/management/knowledge-graph/graph.yaml (the capability's description and edges)
-# Scope: the enrolment of a new employee only (mgmt:journey/new-hire-employment, stage 7).
+#          ontologies/management/knowledge-graph/graph.yaml (the capability's description and edges),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
+# Scope: the enrolment of a new employee, and what a failed renewal does to enrolments.
 # No benefits law is stated: none is in the RAG.
-# Not covered, because outside this journey: life-event changes, claims, programme renewal.
+# Not covered, because outside this journey: life-event changes, claims, programme renewal itself.
 # Not covered, because undecided: which plans are on offer; who is eligible, from when and how long a
 # new employee has to choose; an employee who makes no choice; a provider that does not confirm;
 # benefits that differ by where the person works.
@@ -35,3 +36,9 @@ Feature: Benefits administration
     When the enrolment is complete
     Then the deductions that follow from the enrolment have been passed to payroll processing
     And the deductions match the plans the employee is enrolled in
+
+  Scenario: A failed renewal leaves enrolments in the current plans
+    Given employees are enrolled in a benefit plan on offer
+    When the plan's renewal fails
+    Then the current plan is extended
+    And the employees stay enrolled in it

@@ -12,6 +12,9 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/corporate-purchasing
   - mgmt:catalog/contract/renewal-and-licence-tracking
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Corporate vendor management
@@ -47,6 +50,7 @@ Settled by a recorded decision:
 
 - The vendor is a Product Team's own. It is not managed here: Product Teams manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
 - A matter with a vendor has become a claim. Disputes & claims takes it over; Procurement supplies the record (Management domain map, Decisions from review: pursuing claims against suppliers sits with the Management Team's Disputes & claims; graph edge).
+- The vendor is a benefits, well-being or outplacement provider. Organizational well-being chooses it; Procurement sources and contracts it and holds the contract, and it is engaged in advance (decisions-steward-survey.md, Human Resources 4 and 18). The relationship as a contract holder is managed here; the programme it delivers stays with Human Resources.
 
 Following from the capability's boundaries in the journeys (not a decision of its own):
 
@@ -54,7 +58,6 @@ Following from the capability's boundaries in the journeys (not a decision of it
 
 Not settled; each is an open question:
 
-- The vendor is a benefits provider, which the context map connects to Organizational well-being directly.
 - The vendor is one every product depends on: its contract and relationship are in shared vendor contract ownership, and how the two capabilities divide the work is not recorded.
 - The vendor fails to perform: the point at which that becomes a claim is a recorded gap.
 - A matter with the vendor concerns one person (for example a benefits claim the provider has not settled).
@@ -84,11 +87,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether a benefits provider is a corporate vendor managed here. The benefits journey places this capability at stage 4; the context map connects "Benefits & wellness providers" to Organizational well-being (benefits and well-being programmes, two-way) and, for administration, the benefits contracts name Payroll & benefits. Which subdomain holds the relationship with the provider, or how it is divided, is not recorded.
+1. Decided (Human Resources 18): benefits, well-being and outplacement providers are chosen in Organizational well-being, and Procurement sources, contracts and holds their contracts; providers are engaged in advance. Still open: how the day-to-day contact the context map gives Organizational well-being ("Benefits & wellness providers", two-way) and the contract held here divide the relationship.
 2. What this capability does in the stage "Contracting with the providers": the stage names it beside corporate purchasing and renewal and licence tracking, and names no contract drafting or signature, which *Buying for the corporation* places in a stage of their own.
 3. When a vendor relationship starts (choice, contract or first order) and when it ends.
 4. What performance is measured against, how often it is reviewed, and what a review can lead to: nothing is recorded.
-5. How the work on a vendor every product depends on is divided between this capability and shared vendor contract ownership (*Resolving a vendor performance issue*, stage 3, uses both).
+5. How the work on a vendor every product depends on is divided between this capability and shared vendor contract ownership (*Resolving a vendor performance issue*, stage 3, uses both). The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (decisions-steward-survey.md, Shared Operations 8); which of the two capabilities takes them is not recorded.
 6. The point at which a vendor issue becomes a claim, and how the record reaches Disputes & claims: a recorded gap, and no context-map row.
 7. *Enrolling in benefits and handling a claim*, stage 4, uses this capability for a claim the provider has not settled. That matter is about one person; how it is handled without personal data entering Procurement is not recorded.
 8. Whether the vendor record held here names people (a vendor's contact) and so carries personal data.

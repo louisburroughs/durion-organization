@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/team-failure-determination]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
   - ontologies/management/domain-models/domain-map.md (Product portfolio management)
   - ontologies/management/domain-models/context-map.md (Product portfolio management to Enterprise risk; Product Teams and Product portfolio management)
   - ontologies/product-team/domain-models/context-map.md (design rule 4)
@@ -19,7 +20,7 @@ sources:
 
 Determines, from product results and risk signals, whether a Product Team is failing.
 
-It makes and records the determination. The response to a failing team (support, cover, rebuilding, transfer or retirement) is chosen by other capabilities, and nobody's employment ends by it.
+It makes and records the determination. The response to a failing team (support, cover, rebuilding, transfer or retirement) is chosen here by the Management Team's consensus (Strategy & Governance 11), carried out by the capabilities of that response, and nobody's employment ends by it.
 
 ## Where it sits
 
@@ -88,7 +89,7 @@ A determination is about a team and its product, not about a person, and the pro
 ## Open questions
 
 1. **The criteria for "failing"** are not defined (gap in `mgmt:journey/failing-team-response`, stage 3). Until they are, the determination is a judgement with no recorded test, and no rule says which signals are monitored.
-2. **How the determination is reached**: the Management Team's consensus, the CEO or the CTO, or with the board. The graph gives the Portfolio steward as accountable and the CEO and the CTO as contributing.
+2. Settled (Strategy & Governance 11, Strategy & Governance 1): the determination, and the choice of response to a failing team, are reached by the Management Team's consensus. A team's health and financial risk reach the portfolio review inside its results report, with Enterprise risk's register summary on a new row and benchmarks and pricing advice as optional inputs. The graph's accountable role is still a candidate.
 3. **Hearing of the team** before the determination: "No capability gives the team a hearing before determination; the step is a proposal" (same journey, stage 2). Whether the team may contest the determination is not recorded.
 4. **From failing to termination.** `mgmt:journey/termination`, stage 1, lists this capability under "Referral of the case". The failing-team journey's responses are support, cover, rebuilding, transfer or retirement, none of which is termination. Whether a determination of failing refers members to a termination case, who refers them, and what is passed to Employment & separation is not recorded; no context-map row carries it.
 5. **Teams other than Product Teams.** The operating model and the domain map speak of a Product Team. Whether the Business Support or Technical Team can be determined to be failing is not recorded.

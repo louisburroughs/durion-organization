@@ -16,6 +16,7 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - pt:catalog/contract/innovation-sharing
   - pt:catalog/contract/new-product-idea-referral
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
 ---
 
 # Innovation capture
@@ -43,6 +44,7 @@ Candidate. Mode: AI-autonomous, with AI-assisted as a secondary mode. Provider: 
 
 - Something new is discovered in the team while it builds or runs its product (graph description; `pt:journey/local-innovation-sharing`, trigger: "A member notices a new technique, tool or pattern while building or running the product").
 - A feature has been built and released, and what was found while building it is to be captured (`pt:journey/feature-delivery`, stage 8, "Capture of innovations found while building").
+- The Management Team has decided to retire the product: capture gathers the innovations held and the product's reusable knowledge (its ontology, lessons) for the harvest, before records are disposed of and the product is switched off (decisions from the steward survey, Product Evolution 10). The graph does not yet use this capability in `pt:journey/product-retirement`.
 - The team sees that a model it originated could serve other products (`pt:journey/shared-model-contribution`, stage 1, "Identification of a reusable model"). No context-map row carries a model from Domain modeling & context mapping to Local innovation (open question 7).
 
 ## Ends when

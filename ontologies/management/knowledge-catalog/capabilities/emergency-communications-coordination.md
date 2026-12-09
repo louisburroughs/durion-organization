@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md (Notifying a personal data breach)
   - ontologies/management/domain-models/journey-map.md (Communicating during a declared emergency; Declaring and coordinating an emergency)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
@@ -24,7 +25,7 @@ Coordinates and approves what Durion says to every outside audience during a dec
 
 It coordinates and approves messages. It does not declare the emergency, decide whether a breach must be notified, deal with regulators, or deliver to a Product Team's customers in the team's place.
 
-**Scope of this draft.** Written for the journey *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`, stage 4, "Preparation and approval of notices to authorities and individuals"). There it applies only when the breach is part of a declared emergency: who approves an outside notice outside a declared emergency is not decided (gap at that stage). The other journeys that use it are listed under Used by and are not described further.
+**Scope of this draft.** Written for the journey *Notifying a personal data breach* (`bss:journey/personal-data-breach-notification`, stage 4). Since Data Management & Security 7, a breach notice is approved in Privacy & data protection, and this capability approves only the public messages about a declared emergency. The other journeys that use it are listed under Used by and are not described further.
 
 ## Where it sits
 
@@ -97,8 +98,8 @@ The messages approved here are wording for an audience. A notice to affected ind
 
 ## Open questions
 
-1. **Outside a declared emergency.** Who approves a breach notice when the breach is not part of a declared emergency (gap at stage 4 of `bss:journey/personal-data-breach-notification`; `bss.undecided.breach-notice-approval-and-delivery`). For the steward: it decides whether this capability is used at stage 4 of the journey in that case.
-2. **Notices to authorities.** Whether a breach notice to an authority, in a declared emergency, is an outside message approved here; or a dealing with regulators, which the graph relates to Compliance; or a notification from Privacy & data protection on the Business Support context map's "Data protection authorities" row. For the steward: it changes the specification's outcome.
+1. Settled (Data Management & Security 7): a breach notice is approved in Privacy & data protection, inside or outside a declared emergency; only public messages are approved here.
+2. Settled (Data Management & Security 7): notices to authorities go on the Data protection authorities row, not through this capability.
 3. Who approves: the Brand and communications steward or the Chief executive officer (both named at stage 4 of `mgmt:journey/emergency-communications`; graph). A role question; none is agreed.
 4. **No row brings the inputs.** The facts of a security incident and the prepared breach notices reach Brand & corporate communications on no context-map row (the only row in is "Declared emergencies" from Enterprise risk); the messages go to Compliance's check and come back on no row; and no external-party row names the public, the press or authorities for Brand & corporate communications.
 5. How the two halves of the disclosure gate combine, and in which order with the approval (the emergency journey puts the check, stage 3, before the approval, stage 4).

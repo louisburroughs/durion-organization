@@ -55,8 +55,8 @@ operations:
       - fact: "Corporate brand usage rules"
         from: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
-        required: open
-        note: "No context-map row carries them; how far they bind is open (contract open question 1)."
+        required: conditional
+        note: "Only where a piece names both brands; corporate brand rules do not bind a product brand (Go-to-Market 12; open-register pt-110)."
     outputs:
       - fact: "The draft positioning"
         to: "pt:subdomain/consensus-decisions-escalation"
@@ -67,7 +67,6 @@ operations:
       - "pt.not-found.published-language-entry-not-found"
       - "pt.not-ready.entry-not-approved-for-publishing"
       - "bss.declined.marketing-and-analysis-stay-with-team"
-      - "pt.undecided.corporate-brand-rules-for-product-marketing"
     permission: "pt:permission/product-positioning/propose-positioning"
     callers:
       roles:
@@ -76,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 3 and 4: corporate brand rules, what a positioning must state, whether a market study is a condition."
+    open_note: "Contract open questions 3 and 4: what a positioning must state, whether a market study is a condition. Corporate brand rules are settled (pt-110)."
 
   - id: "pt:operation/product-positioning/record-positioning"
     purpose: "Record the positioning the team agreed by consensus, so that it stands as the team's positioning."

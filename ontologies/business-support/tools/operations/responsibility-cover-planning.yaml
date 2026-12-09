@@ -170,7 +170,9 @@ operations:
       Use it when no cover arrangement can be recorded for a single-member dependency or for what only an
       absent member can carry, so that the work coordinator sees it for the team's risk reporting.
     when_not_to_use: >-
-      It states no staffing need, opens no vacancy and reports no risk itself. Do not use it while a member
+      It states no staffing need, opens no vacancy, buys no outside help and reports no risk itself: when no
+      present member can cover, the team makes its own budget check and then decides by consensus between a
+      staffing need and outside help (steward survey, Team Management 9). Do not use it while a member
       who could cover has only not yet been asked.
     inputs:
       - fact: "Which responsibility has no member able to cover it"
@@ -182,12 +184,14 @@ operations:
       - fact: "Which responsibility has no member able to cover it"
         to: "bss:role/bss-work-coordinator"
         personal_data: false
+      - fact: "Which responsibility has no member able to cover it"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 3, 5]
+    guarantees: [1, 3, 5, 7]
     errors:
       - "bss.not-ready.own-responsibilities-not-allocated"
       - "bss.not-ready.own-cover-not-approved"
-      - "bss.undecided.own-cover-no-member-able"
     permission: "bss:permission/responsibility-cover-planning/record-dependency-without-cover"
     callers:
       roles:
@@ -199,8 +203,8 @@ operations:
       approver_role: "bss:role/bss-tmlu-record-keeper"
       moment: before_effect
       what_is_approved: "That the responsibility is recorded as having no member able to cover it."
-    open: true
-    open_note: "What follows a dependency without cover (a staffing need, outside help, a reported risk only) is open (contract open question 5)."
+    open: false
+    open_note: "Settled: what follows a dependency without cover is the team's budget check and its consensus between a staffing need and outside help (steward survey, Team Management 9; contract guarantee 7)."
 
 events: []
 

@@ -48,11 +48,11 @@ operations:
         personal_data: false
         required: open
         note: "Open: their content is recorded nowhere."
-      - fact: "That a plan or a place has been set up"
+      - fact: "That a place has been set up"
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
         required: open
-        note: "Open: what the check does at set-up (contract open question 2)."
+        note: "A new plan is no longer an input: billing service configuration sets its treatment and the plan is checked in the filing cycle (Finance & Investor Relations 13). Open: what the check does for a new place (contract open question 2)."
     outputs:
       - fact: "The result of the check"
         to: "mgmt:subdomain/tax-statutory-filings"
@@ -61,7 +61,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4, 5, 6, 7]
+    guarantees: [1, 3, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.provider-sales-tax-figures-not-supplied"
       - "mgmt.not-ready.financial-records-for-sales-tax-not-supplied"
@@ -82,7 +82,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the recorded results of the checks stand."
     open: true
-    open_note: "The rule of the check, and what the check does at the set-up of a plan or a new place, are open (contract open questions 1 and 2)."
+    open_note: "The rule of the check, and what the check does at the set-up of a new place, are open (contract open questions 1 and 2). A plan's set-up is no longer here (Finance & Investor Relations 13)."
 
   - id: "mgmt:operation/sales-tax-oversight/issue-sales-tax-difference"
     purpose: "Flag a difference between the provider's sales tax figures and the books for review."
@@ -102,11 +102,13 @@ operations:
       - fact: "A sales tax difference"
         to: "mgmt:role/financial-controller"
         personal_data: false
+      - fact: "A sales tax difference"
+        to: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 7]
+    guarantees: [2, 3, 4, 7, 9]
     errors:
       - "mgmt.not-found.sales-tax-check-not-found"
-      - "mgmt.undecided.sales-tax-difference-follow-up"
       - "mgmt.undecided.sales-tax-work-division-with-oversight"
     permission: "mgmt:permission/sales-tax-oversight/issue-sales-tax-difference"
     callers:
@@ -120,7 +122,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, the flagged difference and what is to become of it."
     open: true
-    open_note: "What follows a flagged difference, and who else is told, are open (contract open question 3)."
+    open_note: "Settled: Tax & statutory filings decides each difference, then the books or the billing service configuration are corrected (Finance & Investor Relations 13). Still open: the division with billing provider management, The operation for Tax & statutory filings' decision is record-sales-tax-difference-decision (open register item mgmt-040); its permission is added with scripts/generate_tools.py."
 
   - id: "mgmt:operation/sales-tax-oversight/list-sales-tax-checks"
     purpose: "List the checks recorded for a period, with their results and the differences flagged."
@@ -158,8 +160,53 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/sales-tax-oversight/record-sales-tax-difference-decision"
+    mode: ai-led-human-approved
+    purpose: "Record Tax & statutory filings' decision on a flagged sales tax difference, so that the books or the billing service configuration may then be corrected."
+    kind: command
+    when_to_use: >-
+      Use it when Tax & statutory filings has decided what is to become of a flagged difference
+      (Finance & Investor Relations 13).
+    when_not_to_use: >-
+      Never called by an AI agent. It corrects nothing: the correction is made in Accounting &
+      financial reporting or in billing service configuration, only after this decision.
+    inputs:
+      - fact: "A sales tax difference"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+      - fact: "The decision on the difference"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decided correction"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+      - fact: "The decided correction"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [2, 9]
+    errors:
+      - "mgmt.not-found.sales-tax-check-not-found"
+      - "mgmt.not-ready.sales-tax-difference-not-decided"
+    permission: "mgmt:permission/sales-tax-oversight/record-sales-tax-difference-decision"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "the role in Tax & statutory filings that decides (a parked role question)"
+      moment: before_effect
+      what_is_approved: "The decision on the difference is the approval before any correction takes effect (Finance & Investor Relations 13). It is shown as the capability's ai-led-human-approved secondary mode, following open register item mgmt-082."
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 13). Which role in Tax & statutory filings decides is parked as a role question; the Financial controller is shown as a candidate caller only."
+
 open_questions:
   - "No event is defined: nothing this capability takes or gives crosses a domain boundary over a row it owns."
-  - "No operation corrects a difference: where a difference is put right is open (mgmt.undecided.sales-tax-difference-follow-up)."
+  - "No operation corrects a difference here, by design: Tax & statutory filings decides it and the correction is made in Accounting & financial reporting or billing service configuration (Finance & Investor Relations 13). mgmt.undecided.sales-tax-difference-follow-up is no longer raised; its removal from errors.md is listed in the knock-on notes."
   - "The input 'The period asked about' is a Proposed shape; the contract's precondition 4 only needs that a check has been recorded."
   - "The limits the AI works within and the period of the review are not recorded (entry open question 8)."

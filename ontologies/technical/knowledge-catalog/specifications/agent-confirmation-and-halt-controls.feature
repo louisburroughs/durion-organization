@@ -7,13 +7,13 @@
 #          for product AI agents?"),
 #          ontologies/business-support/domain-models/journey-map.md (Giving an AI agent or service an identity and access),
 #          ontologies/technical/domain-models/journey-map.md (Providing agent confirmation and halt controls),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-# Not covered, because undecided: how the controls reach a Product Team; how a tool's confirmation requirement is
-# declared; which wrong actions halt an agent automatically; which autonomy levels exist; agents in corporate
-# systems; an emergency stop by halt or by revocation. See Open questions in
+# Not covered, because undecided: how the controls reach a Product Team or another team; which wrong actions halt
+# an agent automatically; which autonomy levels exist. See Open questions in
 # capabilities/agent-confirmation-and-halt-controls.md.
 Feature: Agent confirmation and halt controls
 
@@ -46,3 +46,21 @@ Feature: Agent confirmation and halt controls
     When the halt takes effect
     Then the agent's identity and access are unchanged by the controls
     And retiring the identity or revoking the access stays with Identity and access management
+
+  Scenario: In an incident the owning team halts first and restores only once the Security incident responder agrees
+    Given a Product Team's agent is acting wrongly in a suspected security incident
+    When the team uses its verified halt control
+    Then the agent stops without waiting for Identity and access management
+    And Identity and access management suspends the agent's identity once triage confirms an incident
+    And the team restores the agent only once the Security incident responder agrees
+
+  Scenario: Confirmation needs are read from permissions.yaml
+    Given a tool's entry in permissions.yaml declares that an action needs human confirmation
+    When the verified controls are applied to the tools an agent may call
+    Then the controls require confirmation for that action
+    And they add no confirmation need of their own
+
+  Scenario: Corporate agents get the same controls
+    Given the Management Team or the Business Support Team runs an AI agent in corporate systems
+    When it asks for confirmation and halt controls for that agent
+    Then the same verified controls are offered as to a Product Team

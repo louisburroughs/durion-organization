@@ -46,7 +46,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: open
-        note: "Open: its value, and whether configuration checks it."
+        note: "Configuration does not re-check the price against it (Go-to-Market 5); its value is still not defined."
     outputs:
       - fact: "The prepared change, awaiting approval"
         to: "mgmt:role/billing-operations-specialist"
@@ -55,8 +55,6 @@ operations:
     guarantees: [2, 4, 6]
     errors:
       - "mgmt.not-ready.billing-service-change-not-stated"
-      - "mgmt.undecided.billing-configuration-split-with-team-plan-setup"
-      - "mgmt.undecided.pricing-limit-check-at-configuration"
       - "mgmt.undecided.billing-service-change-testing"
       - "mgmt.not-permitted.console-access-outside-workplace-technology"
       - "mgmt.not-permitted.finance-system-change-outside-accounting"
@@ -72,7 +70,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared change carries the stated need out; never the team's choice of prices and plans."
     open: true
-    open_note: "Which changes are made here and which are the Product Team's own plan setup is open (contract open question 1), as are the limit check and testing (open questions 2 and 3). No Product Team role is a caller: the need is an input fact."
+    open_note: "Settled (Go-to-Market 5): the team hands over its agreed prices and plans and they are configured here without re-checking the price. Testing and who approves stay open (contract open question 3). No Product Team role is a caller: the need is an input fact."
 
   - id: "mgmt:operation/billing-service-configuration/approve-configuration-change"
     purpose: "Approve a prepared change, so that it takes effect in the billing service."
@@ -92,6 +90,11 @@ operations:
         from: "external party: billing service provider"
         personal_data: false
         required: always
+      - fact: "Tax & statutory filings' decision on a sales tax difference"
+        from: "mgmt:subdomain/tax-statutory-filings"
+        personal_data: false
+        required: conditional
+        note: "Only for a sales tax correction (Finance & Investor Relations 13)."
     outputs:
       - fact: "The configuration in effect"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
@@ -99,8 +102,8 @@ operations:
       - fact: "That the change is in effect, or was declined"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 4, 6]
+    preconditions: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 4, 6, 8, 9]
     errors:
       - "mgmt.not-found.billing-service-change-not-found"
       - "mgmt.provider-unavailable.billing-service-change-not-confirmed"
@@ -117,7 +120,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared change takes effect in the billing service."
     open: true
-    open_note: "Who may approve, and what follows for existing subscribers or a change found wrong, are open (contract open questions 3 and 4). Nothing carries the outcome back to whoever stated the need (open question 6)."
+    open_note: "Who may approve, and what follows for existing subscribers or a change found wrong, are open (contract open questions 3 and 4). Nothing carries the outcome back to whoever stated the need (open question 6). Settled: a new plan goes live only with its sales tax treatment set, a sales tax correction waits for Tax & statutory filings' decision (Finance & Investor Relations 13), and billing of a wound-down product ends after refunds (Finance & Investor Relations 7); preconditions 4 to 6 apply only to those changes."
 
   - id: "mgmt:operation/billing-service-configuration/decline-configuration-change"
     purpose: "Decline a prepared change, so that it does not stand and the configuration is unchanged."

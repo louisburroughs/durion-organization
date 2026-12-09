@@ -96,7 +96,8 @@ operations:
       Nothing is published until the revision is approved.
     when_not_to_use: >-
       Do not use it to change the pay of a person or to add earnings above base pay; those come
-      from profit sharing. It does not decide the yearly adjustment, which comes from Talent retention.
+      from profit sharing. A yearly adjustment is not proposed for publication until it is costed and
+      agreed by Management Team consensus (steward survey Human Resources 11).
     inputs:
       - fact: "A reason to set or revise roles or rates"
         from: "mgmt:subdomain/talent-acquisition"
@@ -104,10 +105,20 @@ operations:
         required: conditional
         note: "When roles or rates are set or revised."
       - fact: "The yearly inflation adjustment"
-        from: "mgmt:subdomain/talent-retention"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "Yearly."
+        note: "Yearly: the costed adjustment as agreed by Management Team consensus (steward survey Human Resources 11)."
+      - fact: "The role competencies"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: "Published with each role (steward survey Human Resources 12)."
+      - fact: "A team's request for a role that is not published"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "When a team requests a role; the Management Team decides (steward survey Human Resources 12)."
       - fact: "The pay benchmark"
         from: "mgmt:subdomain/talent-acquisition"
         personal_data: false
@@ -118,7 +129,7 @@ operations:
         to: "mgmt:role/people-and-pay-framework-steward"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6, 7, 8]
     errors: []
     permission: "mgmt:permission/role-and-pay-frameworks/propose-framework-revision"
     callers:
@@ -156,7 +167,7 @@ operations:
         to: "bss:subdomain/people-practice-training-materials"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6, 7, 9]
     errors: []
     permission: "mgmt:permission/role-and-pay-frameworks/approve-framework-revision"
     callers:
@@ -192,4 +203,5 @@ open_questions:
   - "No agreed message tells People Enablement that a framework has changed (mgmt.undecided.framework-change-notice, raised by the cross-domain contract); the first event above carries the frameworks as published, not a change notice."
   - "Neither context map's row to the Product Teams names the roles and pay (contract open question 3); the second event rests on the cross-domain contract's Exposed table and its open question 2."
   - "The yearly adjustment and the reason to revise come from inside Human Resources (one domain, shared model); no event is defined for them."
-  - "Whether a team may request a role that is not published is not decided, so no request operation is designed."
+  - "A team may request a role that is not published and the Management Team decides (steward survey Human Resources 12). The request enters propose-framework-revision as an input; no request operation is designed for the team's side, and only the Product Team's Membership & hiring is named as a source."
+  - "Announcements follow publication and name nobody (steward survey Human Resources 12); no event to Internal corporate announcements is defined and no context-map row names it."

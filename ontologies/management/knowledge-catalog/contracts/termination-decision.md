@@ -15,11 +15,12 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1)
 ---
 
 # Termination decision: capability contract
 
-Promises every employee and every team that employment is ended by the corporation only on a recorded decision of the Management Team, made by people, and promises termination execution that nothing reaches it as a termination without that decision. It states no law and names no decider: neither is recorded.
+Promises every employee and every team that employment is ended by the corporation only on a recorded decision of the Management Team, made by the CEO and the CTO together by consensus (the board for a C-level executive), and promises termination execution that nothing reaches it as a termination without that decision. It states no law: none is recorded.
 
 ## Inputs
 
@@ -52,16 +53,16 @@ Promises every employee and every team that employment is ended by the corporati
 4. Nothing is passed to termination execution except a recorded decision to terminate (same scenario; "Employment is ended only by a decision of the Management Team").
 5. A case that rests on the member's TMLU is decided on the original that Governance holds, not on a copy held elsewhere ("A case that rests on the member's TMLU draws on the original that Governance holds").
 6. The case and the decision are held in Employment & separation and stay inside Human Resources (entry, Rules it depends on; no scenario).
+7. A termination of an employee below C-level is decided by the CEO and the CTO together, by consensus; if they cannot agree they seek advice, neither decides alone, and nothing is recorded until they agree. A C-level executive's termination goes to the board (steward survey Human Resources 1; "The CEO and the CTO decide a termination together by consensus", "Without agreement between the CEO and the CTO no termination is decided", "A C-level executive's termination goes to the board").
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| A team, or anyone acting outside the Management Team's decision, asks for a person's employment to be ended or records it as ended | `mgmt.not-permitted.termination-reserved-to-management-team` | No decision is recorded and the person remains an employee (guarantees 1 and 2) | Puts a termination case for decision |
+| A team, or anyone acting outside the Management Team's decision, asks for a person's employment to be ended or records it as ended; or a decision is recorded without the agreement of both the CEO and the CTO (the board for a C-level executive) | `mgmt.not-permitted.termination-reserved-to-management-team` | No decision is recorded and the person remains an employee (guarantees 1, 2 and 7) | Puts a termination case for decision to both, and seeks advice if they cannot agree |
 | A decision is asked for and no termination case has been prepared | `mgmt.not-ready.termination-case-not-prepared` | No decision is recorded | Has the case prepared in Employment & separation |
 | In a collective separation, the notices and consultation that apply are not done | `mgmt.not-ready.notices-and-consultation-not-done` (existing) | No decision is recorded for a person passed on by the measure | Completes the notices and consultation |
 | The case rests on the member's TMLU and the original has not been obtained from Governance | `mgmt.not-ready.original-tmlu-not-obtained` | No decision is recorded on a copy (guarantee 5) | Asks Governance for the original TMLU |
-| A decision is to be made and nobody is named to make it | `mgmt.undecided.termination-decider-not-named` | Nothing is recorded as a decision of the Management Team | Stops and raises the open question (entry, open question 1) |
 | The grounds for a termination, or the steps that must come first, are asked | `mgmt.undecided.termination-grounds-and-process` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | A recorded decision is asked for and none exists for the person | `mgmt.not-found.termination-decision-not-made` | Nothing is returned as a decision | Checks whether a case has been put for decision |
 
@@ -91,7 +92,7 @@ The edge from termination execution to this capability is in that contract.
 ## Open questions
 
 1. No law is stated. The grounds and process for ending a person's employment in the US (federal and each state where a person works) and in Canada (federal and provincial) have no source in the RAG.
-2. Who decides (entry, open question 1): guarantee 1 says only that the decision is the Management Team's and is made by people.
+2. Who decides: closed by steward survey Human Resources 1 (guarantee 7). Who advises when the CEO and the CTO cannot agree is not recorded.
 3. Whether a decision in a collective separation is made person by person (entry, open question 2): guarantee 3 says only that the measure implies none.
 4. Precondition 2 rests on the collective-measures contract, whose order rests on a candidate journey.
 5. How the original TMLU fits "personal data stays inside this domain", since Governance is in another domain (entry, Rules it depends on).

@@ -4,11 +4,13 @@
 # capability: pt:capability/customer-terms-negotiation
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; Pricing & subscriptions;
 #          Decisions from review, customer credit and non-payment), ontologies/product-team/domain-models/context-map.md
-#          (plans & prices), bss:catalog/contract/contract-negotiation-support (guarantees 3 and 5)
+#          (plans & prices), bss:catalog/contract/contract-negotiation-support (guarantees 3 and 5),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
-# Not covered, because undecided: a discount or non-standard term against the team pricing limit; terms
-# agreed before a trade-screening result; a negotiation that ends without agreement or by withdrawal;
-# the order of negotiation and drafting. See Open questions in capabilities/customer-terms-negotiation.md.
+# Not covered, because undecided: whether a discount or non-standard term counts against the team pricing limit; a
+# negotiation that ends without agreement or by withdrawal; the order of negotiation and drafting.
+# See Open questions in capabilities/customer-terms-negotiation.md.
 Feature: Customer terms negotiation
 
   Scenario: Commercial terms are agreed on the plans and prices the team has set
@@ -36,3 +38,34 @@ Feature: Customer terms negotiation
     When the terms are negotiated
     Then payment is by card on file or prepayment
     And no customer credit is agreed
+
+  Scenario: Negotiation goes on while a trade-screening match is pending
+    Given a prospect has been referred for trade screening
+    And a match is pending with Compliance
+    When the Account executive and the prospect negotiate terms
+    Then the negotiation may go on
+    And the agreed terms do not go to signature until the result is clear
+
+  Scenario: A blocked screening result ends the negotiation
+    Given Compliance has returned a blocked result for a prospect
+    When terms are to be agreed with the prospect
+    Then no terms are recorded as agreed
+    And the opportunity is closed
+
+  Scenario: A negotiated expansion is one request with any renewal
+    Given a customer asks for an expansion that needs negotiated terms, at the same time as a renewal
+    When the terms are negotiated
+    Then the expansion and the renewal are negotiated as one request
+    And the terms are recorded as agreed only once the setup is agreed with them
+
+  Scenario: A discount inside the agreed range is granted by the Account executive
+    Given the team has agreed by consensus a plan's prices and the discount range that may be granted on it
+    When a customer asks for a discount inside that range
+    Then the Account executive may grant it for the team
+    And no further consensus is needed
+
+  Scenario: A discount outside the agreed range needs the team's consensus
+    Given the team has agreed a discount range for a plan
+    When a customer asks for a discount outside that range, or another term outside the set plans and prices
+    Then the term is recorded as agreed only once the team's consensus on it is recorded
+    And a price beyond the Management Team's pricing limit goes to Governance as a request through Price setting

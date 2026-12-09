@@ -11,6 +11,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/funding-envelope-accounting
   - mgmt:catalog/capability/capital-allocation
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
 ---
 
 # Finance system configuration
@@ -52,13 +53,15 @@ Settled by a recorded decision or an existing rule:
 - A prepared change would set or alter a funding envelope: it is not made. An envelope comes only from the decided capital allocation (Management glossary, "Funding envelope" and "Capital allocation"; capital allocation contract, guarantee 5).
 - What is asked for is a change to the billing service: it is not made here; the billing service is separate (decision above).
 
+- A change is put forward before the capital allocation is approved, or where the accounts and forms already held fit the approved envelopes: no change is made (Finance & Investor Relations 3, 7 December 2026).
+- A change has not been tested: it does not take effect. Every change can be reversed (Finance & Investor Relations 3).
+- The role holder who configures is to post entries: they do not; whoever configures does not post entries (Finance & Investor Relations 3).
+
 Not settled; each is an open question:
 
-- A change has to be tested before it is in use. No capability covers testing a finance system change (gap in `mgmt:journey/finance-system-change`, stage 4).
-- The same role holder who may change configuration also posts entries. Segregating the two is named in the same gap and nowhere decided.
+- How a test is run and recorded; no capability names testing a finance system change (gap in `mgmt:journey/finance-system-change`, stage 4).
 - What has to be configured for an envelope depends on what a funding envelope contains, which is not defined (Management glossary, "Funding envelope").
 - A change needs platform work first and that work is not done.
-- Whether the finance system needs any change at all for a planning round's envelopes when the products and teams already have their accounts.
 
 ## Rules it depends on
 
@@ -91,11 +94,11 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Whether a change must be tested before it is in use, and where that sits.** The graph's mode reason says AI can "prepare and test" changes; the journey map says no capability covers testing a finance system change (`mgmt:journey/finance-system-change`, stage 4 gap). No scenario covers testing.
-2. **Segregation of who may change configuration from who posts entries** (same gap). It bears on who may approve a change here; the graph names only the accountable role, which is also accountable for the books.
+1. **Testing: settled.** Every change is tested before use and can be reversed (Finance & Investor Relations 3). How a test is run and recorded, and whether testing gets a capability of its own, are not recorded (`mgmt:journey/finance-system-change`, stage 4 gap).
+2. **Segregation: settled.** Whoever configures does not post entries (Finance & Investor Relations 3). The graph names the Financial controller as accountable both here and for the books; which role posts and which configures is a role question (Management domain map, open questions).
 3. What is configured for a funding envelope: it follows what an envelope contains (amount, period, conditions), which is not defined.
-4. Whether this capability is needed in every planning round, or only when a product and team has no accounts yet or the envelope's form changes. The journey map uses it at stage 6 without saying.
+4. **When a change is needed: settled.** Only after the allocation is approved and an envelope needs new accounts or forms (Finance & Investor Relations 3). The graph's `precedes` from Capital allocation becomes `requires`.
 5. How a need for platform work reaches Workplace technology & support, and what a change does while it waits. The context-map row carries platform administration to Accounting & financial reporting; its cross-domain contract is not written (it belongs to Workplace technology & support, the side that owns what is exposed).
-6. "Notice to teams" in stage 6: no capability in the stage gives the notice, and no context-map row carries a funding envelope from Finance & Investor Relations to a team (capital allocation entry, open question 3; funding envelope accounting entry, open question 3). It is not done by this capability.
+6. "Notice to teams" in stage 6: it is not done by this capability. The funding envelope reaches teams through Product portfolio management (Finance & Investor Relations 1), so the stage's "notice to teams" belongs there.
 7. Whether the same contract holds for the capability's other uses, some of which touch personal data: not written here.
 8. Outside evidence is missing (US first, federal law and the states involved, which are not listed; then Canada): what financial-reporting, record-keeping or internal-control rules require of changes to an accounting system and of keeping its data (Delaware for the entity). Nothing in the RAG covers it, and nothing here states it.

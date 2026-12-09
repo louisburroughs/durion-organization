@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/outbound-disclosure-compliance-check]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Governance)
   - ontologies/management/domain-models/context-map.md (section 2, Risk & Compliance to all domains; Finance & Investor Relations to investors and regulators; section 3, External parties)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 3; mgmt:journey/outbound-disclosure-check)
@@ -49,6 +51,7 @@ Settled by the sources:
 - Material that does not meet an obligation is not cleared: it is returned for change, or stopped (`mgmt:journey/outbound-disclosure-check`, outcome and stage 4).
 - A result is Compliance's half of the gate only. Material has passed the gate only when both halves are passed ([policy](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2).
 - A result the AI has prepared is not a result until a role holder has approved it (graph, mode; candidate).
+- Every outward raise document passes the check: offering filings (New investor relations) and periodic disclosures (Existing investor relations) are submitted only after outside counsel prepares them and the check clears them (steward survey Finance & Investor Relations 14).
 
 Not settled; each is an open question:
 
@@ -82,7 +85,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. How Compliance's and Governance's halves combine into one decision, and which of them tells the one who brought the material (journey gap, `mgmt:journey/outbound-disclosure-check`, stage 4). For the steward: it changes the specification's outcome. Needs agreement from `mgmt-strategy-governance`.
-2. Which material must pass the gate (journey gap, stage 1). In the capital raise: whether a spoken pitch, the answers given in due diligence, the term sheet and the offering filing each come to the gate, or only the written pitch materials.
+2. Which material must pass the gate (journey gap, stage 1). In the capital raise: whether a spoken pitch, the answers given in due diligence, the term sheet and the offering filing each come to the gate, or only the written pitch materials. *Decided for a sale (steward survey Risk & Compliance 12, 7 December 2026):* the check is a step of stage 7 of a product's sale or spin-off, and the step that relies on it waits for it.
 3. What the check does when no obligation is published for the subject and place: the register holds nothing on securities and offering rules yet, and the US states (and Canadian provinces) where prospective investors are located are not listed.
 4. What tells "changed" from "stopped", and whether stopped material may be brought again.
 5. Whether a clearance holds when the material is changed afterwards, or for a later use of the same material with another audience.

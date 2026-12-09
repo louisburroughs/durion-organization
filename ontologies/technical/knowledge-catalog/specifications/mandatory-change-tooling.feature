@@ -9,23 +9,45 @@
 #          every team must make by a fixed date"),
 #          ontologies/technical/domain-models/journey-map.md (Supplying tooling for a mandatory cross-team change;
 #          Reselecting the vendor for a shared component, stage 5),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and its reason)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and its reason),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
-# Not covered, because undecided: what counts as evidence that a team is done and how it reaches Shared
-# services management; whether a team must use the tooling; which role approves it; how the declared change
-# and the method reach this subdomain; whether every team or every Product Team receives it; what help a stuck
-# team receives; what follows when the tooling cannot be ready by the fixed date.
+# Not covered, because undecided: how the declared change and the method reach this subdomain; whether every
+# team or every Product Team receives it; what help a stuck team receives.
+# Open register tech-078 (9 December 2026): Shared services management is told when the tooling cannot be ready
+# by the fixed date, on the same row as for a late method.
 # See Open questions in capabilities/mandatory-change-tooling.md.
 Feature: Mandatory change tooling
 
+  Scenario: Shared services management is told when the tooling will be late
+    Given Shared services management has declared a mandatory cross-team change with its fixed date
+    When the tooling for the change cannot be ready by the fixed date
+    Then Shared services management is told on the same row as for a late method
+    And nothing unapproved is made available to save time
+    And the tooling still binds no team unless it is approved as a standard
+
   Scenario: Tooling is supplied for a declared mandatory change
     Given Shared services management has declared a mandatory cross-team change with its fixed date
-    And the Pipeline tooling engineer has approved the tooling for that change
+    And a Pipeline tooling engineer other than its builder has approved the tooling for that change
     When the tooling is made available
     Then every affected Product Team can take the tooling into the pipeline it runs itself
     And Shared services management receives the tooling for the change
     And the tooling is for that declared change only
+
+  Scenario: A team may make and show the change without the tooling
+    Given the tooling for a declared mandatory cross-team change has been made available
+    When a Product Team makes the change in its own product another way
+    Then the team is not required to use the tooling
+    And the team declares the change done to Shared services management with its own proof
+
+  Scenario: The tooling's check result is accepted evidence
+    Given a Product Team has made a declared mandatory change with the tooling in its own pipeline
+    When the tooling's check on the team's product passes
+    Then the check result is accepted evidence that the change is made
+    And the team passes the result to Shared services management
+    And the Technical Team reports nothing about the team itself
 
   Scenario: Tooling drafted with AI help reaches no team until it is approved
     Given tooling for a declared mandatory cross-team change has been drafted with AI help

@@ -32,8 +32,9 @@ operations:
       goes out only once the Agent tooling engineer has approved it.
     when_not_to_use: >-
       It grants nothing: access is granted in Identity & access management. It opens no provider
-      account and makes no contract. Do not use it for access to production or to a product's
-      environment.
+      account and makes no contract: the Management Team's Procurement holds the shared contract and
+      the Technical Team's sandboxes use the Technical Team's own account under it. Do not use it for
+      access to production or to a product's environment.
     inputs:
       - fact: "The selected provider and model"
         from: "tech:subdomain/automation-agent-tooling"
@@ -44,10 +45,9 @@ operations:
         to: "bss:subdomain/identity-access-management"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2]
+    guarantees: [2, 6]
     errors:
       - "tech.not-ready.provider-and-model-not-selected"
-      - "tech.undecided.model-provider-account-holder-not-decided"
       - "tech.declined.outside-model-integration"
     permission: "tech:permission/model-integration/request-provider-sandbox-access"
     callers:
@@ -60,8 +60,8 @@ operations:
       approver_role: "tech:role/agent-tooling-engineer"
       moment: before_effect
       what_is_approved: "That the request asks only for sandbox access to the selected provider, before it is sent."
-    open: true
-    open_note: "Contract open question 2: who holds the provider account and its contract. No cross-domain contract exists yet for the access requests row."
+    open: false
+    open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 7: Procurement holds the shared contract; the Technical Team has its own account under it. Not yet recorded: how that account is requested from Procurement (contract open question 2); no cross-domain contract exists yet for the access requests row."
 
   - id: "tech:operation/model-integration/propose-model-integration"
     purpose: "Draft an integration with a selected AI model provider's model, and its anti-corruption layer, in a tools-development sandbox."
@@ -127,12 +127,13 @@ operations:
     open_note: "Contract open questions 1, 4 and 7: data classes, an unreachable provider, and a Product Team's need."
 
   - id: "tech:operation/model-integration/approve-model-integration"
-    purpose: "Approve a drafted integration, so that it is available for release and registration."
+    purpose: "Approve a drafted integration's build and release, so that it is released and entered in the one register."
     kind: command
     when_to_use: >-
       Use it when a person holding the Agent tooling engineer role has read the draft and agrees that it
       reaches the provider only through the anti-corruption layer and was built in a tools-development
-      sandbox.
+      sandbox. The approval covers the build and the release; only an integration the Technical Team
+      agrees is a shared component products embed goes on through Component maintenance and release.
     when_not_to_use: >-
       Never called by an AI agent. It releases nothing into a product, requires no team to adopt, and
       approves no data class as allowed to be sent.
@@ -149,8 +150,11 @@ operations:
       - fact: "The model integration"
         to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
+      - fact: "The model integration"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [4]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7, 8]
     errors:
       - "tech.not-found.model-integration-draft-not-found"
       - "tech.undecided.model-integration-release-approval-split"
@@ -164,9 +168,45 @@ operations:
       required: true
       approver_role: "tech:role/agent-tooling-engineer"
       moment: before_effect
-      what_is_approved: "That the drafted integration is available for release and registration."
+      what_is_approved: "That the drafted integration is built and released, and entered in the one register."
     open: true
-    open_note: "Contract open questions 5 and 6: whether Component maintenance and release approves again, and the hand-over to Reusable frameworks & components has no context-map row."
+    open_note: "Contract open questions 5 and 6: which integrations the team agrees are shared components products embed, and the hand-over to Reusable frameworks & components has no context-map row. Settled: this capability approves build and release (AI & Agent Engineering 8); released versions go in the one register (AI & Agent Engineering 1)."
+
+  - id: "tech:operation/model-integration/withdraw-model-integration-approval"
+    purpose: "Withdraw the approval of an integration whose later validation or packaging failed, so that it is not available as released."
+    kind: command
+    when_to_use: >-
+      Use it when a validation or packaging of an approved integration has failed. An AI agent may
+      propose the withdrawal; a person holding the Agent tooling engineer role approves it.
+    when_not_to_use: >-
+      It changes nothing in any product and requires no team to stop using a version it already runs.
+    inputs:
+      - fact: "The model integration"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no integration stands"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [7]
+    errors:
+      - "tech.not-found.model-integration-draft-not-found"
+      - "tech.withdrawn.agent-tooling-approval-withdrawn"
+    permission: "tech:permission/model-integration/withdraw-model-integration-approval"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the approval is withdrawn and the integration is not available as released."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/model-integration/decline-model-integration"
     purpose: "Decline a drafted integration, so that it does not stand."

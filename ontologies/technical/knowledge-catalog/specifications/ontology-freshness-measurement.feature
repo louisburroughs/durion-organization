@@ -9,10 +9,10 @@
 #          graph mode and mode reason (candidate)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: the freshness criteria; what follows when an accepted entry is past its
-# review date at release; how often entries and sources are reviewed; what the report says when a source's
-# date cannot be read; whether a Product Team's results are shared back; whether the tool catalog against the
-# deployed API version is measured here. See Open questions in capabilities/ontology-freshness-measurement.md.
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 4 and 9)
+# Not covered, because undecided: the freshness criteria; how often entries and sources are reviewed; what
+# the report says when a source's date cannot be read; whether the tool catalog against the deployed API
+# version is measured here. See Open questions in capabilities/ontology-freshness-measurement.md.
 Feature: Ontology freshness measurement
 
   Scenario: Stale entries are found by comparing entries with their sources
@@ -47,3 +47,17 @@ Feature: Ontology freshness measurement
     When it is offered to Product Teams
     Then each Product Team may run it on its own ontology by its own choice
     And the offer is not an approval gate on any team
+
+  Scenario: A stale entry at release is a finding the team weighs
+    Given a Product Team prepares a release
+    And the freshness report lists an accepted entry as past its review date
+    When the team decides on its release
+    Then the stale entry is a finding the team weighs
+    And whether it blocks the team's pipeline is set by the team
+    And it is a non-conformance only where an approved standard requires the check
+
+  Scenario: Results reach the Technical Team only when the team shares them
+    Given a Product Team has a freshness report on its own ontology
+    When the team has not chosen to share it
+    Then nothing of the report reaches the Technical Team
+    And the team may share it on "ontology validation tooling" when it chooses

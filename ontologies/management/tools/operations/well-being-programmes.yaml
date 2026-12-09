@@ -8,7 +8,7 @@ capability: "mgmt:capability/well-being-programmes"
 contract: "mgmt:catalog/contract/well-being-programmes"
 
 mode: "ai-assisted"
-provider: "in-house"
+provider: "third-party"
 
 realization: manual
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a hiring and employment application."
@@ -115,7 +115,7 @@ operations:
         to: "mgmt:subdomain/organizational-well-being"
         personal_data: true
     preconditions: [2]
-    guarantees: [3, 4, 5, 7]
+    guarantees: [3, 4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.people-affected-not-recorded"
       - "mgmt.undecided.well-being-support-recipients-and-content"
@@ -127,7 +127,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who may receive support (people whose employment has ended, colleagues who stay, a family), what it holds and when it starts are open (contract open questions 2 and 3). Support in a long absence or after a death is not designed here."
+    open_note: "Support starts at the announcement and covers those who leave and those who stay (steward survey Human Resources 4); it is delivered by providers chosen here and contracted in advance by Procurement (steward survey Human Resources 18). How long it lasts after employment ends, support for a family, and what it holds are open (contract open question 2). Support in a long absence or after a death is not designed here."
 
   - id: "mgmt:operation/well-being-programmes/read-take-up-in-aggregate"
     purpose: "Read the take-up and effect of a programme or of support, in aggregate."
@@ -164,7 +164,7 @@ operations:
 
 open_questions:
   - "No event is defined: the hand-over of the people affected from Employment & separation stays inside Human Resources (one domain, shared model), and no cross-domain contract exists for anything that leaves the domain."
-  - "No operation hands anything to a wellness provider: the capability's provider is in-house, how a provider is engaged has no context-map row, and what may be given to one is open."
+  - "No operation hands anything to a wellness provider: outside providers deliver support, chosen here and contracted in advance by Procurement (steward survey Human Resources 18), but no context-map row links Organizational well-being and Procurement, and what may be given to a provider is open. Closed (mgmt-070): the provider is third-party; outside providers deliver well-being support, Organizational well-being chooses them and Procurement holds the contract."
   - "No operation announces a programme: the announcement sits in Brand & corporate communications and no context-map row carries the request."
   - "Support in a long absence, after an employee's death and as a retention action uses the same capability in other journeys and is not designed here."
   - "The law on an employer's well-being programmes and on the confidentiality of their use has no source in the RAG; no operation carries a time limit or a retention period."

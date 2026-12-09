@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-obligation-advice
 graph_nodes: [bss:capability/contract-obligation-advice]
-sources: [bss:catalog/capability/contract-obligation-advice, bss:catalog/specification/contract-obligation-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/contract-obligation-advice, bss:catalog/specification/contract-obligation-advice, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)"]
 ---
 
 # Contract obligation advice: capability contract
@@ -18,9 +18,10 @@ Promises a team that asks what a signed customer or vendor contract requires wri
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's question | What the team asks about a signed contract (for example notice, service level, credit, refund or liability terms), and why | The team that asks. For a service credit or refund: Customer success & accounts (Product Team; context-map row). Open elsewhere: no row (open question 1) | Open: yes where the question names a customer who is a person or a contact (entry, open question 4) | always |
+| The team's question | What the team, or Contract support for its own preparation (Legal 6), asks about a signed contract (for example notice, service level, credit, refund, liability or customer renewal terms, Legal 8), and why | The team that asks. For a service credit or refund: Customer success & accounts (Product Team; context-map row). Open elsewhere: no row (open question 1) | Open: yes where the question names a customer who is a person or a contact (entry, open question 4) | always |
 | The signed contract and its history | The signed customer or vendor contract the question is about | Sales & customer contracts or Purchasing & outside services (Product Team; graph). Open: no context-map row carries it (open question 1) | Open, as above | always |
 | The affected contracts | Which signed customer and vendor contracts a portfolio decision affects | The Product Team subdomains that hold them (`bss:journey/contract-ending-on-product-retirement-or-sale`, stage 2). Open: no row | Open, as above | when the question arises from a product's retirement, sale or spin-off |
+| The incident summary | A summary of a security incident's outcome and the notification decision, without the incident record itself | Security operations & incident response and Privacy & data protection (Business Support; Procurement Advisory 10) | no | at stage 3 of `bss:journey/vendor-failure-advice`, where the vendor's failure involved a security incident |
 | The outside service's reading | What the contract obliges Durion and the other party to do, in the service's own terms | External party: the third-party expert service | Open, as above | always |
 
 ## Outputs
@@ -45,6 +46,10 @@ Promises a team that asks what a signed customer or vendor contract requires wri
 3. The advice decides nothing: a service credit or refund is neither granted nor refused by it; the decision is the Product Team's, in Customer success & accounts, within the team pricing limit; the financial effect is advised in Pricing, budgeting & expense advisory (scenario "The advice informs a decision on a service credit or refund and does not make it").
 4. Advising prepares and ends nothing: no notice, termination or assignment is prepared by it, no contract ends or passes to anyone else, and nothing is signed (scenario "Advising on a contract's notice and termination terms prepares and ends nothing").
 5. It promises nothing about a contract that was not provided, and nothing about what a court or the other party would accept (entry, Evidence; no scenario).
+6. Advice is given only on request and feeds the capability that asked; it is never a fixed step or a precondition, and what a contract obliges binds whether or not advice was asked (Legal 6; scenario "Advice is given only on request and is never a fixed step").
+7. A question that becomes a dispute passes whole to the Management Team's Disputes & claims; no further advice on it is given here, and Contract support's further work is dispute case support (Legal 7; scenario "A question that becomes a dispute passes whole to Disputes & claims").
+8. A team considering a customer contract's renewal can have advice on what the contract obliges on renewal; vendor renewals are advised in Vendor management advice (Legal 8; scenario "A team receives advice on a customer contract's renewal").
+9. At stage 3 of vendor failure advice, where the failure involved a security incident, the advice takes the summary of the incident's outcome and the notification decision into account; the incident record itself is never taken in (Procurement Advisory 10; no scenario of its own).
 
 ## Error behaviour
 
@@ -61,7 +66,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No advice is given, and none is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 5) |
 | The question, the contract or the advice is to cross to or from a subdomain no context-map row links to Contract support for that purpose | `bss.undecided.contract-support-handover-message` | Open | Stops and raises the open question (open question 1) |
 | The question or the contract would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 4) |
-| The question has turned into a dispute | `bss.undecided.obligation-question-turned-dispute` (*new*) | Nothing is assumed about who carries the matter on | Stops and raises the open question (entry, open question 10) |
+| The question has turned into a dispute | `bss.declined.obligation-question-turned-dispute` (replaces `bss.undecided.obligation-question-turned-dispute`) | No further advice is given here (guarantee 7) | Takes the matter to the Management Team's Disputes & claims |
 
 ## Rules enforced
 
@@ -99,5 +104,5 @@ No edge is reported to `bss:capability/contract-ending-and-transfer-support`: th
 3. Personal data in a signed contract and what may go to the outside service (entry, open question 4).
 4. What happens when the service cannot deliver or the result is not accepted, and whether any time limit applies.
 5. What the Contract counsel's approval covers; guarantee 2 says only that it comes first.
-6. What follows when a question turns into a dispute (entry, open question 10).
+6. *Closed by Legal 7:* the matter passes whole to Disputes & claims (guarantee 7). No context-map row yet carries the hand-over from Contract support to Disputes & claims for this case (survey knock-on notes).
 7. Whether the advice is kept, where and for how long.

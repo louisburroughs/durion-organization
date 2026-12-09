@@ -6,11 +6,12 @@
 #          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review:
 #          time worked and leave; a team member's long absence),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/voluntary-separation stage 4;
-#          mgmt:journey/leave-request; mgmt:journey/long-absence)
+#          mgmt:journey/leave-request; mgmt:journey/long-absence),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/invariant/only-management-ends-employment
 # Not covered, because undecided: whether unused leave is paid, carried or lost when employment ends;
 # a request outside the entitlement; whether anyone agrees the timing of leave; what a member's team is
-# told of an absence; what makes an absence long; a person who does not return; which leave Durion offers.
+# told of ordinary leave; what makes an absence long; what follows a non-return; which leave Durion offers.
 # See Open questions in capabilities/leave-administration.md.
 Feature: Leave administration
 
@@ -44,3 +45,31 @@ Feature: Leave administration
     Then the leave is administered in Payroll & benefits
     And the absent member's responsibilities are reallocated and cover is planned in the member's own team
     And leave administration allocates no responsibility
+
+  Scenario: The team is told the fact of a long absence and of the return
+    Given an employee's long absence starts
+    When Payroll & benefits tells the member's team
+    Then the team is told that the member is away
+    And the team is not told the reason
+    And when the member returns the team is told that the member has returned
+
+  Scenario: A health or leave enquiry goes to a person first
+    Given an employee asks about their health or their leave
+    When the enquiry is received
+    Then a person answers it first
+
+  Scenario: Incident facts go to Compliance de-identified
+    Given an absence follows an incident at work
+    When the facts of the incident are passed to Compliance
+    Then they identify no person
+
+  Scenario: A non-return is recorded in Employment & separation
+    Given an employee does not return from a long absence
+    When the non-return is established
+    Then it is passed to Employment & separation to be recorded
+    And leave administration ends no employment
+
+  Scenario: An accommodation on return is passed to Organizational well-being
+    Given an employee returning from a long absence needs an accommodation
+    When the return is administered
+    Then the need is passed to Organizational well-being

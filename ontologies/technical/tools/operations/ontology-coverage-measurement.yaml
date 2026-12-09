@@ -33,7 +33,9 @@ operations:
       baseline or diagnosis a Product Team asked for. A coverage definition must exist.
     when_not_to_use: >-
       It changes no entry of the ontology and approves or requires nothing of a team. It never runs
-      in production. Do not use it to show an ontology preserved after a transfer: that measure is
+      in production. Do not use it to show an ontology preserved after a trial transfer: for a
+      product's transfer the measure is decided (its catalog and graph before the transfer, checked by
+      the Product Team; Experimentation & Innovation 9), but for a trial with no product catalog it is
       not defined.
     inputs:
       - fact: "The ontology to measure"
@@ -45,7 +47,7 @@ operations:
         from: "tech:subdomain/ontology-engineering-methods"
         personal_data: false
         required: always
-        note: "Open: what coverage means and what the definition holds (contract open question 1)."
+        note: "Coverage states domain coverage and guide 6 completeness (Experimentation & Innovation 9); what the definition holds for each is open (contract open question 1)."
       - fact: "The sources the AI compares against, and the limits of the comparison"
         from: "open"
         personal_data: false
@@ -60,7 +62,7 @@ operations:
         to: "tech:role/ontology-quality-toolsmith"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7]
     errors:
       - "tech.not-found.ontology-to-measure-not-found"
       - "tech.not-ready.coverage-definition-not-available"
@@ -83,7 +85,7 @@ operations:
       moment: after_effect
       what_is_approved: "That an AI estimate of coverage is sound against the coverage definition; never a change to the ontology or a decision about a team's release."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: the meaning of coverage, preservation after a transfer, the limits of the comparison and the migration journey's routes."
+    open_note: "Contract open questions 1, 2, 3 and 5: the coverage definition, preservation after a trial transfer, the limits of the comparison and the migration journey's routes."
 
   - id: "tech:operation/ontology-coverage-measurement/read-coverage-measurement"
     purpose: "Read a recorded coverage measurement, with the definition it was made against and whether AI estimated it."
@@ -104,12 +106,12 @@ operations:
         to: "tech:role/ontology-quality-toolsmith"
         personal_data: false
     preconditions: [5]
-    guarantees: [1, 3]
+    guarantees: [1, 3, 6]
     errors:
       - "tech.not-found.coverage-measurement-not-found"
       - "tech.undecided.coverage-measurement-found-wrong-at-review"
       - "tech.undecided.coverage-measurement-route-not-agreed"
-      - "tech.undecided.coverage-results-sharing-not-defined"
+      - "tech.declined.outside-ontology-coverage-measurement"
     permission: "tech:permission/ontology-coverage-measurement/read-coverage-measurement"
     callers:
       roles:
@@ -118,7 +120,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4, 5 and 6: results shared back, the route to Technology portability & migration methods, and what follows an estimate found wrong."
+    open_note: "Contract open questions 5 and 6: the route to Technology portability & migration methods, and what follows an estimate found wrong. Results shared back are settled: only by the team's choice (Knowledge Engineering 9)."
 
   - id: "tech:operation/ontology-coverage-measurement/publish-coverage-tooling"
     purpose: "Offer a validated version of the coverage tooling for Product Teams to run on their own ontologies."
@@ -155,7 +157,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the version offered was the validated one; never whether a team adopts it."
     open: true
-    open_note: "Whether offering a tooling version should wait for a person is not recorded; the capability's candidate mode makes it unattended. Whether coverage tooling is listed in the one register of recommendations is open (entry, open question 7)."
+    open_note: "Whether offering a tooling version should wait for a person is not recorded; the capability's candidate mode makes it unattended. Coverage tooling is listed in the one register as a component (Knowledge Engineering 4)."
 
   - id: "tech:operation/ontology-coverage-measurement/list-offered-coverage-tooling"
     purpose: "List the coverage tooling versions offered to Product Teams, or that none is offered yet."

@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 ---
 
 # Renewal and licence tracking: capability contract
@@ -52,15 +55,18 @@ Promises whoever sets up company software for a new employee that the tracking t
 3. A reported need for a licence the corporation does not hold is shown to the Corporate buyer, so that the licence is bought through Procurement ("A need for a licence the corporation does not hold is shown for purchase").
 4. The tracking places no order ("The tracking places no order and decides no renewal").
 5. The tracking renews, renegotiates and ends nothing: the decision is made elsewhere (same scenario; *Renewing or ending a subscription or licence*, stage 3).
+6. A missing licence starts a corporate purchase, and the joiner's set-up waits for it (Shared Operations 13; "A missing licence holds the set-up until it is bought").
+7. A leaver's licence is not shown as released until the legal hold check has cleared (Shared Operations 14; "A leaver's licence is not released before the legal hold check clears"), and holds are checked again when the release takes effect; a hold found then stops it (conflict 25; "A licence release checks holds again when it takes effect").
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A licence is asked about, or a use or a need is reported, for software or a subscription the tracking does not hold | `mgmt.not-found.licence-not-tracked` | Nothing is changed | Checks what was asked; if the software is new to the corporation, states the need for a purchase in Procurement |
-| No licence that is not in use is held for the software | `mgmt.not-ready.no-licence-available` | No licence is shown as in use; once the need is reported it is shown for purchase (guarantee 3) | Reports the need; waits for Procurement. Open: whether the set-up waits |
+| No licence that is not in use is held for the software | `mgmt.not-ready.no-licence-available` | No licence is shown as in use; once the need is reported it is shown for purchase (guarantee 3) | Reports the need; a corporate purchase is started and the set-up waits for it (guarantee 6) |
 | A use of a licence is to be shown and no use has been reported | `mgmt.not-ready.licence-use-not-reported` | The licence stays shown as not in use | Has the use reported from Workplace technology & support |
 | The use reported and the asset register disagree, or it is needed whether the use is reported directly or read from the register, and no rule states it | `mgmt.undecided.licence-use-source-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
+| A leaver's licence is to be shown as released and the legal hold check has not cleared | `mgmt.not-ready.legal-hold-check-not-cleared` | The licence stays shown as in use (guarantee 7) | Waits for the legal hold check |
 | The tracking is asked to place an order or to renew, renegotiate or end a subscription, licence or contract | `mgmt.not-permitted.tracking-places-no-order` | Nothing is ordered, renewed or ended (guarantees 4 and 5) | Takes the need to Corporate purchasing, or the renewal to the decision where it sits |
 
 ## Rules enforced
@@ -87,6 +93,6 @@ Corporate purchasing (`mgmt:capability/corporate-purchasing`) is at stage 2 of t
 ## Open questions
 
 1. Whether a use of a licence is reported directly or read from the asset register, and whether the tracking names the person or only counts (entry, open questions 1 and 2).
-2. Whether the set-up of software waits for a licence (entry, open question 3).
-3. How a licence need becomes an order, and who states it to Corporate purchasing (entry, open question 4).
-4. Renewal notices, the renewal decision, the release of a leaver's licences and contracts that are not software are not in this draft (entry, open questions 5 and 6).
+2. Decided (Shared Operations 13): the set-up waits for a missing licence, and a corporate purchase is started.
+3. Who states the licence need to Corporate purchasing: Shared Operations 13 has joiner and leaver setup start the purchase; whether the tracking or the setup sends it is not recorded (entry, open question 4).
+4. Renewal notices, the renewal decision and contracts that are not software are not in this draft (entry, open questions 5 and 6). The release of a leaver's licences waits for the legal hold check (Shared Operations 14); how the clearance reaches the tracking is not recorded.

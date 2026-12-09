@@ -12,6 +12,7 @@ sources:
   - bss:catalog/contract/legal-hold-handling
   - mgmt:catalog/contract/regulatory-filings-and-inspections
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
 # Tax assessment handling
@@ -52,6 +53,7 @@ Settled by a decision or a map:
 - No legal hold is requested from Records management & retention directly: Tax & statutory filings goes through Compliance (Decisions from review, "Who may request a legal hold?").
 - No provision is recorded and no tax, interest or penalty is paid here: those are provision and liability accounting and payment run planning (journey, stages 4 and 5).
 - Payroll facts and records for an inquiry come from Payroll & benefits over its own row to Compliance (context map), not through this capability.
+- A routine question on a filed tax return stays in Tax & statutory filings and is not an assessment; an assessment, enquiry or audit runs the inquiry journey, of which `mgmt:journey/tax-assessment-or-audit` is a concrete case (Risk & Compliance 10).
 
 Not settled; each is an open question:
 
@@ -91,9 +93,9 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. What passes directly between a tax authority and Tax & statutory filings once an assessment, enquiry or audit is open. The external-party row (Tax authorities, "Filings, assessments", two-way) and the single-point-of-contact decision read differently; the decision is the later statement and is followed here.
-2. Where the line lies between a routine exchange with a tax authority (for example a question on a filed return) and an assessment, enquiry or audit that Compliance leads. The same line is open for regulators (`mgmt.undecided.routine-notice-or-inquiry`).
+2. **The line between routine and inquiry: settled** (Risk & Compliance 10). Routine questions on a filed tax return stay in Tax & statutory filings; an assessment, enquiry or audit runs the inquiry journey, of which the tax journey is a concrete case. Which statutory filing capability answers a routine question is not named.
 3. Whether a contested assessment becomes a matter for Disputes & claims (journey gap).
-4. Whether an outside tax adviser takes part in an assessment, and who instructs it. Not decided for filings either.
+4. Whether an outside tax adviser takes part in an assessment, and who instructs it. For filings, one outside tax firm prepares the returns (Finance & Investor Relations 11); for disputes and inquiries, Disputes & claims instructs outside counsel (Risk & Compliance 14). Neither names an adviser for an assessment.
 5. What the need for a legal hold must state (which records, held where), and whether it is stated once or again as the matter widens. Business Support's legal hold handling records that what a request must hold is not recorded.
 6. How the Payables specialist and the Billing operations specialist supply records they hold: inside the domain no message is needed, but nothing says who assembles and who confirms.
 7. Whether more than the Financial controller's approval is needed before facts and records go to Compliance.

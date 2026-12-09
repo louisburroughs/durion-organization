@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/risk-assessment-and-treatment]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; Enterprise risk and Compliance; All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
@@ -77,7 +79,7 @@ No catalog rule governs this capability yet. It rests on:
 
 ## Open questions
 
-1. What the "risk input" to delegated limits is (`mgmt:journey/delegated-limit-setting`, stage 2): which assessed risks, in what form, and whether limit drafting waits for it. No context-map row carries anything from Enterprise risk to Governance but "Risk appetite reporting". Needs agreement from `mgmt-strategy-governance`.
+1. What the "risk input" to delegated limits is (`mgmt:journey/delegated-limit-setting`, stage 2). *Decided in part 7 December 2026 (steward survey Risk & Compliance 6):* a candidate limit or a revenue concentration is entered in the register first and assessed before funding envelopes are set, so nothing is assessed outside the register. Still open: the form of the input, and whether a context-map row beyond "Risk appetite reporting" carries it to Governance. Needs agreement from `mgmt-strategy-governance`. Also decided (steward survey Risk & Compliance 3): this capability supplies the conditions of employment the risk position requires, which Insurance programme management passes to Talent acquisition.
 2. Who accepts a residual risk above the risk appetite for the corporation.
 3. What happens when the owning domain or team and Enterprise risk do not agree a treatment. For a Product Team, a treatment must not become an approval gate.
 4. How risks are scored and ranked (the scale and the method), and where the risk appetite comes from.

@@ -11,6 +11,7 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-124)
 ---
 
 # The team selects its own members
@@ -33,7 +34,7 @@ Selecting and hiring a Product Team's members is delegated to that team, within 
 - Business Support domain map, subdomain *Candidate screening support*: "Preliminary filtering of candidates at a team's request; the team makes the hiring decision"; scope decision on People enablement: "Hiring stays with Product Teams." (`ontologies/business-support/domain-models/domain-map.md`).
 - Operating model, Product Teams table: "Select and hire team members within corporate personnel and budget procedures."
 
-Point 3 is not stated in one sentence by any source. It follows from the domain map's "decides collectively by consensus" applied to a decision the map delegates to the team; the steward should confirm that a selection is a collective decision and not one made under delegated individual authority.
+Point 3 is not stated in one sentence by any source. It follows from the domain map's "decides collectively by consensus" applied to a decision the map delegates to the team. Confirmed by the open register (pt-124, 9 December 2026): selection is always collective and never delegated to one member; the need's approval sits with the membership role (a role, not one person), the role description is agreed inside the consensus to open the vacancy, and only preparing (screening, interviewing, drafting) may be delegated, the consensus then covering the result.
 
 ## Standing of this entry
 

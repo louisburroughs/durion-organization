@@ -6,13 +6,13 @@
 #          not execution" and "Demonstrate, don't police"; scope decisions "Security, identity & compliance" and
 #          "Production operations"),
 #          ontologies/technical/domain-models/journey-map.md (Correcting a faulty MCP generator, stages 1 and 4),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 2, 3 and 8)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Not covered, because undecided: when a wrong permission mapping is referred to Business Support; whether adopting
-# teams must regenerate; how a fault report arrives; the warning's route; whether generators are in the register;
-# whether the warning goes before or with the corrected release; what happens to the faulty version. See Open
-# questions in capabilities/generator-fault-notification.md.
+# Not covered, because undecided: the row the referral to Business Support takes; how a fault report arrives; the
+# warning's route; adopters the register does not show; what happens to the faulty version. See Open questions in
+# capabilities/generator-fault-notification.md.
 Feature: Generator fault notification
 
   Scenario: Nothing reaches a team until the MCP generator maintainer confirms the fault and approves the warning
@@ -35,12 +35,26 @@ Feature: Generator fault notification
     Then every one of those adopting teams receives the warning
     And the warning names teams, never a person
 
+  Scenario: The warning goes at once with the risk and a workaround, before the corrected version
+    Given the MCP generator maintainer has confirmed the fault and approved the warning
+    And no corrected generator version has been released yet
+    When the warning is sent
+    Then the adopting teams receive it at once, with the risk and a workaround
+    And the corrected version follows through MCP tool catalog generation
+
   Scenario: The fix is built in a sandbox and each team regenerates its own catalog
     Given the MCP generator maintainer has confirmed a generator fault
     When the fix is built and tested
     Then it is built and tested only in a tools-development sandbox
     And the Technical Team regenerates, changes or holds no product's MCP tool catalog
-    And the warning by itself requires nothing of the team
+    And each adopting team is advised, not required, to regenerate
+
+  Scenario: A mapping that grants more than permissions.yaml allows is referred to Business Support
+    Given the MCP generator maintainer has confirmed that a released generator produced a permission mapping granting more than the team's permissions.yaml allows
+    When the fault is handled
+    Then it is referred to Business Support's Data Management & Security
+    And whether it is a security incident is left to Business Support
+    And the warning to the adopting teams is not held back for the referral
 
   Scenario: A wrong catalog that comes from a team's own files is not a generator fault
     Given a Product Team's MCP tool catalog is wrong because of its own OpenAPI.yaml or permissions.yaml

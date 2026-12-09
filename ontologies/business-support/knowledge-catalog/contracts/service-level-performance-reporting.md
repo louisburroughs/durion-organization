@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 4)
 ---
 
 # Service level performance reporting: capability contract
@@ -33,7 +34,7 @@ Promises the Business Support Team a service level performance report for a serv
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The service level performance report | For a service, how it performed against its published service level | Service demand analyst (`bss:role/service-demand-analyst`), Service usage & demand reporting (journey stage 1); Service catalog & service levels, same domain (graph: the analyst's "Service level performance and demand evidence for the review of service levels"). Open: Shared services management in the Management Team (graph only) and Team Management, where no context-map row reaches (open question 1) | no |
+| The service level performance report | For a service, how it performed against its published service level | Service demand analyst (`bss:role/service-demand-analyst`), for stage 1 of the shortfall journey (decisions-steward-survey.md, Service Management 4: the report "feeds stage 1 of the shortfall journey"); Service catalog & service levels, where the capability sits beside Service level definition (same decision; graph: the analyst's "Service level performance and demand evidence for the review of service levels"). Open: Shared services management in the Management Team (graph only) and Team Management, where no context-map row reaches (open question 1) | no |
 
 ## Preconditions
 
@@ -89,7 +90,8 @@ No edge to Team capacity planning or Consensus decision-making (stage 3): their 
 - Specification: [`../specifications/service-level-performance-reporting.feature`](../specifications/service-level-performance-reporting.feature)
 - Rules: [`../policies/coaching-content-stays-behind-confidentiality-wall.md`](../policies/coaching-content-stays-behind-confidentiality-wall.md)
 - Decisions: Business Support domain map, Decisions from review, "How does Business Support run itself?" and "What is shared on escalation?". No decision names this capability.
-- Cross-domain contracts it relies on: none. The service level and the request records come from the other subdomain of the same domain, where the model is shared; no row carries a report out of the domain.
+- Decisions: decisions-steward-survey.md, Service Management 4 (the capability is wanted and sits in Service catalog & service levels, beside defining the service levels).
+- Cross-domain contracts it relies on: none. The service level comes from the same subdomain and the usage records from the other subdomain of the same domain, where the model is shared; no row carries a report out of the domain.
 
 ## Open questions
 
@@ -99,4 +101,4 @@ No edge to Team capacity planning or Consensus decision-making (stage 3): their 
 4. When a service level counts as slipping (entry, open question 5). No guarantee names a shortfall.
 5. The AI summary of misses and its review afterwards (entry, open question 9). No guarantee is written for it.
 6. Whether a request or response record holds personal data (entry, Personal data). If it does, the Inputs table changes and Data Management & Security must review it.
-7. The capability is a proposal (`basis: proposal`); guarantees 1, 2 and 6 rest on its description alone.
+7. The capability is a proposal (`basis: proposal`) that the steward survey has confirmed is wanted (Service Management 4); guarantees 1, 2 and 6 still rest on its description alone.

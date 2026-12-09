@@ -77,7 +77,12 @@ operations:
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
         required: conditional
-        note: "When the team has adopted one."
+        note: "When the team has adopted one; its version is recorded with the prepared data (steward survey, Go-to-Market 8)."
+      - fact: "A notice that a method is retired"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "Preparation in progress may finish, marked as done with a retired method."
       - fact: "The privacy requirements for customer data"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
@@ -88,8 +93,9 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 5]
     errors:
+      - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.analysis-question-not-framed"
       - "pt.undecided.customer-data-use-in-analysis"
       - "pt.undecided.billing-and-revenue-data-source-undefined"
@@ -101,7 +107,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What customer data may be prepared is open (contract open question 1)."
+    open_note: "Settled: prepared data records its method and version; a retired method is a notice (steward survey, Go-to-Market 8). Still open: what customer data may be prepared (contract open question 1)."
 
   - id: "pt:operation/analytics-data-preparation/check-prepared-data"
     purpose: "Tell whether data has been prepared for a question, and what it includes and leaves out."

@@ -6,7 +6,8 @@
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
 #          ontologies/business-support/knowledge-graph/graph.yaml (candidate capability and roles),
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
-#          mgmt:catalog/contract/capital-allocation (guarantee 5), mgmt:catalog/contract/funding-envelope-accounting (guarantee 5)
+#          mgmt:catalog/contract/capital-allocation (guarantee 5), mgmt:catalog/contract/funding-envelope-accounting (guarantee 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-053)
 # rules: bss:catalog/policy/alternatives-when-a-plan-does-not-fit, bss:catalog/policy/financial-advice-is-advisory,
 #        pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
@@ -38,6 +39,14 @@ Feature: Funding and phasing options
     When the Pricing and budget advisor sets out the alternatives
     Then the funding envelope stays as it was set
     And no alternative is presented as a funding decision of the Management Team
+
+  # Open register bss-053 (9 December 2026).
+  Scenario: Without product results or a forecast, partial advice still goes out
+    Given the team has shared no product results and no forecast with its request
+    When the Pricing and budget advisor sets out the alternatives
+    Then the team receives partial advice on the effect on its budget alone
+    And the advice names the missing inputs
+    And the choice among the alternatives stays with the team
 
   Scenario: The team is not charged for the alternatives
     When the team receives the alternatives

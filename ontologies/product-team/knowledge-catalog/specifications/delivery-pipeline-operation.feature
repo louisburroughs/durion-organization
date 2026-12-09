@@ -6,10 +6,10 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (candidate mode, secondary mode and reason),
 #          ontologies/technical/domain-models/journey-map.md (Supplying tooling for a mandatory cross-team change, stage 5),
 #          tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks (Permitted interactions),
-#          pt:catalog/contract/release-deployment (precondition 1)
+#          pt:catalog/contract/release-deployment (precondition 1),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3, 8)
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
-# Not covered, because undecided: whether the team must use the tooling supplied for a mandatory change;
-# what counts as evidence that the change is done; how the tooling reaches DevOps; how progress reaches
+# Not covered, because undecided: what counts as evidence that the change is done; how the tooling reaches DevOps; how progress reaches
 # Project management; who besides the Delivery engineer approves a pipeline change.
 # See Open questions in capabilities/delivery-pipeline-operation.md.
 Feature: Delivery pipeline operation
@@ -31,6 +31,26 @@ Feature: Delivery pipeline operation
     When the Delivery engineer has approved taking the tooling into the team's pipeline
     Then the team runs the tooling in its own pipeline
     And the Technical Team runs nothing for the team
+
+  # Product Team decisions-steward-survey.md, Product Development 8.
+  Scenario: A Technical Team check the team has adopted returns a change that fails it
+    Given the team has adopted a Technical Team check into its pipeline, from the row "pipeline tooling, CI checks"
+    When a change fails that check
+    Then the change is returned to Product engineering
+    And it goes no further toward release
+
+  # Product Team decisions-steward-survey.md, Product Development 8.
+  Scenario: Ontology check results are read by Catalog stewardship & change control
+    Given the team's pipeline runs an adopted ontology check
+    When the result is recorded
+    Then Catalog stewardship & change control can read it
+
+  # Product Team decisions-steward-survey.md, Product Development 3.
+  Scenario: Tooling offered for a mandatory change is the team's to adopt
+    Given the Technical Team offers tooling for a declared mandatory change
+    When the team plans how to make the change
+    Then the team decides whether to take the tooling into its pipeline
+    And the change is still made by the fixed date
 
   Scenario: A declared mandatory change is built and checked in the team's own pipeline
     Given a change has been declared mandatory and is part of the team's approved planned work

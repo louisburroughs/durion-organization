@@ -3357,6 +3357,7 @@ entries:
   operations:
   - mgmt:operation/technical-team-placement/propose-placement-options
   - mgmt:operation/technical-team-placement/record-placement
+  - mgmt:operation/technical-team-placement/record-placement-decline
   - mgmt:operation/technical-team-placement/hand-over-placed-person
   - mgmt:operation/technical-team-placement/read-placement
   documents:
@@ -4335,6 +4336,7 @@ entries:
   - mgmt:operation/new-hire-intake/approve-hire
   - mgmt:operation/new-hire-intake/decline-hire
   - mgmt:operation/new-hire-intake/hand-over-employee
+  - mgmt:operation/new-hire-intake/hand-over-joiner-signal
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []

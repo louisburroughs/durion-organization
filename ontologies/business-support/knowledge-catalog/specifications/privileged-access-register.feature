@@ -7,16 +7,16 @@
 #          ontologies/business-support/domain-models/journey-map.md (Granting, changing and removing a
 #          person's access, stages 4 and 6),
 #          graph node bss:capability/privileged-access-register (description, relations and mode reason,
-#          candidate)
+#          candidate); ontologies/business-support/domain-models/decisions-steward-survey.md (Data
+#          Management & Security 9)
 # rules: bss:catalog/policy/emergency-access-not-held-in-identity-access-management,
 #        bss:catalog/policy/access-follows-access-policy
 # Scope: a person who gains privileged access and later leaves (bss:journey/person-access-lifecycle,
 # stages 4 and 6) only. Services and AI agents, the access review and the security risk assessment are
 # not covered.
 # Not covered, because undecided: what counts as administrative access, a critical system or a shared
-# secret; how access the register cannot see is declared; where a flag goes and what follows it; what
-# happens to a shared secret a leaver knew; access left with no holder; who may read the register.
-# See Open questions in capabilities/privileged-access-register.md.
+# secret; how access the register cannot see is declared; the rows that carry a flag to the holding
+# team. See Open questions in capabilities/privileged-access-register.md.
 Feature: Privileged access register
 
   Scenario: Administrative access a person holds is shown in the register
@@ -47,3 +47,22 @@ Feature: Privileged access register
     When emergency (break-glass) access to that account is asked for
     Then no emergency access is arranged by the register
     And the matter is pointed to Workplace technology & support, where emergency access is held
+
+  Scenario: A single-holder flag goes to the holding team, not to Enterprise risk
+    Given the register flags access as held by a single person or a single team
+    When the flag is passed on
+    Then it goes to the team that holds the access
+    And it is not reported to Enterprise risk
+
+  Scenario: Sole-held access is not removed until the team has a second holder
+    Given a person who is leaving is the only holder of administrative access to a critical system, account or shared secret
+    And the team has named that access in its handover
+    When the person's access is to be removed
+    Then the team finds a second holder before the access is removed
+
+  Scenario: Only the holding team and Workplace technology & support read the register outside Identity & access management
+    Given the register shows who holds administrative access
+    When someone outside Identity & access management asks to read it
+    Then the holding team may read what it holds
+    And Workplace technology & support may read it for break-glass access
+    And no one else outside Identity & access management may read it

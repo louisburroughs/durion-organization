@@ -108,13 +108,14 @@ operations:
     open_note: "Contract open question 3: whether committing to fixes is a decision of the team by consensus."
 
   - id: "pt:operation/post-incident-review/hand-over-committed-fixes"
-    purpose: "Pass the committed fixes to Product engineering and the lessons for the runbooks to On-call and operating procedures."
+    purpose: "Pass the committed fixes to Product engineering, the lessons for the runbooks to On-call and operating procedures, and lessons for reliability practice to Incident practice guidance."
     kind: command
     when_to_use: >-
       Use it once the findings and committed fixes are recorded as agreed.
     when_not_to_use: >-
-      It plans no work and builds nothing; it does not pass lessons to Enterprise risk or
-      the Technical Team, for which no context-map row exists.
+      It plans no work and builds nothing; it does not pass lessons to Enterprise risk,
+      for which no context-map row exists. Lessons go to Incident practice guidance
+      directly, not through Product Team innovation intake (Delivery Practices & Tooling 3).
     inputs:
       - fact: "The agreed findings"
         from: "pt:subdomain/sre"
@@ -127,13 +128,15 @@ operations:
       - fact: "Lessons for the runbooks"
         to: "pt:subdomain/sre"
         personal_data: false
+      - fact: "Lessons for the Technical Team's practices"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
     preconditions: [2]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "pt.not-found.post-incident-review-not-found"
       - "pt.not-ready.review-findings-not-agreed"
       - "pt.undecided.emergency-lessons-handover-not-agreed"
-      - "pt.undecided.incident-lessons-to-technical-team-not-agreed"
     permission: "pt:permission/post-incident-review/hand-over-committed-fixes"
     callers:
       roles:
@@ -142,7 +145,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: no context-map row carries lessons from SRE to Enterprise risk or to the Technical Team."
+    open_note: "Contract open question 1: no context-map row carries lessons from SRE to Enterprise risk. Question 2 is settled (Delivery Practices & Tooling 3): lessons go directly to Incident practice guidance; its context-map row is still to be confirmed."
 
   - id: "pt:operation/post-incident-review/read-reviews"
     purpose: "Read the product's post-incident reviews, their agreed findings and the fixes committed."
@@ -179,5 +182,5 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: the fixes go to Product engineering inside the same domain (shared model), and no context-map row or cross-domain contract carries lessons from SRE to Enterprise risk or the Technical Team."
+  - "No event is written: the fixes go to Product engineering inside the same domain (shared model), and no context-map row or cross-domain contract carries lessons from SRE to Enterprise risk; lessons to Incident practice guidance (Delivery Practices & Tooling 3) have no event id agreed on both sides."
   - "The personal-data flags on the drafted timeline and the incident inputs have not been reviewed by Data Management & Security."

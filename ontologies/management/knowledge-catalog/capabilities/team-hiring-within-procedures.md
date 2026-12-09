@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/new-hire-intake
   - pt:catalog/capability/member-selection-and-hiring
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Team hiring within procedures
@@ -57,11 +58,11 @@ Settled by a source:
 - **No selection by consensus.** Nobody is handed over: the Management Team makes its own collective decisions by consensus (Management domain map, Consensus decisions & escalation). A selection the team cannot reach by consensus goes to Business Support's coaching and then to the CEO or the CTO; what the CEO or the CTO decides is direction to the team, not its selection, and nobody is handed over on it alone: the team must first reach consensus on a person itself (decisions of 5 December 2026, Management domain map, Decisions from review). What happens if the team still cannot reach consensus is not recorded.
 - **No budget confirmation.** None is a condition of the hand-over. The team's own check of the planned hire against its operating budget is made at stage 2, its result binds at the opening of the vacancy (stage 3: no vacancy is opened unless the hire fits the existing budget), and nobody confirms or approves it (decisions of 5 December 2026, same table).
 - **A published condition of employment is not met.** The hire is declined at intake on that condition and on no other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md); the decision speaks of "the hire a team has selected"). What the team then does with its vacancy is open.
+- **The role to be filled is a C-level role** (steward survey decision, Team Management 14; needs agreement from `mgmt-strategy-governance`). For the CEO and CTO founder roles the board states the need, defines the vacancy and selects; the team checks the hire against its budget and gives its view; the hand-over of the selected person for employment is unchanged and is made here. For any other C-suite role, held as a regular team member, the team runs this hiring journey as for any member, within the role the board has set.
 
 Not settled; each is an open question:
 
 - The hire does not fit the hiring procedures or a published role and rate. The procedures are not defined. (Fit with the team's budget is no longer among these: it is settled above.)
-- The role to be filled is a C-level role. The board sets the C-level roles (Decisions from review); how a board-level search joins the team's own hiring is not modelled (gap in `mgmt:journey/mgmt-member-hiring`, stage 3).
 - The selected person withdraws, or the team changes its selection after hand-over.
 
 ## Rules it depends on
@@ -90,7 +91,7 @@ Not settled; each is an open question:
 
 1. **Who makes the offer to a person the Management Team has selected for itself.** The decision of 4 December 2026 puts the offer in Talent acquisition "on the team's selection", for "the person a team has selected"; the graph's mode reason for this capability still says "a member carries the offer". This entry follows the decision and gives the capability no offer. To confirm, and the graph's reason to be corrected.
 2. **Approving the team's own hire.** At intake the Management Team approves a hire the Management Team itself selected. Whether the people who hold the intake roles may act on a hire of their own team, and how Governance's conflict-of-interest rule applies, is not recorded.
-3. **C-level roles.** How the board's setting of C-level roles joins this capability is not modelled.
+3. *Settled (steward survey decision, Team Management 14):* see Exceptions. Still open: no context-map row carries the board's selection of a founder role to Membership & hiring, or the team's budget view to the board.
 4. **Budget fit.** Settled; no longer open: there is no budget confirmation, the check of the planned hire against the team's budget is the team's own at stage 2 (Operating budget planning, not this capability), and a result of "does not fit" stops the vacancy, so nothing about the budget is a condition of the hand-over (decisions of 5 December 2026, Management domain map, Decisions from review). Still to be done in the graph: the capability's relation to Team budget & profit-share allocation and the budget steward's relation to the capability, both for a "confirmation", and the mode reason's "budget checks". Still open, and not about the team's budget: corporate personnel and budget procedures are not defined (Product Team domain map, open question 3), so a hire that does not fit them has no outcome.
 5. **Boundary with Member selection.** The Management graph splits selection (`mgmt:capability/member-selection`, human-only) from hiring (this capability); the Product Team has one capability for both. Whether the split is intended is not stated.
 6. **No context-map row** carries the selected hire from Membership & hiring (Team Management) to Talent acquisition (Human Resources). It crosses a domain boundary, where only agreed messages cross; the existing cross-domain contract covers Product Teams only. Settled; no longer open: the part of this question about a row for a budget confirmation from Team budget & profit-share allocation (there is no budget confirmation; decision of 5 December 2026).

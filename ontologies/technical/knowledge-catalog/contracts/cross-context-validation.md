@@ -17,6 +17,10 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
 ---
 
 # Cross-context validation: capability contract
@@ -28,7 +32,8 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The item to validate | In this journey, agent tooling implementing a published domain agent method, built and tested in a sandbox; generally, a generalized innovation | Automation & agent tooling (Agent tooling from methods; Agent tooling engineer). Open: no context-map row (entry, open question 1). Otherwise Generalization & validation itself (Innovation generalization) | no | always |
-| The origin of the item | Which team and product the item was built for or discovered in, so that "beyond its origin" can be judged. Open: what counts for tooling built from a published method (entry, open question 2) | Innovation generalizer; Agent tooling engineer | no | always |
+| The origin of the item | Which team and product the item was built for or discovered in, so that "beyond its origin" can be judged. For agent tooling, the team whose method or process it was built from (steward survey decision, AI & Agent Engineering 11) | Innovation generalizer; Agent tooling engineer | no | always |
+| Use beyond the origin team | That agent tooling is in use beyond its origin team, in at least one product (AI & Agent Engineering 11, "as in Experimentation & Innovation 10"). Open: which record shows it, and how many teams count (parked as policy content, I-2) | Open | no | for agent tooling built from a domain agent method or from another team's process |
 | A validation sandbox | A tools-development sandbox provisioned for the validation and kept isolated | Tools-development sandboxes (Sandbox provisioning, guarantee 1; Non-production isolation, guarantees 1 and 2); Sandbox steward | no | always |
 | Ontology validation tooling | Tooling to check an item that touches product ontologies | Ontology quality toolsmith (graph). Open: no context-map row from Ontology quality & validation tooling (entry, open question 7) | no | when the item touches product ontologies |
 | The approval | Approved or declined, as a true account of the trials | Innovation generalizer (`tech:role/innovation-generalizer`) | no | before any result stands |
@@ -40,6 +45,7 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 | The validation result, awaiting approval | The trials run, the contexts tried, and where the item worked and where it did not | Innovation generalizer | no |
 | The approved validation result | Where the item was shown to work beyond its origin and where it was not | Packaging & dissemination, with the item, as a validated innovation when it was shown to work (row "validated innovations"); Innovation disseminator. Open: whether the Agent tooling engineer is told (entry, open question 4) | no |
 | That the validation result was declined | That the prepared result does not stand | Innovation generalizer; whoever prepared it | no |
+| Agent tooling returned on failure | That agent tooling was not shown to work beyond its origin and goes back for change | Automation & agent tooling (Agent tooling engineer) (AI & Agent Engineering 11, "return on failure"). Open: no context-map row (entry, open question 1) | no |
 
 ## Preconditions
 
@@ -48,6 +54,7 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 3. That sandbox is kept separate from production and from Product Teams' sandboxes (`tech:catalog/contract/non-production-isolation`, guarantees 1 and 2; third scenario).
 4. For a result to stand: a validation result has been prepared from trials in other contexts (graph mode reason; first and second scenarios). Open: which contexts (entry, open question 2).
 5. For a result to stand: the Innovation generalizer has approved it (graph mode reason; first and second scenarios).
+6. For a result on agent tooling built from a domain agent method or from another team's process to show it working beyond its origin: the tooling is in use beyond its origin team, in at least one product ("Agent tooling counts as working beyond its origin only in use beyond its origin team"; steward survey decision, AI & Agent Engineering 11). The Technical Team's own trials still run only in its sandboxes (guarantee 3); the use in a product is the Product Team's own.
 
 ## Guarantees
 
@@ -56,8 +63,13 @@ Promises Packaging & dissemination, and the teams that may later pick an item up
 3. Validation runs only in a tools-development sandbox kept separate from production and from Product Teams' sandboxes; nothing is validated in production or in a product's environment ("Validation runs only in the Technical Team's isolated tools-development sandboxes"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 4. An item the approved result does not show working beyond its origin is not handed to Packaging & dissemination as a validated innovation ("An item not shown to work beyond its origin is not handed on").
 5. A validation result obliges no team to adopt the item and approves nothing in any product (Technical domain map, purpose, "Demonstrate, don't police"). No scenario states it.
+6. When the item is agent tooling, the validation checks, as one of its checks beyond the origin context, that the tooling still leaves meaning to human stewards in other teams' contexts; an approved result states whether it does, and tooling shown to decide meaning itself in another team's context is not shown to work there ("Agent tooling is checked for leaving meaning to human stewards in other teams' contexts"; steward survey decision, Experimentation & Innovation 15; product ontology guidelines, rule 5).
 
-Not promised, because nothing recorded supports it: which contexts or how many are tried (entry, open question 2); validation in a Product Team's own sandbox (open question 3); what happens to an item that does not hold up (open question 4); validation on real or practitioner data (open question 5); a readiness judgement before packaging (open question 6).
+7. Agent tooling built from a domain agent method or from another team's process follows the full innovation path: an approved result showing it working beyond its origin passes on to Reuse readiness assessment, and tooling not shown to work is returned to Automation & agent tooling ("Agent tooling not shown to work beyond its origin is returned"; steward survey decision, AI & Agent Engineering 11).
+8. Pipeline tooling is not validated here: CI/CD practices & pipeline tooling releases it directly to the Product Teams (steward survey decision, Delivery Practices & Tooling 4). No scenario states it.
+9. No customer or personal data is used in a validation run unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 3).
+
+Not promised, because nothing recorded supports it: how many teams count as beyond the origin (parked as policy content, I-2; entry, open question 2); validation in a Product Team's own sandbox (open question 3); what happens to an item other than agent tooling that does not hold up (open question 4); what Business Support's policy allows into a validation run (open question 5).
 
 ## Error behaviour
 
@@ -72,14 +84,17 @@ Not promised, because nothing recorded supports it: which contexts or how many a
 | A validation result is asked for an item and none has been approved | `tech.not-found.validation-result-not-found` | Nothing is returned; no prepared result is returned in its place | Checks whether the item has been validated |
 | A validation run is asked for in production or in a product's environment | `tech.declined.validation-in-production` | Nothing runs there (guarantee 3) | Validates in a tools-development sandbox |
 | A validation run is asked for in a Product Team's own product-development sandbox | `tech.undecided.validation-in-product-team-sandbox` | Nothing runs there on an assumption | Stops and raises the open question (entry, open question 3) |
-| It is needed which contexts count as beyond the item's origin, or how many must be tried | `tech.undecided.validation-contexts-not-defined` | No result is approved against an invented criterion | Stops and raises the open question (entry, open question 2) |
+| It is needed how many teams or contexts must be tried for an item to count as working beyond its origin | `tech.undecided.validation-contexts-not-defined` | No result is approved against an invented number | Stops and raises the open question; the number is parked as policy content (entry, open question 2) |
+| A result is to show agent tooling working beyond its origin and the tooling is not in use beyond its origin team in at least one product | Code to be defined (proposed in the survey knock-on notes) | The tooling is not shown to work beyond its origin (precondition 6) | Waits for use beyond the origin team, or approves a result that shows it not working there, and the tooling is returned |
 | The built tooling is to come to this subdomain from Automation & agent tooling, and no agreed link carries it | `tech.undecided.agent-tooling-to-validation-route` | Nothing is taken in on an unrecorded link | Stops and raises the open question (entry, open question 1) |
-| A validation run needs real or practitioner data and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used | Stops and raises the open question (entry, open question 5) |
+| A validation run needs customer, personal or practitioner data and it is not known whether Business Support's policy allows it | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used (guarantee 9) | Stops and raises the open question (entry, open question 5) |
+| A validation result for agent tooling is to be approved and it does not state whether the tooling leaves meaning to human stewards in other teams' contexts | `tech.not-ready.steward-meaning-check-missing` | Nothing is approved (guarantee 6) | Runs the check and states its result, then proposes the result again |
 
 ## Rules enforced
 
 - [tech:catalog/policy/tools-development-sandboxes-are-non-production](../policies/tools-development-sandboxes-are-non-production.md) (point 1): precondition 3, guarantee 3, `tech.declined.validation-in-production`.
 - Technical domain map, purpose, "Demonstrate, don't police" (no catalog entry): guarantee 5.
+- Product ontology guidelines, rule 5, "Domain agents propose; human stewards decide meaning" (Established; [`guidelines/product-ontology/README.md`](../../../../guidelines/product-ontology/README.md); no catalog entry): guarantee 6, as checked by Experimentation & Innovation 15.
 - The capability's candidate mode (graph: "a role holder approves each validation result"): preconditions 4 and 5, guarantees 1 and 2. A candidate, not a rule.
 
 ## Related capabilities
@@ -91,6 +106,7 @@ Edges to other capabilities of `tech:journey/domain-agent-tooling-release` only.
 | Agent tooling from methods (`tech:capability/agent-tooling-from-methods`) | precedes | Cross-context validation | Stage 3 before stage 4; the tooling validated is what stage 3 builds (precondition 1). Not `requires`: no agreed link brings the tooling to this subdomain (entry, open question 1) |
 | Cross-context validation | requires | Sandbox provisioning (`tech:capability/sandbox-provisioning`) | Precondition 2 holds only because Sandbox provisioning set the sandbox up (its guarantee 1; its precondition 1 names "a validation" as a need) |
 | Cross-context validation | requires | Non-production isolation (`tech:capability/non-production-isolation`) | Precondition 3 holds only because Non-production isolation keeps the sandbox separate (its guarantees 1 and 2) |
+| Cross-context validation | precedes | Reuse readiness assessment (`tech:capability/reuse-readiness-assessment`) | For agent tooling, the full innovation path puts reuse readiness after validation (guarantee 7; AI & Agent Engineering 11). Not in the graph's stages for this journey yet |
 
 The edge from Innovation packaging, which requires this capability's guarantee 1, is reported in that contract.
 
@@ -105,10 +121,10 @@ The edge from Innovation packaging, which requires this capability's guarantee 1
 ## Open questions
 
 1. How the built tooling reaches Generalization & validation (entry, open question 1): precondition 1 names the fact, not an agreed route.
-2. Which contexts count as beyond the origin, and how many (entry, open question 2): preconditions 4 and 5 cannot be checked against a stated criterion.
+2. Decided in part (AI & Agent Engineering 11): for agent tooling, beyond the origin means in use beyond its origin team, in at least one product (precondition 6). How many teams count is parked as policy content (I-2), and which record shows the use is not said.
 3. Validation in a willing Product Team's own sandbox (entry, open question 3).
-4. What happens to an item that does not hold up, and whether the Agent tooling engineer is told (entry, open question 4).
-5. Which data may be used in a validation run (entry, open question 5).
-6. Whether a readiness judgement comes between validation and packaging in this journey (entry, open question 6).
+4. Settled for agent tooling (AI & Agent Engineering 11): it is returned to Automation & agent tooling on failure (guarantee 7). For other items, what happens is still open (entry, open question 4).
+5. Which data may be used in a validation run (entry, open question 5): no customer or personal data unless Business Support's policy allows it (AI & Agent Engineering 12); what the policy allows is not stated.
+6. Settled for agent tooling (AI & Agent Engineering 11): Reuse readiness assessment follows validation (guarantee 7). The journey's stages still go straight to packaging (survey knock-on notes, graph changes listed by `tech-ai-agent-engineering`).
 7. How ontology validation tooling reaches this subdomain (entry, open question 7).
 8. The secondary mode is deterministic; whether automated tests alone may produce a result in some runs is not recorded. Every result here needs approval.

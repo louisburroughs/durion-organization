@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 ---
 
 # Investment case management: capability contract
@@ -28,6 +30,8 @@ Promises Capital planning that what it receives from the product portfolio is on
 | --- | --- | --- | --- | --- |
 | Strategic themes and goals | The corporate themes and goals the portfolio follows | Strategy | no | always |
 | Product results | A product's results, back from its Product Team | Product roadmap & improvement (Product Team), per the Product Team context map | no | always. Open: which results, and how often |
+| A team's funding request | A request for extra funding, separate from the team's budget; the team's draft budget stays with the team (Finance 9, Product Team decisions) | Product Team (a new product's team or a running team) | no | when a team asks for more funding |
+| The team's health and financial risk | Arrives inside the team's results report, not separately (Strategy & Governance 11) | The Product Team's results report; Enterprise risk's register summary arrives on a new row; benchmarks and pricing advice are optional inputs | no | for the portfolio review |
 | Funding envelopes | The money available, within which the portfolio is shaped | Capital planning | no | when an envelope has been set. Open: how it changes a case (entry, open question 2) |
 | The approval of the case | That the holder of the approving role approves or declines the drafted case | Portfolio steward (candidate role) | no | always, before a case is sent |
 
@@ -53,6 +57,8 @@ The context map also carries "portfolio progress" to Existing investor relations
 4. The case states product, outcome, capacity, cost and timing ("An approved investment case is sent to Capital planning"; context map, section 2).
 5. A case is refreshed when product results, the themes and goals or the funding envelopes change, and a refreshed case is approved again before it is sent ("A case is kept current").
 6. Capacity is stated as roles, skills and timing; the case names no person and holds no personal data ("A case asks for capacity and never names people").
+7. A team's request for extra funding is received here as a separate funding request; Product portfolio management decides it with Capital planning (Product Team Finance 9).
+8. A team's health and financial risk reach the portfolio review inside its results report (Strategy & Governance 11).
 
 ## Error behaviour
 

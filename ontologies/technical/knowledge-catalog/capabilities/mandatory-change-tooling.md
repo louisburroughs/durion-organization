@@ -15,6 +15,11 @@ sources:
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - mgmt:catalog/capability/mandatory-cross-team-change-coordination
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
 ---
 
 # Mandatory change tooling
@@ -41,7 +46,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-led and human-approved, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: AI builds the change tooling for each declared change; a role approves it before every team must use it; completion evidence is generated. Which role approves is not named in the graph; the accountable role is assumed in the contract and listed as an open question.
+Candidate. Mode: AI-led and human-approved, with deterministic as a secondary mode. Provider: in-house. Reason given in the graph: AI builds the change tooling for each declared change; a role approves it before every team must use it; completion evidence is generated. As pipeline tooling, a release of it is versioned with Semantic Versioning and approved by a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4). The graph's "before every team must use it" no longer holds: using the tooling is optional (decision, Delivery Practices & Tooling 6).
 
 ## Starts when
 
@@ -49,7 +54,7 @@ Shared services management declares a change mandatory for every team by a fixed
 
 ## Ends when
 
-The approved tooling for the declared change is available to every affected team and to Shared services management, with which each team can make the change in its own product and show that it is done (outcome of *Supplying tooling for a mandatory cross-team change*: "Every affected team has the tooling and can show completion"). Tracking the teams to the date is not part of this capability.
+The approved tooling for the declared change is available to every affected team and to Shared services management, with which each team can make the change in its own product and show that it is done (outcome of *Supplying tooling for a mandatory cross-team change*: "Every affected team has the tooling and can show completion"). A team that uses the tooling has its check result as accepted evidence; a team that does not declares the change with its own proof; either goes to Shared services management (decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`). Tracking the teams to the date is not part of this capability.
 
 ## Exceptions
 
@@ -58,6 +63,10 @@ Settled by a recorded decision:
 - The change is not made here. Each Product Team makes it in its own product, in the pipeline it runs itself (Management and Technical domain maps, Decisions from review; Technical domain map, Scope decisions).
 - The change is not tracked here. Shared services management tracks it to the date (same decisions; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management`, point 2).
 - A team that cannot do the work is not covered by the Technical Team, which runs nothing in production; the Management Team arranges cover (Technical domain map, Decisions from review).
+- **Use is optional.** A Product Team may use the tooling or make the change another way (decision, Delivery Practices & Tooling 6). The declared change itself binds by the date; the method and tooling are offered and bind only if approved as a standard (decision, Architecture & Standards 14).
+- **Evidence.** If the team uses the tooling, its check result is accepted evidence that the change is made; otherwise the team declares the change with its own proof. Either is the team's own record and goes to Shared services management (decisions, Delivery Practices & Tooling 6 and Architecture & Standards 14; needs agreement from `mgmt-shared-operations`).
+- **Faults are warned about from here.** A fault in the tooling, not being a packaged innovation, goes to this subdomain, which warns its adopters using the one register; a team's failed change caused by the tooling is reported here as a tooling fault, with help through Technology transfer support (decision, Experimentation & Innovation 4).
+- **Release.** A release of the tooling is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it (decision, Delivery Practices & Tooling 4).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -65,16 +74,15 @@ Following from the capability's candidate mode (not a decision):
 
 Not settled; each is an open question:
 
-- What counts as evidence that a team is done, and how it reaches Shared services management (gap, *Supplying tooling for a mandatory cross-team change*, stage 3).
 - What help a team that is stuck receives from this capability (gap, same journey, stage 6).
-- The tooling cannot be ready in time for the fixed date (existing code `tech.undecided.fixed-date-cannot-be-met`).
-- Whether a team must use the tooling, or may make and show the change another way.
+
+Settled by the open register (tech-078, 9 December 2026): when the tooling cannot be ready by the fixed date, Shared services management is told on the same row as for a late method (code `tech.not-ready.mandatory-change-tooling-late`, to be defined); the tooling still binds only if approved as a standard.
 
 ## Rules it depends on
 
 - [A mandatory cross-team change is declared and tracked in Shared services management](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md) (Management Team, draft): point 2 (method and tooling from the Technical Team; it does not run or track the change) and point 3 (each Product Team does the work).
 - [A vendor every product depends on is selected in Component sourcing; its contract is held in Procurement](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md) (Technical Team, draft): point 4, for a change that follows from a choice of vendor.
-- No rule sets what counts as completion evidence, whether use of the tooling binds a team, or who approves the tooling. None can be linked.
+- Decisions, Delivery Practices & Tooling 4 (release, versioning and approver) and 6 (optional use; evidence) in the Technical decisions from the steward survey. No catalog rule entry states them yet.
 
 ## Used by
 
@@ -93,11 +101,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What counts as evidence that a team has made the change, and how it reaches Shared services management (gap, *Supplying tooling for a mandatory cross-team change*, stage 3; Management entry, open question 8). The context-map row carries the tooling into Shared services management, not the evidence.
-2. Whether a Product Team must use the tooling, or may make and show the change another way. The graph's mode reason says "before every team must use it"; the context map's design principle is "demonstrate, don't police", and the only binding constraints are approved standards, Business Support's security and privacy policies, and legal and financial obligations.
-3. Which role approves the tooling before teams use it: the graph says only "a role". The contract assumes the accountable role.
+1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes to Shared services management. Needs agreement from `mgmt-shared-operations`. The context-map row carries the tooling into Shared services management, not the evidence; the evidence goes from the team, nearest on the existing row "Mandatory cross-team changes and their dates out; progress back" (Project management to Shared services management).
+2. *Closed* (Delivery Practices & Tooling 6): use of the tooling is optional. The graph's mode reason ("before every team must use it") is to be reworded.
+3. *Closed* (Delivery Practices & Tooling 4): a Pipeline tooling engineer other than the builder approves each release.
 4. How the declared change and its fixed date reach CI/CD practices & pipeline tooling, and how the method reaches it from Technology portability & migration methods: no context-map row carries either (Management entry, open question 5).
-5. Whether the tooling reaches the Product Teams directly (the row "pipeline tooling, CI checks" into DevOps) or through Shared services management (the row for this tooling goes there; Management entry, open question 4).
+5. *Closed* (Delivery Practices & Tooling 4): as pipeline tooling, a release reaches the Product Teams directly on the row "pipeline tooling, CI checks"; the row to Shared services management still carries the tooling there for tracking.
 6. Whether the tooling is supplied to every Product Team only, or to every team (the context-map rows say "every team"; the Management decision says "every Product Team").
 7. What help a team that is stuck receives from this capability, short of doing the work (gap, *Supplying tooling for a mandatory cross-team change*, stage 6).
-8. What follows when the tooling cannot be ready in time for the fixed date (`tech.undecided.fixed-date-cannot-be-met`; no rule).
+8. *Closed* (open register, tech-078): Shared services management is told when the tooling cannot be ready by the fixed date, on the same row as for a late method; the tooling still binds only if approved as a standard. Earlier text: Architecture & Standards 14 says Shared services management is told of a late *method*; it did not say the same of late tooling (`tech.undecided.fixed-date-cannot-be-met`, no longer used by this capability).

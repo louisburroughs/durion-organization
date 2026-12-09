@@ -31,8 +31,8 @@ operations:
       generalizer and the register has given the adopting teams. An AI agent may draft the warning.
       Nothing reaches a team until the Innovation disseminator approves it.
     when_not_to_use: >-
-      Never for a shared component, recommended agent tooling, a shared semantic model or a product's own
-      component. It corrects or withdraws nothing, and it never states a duty to act.
+      Never for an item in the maintained reusable set, other Technical Team tooling, a shared semantic
+      model or a product's own component. It corrects or withdraws nothing, and it never states a duty to act.
     inputs:
       - fact: "The faulty packaged innovation"
         from: "tech:subdomain/packaging-dissemination"
@@ -57,14 +57,13 @@ operations:
         to: "tech:role/innovation-disseminator"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6, 9]
     errors:
       - "tech.declined.fault-warning-only-for-packaged-innovations"
       - "tech.not-found.packaged-innovation-not-found"
       - "tech.not-ready.innovation-fault-not-stated"
       - "tech.not-ready.innovation-fault-not-confirmed"
       - "tech.undecided.adopter-action-on-fault-warning"
-      - "tech.undecided.adopter-fault-warning-and-component-advisory-overlap"
       - "tech.declined.outside-adopter-fault-notification"
       - "tech.declined.vulnerability-handling-sits-in-security-operations"
     permission: "tech:permission/adopter-fault-notification/propose-adopter-fault-warning"
@@ -80,7 +79,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted warning and its guidance may go to the adopting teams."
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: overlap with Component advisory and withdrawal, scope beyond packaged innovations, the route of a fault report, and what the guidance says."
+    open_note: "Scope and the overlap with Component advisory and withdrawal are settled (Experimentation & Innovation 3 and 4); the route of a fault report and what the guidance says are open (contract open questions 5 and 6)."
 
   - id: "tech:operation/adopter-fault-notification/approve-adopter-fault-warning"
     purpose: "Approve the drafted warning, so that it is sent to every adopting team the register shows."
@@ -111,16 +110,18 @@ operations:
       - fact: "That a warning was issued, and to which teams"
         to: "tech:subdomain/packaging-dissemination"
         personal_data: false
+      - fact: "A security-relevant finding"
+        to: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        note: "Sent once, to Vulnerability tracking, which tells the owning team (Experimentation & Innovation 5); no context-map row yet."
     preconditions: [3, 4, 5]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 8]
     errors:
       - "tech.not-found.adopter-fault-warning-not-found"
       - "tech.not-ready.innovation-fault-not-confirmed"
       - "tech.not-found.recommendation-not-in-register"
       - "tech.undecided.innovation-adopters-beyond-register"
       - "tech.undecided.adopter-fault-warning-route"
-      - "tech.undecided.adopter-fault-security-referral"
-      - "tech.undecided.adopter-fault-warning-and-component-advisory-overlap"
     permission: "tech:permission/adopter-fault-notification/approve-adopter-fault-warning"
     callers:
       roles:
@@ -133,7 +134,7 @@ operations:
       moment: before_effect
       what_is_approved: "The warning and guidance sent to the adopting teams."
     open: true
-    open_note: "Contract open questions 3, 4 and 5: a security-relevant fault, teams not in the register, and no row carrying the warning to Product engineering."
+    open_note: "Where a security-relevant finding goes is settled (Experimentation & Innovation 5); teams not in the register, and the missing rows to Product engineering and to Security operations & incident response, are open (contract open questions 3, 4 and 5)."
 
   - id: "tech:operation/adopter-fault-notification/decline-adopter-fault-warning"
     purpose: "Record that the drafted warning is not accepted, so that nothing is sent."
@@ -243,6 +244,6 @@ operations:
 
 open_questions:
   - "No event is emitted: no cross-domain contract carries a fault warning to a Product Team; the row 'packaged reusable assets' is not recorded as carrying it."
-  - "No operation corrects or withdraws the component: that is stage 5, in Reusable frameworks & components."
-  - "Whether this capability or Component advisory and withdrawal warns when the packaged innovation has become a shared component is open (contract open question 1)."
+  - "No operation corrects or withdraws the packaged innovation: by Experimentation & Innovation 3 that sits in Packaging & dissemination while the item is only a packaged innovation, but no capability of the subdomain is named for it (contract open question 1); for an item in the maintained reusable set it sits in Reusable frameworks & components."
+  - "No event carries the security-relevant finding to Vulnerability tracking: no cross-domain contract exists for it yet."
   - "No review of the personal-data flags by Data Management & Security has been done; whether a fault report carries customer or incident data is not recorded."

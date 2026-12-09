@@ -13,6 +13,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
 ---
 
 # Proposed ontology drafting
@@ -55,6 +58,8 @@ An idea for a new product, outside the existing product's scope, has been taken 
 
 The Venture proposer has reviewed and approved an outline. The approved outline is the proposed ontology: it can support the new venture proposal (graph, mode reason) and is available to Domain modeling & context mapping (context map, "proposed ontology").
 
+Strategic domain modeling drafts the outline of a new product idea's ontology; Scope change modeling stays for changes to an existing product. The draft is kept as `status: draft` in the proposing team's product ontology repository and moves to the new product's own repository once the venture is authorized (decisions from the steward survey, Product Evolution 2). The Domain modeler drafts and the Venture proposer approves without the team's consensus, which is needed to submit the proposal (Product Evolution 1). An idea is taken up either through New product idea referral or, from a customer need or a scope review, straight (Product Evolution 7).
+
 What happens to the proposed ontology after the Management Team's decision is not this capability: passing "the drafted ontology" to whoever takes up an authorized venture is [Authorized venture handover](authorized-venture-handover.md) (`pt:capability/authorized-venture-handover`), and building the new product's ontology from it is `pt:journey/initial-ontology-establishment`.
 
 ## Exceptions
@@ -79,7 +84,7 @@ No catalog policy or invariant governs this capability yet, and this entry adds 
 - "Replace the product mandate with an entirely new product" is reserved outside the Product Team (domain map, "What the team decides, and what is reserved").
 - Product ontology guidelines, [one-page summary](../../../../guidelines/product-ontology/README.md#the-rules-on-one-page): rule 2 (the catalog is authoritative; RAG is evidence), rule 4 (work domain-first), rule 5 (domain agents propose; human stewards decide meaning; AI-generated work stays subject to human accountability), rule 15 (the curated catalog is proprietary intellectual capital by default). All four are tagged Established.
 
-Related, not applied by this capability: [Consensus, never voting](../invariants/consensus-not-voting.md) (`pt`, invariant). The team's agreement to submit a proposal is a separate stage (`pt:journey/new-product-proposal`, stage 5); whether the proposed ontology itself needs the team's consensus is open question 3.
+Related, not applied by this capability: [Consensus, never voting](../invariants/consensus-not-voting.md) (`pt`, invariant). The team's agreement to submit a proposal is a separate stage (`pt:journey/new-product-proposal`, stage 5); the proposed ontology itself needs no consensus of its own (Product Evolution 1).
 
 ## Used by
 
@@ -104,8 +109,8 @@ Only the first has been taken through phases 5 to 8. The last two use the capabi
 
 1. **What a proposed ontology must contain** is not recorded. The graph says "outlining" and names the Domain modeler's "subdomains and contexts"; no source says whether it also holds a glossary, capabilities, sources of evidence or a proposed prefix, or how far it follows the how-to's phases. Until settled, the Venture proposer's approval is a judgement with no stated test.
 2. **Where an idea stops being an improvement within the existing scope and becomes a new product** is not defined (the gap recorded on stage 3 of `pt:journey/product-scope-change`: "Where a scope change stops being an improvement and becomes a replacement of the product mandate (reserved to the Management Team) is not defined"). No scenario covers an unclear case.
-3. **Whether the proposed ontology needs the team's consensus**, on its own or as part of the agreement to submit (`pt:journey/new-product-proposal`, stage 5), or the Venture proposer's approval alone. The graph's mode reason names "a role holder"; the context map says "The roadmap and proposals are collective decisions" (Management to Product Evolution, Consensus). The specification follows the graph; the steward should confirm.
-4. **Which Domain modeling & context mapping receives the proposed ontology.** The context-map row is inside one team, and `pt:journey/new-product-proposal` stage 3 uses the proposing team's Strategic domain modeling; `pt:journey/initial-ontology-establishment` stage 1 has the new team's Domain modeler receive it. Whether the row means the proposing team's subdomain, the new team's, or both is not stated. Modelling input coming back from Domain modeling & context mapping has no context-map row (the row runs one way).
+3. *Settled (Product Evolution 1):* the Venture proposer's approval is enough; the team's consensus is needed for the agreement to submit (stage 5).
+4. **Which Domain modeling & context mapping receives the proposed ontology.** *Settled (Product Evolution 2):* the proposing team's, where Strategic domain modeling drafts it and its repository keeps it as a draft; the new product's team receives it once the venture is authorized. Still open: modelling input coming back from Domain modeling & context mapping has no context-map row (the row runs one way).
 5. **What becomes of the proposed ontology when the proposal is declined or withdrawn**, and whether it may be revised and proposed again. Not recorded.
 6. **Whether the capability is used at all after authorization.** Two journeys list it at a receiving stage. Whether the new team redrafts the proposed ontology, or only receives it through Authorized venture handover, is not stated.
 7. **Who may propose.** The Management journey's trigger is "A Product Team, the Technical Team or the Management Team submits a new product or ontology proposal", but this capability and its roles exist only in the Product Team graph. Where a proposed ontology is drafted when the Technical Team or the Management Team proposes is not recorded.

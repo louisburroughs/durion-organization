@@ -6,14 +6,14 @@
 #          "Practices and tooling, not execution" and "Demonstrate, don't police"; scope decision "Security,
 #          identity & compliance"),
 #          ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9 and 12)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
-# Not covered, because undecided: what a candidate is evaluated against; whether a trial waits for the
-# vendor, licence and security checks of stage 2; which data may be used in a trial; where the reasons for not
-# recommending are published; whether demonstrating to teams is done here or in Adoption support.
-# See Open questions in capabilities/agent-framework-evaluation.md.
+# Not covered, because undecided: what a candidate is evaluated against; who judges that a licence allows
+# evaluation use; what Business Support's policy allows into a sandbox; where the reasons for not recommending are
+# published. See Open questions in capabilities/agent-framework-evaluation.md.
 Feature: Agent framework evaluation
 
   Scenario: A candidate is trialled in a tools-development sandbox and judged by the Agent tooling engineer
@@ -46,3 +46,29 @@ Feature: Agent framework evaluation
     When the candidate is evaluated
     Then nothing is bought, no vendor is selected and no contract is held as part of the evaluation
     And no judgement on the licence or on the vendor's security is made in the evaluation
+
+  Scenario: A trial starts before the checks only where the licence allows evaluation use without signing
+    Given a candidate agent framework has been brought forward and the stage 2 checks are not done
+    And the framework's own licence allows evaluation use without anyone signing for Durion
+    When a sandbox trial is asked for
+    Then the trial may start in a tools-development sandbox
+    And no customer data is used in it
+
+  Scenario: A trial waits for licence clearance where the licence needs someone to sign for Durion
+    Given a candidate agent framework's licence does not allow evaluation use without someone signing for Durion
+    And licence clearance has not been given
+    When a sandbox trial is asked for
+    Then no trial starts
+
+  Scenario: The recommendation is decided here and requires the checks
+    Given the Agent tooling engineer has judged that a candidate agent framework fits teams
+    And the vendor, licence and security checks of stage 2 are not all done
+    When a recommendation is to be decided
+    Then no recommendation is decided
+    And once the checks are done, the recommendation is decided in Agent framework evaluation
+
+  Scenario: Demonstration and adoption help are left to Adoption support
+    Given a candidate agent framework has been recommended
+    When teams are to be shown the framework and helped to adopt it
+    Then Adoption support demonstrates it and helps them
+    And Agent framework evaluation does not

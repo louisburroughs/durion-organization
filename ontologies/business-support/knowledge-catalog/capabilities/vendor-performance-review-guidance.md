@@ -15,6 +15,9 @@ sources:
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:catalog/contract/contract-obligation-advice
   - pt:catalog/contract/team-vendor-management
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Vendor performance review guidance
@@ -31,7 +34,7 @@ The graph relates the capability to one other place:
 
 - **Purchasing & outside services** (Product Team, Finance), "management of its own vendors using the guidance". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side; Vendor management advice has no row of its own to a Product Team (Open questions, 3).
 
-In the journey this entry is written for, the vendor is an outside training provider engaged for Business Support's own service, and the role named at stage 6 beside the Vendor relationship advisor is the People-practice trainer (People-practice training & materials, People Enablement). The graph does not relate this capability to that subdomain and no context-map row joins the two (Open questions, 1 and 4).
+In the journey this entry is written for, the vendor is an outside training provider engaged for Business Support's own service, and the role named at stage 6 beside the Vendor relationship advisor is the People-practice trainer (People-practice training & materials, People Enablement). Training providers are reviewed in People Enablement's own training provider review (`bss:capability/training-provider-review`, added in pass 2 of the survey knock-on), held by the People-practice trainer; Vendor management advice helps on request (decisions-steward-survey.md, People Enablement 8 and 9). The graph does not yet relate this capability to that subdomain and no context-map row joins the two yet (Open questions, 4).
 
 ## Roles
 
@@ -63,11 +66,14 @@ Settled by a recorded source:
 - **The team has not said which vendor it is reviewing.** Nothing is tailored; the team states it and asks again. (The team may still read the standing review method and checklist; where they are published is Open questions, 9.)
 - **The team sets the guidance aside or reviews its vendor its own way.** The review and what follows from it are the team's and stand as the team decides: a team "manages its own vendors within its limits" (domain map, Procurement Advisory; rule below). The Product Team's contract for Team vendor management says the same from the other side: "Advice about a vendor never approves or refuses anything" (guarantee 4).
 - **The capability is asked to review, rate or judge the vendor, or to agree actions with it.** It does not. The review against what was agreed and the agreement of actions with the vendor are the team's own (`bss:journey/vendor-performance-review`, stages 2 and 4, Team vendor management).
+- **The vendor is Business Support's own outside training provider.** The People-practice trainer reviews it in Training provider review (People-practice training & materials), and decides fit and buys the programme from the Business Support Team's agreed budget within the Management Team's limits. This capability gives guidance only when the trainer asks; the review is never held here and never waits on it (People Enablement 8 and 9).
 - **The review turns on what the signed contract obliges the vendor to do.** A reading of the contract is Contract obligation advice, in Contract support, given by the third-party expert service and approved by the Contract counsel (policy `legal-advice-from-third-party-expert-service`; `bss:journey/vendor-performance-review`, stage 2). This capability gives no reading of its own.
+
+- **The review touches the supplier risk of a team's own vendor.** On request the guidance includes supplier-risk guidance and a checklist for the team's own vendor, as optional advice. The team makes and keeps its own result; no Procurement result is required for the team's own vendor contract and nobody outside the team approves it (open-point decision 2, 9 December 2026, `ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md`). Procurement (Management Team) produces the result only for the corporation's own purchases and the vendors every product depends on.
 
 Not settled; each is an open question:
 
-- A request that does not come from a Product Team, which is the case in this journey (Open questions, 1).
+- A request that comes neither from a Product Team nor from the People-practice trainer for a training provider (Open questions, 1).
 - The content of the standing guidance: no review method, checklist, measure or review cadence is in the repository (Open questions, 2).
 - Whether tracking against agreed measures is done anywhere but in the team (Open questions, 5).
 - What follows when the review afterwards finds guidance wrong (Open questions, 6).
@@ -107,7 +113,7 @@ Nothing in the Business Support or Management RAG covers how a vendor's performa
 
 ## Open questions
 
-1. **Which teams may ask.** The domain map scopes the advice to Product Teams. In this journey the vendor is Business Support's own training provider and the asking role is the People-practice trainer; `bss:journey/external-programme-adoption` and `bss:journey/recruiting-partner-performance-cycle` use the capability the same way. Whether the service covers Business Support's own vendors is not decided (raised as `bss.undecided.advice-for-other-teams`). The journey's stage 4 records a related gap: whether Business Support buys for its own service through its Team budget or through the Management Team's corporate purchasing; if the latter, the vendor would be managed in Procurement (Management Team) and this guidance might not apply at all. Needs agreement from `bss-people-enablement` and `mgmt-shared-operations`.
+1. **Which teams may ask.** The domain map scopes the advice to Product Teams. Settled for this journey: the training provider is bought by the People-practice trainer from the Business Support Team's agreed budget, reviewed in People Enablement's Training provider review, and this capability helps on request (People Enablement 8 and 9). `bss:journey/external-programme-adoption` (marketing and analytics) and `bss:journey/recruiting-partner-performance-cycle` use the capability the same way with no decision of their own; for them the question stays (raised as `bss.undecided.advice-for-other-teams`).
 2. **The content of the standing guidance.** The graph has "measures and review cadence" as repeatable guidance and a "vendor review template" kept by the Procurement guidance curator; `bss:journey/vendor-performance-review` has a "review method and checklist". None is written, so no measure or cadence can be stated or applied today.
 3. **No context-map row runs from Vendor management advice to a Product Team.** The row "sourcing and vendor advice" names Sourcing & purchasing advice only. Needs agreement from `pt-finance`.
 4. **No context-map row joins Vendor management advice and People-practice training & materials.** The Business Support context map has a row from Recruiting partner sourcing to Sourcing & purchasing advice ("partner requirements") and none for training providers. Needs agreement from `bss-people-enablement`.

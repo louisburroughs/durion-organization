@@ -16,6 +16,9 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
 ---
 
 # Product P&L reporting: capability contract
@@ -27,25 +30,26 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Team books and actuals | The team's books and actuals as the Management Team keeps them (context-map row "team books & actuals"; Management glossary, "Actuals") | Accounting & financial reporting (Management Team) | Open: payroll costs are recorded in each team's books (Management context map); whether what is handed over shows one person's pay is not recorded (Open question 5). Treated as "no" until then | always |
-| Cost allocation method | The one method for assigning shared and direct costs to products (domain map: "consistent cost allocation") | Product economics & profit participation (Business Support; Cost allocation, same subdomain) | no | always; its content is Open (Open question 2) |
-| Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | Open (Open question 3) |
-| Report definitions | The fixed rules the view is built by (graph, reason for the mode) | Product economics & profit participation; candidate role Product economics analyst | no | always; their content is Open (Open question 4) |
-| The period the view covers | Open (Open question 1) | Open | no | Open |
+| Cost allocation method | The one method for assigning shared and direct costs to products (domain map: "consistent cost allocation"); until it is agreed, an interim method stated in the view (Financial Advisory 2) | Product economics & profit participation (Business Support; Cost allocation, same subdomain) | no | always; its agreed content is Open (Open question 2) |
+| Reporting standards | The standards teams report by (context-map row "reporting standards") | Business analytics methods & training (Business Support) | no | when agreed; until then the interim method applies (Financial Advisory 2; Open question 3) |
+| Report definitions | The fixed rules the view is built by (graph, reason for the mode); until they are agreed, the interim method stated in the view (Financial Advisory 2) | Product economics & profit participation; candidate role Product economics analyst | no | always; their agreed content is Open (Open question 4) |
+| The closed period the view covers | The period, once closed in the Management Team's books (Financial Advisory 1) | Accounting & financial reporting (Management Team), with the team books and actuals | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Product-level P&L view | The product's results for the team, as the books and actuals record them, with costs assigned by the cost allocation method | Product economics & profit participation (held there) | no (subject to Open question 5) |
-| Product results | The same view, as the actual figures advice is grounded in (glossary, "Product results"; context-map row "product results") | Pricing, budgeting & expense advisory (Business Support; same domain) | no |
-| The view for the team | Open: the row "team P&L explained, profit participation" goes out to the team; in the graph that is Product results explanation's hand-over, not this capability's (Open question 6) | Open | Open |
+| Product-level P&L view | The product's results for the team for a closed period, as the books and actuals record them, with costs assigned by the cost allocation method; when the interim method is used, the method is stated and the view is labelled provisional | Product economics & profit participation (held there) | no (subject to Open question 5) |
+| Product results | The same view, as the actual figures advice is grounded in (glossary, "Product results"; context-map row "product results") | Pricing, budgeting & expense advisory (Business Support; same domain); Cost driver analysis (same subdomain), for which it is the standing basis (Financial Advisory 1) | no |
+| The view for the team | Carried in the message "team P&L explained", which Product results explanation sends (Financial Advisory 3) | Team budget & P&L (Product Team) | no |
 | Record of the view | Open (entry, open question 9) | Open | Open |
 
 ## Preconditions
 
 1. Team books and actuals for the team have been received from Accounting & financial reporting (specification, Background; context maps, row "team books & actuals"). No capability of this journey makes it true; see Related capabilities.
-2. The report definitions exist (graph, reason for the mode; entry, "Roles"). Their content is Open.
-3. The cost allocation method exists and is the same for every product (specification, scenario "Costs are assigned to products in one consistent way"; domain map). Made true by Cost allocation (`bss:capability/cost-allocation`), which has no catalog entry.
+2. The report definitions exist, or, until they are agreed, the interim method is stated (Financial Advisory 2; graph, reason for the mode). Their agreed content is Open.
+3. The cost allocation method, or until it is agreed the interim method, is the same for every product (specification, scenario "Costs are assigned to products in one consistent way"; domain map; Financial Advisory 2). Made true by Cost allocation (`bss:capability/cost-allocation`).
+4. The period the view covers has been closed in the Management Team's books (Financial Advisory 1; specification, scenario "The view is built once for each closed period").
 
 ## Guarantees
 
@@ -54,8 +58,9 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 3. Shared and direct costs are assigned by the same cost allocation method for every product, so results compare like with like. Scenario: "Costs are assigned to products in one consistent way".
 4. The team books and actuals stay as the Management Team keeps them; no finance transaction is recorded by the Business Support Team. Scenario: "Building the view changes nothing in the books".
 5. The view decides nothing: it is never an approval or a refusal, and the decision on the team's budget, prices and spending stays with the team. Scenario: "The view informs and decides nothing".
-
-It does not guarantee that the figures are final: whether a view may rest on a period that is not closed is Open (Open question 1).
+6. The view is built once for each closed period and never from a period that is not closed. Scenarios: "The view is built once for each closed period"; "No view is built from a period that is not closed" (Financial Advisory 1).
+7. A planned cost is never put into the view; questions on it go to Pricing, budgeting & expense advisory. Scenario: "A planned cost is not put into the view" (Financial Advisory 1).
+8. Until the cost allocation method, the report definitions and the reporting standards are agreed, the view states the interim method it was built on and is labelled provisional. Scenario: "Until the method and definitions are agreed, the view is built on a provisional method" (Financial Advisory 2).
 
 ## Error behaviour
 
@@ -64,12 +69,12 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | No team books and actuals have been received for the team (precondition 1) | `bss.not-ready.team-books-and-actuals-not-received` | No view is built; nothing is shown as product results | Waits for the books and actuals from Accounting & financial reporting. For a product with none yet, the consumer meets `bss.undecided.no-product-results-baseline` (existing) |
-| The view is asked for a period that is not closed | `bss.undecided.p-l-view-from-open-period` | No view is given as if the figures were final | Open: waits on Open question 1 |
-| The cost allocation method is not defined (precondition 3) | `bss.undecided.cost-allocation-method-not-defined` | No view is presented as comparable like with like | Open: waits on Open question 2 |
-| The report definitions or the reporting standards are not defined (precondition 2) | `bss.undecided.p-l-report-definitions-not-defined` | No view is built by a rule nobody has recorded | Open: waits on Open questions 3 and 4 |
+| The view is asked for a period that is not closed (precondition 4) | `bss.not-ready.period-not-closed` (listed in the survey knock-on notes; replaces `bss.undecided.p-l-view-from-open-period`, Financial Advisory 1) | No view is built for that period | Waits for the period to be closed in the Management Team's books |
 | The view is asked for a team that has no product | `bss.undecided.p-l-view-for-team-without-product` | Open | Open: entry open question 6; see also `bss.undecided.advice-for-other-teams` (existing) |
 | A view is asked for and none has been built | `bss.not-found.no-p-l-view-built` | Nothing is returned as product results | Asks for the view to be built, or waits for the books |
 | The view is asked for by a reader no source names | `bss.undecided.p-l-view-readers` | The view is not handed over | Open: entry open question 7 |
+
+The cost allocation method, the report definitions or the reporting standards not being agreed is no longer an error: the view is built on the stated interim method and labelled provisional (guarantee 8; Financial Advisory 2). `bss.undecided.cost-allocation-method-not-defined` and `bss.undecided.p-l-report-definitions-not-defined` are no longer raised here.
 
 ## Rules enforced
 
@@ -83,9 +88,10 @@ Edges within `bss:journey/budget-planning-advice` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/service-request-intake` | precedes | `bss:capability/product-p-l-reporting` | Stage 1 comes before stage 2. Not `requires`: nothing says a view is built only on a recorded request (Open question 1) |
-| `bss:capability/budget-planning-advice` | requires | `bss:capability/product-p-l-reporting` | Its precondition 4 (product results are available from Product economics & profit participation) holds only because this capability built the view (guarantee 2) |
-| `bss:capability/expense-advice` | requires | `bss:capability/product-p-l-reporting` | Its precondition 4, the same product results |
+| `bss:capability/service-request-intake` | precedes | `bss:capability/product-p-l-reporting` | Stage 1 comes before stage 2. Not `requires`: the view is built once for each closed period, not on a request (Financial Advisory 1) |
+| `bss:capability/budget-planning-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | Product results are used when the team has them; without them partial advice still goes out (Financial Advisory 5). The graph change is listed in the survey knock-on notes |
+| `bss:capability/expense-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | The same (Financial Advisory 5) |
+| `bss:capability/cost-driver-analysis` | requires (proposed; outside this journey) | `bss:capability/product-p-l-reporting` | The view is the standing basis for cost driver analysis (Financial Advisory 1) |
 | `bss:capability/product-p-l-reporting` | parallel_with | `pt:capability/revenue-and-cost-forecasting` | Same stage 2; neither is named as the other's input |
 | `bss:capability/product-p-l-reporting` | parallel_with | `mgmt:capability/team-spend-reporting` | Same stage 2; neither is named as the other's input |
 
@@ -103,14 +109,14 @@ No edge is reported to a Management Team capability for the books: the capabilit
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. When the view is built (each closed period, each request, or both) and whether it may rest on a period that is not closed (entry, open question 1). Would change stage 2 of the journey and guarantee 1.
-2. The cost allocation method: not defined, and Cost allocation is not a stage of this journey although guarantee 3 depends on it (entry, open question 2).
+1. *Decided 7 December 2026 (Financial Advisory 1):* the view is built once for each closed period, never from an open period (precondition 4; guarantees 6 and 7).
+2. The cost allocation method: not defined, and Cost allocation is not a stage of this journey although guarantee 3 depends on it (entry, open question 2). Until it is agreed, the interim method applies (Financial Advisory 2; guarantee 8).
 
 Parked:
 
 3. The reporting standards have no content (entry, open question 3). Needs agreement from `bss-marketing-analytics-enablement`.
 4. The report definitions are not recorded (entry, open question 4).
 5. Whether the team books and actuals show one person's pay; if so the first input is personal data (entry, open question 5). Needs agreement from `mgmt-finance-investor-relations` and `bss-data-management-security`.
-6. Whether the view reaches a team directly or only through Product results explanation, and in which Product Team subdomain it arrives (entry, open questions 7 and 8). The cross-domain contract for the row "team P&L explained, profit participation" is not written in this run: this journey does not use that hand-over.
+6. *Decided 7 December 2026 (Financial Advisory 3):* the view reaches a team in the message "team P&L explained", sent by Product results explanation and landing in Team budget & P&L. The cross-domain contract for that row still ends in Profit participation allocation and is to be changed.
 7. No cross-domain contract exists for "team books & actuals"; needs writing by `mgmt-finance-investor-relations`.
 8. Teams without a product (entry, open question 6); retention of the view (open question 9); the candidate mode and role names (open question 10).

@@ -14,6 +14,8 @@ sources:
   - mgmt:catalog/contract/team-and-consolidated-bookkeeping
   - mgmt:catalog/contract/funding-envelope-accounting
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
 # Period close
@@ -58,14 +60,19 @@ Not settled; each is an open question:
 
 - What a financial period is (its length) and by when it is closed.
 - What must be complete before a close may be proposed (the cut-offs, the reconciliations, the provisions and asset entries, the allocation of shared costs).
-- How a team's accounts are closed for good when its product is retired, sold or spun off, and how profit participation is settled for a product that ends mid-period (gap in the journey's stage 5).
+- How a team's accounts are closed for good when its product is retired, sold or spun off.
+
+Settled by the steward survey (7 December 2026):
+
+- Profit participation of a product that ends is settled to its end date; late or unattributed money waits in a suspense account (Finance & Investor Relations 7).
+- A period locks only when every fraud alert is cleared or carried forward with a reason (Finance & Investor Relations 9).
 - Whether a closed period can be reopened, and by whom.
 
 ## Rules it depends on
 
 - [The Management Team keeps the books, per team and consolidated](../policies/books-kept-per-team-and-consolidated.md) (Management Team, draft).
 - [Profit participation rules are set by the Management Team and applied by Business Support](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md) (Management Team, draft): the calculation rests on the team's books; the rules say nothing yet on a product that ends mid-period.
-- Financial fraud controls (`mgmt:capability/financial-fraud-controls`), named beside the close in *Closing the books for a period*, stage 5. What they require of a close is not recorded.
+- Financial fraud controls (`mgmt:capability/financial-fraud-controls`), named beside the close in *Closing the books for a period*, stage 5: the period locks only with their alerts cleared or carried forward with a reason (Finance & Investor Relations 9).
 
 ## Used by
 
@@ -93,8 +100,8 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. What a financial period is, and by when a period must be closed. No source gives its length or the fiscal year.
 2. What must be complete before a close is proposed, and whether each contributing role confirms its cut-off or reconciliation.
-3. How profit participation is settled for a product that ends mid-period (journey gap, stage 5). The rules sit in this subdomain (profit participation rule-setting) and are applied in Business Support.
-4. What "closing of the team's accounts" means for a product that is retired, sold or spun off: whether the accounts are closed for good, when, and where later items (a late refund, a remaining provision) are then recorded.
+3. **Settled (Finance & Investor Relations 7):** profit participation of a product that ends is settled to its end date. The rules sit in this subdomain (profit participation rule-setting) and are applied in Business Support.
+4. What "closing of the team's accounts" means for a product that is retired, sold or spun off: whether the accounts are closed for good, and when. Settled: later items that cannot go to the team wait in a suspense account (Finance & Investor Relations 7).
 5. Whether the profit participation calculation may rest on a period that is not closed (profit participation calculation contract, open question 3).
 6. Whether a closed period can be reopened, by whom and on what ground; and where an item for a closed period is recorded (bookkeeping contract, `mgmt.undecided.entry-for-closed-period`).
 7. Who may approve a close, and whether the year-end close needs more than the accountable role.

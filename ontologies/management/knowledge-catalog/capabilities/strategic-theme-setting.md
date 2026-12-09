@@ -11,6 +11,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Strategic theme setting
@@ -44,17 +46,18 @@ The themes and goals are set and have passed on as the context maps state: strat
 
 From the domain map and the context map: investors (investor feedback, from Existing investor relations), strategic partners (alliances, joint plans), large clients and key accounts (strategic account input) and industry analysts and associations (market intelligence). Each outside party connects through an anti-corruption layer (context map, External parties).
 
+Decided (steward survey decisions, Strategy & Governance 2): each input reaches Strategy only through the domain that owns the relationship: investors through Existing investor relations; key accounts through their Product Team. An investor binds the strategy only through an agreement, a board seat or a vote. The vision and mission fold into theme setting, and the corporate measures are set before anything is submitted to the board.
+
 ## Exceptions
 
 Settled by the maps:
 
 - Themes and goals are set within the authority Governance grants (context map, Governance to Strategy, "Decision rights, approvals").
-- Consensus is the rule for the Management Team's collective decisions, and Governance keeps the list of decisions that belong to the CEO or the CTO; the only entry named so far is the outcome of a complaint about a member below C-level (domain map, Decisions from review). Setting the themes and goals is not on that list, so this entry treats it as a collective decision of the Management Team. See open question 1.
+- Consensus is the rule for the Management Team's collective decisions, and Governance keeps the list of decisions that belong to the CEO or the CTO; the only entry named so far is the outcome of a complaint about a member below C-level (domain map, Decisions from review). Setting the themes and goals is not on that list, and it is not in the board's reserved set: it is a consensus decision of the Management Team, which the board oversees (Strategy & Governance 1).
 
 Not settled; each is an open question:
 
 - The Management Team does not reach consensus on the themes and goals. Its deadlock route is recorded (Business Support coaches the team through it; if that does not resolve it, the CEO or the CTO decides, depending on the domain the matter belongs to and how weighty it is), but whether strategy counts as weighty enough is not set.
-- Whether the board approves the themes and goals or only oversees them (gap in `mgmt:journey/corporate-strategy-cycle`, stage 6).
 - A theme or goal is changed or withdrawn while an investment case, a capital allocation or a people strategy rests on it.
 
 ## Rules it depends on
@@ -80,12 +83,12 @@ No catalog policy or invariant covers this capability yet. It rests on statement
 
 ## Open questions
 
-1. Where the decision on the themes and goals sits: the Management Team's consensus (the rule), or the list of decisions that belong to the CEO or the CTO (Management domain map, open question 6, tabled). The graph names the Chief executive officer as the accountable role and the candidate journey drafts the themes "by consensus"; the two are not reconciled. For the steward: it changes the specification's outcome.
-2. Whether the board approves the themes and goals or only oversees them. For the steward: it changes the specification's outcome.
-3. Which decision rights and approvals Governance grants for strategy: the row exists, its content is not recorded.
+1. *Settled* (Strategy & Governance 1): the Management Team's consensus. The graph still names the Chief executive officer as the accountable role; that is a role question, parked.
+2. *Settled* (Strategy & Governance 1): the board oversees and does not approve.
+3. *Settled* (Strategy & Governance 1): strategy is set by Management Team consensus outside the board's reserved set.
 4. People strategy follows the corporate themes and goals (graph edge from `mgmt:capability/people-strategy` to Strategy), but no context-map row carries anything from Strategy to Talent acquisition. Reported as a hand-over with no row.
 5. "Strategic themes and goals" (to Product portfolio management), "strategic priorities" (to Capital planning) and "strategic themes" (to Product Teams) are three wordings in the maps. Whether they are one fact or three is not recorded; the terms are in no glossary.
 6. Whether a theme binds a Product Team. Themes are not among the constraints a team must accept as they are (Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations), and the Product Team map shows them only as coming "into the Product Team".
 7. How often the themes and goals are renewed, and what counts as a "material change", is not recorded.
 8. Which Management subdomain uses Business Support's analytics methods (Management domain map, open question 3; placed in Strategy until decided).
-9. Vision, mission and corporate performance measures appear in the candidate journey `mgmt:journey/corporate-strategy-cycle`; whether they are part of "themes and goals" is not recorded.
+9. *Settled* (Strategy & Governance 2): the vision and mission fold into theme setting; the corporate measures stay in Corporate performance measurement and are set before board submission. In `mgmt:journey/corporate-strategy-cycle`, the vision-and-mission stage folds into this capability's stage (listed for the graph).

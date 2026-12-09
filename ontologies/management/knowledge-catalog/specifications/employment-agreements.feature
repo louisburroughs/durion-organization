@@ -9,8 +9,9 @@
 # Not covered, because undecided: who signs for the corporation, a selected person who does not accept,
 # the terms beyond role and base pay, and the agreement's form outside the US.
 # Decided (4 December 2026): the Management Team, in Talent acquisition, makes the offer on the team's
-# selection; its scenarios are in offer-of-employment.feature (proposed capability). Where the offer
-# falls in the order of checks, approval and agreement is not decided.
+# selection; its scenarios are in offer-of-employment.feature (proposed capability). Decided (open
+# register mgmt-094): the offer is conditional and comes first, then eligibility and the background
+# check, hire approval, the employment agreement, hand-over on the first day.
 # See Open questions in capabilities/employment-agreements.md.
 Feature: Employment agreements
 

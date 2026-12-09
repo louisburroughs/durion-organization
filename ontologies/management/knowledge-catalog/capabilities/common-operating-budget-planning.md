@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/common-operating-budget-planning]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-123)
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
@@ -117,6 +118,6 @@ Listed, not decided, except items 1, 2 and 4. Unless stated, the common files ke
 6. Settled; no longer open (Differences, 2). The number is kept so that references to the questions below still hold.
 7. The budget period, and whether the budget must be the agreed one for the current period.
 8. Who holds the team's budget role in each team is a role question, parked in the Management domain map's open questions.
-9. What the team does after a result of "does not fit" is not recorded: whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out (funding, phasing, pricing or cost) may still lead to a result of "fits" against the existing budget.
+9. *Closed in part (open register pt-123, 9 December 2026):* after "does not fit", Budget tracking records a deferral or refusal, a revised draft budget goes to the team's consensus, extra funding is a separate request to Product portfolio management, and the vacancy is not opened while the hire does not fit. Still open: what the team does after a result of "does not fit" is not recorded: whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out (funding, phasing, pricing or cost) may still lead to a result of "fits" against the existing budget.
 10. What "the existing budget" covers is not recorded: whether a budget that the team later changes by consensus for another reason, or the agreed budget of a later period, counts as the existing budget for a new check (see also question 7).
 11. How the binding result is held to is not recorded: where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one. Nobody approves or confirms the check (Differences, 2), so this may not be answered with an approval.

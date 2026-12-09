@@ -54,7 +54,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries them to the Management Team."
+        note: "They arrive by their own context-map row (Shared Operations 12), which is not yet in the maps."
     outputs:
       - fact: "The drafted system requirements"
         to: "mgmt:role/workplace-technology-planner"
@@ -101,15 +101,24 @@ operations:
         from: "mgmt:subdomain/workplace-technology-support"
         personal_data: false
         required: always
+      - fact: "The owning function's acceptance"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "The owning function accepts the requirements before sourcing (Shared Operations 12); no context-map row carries it."
+      - fact: "The security and data check"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "Made before sourcing; the result only (Shared Operations 12 and other 17). Where it is made is open."
     outputs:
       - fact: "The system requirements"
         to: "mgmt:subdomain/procurement"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3]
+    preconditions: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-found.system-requirements-not-stated"
-      - "mgmt.undecided.plan-changed-after-system-requirements"
     permission: "mgmt:permission/workplace-technology-planning/approve-system-requirements"
     callers:
       roles:
@@ -122,7 +131,7 @@ operations:
       moment: before_effect
       what_is_approved: "That these system requirements stand for the internal system."
     open: true
-    open_note: "Whether the owning function must also accept the requirements, and whether the approver is the planner, are open (contract open question 1); the approver is the capability's candidate owner."
+    open_note: "The owning function's acceptance and the security and data check are conditions of sourcing (Shared Operations 12); whether the planner's approval stays beside them is open (contract open question 1). The new codes `mgmt.not-ready.owning-function-acceptance-not-given`, `mgmt.not-ready.security-and-data-check-not-made` and `mgmt.withdrawn.plan-changed-sourcing-stopped` are to be defined in errors.md before they are listed here."
 
   - id: "mgmt:operation/workplace-technology-planning/decline-system-requirements"
     purpose: "Decline drafted system requirements, so that they do not stand."
@@ -200,5 +209,5 @@ events: []
 open_questions:
   - "Only the requirements for one internal system are designed. Making and agreeing the plan, the review of current systems, the refresh decision for a device and capital spending planning have no contract yet."
   - "The owning functions' roles are callers of the read only. Their needs are an input fact; no context-map row carries them, so no event is defined."
-  - "No event is defined for the security policies either: they cross from Business Support with no context-map row."
-  - "Whether approved system requirements are a condition of sourcing is open (contract open question 6)."
+  - "No event is defined for the security policies either: they are to cross from Business Support by their own context-map row (Shared Operations 12), not yet in the maps."
+  - "Accepted system requirements are a condition of sourcing (Shared Operations 12; contract open question 6). No operation stops sourcing on a plan change: the stop is in Procurement once the new code exists."

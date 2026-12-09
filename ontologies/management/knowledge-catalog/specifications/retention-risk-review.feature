@@ -5,12 +5,12 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent retention),
 #          ontologies/management/domain-models/context-map.md (engagement signals; aggregate people risk;
 #          advancement and transfer outcomes), ontologies/management/domain-models/journey-map.md,
-#          ontologies/technical/domain-models/journey-map.md, ontologies/management/knowledge-graph/graph.yaml
+#          ontologies/technical/domain-models/journey-map.md, ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
 # rules: mgmt:catalog/policy/people-risk-reported-in-aggregate-only, mgmt:catalog/policy/published-roles-and-base-pay,
 #        tech:catalog/policy/transfer-needs-selection-by-the-receiving-team, pt:catalog/policy/team-selects-its-own-members,
 #        bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
-# Not covered, because undecided: what the Management Team may do about a ready member who stays
-# unselected; whether the Technical Team's report names the member or counts; whether anything goes
+# Not covered, because undecided: whether the Technical Team's report names the member or counts; whether anything goes
 # back to the Technical Team; a group so small that a trend points to one person; which signals a
 # review must draw on. See Open questions in capabilities/retention-risk-review.md.
 Feature: Retention risk review
@@ -47,3 +47,20 @@ Feature: Retention risk review
     Then no team is required to select the member
     And no advancement or transfer is decided
     And nothing the member said in coaching is taken into the review
+
+  Scenario Outline: The response to a ready member long unselected is noting, a suggestion, or action within published rates
+    Given a report that a ready member has remained unselected for a long time has been reviewed
+    When the Management Team responds with <response>
+    Then the response stays within <limit>
+
+    Examples:
+      | response               | limit                                       |
+      | noting the report      | the report being noted, with nothing changed |
+      | a suggestion           | a suggestion that binds no team              |
+      | action                 | the published pay rates                      |
+
+  Scenario: Signals reach the review in aggregate and coaching patterns after a privacy check
+    Given engagement signals and patterns from coaching are available to a review
+    When the review is compiled
+    Then the engagement signals are used in aggregate only
+    And the coaching patterns are used only after a privacy check

@@ -12,6 +12,13 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/corporate-purchasing
   - mgmt:catalog/contract/benefits-programme-design
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
 ---
 
 # Vendor sourcing and selection
@@ -47,7 +54,9 @@ A supplier has been chosen for the need (graph description). The contract, the o
 Settled by a recorded decision:
 
 - The purchase is a Product Team's own. Its supplier is not chosen here: Product Teams place their own orders and manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
-- The vendor is one every product depends on. It is not selected here: the Technical Team keeps selecting the vendor (Management domain map, Decisions from review; context map, "Selection of vendors every product depends on").
+- The vendor is one every product depends on (conflict 22; open point 4, decided 9 December 2026). The Technical Team recommends the vendor (build or buy, technical fit), and its choice binds on technical fit. Procurement confirms that the vendor checks (the supplier risk assessment and exit plan) are met and contracts with the vendor: it holds the contract and signs, and Legal drafts. Procurement's confirmation is of the checks, not of the Technical Team's choice. The supplier risk assessment and exit plan stay conditions of signing; a vendor that fails the checks returns to the Technical Team, and if Procurement wants another vendor the matter goes back to the Technical Team. No contract skips the vendor checks. "Selects" stays the verb for the corporation's own purchases, where Procurement does choose; this applies to vendors every product depends on, not to a Product Team's own vendor choices.
+- The need is for something the corporation or more than one team uses (shared components, AI model accounts, security tests). It is bought here; the Technical Team's build-or-buy outcome is a recommendation, and a single team buys its own within its limits (decisions-steward-survey.md, Shared Operations 7). How this fits the decision above is open (open question 9).
+- The vendor's security, privacy, supplier-risk and sanctions checks run during the vendor assessment and are conditions of signature. A failed check, or a contract left unsigned, returns the matter to selection, and nothing bought is integrated or added to the reusable set before signature (Shared Operations 6). A check records its result, not the underlying personal data (Shared Operations other 17). For a vendor contract, supplier risk is among the results Procurement records, and Signature routing checks only that the results that apply to that route are on record, without judging them; Legal does not judge them, and Enterprise risk does not assess individual vendors (conflict 12). The supplier risk condition covers the corporation's own purchases and the vendors every product depends on, and its result is produced in Procurement (`mgmt:capability/supplier-risk-and-exit-planning`). A Product Team's own vendor contract, within the team's limits, needs no Procurement result; Procurement Advisory gives the team supplier-risk guidance and a checklist on request, and the team makes and keeps its own result (open point 2).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -55,7 +64,6 @@ Following from the capability's candidate mode (not a decision):
 
 Not settled; each is an open question:
 
-- Whether a supplier must be screened under the trade-compliance programme, or meet Business Support's vendor security requirements, before it can be chosen.
 - No supplier answers, or no quote or proposal meets the need.
 - Who chooses when the need is another domain's outside expert provider: in the benefits journey the choice of plans sits in benefits programme design and the context map connects benefits providers to Organizational well-being directly.
 - The need is withdrawn while suppliers are being compared.
@@ -67,7 +75,7 @@ Not settled; each is an open question:
 - [Workplace technology stays within Business Support's security and access policies](../policies/workplace-technology-within-security-and-access-policies.md) (Management Team, draft): what is sourced for workplace technology stays within those policies.
 - [Benefit plans under federal law](../policies/benefit-plans-under-federal-law.md) (Management Team, draft; external constraint; US federal and Canada federal only). Linked for the benefits journey only: this capability states none of it, and whether choosing a benefits provider carries duties of its own is listed as evidence needed.
 - "Personal data stays inside this domain" (Management context map, section 2, Human Resources). Recorded there, with no catalog entry: a need that comes from Human Resources reaches Procurement without facts about any person.
-- The decision that the Technical Team selects vendors every product depends on (Management domain map, Decisions from review; no catalog entry).
+- The decision that the Technical Team recommends vendors every product depends on, its choice binding on technical fit, and Procurement confirms the vendor checks and contracts with the vendor (conflict 22; open point 4).
 - The limits for outside buying (Governance; Management glossary, "Delegated limits"). Not yet defined, so no rule can be linked.
 
 ## Used by
@@ -88,11 +96,11 @@ Not settled; each is an open question:
 
 1. Who chooses a benefits provider. Stage 3 names this capability and benefits programme design together; the benefits programme design contract has a role holder in Organizational well-being choose the programme from an adviser's options, and the context map connects "Benefits & wellness providers" to Organizational well-being, not to Procurement. Whether the Corporate buyer chooses the provider, the Well-being and safety coordinator chooses the plans, or one choice covers both is not recorded.
 2. Whether every outside expert service another Management domain uses is sourced here (policy, open question 4). The journey maps propose it case by case; for insurers and brokers it is a recorded gap.
-3. Whether screening under the trade-compliance programme is a condition of a choice. *Buying for the corporation* places Sanctions and export screening in the same stage; the benefits journey does not name it. No context-map row links Procurement and Compliance, and the law behind the screening is not in the RAG.
-4. Whether Business Support's vendor security requirements are a condition of a choice (*Managing a corporate vendor from selection to exit*, stage 2, places them after sourcing).
+3. Decided (Shared Operations 6): sanctions screening, with the security, privacy and supplier-risk checks, runs during the vendor assessment and is a condition of signature. Still open: no context-map row links Procurement and Compliance for the screening, and the law behind it is not in the RAG. The decision needs agreement from `bss-data-management-security`, `bss-procurement-advisory` and `bss-legal`.
+4. Decided (Shared Operations 6): Business Support's vendor security requirements are checked during the vendor assessment, as a condition of signature. Where the assessment sits against this capability and supplier risk and exit planning is not recorded.
 5. What a choice is measured against, how many quotes or proposals are needed, and whether a choice may be made from one supplier: nothing is recorded.
 6. Whether the confirmation of need and budget (*Buying for the corporation*, stage 1) is required before sourcing starts, and whether the approval of the choice and the approval of the order (corporate purchasing) are one approval or two.
 7. No context-map row carries a need from another Management domain into Procurement (the same gap as corporate purchasing, open question 4).
 8. A supplier's contact is often a person. Whether quotes and proposals held here carry personal data is not recorded.
-9. The Technical Team's journey *build or buy decision* uses this capability at stage 4, while the decision gives the selection of vendors every product depends on to the Technical Team: where a bought technical component that is not shared is sourced is not recorded.
+9. The Technical Team's journey *build or buy decision* uses this capability at stage 4, while the decision gives the selection of vendors every product depends on to the Technical Team: where a bought technical component that is not shared is sourced is not recorded. Shared Operations 7 now settles it by use: a component the corporation or more than one team uses is bought here, one team's own is bought by that team, and the build-or-buy outcome is a recommendation. Answered (conflict 22; open point 4): the Technical Team recommends it and its choice binds on technical fit; Procurement confirms that the vendor checks are met, holds the contract and signs, and Legal drafts.
 10. "Supplier" and "vendor" are used for the same parties.

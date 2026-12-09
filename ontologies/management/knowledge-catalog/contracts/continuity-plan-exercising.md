@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
 ---
 
 # Continuity plan exercising: capability contract
@@ -46,7 +48,7 @@ Promises Corporate continuity planning and the Enterprise risk officer that what
 ## Preconditions
 
 1. A corporate continuity plan has been approved and stands (`mgmt:catalog/contract/corporate-continuity-planning`, guarantee 1; scenario "No exercise of the corporate plan is held when no plan has been approved").
-2. For what a declared emergency showed: the emergency has been declared and recorded in Enterprise risk with its binding decisions (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantees 2 and 6; scenario "What a declared emergency showed reaches the continuity plan and the teams keep their reviews", Given). Whether it must also have been closed is open (entry, open question 2).
+2. For what a declared emergency showed: the emergency has been declared and recorded in Enterprise risk with its binding decisions (`mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantees 2 and 6; scenario "What a declared emergency showed reaches the continuity plan and the teams keep their reviews", Given). It must also have been closed: the binding decisions are reviewed afterwards (steward survey Risk & Compliance 1; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 9).
 3. For reading findings: findings have been recorded.
 
 ## Guarantees
@@ -57,7 +59,9 @@ Promises Corporate continuity planning and the Enterprise risk officer that what
 4. An exercise declares no emergency and decides nothing; emergency access used in it is held and used in Workplace technology & support (`mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk`, points 1 to 3 and 5). No scenario: it follows from where those responsibilities sit.
 5. What a declared emergency showed is recorded and fed back as exercise findings are, and each team's post-incident review remains the team's, taken as given and neither held nor approved here ("What a declared emergency showed reaches the continuity plan and the teams keep their reviews"; journey outcome and stage 7 gap).
 6. No product's own recovery is rehearsed in the corporate exercise ("A product's own recovery is not rehearsed in the corporate exercise"; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
-7. Nothing is invented where how often the plan is exercised, its scenarios, the place of a corporate emergency review or personal data in findings is not recorded: the work stops on the open question (entry, open questions 1 to 5).
+7. Nothing is invented where how often the plan is exercised, its scenarios or the place of a corporate emergency review is not recorded: the work stops on the open question (entry, open questions 1, 3 and 4).
+8. Findings, and every continuity input taken from them, name responsibilities only, never a person (steward survey Risk & Compliance 7). No scenario yet.
+9. What a declared emergency showed is recorded only once the emergency is closed, since its binding decisions are reviewed afterwards (steward survey Risk & Compliance 1). No scenario yet.
 
 ## Error behaviour
 
@@ -73,10 +77,8 @@ All codes are *new*, proposed in this run's notes, except where marked existing.
 | A team's post-incident review is to be held, changed or approved here | `mgmt.not-permitted.team-post-incident-review-not-taken-over` | The team's review stands as the team gave it (guarantee 5) | Leaves the review to the team |
 | A product's recovery is to be rehearsed in the corporate exercise | `mgmt.not-permitted.product-recovery-not-exercised-here` | Nothing is rehearsed for the product (guarantee 6) | Leaves it to the Product Team's recovery exercising |
 | It must be known whether the review of a declared emergency sits here | `mgmt.undecided.corporate-emergency-review-not-assigned` | What the emergency showed is kept as given; it is not treated as a reviewed finding | Stops and raises the open question (entry, open question 1) |
-| The review is to start before the emergency is closed | `mgmt.undecided.emergency-closure` (existing) | The emergency stays declared | Stops and raises the open question (entry, open question 2) |
 | How often the plan is exercised, or on which scenarios, is needed | `mgmt.undecided.exercise-schedule-and-scope-not-defined` | Nothing is assumed (guarantee 7) | Stops and raises the open question (entry, open question 3) |
 | An input reaches Enterprise risk over a link no context map records | `mgmt.undecided.continuity-input-link-not-agreed` (existing) | The input is kept as given and is not treated as agreed | Stops and raises the open question (entry, open question 4) |
-| Facts about a person are to be recorded with findings | `mgmt.undecided.personal-data-in-exercise-findings` | Nothing about the person is recorded | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -108,8 +110,8 @@ Edges inside `mgmt:journey/cross-team-emergency`, only where the sources show th
 ## Open questions
 
 1. Whether the corporate review of a declared emergency sits here or needs its own capability (entry, open question 1).
-2. Whether the review waits for closure (entry, open question 2).
+2. *Decided (steward survey Risk & Compliance 1):* the review follows closure (precondition 2, guarantee 9). The refusal of a review before closure has no error code yet (steward-survey knock-on notes).
 3. How often the plan is exercised and on which scenarios (entry, open question 3).
 4. The teams' post-incident findings, a Product Team's recovery results and Workplace technology & support's part in an exercise cross no context-map row (entry, open question 4). Until they do, the post-incident review edges stay `parallel_with`.
-5. Personal data in findings (entry, open question 5).
+5. *Decided (steward survey Risk & Compliance 7):* findings name responsibilities only (guarantee 8). The refusal of a finding that names a person has no error code yet (steward-survey knock-on notes).
 6. Whether a law, insurer or customer contract requires exercising (entry, open question 6).

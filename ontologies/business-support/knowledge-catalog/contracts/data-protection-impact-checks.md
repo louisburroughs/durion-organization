@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/data-protection-impact-checks
 graph_nodes: [bss:capability/data-protection-impact-checks]
-sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)"]
 ---
 
 # Data protection impact checks: capability contract
@@ -30,6 +30,7 @@ Promises a team that asks an approved result of how its plan, or a vendor it is 
 | --- | --- | --- | --- |
 | The approved result of the check | The privacy impact found, and which published requirements the plan meets and does not meet | The team that asked. Open: no context-map row (open question 1) | no |
 | A compliant path | What the team can do so that the plan meets the published requirements | The team that asked | no |
+| Recommended contract terms | For a vendor, the privacy terms the result recommends, which the team decides whether to adopt | Contract drafting (Legal, Contract support) (Data Management & Security 12). Open: no context-map row yet | no |
 | The record of the approval | That the Privacy officer approved the result before it was passed on | Privacy & data protection | no |
 
 ## Preconditions
@@ -45,6 +46,9 @@ Promises a team that asks an approved result of how its plan, or a vendor it is 
 3. Where the plan does not meet a published requirement, the team is given a compliant path with the result, not only a refusal (scenario "A plan that does not meet a requirement is answered with a compliant path"). Open: what follows when no compliant path is found.
 4. A check sets and changes no privacy requirement (same scenario).
 5. A check of a vendor or a recruiting partner chooses nobody and approves or refuses no purchase (scenario "A recruiting partner's handling of candidate data is checked before the team chooses"; `bss:catalog/policy/procurement-advice-is-advisory`).
+6. For a vendor, the approved result reaches the team before it chooses, and reaches contract drafting as recommended terms; the team decides which it adopts (scenario "A vendor's privacy check comes before the choice and reaches contract drafting as recommended terms"; Data Management & Security 12).
+7. A privacy referral of a team's research or assessment work runs alongside the work and does not stop it (scenario "A privacy referral runs alongside the work and does not stop it"; Data Management & Security 18).
+8. For a recruiting partner who handles personal data, the approved result is a condition of engaging the partner, with the vendor security check: a partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite; otherwise another partner is sought; a changed requirement starts a re-check (scenario "A recruiting partner who fails the check is not engaged unless an exception is recorded"; People Enablement 10).
 
 ## Error behaviour
 
@@ -58,7 +62,7 @@ New codes are proposed in this run; the others exist in `errors.md`.
 | An approved result is asked for and none is recorded for the plan | `bss.not-found.no-privacy-check-recorded` (new) | No result is stated that has not been approved | Asks for a check |
 | No published privacy requirement covers the plan | `bss.not-found.no-privacy-requirement-published` (existing) | No requirement is stated that has not been published as one (guarantee 4) | Raises the need with the Privacy officer |
 | It cannot be told which jurisdictions' requirements the plan is to be checked against | `bss.undecided.privacy-jurisdictions-in-scope` (existing) | Open | Stops and raises the open question |
-| It is asked whether the plan may go ahead, or a partner be engaged, without a check | `bss.undecided.privacy-check-required` (new) | Open | Stops and raises the open question (entry, open question 2) |
+| It is asked whether a planned feature or process may go ahead without a check (for a vendor or partner the check comes before the choice; a referral of research or assessment work stops nothing) | `bss.undecided.privacy-check-required` (new) | Open | Stops and raises the open question (entry, open question 2) |
 | No compliant path is found, or a partner will not meet a requirement, and the team asks what it must do | `bss.undecided.no-compliant-path-found` (new) | The result stands as approved; nobody is chosen or refused (guarantee 5). Open: what follows | Stops and raises the open question (entry, open question 3) |
 | A request, a description or a result is to pass to or from a team or subdomain that no context-map row links to Privacy & data protection for it | `bss.undecided.privacy-check-handover-message` (new) | Open | Stops and raises the open question (open question 1) |
 
@@ -76,7 +80,8 @@ Only edges to capabilities of `bss:journey/recruiting-partner-engagement`.
 | --- | --- | --- | --- |
 | `bss:capability/data-protection-impact-checks` | requires | `bss:capability/recruiting-partner-search` | Precondition 3: the partners whose handling is checked are the ones the search found (stage 2 before stage 3) |
 | `bss:capability/data-protection-impact-checks` | parallel_with | `bss:capability/vendor-security-requirements-guidance` | Both at stage 3; no source orders them (entry, open question 6) |
-| `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4. Not `requires`: no source makes the check a condition of choosing (entry, open question 2) |
+| `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4: the check comes before the choice (Data Management & Security 12). Not `requires`: the team still chooses |
+| `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/contract-drafting` | Results reach drafting as recommended terms (Data Management & Security 12). Proposed edge; not in the graph |
 | `bss:capability/data-protection-impact-checks` | precedes | `pt:capability/team-vendor-management` | Stage 3 before stage 4 (choice of partner by the team) |
 
 ## Links
@@ -84,7 +89,7 @@ Only edges to capabilities of `bss:journey/recruiting-partner-engagement`.
 - Capability entry: [`../capabilities/data-protection-impact-checks.md`](../capabilities/data-protection-impact-checks.md)
 - Specification: [`../specifications/data-protection-impact-checks.feature`](../specifications/data-protection-impact-checks.feature)
 - Rules: [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md); [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md)
-- Decisions: none recorded on this capability. Business Support domain map, Purpose and Scope decisions, "Data management & security".
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 12 and 18 (7 December 2026). Business Support domain map, Purpose and Scope decisions, "Data management & security".
 - Cross-domain contracts it relies on: none. No context-map row carries a check between Privacy & data protection and another domain or team.
 
 ## Open questions

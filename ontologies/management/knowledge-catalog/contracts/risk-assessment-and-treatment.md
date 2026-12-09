@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
 ---
 
 # Risk assessment and treatment: capability contract
@@ -41,7 +43,8 @@ Promises the domain or team that owns a risk that the risk is assessed and ranke
 | The agreed treatment | The treatment as agreed with the owner | Enterprise risk (the register); the owning domain or team | no |
 | An obligation a treatment creates | An obligation or control to be published | Compliance (context map, "Obligations; control status") | no |
 | The risk's current state | Treated, transferred, accepted within appetite or closed (journey outcome) | Enterprise risk (the register) | no |
-| Risk input to delegated limits | Open: what it is (entry, open question 1) | Governance. Open: no context-map row | no |
+| Risk input to delegated limits | The assessment, against the appetite, of a candidate limit that has first been entered in the register (steward survey Risk & Compliance 6; domain map, Decisions from review, 7 December 2026). Open: its form (entry, open question 1) | Governance. Open: no context-map row | no |
+| The conditions the risk position requires of hires | Conditions of employment the risk position calls for | Insurance programme management (same subdomain), which passes them to Talent acquisition with insurers' conditions (steward survey Risk & Compliance 3) | no |
 
 ## Preconditions
 
@@ -57,6 +60,8 @@ Promises the domain or team that owns a risk that the risk is assessed and ranke
 4. An agreed treatment is followed up until it is done, and the register shows the risk's current state ("An agreed treatment is followed up until it is done").
 5. An obligation or control a treatment creates is made known to Compliance ("An obligation a treatment creates passes to Compliance").
 6. Ranking a risk and agreeing a treatment are done by people; an AI agent may score and chase follow-up, and never records an agreement nobody gave (graph mode reason; candidate).
+7. Nothing is assessed until it is entered in the register: a candidate limit or a revenue concentration is entered first and assessed before funding envelopes are set ("A risk not yet in the register is not assessed"; steward survey Risk & Compliance 6; domain map, Decisions from review, 7 December 2026).
+8. The conditions of employment the risk position requires are supplied to Insurance programme management, which passes them to Talent acquisition; nothing is sent to Talent acquisition from here directly (steward survey Risk & Compliance 3). No scenario yet.
 
 ## Error behaviour
 
@@ -71,7 +76,7 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | The owner and Enterprise risk do not agree a treatment, and it must be known what follows | `mgmt.undecided.risk-treatment-disagreement` | Nothing is imposed (guarantee 3) | Stops and raises the open question (entry, open question 3) |
 | A residual risk stays above the appetite, and it must be known who accepts it | `mgmt.undecided.risk-position-above-appetite` (new in the same run as above) | The risk stays open in the register | Stops and raises the open question (entry, open question 2) |
 | It is not clear which domain or team owns the risk | `mgmt.undecided.risk-owner-not-identified` | No treatment is put to an assumed owner | Stops and raises the open question (entry, open question 6) |
-| Risk input to the drafting of delegated limits is asked for | `mgmt.undecided.risk-input-to-delegated-limits` | Nothing is passed as risk input on an assumption | Stops and raises the open question (entry, open question 1) |
+| Risk input to the drafting of delegated limits is asked for in a form not yet defined (the candidate limit is entered and assessed first, guarantee 7) | `mgmt.undecided.risk-input-to-delegated-limits` | Nothing is passed as risk input on an assumption | Stops and raises the open question (entry, open question 1) |
 | An assessment or a treatment would name a person | `mgmt.not-permitted.individual-data-in-risk-reporting` (new in the same run as above) | Nothing about a person is recorded | Supplies the aggregate |
 
 ## Rules enforced
@@ -97,12 +102,12 @@ No edge is reported to `mgmt:capability/capital-allocation` (same stage): no sou
 - Capability entry: [`../capabilities/risk-assessment-and-treatment.md`](../capabilities/risk-assessment-and-treatment.md)
 - Specification: [`../specifications/risk-assessment-and-treatment.feature`](../specifications/risk-assessment-and-treatment.feature)
 - Rules: [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
-- Decisions: none recorded for this capability.
+- Decisions: Management domain map, Decisions from review, "Must a risk be in the register before it is assessed, and does risk insight go back to every reporter?" (7 December 2026); steward survey Risk & Compliance 3 and 6.
 - Cross-domain contracts it relies on: none of its own. The risks it assesses arrive on [`capital-planning-to-enterprise-risk-financial-exposure`](capital-planning-to-enterprise-risk-financial-exposure.md) and [`product-portfolio-management-to-enterprise-risk-product-and-delivery-risk`](product-portfolio-management-to-enterprise-risk-product-and-delivery-risk.md), through the register. No row carries a treatment back to an owner, or risk input to Governance.
 
 ## Open questions
 
-1. What the risk input to delegated limits is, and whether a context-map row is to carry it (entry, open question 1). Its answer decides whether delegated limit setting `requires` this capability.
+1. *Decided in part (steward survey Risk & Compliance 6):* the input is the assessment of a candidate limit entered in the register first, made before funding envelopes are set. Its form, and whether a context-map row to Governance carries it, are open (entry, open question 1). The decision supports `requires` from delegated limit setting to this capability (steward-survey knock-on notes).
 2. Who accepts a residual risk above the appetite (entry, open question 2).
 3. What follows a disagreement on a treatment (entry, open question 3).
 4. The scoring and ranking method, and the risk appetite (entry, open question 4).

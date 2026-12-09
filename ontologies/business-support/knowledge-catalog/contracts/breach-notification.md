@@ -19,11 +19,13 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
 ---
 
 # Breach notification: capability contract
 
-Promises Security operations & incident response, and through it the affected team, that the facts of a security incident involving personal data are assessed for notification duties with outside legal expertise, that the Privacy officer decides and the decision is recorded with its reasons, and that in a declared emergency no outside notice leaves without Brand & corporate communications' approval. Written for one journey: *Advising a team when a vendor fails to deliver* (`bss:journey/vendor-failure-advice`, stage 2). It states no law.
+Promises Security operations & incident response, and through it the affected team, that the facts of a security incident involving personal data are assessed for notification duties with outside legal expertise; that the Privacy officer decides on the scope known and revisits the decision as the scope fills, and records it with its reasons; that notices are approved in Privacy & data protection and go to authorities on the Data protection authorities row; that the affected team's Customer success & accounts receives the decision and tells its customers; and that in a declared emergency no public message leaves without Brand & corporate communications' approval. Written for one journey: *Advising a team when a vendor fails to deliver* (`bss:journey/vendor-failure-advice`, stage 2), with the decision of 7 December 2026 (Data Management & Security 7). It states no law.
 
 ## Inputs
 
@@ -34,6 +36,7 @@ Promises Security operations & incident response, and through it the affected te
 | The outside assessment | Whether notice duties apply, by jurisdiction, and to whom | Third-party outside legal expertise (graph provider). Open: which service, and by which route (open question 2) | Open (open question 6) | always |
 | The Privacy officer's decision | Whether Durion notifies, and the reasons | Privacy officer | no | always |
 | The terms of the contracts involved | Who notifies under the vendor's contract and any customer contract | Open: the team holds its vendor contracts; Contract obligation advice (Legal) is used at stage 3 of the breach journey (open question 3) | no | when a vendor or a customer is involved |
+| The facts of a breach at a team's vendor | What the vendor reported and what it touched | The team that holds the vendor contract (Procurement Advisory 9, answered with Data Management & Security 7) | Open | when the breach is at a team's vendor |
 | The emergency status | That the Management Team has declared an emergency the breach is part of | Enterprise risk (Management Team), through Security incident escalation | no | when there is one |
 
 ## Outputs
@@ -42,23 +45,34 @@ Promises Security operations & incident response, and through it the affected te
 | --- | --- | --- | --- |
 | The question put to the outside expertise | The incident's facts and scope as needed for the assessment | External party: third-party outside legal expertise. Open (open question 2) | Open (open question 6) |
 | The recorded decision | Notify or not, with the reasons and the outside assessment it rests on | Held in Privacy & data protection; Security incident responder informed | no, unless the reasons name a person (open question 7) |
-| The prepared notices | Draft notices to authorities and to affected people | Privacy officer; in a declared emergency, Brand & corporate communications (Management Team) for approval. Open outside an emergency (open question 4) | yes where a notice is addressed to an affected person |
+| The approved notices | Notices to authorities and to affected people, approved in Privacy & data protection | Privacy officer (Data Management & Security 7) | yes where a notice is addressed to an affected person |
+| The notice to an authority | The approved notice | External party: Data protection authorities, on the row "Data protection authorities | Privacy & data protection | notifications, inquiries", through an anti-corruption layer (Data Management & Security 7) | Open: as the notice |
+| The decision for the affected team | That customers of its product are to be told, and what of the breach they are told | The affected Product Team's Customer success & accounts (`pt:subdomain/customer-success-accounts`), on a new row not yet in the context maps (Data Management & Security 7) | Open |
+| A public message for approval | What Durion says in public about a breach that is part of a declared emergency | Brand & corporate communications (Management Team), for approval (Data Management & Security 7) | no |
+| The facts for an authority's later inquiry | What Privacy & data protection knows of the breach and the notice | Compliance (Management Team), which leads the inquiry (Data Management & Security 7; `mgmt:catalog/policy/compliance-leads-every-government-inquiry`) | Open |
+| Summary of the notification decision | The notification decision, without the incident record (Business Support steward survey, Procurement Advisory 10). No context-map row carries it yet | Vendor management advice (Procurement Advisory), for stages 3 to 6 of `bss:journey/vendor-failure-advice` | no |
 
 ## Preconditions
 
 1. Breach notification triggers have been handed on by Security operations & incident response (scenario "The assessment starts from the triggers Security incident response hands on"; context-map row).
-2. To decide: the outside assessment has been received (scenario "Outside expertise assesses and the Privacy officer decides").
+2. To decide: the outside assessment has been received (scenario "Outside expertise assesses and the Privacy officer decides"). The decision is taken on the scope known at the time; a complete inventory is not a precondition (scenario "The decision is taken on the known scope and revisited as the scope fills").
 3. To prepare notices: the Privacy officer has decided that Durion notifies (graph description; *Proposed* order, no scenario covers it).
-4. For a notice in a declared emergency: Brand & corporate communications approves it before it leaves (scenario "In a declared emergency an outside notice is approved in Brand & corporate communications").
+4. For a public message in a declared emergency: Brand & corporate communications approves it before it leaves (scenario "In a declared emergency only public messages are approved in Brand & corporate communications").
+5. To deliver a notice to an authority or to affected people: it has been approved in Privacy & data protection (scenario "Notices are approved in Privacy & data protection and go to authorities on the Data protection authorities row").
 
 ## Guarantees
 
 1. Whether the incident triggers notification duties is assessed from the facts Security incident response handed on; the incident is not investigated or contained here ("The assessment starts from the triggers Security incident response hands on").
 2. The Privacy officer decides; the outside assessment alone is never the decision ("Outside expertise assesses and the Privacy officer decides"; graph mode reason).
 3. A decision not to notify is recorded with its reasons ("A decision not to notify is recorded with its reasons"; journey outcome).
-4. In a declared emergency, what is said outside is coordinated and approved in Brand & corporate communications, and no notice leaves without that approval ("In a declared emergency an outside notice is approved in Brand & corporate communications"; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3).
+4. In a declared emergency, public messages are coordinated and approved in Brand & corporate communications, and no public message leaves without that approval; notices to authorities and affected people stay with Privacy & data protection ("In a declared emergency only public messages are approved in Brand & corporate communications"; "In a declared emergency notices to authorities and affected people stay with Privacy & data protection"; Data Management & Security 7; `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3, read for a breach as the decision narrows it).
 5. No law is stated or applied by assumption: where the jurisdictions or the duty are not known, the question is raised rather than a duty assumed absent (entry, Evidence; *Proposed* shape).
-6. Nothing is delivered to an authority or to affected people by this contract: delivery, and who approves a notice outside a declared emergency, are open (entry, open questions 4 and 5; *Proposed* shape pending those decisions).
+6. Notices are approved in Privacy & data protection, and a notice to an authority goes from Privacy & data protection on the Data protection authorities row ("Notices are approved in Privacy & data protection and go to authorities on the Data protection authorities row"; Data Management & Security 7).
+7. The decision is taken on the scope known and revisited, and recorded again, as the scope fills ("The decision is taken on the known scope and revisited as the scope fills").
+8. A later inquiry from an authority is led from Compliance, and Privacy & data protection supplies the facts ("A later inquiry from an authority is led from Compliance"; `mgmt:catalog/policy/compliance-leads-every-government-inquiry`).
+9. Where customers of a product are to be told, the decision reaches the Product Team's Customer success & accounts, which tells its customers; Privacy & data protection does not tell a team's customers itself ("The affected team tells its customers").
+10. For a breach at a team's vendor, the facts come from the team that holds the vendor contract ("For a breach at a team's vendor, the team supplies the facts").
+11. For a breach at a team's vendor, a summary of the notification decision passes to Vendor management advice for stages 3 to 6 of vendor failure advice; the incident record does not ("Vendor failure advice receives the notification decision in summary"; Business Support steward survey, Procurement Advisory 10).
 
 ## Error behaviour
 
@@ -70,15 +84,17 @@ Promises Security operations & incident response, and through it the affected te
 | The outside expertise's route is not defined, or what may go to it about people is not decided | `bss.undecided.breach-expert-service-route` | Nothing about a person goes out by assumption | Stops and raises the open question (open questions 2 and 6) |
 | Notices are to be prepared and no decision to notify is recorded | `bss.not-ready.notification-decision-not-recorded` | No notice is prepared | Waits for the Privacy officer's decision |
 | It is not decided who notifies under the vendor's or a customer's contract | `bss.undecided.notifying-party-under-contract` | No notice is prepared for a party that may not be Durion's to notify | Stops and raises the open question (open question 3) |
-| A notice is to leave during a declared emergency without Brand & corporate communications' approval | `bss.not-permitted.outside-notice-in-declared-emergency-not-approved` | The notice does not leave (guarantee 4) | Takes it to Brand & corporate communications |
-| A notice is to be approved or delivered outside a declared emergency, and no approver or delivery route is decided | `bss.undecided.breach-notice-approval-and-delivery` | Nothing is delivered (guarantee 6) | Stops and raises the open question (open questions 4 and 5) |
+| A public message is to leave during a declared emergency without Brand & corporate communications' approval | `bss.not-permitted.outside-notice-in-declared-emergency-not-approved` | The public message does not leave (guarantee 4); notices to authorities and affected people are not held by this rule | Takes it to Brand & corporate communications |
+| A notice is to be delivered and has not been approved in Privacy & data protection | `bss.not-ready.breach-notice-not-approved` (*new*) | Nothing is delivered (guarantee 6) | The Privacy officer approves it, then it is delivered |
+| The decision for the affected team is to be passed on and the row to Customer success & accounts is not yet in the context maps | `bss.undecided.breach-decision-to-team-handover-message` (*new*) | The decision is recorded and the team is told directly, not over an assumed message | Raises the open question (open question 9) |
 | A recorded decision asked for does not exist | `bss.not-found.no-notification-decision-recorded` | Nothing is changed | Checks which incident is meant |
 
 ## Rules enforced
 
-- `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3: guarantee 4 and its error.
+- `mgmt:catalog/policy/outside-communications-in-the-corporations-name`, point 3: guarantee 4 and its error, for public messages only (Data Management & Security 7).
 - `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`: whether an emergency is declared is the Management Team's, not this capability's (input "The emergency status").
-- `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company` and `mgmt:catalog/policy/compliance-leads-every-government-inquiry`: not applied here; whether they govern a breach notice is open (open question 5), so delivery is held open (guarantee 6).
+- `mgmt:catalog/policy/compliance-leads-every-government-inquiry`: guarantee 8 (later inquiries).
+- `mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`: not applied here; whether it governs a breach notice is open (open question 5).
 - The graph's mode and provider (AI-assisted, third-party, candidate): guarantee 2.
 
 ## Related capabilities
@@ -95,7 +111,7 @@ Edges to capabilities of this journey only.
 - Capability entry: [`../capabilities/breach-notification.md`](../capabilities/breach-notification.md)
 - Specification: [`../specifications/breach-notification.feature`](../specifications/breach-notification.feature)
 - Rules: [`../policies/security-incidents-coordinated-below-declared-emergency.md`](../policies/security-incidents-coordinated-below-declared-emergency.md), [`../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md`](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), [`../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md`](../../../management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md), [`../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md`](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md)
-- Decisions: Management domain map, Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?"; Business Support domain map, Decisions from review, "Does Business Support lead emergencies that cross teams?"
+- Decisions: Management domain map, Decisions from review, "Who coordinates and approves what Durion says outside during a declared emergency?"; Business Support domain map, Decisions from review, "Does Business Support lead emergencies that cross teams?"; Business Support decisions from the steward survey, Data Management & Security 7 (7 December 2026)
 - Cross-domain contracts it relies on: none written. The row "Regulatory & compliance advisory → Privacy & data protection, legal requirements" has a contract (`bss:catalog/contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements`), but it carries standing legal requirements, not an assessment of one incident. No contract exists for the "privacy obligations" row with Compliance or for the Data protection authorities row.
 
 ## Open questions
@@ -103,8 +119,9 @@ Edges to capabilities of this journey only.
 1. Which US states and Canadian provinces apply (entry, open question 1).
 2. Which outside expertise assesses, and by which route (entry, open question 2).
 3. Who notifies for a breach at a vendor, or for data held for a business customer (entry, open question 3).
-4. Who approves a notice outside a declared emergency (entry, open question 4).
-5. Who delivers notices to authorities: Privacy & data protection by the external-party row, or Compliance under its single-point-of-contact rule and the disclosure gate (entry, open question 5). Needs agreement from `mgmt-risk-compliance`.
+4. Decided (Data Management & Security 7): notices are approved in Privacy & data protection (entry, open question 4).
+5. Decided (Data Management & Security 7): notices go from Privacy & data protection on the Data protection authorities row, and later inquiries are led from Compliance. Still open: whether the disclosure gate applies to a breach notice (entry, open question 5). Needs agreement from `mgmt-risk-compliance`.
 6. What may go to the outside expertise about people (entry, open question 6).
 7. What the record of the decision holds, who may read it, how long it is kept (entry, open question 7).
 8. What the law requires, in the US (federal and the states involved) and in Canada: no source in the RAG (entry, Evidence).
+9. The row that carries the decision to the Product Team's Customer success & accounts is decided but not in the context maps; no cross-domain contract is written for it (entry, open question 9). Needs agreement from `pt-customer-experience`.

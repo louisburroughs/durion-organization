@@ -13,6 +13,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/capability/offboarding
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
 ---
 
 # Exit feedback collection
@@ -53,6 +54,7 @@ The reasons the person gave are recorded in Talent retention and available to re
 Settled by a recorded statement:
 
 - What a person said stays inside Human Resources: "Personal data stays inside this domain" (Management domain map). Outside Human Resources, people-risk signals are aggregate only, "never individual data" (domain map, Organizational well-being; context map, Organizational well-being to Enterprise risk).
+- Exit feedback is voluntary: the person may decline. It sits beside offboarding, not in it, and is asked before access is recovered. Teams receive aggregates only, never what one person said (steward survey Human Resources 4).
 
 Stated in the graph only (candidate):
 
@@ -61,10 +63,9 @@ Stated in the graph only (candidate):
 
 Not settled; each is an open question:
 
-- The person gives no reasons. The graph says the capability gathers "the reasons people give"; nothing says a person must answer or may be asked again.
+- Whether a person who declines is asked again.
 - The person leaves by termination or in a collective separation, or has died. Only the resignation and retirement journey uses the capability.
-- So few people leave that an aggregate would still point to one person.
-- The leaver's own team, or another team, asks what the person said (`tech:journey/departure-during-development`, stage 3, "Learning from the departure", uses this capability with the Technical Team's Learning effectiveness review).
+- So few people leave that an aggregate would still point to one person, and so what a team may receive.
 - What the person says is a complaint about conduct or pay, which is received in Employment & separation (domain map).
 
 ## Rules it depends on
@@ -95,13 +96,13 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. Whether exit feedback is part of [Offboarding](offboarding.md) or beside it (offboarding entry, open question 6). The graph has it as a capability of its own in another subdomain, started by a signal from offboarding; offboarding's contract names no such output.
-2. When the person is asked. The journey puts exit feedback at stage 6, after the recovery of devices and the removal of access at stage 5 and after the settlement of final pay. Nothing says whether the person is asked while still employed, or how a person is reached once access is removed. For the steward.
+1. **Closed** (steward survey Human Resources 4): beside [Offboarding](offboarding.md), not part of it.
+2. **Closed** (steward survey Human Resources 4): asked before access is recovered. `mgmt:journey/voluntary-separation` still puts exit feedback at stage 6, after access removal at stage 5; the reorder is listed for the graph in the knock-on notes.
 3. The "set limits" within which AI gathers and summarises: what may be asked, what may be kept, and what a person reviews afterwards. Not recorded; the capability's mode rests on them.
-4. Whether a person may decline, and whether a person is asked again.
+4. A person may decline (steward survey Human Resources 4); whether a person is asked again is open.
 5. Which departures it covers: a termination, a collective separation and a death are not in any journey that uses it.
 6. How feedback is made aggregate, and what happens when few people leave. The same gap is recorded for engagement signals ("How they are measured while individual data stays inside the domain is not decided").
-7. What, if anything, the leaver's own team learns. The Technical Team's journey uses the feedback to learn from a departure; no context-map row carries anything from Talent retention to a team, and Product Teams have no manager to receive it. Needs agreement from `tech-talent-development`, `tech-team-management`, `pt-management`, `bss-team-management` and `mgmt-team-management`.
+7. Partly closed (steward survey Human Resources 4): teams receive aggregates only. No context-map row carries the aggregate from Talent retention to a team; the Technical Team's journey (`tech:journey/departure-during-development`, stage 3) must work from aggregates.
 8. What "retention work" is as a destination: the graph's Retention risk review and Pay and reward decisions are both in Talent retention; neither names exit feedback as an input in a catalog entry.
 9. What happens when the feedback holds a complaint: whether and how it passes to employee relations in Employment & separation, and whether the person is told.
 10. How long what a person said is kept. The retention schedule is set in Business Support's Records management & retention; no period is recorded for it. Needs agreement from `bss-data-management-security`.

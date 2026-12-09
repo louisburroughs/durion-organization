@@ -16,6 +16,10 @@ sources:
   - pt:catalog/contract/feature-implementation
   - pt:catalog/contract/live-product-maintenance
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
 ---
 
 # Automated testing
@@ -62,11 +66,12 @@ Settled by a recorded decision, a catalog rule or an established guideline:
 - **A test drafted by AI is used only once approved** (graph mode reason).
 - **Deployment is not done here.** A tested change goes to DevOps as a release (row "releases"); tests run in DevOps' pipeline on tooling the Technical Team supplies, and the Technical Team runs nothing in production (Technical domain map, Decisions from review).
 - **A mandatory change is tested like any other change** in the team's own product (journey stage 4; [mandatory cross-team change policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), point 3).
+- **No release over a failed test.** A change passes to DevOps only after the Product engineer approves it and its automated tests pass; a failing change is never released, and a broken test is fixed as its own change (decided 7 December 2026, Product Development 7).
+- **Test data is synthetic or masked.** Anything else needs an exception in Security policy & risk (Product Development 15).
+- **A model change** is tested with evaluation tooling fit for the new model when the Technical Team offers it, otherwise with the team's own tests, recording the gap (Product Development 5).
 
 Not settled; each is an open question:
 
-- Whether anyone may release a change over a failed test, and who.
-- Whether tests may use customer data or production data, and on what terms (Business Support's security and privacy policies bind; no catalog entry says how they apply to testing).
 - Whether the Technical Team's tooling for a mandatory change includes tests the team must run (`tech.undecided.mandatory-change-tooling-use-binding`).
 - Whether the tests show the change done for Shared services management (`tech.undecided.mandatory-change-completion-evidence`).
 
@@ -105,8 +110,8 @@ Other teams' journeys (from their graphs; not examined for this draft): `tech:jo
 
 ## Open questions
 
-1. **Release over a failed test.** Whether a change whose tests fail may still be released, and who decides. Would change the outcome of the scenario "A change whose tests fail is not released".
-2. **Test data.** Whether tests may use customer or production data, and how Business Support's privacy and security policies apply. Needs agreement from `bss-data-management-security`.
+1. **Release over a failed test.** Settled on 7 December 2026 (Product Development 7): never.
+2. **Test data.** Settled on 7 December 2026 (Product Development 15): synthetic or masked; anything else by exception in Security policy & risk. Needs agreement from `bss-data-management-security`.
 3. **The Technical Team's tooling.** Whether the tooling for a mandatory change carries tests the team must run, and whether test results show the change done (Technical contract `mandatory-change-tooling`, open questions 1 and 2).
 4. **Who approves a drafted test.** The graph says "a role"; this entry assumes the Product engineer.
-5. **What is tested.** Whether accessibility checks and pipeline ontology checks (Technical Team) are part of this capability or run beside it is not recorded.
+5. **What is tested.** Whether accessibility checks are part of this capability or run beside it is not recorded. A Technical Team check the team adopts into its pipeline, such as the pipeline ontology checks, becomes one of Delivery pipeline operation's checks (Product Development 8).

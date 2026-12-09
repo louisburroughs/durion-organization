@@ -145,11 +145,12 @@ operations:
     purpose: "Give the evidence of a member's delivered work, set against the work matched to the member's confirmed commitments, for a TMLU review."
     kind: query
     when_to_use: >-
-      Use it in stage 1 of the shortfall journey, when a member or the team has found a member's
-      commitments not met or disputed and the TMLU steward asks for the evidence.
+      Use it in stage 1 of the shortfall journey, only on request: after a member or the team has
+      raised a shortfall and the TMLU review asks Project management for the evidence.
     when_not_to_use: >-
-      It reads no TMLU and gives nothing of its content. It finds no shortfall and is not a review:
-      the review is held by people in TMLU review.
+      Never unasked, and never to point anyone to a possible shortfall. It reads no TMLU and gives
+      nothing of its content. It finds no shortfall and is not a review: the review is held by people
+      in TMLU review.
     inputs:
       - fact: "The request for evidence of delivered work"
         from: "tech:role/tmlu-steward"
@@ -168,7 +169,7 @@ operations:
         to: "tech:role/tmlu-steward"
         personal_data: true
     preconditions: [2]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 6]
     errors:
       - "tech.not-ready.person-not-a-team-member"
       - "tech.not-found.no-matched-work-for-member"
@@ -183,11 +184,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 4 and 5: whether tracking may point to a possible shortfall itself, who may read a member's evidence, and what counts as delivered."
+    open_note: "Contract open questions 4 and 5: who may read a member's evidence, and what counts as delivered. Only on request after a raised shortfall (Team Management 12); which role supplies it stays parked."
 
 open_questions:
-  - "No operation corrects a status found wrong at the review afterwards: what follows is not recorded (contract open question 3)."
-  - "No operation draws the TMLU steward's attention to matched work not delivered: whether tracking may do so is undecided (contract open question 2)."
+  - "No operation corrects a status found wrong at the review afterwards: how the progress record is corrected is not recorded (contract open question 3). Where evidence was already given, the TMLU review is reopened and the member told (guarantee 7, Team Management 12); no operation here carries that notice yet, since it stays inside the Team Management domain and the reopening sits in TMLU review."
+  - "By decision no operation draws anyone's attention to matched work not delivered: evidence is given only on request after a raised shortfall (guarantee 6, Team Management 12)."
   - "Which work systems are read is not recorded, so no inputs from them can be named (contract open question 1)."
   - "The secondary mode (deterministic) has no operation of its own: which part of tracking is plain code is not recorded."
   - "Other journeys use this capability; those uses are outside this design."

@@ -38,7 +38,7 @@ operations:
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: always
-        note: ""
+        note: "The single revenue expectation; agreed sales targets are never an input (Marketing & Analytics Enablement other 18; guarantee 6)."
       - fact: "Planned spend, with the expected cost of outside goods and services"
         from: "pt:role/team-purchasing-coordinator"
         personal_data: false
@@ -54,6 +54,16 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row carries it; whether it can identify a customer or a person is not recorded (contract open question 4)."
+      - fact: "The agreed roadmap as it stands"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: always
+        note: "Reaches the draft budget only through the forecast (steward survey, Finance 6). No context-map row carries it (contract open question 4)."
+      - fact: "The people the work needs"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "Finance 6. Whether it shows a member's own pay, and so is personal data, is Open (contract open question 3). No context-map row carries it."
       - fact: "Advice on the forecast"
         from: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
@@ -63,8 +73,8 @@ operations:
       - fact: "The drafted forecast with its assumptions, awaiting approval"
         to: "pt:role/team-finance-steward"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [2, 3, 4]
+    preconditions: [1, 2, 4]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "pt.not-ready.revenue-expectations-not-available"
       - "pt.not-ready.planned-spend-not-available"
@@ -109,8 +119,8 @@ operations:
       - fact: "The forecast: the product's projected revenue and costs for the coming periods, including the cost of running it in production, with its assumptions"
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 5]
     errors:
       - "pt.not-found.forecast-not-found"
     permission: "pt:permission/revenue-and-cost-forecasting/approve-forecast"
@@ -125,7 +135,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted forecast and the assumptions it rests on, before it is the forecast."
     open: true
-    open_note: "Contract open question 1: whether the forecast also needs the team's consensus before it stands. Contract open question 6: what happens to the earlier approved forecast."
+    open_note: "Contract open question 6: what happens to the earlier approved forecast. Settled (steward survey, Finance 7): the forecast stands on this approval, with no consensus of the team."
 
   - id: "pt:operation/revenue-and-cost-forecasting/decline-forecast"
     purpose: "Decline the drafted forecast so that it does not stand."
@@ -192,7 +202,7 @@ operations:
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
     preconditions: []
-    guarantees: [1, 2]
+    guarantees: [1, 2, 7]
     errors:
       - "pt.not-found.forecast-not-found"
       - "pt.not-ready.forecast-not-approved"
@@ -207,12 +217,12 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 5: no context-map row carries the forecast outside Team budget & P&L except with a request for budget advice, and Business Support's cross-domain contract does not yet name it; only Product Team roles are callers."
+    open_note: "Contract open question 4: no context-map row carries the forecast outside Team budget & P&L except with a request for budget advice. Settled (Financial Advisory 5 and 7): the team shares its forecast, when it has one, with its request (guarantee 7); Business Support reads nothing directly, so only Product Team roles are callers."
 
 events: []
 
 open_questions:
-  - "No event is written: the cross-domain contract for the advice row (Business Support's) does not name the forecast among what the team hands over (contract open question 5), and no cross-domain contract exists for the row that carries revenue expectations in from Pricing & subscriptions."
-  - "The approver is the capability's owning role. Whether the team must also agree the forecast by consensus is for the steward (contract open question 1); a builder cannot fix when a forecast stands until it is answered."
+  - "No event is written: the cross-domain contract for the advice row (Business Support's) does not yet name the forecast among what the team hands over, though it is now decided that the team shares it with its request (Financial Advisory 5 and 7; contract open question 5), and no cross-domain contract exists for the row that carries revenue expectations in from Pricing & subscriptions."
+  - "The approver is the capability's owning role, and the forecast stands on that approval alone (steward survey, Finance 7)."
   - "The periods a forecast covers and what it must contain are not recorded (contract open questions 2 and 3); a builder cannot fix the projection's shape until they are."
   - "If a forecast includes people costs in a form that shows a member's own pay, its outputs are personal data and the flags above change (contract open question 3)."

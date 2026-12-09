@@ -39,11 +39,16 @@ operations:
         personal_data: false
         required: conditional
         note: "When a framework changes."
-      - fact: "Explanation of a changed employment obligation"
-        from: "open"
+      - fact: "Published obligations register"
+        from: "mgmt:subdomain/compliance"
         personal_data: false
-        required: open
-        note: "Held in Regulatory & compliance advisory; no context-map row carries it to this subdomain."
+        required: conditional
+        note: "Read directly when an employment obligation changes (steward survey People Enablement 3)."
+      - fact: "Explanation of a changed employment obligation"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the trainer asks; revision does not wait for it (People Enablement 3). No context-map row yet."
       - fact: "Outside programmes and materials"
         from: "external party: training provider"
         personal_data: false
@@ -54,7 +59,7 @@ operations:
         to: "bss:role/people-practice-trainer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 7]
     errors:
       - "bss.not-ready.frameworks-not-published"
       - "bss.undecided.changed-obligation-content-for-materials"
@@ -72,25 +77,30 @@ operations:
       moment: before_effect
       what_is_approved: "The release of the onboarding and feedback materials, before any team can pick it up."
     open: true
-    open_note: "What the materials must say after a change in employment law is open, as is how the explanation reaches this subdomain (contract open question 2); the boundary with the Technical Team's onboarding is not drawn (contract open question 3)."
+    open_note: "What the materials must say after a change in employment law is open (contract open question 2); the boundary with the Technical Team's onboarding is not drawn (contract open question 3). How the change and the explanation reach this subdomain is decided (People Enablement 3)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/approve-materials-release"
     purpose: "Approve a proposed release so that it becomes the current onboarding and feedback materials."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed release and
-      agrees that it matches the published frameworks. Declining leaves the last approved
-      release current.
+      agrees that it matches the published frameworks and the published privacy
+      requirements. The approved release is published with its version, and teams and
+      screeners are told what changed. Declining leaves the last approved release current.
     when_not_to_use: >-
       An AI agent never calls it. It approves materials only, never how a team onboards a
-      member or gives feedback. It tells no team that the materials changed: no capability
-      covers that notice yet.
+      member or gives feedback.
     inputs:
       - fact: "A proposed release of the onboarding and feedback materials awaiting approval"
         from: "bss:subdomain/people-practice-training-materials"
         personal_data: false
         required: always
         note: ""
+      - fact: "Published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Checked at approval where published; while none is published the release goes ahead (steward survey People Enablement 4)."
     outputs:
       - fact: "Current onboarding and feedback materials"
         to: "pt:subdomain/membership-hiring"
@@ -98,8 +108,14 @@ operations:
       - fact: "Practices for coaching to reinforce"
         to: "bss:subdomain/team-individual-coaching"
         personal_data: false
+      - fact: "Notice of what changed"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Notice of what changed"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
     preconditions: [1, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 6, 8, 9]
     errors:
       - "bss.not-ready.frameworks-not-published"
       - "bss.declined.materials-release-not-accepted"
@@ -116,7 +132,7 @@ operations:
       moment: before_effect
       what_is_approved: "The release of the onboarding and feedback materials, before any team can pick it up."
     open: true
-    open_note: "Which release applies to a team that is mid-training or mid-onboarding when a revision is approved is not decided (contract open question 6). How teams are told is not covered (contract open question 4)."
+    open_note: "Which release applies to a team that is mid-training or mid-onboarding when a revision is approved is not decided (contract open question 6). Teams and screeners are told what changed on approval (People Enablement 5)."
 
   - id: "bss:operation/onboarding-and-feedback-materials/read-current-materials"
     purpose: "Pick up the current released onboarding and feedback materials."
@@ -198,11 +214,51 @@ operations:
     open: true
     open_note: "Whether training is required or offered is treated as offered (contract open question 5). What happens when an outside training provider cannot deliver is open (contract error behaviour)."
 
+  - id: "bss:operation/onboarding-and-feedback-materials/record-release-under-revision"
+    purpose: "Mark the current release 'under revision' because an employment obligation it rests on has changed, and keep it available until the revised release is approved."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance's published obligations register shows a change to an employment
+      obligation the current release rests on. Revision starts from the register and does not
+      wait for Legal's explanation.
+    when_not_to_use: >-
+      It withdraws nothing: the release stays available. It revises nothing; a revised release
+      is proposed and approved with the other two operations.
+    inputs:
+      - fact: "Published obligations register"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "The changed obligation (steward survey People Enablement 3 and 5)."
+    outputs:
+      - fact: "Release version and 'under revision' mark"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Release version and 'under revision' mark"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [7]
+    errors: []
+    permission: "bss:permission/onboarding-and-feedback-materials/record-release-under-revision"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "That the current release is marked 'under revision' because the obligation it rests on changed."
+    open: false
+    open_note: ""
+
 events: []
 
 open_questions:
   - "No event is written: the cross-domain contract for the row 'people-practice training' (bss:catalog/contract/people-practice-training-materials-to-membership-hiring-training) exposes hiring and interviewing only; it is to be extended to onboarding and feedback before an event can refer to it."
-  - "The notice of a changed framework, procedure or obligation has no agreed message, so no operation receives it (contract open question 1)."
-  - "No operation tells teams that the materials changed: no capability covers it (contract open question 4)."
+  - "The notice of a changed framework or procedure has no agreed message, so no operation receives it (contract open question 1). A changed obligation is read from Compliance's published register (People Enablement 3)."
+  - "record-release-under-revision marks a current release 'under revision' when an obligation it rests on changes (contract guarantee 7; People Enablement 5; open register bss-090). Its permission waits for generate_tools.py."
   - "No cross-domain contract carries the published frameworks in from Talent acquisition (the Management Team's to write)."
   - "The practices pass to Team & individual coaching, another domain, on the context-map row 'people-practice coaching' (both ways); no cross-domain contract exists for that row and no event is defined."

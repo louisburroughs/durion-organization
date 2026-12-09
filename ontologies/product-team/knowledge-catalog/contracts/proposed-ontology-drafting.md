@@ -16,6 +16,9 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
 ---
 
 # Proposed ontology drafting: capability contract
@@ -28,14 +31,14 @@ Promises the proposing team, and Domain modeling & context mapping, that the pro
 | --- | --- | --- | --- | --- |
 | The new product idea | What the idea is, who it serves and why it falls outside the existing product's scope | New product & ontology proposals (New product idea referral; Opportunity assessment) | no | always |
 | The product ontology guidelines | The rules every product ontology follows | Published in the organization ontology (approved in the Management Team's Standards subdomain, proposed by the Technical Team). Open: no context-map row brings them into New product & ontology proposals (question 4) | no | always |
-| Modelling of the proposed ontology's subdomains and contexts | A draft division of the new product's domain | Domain modeler (`pt:role/domain-modeler`), Domain modeling & context mapping. Open: no context-map row runs this way (question 4) | no | Open: whether always (entry, open question 1) |
+| Modelling of the proposed ontology's subdomains and contexts | The outline of the new product idea's ontology: a draft division of the new product's domain | Strategic domain modeling (`pt:capability/strategic-domain-modeling`), Domain modeling & context mapping; Domain modeler (`pt:role/domain-modeler`), who drafts it alone (Product Evolution 1 and 2). Scope change modeling is not used: it stays for changes to an existing product. Open: no context-map row runs this way (question 4) | no | always (Product Evolution 2) |
 | The Venture proposer's review of the outline | Approved, or not approved with what is to change | Venture proposer (`pt:role/venture-proposer`) | no | always |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The proposed ontology | The approved outline of the ontology the new product would start from. Open: what it contains (entry, open question 1) | Domain modeling & context mapping (context map, "proposed ontology"). Open: the proposing team's, the new team's or both (entry, open question 4) | no |
+| The proposed ontology | The approved outline of the ontology the new product would start from, kept as `status: draft` in the proposing team's product ontology repository and moved to the new product's own repository once the venture is authorized (Product Evolution 2). Open: what it contains (entry, open question 1) | Domain modeling & context mapping of the proposing team (context map, "proposed ontology"; Product Evolution 2); the new product's team after authorization, through Authorized venture handover | no |
 | The proposed ontology, as support for the proposal | The same outline | New product & ontology proposals (New venture proposal; Authorized venture handover) | no |
 | An outline returned for change | That the outline is not approved, and what is to change | Whoever drafted it, in New product & ontology proposals | no |
 
@@ -43,7 +46,7 @@ No input or output is personal data as the sources describe them. If an outline 
 
 ## Preconditions
 
-1. An idea for a new product has been taken up in New product & ontology proposals (`pt:capability/new-product-idea-referral`; context map, "Local innovation | New product & ontology proposals | new product ideas"; trigger of `pt:journey/new-product-proposal`). Specification, first scenario, first Given.
+1. An idea for a new product has been taken up in New product & ontology proposals, through `pt:capability/new-product-idea-referral` for an innovation or straight for a customer need or a scope review (Product Evolution 7; context map, "Local innovation | New product & ontology proposals | new product ideas"; trigger of `pt:journey/new-product-proposal`). Specification, first scenario, first Given.
 2. The idea falls outside the existing product's scope (specification, "An idea inside the existing product's scope is not given a proposed ontology"; domain map, Product roadmap & improvement). Where that line falls is Open (entry, open question 2).
 
 ## Guarantees
@@ -53,6 +56,8 @@ No input or output is personal data as the sources describe them. If an outline 
 3. The proposed ontology is available to Domain modeling & context mapping and can support the new venture proposal ("An outline the Venture proposer approves is the proposed ontology"; context map, "proposed ontology").
 4. The capability never authorizes a venture and never approves meaning: the decision remains the Management Team's, and the proposed ontology remains a draft model ("The proposed ontology authorizes nothing and approves no meaning").
 5. No proposed ontology is drafted for an idea inside the existing product's scope ("An idea inside the existing product's scope is not given a proposed ontology").
+6. The outline is drafted in Strategic domain modeling, kept as `status: draft` in the proposing team's product ontology repository, and moved to the new product's repository only once the venture is authorized ("The outline is drafted in Strategic domain modeling and kept as a draft with the proposing team"; Product Evolution 2).
+7. The Venture proposer's approval of the outline is enough; the team's consensus is needed only to submit the proposal it supports ("An outline the Venture proposer approves is the proposed ontology"; Product Evolution 1).
 
 ## Error behaviour
 
@@ -60,7 +65,7 @@ Every code below is new with this contract and is reported in the run's notes fo
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| An outline is asked for and no new product idea has been taken up | `pt.not-ready.new-product-idea-not-taken-up` | Nothing is drafted (precondition 1) | Refers the idea to New product & ontology proposals first |
+| An outline is asked for and no new product idea has been taken up | `pt.not-ready.new-product-idea-not-taken-up` | Nothing is drafted (precondition 1) | Has the idea taken up in New product & ontology proposals first: through New product idea referral for an innovation, straight for a customer need or a scope review (Product Evolution 7) |
 | The idea falls inside the existing product's scope | `pt.declined.idea-within-existing-product-scope` | No proposed ontology is drafted (guarantee 5) | Takes the idea to Product roadmap & improvement |
 | It cannot be said whether the idea is inside or outside the existing product's scope | `pt.undecided.new-product-scope-boundary` | Nothing is settled by this capability | Stops and raises the open question (entry, open question 2) |
 | The Venture proposer does not approve the outline | `pt.declined.ontology-outline-not-approved` | The outline is not the proposed ontology and supports no proposal (guarantee 2) | Changes the outline and puts it to the Venture proposer again |
@@ -86,7 +91,10 @@ Only capabilities of `mgmt:journey/new-venture-to-running-team` are listed.
 | Proposed ontology drafting | precedes | Product business model outline (`pt:capability/product-business-model-outline`) | Order only: stages 3 and 4 of `pt:journey/new-product-proposal` |
 | Proposed ontology drafting | precedes | New venture proposal (`pt:capability/new-venture-proposal`) | The approved outline supports the proposal (graph mode reason; stages 3 and 6). Reported as order, not `requires`: whether every proposal needs a proposed ontology is Open (entry, open question 9) |
 
-Not reported from this side: Authorized venture handover passes on "the drafted ontology" (its own contract reports that edge). Strategic domain modeling (`pt:capability/strategic-domain-modeling`) is used at the same stage of `pt:journey/new-product-proposal` but is not a capability of this journey.
+| Proposed ontology drafting | requires | Strategic domain modeling (`pt:capability/strategic-domain-modeling`) | Strategic domain modeling drafts the outline this capability has approved (Product Evolution 2; stage 3 of `pt:journey/new-product-proposal`); to be applied in the graph |
+| New product idea referral (`pt:capability/new-product-idea-referral`) | precedes (replacing `requires`) | Proposed ontology drafting | The graph has this capability `requires` the referral; an idea from a customer need or a scope review does not pass through it (Product Evolution 7), so the edge becomes the referral `precedes` this capability; to be applied in the graph |
+
+Not reported from this side: Authorized venture handover passes on "the drafted ontology" (its own contract reports that edge).
 
 ## Links
 
@@ -100,7 +108,7 @@ Not reported from this side: Authorized venture handover passes on "the drafted 
 
 1. What a proposed ontology must contain (entry, open question 1): outputs and the approval have no stated test.
 2. Where the line between an improvement within the existing scope and a new product falls (entry, open question 2): precondition 2 cannot be checked in an unclear case.
-3. Whether the Venture proposer's approval is enough or the team's consensus is needed (entry, open question 3). The contract follows the graph's mode reason. If consensus is needed, guarantees 1 and 2 change and the approval moves to Consensus decision-making.
+3. *Settled (Product Evolution 1):* the Venture proposer's approval is enough; consensus is needed to submit the proposal (guarantee 7).
 4. Two inputs cross a domain boundary with no context-map row: the product ontology guidelines into New product & ontology proposals, and the Domain modeler's modelling from Domain modeling & context mapping (the only row runs from New product & ontology proposals to Domain modeling & context mapping). Reported in the run's notes; no link is invented here.
 5. What becomes of the proposed ontology when the proposal is declined or withdrawn (entry, open question 5): no `withdrawn` code is defined because no source describes the case.
-6. Where a proposed ontology is drafted when the Technical Team or the Management Team proposes (entry, open question 7).
+6. Where a proposed ontology is drafted when the Technical Team or the Management Team proposes (entry, open question 7). For a Product Team, Product Evolution 2 settles it: in the proposing team's product ontology repository.

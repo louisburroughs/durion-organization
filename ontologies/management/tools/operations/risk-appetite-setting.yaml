@@ -1,0 +1,143 @@
+# Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/risk-appetite-setting (open register item mgmt-066).
+id: "mgmt:tools/operations/risk-appetite-setting"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/risk-appetite-setting"
+contract: "mgmt:catalog/contract/risk-appetite-setting"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposal, not decided: use of the publishing application proposed for the delegated limits; not sourced by the Technical Team."
+
+operations:
+  - id: "mgmt:operation/risk-appetite-setting/propose-risk-appetite"
+    purpose: "Draft the risk appetite, or a new draft when a risk cannot be brought within it, from Enterprise risk's input."
+    kind: command
+    when_to_use: >-
+      Use it when an appetite is first needed, is due for review, or Enterprise risk reports a risk
+      that cannot be brought within the appetite in force. The draft may show the modelled effect
+      of candidate values.
+    when_not_to_use: >-
+      Never as the appetite in force: a draft is not the appetite. It does not submit the draft to
+      the board.
+    inputs:
+      - fact: "Enterprise risk's input on the risk position"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+      - fact: "A ground for setting or revising the appetite"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted risk appetite, for approval"
+        to: "mgmt:role/governance-rules-steward"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 4]
+    errors:
+      - "mgmt.not-ready.risk-appetite-input-missing"
+    permission: "mgmt:permission/risk-appetite-setting/propose-risk-appetite"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What the appetite states is policy content and is not set here (contract open question 1)."
+
+  - id: "mgmt:operation/risk-appetite-setting/request-risk-appetite-approval"
+    purpose: "Submit a drafted risk appetite for the board's approval."
+    kind: command
+    when_to_use: >-
+      Use it when a person has accepted the draft for submission.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not approve the appetite and it does not bring it into force.
+    inputs:
+      - fact: "The drafted risk appetite, for approval"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The drafted risk appetite, for approval"
+        to: "mgmt:subdomain/governance"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.risk-appetite-input-missing"
+    permission: "mgmt:permission/risk-appetite-setting/request-risk-appetite-approval"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/risk-appetite-setting/record-approved-risk-appetite"
+    purpose: "Record the risk appetite the board approved as the appetite in force and pass it to Delegated limit setting and Enterprise risk."
+    kind: command
+    when_to_use: >-
+      Use it when Board reporting brings back the board's approval of a drafted appetite.
+    when_not_to_use: >-
+      Never for a draft the board has not approved, and never called by an AI agent.
+    inputs:
+      - fact: "The board's decision on the draft"
+        from: "mgmt:role/board-member"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The risk appetite in force"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.risk-appetite-not-approved"
+    permission: "mgmt:permission/risk-appetite-setting/record-approved-risk-appetite"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/risk-appetite-setting/read-risk-appetite"
+    purpose: "Read the risk appetite in force."
+    kind: query
+    when_to_use: >-
+      Use it to learn the appetite the board approved, for example before a limit is drafted.
+    when_not_to_use: >-
+      Do not read a draft as the appetite.
+    inputs: []
+    outputs:
+      - fact: "The risk appetite in force"
+        to: "open"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2]
+    errors:
+      - "mgmt.not-ready.risk-appetite-not-approved"
+    permission: "mgmt:permission/risk-appetite-setting/read-risk-appetite"
+    callers:
+      roles:
+        - "mgmt:role/governance-rules-steward"
+        - "mgmt:role/enterprise-risk-officer"
+        - "mgmt:role/chief-executive-officer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is defined: the approved appetite reaches Enterprise risk and Delegated limit setting by input facts, and the Enterprise risk row is the existing context-map row 102 (open register item mgmt-071)."
+  - "Permissions, access capabilities and lexicon for the four operations need assembling (generate_tools.py)."

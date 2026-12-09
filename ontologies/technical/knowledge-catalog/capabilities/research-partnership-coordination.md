@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Strategy; Decisions from review, running a strategic partner is out of scope for now)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/graduate-intake
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
 ---
 
 # Research partnership coordination
@@ -35,7 +36,7 @@ Candidates from the graph; none is agreed.
 - **Accountable:** Technology researcher (`tech:role/technology-researcher`).
 - **Contributing:** none recorded in the graph.
 - **In `tech:journey/research-partnership`,** stages 1 and 5: the Technology researcher.
-- **In `tech:journey/graduate-intake`,** stage 4, "Feedback to the university or research partner": the Technology researcher. No Talent Development role is named in that stage (Open questions 1).
+- **In `tech:journey/graduate-intake`,** stage 4, "Feedback to the university or research partner": the Technology researcher, in the graph today. The capability leaves that stage unless a recorded research partnership exists (steward survey decision, Experimentation & Innovation 11; graph change proposed in the survey knock-on notes).
 
 ## How it is done
 
@@ -44,7 +45,7 @@ Candidate, from the graph: mode **human-only**, secondary mode AI-assisted; prov
 ## Starts when
 
 - A research question would benefit from an outside research partner, or a partner approaches Durion (`tech:journey/research-partnership`, trigger; a candidate journey).
-- In `tech:journey/graduate-intake`, stage 4, after graduate hires have entered onboarding, the journey uses this capability for "Feedback to the university or research partner". Whether anything starts there is undecided (Open questions 1).
+- Not from graduate hiring. A university that graduates are hired from is a separate kind of party, handled in Talent Development; this capability is not used in `tech:journey/graduate-intake`, stage 4, unless a recorded research partnership with that university exists, and then only for the partnership itself (steward survey decision, Experimentation & Innovation 11).
 
 ## Ends when
 
@@ -59,10 +60,9 @@ Settled by a domain map or a catalog rule:
 - **Coordination makes no agreement.** Drafting and negotiating partner contracts sits in Contract support (Business Support domain map); contracts within delegated limits are signed under that authority and those above go to the Management Team for signature (Business Support domain map, scope decision "Contract signature"). Coordination drafts, negotiates and signs nothing.
 - **Nothing is run in production.** The Technical Team runs nothing in production; it runs only its own tools-development sandboxes (Technical domain map, purpose and scope decision "Production operations"; [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md), draft).
 - **What a partner brings is translated at the edge.** A partner's own vocabulary and model do not enter Durion's reusable assets as they are (Technical context map, section 3 and design principle 3).
+- **A university graduates are hired from is not, as such, a research partner.** It is a separate kind of party, handled in Talent Development (steward survey decision, Experimentation & Innovation 11; needs agreement from `tech-talent-development`). Feedback to it about graduates is not this capability's: the existing code `tech.declined.not-a-research-partner` applies, unless a recorded research partnership with that university exists. Even then, nothing about a named graduate is taken in or told here.
 
 Not settled; each is an open question:
-
-- A university or research partner is to be told how graduates it was the source of have fared, or asks (Open questions 1).
 - Something is to be shared with a partner, or a joint experiment is to start, and no research agreement exists; ownership of results and intellectual property, data sharing and signature authority are not defined (Open questions 3).
 - The partnership may count as a strategic partnership needing the Management Team's agreement (Open questions 2).
 - Shared results are to be published (Open questions 5).
@@ -82,7 +82,7 @@ No rule was written for this capability: no domain map, decision or operating-mo
 ## Used by
 
 - `tech:journey/research-partnership`, "Running a research partnership", stage 1, Identification of the partner and question, and stage 5, Recording of shared results (not taken through phase 5 yet).
-- `tech:journey/graduate-intake`, "Bringing graduate hires into the Technical Team", stage 4, Feedback to the university or research partner. The stage carries a gap: "No capability covers telling graduate sources how their graduates fared; whether to do so, and what may be shared without personal data, is undecided." The specification and contract are written for the capability as the graph describes it; they promise nothing for this stage.
+- `tech:journey/graduate-intake`, "Bringing graduate hires into the Technical Team", stage 4, Feedback to the university or research partner, in the graph today. Decided to leave that stage unless a recorded research partnership exists (Experimentation & Innovation 11); the graph change is proposed in the survey knock-on notes. The specification and contract promise nothing for this stage.
 
 ## Specification
 
@@ -94,13 +94,13 @@ No rule was written for this capability: no domain map, decision or operating-mo
 
 ## Personal data
 
-A partnership is with an organisation, but the working relationship is between people: who at a partner Durion works with is a fact about an identifiable person. It is held where the work sits, in Technology research & experiments, and never in this repository. How a named graduate has fared is a fact about an identifiable employee held in Talent Development; nothing recorded lets it cross to this capability or to a partner (Open questions 1).
+A partnership is with an organisation, but the working relationship is between people: who at a partner Durion works with is a fact about an identifiable person. It is held where the work sits, in Technology research & experiments, and never in this repository. How a named graduate has fared is a fact about an identifiable employee held in Talent Development; it does not cross to this capability (Experimentation & Innovation 11).
 
 No law is stated here. Which rules bear on what an employer may tell a university or research body about a named graduate, on the ownership of results of joint research with a university, and on sharing technical material or data with a research partner (US federal law first, then the states involved, which are not listed; Canada differs federally and by province; a partner outside the US and Canada would change the answer again) has no source in the RAG.
 
 ## Open questions
 
-1. **Feedback to a university or research partner about graduates.** `tech:journey/graduate-intake`, stage 4, uses this capability and at the same time records that no capability covers it. The capability's description is about shared research questions and experiments, not about people. Undecided: whether feedback is given at all; whether it belongs here (the relationship with the partner) or in Talent Development (the facts about the graduates); and what may be shared without personal data. No context-map row carries anything about graduates from Onboarding & capability assessment to this subdomain, and the "graduate hires" row runs into the Technical Team only. Needs agreement from `tech-talent-development`.
+1. **Feedback to a university about graduates. Settled** (Experimentation & Innovation 11): a university that graduates are hired from is a separate kind of party, handled in Talent Development, and this capability leaves stage 4 of `tech:journey/graduate-intake` unless a recorded research partnership exists. Whether feedback is given at all, and what may be shared without personal data, is now Talent Development's question. Needs agreement from `tech-talent-development`.
 2. **Strategic partnership.** Whether a research partnership counts as a strategic partnership needing Management Team agreement is not decided (gap, `tech:journey/research-partnership`, stage 2). The Management domain map puts strategic partners in Strategy and records that running a strategic partner once a partnership is agreed is out of scope for now. Needs agreement from `mgmt-strategy-governance`.
 3. **The research agreement.** Ownership of results and intellectual property, data sharing and signature authority are not defined (gap, `tech:journey/research-partnership`, stage 3). Whether an agreement must exist before anything is shared or a joint experiment starts, and whether every partnership needs one, is not recorded. No context-map row links the Technical Team to Contract support.
 4. **Joint experiments in the sandboxes.** Whether a partner's people may work in the Technical Team's sandboxes, and on what terms, is not settled (sandbox policy, "Not settled by this rule"); access for a person and the data rules for a sandbox are open in Sandbox provisioning too.

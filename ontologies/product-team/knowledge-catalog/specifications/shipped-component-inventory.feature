@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/shipped-component-inventory
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-records-the-components-its-product-ships; tech:catalog/policy/one-register-of-recommendations-and-adoptions
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-records-the-components-its-product-ships; tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
 # Not specified because undecided: whether licence advice must be on record before a component is shipped; how the
 #          inventory reaches Security operations & incident response or the Technical Team's register; which tooling
@@ -22,6 +22,12 @@ Feature: Shipped component inventory
     Given a third-party or open-source component has been added to, upgraded in or removed from the product
     When the product is next built
     Then the inventory shows the change
+
+  # Business Support decisions-steward-survey.md, Data Management & Security 6: adopters of a shared component are found from each team's shipped-component inventory.
+  Scenario: Adopters of a shared component are found from the team's own inventory
+    Given Security operations & incident response is sending one vulnerability notice about a shared component
+    When it asks whether the product ships that component
+    Then the answer is taken from the team's own shipped component inventory
 
   # Rules: pt policies/team-records-the-components-its-product-ships; tech policies/one-register-of-recommendations-and-adoptions (point 3).
   Scenario: No other record stands in for the team's inventory

@@ -17,6 +17,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2)
 ---
 
 # On-call and operating procedures: capability contract
@@ -30,7 +32,7 @@ Promises a Product Team's members that nobody is on call for the product who has
 | The members' agreement on who is on call | That named members have agreed among themselves to take on on-call duty for the product | The team's members (graph mode reason) | yes: which member has agreed to be on call. Held in Responsibilities & TMLUs | always, before on-call duty is recorded |
 | A drafted or updated runbook | The steps for running the product and for handling an incident | SRE; Incident coordinator (incident coordination steps); Delivery engineer (deployment and infrastructure operations) | no | when a runbook is written or changed |
 | The approval of the runbook | That the accountable role approves or declines the draft | Site reliability engineer | no | always, before a draft is a runbook worked from |
-| Incident and reliability practices | Offered practice | Reliability & observability practices, Technical Team (graph edge) | no | Open: offered, not imposed |
+| Incident and reliability practices | Offered practice; the runbook practice comes from Reliability practice guidance, to which Incident practice guidance points (Delivery Practices & Tooling 2) | Reliability & observability practices, Technical Team (graph edge), on the row to be renamed "reliability and observability practices & tooling" (Delivery Practices & Tooling 1) | no | when the team chooses: offered, not imposed |
 | The Management Team's decision on a transfer | That the product is to be transferred, and to whom | Through Product handover (`pt:catalog/contract/product-handover`, precondition 1). No context-map row carries it to SRE | no | when a product is transferred |
 
 ## Outputs

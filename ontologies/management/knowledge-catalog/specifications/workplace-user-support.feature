@@ -7,11 +7,13 @@
 #          and coordinates an emergency),
 #          ontologies/management/domain-models/journey-map.md (Equipping a new joiner, stage 6; Resolving a
 #          workplace support request, trigger, stages and outcome),
-#          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and the roles' relations)
+#          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and the roles' relations),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: first-day support for a new employee (journey mgmt:journey/workplace-joiner-equipping, stage 6).
-# The scenarios on what AI resolves and what a person takes follow the graph's mode, a candidate.
-# Not covered, because undecided: the limits within which AI resolves a request; whether support reaches
+# The scenarios on what AI resolves and what a person takes follow the graph's mode, a candidate; the
+# person's confirmation of an effect that cannot be undone or that reaches outside rests on Shared Operations 15.
+# Not covered, because undecided: what limits the approved support offering states; whether support reaches
 # out to a new employee unasked; a new employee who cannot reach support; a request the person does not
 # confirm; how a suspected security incident is handed over; what is kept about a request.
 # See Open questions in capabilities/workplace-user-support.md.
@@ -47,3 +49,9 @@ Feature: Workplace user support
     When the suspicion arises
     Then the matter is handed to Business Support's Security incident response
     And support does not investigate or contain the incident itself
+
+  Scenario: An effect that cannot be undone waits for a person
+    Given an AI agent is resolving a support request with no person present
+    And the resolution would wipe a device, order a replacement or have another effect that cannot be undone or that reaches outside
+    When the effect is about to be made
+    Then nothing takes effect until a person holding the Workplace support agent role confirms it

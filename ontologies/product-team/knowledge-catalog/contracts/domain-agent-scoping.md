@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/07-domain-agents.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
 ---
 
 # Domain agent scoping: capability contract
@@ -52,6 +53,7 @@ Promises the team that each domain of its agreed domain map has one domain agent
 3. No agent's contract stands, and no agent is set to work under it, before the Domain modeler approves it (scenario "An agent's contract stands only once the Domain modeler approves it").
 4. No agent's contract lets the agent approve its own drafts or the product's meaning; its drafts go to the steward (scenario "No agent's contract lets the agent decide meaning"; `pt:catalog/policy/domain-agents-propose-stewards-decide`).
 5. When the domain map changes a domain's subdomains, the agent's scope is drafted again from the new map and stands only once approved (scenario "An agent whose domain changed is rescoped from the new domain map").
+6. Each drafting agent's contract follows guide 7; the approved AI agent standards, which cover the product's production agent, are not applied to it (scenario "Drafting agents are scoped to guide 7, not to the production agent standards"; Product Ontology 9).
 
 ## Error behaviour
 
@@ -64,7 +66,6 @@ All codes are *new* except `pt.not-ready.domain-model-not-agreed`, which is in t
 | An agent is to be set to work and its contract has not been approved | `pt.not-ready.domain-agent-contract-not-approved` | The agent is not set to work under it (guarantee 3) | Take the contract to the Domain modeler |
 | The Domain modeler declines an agent's contract | `pt.declined.domain-agent-contract-not-accepted` | It does not stand | Change the contract and propose it again |
 | A contract would let the agent approve its own drafts or the product's meaning | `pt.not-permitted.domain-agent-decides-no-meaning` | The contract is not approved (guarantee 4) | Send the decision point to the steward instead |
-| Whether the approved AI agent standards apply to these agents is needed and no rule says | `pt.undecided.ai-agent-standards-for-ontology-agents` | Nothing is assumed either way | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -85,12 +86,12 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Capability entry: [`../capabilities/domain-agent-scoping.md`](../capabilities/domain-agent-scoping.md)
 - Specification: [`../specifications/domain-agent-scoping.feature`](../specifications/domain-agent-scoping.feature)
 - Rules: [`../policies/domain-agents-propose-stewards-decide.md`](../policies/domain-agents-propose-stewards-decide.md); [`../policies/team-owns-and-oversees-its-own-ai-agent.md`](../policies/team-owns-and-oversees-its-own-ai-agent.md) (applies to the product's agent in production; whether it applies here is open)
-- Decisions: none recorded.
+- Decisions: steward survey, Product Ontology 9 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none. Drafts go to Catalog stewardship & change control inside the Product Ontology domain; no row carries domain agent methods or agent tooling to Domain modeling & context mapping.
 
 ## Open questions
 
-1. Whether the approved AI agent standards apply to the agents that draft the ontology (entry, open question 1; journey gap, stage 21).
+1. *Decided* (Product Ontology 9): they cover the production agent; drafting agents follow guide 7 (guarantee 6).
 2. The "domain agent methods" row lands in another subdomain, and no row carries agent tooling (entry, open question 2).
 3. Whether an agent may conduct practitioner interviews (entry, open question 3).
 4. Who the steward is per domain (entry, open question 4).

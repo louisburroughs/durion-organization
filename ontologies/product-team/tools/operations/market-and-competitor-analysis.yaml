@@ -52,17 +52,22 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row carries it; its direction is not stated (contract open question 6)."
+      - fact: "A notice that a method is retired"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "A study in progress may finish, marked as done with a retired method (steward survey, Go-to-Market 8)."
     outputs:
-      - fact: "The prepared market study, awaiting the accountable role's check"
+      - fact: "The prepared market study, with the method and version used, awaiting the accountable role's check"
         to: "pt:role/business-analyst"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 5]
     errors:
+      - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.market-question-not-stated"
       - "pt.undecided.market-study-content-undefined"
       - "pt.undecided.market-evidence-sources-undefined"
-      - "pt.undecided.market-study-for-new-product-idea"
     permission: "pt:permission/market-and-competitor-analysis/propose-market-study"
     callers:
       roles:
@@ -75,9 +80,9 @@ operations:
       required: true
       approver_role: "pt:role/business-analyst"
       moment: before_effect
-      what_is_approved: "The prepared market study and its findings, before it informs positioning or pricing."
+      what_is_approved: "The prepared market study and its findings, before it informs positioning, pricing or an opportunity assessment (steward survey, Go-to-Market 9)."
     open: true
-    open_note: "Contract open questions 1 to 6: use for a new product idea, who puts the question there, what a study must contain, which evidence may be used, and the link to Strategy."
+    open_note: "Settled: method and version recorded (Go-to-Market 8); approval by the Business analyst role before use (Go-to-Market 9). Settled: Marketing studies a new product idea's market, used where it exists and not a condition (Product Evolution 9). Still open, contract open questions 1 to 6: the context-map row to New product & ontology proposals, who puts the question there, what a study must contain, which evidence may be used, and the link to Strategy."
 
   - id: "pt:operation/market-and-competitor-analysis/approve-market-study"
     purpose: "Approve a prepared market study, after checking it, so that it can inform positioning and pricing."
@@ -120,7 +125,7 @@ operations:
       required: true
       approver_role: "pt:role/business-analyst"
       moment: before_effect
-      what_is_approved: "The prepared market study and its findings, before it informs positioning or pricing."
+      what_is_approved: "The prepared market study and its findings, before it informs positioning, pricing or an opportunity assessment (steward survey, Go-to-Market 9)."
     open: true
     open_note: "Contract open question 7: whether the team agrees a study by consensus, and when an approved study is too old to rely on."
 

@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/common-need-identification
   - mgmt:catalog/specification/common-need-identification
   - mgmt:catalog/contract/common-need-identification
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # Staffing needs planning
@@ -54,7 +55,7 @@ The slot's entry, specification and contract govern. This entry adds only the Te
 - **Roles this team adds:** Talent pathway steward and Team budget steward, as contributing roles (graph; above).
 - **"Membership need"** in the slot is the **staffing need** in the Technical Team's glossary.
 - **The views the need is worked out from** (the slot's first input, "bound per team"), as far as the graph shows them: the workload view from the team's planned work (Work coordinator; Project management), the statement of mentor capacity and capability needs (Talent pathway steward; Talent Development domain), and cover gaps that need a new member (Membership coordinator's intake from Responsibility cover planning; Responsibilities & TMLUs).
-- **Workforce planning for the company** (the slot's second input) is Talent acquisition's, in the Management Team (graph relation). The Technical Team context map has no row that carries it.
+- **Workforce planning for the company** (the slot's second input) is Talent acquisition's, in the Management Team (graph relation). The people strategy and workforce plan are agreed by Management Team consensus alone; they inform the Technical Team and bind it in nothing, so the team's staffing need is its own (Management decisions from the steward survey, Human Resources 15). The Technical Team context map has no row that carries it.
 - **Capabilities of this team it meets** in `tech:journey/member-hiring` (graph only):
   - stage 1, used alongside it: Mentor capacity monitoring (`tech:capability/mentor-capacity-monitoring`) and [Responsibility cover planning](responsibility-cover-planning.md) (`tech:capability/responsibility-cover-planning`);
   - stage 2, where the stated need goes: Operating budget planning (`tech:capability/operating-budget-planning`), which fills the slot Operating budget planning (common);

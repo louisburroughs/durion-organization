@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/capability/role-and-pay-frameworks
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
 ---
 
 # Employee HR enquiries
@@ -54,6 +55,7 @@ An employee asks a question about pay, benefits, leave or employment (`mgmt:jour
 Settled by the graph and recorded decisions:
 
 - A sensitive or disputed question goes to a person (graph, mode reason).
+- An enquiry about health or leave goes to a person first; the AI agent does not answer it on its own (steward survey Human Resources 16).
 - An enquiry that is really a complaint is passed on: receiving conduct and wage complaints sits in Employment & separation (graph edge "passing on of complaints"; Decisions from review, "Who owns employee relations ...?"; `mgmt:journey/employee-hr-enquiry`, stage 3; `mgmt:journey/wage-complaint`, stage 1).
 - A long absence is administered in leave administration, in Payroll & benefits; cover is planned in the member's own team (Decisions from review, "Where does a team member's long absence sit?"). An enquiry administers no leave and plans no cover.
 
@@ -89,7 +91,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. What makes a question sensitive or disputed, so that it goes to a person. The graph gives the rule and no test. For the steward: it decides which specification scenario a question falls under.
+1. Partly closed (steward survey Human Resources 16): health and leave enquiries go to a person first. What else makes a question sensitive or disputed is not recorded.
 2. The limits the AI agent answers within, and what the person who reviews afterwards tests against. Nothing is recorded.
 3. Whether an employee may be answered only about themselves, and what happens to a question from a former employee, an applicant or someone acting for an employee. "Personal data stays inside this domain" does not settle it.
 4. To which role a question goes when it goes to a person. The graph names three contributing roles by subject; a question that fits none is not covered. Parked as a role question.

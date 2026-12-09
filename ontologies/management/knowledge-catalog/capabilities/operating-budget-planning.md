@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/common-operating-budget-planning
   - mgmt:catalog/specification/common-operating-budget-planning
   - mgmt:catalog/contract/common-operating-budget-planning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
 ---
 
 # Operating budget planning
@@ -99,6 +100,6 @@ The slot's open questions apply and are not repeated. The Management Team's own:
 1. **The graph description names the budget, not the check.** "Setting the Management Team's own operating budget" does not mention checking a planned cost; the check comes from the slot. The description is unchanged and stays a candidate.
 2. **Mode and the check.** The filler's mode is AI-led and human-approved. Read onto the check of a planned hire, a human approval step would be the budget confirmation that the decision of 5 December 2026 rules out. No tool design is written for this capability; when one is, the check must be a result the team's own budget role records, not an approval. For the steward's attention only if the mode is kept for the check.
 3. **A check the Management Team makes on itself.** Every team's check is its own and nobody confirms it. For the Management Team the same people also hold the reserved authority over corporate budget procedures, which are not defined (slot entry, open question 1). Whether that needs any safeguard is not recorded; none is proposed here.
-4. **C-level roles.** The board sets the C-level roles (domain map). Whether a hire into a C-level role is costed against the Management Team's operating budget is not recorded (journey map, stage 3 gap).
+4. *Settled (steward survey decision, Team Management 14; needs agreement from `mgmt-strategy-governance`):* a hire into a C-level role is checked against the Management Team's operating budget. For the CEO and CTO founder roles, where the board states the need, defines the vacancy and selects, the team checks the hire against its operating budget and gives the board its view; for any other C-suite role the check is the same as for any member. No context-map row carries the team's view to the board yet.
 5. **Budget advice.** Whether the Management Team takes Business Support's budget advice for its own budget, as the shape allows at stage 2, is not recorded and has no context-map row. Needs agreement from `bss-financial-advisory`.
 6. **Role question, parked:** who holds the Management Team budget steward role (Management domain map, open question 7).

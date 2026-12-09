@@ -17,6 +17,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-083)
 ---
 
 # Corporate records keeping: capability contract
@@ -27,7 +31,8 @@ Promises the board and the Management Team that the corporate records hold the b
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The board's decisions, for the corporate record | What is to be minuted and recorded as resolutions, as the board gave it (board reporting contract, Outputs) | Governance (Board reporting; same subdomain); Board member as the source | depends on the matter; held in Governance. Open: a matter about a person (entry, open question 4) | for a minute or a resolution |
+| The board's decisions, for the corporate record | What is to be minuted and recorded as resolutions, as the board gave it (board reporting contract, Outputs). For a matter about a person, only that a decision was made (Strategy & Governance 8) | Governance (Board reporting; same subdomain); Board member as the source | depends on the matter; held in Governance; none for a matter about a person | for a minute or a resolution |
+| A change to the holders of shares, and a certified vote | Who holds shares after an issue or transfer; the outcome of a vote as certified by the Corporate secretary role (Strategy & Governance 8) | Governance; Shareholder vote administration. Open: which capability carries a share issue here from `mgmt:journey/capital-raise` | yes (who holds shares); held in Governance | for the shareholder register |
 | A change to the directors or officers | That the board's membership or a C-level role has changed, and the resolution it rests on | Governance (Board membership changes; same subdomain); the board, for the C-level roles | yes (who holds an office); held in Governance | for a register change |
 | The decision on a restructuring or transaction, and its completion or abandonment | Which restructuring or transaction, as decided (corporate restructuring contract, Outputs) | Strategy (same domain) | no | in `mgmt:journey/company-restructuring-or-transaction` |
 | An item of official mail | A lawsuit, an official notice or statutory mail served on or sent to the corporation (context map: "Official mail and legal notices served on the corporation") | Registered agent (a role; an external party through an anti-corruption layer where an outside firm holds it); official mail | may be; held in Governance until passed on | for a receipt |
@@ -48,7 +53,7 @@ Promises the board and the Management Team that the corporate records hold the b
 
 1. For a minute or a resolution: the board has decided the matter and Board reporting has brought the decision back for the corporate record (board reporting contract, guarantees 3 and 4; "A decision of the board is kept as a minute and a resolution").
 2. For a register change: the change has been decided by whoever holds the authority: the board for a C-level role (domain map, "Who sets the C-level roles?"); for the board's membership, Governance's Board membership changes, on the investors' nominations where they apply (context map, Existing investor relations to Governance).
-3. For an entry to become part of the corporate records: the Corporate secretary has approved the drafted entry (entry, How it is done; rests on the capability's candidate mode).
+3. For an entry to become part of the corporate records: the Corporate secretary has approved the drafted entry (entry, How it is done; rests on the capability's candidate mode). It does not apply to the receipt and routing of official mail, which follow rules with no approval ("Official mail is routed by rule with no approval"; Strategy & Governance 8).
 4. For a receipt: the registered agent or official mail has handed the item over (context map, Registered agent and Governance).
 
 ## Guarantees
@@ -60,10 +65,14 @@ Promises the board and the Management Team that the corporate records hold the b
 5. A change to the board's membership is kept in the register of directors ("A change to the board's membership is kept in the register of directors").
 6. An item received through the registered agent or official mail is recorded as received, and a lawsuit or claim is passed to Disputes & claims and an official notice that creates an obligation or opens an inquiry to Compliance ("Official mail received for the corporation is recorded and passed to where it must be acted on"; graph edges).
 7. Corporate records keeping decides nothing: it does not take the board's decision, the decision on a restructuring or transaction, or the decision of the subdomain that must act on an item (graph description, "Keeps"; entry; no scenario).
+8. Official mail is routed by rule, with no approval waited for ("Official mail is routed by rule with no approval"; Strategy & Governance 8).
+9. A matter about a person is recorded only as "a decision was made"; nothing about the person or the grounds is kept ("A matter about a person is recorded only as a decision made"; Strategy & Governance 8).
+10. The shareholder register is kept with the corporate records ("The shareholder register is kept with the corporate records"; Strategy & Governance 8).
+11. A company-level transaction or product sale that fails at the vote or at signature is recorded as abandoned, with its reasons ("A failed transaction is recorded as abandoned with its reasons"; Strategy & Governance 9).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in this run's notes and are not in `errors.md` yet.
+Codes marked *new* were proposed in an earlier run's notes. `mgmt.undecided.corporate-transaction-approval`, `mgmt.undecided.personal-matter-in-corporate-records` and `mgmt.undecided.shareholder-register-not-placed` are no longer used (Strategy & Governance 1 and 8).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -72,11 +81,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The accountable role holder declines a drafted entry | `mgmt.declined.corporate-record-entry-not-approved` (*new*) | The draft does not stand and the corporate records are unchanged | Changes the draft and proposes it again |
 | A corporate record is asked for and none is held | `mgmt.not-found.corporate-record-not-found` (*new*) | Nothing is returned as a corporate record | Checks whether the matter was decided and recorded |
 | A register change is asked for and no decision by whoever holds the authority is recorded | `mgmt.not-ready.register-change-not-decided` (*new*) | The register is unchanged | Takes the change to the board or to Board membership changes |
-| Whether the board must approve a restructuring or transaction, and so whether a resolution is to be kept, is asked | `mgmt.undecided.corporate-transaction-approval` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
 | What a record must contain, or how long it is kept, is asked | `mgmt.undecided.corporate-record-content-not-defined` (*new*) | Nothing is assumed; the record is kept | Stops and raises the open question (entry, open question 1) |
-| A matter about a person is to be kept | `mgmt.undecided.personal-matter-in-corporate-records` (*new*) | Nothing about the person is kept meanwhile | Stops and raises the open question (entry, open question 4) |
 | An item of official mail is of a kind no source names a destination for | `mgmt.undecided.official-mail-destination-not-defined` (*new*) | The receipt is recorded; the item is passed nowhere by assumption | Stops and raises the open question (entry, open question 6) |
-| Shareholders are to be recorded | `mgmt.undecided.shareholder-register-not-placed` (*new*) | Nothing is recorded here | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -107,8 +113,8 @@ No edge is reported to Shareholder vote administration (stage 5) or Above-limit 
 ## Open questions
 
 1. Guarantees 2 and 3 rest on the candidate mode and on the board reporting contract, not on a recorded rule about corporate records.
-2. Whether the receipt and routing of official mail (guarantee 6) waits for precondition 3 (entry, open question 3). As written, precondition 3 applies to minutes, resolutions and register changes only.
+2. Settled on 7 December 2026 (Strategy & Governance 8) and closed on 9 December 2026 (open register item mgmt-083): official mail is routed by rule with no approval (guarantee 8). The tool design's routing operation has no approval block; approval stays on the operations that change the register of directors and officers, board minutes and resolutions, and the registered-agent record.
 3. Four hand-overs cross a domain boundary with no context-map row (Outputs; Inputs, last row). Reported, not invented.
 4. Whether the link with the registered agent should have a contract of its own (the same question as board reporting contract, open question 2, for the board).
-5. What is kept when the board declines a matter, and when a restructuring or transaction is abandoned: the corporate restructuring contract sends "abandoned with the reasons" to Governance (corporate records); nothing here says in which record it is kept.
+5. What is kept when the board declines a matter. An abandoned transaction is recorded with its reasons (guarantee 11); in which record (minutes or a separate register) is not recorded.
 6. Retention, disposal, correction and legal hold of a corporate record have no guarantee and no operation: no period or procedure is recorded.

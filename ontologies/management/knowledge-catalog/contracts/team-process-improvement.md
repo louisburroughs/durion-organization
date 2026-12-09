@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Team process improvement: capability contract
@@ -71,7 +72,7 @@ Codes with the prefix `mgmt` are in the Management Team's [`errors.md`](errors.m
 | The team's process changes are asked for and none is recorded | `mgmt.not-found.process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
 | The team's processes are to be measured and no measures for them are defined | `mgmt.undecided.own-process-measures-not-defined` | Nothing is measured on an assumed measure | Stop and raise the open question (entry, open question 1) |
 | A process measure would show which member did which work | `mgmt.undecided.process-measure-names-member` | No measure naming a member is read | Stop and raise the open question (entry, open question 2) |
-| The CEO or the CTO decided a deadlocked process change and it is to be carried out | `mgmt.undecided.executive-outcome-carrying-out` (exists) | Nothing is recorded as adopted on the outcome alone | Stop and raise the open question (entry, open question 3) |
+| The CEO or the CTO decided a deadlocked process change and it is to be carried out, and the record does not show the matter's subject (code narrowed, open register mgmt-038) | `mgmt.undecided.executive-outcome-carrying-out` (exists) | Nothing is recorded as adopted on the outcome alone | Stop and raise the open question (entry, open question 3) |
 
 ## Rules enforced
 
@@ -109,6 +110,6 @@ Not reported: a `triggers` edge to `mgmt:capability/team-work-planning` (guarant
 1. What the Management Team's processes are measured by, and how often.
 2. Whether a measure may show an individual member's work, and what an AI agent may read to measure.
 3. Whether an outcome the CEO or the CTO decides on a deadlocked process change is carried out as it stands or returns to the team.
-4. Whether every adopted change is offered for a walk, or the team chooses what to show.
+4. *Settled (steward survey decision, Coaching & Advice 10):* only changes the team offers through Cross-team improvement sharing reach a walk, once the team says the change is in use; the walk host does not read this capability's list.
 5. Precondition 3 and guarantee 5 rest on no catalog rule entry.
 6. Whether "no change needed" is a recorded outcome.

@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 11)
 ---
 
 # Complaint investigation: capability contract
@@ -42,6 +43,7 @@ Promises the person who raised a complaint, the person it is about and whoever d
 | The investigation findings | What the investigation found, including whether the complaint is upheld (glossary, "Investigation findings") | Employment & separation; held there. Used by corrective outcome decisions and, for a conduct-based case, the termination decision | yes |
 | The findings for the C-level executives | The findings about a Management Team member below C-level, for their decision on the outcome. Open: no context-map row carries them (entry, open question 2) | Chief executive officer, Chief technology officer | yes |
 | The complainant needing protection and support | Who raised the complaint, handed over for protection (graph edge "Hand-off of complainants needing protection from intake and investigation") | Well-being and safety coordinator (Organizational well-being) | yes |
+| The cover notice | Only that a Management Team member's responsibilities need cover for a time; no complaint content (Team Management 11) | Responsibilities & TMLUs and Project management (Team Management). No context-map row yet | yes (it names the member, never the complaint) |
 
 ## Preconditions
 
@@ -58,7 +60,8 @@ Promises the person who raised a complaint, the person it is about and whoever d
 4. A complaint about a C-level executive is not investigated here; it is left to the external investigator the board manages ("A complaint about a C-level executive is not investigated in Employment & separation").
 5. Conduct is measured against the code of conduct in force that Governance sets, and no other text is used as if it were the code ("Conduct is measured against the code of conduct Governance sets"; policy point 3).
 6. The investigation decides no outcome. For a Management Team member below C-level the findings are for the C-level executives to decide; otherwise they go to corrective outcome decisions ("A complaint about a Management Team member below C-level ..."; Decisions from review, "Who decides the outcome ...?").
-7. Nothing about the individuals concerned leaves Human Resources on this contract, except the findings for the decision on the outcome ("A person makes the findings ..."; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, point 2).
+7. Nothing about the individuals concerned leaves Human Resources on this contract, except the findings for the decision on the outcome and the cover notice ("A person makes the findings ..."; `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, point 2).
+8. Where a complaint about a Management Team member is investigated here, the Management Team is told, before it reallocates responsibilities or plans work, only that the member's responsibilities need cover for a time, with no complaint content ("The Management Team is told only that cover is needed"; Team Management 11).
 
 ## Error behaviour
 

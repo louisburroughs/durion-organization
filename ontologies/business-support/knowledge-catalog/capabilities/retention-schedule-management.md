@@ -5,6 +5,10 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/retention-schedule-management]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-090)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
   - ontologies/business-support/domain-models/domain-map.md (Data Management & Security, Records management & retention; Decisions from review, who may request a legal hold, and how far legal holds and the retention schedule reach)
   - ontologies/business-support/domain-models/context-map.md (Privacy & data protection to Records management & retention, retention rules)
   - ontologies/management/domain-models/domain-map.md (Decisions from review, how far legal holds and the retention schedule reach)
@@ -13,6 +17,14 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:catalog/policy/employment-and-payroll-records-kept
   - mgmt:catalog/capability/employee-record-keeping
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 19)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 ---
 
 # Retention schedule management
@@ -56,6 +68,9 @@ Settled by a recorded decision, a context map or a catalog rule:
 - A period for records the law sets a minimum for is not shorter than that minimum. The repository holds minimums for employment and payroll records at US federal and Canada federal level only ([Employment and payroll records an employer must keep](../../../management/knowledge-catalog/policies/employment-and-payroll-records-kept.md), an external constraint, draft). That entry gives no figure; the periods are in its research notes, per rule.
 - A period for records that hold personal data follows the retention rules from Privacy & data protection (context map: "retention rules", "Retention follows privacy rules").
 - The schedule lifts no legal hold. A hold is a requested suspension of disposal (glossary, "Legal hold") and is handled in Legal hold handling (`bss:capability/legal-hold-handling`).
+- **How the schedule and holds reach each holder's disposal** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 14): Legal hold handling notifies every holder; each disposal checks for holds again when it takes effect; wiping workplace equipment is disposal of copies, started by the retirement schedule once the records are preserved; every disposal stage (account closure, licence release, device wipe) re-checks holds when it takes effect, and none comes before the hold check or before the records are preserved (conflict 25); records inside a product are disposed of by `pt:capability/backup-and-restore-operation` in DevOps (a closed customer's data by `pt:capability/customer-environment-closure`), after a fresh check for legal holds ([Records disposal](records-disposal.md); open register bss-039, decided 9 December 2026).
+- **Restricted stores kept under the schedule** (open register mgmt-090, bss-061, tech-047, decided 9 December 2026): every restricted store has a named holder. The Management Team's eligibility and background-check documents and reports stay in a restricted store inside Human Resources, held by Employment & separation, and are not copied into the employee record, which holds only the outcome (verified, when, and whether each published condition was met); the Technical Team's retired-sandbox records sit in Tools-development sandboxes; Technical assessment, development-plan and readiness stores sit in Onboarding & capability assessment, Mentoring & skill growth and Advancement & transfer pathways. Whether a federal or state rule requires separate keeping or sets a retention length for check records is not recorded (evidence needed).
+- **Holders that keep their own records under the schedule**, each carrying the rules out itself: Candidate screening support for applicant records, disposal of a non-hire record included (Business Support steward survey, People Enablement 2); the Technical Team's own record of assessments, plans, readiness findings and course records (Technical steward survey, Talent Development 5); and a Technical Team record store for records still to be kept from a retired tools-development sandbox (Technical steward survey, Experimentation & Innovation 1). Usability material, being personal data, is kept in one place: the Product Team's product research repository, held by Product design & UX, with consent, restricted access and only aggregates leaving it; its retention is set under this schedule and carried out by the team (Product steward survey, Product Development 15; Go-to-Market 19; conflict 24, confirmed 9 December 2026). It is never kept in a shared, central, sandbox or Technical Team store. None of these records is held in Records management & retention. The length of the research repository's retention is not recorded.
 
 Not settled; each is an open question:
 

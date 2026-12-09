@@ -25,12 +25,13 @@ operations:
     purpose: "Propose which planned work goes to which member, from the plan and the allocation of responsibilities, and report work no member's commitments cover."
     kind: command
     when_to_use: >-
-      Use it when work is planned or replanned: after a member departs or is absent, after responsibilities are
-      reallocated, at the start of a planning period, or when a member is on leave.
-      The proposal binds no member until the member confirms and the match is approved.
+      Use it when work is planned or replanned: after a member departs or is absent and the new allocation is
+      recorded, after responsibilities are reallocated, at the start of a planning period, or when a member is on leave.
+      The proposal binds no member until the member confirms it.
     when_not_to_use: >-
       Never use it to allocate or reallocate a responsibility, or to read a member's TMLU.
-      It decides nothing about unmatched work beyond reporting it.
+      After a departure, do not use it before Responsibility allocation has recorded the new allocation.
+      Unmatched work goes back to Responsibility allocation; it is not allocated here.
     inputs:
       - fact: "The drafted, revised or current plan of the team's work, including open commitments to replan"
         from: "mgmt:subdomain/project-management"
@@ -57,15 +58,14 @@ operations:
         to: "mgmt:role/management-work-coordinator"
         personal_data: true
       - fact: "Which planned work no member's commitments cover; it names no person"
-        to: "mgmt:role/management-work-coordinator"
+        to: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 3, 4, 5]
     errors:
       - "mgmt.not-ready.planned-work-to-match-missing"
       - "mgmt.not-ready.allocation-of-responsibilities-missing"
       - "mgmt.declined.commitment-matching-allocates-no-responsibility"
-      - "mgmt.undecided.unmatched-work-follow-up"
       - "mgmt.undecided.matching-and-plan-approval-order"
       - "mgmt.undecided.overcommitment-measure"
       - "mgmt.undecided.management-tmlu-not-ratified"
@@ -79,19 +79,20 @@ operations:
       required: true
       approver_role: "mgmt:role/management-work-coordinator"
       moment: before_effect
-      what_is_approved: "That the proposed matches, once each member has confirmed, are the team's matches of work to members."
+      what_is_approved: "Nothing beyond each member's own confirmation: the role records that the member concerned has confirmed the proposed match (steward survey decision, Team Management 3); the graph has no role for a member as such."
     open: true
-    open_note: "Contract open questions 1, 3 and 4: where commitments are read from, what follows for unmatched work, and the order against plan approval."
+    open_note: "Contract open questions 1 and 4: where commitments are read from, and the order against plan approval. Unmatched work goes back to Responsibility allocation (steward survey decision, Team Management 5)."
 
   - id: "mgmt:operation/commitment-matching/approve-commitment-match"
-    purpose: "Approve a proposed match that the member has confirmed, so that the work is matched to that member in the team's plan."
+    purpose: "Record a member's confirmation of a proposed match, which is the only approval, so that the work is matched to that member in the team's plan."
     kind: command
     when_to_use: >-
-      Use it when the member has confirmed taking on the matched work and the match is to be passed on to the plan
-      and to progress tracking.
+      Use it when the member has confirmed taking on the matched work, to pass the match on to the plan and to
+      progress tracking.
     when_not_to_use: >-
       Never called by an AI agent.
-      Do not use it for a match the member has not confirmed; it allocates no responsibility and changes no allocation.
+      Do not use it for a match the member has not confirmed, and do not add an approval of the role's own.
+      It allocates no responsibility and changes no allocation.
     inputs:
       - fact: "Which planned work is proposed for which member"
         from: "mgmt:subdomain/project-management"
@@ -102,23 +103,15 @@ operations:
         from: "open"
         personal_data: true
         required: always
-        note: "From the member; the graph has no role for a member as such."
-      - fact: "That the confirmed match is approved"
-        from: "mgmt:role/management-work-coordinator"
-        personal_data: false
-        required: always
-        note: "The approver is Proposed (contract open question 2)."
+        note: "From the member; the graph has no role for a member as such. The member's confirmation is the only approval (steward survey decision, Team Management 3)."
     outputs:
-      - fact: "Which planned work is matched to which member, confirmed and approved"
+      - fact: "Which planned work is matched to which member, confirmed by the member"
         to: "mgmt:subdomain/project-management"
         personal_data: true
-    preconditions: [1, 2, 3, 4]
+    preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 4]
     errors:
       - "mgmt.not-ready.commitment-match-not-confirmed-by-member"
-      - "mgmt.not-ready.commitment-match-not-approved"
-      - "mgmt.declined.commitment-match-not-approved"
-      - "mgmt.undecided.commitment-match-approver"
       - "mgmt.undecided.declined-commitment-match"
     permission: "mgmt:permission/commitment-matching/approve-commitment-match"
     callers:
@@ -130,9 +123,9 @@ operations:
       required: true
       approver_role: "mgmt:role/management-work-coordinator"
       moment: before_effect
-      what_is_approved: "That the confirmed match stands and the work is matched to that member."
+      what_is_approved: "Nothing beyond the member's own confirmation: the role records that the member concerned has confirmed the match (steward survey decision, Team Management 3)."
     open: true
-    open_note: "Contract open questions 2 and 6: who approves besides the member, and a member who declines."
+    open_note: "Contract open question 6: a member who declines a match. The member confirms through the work coordinator only because the graph has no role for a member as such."
 
   - id: "mgmt:operation/commitment-matching/read-commitment-match"
     purpose: "Read which planned work is matched to which member, and which work is unmatched."
@@ -149,7 +142,7 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Which planned work is matched to which member, confirmed and approved"
+      - fact: "Which planned work is matched to which member, confirmed by the member"
         to: "mgmt:subdomain/project-management"
         personal_data: true
       - fact: "Which planned work no member's commitments cover; it names no person"

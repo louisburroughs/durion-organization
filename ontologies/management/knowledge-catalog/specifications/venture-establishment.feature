@@ -9,9 +9,10 @@
 #          ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability and its edges)
 # rules: mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio, pt:catalog/policy/team-selects-its-own-members
-# Not covered, because undecided: what a mandate holds; what shows that a team runs itself; how many members
-# are "first members"; how a person chosen reaches Talent acquisition and the team (no context-map row);
-# whether members of the proposing team may join; what happens when no funding envelope is set, no suitable
+# Decided in Strategy & Governance 12 (decisions-steward-survey.md): selection in the team's place by named hand-over
+# until the team can reach consensus; the proposing team's members join by transfer.
+# Not covered, because undecided: what a mandate holds; how many members
+# are "first members"; the context-map row that carries a person chosen; what happens when no funding envelope is set, no suitable
 # person is available or a person chosen declines; whether the published conditions of employment apply to a
 # first member. See Open questions in capabilities/venture-establishment.md.
 # The second scenario follows the graph edge "taken over once the first members are formed" (candidate).
@@ -30,6 +31,12 @@ Feature: Venture establishment
     Then the Product Team has its first members
     And a first member who is not yet an employee of Durion is taken on in Talent acquisition
     And the team's further selection and hiring is the team's own
+
+  Scenario: Members are selected in the forming team's place by a named hand-over until the team can reach consensus
+    Given an established venture whose Product Team cannot yet reach consensus
+    When Product portfolio management chooses a first member
+    Then the chosen person is handed over by name to Talent acquisition
+    And the proposing team's members join by transfer
 
   Scenario: Team capacity needs name roles, skills and timing, never a person
     Given an established venture needs capacity

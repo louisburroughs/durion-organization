@@ -4,11 +4,12 @@
 # capability: pt:capability/opportunity-management
 # sources: ontologies/product-team/domain-models/context-map.md (Marketing to Sales & customer contracts, leads;
 #          Business Support Team, contract drafts for deals), ontologies/product-team/knowledge-graph/graph.yaml,
-#          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 1)
+#          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature, stage 1),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2 and 15)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Not covered, because undecided: what makes a lead qualified; what an AI agent may decide alone for a
-# self-service opportunity; what makes an opportunity won; a prospect trade screening does not clear;
-# a prospect who withdraws. See Open questions in capabilities/opportunity-management.md.
+# self-service opportunity; what makes an opportunity won; a prospect who withdraws.
+# See Open questions in capabilities/opportunity-management.md.
 Feature: Opportunity management
 
   Scenario: A lead from Marketing is qualified as a sales opportunity
@@ -33,3 +34,22 @@ Feature: Opportunity management
     When the opportunity is worked
     Then no commercial terms are agreed by opportunity management
     And no contract is signed by opportunity management
+
+  Scenario: A blocked screening result closes the opportunity
+    Given a qualified sales opportunity
+    And Compliance has returned a blocked trade-screening result for the prospect
+    When the result is recorded
+    Then the opportunity is closed
+    And it is not worked further
+
+  Scenario: An expansion opportunity ends on signature and change
+    Given a qualified expansion opportunity for an existing customer
+    When the contract is signed and the subscription has changed
+    Then the opportunity is closed as won
+    And if the expansion fails instead, the opportunity is closed as lost
+
+  Scenario: An expansion that commits capacity needs the team's consensus
+    Given an expansion opportunity would commit capacity
+    And the team has not reached consensus to pursue it
+    When it is to be worked further
+    Then it is not worked further until the team has reached consensus

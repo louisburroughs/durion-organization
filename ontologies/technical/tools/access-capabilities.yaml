@@ -204,6 +204,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/agent-action-trail-tooling
+  label: Hand over and withdraw agent action trail tooling
+  description: Offer released trail tooling and its reader to Reliability & observability practices to fit into monitoring, and withdraw the approval of trail tooling whose later validation or packaging failed.
+  described: true
+  permissions:
+  - tech:permission/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring
+  - tech:permission/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-and-backup-requirements-proposal-viewing
   label: Viewing proposed AI agent and backup and recovery requirements
   description: See the requirements the Technical Team proposed and Standards' decisions on them, to bring them to a decision in Standards.
@@ -240,6 +250,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/mcp-generator-maintainer
+- id: tech:access/agent-evaluation-tooling
+  label: Withdraw approved agent evaluation tooling
+  description: Withdraw the approval of evaluation tooling whose later validation or packaging failed, so that it is not available as released.
+  described: true
+  permissions:
+  - tech:permission/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-evaluation-tooling-approval
   label: Approving agent evaluation tooling
   description: Approve or decline built evaluation tooling before any team relies on it.
@@ -261,6 +280,15 @@ access_capabilities:
   roles:
   - tech:role/agent-tooling-engineer
   - tech:role/agent-methods-engineer
+- id: tech:access/agent-framework-evaluation
+  label: Record an agent framework recommendation
+  description: Record the decision to recommend a candidate agent framework or automation tool, once the checks are done, for its register entry and adoption help.
+  described: true
+  permissions:
+  - tech:permission/agent-framework-evaluation/record-framework-recommendation
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/agent-framework-evaluation-reading
   label: Read framework evaluations
   description: See how candidate agent frameworks were judged, to give the view of their fit with the domain agent methods.
@@ -455,6 +483,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/model-provider-watcher
+- id: tech:access/agent-tooling-from-methods
+  label: Withdraw approved method tooling
+  description: Withdraw the approval of method tooling whose validation beyond its origin team or packaging failed, and return it for change.
+  described: true
+  permissions:
+  - tech:permission/agent-tooling-from-methods/withdraw-method-tooling-approval
+  basis: owned_by
+  roles:
+  - tech:role/agent-methods-engineer
 - id: tech:access/agent-trail-observability-fitting
   label: Fit monitoring to the agent action trail
   description: See the approved trail tooling to fit monitoring tooling to it.
@@ -475,6 +512,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/ambiguity-criteria-writing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ambiguity-criteria-writing/propose-ambiguity-criteria
+  - tech:permission/ambiguity-criteria-writing/approve-ambiguity-criteria
+  - tech:permission/ambiguity-criteria-writing/decline-ambiguity-criteria
+  - tech:permission/ambiguity-criteria-writing/read-ambiguity-criteria
+  basis: owned_by
+  roles:
+  - tech:role/ontology-methodologist
 - id: tech:access/ambiguity-detection-method-approval
   label: Approve or decline the ambiguity-detection method
   description: Decide whether a drafted version of the ambiguity-detection method is made available to Product Teams.
@@ -642,6 +691,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/backup-and-recovery-practice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/backup-and-recovery-practice/propose-backup-recovery-requirements
+  basis: owned_by
+  roles:
+  - tech:role/reliability-practice-engineer
 - id: tech:access/backup-recovery-practice-acceptance
   label: Accepting backup and recovery practice
   description: Deciding whether a drafted backup and recovery practice is offered to every Product Team, and seeing what is offered.
@@ -1130,6 +1188,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/portability-method-steward
+- id: tech:access/customer-off-boarding-automation-tooling
+  label: Withdraw approved off-boarding tools
+  description: Withdraw the approval of off-boarding tools whose validation or packaging failed, and return them for change.
+  described: true
+  permissions:
+  - tech:permission/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval
+  basis: owned_by
+  roles:
+  - tech:role/off-boarding-automation-engineer
 - id: tech:access/decision-and-contract-method-contribution
   label: Contribute the modeling side of decision records and contracts
   description: Contribute the domain decision side of the decision record practice and the context-mapping rules behind contracts between domains, and read what is approved.
@@ -1669,6 +1736,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-generalizer
+- id: tech:access/innovation-packaging
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/innovation-packaging/propose-package-correction
+  - tech:permission/innovation-packaging/withdraw-package
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/interview-method-agent-input
   label: Contribute the agent side of the interview method
   description: Draft revisions that say what interview agents need of the method, and read the method agents are built on.
@@ -1745,6 +1822,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/learning-effectiveness-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/learning-effectiveness-review/record-member-feedback
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
 - id: tech:access/licence-record-keeping
   label: Keep licence records
   description: Keep the approved licence assessments behind recommended components, show them on request and dispose of them under the retention rules.
@@ -1778,6 +1864,16 @@ access_capabilities:
   - tech:role/sourcing-analyst
   - pt:role/product-engineer
   - pt:role/delivery-engineer
+- id: tech:access/mandatory-change-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mandatory-change-tooling/issue-late-tooling-notice
+  - tech:permission/mandatory-change-tooling/read-tooling-check-result
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/mandatory-change-tooling-supply
   label: Supply tooling for mandatory changes
   description: Draft, approve or decline, and make available the pipeline tooling with which teams make a declared mandatory change and show it is done.
@@ -1889,6 +1985,16 @@ access_capabilities:
   - tech:permission/mcp-specification-tracking/check-mcp-specification
   - tech:permission/mcp-specification-tracking/propose-generator-update
   - tech:permission/mcp-specification-tracking/list-specification-changes
+  basis: owned_by
+  roles:
+  - tech:role/mcp-generator-maintainer
+- id: tech:access/mcp-tool-catalog-generation
+  label: Check and withdraw an MCP tool catalog generator
+  description: Test a generator version's permission mapping against the approved standard before release, and withdraw the approval of a version whose later validation or packaging failed.
+  described: true
+  permissions:
+  - tech:permission/mcp-tool-catalog-generation/check-generator-permission-mapping
+  - tech:permission/mcp-tool-catalog-generation/withdraw-generator-approval
   basis: owned_by
   roles:
   - tech:role/mcp-generator-maintainer
@@ -2106,6 +2212,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/agent-tooling-engineer
+- id: tech:access/model-integration
+  label: Withdraw an approved model integration
+  description: Withdraw the approval of an integration whose later validation or packaging failed, so that it is not available as released.
+  described: true
+  permissions:
+  - tech:permission/model-integration/withdraw-model-integration-approval
+  basis: owned_by
+  roles:
+  - tech:role/agent-tooling-engineer
 - id: tech:access/model-integration-approval
   label: Approve or decline model integrations
   description: Decide whether a drafted model integration is available for release and registration.
@@ -2158,6 +2273,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/reliability-practice-engineer
+- id: tech:access/monitoring-tooling-provision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/monitoring-tooling-provision/issue-fault-warning
+  basis: owned_by
+  roles:
+  - tech:role/observability-tooling-engineer
 - id: tech:access/monitoring-tooling-reading
   label: Find monitoring tooling
   description: See which monitoring tooling a Product Team can install and operate for its own product, or which tooling agent trail tooling is fitted to.
@@ -2571,6 +2695,15 @@ access_capabilities:
   roles:
   - tech:role/api-contract-steward
   - tech:role/observability-tooling-engineer
+- id: tech:access/pipeline-tooling-provision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/pipeline-tooling-provision/issue-fault-warning
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/pipeline-tooling-release-management
   label: Building and releasing pipeline tooling
   description: Draft, approve or decline, and make available releases of pipeline tooling and their practices for the Product Teams.
@@ -2595,6 +2728,17 @@ access_capabilities:
   - pt:role/delivery-engineer
   - tech:role/innovation-generalizer
   - tech:role/innovation-disseminator
+- id: tech:access/placed-person-admission
+  label: Recording the admission or decline of a placed person
+  description: Record the team's consensus to admit or decline a person Talent acquisition has placed with it, hand an admission on, give a decline back with a team-level reason, and see where the admission stands.
+  described: true
+  permissions:
+  - tech:permission/placed-person-admission/record-admission
+  - tech:permission/placed-person-admission/record-decline
+  - tech:permission/placed-person-admission/read-admission-status
+  basis: owned_by
+  roles:
+  - tech:role/membership-coordinator
 - id: tech:access/plan-work-against-the-allocation
   label: Plan work against the allocation
   description: See which member has taken which responsibility, to plan and coordinate the team's work. No change to the allocation.
@@ -2681,6 +2825,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/practitioner-research-methodologist
+- id: tech:access/product-team-innovation-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/product-team-innovation-intake/hand-over-outcome-and-credit
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
 - id: tech:access/product-team-ontology-method-use
   label: Use the ontology methods in a Product Team
   description: Read the approved methods and get method guidance while building the team's own ontology.
@@ -3037,6 +3190,15 @@ access_capabilities:
   - tech:permission/research-method-piloting/propose-pilot-assessment
   - tech:permission/research-method-piloting/record-pilot-result
   - tech:permission/research-method-piloting/read-pilot-result
+  basis: owned_by
+  roles:
+  - tech:role/practitioner-research-methodologist
+- id: tech:access/research-method-piloting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/research-method-piloting/request-pilot-host
   basis: owned_by
   roles:
   - tech:role/practitioner-research-methodologist
@@ -3451,7 +3613,6 @@ access_capabilities:
   described: true
   permissions:
   - tech:permission/standard-billing-integration/propose-integration-change
-  - tech:permission/standard-billing-integration/approve-integration-change
   - tech:permission/standard-billing-integration/decline-integration-change
   - tech:permission/standard-billing-integration/publish-integration-release
   - tech:permission/standard-billing-integration/read-integration-release

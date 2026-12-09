@@ -38,6 +38,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the candidate is sourced or built, with the build-or-buy outcome it follows."
+      - fact: "The licence record"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        required: conditional
+        note: "Needed for a sourced or built candidate (steward survey, Architecture & Standards 8)."
       - fact: "A packaged reusable component"
         from: "tech:subdomain/packaging-dissemination"
         personal_data: false
@@ -47,13 +52,13 @@ operations:
       - fact: "The intake check, awaiting a decision"
         to: "tech:role/component-maintainer"
         personal_data: false
-    preconditions: [1]
-    guarantees: [2, 4]
+    preconditions: [1, 4]
+    guarantees: [2, 4, 5]
     errors:
       - "tech.not-ready.intake-candidate-not-handed-over"
+      - "tech.not-found.licence-record-not-found"
+      - "tech.withdrawn.build-or-buy-outcome-withdrawn"
       - "tech.undecided.intake-criteria-not-defined"
-      - "tech.undecided.intake-licence-basis-not-defined"
-      - "tech.undecided.intake-request-from-outside-the-team"
     permission: "tech:permission/component-intake/propose-component-intake"
     callers:
       roles:
@@ -68,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "The intake check, before the candidate is taken into the set or anything is released on it."
     open: true
-    open_note: "The intake criteria, and whether a licence record must exist first, are open (contract open questions 1 and 2)."
+    open_note: "The intake criteria beyond a licence record and a standing outcome are open (contract open question 1). The licence record and standing outcome are decided (Architecture & Standards 8)."
 
   - id: "tech:operation/component-intake/approve-component-intake"
     purpose: "Accept a candidate component into the maintained reusable set, taking on the lasting duty to maintain it."
@@ -92,10 +97,12 @@ operations:
       - fact: "The component in the maintained reusable set"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 4]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 4, 5]
     errors:
       - "tech.not-found.intake-check-not-found"
+      - "tech.not-found.licence-record-not-found"
+      - "tech.withdrawn.build-or-buy-outcome-withdrawn"
       - "tech.declined.components-are-provided-not-run"
       - "tech.declined.intake-obliges-no-team"
       - "tech.undecided.intake-criteria-not-defined"
@@ -193,5 +200,6 @@ events: []
 
 open_questions:
   - "No event is written: both rows that carry candidates in are inside the Technical Team, and no cross-domain contract exists for the row from Packaging & dissemination."
-  - "No operation serves Business Support: bss:journey/open-source-licence-clearance uses this capability in stage 1 and no context-map row carries anything (contract open question 4)."
+  - "No operation serves Business Support: intake leaves stage 1 of bss:journey/open-source-licence-clearance (steward survey, Architecture & Standards 8)."
+  - "No operation stops pending intake or opens a review when a build-or-buy outcome is withdrawn: which capability holds the review is not named (contract open question 2); a new operation would need permissions.yaml regenerated."
   - "The intake check cannot be judged against criteria until they are recorded (contract open question 1)."

@@ -1,0 +1,128 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/people-practice-materials-feedback.
+#
+# Kept visible: nothing here revises a material or buys a programme.
+
+id: "bss:tools/operations/people-practice-materials-feedback"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/people-practice-materials-feedback"
+contract: "bss:catalog/contract/people-practice-materials-feedback"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "No sourcing proposal made for this capability; a publishing application is likely."
+
+operations:
+  - id: "bss:operation/people-practice-materials-feedback/record-materials-feedback"
+    purpose: "Record feedback on the people-practice materials from a team or a screener."
+    kind: command
+    when_to_use: >-
+      Use it when a team or a screener gives feedback on the materials or the screening guides,
+      or at the scheduled review of the materials.
+    when_not_to_use: >-
+      Do not use it for a Technical Team member's own feedback, and never record the name of
+      a member or how an interview or onboarding went.
+    inputs:
+      - fact: "Team feedback on the materials"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "When a team gives feedback."
+      - fact: "Screener feedback on the materials and guides"
+        from: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+        required: conditional
+        note: "When a screener gives feedback."
+    outputs:
+      - fact: "Feedback held on the materials"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3, 4]
+    errors: []
+    permission: "bss:permission/people-practice-materials-feedback/record-materials-feedback"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+        - "bss:role/candidate-screener"
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "bss:operation/people-practice-materials-feedback/record-training-gap"
+    purpose: "Record the training gap the feedback shows, as the people-practice trainer states it."
+    kind: command
+    when_to_use: >-
+      Use it when feedback shows something in-house material does not cover, so that External
+      training programme sourcing can search for an outside programme.
+    when_not_to_use: >-
+      It does not search for, judge or buy a programme, and it does not revise the materials.
+    inputs:
+      - fact: "Feedback held on the materials"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Stated training gap"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [2]
+    errors:
+      - "bss.undecided.training-gap-not-defined"
+    permission: "bss:permission/people-practice-materials-feedback/record-training-gap"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What counts as a training gap is not defined (contract open question 1); the gap is recorded as the trainer stated it."
+
+  - id: "bss:operation/people-practice-materials-feedback/read-materials-feedback"
+    purpose: "Read the feedback held on the materials, and any stated training gap."
+    kind: query
+    when_to_use: >-
+      Use it when the materials are aligned with the frameworks or revised, or when a search
+      for an outside programme is being prepared.
+    when_not_to_use: >-
+      It shows no individual's name, and it is not a ranking of teams.
+    inputs:
+      - fact: "Feedback held on the materials"
+        from: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Feedback held on the materials"
+        to: "bss:role/people-practice-trainer"
+        personal_data: false
+      - fact: "Stated training gap"
+        to: "bss:subdomain/people-practice-training-materials"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 3]
+    errors: []
+    permission: "bss:permission/people-practice-materials-feedback/read-materials-feedback"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the cross-domain contract for the row 'people-practice training' carries hiring and interviewing only, so teams' feedback in has no contract."
+  - "What counts as a training gap is not defined (contract open question 1)."
+  - "The mode is ai-assisted, so no approval block is written; the trainer decides what the gap is by being the caller (with a person present)."

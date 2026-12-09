@@ -1,0 +1,37 @@
+# id: pt:catalog/specification/sales-readiness-confirmation
+# status: draft
+# steward: TBD
+# capability: pt:capability/sales-readiness-confirmation
+# sources: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5 and 10),
+#          pt:catalog/contract/product-launch-coordination, pt:catalog/contract/billing-service-configuration
+# Not covered, because undecided: what else sales needs to be ready; which role confirms; how a launch that does not sell
+#          is recognised. See Open questions in capabilities/sales-readiness-confirmation.md.
+Feature: Sales readiness confirmation
+  Confirming explicitly that sales is ready to sell a release, as one area of a launch's readiness.
+
+  Scenario: Sales readiness is confirmed once the billing hand-over is accepted
+    Given a launch that sells has been taken in
+    And the team has agreed the plans and prices for the release
+    And Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans
+    When the Account executive confirms that sales is ready
+    Then sales readiness is recorded as confirmed
+    And it is passed to Product launch coordination
+
+  Scenario: Sales readiness is not confirmed before the billing hand-over is accepted
+    Given a launch that sells has been taken in
+    And Revenue collection & billing operations has not accepted the hand-over of the agreed prices and plans
+    When sales readiness is to be confirmed
+    Then it is not confirmed
+    And the launch's readiness is not recorded as confirmed in every area
+
+  Scenario: Nobody else confirms sales readiness
+    Given a launch has been taken in
+    When Marketing or an AI agent would record sales readiness on sales' behalf
+    Then it is not recorded
+    And only the Account executive's explicit confirmation stands
+
+  Scenario: Sales is not ready and the team decides
+    Given sales has recorded that it is not ready for a launch
+    When the team decides by consensus whether to wait or to go without sales
+    Then the launch waits, unless the team has decided to go without it

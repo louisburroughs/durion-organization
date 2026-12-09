@@ -48,12 +48,12 @@ operations:
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
         required: conditional
-        note: "When the team has adopted it."
+        note: "When the team has adopted it; an adopted check is one of this capability's checks and a failure returns the change (Product Development 8)."
       - fact: "The tooling for the mandatory change"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
-        required: open
-        note: "Open: whether the team must use it and how it reaches DevOps (contract open questions 1 and 3)."
+        required: conditional
+        note: "An optional input the team may adopt (Product Development 3); how it reaches DevOps is open (contract open question 3)."
       - fact: "The release's approval for deployment"
         from: "pt:subdomain/devops"
         personal_data: false
@@ -72,15 +72,17 @@ operations:
       - fact: "What the pipeline shows of the mandatory change"
         to: "open"
         personal_data: false
+      - fact: "Ontology check results"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
     preconditions: [1, 3, 4]
-    guarantees: [1, 4, 5, 6]
+    guarantees: [1, 4, 5, 6, 7]
     errors:
       - "pt.not-found.change-to-build-not-found"
       - "pt.declined.change-failed-pipeline"
       - "pt.not-ready.release-not-approved-for-deployment"
       - "mgmt.not-ready.mandatory-change-not-declared"
       - "tech.not-permitted.mandatory-change-run-by-technical-team"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
       - "tech.undecided.mandatory-change-completion-evidence"
       - "pt.undecided.mandatory-change-progress-handover"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
@@ -92,7 +94,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 5: whether the tooling binds, what counts as completion evidence, and how progress reaches Project management."
+    open_note: "Contract open questions 2 and 5: what counts as completion evidence, and how progress reaches Project management. Whether the tooling binds was settled 7 December 2026 (Product Development 3)."
 
   - id: "pt:operation/delivery-pipeline-operation/propose-pipeline-change"
     purpose: "Draft a change to the team's pipeline, including taking in tooling the Technical Team has made available."
@@ -118,8 +120,8 @@ operations:
       - fact: "The tooling for the mandatory change"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
-        required: open
-        note: "Open: route and whether it binds (contract open questions 1 and 3)."
+        required: conditional
+        note: "An optional input (Product Development 3); its route is open (contract open question 3)."
       - fact: "The change as planned work"
         from: "pt:subdomain/project-management"
         personal_data: false
@@ -130,11 +132,10 @@ operations:
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 8]
     errors:
       - "mgmt.not-ready.mandatory-change-not-declared"
       - "mgmt.undecided.mandatory-change-method-and-tooling-route"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
     permission: "pt:permission/delivery-pipeline-operation/propose-pipeline-change"
     callers:
       roles:

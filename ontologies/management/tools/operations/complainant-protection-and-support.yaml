@@ -38,7 +38,7 @@ operations:
         to: "mgmt:subdomain/organizational-well-being"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "mgmt.not-ready.complaint-not-received"
       - "mgmt.undecided.complainant-handover-from-governance-not-agreed"

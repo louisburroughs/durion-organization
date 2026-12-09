@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Corporate performance measurement: capability contract
@@ -29,7 +31,7 @@ Promises those who rely on the corporate performance measures (the people who se
 | --- | --- | --- | --- | --- |
 | The corporate themes and goals | The goals the measures show progress toward | Strategy (`mgmt:capability/strategic-theme-setting`) | no | always |
 | A proposed measure, or a change to one | A draft definition with a proposed baseline; never a measure | Strategy (Chief executive officer; Portfolio steward for product and portfolio measures; candidates) | no | when measures are defined or changed |
-| The decision on a measure | That a person holding an accountable role has decided the definition and the baseline. Open: who decides (entry, open question 1) | Open | no | before a measure is monitored |
+| The decision on a measure | That the Management Team has decided the definition and the baseline by consensus (Strategy & Governance 1) | Consensus decisions & escalation (Management Team) | no | before a measure is monitored |
 | Financial actuals | Figures from the books | Accounting & financial reporting. No context-map row carries them (open question 1) | no | when a measure's definition uses them |
 | The state of the products and Product Teams | Product and portfolio facts a measure uses | Product portfolio management (same domain) | no | when a measure's definition uses them |
 | Analytics methods and common metric definitions | The methods and definitions used in setting measures | Business analytics methods & training (Business Support Team) | no | Open: which Management subdomain uses them (entry, open question 3) |
@@ -45,7 +47,7 @@ Both are in the Strategy & Governance domain (shared kernel). Other uses in the 
 ## Preconditions
 
 1. For a measure to be defined: the corporate themes and goals have been set ("Measures are defined and baselined for the corporate goals"; made true by `mgmt:capability/strategic-theme-setting`).
-2. For a measure to be monitored: a person holding an accountable role has decided its definition and its baseline ("A measure is chosen or changed by a person, not by its computation"). Open: who decides.
+2. For a measure to be monitored: the Management Team has decided its definition and its baseline by consensus ("A measure is chosen or changed by a person, not by its computation"; Strategy & Governance 1).
 3. For a value to be computed: the financial actuals and the other sources the definition names are at hand ("A defined measure is monitored by its definition").
 
 ## Guarantees
@@ -55,6 +57,7 @@ Both are in the Strategy & Governance domain (shared kernel). Other uses in the 
 3. The measures are supplied to Governance for board reporting ("The measures are supplied for board reporting"; `mgmt:catalog/contract/board-reporting`, precondition 2).
 4. A draft definition or a draft change is never monitored as a measure; the measures already defined stay as they are until a person decides ("A measure is chosen or changed by a person, not by its computation").
 5. No value is shown for a measure whose source is missing: nothing is estimated in its place. No scenario; what is shown instead is open (entry, open question 5).
+6. In the strategy cycle the measures are decided before anything is submitted to the board, and the board oversees them without approving them ("Measures are decided before board submission"; Strategy & Governance 1 and 2).
 
 ## Error behaviour
 
@@ -67,7 +70,6 @@ All codes below are new with this contract, except `mgmt.not-found.themes-and-go
 | A draft definition or change is to be monitored and no person has decided it | `mgmt.not-ready.corporate-measure-not-decided` | The measures already defined stay as they are (guarantee 4) | Take the draft to the decision |
 | A measure is to be monitored and it has no baseline | `mgmt.not-ready.corporate-measure-not-baselined` | No progress is shown for it | Set the baseline |
 | A value is to be computed and a source the definition names is missing or late | `mgmt.not-ready.corporate-measure-source-missing` | No value is shown for the measure for that period (guarantee 5) | Obtain the source, then compute again |
-| Who decides the measures and their definitions has to be known | `mgmt.undecided.corporate-measure-decision-authority` | No draft becomes a measure on an assumed authority | Stop and raise the open question (entry, open question 1) |
 | Which measures, targets or monitoring frequency apply has to be known | `mgmt.undecided.corporate-measures-not-chosen` | Open | Stop and raise the open question (entry, open question 2) |
 | A corporate measure and a common metric definition differ | `mgmt.undecided.corporate-measure-and-common-metric-definition` | Open | Stop and raise the open question (entry, open question 3) |
 | A value would rest on a period that is not closed | `mgmt.undecided.open-period-figures-in-corporate-measures` | Open | Stop and raise the open question (entry, open question 5) |
@@ -103,6 +105,6 @@ Not reported: an edge to Business Support's Goal and measure-setting methods (sa
 
 1. No context-map row carries financial actuals from Accounting & financial reporting (Finance & Investor Relations domain) to Strategy. The input rests on the graph edge only; no cross-domain contract could be written. Reported as a hand-over with no row.
 2. Journeys use the measures for investor reporting (portfolio progress) and in two Business Support journeys; no row carries the measures to Existing investor relations or to Business Support.
-3. Who decides a measure (entry, open question 1). It changes precondition 2 and the last scenario.
+3. *Settled* (Strategy & Governance 1): the Management Team's consensus decides a measure.
 4. Guarantee 5 has no scenario.
 5. The glossary term "Corporate performance measures" exists (Management glossary); "baseline" is in no glossary.

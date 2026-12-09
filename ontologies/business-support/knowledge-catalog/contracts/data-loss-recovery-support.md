@@ -16,11 +16,13 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
 ---
 
 # Data loss recovery support: capability contract
 
-Promises a Product Team that finds customer data lost or corrupted inside its product without a security breach that Data governance & stewardship will help it establish what was lost, who owns it and the state to restore it to, and help it prepare its account of actions taken; that the Privacy officer joins when personal data is involved; and that a security cause moves the case to Security operations & incident response. The team keeps the loss, the restoration and the report. Written for *Preparing a team for the loss of a critical vendor* (`bss:journey/vendor-dependency-preparation`, stage 4), where **what the capability does is not recorded**: no input, output, precondition or guarantee below is specific to that stage (open question 1).
+Promises a Product Team that finds customer data lost or corrupted inside its product without a security breach that Data governance & stewardship will help it establish what was lost, who owns it and the state to restore it to, and help it prepare its account of actions taken; that the Privacy officer joins when personal data is involved; and that a security cause moves the case to Security operations & incident response. The team keeps the loss, the restoration and the report. First written for *Preparing a team for the loss of a critical vendor* (`bss:journey/vendor-dependency-preparation`, stage 4); it was decided on 7 December 2026 (Business Support steward survey, Procurement Advisory 8) that the capability leaves that stage, where exit and data-return terms sit in Vendor management advice with Contract support.
 
 ## Inputs
 
@@ -30,7 +32,6 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 | The confirmation of the cause | That no security incident lies behind the loss, or that one does | Security operations & incident response, Security incident responder (graph edge, same domain) | no | always, before restoration is worked on |
 | What the catalog records | The data assets involved and their owners as recorded | Data governance & stewardship (data catalog; Business data ownership assignment) (same subdomain) | no | when the assets are catalogued |
 | The Privacy officer's participation | The check whether the loss triggers a notification duty | Privacy & data protection (same domain; decision from review) | no | when personal data is involved |
-| What the vendor holds and the data-return terms sought | Open: not recorded for this journey (open question 1) | Open | Open | Open |
 
 ## Outputs
 
@@ -53,7 +54,8 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 3. When personal data is involved, the Privacy officer joins and checks whether the loss triggers a notification duty ("Privacy & data protection joins when personal data is involved"; decision from review).
 4. When a security incident is found behind the loss, Security operations & incident response takes the case over ("A security cause moves the case to security incident response"; graph edge).
 5. The account of actions taken is the Product Team's report to the Management Team's Enterprise risk; this capability helps draft it ("The account of actions taken is the Product Team's report"; graph description and edge).
-6. Nothing is done at stage 4 of `bss:journey/vendor-dependency-preparation` on an assumed reading of the capability: the question is raised (*Proposed* shape; open question 1).
+6. The capability takes no part in securing exit and data-return terms with a vendor; those sit in Vendor management advice with Contract support (Business Support steward survey, Procurement Advisory 8).
+7. Where personal data is involved, the Privacy officer's duty-to-notify check runs before the Product Team tells its customers; establishing what was affected may start before the cause is confirmed, and a security cause found later passes the case on while Enterprise risk is still told ("The duty-to-notify check comes before customers are told"; Management steward survey, Risk & Compliance 4).
 
 ## Error behaviour
 
@@ -63,7 +65,6 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 | The capability is asked to restore the data or to own the incident | `bss.declined.data-loss-restoration-stays-with-team` (*new*) | Nothing is restored here (guarantee 2) | The team's SRE restores the data |
 | A security incident is found behind the loss | `bss.withdrawn.data-loss-security-cause-found` (*new*) | The case passes to Security operations & incident response (guarantee 4) | Security incident response handles it as a security incident |
 | The account of actions taken is to go to Enterprise risk from Data governance & stewardship and no context-map row carries it | `bss.undecided.data-loss-account-route` (*new*) | The draft goes to the Product Team only | Stops and raises the open question (open question 2) |
-| The capability is asked to help secure exit and data-return terms with a vendor | `bss.undecided.data-loss-support-in-vendor-preparation` (*new*) | Nothing is done on an assumed reading (guarantee 6) | Stops and raises the open question (open question 1); Contract drafting and Vendor dependency advice continue |
 | The assets involved are not in the data catalog | `bss.not-found.data-asset-not-in-catalog` | Nothing is guessed about their owner | Establishes the owner with the team |
 | A record of help asked about does not exist | `bss.not-found.no-data-loss-recorded` (*new*) | Nothing is changed | Checks which loss is meant |
 
@@ -75,13 +76,7 @@ Promises a Product Team that finds customer data lost or corrupted inside its pr
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/vendor-dependency-preparation` only.
-
-| This capability | Edge | Other capability | Why |
-| --- | --- | --- | --- |
-| Data loss recovery support | parallel_with | Contract drafting (`bss:capability/contract-drafting`) | Both at stage 4, "Securing of exit and data-return terms"; no source orders them or says what passes between them (open question 1) |
-
-Not reported: any `requires` or `triggers` with Contract drafting, Vendor dependency advice or the Product Team's Team vendor exit planning, because the capability's part in the stage is not recorded.
+This contract was written with edges to capabilities of `bss:journey/vendor-dependency-preparation` only. The capability leaves that journey (Procurement Advisory 8), so the `parallel_with` edge to Contract drafting (`bss:capability/contract-drafting`) at stage 4 no longer holds; removing it from the graph is for the Business Support knowledge steward. Edges for the non-breach data loss journeys are not written here.
 
 ## Links
 
@@ -93,7 +88,7 @@ Not reported: any `requires` or `triggers` with Contract drafting, Vendor depend
 
 ## Open questions
 
-1. What the capability does at stage 4 of `bss:journey/vendor-dependency-preparation`, or whether another capability belongs there (entry, open question 1). Needs agreement from `bss-procurement-vendors` and `bss-legal`.
+1. Decided (Procurement Advisory 8): the capability leaves stage 4 of `bss:journey/vendor-dependency-preparation` (entry, open question 1).
 2. How the account of actions taken reaches Enterprise risk (entry, open question 2). Needs agreement from `mgmt-risk-compliance`.
 3. What "who owns it" means for customer data (entry, open question 3).
 4. What starts the help (entry, open question 4).

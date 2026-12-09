@@ -2,11 +2,11 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/scope-change-initiation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1 and 16; Product Ontology 13)
 # Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
 # "Flagged scope change" and "confirmed scope change" are proposed names (shape only).
 # Not specified because undecided: where the existing product scope ends and how it is stated;
-#          whether the team's consensus is needed before a scope change starts; how the domain model reaches the comparison;
+#          how the domain model reaches the comparison;
 #          what becomes of a candidate whose flag is declined; whether a handed-on scope change can be withdrawn.
 Feature: Scope change initiation
   Recognising when an improvement changes the product's scope
@@ -42,3 +42,19 @@ Feature: Scope change initiation
     Then the agreed roadmap is unchanged
     And the Product Team has not yet decided the scope change
     And the product mandate is neither replaced nor changed
+
+  # Decisions from the steward survey, Product Evolution 1 and 16.
+  Scenario: The Roadmap steward starts a scope change without waiting for consensus
+    Given a candidate improvement has been flagged as changing what the product covers
+    And the team has not been asked to agree it by consensus
+    When the Roadmap steward confirms the flagged scope change
+    Then the scope change starts with the model and may be traced for its impact to inform the team's decision
+    And the scope change is agreed only later, by the team's consensus
+    And no version of meaning is recorded and nothing is in force until approval and release
+
+  # Decisions from the steward survey, Product Ontology 13.
+  Scenario: A rule needing remodeling is taken in as a scope change
+    Given Catalog stewardship & change control has found that a business rule needs remodeling
+    When it sends the rule to Product roadmap & improvement
+    Then the rule is taken in as a candidate scope change and compared with the domain model
+    And it starts with the model only once the Roadmap steward confirms it

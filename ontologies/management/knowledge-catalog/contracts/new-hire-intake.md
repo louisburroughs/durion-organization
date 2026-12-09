@@ -17,6 +17,17 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-078)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-092)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-096)
 ---
 
 # New-hire intake: capability contract
@@ -27,26 +38,30 @@ Promises a team that the person it has selected is approved against the publishe
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The selected hire | The selected person's identity. Open: which further facts are handed over (entry, open question 4) | Membership & hiring (Product Team); held in Talent acquisition | yes | always |
-| The published role the person was selected for | Which published role | Membership & hiring (Product Team) | no | always |
+| The selected hire | The selected person's identity. Open: which further facts are handed over (entry, open question 4) | Membership & hiring of the selecting team (Product, Business Support, Technical or Management Team, by the Product Team's route with no approver between; steward survey Human Resources 8); held in Talent acquisition | yes | always |
+| The published role the person was selected for | Which published role | Membership & hiring of the selecting team | no | always |
+| The selected person's applicant record | The applicant record kept since application intake; transferred directly when the team hands the selected hire over. Nothing crosses to Talent acquisition when the vacancy opens (Product Team Management 3) | Candidate screening support (Business Support), on a new context-map row (open register mgmt-078, mgmt-096; to be drawn by the cartographer); held in Talent acquisition (through this capability) once received | yes | when the team hands its selected hire over |
 | The outcome of the background check | Whether the published condition is met (met / not met), never the findings | Employment & separation (candidate placement); held there | yes | when a published condition calls for a check |
-| That the offer is accepted | A fact about the hire | Offer of employment (Talent acquisition; proposed capability) | yes | before eligibility is verified. *Proposed order:* also before the background check starts |
+| That the offer is accepted | A fact about the hire | Offer of employment (Talent acquisition; proposed capability) | yes | before eligibility is verified and before the background check starts (conditional offer first; open register mgmt-094) |
 | The outcome of the eligibility verification | Whether the published condition is met (met / not met) | Employment & separation (candidate placement); held there | yes | when a published condition calls for it; after the offer is accepted |
 | That the employment agreement is in force | A fact about the hire's agreement | Employment & separation | yes | before the person is handed back as an employee |
+| That the employment agreement is signed | A fact about the hire's agreement; the moment the joiner signal goes (steward survey Human Resources 6) | Employment & separation | yes | before the joiner signal |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary). Open: what the team is told beyond the condition (background-check entry, open question 9) | Membership & hiring (Product Team); Employment & separation | yes |
-| The employee, handed back to the team | That the person is employed by Durion and is a member of the team | Membership & hiring (Product Team) | yes |
+| The employee, handed back to the team | That the person is employed by Durion and is a member of the team, on the first day after eligibility is verified (steward survey Human Resources 6) | Membership & hiring of the selecting team | yes |
+| The joiner signal | That a new hire has signed and is to be equipped; access follows by rule (steward survey Human Resources 6) | Workplace technology & support (joiner and leaver setup) only; joiner and leaver setup sends the one signal to Identity & access management, identity before accounts (conflict 1) | yes |
 | The new-hire handover | That a hire has become an employee to keep (context map) | Talent retention | yes |
 
 ## Preconditions
 
-1. A team has selected the person by consensus within the hiring procedures (`pt:capability/member-selection-and-hiring`; specification, first scenario) and passes the person on.
+1. A team has selected the person by consensus within the hiring procedures (`pt:capability/member-selection-and-hiring`; specification, first scenario) and passes the person on, with no approver between (steward survey Human Resources 8; "Every team's selected hire reaches intake by the same route").
 2. The person was selected for a published role (`mgmt:capability/role-and-pay-frameworks`; "The new employee's role and base pay are the published ones").
-3. The conditions the hire is tested against are published (`mgmt:capability/conditions-of-employment-publication`).
+3. The conditions the hire is tested against are published; intake does not start until they are (`mgmt:capability/conditions-of-employment-publication`; "Intake waits until the conditions of employment are published"; steward survey Human Resources 6).
+4. For handing the person to the team: the employment agreement is signed and employment eligibility has been verified, and it is the first day ("The team receives the new hire on the first day, after eligibility is verified"; steward survey Human Resources 6).
 
 ## Guarantees
 
@@ -57,6 +72,10 @@ Promises a team that the person it has selected is approved against the publishe
 5. The employee holds the published role at its published base pay rate ("The new employee's role and base pay are the published ones").
 6. The person is taken on as an employee of Durion, handed back to the team as an employee, and is a member of the team ("A person the team has selected becomes an employee and a member of the team").
 7. When intake is complete the new-hire handover has passed to Talent retention ("The new hire is handed over to be kept").
+8. The joiner signal goes when the employment agreement is signed, and access follows by rule ("The joiner signal goes when the employment agreement is signed"; steward survey Human Resources 6).
+9. The person is handed to the team on the first day and never before eligibility is verified; benefits enrolment may finish later and devices are not a condition ("The team receives the new hire on the first day, after eligibility is verified"; "No new hire is handed to the team before eligibility is verified").
+10. Every team's selected hire reaches intake by the same route, with no approver between selection and intake; a hire for the CEO or CTO founder role is handled by the board, and any other C-suite role is filled through the Management Team's own hiring ("Every team's selected hire reaches intake by the same route"; "A hire for a CEO or CTO founder role is not taken in through a team's hiring"; steward survey Human Resources 8).
+11. A Business Support Team hire is received only from the Business Support Team itself, which alone hands its selected hire over; a screened person put forward by anyone else is not taken in ("A Business Support hire is received only from the team"; Business Support Team Management 3).
 
 ## Error behaviour
 
@@ -84,7 +103,7 @@ Promises a team that the person it has selected is approved against the publishe
 | New-hire intake | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The approval tests published conditions only |
 | New-hire intake | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The employee holds a published role at its published rate |
 | New-hire intake | triggers | Offer of employment (`mgmt:capability/offer-of-employment`; proposed capability) | Receipt of the selected hire starts the offer, which the Management Team makes on the team's selection (decision of 4 December 2026, who makes the offer) |
-| New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 3). *Proposed order:* the check starts once the offer is accepted |
+| New-hire intake | triggers | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | Receipt of the selected hire starts the check where a published condition calls for one; the approval inside intake then waits for its outcome (Management journey, stages 1 and 3). The check starts once the offer is accepted (open register mgmt-094); it runs in Employment & separation and intake receives only the result, met or not met (mgmt-092) |
 | New-hire intake | precedes | Non-hire record disposal (`bss:capability/non-hire-record-disposal`) | Disposal follows the hand-over of the selected hire (hiring journey, stages 6 and 7) |
 
 Edges from Employment agreements and Employment eligibility verification to intake are in their own contracts.
@@ -101,6 +120,7 @@ Edges from Employment agreements and Employment eligibility verification to inta
 
 1. Intake both starts the background check and waits for its outcome, so the pair is reported as `triggers`, not as a two-way `requires`. Whether the receipt and the approval are one capability or two is not stated in the sources.
 2. *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). The input "That the offer is accepted" now marks the moment eligibility may be verified; it comes from the proposed capability [offer of employment](offer-of-employment.md). Still open: where the offer falls in the order of checks, approval and agreement (entry, open question 2).
-3. When a person counts as employed and as a team member (entry, open question 7): guarantee 6 does not say at which moment.
-4. How Business Support's applicant record of the selected person reaches Human Resources: no context-map row carries it (see the cross-domain contract). Runs into parked point (Management domain map, open question 8, second item) on "personal data stays inside this domain".
-5. Runs into parked point (open question 8, fifth item): whether the other journeys that use intake use the checks, and whether the conditions apply to a transfer or member exchange.
+3. When a person counts as a team member is settled (guarantee 9: the first day, after eligibility is verified); when a person counts as employed is not (entry, open question 7).
+4. Settled (Product Team Management 3; open register mgmt-078): the team's hand-over triggers a direct transfer of the selected person's applicant record from Candidate screening support to Human Resources (Inputs), received in Talent acquisition through this capability. The context-map row is for the cartographer to draw (mgmt-096); the Human Resources half of the parked point (Management domain map, open question 8, second item) on "personal data stays inside this domain" stays open.
+5. Settled (open register mgmt-093): every journey that reaches intake for a person new to Durion as an employee uses the published conditions and eligibility verification; the background check runs only where a published condition calls for it. A transfer or member exchange does not come here (steward survey Human Resources 10).
+6. Non-Product teams' hires reaching intake have no context-map row of their own (steward survey Human Resources 8 sends them by the Product Team's route); listed in the knock-on notes.

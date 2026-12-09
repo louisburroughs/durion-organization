@@ -20,9 +20,8 @@ operations:
     purpose: "Put a change in the law to the third-party expert service, to say whether and how it binds Durion."
     kind: command
     when_to_use: >-
-      Use it when a law, regulation or binding obligation affecting Durion has been
-      enacted, amended or newly applies, or when Compliance has published a new version of
-      the obligations register that the view must be read against.
+      Use it when watching the law shows that a law, regulation or binding obligation
+      affecting Durion has been enacted, amended or newly applies.
     when_not_to_use: >-
       Do not use it for a team's question about its own plan: that is legal constraint
       explanation. Do not use it to ask for a privacy requirement, a template or a
@@ -32,17 +31,12 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Open: how a change comes to be known."
-      - fact: "The published version of the obligations register"
-        from: "mgmt:subdomain/compliance"
-        personal_data: false
-        required: conditional
-        note: "When a version is published."
+        note: "Watched for here (Legal 14). Open: which sources are watched and how often."
       - fact: "Obligations arising from signed contracts"
         from: "bss:role/contract-counsel"
         personal_data: false
         required: conditional
-        note: "When one arises. Open: whether they belong in the view, and whether a contract's named person may travel with them."
+        note: "When one arises. Open: whether they are passed to Compliance for the register, and whether a contract's named person may travel with them."
       - fact: "The jurisdictions involved"
         from: "open"
         personal_data: false
@@ -57,7 +51,6 @@ operations:
     errors:
       - "bss.not-ready.obligation-change-not-identified"
       - "bss.undecided.jurisdictions-involved-not-listed"
-      - "mgmt.not-ready.obligations-version-not-approved"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/legal-obligation-tracking/hand-over-obligation-change"
     callers:
@@ -80,8 +73,8 @@ operations:
     when_to_use: >-
       Use it when the service returns its assessment of a change.
     when_not_to_use: >-
-      Do not use it to change the view or to tell anyone of the change: a recorded
-      assessment does not stand in the view until the Regulatory advisor has approved it.
+      Do not use it to tell anyone of the change: a recorded assessment is not passed on
+      until the Regulatory advisor has approved it.
     inputs:
       - fact: "The outside service's assessment"
         from: "external party: third-party legal expert service"
@@ -110,35 +103,29 @@ operations:
     open_note: ""
 
   - id: "bss:operation/legal-obligation-tracking/propose-obligation-view-change"
-    purpose: "Put a change to the view of the obligations that bind Durion, drawn from the service's assessment, before the Regulatory advisor."
+    purpose: "Put the change, as the service assessed it and with its jurisdiction, before the Regulatory advisor to be passed to Compliance."
     kind: command
     when_to_use: >-
-      Use it when the service's assessment is recorded and the view is to be brought up to
-      date from it, with the jurisdiction of each obligation. Nothing changes until a
+      Use it when the service's assessment is recorded and the change is to be stated for
+      Compliance, with the jurisdiction of each obligation. Nothing is passed on until a
       person approves it.
     when_not_to_use: >-
       Do not use it to add an obligation the service did not assess, or to choose a US
-      state where the states involved are not recorded.
+      state where the states involved are not recorded. It keeps no view of its own.
     inputs:
       - fact: "The outside service's assessment"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
         required: always
-      - fact: "The published version of the obligations register"
-        from: "mgmt:subdomain/compliance"
-        personal_data: false
-        required: conditional
-        note: "When a version is published."
     outputs:
       - fact: "The proposed change to the view, awaiting the Regulatory advisor's approval"
         to: "bss:role/regulatory-advisor"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 4]
     errors:
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
       - "bss.undecided.jurisdictions-involved-not-listed"
-      - "mgmt.undecided.register-and-advisory-view-differ"
     permission: "bss:permission/legal-obligation-tracking/propose-obligation-view-change"
     callers:
       roles:
@@ -150,12 +137,12 @@ operations:
       required: true
       approver_role: "bss:role/regulatory-advisor"
       moment: before_effect
-      what_is_approved: "The change to the view, before it stands or is passed on."
-    open: true
-    open_note: "What the view is beside the obligations register, and which is the source when they differ, is open (contract open question 1)."
+      what_is_approved: "The assessed change, before it is passed on."
+    open: false
+    open_note: "Closed by Legal 14 (7 December 2026): Compliance's obligations register is the single source and no view is kept here. The operation and fact ids still say 'view'; a rename is for the generators (survey knock-on notes, bss-legal)."
 
   - id: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
-    purpose: "Approve a change to the view so that it stands and is passed to Compliance, and to Privacy & data protection and Contract support where it concerns them."
+    purpose: "Approve an assessed change so that it is passed to Compliance, which updates the register, and to Contract support where a template carries the regulatory terms it touches."
     kind: command
     when_to_use: >-
       Use it when a person holding the Regulatory advisor role has reviewed the proposed
@@ -170,16 +157,10 @@ operations:
         personal_data: false
         required: always
     outputs:
-      - fact: "The current view"
-        to: "bss:subdomain/regulatory-compliance-advisory"
-        personal_data: false
       - fact: "New or changed obligations Business Support has come to know of"
         to: "mgmt:subdomain/compliance"
         personal_data: false
-      - fact: "The legal requirements for privacy"
-        to: "bss:subdomain/privacy-data-protection"
-        personal_data: false
-      - fact: "The regulatory terms"
+      - fact: "The assessment for templates"
         to: "bss:subdomain/contract-support"
         personal_data: false
       - fact: "The record of the Regulatory advisor's approval"
@@ -192,7 +173,6 @@ operations:
       - "bss.not-permitted.obligations-register-published-in-compliance"
       - "bss.not-permitted.obligation-tracking-changes-only-the-view"
       - "bss.undecided.obligation-view-handover-message"
-      - "mgmt.undecided.register-and-advisory-view-differ"
     permission: "bss:permission/legal-obligation-tracking/approve-obligation-view-change"
     callers:
       roles:
@@ -205,47 +185,7 @@ operations:
       moment: before_effect
       what_is_approved: "The change to the view, before it stands or is passed on."
     open: true
-    open_note: "No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention or Standards (contract open question 2); only the three destinations listed are designed."
-
-  - id: "bss:operation/legal-obligation-tracking/read-obligation-view"
-    purpose: "Read the current, approved view of the legal obligations that bind Durion."
-    kind: query
-    when_to_use: >-
-      Use it when a role that relies on the view needs the approved obligations and the
-      jurisdiction of each, for example when collecting changes for a review of contract
-      templates.
-    when_not_to_use: >-
-      It never returns a change the Regulatory advisor has not approved, and it is not the
-      obligations register: read the published register from Compliance for what every
-      domain must use.
-    inputs:
-      - fact: "The jurisdictions involved"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "The states and provinces involved are not listed."
-    outputs:
-      - fact: "The current view"
-        to: "bss:role/regulatory-advisor"
-        personal_data: false
-    preconditions: [3]
-    guarantees: [1, 2, 4]
-    errors:
-      - "bss.not-ready.obligation-view-change-not-approved"
-      - "mgmt.undecided.register-and-advisory-view-differ"
-    permission: "bss:permission/legal-obligation-tracking/read-obligation-view"
-    callers:
-      roles:
-        - "bss:role/regulatory-advisor"
-        - "bss:role/contract-counsel"
-        - "bss:role/privacy-officer"
-        - "bss:role/records-manager"
-        - "bss:role/security-risk-architect"
-        - "mgmt:role/compliance-officer"
-      ai_agent: with_person
-      on_behalf_of: required
-    open: true
-    open_note: "Who may read the view beyond the roles the journeys name is open, as is what the view is beside the register (contract open question 1)."
+    open_note: "No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention or Standards (contract open question 2). After Legal 14 those domains read Compliance's register; whether any direct hand-over is still needed is open."
 
 events:
   - id: "bss:event/legal-obligation-tracking/new-or-changed-obligation"
@@ -255,17 +195,10 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
     counterpart: "mgmt:subdomain/compliance"
     operation: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
-  - id: "bss:event/legal-obligation-tracking/legal-requirements-for-privacy"
-    direction: emits
-    fact: "The legal requirements of privacy law and the jurisdiction of each"
-    personal_data: false
-    cross_domain_contract: "bss:catalog/contract/regulatory-compliance-advisory-to-privacy-data-protection-legal-requirements"
-    counterpart: "bss:subdomain/privacy-data-protection"
-    operation: "bss:operation/legal-obligation-tracking/approve-obligation-view-change"
 
 open_questions:
-  - "What the view is beside the obligations register, and which is the source when they differ (contract open question 1); the operations hold only for a view that publishes and changes nothing in the register."
+  - "Decided 7 December 2026 (Legal 14): Compliance's obligations register is the single source. The operation that read a view kept here was removed, and so was the event that sent legal requirements for privacy straight to Privacy & data protection, which now reads the register. The operation ids that still say 'view' are listed for renaming in the survey knock-on notes (bss-legal)."
   - "No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention or Standards, so no event is defined for them."
   - "The regulatory terms pass to Contract support inside the Legal domain (shared model), so no event is defined for them."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "How a change in the law comes to be known is open; no operation watches for changes."
+  - "Watching the law sits here (Legal 14), but which sources are watched and how often is open; no operation watches for changes."

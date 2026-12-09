@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/02-lifecycle.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
 ---
 
 # Strategic domain modeling: capability contract
@@ -40,7 +41,7 @@ Promises the team, and Catalog stewardship & change control, that the model of t
 | --- | --- | --- | --- |
 | A drafted division | A draft model of the domain: its business scope and its division into subdomains | The team, through the Domain modeler, Domain modeling & context mapping | no |
 | The agreed model | The division the team has agreed by consensus | Catalog stewardship & change control (context map, "agreed model"); Catalog steward (`pt:role/catalog-steward`) | no |
-| A draft division for a new product idea | A draft division of the new product's domain, for the outline of the proposed ontology | Venture proposer (`pt:role/venture-proposer`), New product & ontology proposals. Open: no context-map row runs this way (question 4) | no |
+| A draft division for a new product idea | The outline of the proposed ontology for a new product idea, drafted here and kept as `status: draft` in the proposing team's product ontology repository (Product Evolution 2) | Venture proposer (`pt:role/venture-proposer`), New product & ontology proposals. Open: no context-map row runs this way (question 4) | no |
 
 No input or output is personal data as the sources describe them. Practitioner evidence reaches this capability as findings; the interviews and observation it rests on, and the privacy requirements for them, stay in Knowledge acquisition & practitioner research (context map, "privacy requirements").
 
@@ -57,6 +58,7 @@ No input or output is personal data as the sources describe them. Practitioner e
 4. The agreed model is available to Catalog stewardship & change control, and the capability itself changes nothing in the catalog and approves no meaning ("Agreeing a model records nothing in the catalog").
 5. A draft division for a new product idea is available for the outline of the proposed ontology; it authorizes no venture and is not approved meaning in any product's catalog ("A draft division for a new product idea supports the outline and nothing more").
 6. The Technical Team's methods and coaching decide nothing for the team: the team stays accountable for its model ("A drafted division is not the agreed model until the team has agreed it", last Then; entry, "Where it sits").
+7. The outline of a new product idea's proposed ontology is drafted in this capability by the proposing team, kept as `status: draft` in the proposing team's product ontology repository, and moved to the new product's repository only once the venture is authorized; Scope change modeling is not used for it, and stays for changes to an existing product (scenario "The outline of a proposed ontology stays a draft with the proposing team"; Product Evolution 2).
 
 ## Error behaviour
 
@@ -83,6 +85,7 @@ Recorded statements the contract shows, without adding a rule:
 - Product ontology guidelines, rule 5 (Established), and the graph's mode reason: guarantee 2.
 - Product Team context map, Technical Team to Product Ontology (open host service; "The team stays accountable for its ontology and its product"): guarantee 6.
 - Product Team domain map, New product & ontology proposals ("The Management Team decides whether to authorize a new venture"): guarantee 5.
+- Steward survey, Product Evolution 2: guarantee 7.
 
 ## Related capabilities
 
@@ -101,16 +104,16 @@ Not reported: New product idea referral (stage 1) makes precondition 1 true in t
 - Capability entry: [`../capabilities/strategic-domain-modeling.md`](../capabilities/strategic-domain-modeling.md)
 - Specification: [`../specifications/strategic-domain-modeling.feature`](../specifications/strategic-domain-modeling.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions (domain map "Decisions from review" row, ADR or DDR): none.
+- Decisions: steward survey, Product Evolution 2 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology`](new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology.md) (owned by New product & ontology proposals; this capability is on the receiving side). No cross-domain contract exists yet for the Technical Team's "ontology methods, coaching"; it would be owned by the Technical Team's Ontology engineering methods.
 
 ## Open questions
 
-1. Which capability models a proposed ontology: this one, as the journey has it, or Scope change modeling, as the graph's description and relations have it (entry, open question 1). If it is Scope change modeling, precondition 1's second half, guarantee 5 and the third output move there.
+1. *Decided* (Product Evolution 2): this capability drafts the outline of a proposed ontology; Scope change modeling stays for changes to an existing product (guarantee 7). The graph's description and relations of Scope change modeling still say otherwise (entry, open question 1).
 2. Whether a draft division for a new product idea needs the team's consensus before it supports the outline (entry, open question 2). If it does, guarantee 5 changes: only an agreed division would be available for the outline.
 3. What a model must contain before it can be agreed (entry, open question 4), and what consensus on a model requires (entry, open question 3).
 4. The draft division for a new product idea crosses from Product Ontology to Product Evolution with no context-map row (the only row runs the other way). Reported in the run's notes; no link is invented here.
 5. The team's agreement crosses from the team's Management domain (Consensus decisions & escalation) to Product Ontology with no context-map row. Reported in the run's notes.
-6. Which team's Domain modeling & context mapping does the work for a new product idea, the proposing team's or the new team's (entry, open question 5).
+6. *Decided* (Product Evolution 2): the proposing team's, which keeps the draft until the venture is authorized (guarantee 7).
 7. What becomes of the model of a new product idea when the proposal is declined or withdrawn (entry, open question 7): no `withdrawn` code is defined because no source describes the case.
 8. The contract was written for `pt:journey/new-product-proposal`; the eight other journeys that use the capability have not been examined (entry, open question 8).

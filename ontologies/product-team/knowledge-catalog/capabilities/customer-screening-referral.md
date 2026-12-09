@@ -14,11 +14,14 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - pt:catalog/contract/customer-terms-negotiation
   - bss:catalog/contract/trade-compliance-advice
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-066)
 ---
 
 # Customer screening referral
 
-Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result. (Graph description; candidate capability, `props.basis: proposal`.)
+Passes a prospective customer's details to Compliance for trade screening before the contract is signed or the subscription activated, and acts on the result. (Graph description, reworded under open register pt-066; candidate capability, `props.basis: proposal`.) By decision, the result is a condition of signing and of activation, not of negotiation: terms may be negotiated while a match is pending, a blocked result binds and closes the opportunity, and Sales & customer contracts receives the result; a self-service sign-up waits for a clear result before it is billed (steward survey, Go-to-Market 2).
 
 ## Where it sits
 
@@ -33,15 +36,15 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: deterministic, with AI-assisted as a secondary mode. Provider: in-house. Reason given in the graph: sending prospect details to Compliance and blocking terms until cleared is rule-driven; acting on an adverse result needs a person. No recorded rule says terms are blocked until a result (open question 1).
+Candidate. Mode: deterministic, with AI-assisted as a secondary mode. Provider: in-house. Reason (reworded to Go-to-Market 2, open register pt-066): sending prospect details to Compliance and holding signature and activation until the result is clear is rule-driven; acting on an adverse result needs a person. What waits for a clear result is signature, activation and the first billing of a self-service sign-up, not the agreeing of terms (steward survey, Go-to-Market 2).
 
 ## Starts when
 
-A prospective customer is known and terms are not yet agreed: a qualified opportunity (*Winning a customer*, stage 2) or a self-service sign-up (*Self-service sign-up to an active subscription*, stage 2).
+A prospective customer is known and nothing is yet signed or activated for it: a qualified opportunity (*Winning a customer*, stage 2) or a self-service sign-up (*Self-service sign-up to an active subscription*, stage 2).
 
 ## Ends when
 
-The result of the screening has come back from Compliance, is recorded against the prospect, and has been acted on (Management journey map: "Action on the result by the referring team"). What acting on an adverse result consists of is open.
+The result of the screening has come back from Compliance, is recorded against the prospect in Sales & customer contracts, and has been acted on (Management journey map: "Action on the result by the referring team"). A clear result lets signature and activation go ahead; a blocked result closes the opportunity.
 
 ## Exceptions
 
@@ -49,12 +52,14 @@ Settled by a recorded decision:
 
 - The referral screens nobody and decides no result: the screening is Compliance's.
 - Business Support's trade advice classifies nothing, screens nobody and approves or refuses no deal ([Trade compliance advice contract](../../../business-support/knowledge-catalog/contracts/trade-compliance-advice.md)).
+- Negotiation may go on while a match is pending; the contract is not signed and the subscription is not activated until the result is clear (steward survey, Go-to-Market 2).
+- A blocked result binds the team, a legal obligation it accepts as it is: the opportunity is closed (steward survey, Go-to-Market 2).
+- A self-service sign-up is screened too, and is not billed until its result is clear (steward survey, Go-to-Market 2).
+- When screening blocks a prospect, Sales & customer contracts tells the prospect one fixed message: Durion cannot go ahead with the sale, with no reason, no screening detail and no result; any question is referred to Compliance; the opportunity is closed (`pt.declined.prospect-blocked-by-screening`). Compliance approves the wording once and Business Support's Legal advises on it; the Product Team does not set it alone (open register pt-023).
 
 Not settled; each is an open question:
 
-- An adverse result: what the team does, who decides, and what the prospect is told.
-- Terms agreed before a result has come back.
-- A self-service sign-up, where no person is in the sale.
+- The wording of that message and what may lawfully be disclosed to a blocked party (needs outside evidence; Compliance and Legal).
 - A customer already under contract whose screening result changes.
 
 ## Rules it depends on
@@ -79,9 +84,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether a screening result is a condition of agreeing terms, of signing, or of activating a subscription. The graph says "before terms are agreed" and its mode reason says terms are blocked until cleared; no domain map or decision says so (the same question as Customer terms negotiation's open question 3).
-2. What the team does on an adverse result, who decides, and what the prospect is told.
-3. The link that carries the referral: the Management context map has "Product Teams | Compliance | Trade-compliance programme and screening out; each product's classification back"; the Product Team context map lands that row in Product engineering, not in Sales & customer contracts. No row carries a prospect's details from Sales & customer contracts to Compliance or a result back.
-4. Whether self-service sign-ups are screened inside the sign-up or billing flow (journey gap, *Self-service sign-up*, stage 2), and whether existing customers are screened again.
+1. Settled (steward survey, Go-to-Market 2): a screening result is a condition of signing and of activating a subscription, not of agreeing terms. The graph's description and mode reason are reworded to this (open register pt-066).
+2. Settled (steward survey, Go-to-Market 2; open register pt-023): a blocked result binds, the opportunity is closed and the prospect is told one fixed message. Still open: the wording and what may be disclosed (evidence needed).
+3. The link that carries the referral: by decision Sales & customer contracts receives the result, so the trade-compliance row moves to Sales & customer contracts; the Product Team context map still lands it in Product engineering.
+4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups are screened and are not billed until the result is clear. Whether the screening runs inside the sign-up or billing flow, and whether existing customers are screened again, are not recorded.
 5. Which details of a prospect are passed, and what US federal law (and the law of the states involved, which are not listed), then Canadian law, requires. Not in the Product Team's sources; no rule is stated.
 6. A prospect's details can name a person. No privacy requirement for sales is published to this subdomain.

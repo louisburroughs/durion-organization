@@ -8,9 +8,11 @@
 #          Releasing ontology quality and validation tooling, stages 2 to 4), graph mode and mode reason (candidate)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: what coverage means (domain covered, or artefacts complete) and what it is
-# measured against; what "without losing its ontology" is measured against after a transfer; the limits of the
-# AI comparison; whether a Product Team's results are shared back; what follows an estimate found wrong at review.
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9;
+#            Experimentation & Innovation 9)
+# Not covered, because undecided: how domain coverage and guide 6 completeness are each computed; how the
+# transfer measure applies to a trial transfer with no product catalog; the limits of the AI comparison;
+# what follows an estimate found wrong at review.
 # See Open questions in capabilities/ontology-coverage-measurement.md.
 Feature: Ontology coverage measurement
 
@@ -45,3 +47,22 @@ Feature: Ontology coverage measurement
     When it is offered to Product Teams
     Then each Product Team may run it on its own ontology by its own choice
     And the offer is not an approval gate on any team
+
+  Scenario: Results reach the Technical Team only when the team shares them
+    Given a Product Team has a coverage measurement of its own ontology
+    When the team has not chosen to share it
+    Then nothing of the measurement reaches the Technical Team
+    And the team may share it on "ontology validation tooling" when it chooses
+
+  Scenario: Coverage states domain coverage and guide 6 completeness
+    Given an ontology has been measured with the coverage tooling
+    When the coverage measurement is recorded
+    Then it states how much of the product's domain the ontology covers
+    And it states the completeness guide 6 asks for
+
+  Scenario: A product's transfer is measured against its catalog and graph before the transfer
+    Given a product has been moved to another technology and the transfer has been released
+    When the Product Team checks that the product did not lose its ontology
+    Then the ontology is measured against the product's catalog and graph before the transfer
+    And the same concepts, rules and contracts are found, with their specifications still passing
+    And the Product Team runs the check with the tooling this capability supplies

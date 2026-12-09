@@ -11,7 +11,7 @@ context_map_link:
   carries: screened candidates
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/candidate-screening-support, pt:subdomain/membership-hiring]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, pt:catalog/capability/member-selection-and-hiring]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/preliminary-candidate-screening, bss:catalog/specification/preliminary-candidate-screening, bss:catalog/policy/screening-is-advisory, pt:catalog/capability/member-selection-and-hiring, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3 and 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)]
 ---
 
 # Candidate screening support to Membership & hiring, screened candidates: cross-domain contract
@@ -23,7 +23,7 @@ Promises a Product Team that asks for it a preliminary screening of the candidat
 - Business Support context map, section 4, Product Teams: "Candidate screening support | screened candidates | Two-way" (`ontologies/business-support/domain-models/context-map.md`).
 - Product Team context map, Business Support Team: "Membership & hiring | screened candidates | Two-way" (`ontologies/product-team/domain-models/context-map.md`).
 
-The two maps word it the same. Neither says what travels in each direction of "Two-way"; this contract reads it as the request in and the result back (*Proposed:* a reading, from the capability entry's "Starts when" and "Ends when").
+The two maps word it the same. Neither says what travels in each direction of "Two-way"; this contract reads it as the request in and the result back. The request comes straight to Candidate screening support, not through Service request intake, and the service desk holds no candidate data (decided 7 December 2026, steward survey People Enablement 1).
 
 ## Owner
 
@@ -40,8 +40,9 @@ Candidate screening support (Business Support Team, People Enablement) owns the 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | Screening request | That the team has an open role and asks for screening | no | To start; no request, no screening |
-| Screening criteria for the role | What candidates are filtered against | no | Open (capability entry, open question 2) |
+| Screening criteria for the role | What candidates are filtered against | no | Before screening starts, agreed with the team and checked against the published hiring practices and US federal equal-employment rules (Team Management 2); how they travel is open (capability entry, open question 2) |
 | End of the hiring | That the hiring has ended, so non-hire records fall under the retention schedule | no | *Proposed:* the disposal specification's "a Product Team's hiring has ended" needs it; no source says how it is told |
+| Notice of the hand-over | That the team has handed its selected person over; it carries no applicant record and triggers the transfer of the selected person's record from Candidate screening support to Human Resources | no | When the team hands over (decided 7 December 2026, Product Team steward survey Management 3) |
 
 ## Permitted interactions
 
@@ -49,8 +50,8 @@ This is a **service the team requests**. It is never a routine approval gate (co
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Membership & hiring (Product Team) | Ask for screening, or not; use the result as it sees fit; make the hiring decision by consensus | Hand the hiring decision to Business Support |
-| Candidate screening support | Filter candidates and hand the result back | Select a candidate or reject one on the team's behalf; make screening a condition of hiring; carry out a background check (decision of 4 December 2026) |
+| Membership & hiring (Product Team) | Ask for screening, or not; use the result as it sees fit; make any reference check as part of its own selection (Management 4); make the hiring decision by consensus | Hand the hiring decision to Business Support |
+| Candidate screening support | Filter candidates and hand the result back; on the team's hand-over notice, transfer the selected person's applicant record directly to Human Resources (Management 3) | Select a candidate or reject one on the team's behalf; make screening a condition of hiring; carry out a background check (decision of 4 December 2026) or a reference check (Management 4) |
 
 ## Shared meaning
 
@@ -70,7 +71,7 @@ This is a **service the team requests**. It is never a routine approval gate (co
 | The team has no open role | `bss.not-ready.role-not-open` | Opens the vacancy within corporate hiring procedures, then asks again |
 | The request asks Business Support to select or reject | `bss.declined.selection-stays-with-team` | Decides itself, by consensus |
 | The request asks for a background check | `bss.declined.background-check-not-in-screening` | Nothing: it sits in Human Resources after selection |
-| The request asks for a reference check | `bss.undecided.reference-check-in-screening` | Raises the open question |
+| The request asks for a reference check | `bss.declined.reference-check-not-in-screening` | Makes any reference check itself, as part of its selection (Management 4) |
 | No criteria are agreed | `bss.undecided.screening-criteria` | Raises the open question |
 | The team challenges a result | `bss.undecided.screening-result-challenge` | Decides as it sees fit; raises the open question |
 
@@ -84,7 +85,7 @@ This is a **service the team requests**. It is never a routine approval gate (co
 ## Open questions
 
 1. What each direction of "Two-way" carries is not stated in either map.
-2. Whether a reference check is part of screening (left open on 4 December 2026).
+2. *Decided 7 December 2026 (Management 4):* a reference check is not part of screening; it is part of the team's selection. The decline code is still to be added to `errors.md`. The hand-over notice (Management 3) needs a context-map row from Membership & hiring to Candidate screening support, and the record's transfer a row to Human Resources; neither is in the maps yet.
 3. How Candidate screening support learns that a hiring has ended, and who tells candidates who were not hired the outcome (Product Team entry, open question 7).
 4. Privacy requirements for candidate data crossing this link are not written (Privacy & data protection); runs into the Management domain map, open question 8, second point.
 5. Whether the same contract serves the other teams' own hiring (policy, open question 1).

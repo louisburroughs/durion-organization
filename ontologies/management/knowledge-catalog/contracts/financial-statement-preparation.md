@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
 ---
 
 # Financial statement preparation: capability contract
@@ -41,6 +42,7 @@ Promises the rest of Finance & Investor Relations that what is given as the comp
 | The drafted statements, for approval | Statements drafted from the closed books | Financial controller | no |
 | The company's financial statements | The approved statements for the period | Existing investor relations (context map: "Financial statements"); New investor relations, for a due diligence answer (same domain; graph, the Financial controller's contribution to due diligence support) | no |
 | Financial records | The records filings come from (context map) | Tax & statutory filings (same domain) | Open (entry, open question 6) |
+| The board-approved financial statements | The statements once the board has approved them, for a statutory financial filing that needs final figures (Finance & Investor Relations 12) | Tax & statutory filings (statutory financial filing; same domain) | no |
 | Answers to the auditor | Statements and records the auditor asked for | External auditors (external party, through an anti-corruption layer) | Open (entry, open question 6) |
 
 The auditor's findings are not an output of this capability: they are reported to the board (context map, External auditors and Governance).
@@ -58,6 +60,7 @@ The auditor's findings are not an output of this capability: they are reported t
 3. Approved statements are available to Existing investor relations, and the financial records to Tax & statutory filings ("The company's financial statements are produced from the closed books").
 4. The outside auditor Governance arranged is answered from the books by the accountable role holder, and the auditor's findings go to the board ("The audit of the statements is supported and its findings go to the board").
 5. Supplying statements to New investor relations releases nothing outside the company; a release is approved in due diligence support, after the disclosure gate ("Statements supplied for due diligence leave nothing by themselves").
+6. Once the board has approved the statements, they are passed to Tax & statutory filings for any filing that needs final figures ("Board-approved statements reach Tax & statutory filings"; Finance & Investor Relations 12).
 
 ## Error behaviour
 
@@ -90,6 +93,8 @@ Edges to other capabilities of the journey *Raising capital from new investors* 
 | Due diligence support (`mgmt:capability/due-diligence-support`) | requires | Financial statement preparation | Its precondition 2 (the information asked for has been supplied) holds, where statements are asked for, only because this capability produced approved statements; both are in stage 4 |
 | Financial statement preparation | parallel_with | Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | Both are in stage 4; no source makes one wait for the other |
 | Financial statement preparation | precedes | Investor reporting (`mgmt:capability/investor-reporting`) | Order only in this journey: stage 4 before stage 8. Its contract takes financial statements as an input for a periodic report, which is another journey, so no `requires` is reported here |
+
+*Proposed after Finance & Investor Relations 12* (the graph is not changed here): Statutory financial filing (`mgmt:capability/statutory-financial-filing`) `requires` Financial statement preparation, for a filing that needs final figures.
 
 No edge is reported to Team and consolidated bookkeeping (stage 7 in this journey, the recording of the capital received): the statements of stage 4 rest on books closed earlier, not on that stage.
 

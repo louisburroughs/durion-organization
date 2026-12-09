@@ -101,11 +101,14 @@ operations:
       - fact: "A compliant path"
         to: "open"
         personal_data: false
+      - fact: "Recommended contract terms"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
       - fact: "The record of the approval"
         to: "bss:subdomain/privacy-data-protection"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.declined.privacy-check-result-not-accepted"
       - "bss.undecided.no-compliant-path-found"
@@ -122,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "The result of the check and the compliant path, before they are passed to the team that asked."
     open: true
-    open_note: "No context-map row carries a result to the team that asked (contract open question 1); what follows when no compliant path is found is open (open question 3)."
+    open_note: "Decided (Data Management & Security 12, 18): for a vendor the result comes before the choice and reaches contract drafting as recommended terms; a referral of research or assessment work stops nothing. No context-map row carries a result to the team that asked or to Contract support (contract open question 1); what follows when no compliant path is found is open (open question 3)."
 
   - id: "bss:operation/data-protection-impact-checks/read-privacy-check-result"
     purpose: "Read the approved result of a check and its compliant path."

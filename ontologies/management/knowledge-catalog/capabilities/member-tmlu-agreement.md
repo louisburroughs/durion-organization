@@ -15,6 +15,7 @@ sources:
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
   - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
 ---
 
 # Member TMLU agreement
@@ -92,8 +93,8 @@ A TMLU is about a named member: its commitments are personal data and stay in th
 ## Open questions
 
 1. **Ratification.** Whether Management Team members have TMLUs (Management domain map, open question 2). Everything else here waits on it.
-2. **Record keeping.** How the Management Team keeps its own TMLU records is not modelled: Business Support, the Technical Team and the Product Team each have a TMLU record-keeping capability and the Management Team has none (gaps in `mgmt:journey/mgmt-member-tmlu`, stage 3, and `bss:journey/tmlu-establishment-for-new-member`, stage 4). The graph description says "keeping current", which is not the same as keeping the record. Whether this capability keeps the record, or a new capability is added, is not decided.
-3. **Facilitation.** The graph relates the capability to Business Support's TMLU facilitation and the Business Support journey lists the Management Team's role in its stages, but no context-map row links TMLU facilitation with the Management Team's Responsibilities & TMLUs (the rows are to Product Teams). Needs agreement from `bss-coaching-advice`.
+2. *Settled (The Board, 9 December 2026, open register bss-035):* the record is kept by a new candidate capability, [Member TMLU record keeping](member-tmlu-record-keeping.md) (`mgmt:capability/member-tmlu-record-keeping`, Responsibilities & TMLUs, mode deterministic with secondary ai-led-human-approved, provider in-house). This capability agrees the TMLU; it does not keep the record. Business Support, the Technical Team and the Product Team each have their own.
+3. *Settled (The Board, 9 December 2026, open register bss-065):* the row is drawn: Business Support's TMLU facilitation to the Management Team's Responsibilities & TMLUs (customer-supplier, between domains), in both teams' maps and diagrams. The row carries advice only and no approval. The context-map step is the cartographer's; until it is done the row is not yet in the map.
 4. **The procedures.** The TMLU procedures are not in a catalog, and the only context-map row carries them from Governance to Business Support's TMLU facilitation, not to the Management Team's own Responsibilities & TMLUs.
 5. **With whom the member agrees.** Whether a TMLU is agreed between the member and the rest of the team in conversation, or is a consensus decision of the team, is not recorded.
 6. **Disagreement.** What happens when no agreement is reached; whether it follows the route for the Management Team's own deadlocks (Business Support's coaching, then the CEO or the CTO) is not recorded.

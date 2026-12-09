@@ -8,7 +8,8 @@
 #          guidelines/product-ontology/03-knowledge-authority.md (Decision records; Decisions while modelling),
 #          guidelines/product-ontology/README.md (rules 10 and 12; Status)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
-# Not covered, because undecided: where ADR practice sits (overlap with Architecture decision practice (ADRs));
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+# Not covered, because undecided: what the agreed link between DDR and ADR practice carries;
 # which of a product's decisions go into which record; how teams learn of a changed practice; whether a DDR
 # names a role or a person. See Open questions in capabilities/adr-and-ddr-practice.md.
 Feature: ADR and DDR practice
@@ -36,3 +37,9 @@ Feature: ADR and DDR practice
     Given a Product Team has recorded a decision under the practice
     When the team's steward approves it
     Then the Technical Team has recorded, approved or rejected none of the team's decisions
+
+  Scenario: ADR practice is Architecture decision practice's; the DDR practice links to it
+    Given the ADR method and templates are kept in Architecture decision practice (ADRs)
+    When the decision record practice is revised in Specification & contract methods
+    Then only the DDR practice and its link to ADR practice are revised there
+    And no ADR method or template is drafted or offered from Specification & contract methods

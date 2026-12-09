@@ -102,14 +102,13 @@ operations:
         to: "external party: third-party legal expert service"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 6]
+    guarantees: [2, 6, 9, 10]
     errors:
       - "bss.not-ready.no-dispute-or-claim-run"
       - "bss.not-ready.case-need-not-stated"
       - "bss.not-permitted.case-support-without-role-holder"
       - "bss.declined.dispute-counsel-instructed-from-disputes-claims"
       - "bss.undecided.personal-data-to-legal-expert-service"
-      - "bss.undecided.case-analysis-service-or-dispute-counsel"
       - "bss.undecided.case-support-protection-from-disclosure"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/dispute-case-support/hand-over-case-question"
@@ -119,7 +118,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whose analysis a case rests on once outside counsel is instructed, what may go to the service when a case identifies a person, and whether what is passed stays protected from disclosure are open (contract open questions 3, 4 and 6)."
+    open_note: "Decided (Risk & Compliance 15): a case question goes to the service for the first reading, beside intake, and not once Disputes & claims has instructed outside counsel; the error code for that refusal is still to be defined. What may go to the service when a case identifies a person, and whether what is passed stays protected from disclosure, are open (contract open questions 4 and 6)."
 
   - id: "bss:operation/dispute-case-support/record-case-analysis"
     purpose: "Record the legal analysis the third-party expert service returns for a case."
@@ -167,7 +166,7 @@ operations:
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: true
         required: conditional
-        note: "When legal analysis was asked for."
+        note: "When legal analysis was asked for, and only before Disputes & claims has instructed outside counsel (Risk & Compliance 15)."
       - fact: "The contract and its negotiation history"
         from: "bss:subdomain/contract-support"
         personal_data: true
@@ -186,7 +185,7 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1, 2, 4, 5]
-    guarantees: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 5, 6, 9]
     errors:
       - "bss.not-ready.no-dispute-or-claim-run"
       - "bss.not-ready.case-analysis-not-returned"

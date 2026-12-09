@@ -2,11 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/customer-environment-closure
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-carries-out-customer-off-boarding; pt:catalog/contract/customer-off-boarding; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-carries-out-customer-off-boarding; pt:catalog/contract/customer-off-boarding; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team; ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
 # Roles are candidates from the Product Team graph. No times, periods or forms of return are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: who calls for closure in a retirement and whether closures are approved one by one;
-#          how deletion reaches backups; what is returned, in what form and by when; whether the customer's users'
+# Not specified because undecided: how deletion reaches backups; what is returned, in what form and by when; whether the customer's users'
 #          access is closed here or in Identity & access management; a cancellation withdrawn after closure has begun.
 Feature: Customer environment closure
   Carrying out the production side of customer off-boarding: closing the
@@ -48,9 +47,21 @@ Feature: Customer environment closure
     And Customer environment closure ends no subscription and stops no billing
 
   # Journey: pt:journey/product-retirement, stages 1, 4 and 7. Rule: mgmt policies/product-succession-and-retirement-reserved-to-the-management-team.
+  # Product Team decisions-steward-survey.md, Customer Experience 9: one off-boarding case per customer; each closure
+  # called for and approved per customer.
   Scenario: In a retirement each customer's environment is closed and the product is not switched off here
     Given the Management Team has decided to retire the product
-    And a closure has been called for and approved for each customer of the product
-    When every customer's environment has been closed
+    And Product retirement execution has opened one off-boarding case per customer in Customer success & accounts
+    And each customer's closure has been called for from that customer's case
+    When the Delivery engineer approves each customer's closure on its own
+    And every customer's environment has been closed
     Then each closure is confirmed in the same way as for a single departing customer
     And the product itself is not switched off by Customer environment closure
+
+  # Product Team decisions-steward-survey.md, Customer Experience 9.
+  Scenario: In a retirement no closure is approved as part of a set
+    Given the Management Team has decided to retire the product
+    And closures have been called for several customers
+    When the Delivery engineer approves one customer's closure
+    Then only that customer's environment is closed
+    And every other customer's closure still waits for its own approval

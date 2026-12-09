@@ -17,6 +17,11 @@ sources:
   - pt:catalog/contract/incident-response
   - pt:catalog/contract/post-incident-review
   - pt:catalog/contract/on-call-and-operating-procedures
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Incident practice guidance
@@ -31,8 +36,8 @@ Subdomain **Reliability & observability practices** (`tech:subdomain/reliability
 
 The graph relates the capability to three subdomains in other teams:
 
-- **SRE** (Product Team), "handling of the product's incidents". The only context-map row from this subdomain to SRE carries "observability practices & tooling" (Technical context map, section 4; Product Team context map, Technical Team). Whether that row also carries incident handling and post-incident review practices is not recorded (open question 3).
-- **Security operations & incident response** (Business Support Team), "security incident response". No context-map row links it to this subdomain (open question 5).
+- **SRE** (Product Team), "handling of the product's incidents". The row from this subdomain to SRE becomes "reliability and observability practices & tooling" and carries incident practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`); its Product Team end is SRE only and it is two-way (open register, tech-074), so a lesson comes back on it; the two context maps may still word it "observability practices & tooling" until they are updated.
+- **Security operations & incident response** (Business Support Team), "security incident response". *Decided* (open register, tech-076, 9 December 2026): a row from Reliability & observability practices to Security operations & incident response carries the security-event format as a published constraint from Business Support (its content owned by Security policy & risk and Security operations), and a practice, offered here, naming where a security cause passes to Security operations. Technical tooling forwards no security event at run time; each holder's own observability forwards them. The Technical Team never decides whether a cause is a security incident; triage stays in Security operations & incident response. The cartographer draws the row in both maps.
 - **Data governance & stewardship** (Business Support Team), "lead for Business Support's help when customer data is lost or corrupted without a security breach". No context-map row links it to this subdomain (open question 5).
 
 The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
@@ -52,8 +57,9 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 ## Starts when
 
 - A Product Team handles a product incident and looks for the incident handling practices on offer (`pt:journey/product-incident`, stage 4, "Handling and resolution"). Whether this capability does anything during one team's live incident, beyond what it already offers, is not recorded (open question 1).
-- A Product Team writes or keeps up its runbooks (`pt:journey/on-call-arrangement`, stage 2).
-- A Product Team completes a post-incident review that points to a gap in shared practice or tooling (`tech:journey/incident-practice-learning`, trigger and stages 3 and 4). The journey records the gap "No agreed message carries post-incident findings from a Product Team to the Technical Team; sharing is voluntary" (open question 4).
+- A Product Team completes a post-incident review that points to a gap in shared practice or tooling, and its lesson comes in to this capability directly as an input (`tech:journey/incident-practice-learning`, trigger and stages 3 and 4; decision, Delivery Practices & Tooling 3). Product Team innovation intake (Experimentation & Innovation) is not on this route. The same applies to a lesson from an incident involving an AI agent (`tech:journey/agent-incident-learning`, stage 2).
+
+Runbooks are not written or kept up here: the runbook practice sits in Reliability practice guidance, and this capability points to it (decision, Delivery Practices & Tooling 2).
 
 ## Ends when
 
@@ -66,16 +72,16 @@ Settled by a recorded decision or a catalog rule:
 - **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). So it handles, commands and reviews no incident, and decides nothing in one.
 - **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose; Decisions from review, "Who approves technical standards?"). An offered practice binds no team.
 - **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
-- **Security incidents.** Where security is involved, a product incident is handled jointly with Business Support's Security operations & incident response ([policy](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1). An incident practice offered here does not change that.
+- **Security incidents.** Where security is involved, a product incident is handled jointly with Business Support's Security operations & incident response ([policy](../../../business-support/knowledge-catalog/policies/security-incidents-coordinated-below-declared-emergency.md), point 1). An incident practice offered here does not change that. A practice names where a security cause passes to Security operations & incident response; it does not decide whether a cause is a security incident (open register, tech-076).
+- **Runbooks** sit in Reliability practice guidance; this capability points to them (decision, Delivery Practices & Tooling 2).
+- **Route to the Product Teams.** Incident practice reaches SRE on the row "reliability and observability practices & tooling"; DevOps reads it through SRE (decision, Delivery Practices & Tooling 1; open register, tech-074).
+- **Lessons from incidents** come in here directly as an input, not through Product Team innovation intake (decision, Delivery Practices & Tooling 3).
 
 Not settled; each is an open question:
 
 - What the capability does during one team's live incident (open question 1).
 - Whether incident classification is a practice offered here (open question 2).
-- Which route carries incident practices to SRE (open question 3).
-- How lessons from a team's post-incident review reach the capability (open question 4).
 - How far practices reach into security incidents and customer data loss, and with whose agreement (open question 5).
-- The line with Reliability practice guidance, which also covers runbooks (open question 6).
 
 ## Rules it depends on
 
@@ -91,7 +97,7 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 | Journey | Stage |
 | --- | --- |
 | `pt:journey/product-incident`, Handling a product incident | 4, Handling and resolution |
-| `pt:journey/on-call-arrangement`, Arranging on-call cover and runbooks | 2, Writing and upkeep of runbooks |
+| `pt:journey/on-call-arrangement`, Arranging on-call cover and runbooks | 2, Writing and upkeep of runbooks (to be replaced by Reliability practice guidance, decision Delivery Practices & Tooling 2; the graph still names this capability) |
 | `tech:journey/incident-practice-learning`, Improving practice from reliability incidents | 3, Intake of the lesson; 4, Revision of practice or tooling |
 
 The specification and contract are written for the first; the others were read for triggers.
@@ -102,7 +108,7 @@ The specification and contract are written for the first; the others were read f
 
 ## Contract
 
-[`../contracts/incident-practice-guidance.md`](../contracts/incident-practice-guidance.md) (draft). No cross-domain contract is written: no context-map row is recorded as carrying incident practices (open question 3).
+[`../contracts/incident-practice-guidance.md`](../contracts/incident-practice-guidance.md) (draft). Incident practice reaches the Product Teams on the row the cross-domain contract [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](../contracts/reliability-observability-practices-to-sre-observability-practices-tooling.md) realizes, renamed "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
 
 ## Personal data
 
@@ -112,10 +118,10 @@ None is held here. The capability offers practices and runs nothing, so no custo
 
 1. **For the steward: what this capability does in stage 4 of a live incident.** `pt:journey/product-incident` puts it in stage 4, "Handling and resolution", with only Product Team roles. Since the Technical Team runs nothing in production, either the team only consults practices already offered (and the capability could sit in `pt:journey/on-call-arrangement` instead of a live stage), or a Technical Team role helps during the incident without acting in the product. The answer would change stage 4 (its capabilities and roles).
 2. **For the steward: incident classification.** How an incident is classified (security, data loss, AI agent, cross-team) is not defined (gap, `pt:journey/product-incident`, stage 3). Whether a classification is offered here as a practice, or set by each Product Team, or by a standard, is not recorded. The answer would change stage 3 (whether this capability is used there).
-3. **Route to SRE.** The only row from Reliability & observability practices to SRE carries "observability practices & tooling". Whether incident handling and post-incident review practices travel on it, or need their own row, is not recorded. Needs agreement from `pt-product-development`.
-4. **Lessons coming back.** No agreed message carries post-incident findings from a Product Team to the Technical Team (`tech:journey/incident-practice-learning`, stage 3, gap; `pt:catalog/contract/post-incident-review`, open question 2).
+3. *Closed* (Delivery Practices & Tooling 1): incident practice travels on the row renamed "reliability and observability practices & tooling". Still needs agreement from `pt-product-development`.
+4. *Closed* (Delivery Practices & Tooling 3): a lesson comes in here directly as an input. The Product Team's side (`pt:catalog/contract/post-incident-review`, open question 2) and the context-map row for the message are still to be added.
 5. **Security incidents and customer data loss.** The graph relates the capability to Security operations & incident response and to Data governance & stewardship, with no context-map row to either. Whether practices offered here cover those incidents, and on what agreement, is not recorded. Needs agreement from `bss-data-management-security`.
-6. **Line with Reliability practice guidance** (`tech:capability/reliability-practice-guidance`, same subdomain, no entry), which "Define[s] and demonstrate[s] reliability practices, including ... operating procedures (runbooks)", while `pt:journey/on-call-arrangement`, stage 2 (runbooks) uses this capability.
+6. *Closed* (Delivery Practices & Tooling 2): runbook practice sits in Reliability practice guidance; this capability points to it, and on-call stage 2 uses Reliability practice guidance.
 7. **What is checked before a practice is offered**, and whether the Observability tooling engineer's view is needed first.
 8. **Withdrawing a superseded practice** is not covered by any operation or capability.
 9. **Role question, parked:** who holds the Reliability practice engineer role is a role question for the Management domain map's open questions.

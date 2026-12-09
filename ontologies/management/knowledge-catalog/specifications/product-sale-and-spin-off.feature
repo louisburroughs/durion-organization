@@ -4,10 +4,11 @@
 # capability: mgmt:capability/product-sale-and-spin-off
 # sources: ontologies/management/domain-models/domain-map.md (Product portfolio management; Governance; Decisions from
 #          review, "Who owns restructuring, mergers, acquisitions and exit?", "Who owns employment termination?"),
-#          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources)
+#          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 9, 13)
 # rules: mgmt:catalog/policy/product-level-and-company-level-moves, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: how the decision is reached and whether the board or shareholders take part;
-# who signs for the corporation; a buyer who withdraws; whether team members transfer to the buyer;
+# Not covered, because undecided: which votes the law or the corporate documents require; who signs for the
+# corporation; a buyer who withdraws before the vote or signature; whether team members transfer to the buyer;
 # how the proceeds reach Capital planning. See Open questions in capabilities/product-sale-and-spin-off.md.
 Feature: Product sale and spin-off
 
@@ -40,3 +41,26 @@ Feature: Product sale and spin-off
     When the change is signalled to Employment & separation
     Then the signal says which product and which decision
     And the signal names no person
+
+  Scenario: A product sale goes to the board before it is signed
+    Given the Management Team has agreed to propose the sale or spin-off of a product
+    When the sale is to be signed
+    Then it is signed only once the board has resolved on it and any required vote has been certified
+
+  Scenario: The IP assignments wait for the decision to sell and the draft IP clauses
+    Given the sale of a product is in negotiation
+    And the decision to sell has not been taken, or the draft IP clauses are not ready
+    When the assignments of the product's intellectual property are to be prepared for approval
+    Then no assignment is put forward for approval
+
+  Scenario: Nothing about the sale is announced before signature
+    Given the sale of a product is in negotiation
+    When notices to customers, employees or others are needed
+    Then they are prepared during the negotiation
+    And they are sent only after the sale is signed
+
+  Scenario: A failed vote ends the sale as abandoned
+    Given the sale of a product needs a vote
+    When the vote fails, or the signature does not take place
+    Then the sale is recorded as abandoned with the reasons in the corporate records
+    And the items prepared for it are withdrawn

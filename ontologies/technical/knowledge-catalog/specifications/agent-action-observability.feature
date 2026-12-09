@@ -10,12 +10,13 @@
 #          open host service),
 #          ontologies/business-support/domain-models/journey-map.md (Giving an AI agent or service an identity and
 #          access, stage 5),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Not covered, because undecided: the line with Agent action trail tooling (what the trail holds); what the
-# capability does for one agent in stage 5 and whether Security monitoring draws on it; tooling built on
+# Not covered, because undecided: what the trail holds; what the capability does for one agent in stage 5 and
+# whether Security monitoring takes the export (Business Support's decision); tooling built on
 # proposed requirements; a Product Team's need; personal data in the trail; the line with Monitoring tooling
 # provision; what the approval checks. See Open questions in capabilities/agent-action-observability.md.
 Feature: Agent action observability
@@ -24,6 +25,19 @@ Feature: Agent action observability
     Given agent observability tooling has been built with AI for observing a product AI agent's actions
     When the Observability tooling engineer approves the tooling
     Then the tooling is offered to every Product Team's SRE
+
+  Scenario: Observability is built on the one trail component
+    Given Agent action trail tooling has built, demonstrated in a sandbox and released the component that records and reads an agent's trail
+    When agent observability tooling is built
+    Then it uses that component to read the trail
+    And it adds practices, dashboards and alerts on top of it
+    And it builds no recorder or reader of its own
+
+  Scenario: Observed agent activity can be exported to Security monitoring
+    Given a Product Team observes its agent's actions with the offered tooling
+    When the team exports what it observes to Business Support's Security monitoring
+    Then the tooling provides the export
+    And whether and how Security monitoring takes agent activity is decided by Business Support
 
   Scenario: Built tooling that is not approved, or is declined, is offered to no team
     Given agent observability tooling has been built

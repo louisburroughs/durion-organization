@@ -15,6 +15,9 @@ sources:
   - pt:catalog/capability/innovation-sharing
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 13)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
@@ -55,10 +58,12 @@ Promises the Product Team's members that, at the kaizen and gemba walks Business
 3. A lesson brought back is put to the team's own decision on what to adopt, by consensus, and changes nothing in how the team works until then (scenario 3; walk journey stage 4; `pt:catalog/invariant/consensus-not-voting`).
 4. The team's decision on what to adopt binds no other team, and no other team or central quality function decides it for the team (scenario 4; walk journey outcome and stage 4 gap; domain map, "There is no central quality function").
 5. A product or technical innovation is not shared as a process improvement; it is pointed to Innovation sharing (scenario 5; graph relation to Local innovation).
+6. An agreed change is offered to show without a further consensus decision; a lesson the team adopts is adopted by the team's consensus, which is that agreement (scenario "Offering to show an agreed change needs no further consensus"; steward survey, Management 6).
+7. Coaching content offered for a walk is declined by the team's side and never shown (scenario "The team declines coaching content offered for a walk"; steward survey, Management 13).
 
 ## Error behaviour
 
-Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). All codes below are new with this contract.
+Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). All codes below are new with this contract. The earlier row for `pt.undecided.what-team-shows-at-walk` was removed by the steward survey decision Management 6 (7 December 2026): offering to show an agreed change needs no consensus of its own.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -66,13 +71,15 @@ Codes with the prefix `pt` are in the Product Team's [`errors.md`](errors.md). A
 | The team is to take part and no walk has been organized | `pt.not-ready.no-walk-organized` | Nothing is offered or captured (guarantee 2) | Offer the improvement to show; the walk is organized in Team & individual coaching |
 | A lesson brought back is to change how the team works without the team's decision | `pt.declined.walk-lesson-not-adopted-by-team` | How the team works is unchanged (guarantee 3) | Put the lesson to the team's consensus decision |
 | The capability is asked to organize a walk, to decide what another team adopts, to have its adoption decided outside the team, or to share a product or technical innovation | `pt.declined.outside-cross-team-improvement-sharing` | Nothing of these is done (guarantees 2, 4 and 5) | Team & individual coaching for a walk; the other team; Consensus decision-making; Innovation sharing |
-| Material is to be shown and it is not decided whether the team chooses by consensus what it shows | `pt.undecided.what-team-shows-at-walk` | Nothing is offered on an assumed authority | Stop and raise the open question (open question 1) |
+| Material offered for a walk holds coaching content | `pt.declined.coaching-content-not-shown-at-walk` (steward survey, Management 13) | Nothing of it is shown (guarantee 7) | Remove the coaching content; it stays behind the confidentiality wall |
 | Material to show touches customer data, personal data or confidential product material, and what may be shown is not defined | `pt.undecided.walk-material-confidentiality` | Nothing of it is shown | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: precondition 1, guarantees 1 and 3.
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: reaches what the team keeps of the walks; no period is set.
+- `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 7 (steward survey, Management 13).
+- Guarantee 6 rests on the steward survey decision Management 6; no policy states it yet.
 - Domain map, Decisions from review ("Each team improves its own processes ... There is no central quality function"; walks organized in Team & individual coaching): guarantees 2 and 4; no catalog rule entry.
 
 ## Related capabilities
@@ -99,8 +106,8 @@ Edges to capabilities of `bss:journey/kaizen-gemba-walk` only.
 
 ## Open questions
 
-1. Whether the team decides by consensus which agreed changes it shows, or any agreed change may be shown.
-2. What may be shown at a walk when the real work touches customer data, personal data or confidential product material, and which Business Support policy governs it.
+1. Settled; no longer open: any agreed change may be offered to show without a further consensus (guarantee 6; steward survey, Management 6).
+2. What may be shown at a walk when the real work touches customer data, personal data or confidential product material, and which Business Support security or privacy policy governs it. Settled for coaching content: never shown (guarantee 7; steward survey, Management 13).
 3. No cross-domain contract for the walk row; which side writes it.
 4. Whether taking part in a walk is expected of every team or is the team's choice.
 5. Where what the team brings back is kept, and for how long.

@@ -15,18 +15,19 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Team decision log: capability contract
 
-Promises the members of the Business Support Team that what the log shows as a decision is a decision the team reached by consensus, in wording a member confirmed, and that they can find it; and promises Records management & retention that the team carries out the retention schedule and any legal hold on its decision record. It sits in **Consensus decisions & escalation** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
+Promises the members of the Business Support Team that what the log shows as a decision is a decision the team reached by consensus, in wording the consensus steward confirmed, recorded in the same act as the consensus, and that they can find it; and promises Records management & retention that the team carries out the retention schedule and any legal hold on its decision record. It sits in **Consensus decisions & escalation** (Business Support Team, Team Management). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's decision | What the team decided by consensus, and on which matter | Consensus decisions & escalation (Consensus decision-making) | depends on the decision; none for a decision to open a vacancy. Held in Consensus decisions & escalation, the team's own records | always |
-| The confirmation of the wording | That a member has confirmed the drafted entry. Open: which member (entry, open question 2) | A member of the team; Business Support consensus steward (candidate) | no | always, before the entry stands |
+| The confirmation of the wording | That the named role has confirmed the drafted entry (steward survey, Team Management 4) | Business Support consensus steward (candidate) | no | always, before the entry stands |
 | The retention schedule | How long the decision record is kept. Open: no period is recorded | Records management & retention, Data Management & Security. Open: no context-map row carries it | no | for disposal |
 | A legal hold | That a hold covers the decision record, or has been lifted | Records management & retention | no | when a hold is placed or lifted |
 
@@ -40,21 +41,22 @@ Promises the members of the Business Support Team that what the log shows as a d
 ## Preconditions
 
 1. The team has reached consensus on the matter (specification, "A decision the team reached by consensus is recorded"; made true by `bss:capability/consensus-decision-making`).
-2. A member has confirmed the wording of the drafted entry (same scenario; graph, mode reason). Needed for the entry to stand; drafting comes before it.
+2. The consensus steward has confirmed the wording of the drafted entry (same scenario; graph, mode reason; steward survey, Team Management 4). Needed for the entry to stand; drafting comes before it.
 
 ## Guarantees
 
 1. A decision the team reached by consensus is held in the log with its status, in the confirmed wording, and the members can find it ("A decision the team reached by consensus is recorded").
-2. A drafted entry whose wording no member has confirmed is not shown as the team's record ("A decision entry does not stand until a member has confirmed its wording").
+2. A drafted entry whose wording the consensus steward has not confirmed is not shown as the team's record ("A decision entry does not stand until its wording is confirmed").
 3. A matter the team has not reached consensus on is never shown as a decision of the team ("A matter without consensus is not recorded as a decision").
 4. The decision record is not disposed of while a legal hold covers it; the team carries out the hold on the record it keeps ("A legal hold suspends disposal of the decision record").
+5. Recording a consensus and its entry in the log are one act: there is no second recording of the same decision ("Recording a consensus and its log entry are one act"; steward survey, Team Management 4).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An entry is asked for and the team has not reached consensus on the matter | `bss.not-ready.no-consensus-decision-to-record` | Nothing is recorded as a decision (guarantee 3) | Take the matter to the team's consensus decision |
-| A drafted entry is asked to stand and no member has confirmed its wording | `bss.not-ready.decision-entry-not-confirmed` | The draft is not the team's record (guarantee 2) | Have a member confirm the wording |
+| A drafted entry is asked to stand and the consensus steward has not confirmed its wording | `bss.not-ready.decision-entry-not-confirmed` | The draft is not the team's record (guarantee 2) | Have the consensus steward confirm the wording |
 | The wording of a draft is not accepted | `bss.declined.decision-entry-wording-not-accepted` | The draft does not stand | Correct the draft and propose it again |
 | A decision is looked for and the log holds no entry for it | `bss.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
 | Disposal is asked for and a legal hold covers the record | `bss.declined.records-under-legal-hold` | The record is kept (guarantee 4) | Wait for Records management & retention to lift the hold |
@@ -87,8 +89,8 @@ Edges to capabilities of `bss:journey/member-hiring` only.
 
 1. No context-map row carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, so no cross-domain contract was written and the tool design has no event.
 2. Which statuses a decision has, and how a recorded decision is revisited, changed or replaced.
-3. Which member confirms the wording. The tool design names the capability's candidate owner as approver.
+3. Settled; no longer open: the named role, the consensus steward (candidate), confirms the wording (steward survey, Team Management 4).
 4. No retention period is recorded for the decision record.
-5. Whether recording the outcome in Consensus decision-making and the entry here are one act or two.
+5. Settled; no longer open: recording the outcome in Consensus decision-making and the entry here are one act (guarantee 5; steward survey, Team Management 4). The `requires` edge from this capability to Consensus decision-making may need to become a single recording in the graph; listed for the graph.
 6. Whether a decision that names a person is logged, and how personal data in the log is limited.
 7. Whether Records management & retention is told that a record was disposed of or kept under a hold.

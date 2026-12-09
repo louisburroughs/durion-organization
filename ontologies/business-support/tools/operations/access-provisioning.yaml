@@ -138,7 +138,7 @@ operations:
         to: "open"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 6, 7]
     errors:
       - "bss.not-ready.new-employee-not-confirmed"
       - "bss.not-ready.identity-not-created"

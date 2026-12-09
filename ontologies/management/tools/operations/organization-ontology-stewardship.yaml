@@ -127,16 +127,22 @@ operations:
         from: "mgmt:role/governance-rules-steward"
         personal_data: false
         required: always
+        note: "For an editorial or generated change. A scope or responsibility change also needs the Management Team's consensus (Strategy & Governance 3)."
+      - fact: "The Management Team's consensus on a scope or responsibility change"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When the change touches scope or responsibilities (Strategy & Governance 3)."
     outputs:
       - fact: "The organization ontology, changed"
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4, 5]
+    guarantees: [1, 3, 4, 5, 7]
     errors:
       - "mgmt.not-ready.ontology-change-decision-not-recorded"
+      - "mgmt.not-ready.ontology-change-not-approved"
       - "mgmt.not-ready.ontology-checks-not-passed"
-      - "mgmt.undecided.ontology-change-approver"
     permission: "mgmt:permission/organization-ontology-stewardship/approve-ontology-change"
     callers:
       roles:
@@ -148,8 +154,8 @@ operations:
       approver_role: "mgmt:role/governance-rules-steward"
       moment: before_effect
       what_is_approved: "The change to the organization ontology, as drafted."
-    open: true
-    open_note: "Who approves a change, and whether it differs by kind of change, is open (contract open question 1)."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/organization-ontology-stewardship/decline-ontology-change"
     purpose: "Return a drafted change unapproved, with the reasons."

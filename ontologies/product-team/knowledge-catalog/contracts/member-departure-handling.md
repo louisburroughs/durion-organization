@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-074)
 ---
 
 # Member departure handling: capability contract
@@ -32,7 +34,7 @@ Promises the Product Team that a member's resignation received in the team is pa
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The member's resignation | That a Product Team member has told the team the member is resigning. What else it holds is Open (open question 3) | The member, received in Membership & hiring by the Membership coordinator (no role in the graph stands for a member) | yes; held in Membership & hiring | when a resignation starts it |
-| A departure that is not a resignation | That a member leaves by termination, retirement or death | Open: no source says how the team learns of it (open question 4) | yes | Open |
+| A departure that is not a resignation | That a member leaves by termination, retirement, death or any other departure; in a termination, told when the member is told, never before | Employment & separation, Management Team (steward survey, Management 15). No context-map row carries it yet | yes | when a departure other than a resignation starts it |
 | The team's membership | Who the members of the Product Team are | Membership & hiring. Where it is recorded is Open (open question 6) | yes; held in Membership & hiring | always |
 
 ## Outputs
@@ -42,12 +44,15 @@ Promises the Product Team that a member's resignation received in the team is pa
 | The resignation, passed on for the employment side | That a Product Team member has resigned | Employment & separation, Management Team (Employment and separation officer; context maps, "A team member's resignation, passed on for the employment side") | yes; held in Membership & hiring, and in Employment & separation once passed on |
 | Notice that a member is leaving, for reallocation | That the member's responsibilities need reallocating | Responsibilities & TMLUs (TMLU steward; graph, "Reallocation of the departing member's responsibilities"). Same domain, shared model | yes |
 | Notice that a member is leaving, for continuity | That a departure may affect the product's continuity | Product succession & continuity (Continuity steward; graph, "Assessment of the departure's effect on product continuity"). No context-map row carries it (open question 1) | yes |
-| A signal for the removal of access | Open: whether the team gives one, to whom and when (open question 2) | Open. No context-map row from Membership & hiring to Identity & access management or to Workplace technology & support | Open |
+
+
+The team sends **no** signal for the removal of access: the leaver signal is not an output of this capability (steward survey, Management 15).
 
 ## Preconditions
 
 1. The person concerned is a member of the Product Team (specification, all scenarios, Given).
 2. To pass a resignation on: the member has told the team the member is resigning, and the Membership coordinator has received it ("A member's resignation is received in the team and passed on for the employment side"; `pt:journey/member-resignation`, stage 1).
+3. For a departure other than a resignation: Employment & separation has told the team of it; in a termination, not before the member is told (steward survey, Management 15).
 
 ## Guarantees
 
@@ -59,6 +64,8 @@ Promises the Product Team that a member's resignation received in the team is pa
 6. The capability removes no access, closes no account and recovers no device ("The member's access and devices are not removed or recovered by the team's handling of the departure"; `mgmt:catalog/contract/offboarding`, guarantee 3; `bss:catalog/contract/access-revocation`).
 7. The capability changes and closes no TMLU, and passes on nothing of a TMLU's content with the resignation (same scenario; `pt:catalog/policy/team-keeps-its-own-tmlu-records`).
 8. No resignation is passed on with no person present: a person holding the Membership coordinator role does it, with or without AI help (entry, How it is done; graph mode AI-assisted, a candidate; no scenario).
+9. Every departure is covered: for a termination, a retirement, a death or any other departure learned from Employment & separation, the TMLU steward and the Continuity steward are told as for a resignation (guarantees 3 and 4), and nothing is passed back to Employment & separation (scenario "A departure other than a resignation is learned from Employment & separation"; steward survey, Management 15).
+10. The team sends no leaver signal for the removal of access, to Identity & access management or to Workplace technology & support (scenario "The team sends no leaver signal"; steward survey, Management 15).
 
 ## Error behaviour
 
@@ -72,8 +79,10 @@ Codes with the prefix `pt` are defined in the Product Team's [`errors.md`](error
 | A team's removal of a member is offered to be passed on as a resignation | `pt.not-permitted.team-removal-not-a-resignation` | Nothing is passed on; the member remains an employee (guarantee 5) | Member removal from team for the removal; the Management Team for any employment question |
 | The capability is asked to remove the member's access, close an account or recover a device | `pt.not-permitted.access-and-devices-outside-membership-hiring` | No access is removed and nothing is recovered here (guarantee 6) | Identity & access management (Business Support Team) for access; Workplace technology & support (Management Team) for accounts and devices |
 | A member withdraws a resignation that has been passed on | `pt.withdrawn.resignation-withdrawn-by-member` | Open: the handling is not recorded | Open; tell Employment & separation and raise the open question (open question 5) |
-| A member leaves other than by resignation (termination, retirement, death) and the team's side is to be handled | `pt.undecided.departure-route-not-defined` | Open; nothing is passed to Employment & separation from here | Stop and raise the open question (open question 4) |
-| The team is asked to give a signal that a member is leaving, so that access is removed | `pt.undecided.team-leaver-signal-not-defined` | No fact about the member leaves the team on an unrecorded link | Stop and raise the open question (open question 2) |
+| A departure other than a resignation is to be handled and Employment & separation has not told the team of it | `pt.not-ready.departure-not-notified` | Nothing is handled; the team acts on no departure it has not been told of (precondition 3) | Wait for Employment & separation's notice |
+| The team is asked to give a signal that a member is leaving, so that access is removed | `pt.not-permitted.access-and-devices-outside-membership-hiring` | No leaver signal is sent (guarantee 10) | Identity & access management and Workplace technology & support act on Offboarding's signal |
+
+The earlier rows for `pt.undecided.departure-route-not-defined` and `pt.undecided.team-leaver-signal-not-defined` were removed by the steward survey decision Management 15 (7 December 2026).
 | The content of the member's TMLU is asked for with the resignation | `pt.not-permitted.tmlu-content-stays-in-team` (existing) | Nothing of the TMLU is passed on (guarantee 7) | Ask for a fact about it only; originals for termination cases are Governance's (Management Team) |
 
 ## Rules enforced
@@ -104,9 +113,9 @@ Not reported, because the sources do not show it: an edge to `bss:capability/acc
 ## Open questions
 
 1. No context-map row links Membership & hiring with Product succession & continuity. The continuity row of the Outputs table rests on the graph only.
-2. Whether the team gives a signal of its own that a member is leaving, to Identity & access management or to Workplace technology & support, and what this capability does at stage 5 of `bss:journey/person-access-lifecycle`. No context-map row carries one; the stage's gap adds that the order of revocation and telling the person is not described for a termination.
+2. Settled: the team sends no leaver signal (guarantee 10; steward survey, Management 15). What this capability does at stage 5 of `bss:journey/person-access-lifecycle` is then only to tell the team's own roles; settled (open register, pt-074): stage 5 of `bss:journey/person-access-lifecycle` no longer uses it; it uses `mgmt:capability/joiner-and-leaver-setup` and `bss:capability/access-revocation`, and `bss-data-management-security` alone adds the edge `pt:capability/member-departure-handling` precedes `bss:capability/access-revocation`.
 3. What a resignation passed on holds, whether the member's reason is ever taken in, and any time within which it is passed on.
-4. A departure other than by resignation, and how the team learns of it (`mgmt.undecided.team-notification-of-departure` on the Management side).
+4. Settled: every departure is covered, learned from Employment & separation; in a termination the team is told when the member is told, never before (precondition 3, guarantee 9; steward survey, Management 15). No context-map row carries the notice yet; `mgmt.undecided.team-notification-of-departure` on the Management side is that team's to close.
 5. A withdrawn resignation.
 6. Where the team's membership is recorded, and whether this capability records that the person is no longer a member.
 7. What Employment & separation tells the team afterwards. No row carries anything back.

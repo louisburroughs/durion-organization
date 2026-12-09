@@ -1,0 +1,86 @@
+---
+id: pt:catalog/capability/customer-breach-notice-delivery
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/customer-breach-notice-delivery]
+sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
+  - ontologies/management/domain-models/reviews/open-register/round-1/pt-customer-experience.md (pt-056)
+  - ontologies/management/domain-models/reviews/open-register/round-2/pt-customer-experience.md (pt-056)
+  - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer success & accounts)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/business-support/domain-models/journey-map.md (Notifying a personal data breach, stage 3)
+  - bss:catalog/capability/breach-notification
+  - bss:catalog/contract/breach-notification
+  - pt:catalog/capability/support-request-handling
+  - pt:catalog/capability/service-credit-and-refund-decisions
+---
+
+# Customer breach notice delivery
+
+Delivering to the team's customers the breach notice that Privacy & data protection (Business Support) has approved. (Proposed description; candidate capability added by the open register, pt-056; `props.basis: proposal`.)
+
+## Where it sits
+
+Customer success & accounts subdomain, Customer Experience domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Whether a breach is notified, and the notice itself, are decided and approved in Breach notification, Privacy & data protection (Business Support) (`bss:catalog/capability/breach-notification`). The decision reaches Customer success & accounts on a new context-map row from Privacy & data protection (steward survey, Data Management & Security 7), which this capability `requires`.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Customer success partner (`pt:role/customer-success-partner`).
+- Contributing: Support specialist (`pt:role/support-specialist`), who delivers through Customer support and handles customers' replies.
+
+## How it is done
+
+Proposed. Mode: AI-led and human-approved. Provider: in-house. Reason: AI can prepare the delivery to each affected customer; a person approves that the approved notice goes out as approved, because a wrong or altered notice has legal and customer consequences.
+
+## Starts when
+
+Privacy & data protection has approved a notice for the team's customers and the new row has carried the decision and the approved notice, with the scope as known, to Customer success & accounts.
+
+## Ends when
+
+The approved notice has been delivered to the affected customers through the Customer success partner and Customer support, and the customers' replies have gone to Support request handling.
+
+## Exceptions
+
+Settled by the decision (open register, pt-056):
+
+- **It adds no wording of its own.** It tells a customer only what the approved notice says; it writes and alters no notice text.
+- **It delivers only through the Customer success partner and Customer support.**
+- **It `requires` the new row from Privacy & data protection** and `triggers` `pt:capability/support-request-handling` for customer replies.
+- **Service credits after a breach are not decided here**: `pt:capability/service-credit-and-refund-decisions` decides them within the team pricing limit, and a credit above the limit goes to the Management Team.
+- Approving the notice stays in Business Support; nothing here moves that.
+
+Not settled; each is an open question:
+
+- Who tells the individuals when Durion serves a business customer (Data Management & Security 7; Business Support's question).
+- Which law governs telling customers of a breach (US federal law and the US states involved, which are not listed; then Canada, federal and provincial): no source in the RAG.
+- Which channel and what record of delivery are kept.
+
+## Rules it depends on
+
+- `bss:catalog/contract/breach-notification`, guarantee 2: the decision whether a breach is notified is Business Support's.
+- No catalog rule of this team states the delivery; it rests on the open register decision.
+
+## Used by
+
+- `bss:journey/personal-data-breach-notification` (*Notifying a personal data breach*), stage 3, "Notification of customers whose data it is": the graph still uses Support request handling there; the change to this capability is listed in the notes (open register, pt-056).
+
+## Specification
+
+[`../specifications/customer-breach-notice-delivery.feature`](../specifications/customer-breach-notice-delivery.feature)
+
+## Contract
+
+[`../contracts/customer-breach-notice-delivery.md`](../contracts/customer-breach-notice-delivery.md) (draft).
+
+## Open questions
+
+1. Who tells the individuals when Durion serves a business customer (Business Support's question).
+2. The law that governs telling customers of a breach, and its timing (evidence question, E).
+3. The channel and the record of delivery.
+4. The context-map row from Privacy & data protection to Customer success & accounts is required; it is not yet in both teams' maps (cartographer).

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/anonymised-pattern-sharing
 graph_nodes: [bss:capability/anonymised-pattern-sharing]
-sources: [bss:catalog/capability/anonymised-pattern-sharing, bss:catalog/specification/anonymised-pattern-sharing, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/data-protection-impact-checks, mgmt:catalog/contract/retention-risk-review, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/anonymised-pattern-sharing, bss:catalog/specification/anonymised-pattern-sharing, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/data-protection-impact-checks, mgmt:catalog/contract/retention-risk-review, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, mgmt:catalog/policy/people-risk-reported-in-aggregate-only, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11), ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)]
 ---
 
 # Anonymised pattern sharing: capability contract
@@ -38,7 +38,8 @@ Nothing said in coaching, no engagement or case note, and no person's identity i
 1. Themes recur across coaching and conflict coaching engagements (scenario "A recurring theme becomes an anonymised pattern shared between the two kinds of coaching"; `bss:journey/anonymised-pattern-sharing`, trigger).
 2. Before AI helps word a pattern, the Self-management coach has stripped the theme of what was said and of anything naming people (scenario "AI helps word only what the coach has already stripped"; graph mode reason).
 3. Before a pattern is shared, the coach has judged that it does not identify a person or an engagement (scenario "A pattern that could point to a person is not shared"; graph mode reason). Open: the test for that judgement (open question 2), and whether a privacy check is also required (open question 3).
-4. A pattern leaves Team & individual coaching only to a recipient a context-map row carries it to: today, Conflict coaching & advice (context map, section 1; `CLAUDE.md`, "Between domains, only agreed messages cross"). Open for Talent retention (open question 1).
+4. A pattern leaves Team & individual coaching only to a recipient a context-map row carries it to: today, Conflict coaching & advice (context map, section 1; `CLAUDE.md`, "Between domains, only agreed messages cross"). Patterns to the Management Team's Organizational well-being are decided (Management steward survey, Human Resources 17); the row is not yet recorded (open question 1).
+5. Before a pattern reaches the Management Team's Organizational well-being, it has passed a privacy check (scenario "A pattern reaches Organizational well-being only after a privacy check"; Management steward survey, Human Resources 17). Which capability holds the check is open (open question 3).
 
 ## Guarantees
 
@@ -46,7 +47,9 @@ Nothing said in coaching, no engagement or case note, and no person's identity i
 2. A pattern the coach judges could identify a person or an engagement is not shared (scenario "A pattern that could point to a person is not shared").
 3. AI works only from what the coach has already stripped and judges nothing; the judgement of re-identification risk stays with the coach (scenario "AI helps word only what the coach has already stripped"; graph mode reason).
 4. Engagement and case notes stay in the subdomain that holds them; between Team & individual coaching and Conflict coaching & advice only patterns cross, both ways (scenario "A recurring theme becomes an anonymised pattern shared between the two kinds of coaching"; context map, sections 1 and 2).
-5. Whoever asks, including a review of engagement and retention, nothing said in coaching is passed on; only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the confidentiality wall (scenario "A review of engagement and retention learns nothing that was said in coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
+5. Whoever asks, including a review of engagement and retention, nothing said in coaching is passed on, and no outcome; only anonymised patterns and, on escalation to the Management Team, the list of steps already taken cross the confidentiality wall (scenario "A review of engagement and retention learns nothing that was said in coaching"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`; steward survey, Coaching & Advice 2).
+6. What a pattern may hold follows one rule in Business Support's security and privacy policies, the same for every team (customer, personal and confidential material withheld or redacted), and a pattern is also bound by the Management Team's aggregate-only policy ([`people-risk-reported-in-aggregate-only`](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md)) (steward survey, Coaching & Advice 11). The Business Support rule is not yet written.
+7. No pattern reaches the Management Team's Organizational well-being without a privacy check passed (scenario "A pattern reaches Organizational well-being only after a privacy check"; Management steward survey, Human Resources 17).
 
 ## Error behaviour
 
@@ -58,7 +61,7 @@ Nothing said in coaching, no engagement or case note, and no person's identity i
 | Notes of one engagement are to be passed to the other coaching subdomain | `bss.not-permitted.engagement-notes-stay-in-subdomain` (exists) | Nothing of the engagement is passed | Shares a pattern instead |
 | Something said in coaching, not yet stripped, is to be given to AI | `bss.undecided.coaching-content-given-to-ai` (exists) | Nothing said is given to AI | Raises the open question (policy, open question 4) |
 | It must be known whether a pattern is anonymous enough, beyond the coach's judgement | `bss.undecided.anonymisation-test` (new) | The pattern is not shared on that basis | Raises the open question (open question 2) |
-| It must be known whether a privacy check is required before a pattern is shared | `bss.undecided.privacy-check-required` (exists) | As that code states | Raises the open question (open question 3) |
+| It must be known whether a privacy check is required before a pattern is shared inside Business Support (one is required before Organizational well-being, guarantee 7) | `bss.undecided.privacy-check-required` (exists) | As that code states | Raises the open question (open question 3) |
 | A pattern is to go to a recipient no context-map row carries it to, such as Talent retention | `bss.undecided.anonymised-pattern-recipient` (new) | Nothing is handed over | Raises the open question (open question 1) |
 
 ## Rules enforced
@@ -66,6 +69,7 @@ Nothing said in coaching, no engagement or case note, and no person's identity i
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantees 1, 4 and 5; errors `bss.not-permitted.coaching-content-behind-confidentiality-wall` and `bss.not-permitted.engagement-notes-stay-in-subdomain`.
 - Graph mode reason for `bss:capability/anonymised-pattern-sharing` (candidate, not a catalog rule): guarantees 2 and 3; error `bss.declined.pattern-could-identify-person`. The error's name is *Proposed* shape.
 - Context-map design rule "Between domains, only agreed messages cross" (`CLAUDE.md`; Business Support context map, design principle 4): precondition 4; error `bss.undecided.anonymised-pattern-recipient`.
+- The Management Team's aggregate-only policy ([`people-risk-reported-in-aggregate-only`](../../../management/knowledge-catalog/policies/people-risk-reported-in-aggregate-only.md)) and Business Support's security and privacy rule on what may be shown or shared (not yet written): guarantee 6 (steward survey, Coaching & Advice 11).
 
 ## Related capabilities
 
@@ -89,6 +93,6 @@ No edge to engagement measurement (stage 1), exit feedback collection (stage 2) 
 
 1. No context-map row, in either team's map, carries anonymised patterns from Team & individual coaching to Talent retention, although the Management journey uses this capability at stage 3 (entry, open question 1).
 2. The test for adequate anonymisation, including how few engagements are too few (entry, open question 2).
-3. Whether a privacy check by the Privacy officer is required before a pattern is shared (entry, open question 3).
+3. Partly closed: a privacy check is required before patterns reach Organizational well-being (Management steward survey, Human Resources 17). Which capability holds it, and whether one is required inside Business Support, are open (entry, open question 3).
 4. What a pattern holds, how long it is kept, and whether a recipient may pass it on (entry, open question 4).
 5. Whether patterns go to People-practice training & materials, and on which row (entry, open question 5).

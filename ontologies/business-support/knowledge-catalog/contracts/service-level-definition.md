@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
 ---
 
 # Service level definition: capability contract
@@ -28,9 +31,10 @@ Promises every team one set of published service levels for the marketing and an
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The reviewed offer | Which methods, templates, standards and training are kept, revised or retired | Marketing methods & training and Business analytics methods & training (journey stage 2). Open: no context-map row carries it to Service catalog & service levels (open question 4) | no | always, in this journey |
+| The reviewed offer | Which methods, templates, standards and training are kept, revised or retired, from a method library review the methods steward has approved (Marketing & Analytics Enablement 13) | Marketing methods & training and Business analytics methods & training (journey stage 2). The row carrying the review marks is listed for the context map in the Marketing & Analytics Enablement pass 1 notes (open question 4) | no | always, in this journey |
 | Performance and demand evidence | How the services performed and where demand lies, for the review of service levels | Service usage & demand reporting (Service demand analyst, `bss:role/service-demand-analyst`; graph contribution) | no | always; Open: whether the capacity planned in stage 3 binds the level (open question 5) |
-| The service agreement in force | What has been agreed for the service between the Business Support Team and the Management Team | Shared services management (Management Team), context-map row "Service catalog & service levels \| service agreements \| Two-way" | no | always; Open: a service with no agreement in force (open question 2) |
+| The service agreement in force | What has been agreed for the service between the providing team (Business Support, or the Technical Team for its services) and the Management Team | Shared services management (Management Team), context-map row "Service catalog & service levels \| service agreements \| Two-way" | no | when one is in force; for the method offer a level may be published provisional without one (Marketing & Analytics Enablement 14); for other services open (open question 2) |
+| A Technical Team service level draft | The service levels the Technical Team drafts for its own services, as a party to their service agreements (Shared Operations 10) | Technical Team; the subdomain is not recorded (open question 8) | no | for a Technical Team service |
 | The Service catalog owner's judgement | That the Service catalog owner has set the service level | Service catalog owner (`bss:role/service-catalog-owner`) | no | before a level is published |
 
 ## Outputs
@@ -43,8 +47,8 @@ Promises every team one set of published service levels for the marketing and an
 ## Preconditions
 
 1. The service is a Business Support service listed, or being listed in the same stage, in the service catalog (domain map, Service catalog & service levels; journey stage 4 names Service catalog publication beside this capability).
-2. The offer has been reviewed and capacity for the coming period planned (specification, first scenario; journey stages 2 and 3 before stage 4).
-3. A service agreement is in force for the service (specification, first and second scenarios; graph description, "in step with the service agreements"). Open: whether a level may be published without one (open question 2).
+2. The offer has been reviewed, the review has been approved, and capacity for the coming period planned (specification, first scenario; journey stages 2 and 3 before stage 4; Marketing & Analytics Enablement 13).
+3. A service agreement is in force for the service, or, for the method offer, the level is to be published marked provisional until one is (specification, first, second and provisional scenarios; graph description, "in step with the service agreements"; Marketing & Analytics Enablement 14). Open for other services (open question 2).
 4. A service level proposal exists before a level is set (specification, third scenario).
 
 ## Guarantees
@@ -55,6 +59,9 @@ Promises every team one set of published service levels for the marketing and an
 4. No service level states a charge to a team ("A published service level is neither a charge nor a gate"; domain map, Scope decisions, "Funding").
 5. A published service level is never a condition a team must meet or an approval of what it does ("A published service level is neither a charge nor a gate"; context map, design principle 2).
 6. A service level of the offer describes what Business Support supplies, never the team's own marketing or analysis ("A published service level is neither a charge nor a gate"; Marketing and analytics: methods and training only).
+7. While the method library review is declined or still pending, the last published level of the method offer stays; no level is changed on an unapproved review ("A declined or pending method library review keeps the last published level"; Marketing & Analytics Enablement 13).
+8. A level of the method offer published before its service agreement is in force is marked provisional until the agreement is in force ("A service level published before its service agreement is in force is marked provisional"; Marketing & Analytics Enablement 14).
+9. A Technical Team service's levels are drafted by the Technical Team, as a party to its service agreement, and published in the same catalog as Business Support's ("A Technical Team service's levels are drafted by the Technical Team"; Shared Operations 10).
 
 ## Error behaviour
 
@@ -65,7 +72,8 @@ Promises every team one set of published service levels for the marketing and an
 | A service level proposal does not match the service agreement in force | `bss.declined.service-level-out-of-step-with-agreement` | The proposal is not published (guarantee 2) | Change the proposal to match the agreement, or raise a change of the agreement with Shared services management |
 | A service level would state a charge to a team | `bss.declined.no-charge-for-services` | No level states a charge (guarantee 4) | Nothing; teams are not charged for Business Support's services |
 | A service level would describe producing a team's own marketing or analysis | `bss.declined.marketing-and-analysis-stay-with-team` | The level covers only methods and training (guarantee 6) | Restate the level as what Business Support supplies |
-| A level is to be set and no service agreement is in force for the service | `bss.undecided.service-level-without-service-agreement` | Nothing is published | Stops and raises the open question (entry, open question 2) |
+| A level of the method offer is to be set and the method library review is declined or still pending | `bss.not-ready.method-library-review-not-approved` | The last published level stays (guarantee 7) | Wait for the review's approval in Marketing methods & training or Business analytics methods & training, then ask again |
+| A level is to be set for a service other than the method offer and no service agreement is in force for it | `bss.undecided.service-level-without-service-agreement` | Nothing is published | Stops and raises the open question (entry, open question 2). For the method offer, the level is published marked provisional (guarantee 8) |
 | What a service level promises, or its value, is to be stated | `bss.undecided.service-level-performance-measure` | No measure or value is assumed | Stops and raises the open question (entry, open question 1) |
 | The review retired or revised a method and the offer's service level is to change accordingly | `bss.undecided.service-level-after-method-retirement` | The published level stays as it was | Stops and raises the open question (entry, open question 4) |
 | Teams are to be told that a service level changed | `bss.undecided.catalog-change-announcement` | The level is published; nothing is promised about a notice | Stops and raises the open question (entry, open question 5) |
@@ -85,6 +93,7 @@ Edges inside `bss:journey/method-library-review` only.
 | --- | --- | --- | --- |
 | Demand and capacity planning (`bss:capability/demand-and-capacity-planning`) | precedes | Service level definition | Stage 3 comes before stage 4; the graph names demand evidence as a contribution to the review of service levels. Not `requires`: no source makes the capacity plan a condition of a level (open question 5) |
 | Service level definition | parallel_with | Service catalog publication (`bss:capability/service-catalog-publication`) | Both are named in stage 4; service levels are "published with the service catalog" (glossary, "Service level"). No source orders them within the stage |
+| Service level definition | requires | Marketing method library (`bss:capability/marketing-method-library`) and Analytics method library (`bss:capability/analytics-method-library`) | Precondition 2: the level rests on an approved method library review (Marketing & Analytics Enablement 13). Not yet in the graph; listed in the Marketing & Analytics Enablement pass 1 notes, agreed by `bss-service-management` |
 
 ## Links
 
@@ -97,9 +106,11 @@ Edges inside `bss:journey/method-library-review` only.
 ## Open questions
 
 1. What a service level promises and its values (entry, open question 1).
-2. Whether a level may be published for a service with no service agreement in force (entry, open question 2). Precondition 3 stands until decided.
+2. Whether a level may be published for a service other than the method offer with no service agreement in force (entry, open question 2), and who marks a provisional level no longer provisional, on what notice from Shared services management.
 3. Whether a change made in this journey must first go through the Management Team's service agreement lifecycle (entry, open question 3).
 4. The reviewed offer reaches Service catalog & service levels from Marketing & Analytics Enablement, another domain, and no context-map row carries it; between domains only agreed messages cross.
 5. Whether the capacity planned in stage 3 binds the service level or only informs it (entry, open question 7).
 6. The Management row carries "service agreements" and the Technical row "service catalog"; neither names service levels. Whether those teams read the published levels through those rows is not recorded.
 7. How teams are told of a change (entry, open question 5); no operation announces one.
+8. Which Technical Team subdomain drafts its service levels, and whether the Service catalog owner sets them as for Business Support's (entry, open question 11; Shared Operations 10 needs agreement from `tech-experimentation-innovation`).
+9. The code for a method library review not approved (guarantee 7) is not yet in `errors.md`.

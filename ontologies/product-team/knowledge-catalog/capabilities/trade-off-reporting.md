@@ -13,6 +13,7 @@ sources:
   - pt:catalog/contract/consensus-decision-making
   - pt:catalog/contract/commitment-and-capacity-matching
   - pt:catalog/contract/operating-budget-planning
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 ---
 
 # Trade-off reporting
@@ -42,7 +43,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 A trade-off in scope, time or capacity is before the team, from the journeys that use it:
 
-- An unplanned need the agreed budget does not cover, or a variance, calls for reprioritization (`pt:journey/budget-revision`, stage 3, Decision on reprioritization within the budget).
+- A trade-off in scope, time or capacity calls for the team's decision. A budget revision no longer starts it (steward survey, Finance 9).
 - Planned work has been matched and tracked and trade-offs remain (`pt:journey/work-planning-cycle`, stage 5); a member's long absence changes planned work (`pt:journey/long-absence-cover`, stage 3); a mandatory change must be planned against other commitments; binding decisions in an emergency must be fitted into planned work; reliability work competes with other work (journeys not taken through phase 5 yet).
 
 ## Ends when
@@ -73,7 +74,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `pt:journey/budget-revision`, "Revising the budget for an unplanned need", stage 3, Decision on reprioritization within the budget.
+- `pt:journey/budget-revision`, "Revising the budget for an unplanned need", stage 3, Decision on reprioritization within the budget: an old position. The capability leaves that journey; Budget tracking makes a shortfall known and a revised draft budget goes to the team's consensus (steward survey, Finance 9, 7 December 2026; the graph change is listed for the steward).
 - Not taken through phase 5 yet: `pt:journey/work-planning-cycle` (stage 5), `pt:journey/long-absence-cover` (3), `pt:journey/emergency-referral` (3), `pt:journey/mandatory-change-delivery` (3), `pt:journey/mandatory-change-implementation` (2), `pt:journey/reliability-review` (5).
 
 ## Specification
@@ -92,7 +93,7 @@ A report speaks of work, scope, time and capacity. Where it names a member's cap
 
 1. **What a trade-off report must contain**, and what the Work coordinator checks "fair and complete" against. Not recorded.
 2. **Capacity.** No source says what a member's capacity is, how it is measured or where it is read from (the same point as Commitment and capacity matching, open question 2).
-3. **The budget effect.** The Team finance steward contributes it (graph), and `pt:journey/budget-revision` sets the report beside Operating budget planning in one stage; no context-map row links Project management with Team budget & P&L, so how the need, its cost and the variance reach the report is not recorded.
+3. **The budget effect.** The Team finance steward contributes it (graph); the report has left `pt:journey/budget-revision` (Finance 9), and no context-map row links Project management with Team budget & P&L, so how the need, its cost and the variance reach the report is not recorded.
 4. **Who approves.** The mode reason says "a member checks"; the approver written here is the capability's candidate owner, the Work coordinator. Whether any member may check is open.
 5. **A trade-off the team cannot agree on.** The route decided on 5 December 2026 covers hiring decisions only.
 6. **Progress back to the Management Team** for mandatory cross-team changes (context map: "progress back") is Progress tracking's or this capability's; not recorded which.

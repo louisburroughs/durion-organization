@@ -18,6 +18,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 ---
 
 # Component maintenance and release: capability contract
@@ -32,6 +35,7 @@ Promises every Product Team that a release of a shared framework or component is
 | A drafted release | What the release is to contain, drafted with AI, and the version it is to carry | Reusable frameworks & components, same subdomain | no | always |
 | The approval or the decline of the release | The Component maintainer's decision on the drafted release | Component maintainer (`tech:role/component-maintainer`) | no | always, before a release is available |
 | That a corrected release is needed | That a released component was found faulty | Reusable frameworks & components, same subdomain (Component advisory and withdrawal) | no | when a release corrects a fault |
+| An approved change to the standard billing integration | The integration as built and approved in Standard billing integration | Reusable frameworks & components, same subdomain (Standard billing integration) | no | when the release is of the billing integration (steward survey, Architecture & Standards 10) |
 
 ## Outputs
 
@@ -40,6 +44,7 @@ Promises every Product Team that a release of a shared framework or component is
 | The drafted release, awaiting approval | The draft | Component maintainer | no |
 | A release of the shared component | The component as products may embed it, identified by its version | Product engineering, Product Teams (context-map row "frameworks, standard billing integration", out to the team) | no |
 | That a drafted release is not available | That the draft was declined or is not approved | Whoever drafted or asked for the release | no |
+| A released version, for the register | Which version of which item was released | Reusable frameworks & components, same subdomain (Recommendation and adoption register) | no |
 
 Data of a product's customers is neither an input nor an output: the Technical Team runs the component nowhere.
 
@@ -59,6 +64,11 @@ Data of a product's customers is neither an input nor an output: the Technical T
 6. Components are provided, not run: the Technical Team embeds, deploys and runs nothing in a product ("Shared components are provided to Product Teams and run by them"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 7. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario).
 8. A release requires nothing of a team: where no approved standard requires the component, a team that does not embed it is asked for nothing, and the release stays available ("A release binds no team"; Technical domain map, "Demonstrate, don't police").
+9. The standard billing integration is released here, and the Component maintainer approves it once, not a second time at release ("The standard billing integration is released here with one approval"; steward survey, Architecture & Standards 10). The one approval is the release approval given here; Standard billing integration has no approval of its own (tech-048, 9 December 2026).
+13. The design system is released here too; Design system maintenance prepares it and checks design quality before the release approval given here ("The design system is released here after its design quality is checked"; tech-048, 9 December 2026).
+10. Tooling products do not embed is not released here: the domain that builds it releases it, its owning capability approving the build and the release ("Tooling that products do not embed is released by the domain that builds it"; Architecture & Standards 10, amended in review).
+11. An AI & Agent Engineering item the team has agreed is a shared component products embed, taken into the maintained set, is released here ("An AI & Agent Engineering item agreed to be a shared component is released here"; same decision).
+12. Every released version is entered in the one register ("Every released version is entered in the one register"; same decision, citing AI & Agent Engineering 1).
 
 It promises nothing about what was checked before approval, about what may change between versions, or about how and when adopting teams learn of a release (open questions 2 to 4).
 
@@ -78,7 +88,7 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | A release is to be approved and it is needed what must be checked first (approved standards, security and privacy policy, licence clearance, testing) | `tech.undecided.component-release-checks` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed what a version means, what may change between versions, or how long an earlier release stays available | `tech.undecided.component-versioning-scheme` | Releases keep the versions they carry; nothing is promised between versions | Stops and raises the open question (entry, open question 3) |
 | It is needed how adopting teams are told of a release, or whether or by when a team must take one | `tech.undecided.component-release-notice-and-uptake` | The release stays available; no product is changed (guarantee 7) | Stops and raises the open question (entry, open question 4) |
-| It is needed whether something is released here at all: the standard billing integration, or tooling and assets products do not embed | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
+| It is needed whether an item the decision does not name is released here. The billing integration, the design system and tooling products do not embed are settled (guarantees 9, 10 and 13) | `tech.undecided.component-release-scope` | Nothing is released on an assumption | Stops and raises the open question (entry, open questions 1 and 5) |
 
 ## Rules enforced
 
@@ -93,8 +103,8 @@ Edges to other capabilities of `tech:journey/billing-service-sourcing-and-integr
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Component maintenance and release | parallel_with | Standard billing integration (`tech:capability/standard-billing-integration`) | Same stage (5); no source makes one wait for the other, and how they divide the work is open (entry, open question 1) |
-| Component maintenance and release | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 5 before stage 7. Whether a release is itself entered in the register is open (entry, open question 7) |
+| Standard billing integration (`tech:capability/standard-billing-integration`) | precedes | Component maintenance and release | The integration built there is released here (steward survey, Architecture & Standards 10); replaces the earlier parallel_with edge |
+| Component maintenance and release | triggers | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Every released version is entered in the register (guarantee 12; Architecture & Standards 10); replaces the earlier order-only precedes edge |
 | Component maintenance and release | precedes | Billing integration operation (`pt:capability/billing-integration-operation`) | Order only: stage 5 before stage 7. That capability's `requires` edge is to Standard billing integration, reported in that contract |
 
 No edge to Shared vendor contract ownership, Contract drafting or Billing provider management (stage 4) is reported from this side: no source shows any of them giving this capability anything. No edge to the two Billing service configuration capabilities (stage 6) is reported: no source shows a release waiting for, or feeding, configuration.
@@ -109,11 +119,11 @@ No edge to Shared vendor contract ownership, Contract drafting or Billing provid
 
 ## Open questions
 
-1. How the work divides with Standard billing integration, whose contract already approves each change to, and publishes each release of, the integration (entry, open question 1).
+1. Decided (tech-048, 9 December 2026): the one approval of the billing integration is the release approval here (guarantee 9; entry, open question 1).
 2. What is checked before a release is approved (entry, open question 2).
 3. What a version means and how long an earlier release stays available (entry, open question 3).
 4. How adopting teams are told of a release, and whether a team must ever take one (entry, open question 4).
-5. Whether tooling and assets products do not embed are released here (entry, open question 5).
+5. Decided for tooling (guarantees 10 and 11); the design system is released here (tech-048; guarantee 13); whether other assets the decisions do not name are released here is open (entry, open question 5). A declined code for tooling asked to be released here is not yet defined.
 6. Planned retirement of a healthy component has no capability (entry, open question 6).
 7. The cross-domain contract for the row "frameworks, standard billing integration" states nothing yet for frameworks; it is not rewritten here.
 8. No law is stated. Licence terms that attach to a component released for others to embed (US: federal copyright law and the contract law of the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

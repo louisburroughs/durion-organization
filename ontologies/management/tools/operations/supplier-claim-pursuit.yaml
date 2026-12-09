@@ -46,18 +46,18 @@ operations:
       - fact: "A fraud finding that caused a loss"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
-        required: open
-        note: "Open: no context-map row carries it (contract open question 3)."
+        required: conditional
+        note: "For a claim from a fraud loss; it comes straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet (contract open question 3)."
       - fact: "Legal advice and case support"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: true
         required: conditional
         note: "When supplied, under the cross-domain contract; it directs nothing."
       - fact: "The decision to pursue"
-        from: "open"
+        from: "mgmt:subdomain/disputes-claims"
         personal_data: false
         required: always
-        note: "Who decides is open (contract open question 1); the graph's owner is the Disputes and claims coordinator."
+        note: "Within delegated limits, decided in Disputes & claims; above a limit the CEO (through Governance); a material matter, the board (steward survey Risk & Compliance 13). The limits are not set."
     outputs:
       - fact: "The pursuit decision"
         to: "mgmt:subdomain/disputes-claims"
@@ -69,7 +69,7 @@ operations:
         to: "mgmt:subdomain/disputes-claims"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "mgmt.not-found.claim-not-found"
       - "mgmt.not-permitted.claim-pursued-without-a-persons-decision"
@@ -84,7 +84,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who decides whether a claim is worth pursuing, and how the reports that start a claim arrive, are open (contract open questions 1 and 3)."
+    open_note: "Who decides is settled by delegated limits (steward survey Risk & Compliance 13), but the limits are not set and no operation hands an above-limit pursuit to Governance; how the reports that start a claim arrive is open (contract open questions 1 and 3)."
 
   - id: "mgmt:operation/supplier-claim-pursuit/hand-over-pursuit-direction"
     purpose: "Hand over to outside counsel the direction decided in Disputes & claims for pursuing a claim, and record it with the claim."

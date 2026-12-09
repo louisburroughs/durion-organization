@@ -9,14 +9,15 @@
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; Knowledge Engineering → Product Teams, open host service),
 #          guidelines/product-ontology/06-quality.md (Consistency; "the Product Team runs it"), guidelines rules 3 and 5
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9 and 12)
 # "Consistency report", "finding" and "contradiction flag" are proposed names.
 # Not covered, because undecided: what the quality criteria are; what "with its ontology intact" is measured against
-# after a transfer; whether and how a team's results reach the Technical Team; the limits of unattended flagging; the
-# node and edge types of a product graph. See Open questions in capabilities/ontology-consistency-checking.md.
+# after a transfer; whether results reach Technology portability & migration methods; the limits of unattended
+# flagging; the node and edge types of a product graph. See Open questions in capabilities/ontology-consistency-checking.md.
 Feature: Ontology consistency checking
 
   Scenario: A broken reference is found by rule and reported where it is
-    Given a Product Team has completed its move to another technology
+    Given a Product Team has released its move to another technology
     And a catalog entry of the product's ontology refers to a knowledge graph node that does not exist
     When the Catalog steward runs the consistency checks on the product's ontology
     Then the consistency report names the broken reference as a finding, with the entry it is in
@@ -45,3 +46,16 @@ Feature: Ontology consistency checking
     When the Catalog steward reads the report
     Then the rule is not shown as right
     And whether it is right is checked with the rule correctness review method in the team's catalog stewardship
+
+  Scenario: After a transfer the check runs with coverage once the transfer is released
+    Given a Product Team is moving its product to another technology
+    And the transfer has not yet been released
+    When the check of the product ontology after the transfer is asked for
+    Then the check waits for the transfer to be released
+    And once it is released consistency is checked together with coverage measurement
+
+  Scenario: Results reach the Technical Team only when the team shares them
+    Given a Product Team has a consistency report on its own ontology
+    When the team has not chosen to share it
+    Then nothing of the report reaches the Technical Team
+    And the team may share it on "ontology validation tooling" when it chooses

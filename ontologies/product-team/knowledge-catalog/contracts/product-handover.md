@@ -19,6 +19,10 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-059)
 ---
 
 # Product handover: capability contract
@@ -36,7 +40,11 @@ Promises whoever receives a product (a receiving team or successors, the cover t
 | Operational knowledge and running procedures | What is needed to run the product | Site reliability engineer (contributing role) | no | always |
 | The team's vendor arrangements | Which vendors the product depends on, and on what arrangements | Team purchasing coordinator (contributing role) | no | Open (open question 5) |
 | The agreed key dependency findings | What rests with a single holder and so must be passed on by that holder | Product succession & continuity (Key dependency tracking) | yes; held in Product succession & continuity | when findings exist |
-| That the receivers are ready | A person's confirmation | Open: the Continuity steward, the Portfolio steward or the receivers (open question 4) | no | to confirm the handover |
+| The agreed transfer plan | What passes, in what order and by when; part of the continuity plan | Product succession & continuity (Product continuity planning; Product Evolution 14) | no | to confirm a transfer's handover |
+| The complete version history | The whole history of the product's catalog, with its holds | Catalog stewardship & change control (Catalog version history; Product Evolution 14 and 15). No context-map row carries it here (open question 2) | Open (open question 7) | to confirm a transfer's handover |
+| The approved runbooks | The on-call and operating procedures, approved | SRE (On-call and operating procedures; Product Evolution 14). No context-map row carries it here (open question 2) | no | to confirm a transfer's handover |
+| The receiving members' on-call duty and production access | That the receiving members are on call and have production access, granted by Identity & access management under Business Support's policy | SRE (on-call); Identity & access management, Business Support Team (`bss:capability/access-provisioning`, `bss:capability/access-revocation`; Product Evolution 15). No context-map row carries it here (open question 2) | yes; who holds access; held in Identity & access management | to confirm a transfer's handover |
+| That the receivers are ready | A person's confirmation, on the conditions above | A person's confirmation recorded in this capability (open register, pt-059). Which role holds it, the Continuity steward or the Portfolio steward, is a parked role question (open question 4) | no | to confirm the handover |
 
 ## Outputs
 
@@ -50,16 +58,19 @@ Promises whoever receives a product (a receiving team or successors, the cover t
 
 1. One of: the Management Team has decided to transfer the product or split the team; the Management Team has arranged cover for a product whose team cannot run it; or Product portfolio management is rebuilding the team and a formed member has joined (specification, all four scenarios; capability entry, Starts when).
 2. The receivers are known (scenarios "A product is handed to the receiving team after the Management Team has decided the transfer" and "A product its team cannot run is handed to the cover the Management Team arranged").
-3. To confirm the handover: a person has confirmed that the receivers are ready (scenario "A product is handed to the receiving team after the Management Team has decided the transfer"). What shows it is Open (open question 4).
+3. To confirm the handover: a person has confirmed that the receivers are ready (scenario "A product is handed to the receiving team after the Management Team has decided the transfer"). For a transfer, readiness means: the transfer plan is agreed, the version history is complete, the runbooks are approved, and the receiving members are on call and have production access (scenario "A transfer's handover is confirmed only on its four conditions"; Product Evolution 14). Who confirms is Open (open question 4).
 
 ## Guarantees
 
 1. Nothing is handed over unless precondition 1 holds; the transfer remains a decision of the Management Team (scenario "Nothing is handed over without the Management Team's decision").
 2. The product's ontology and knowledge, and the running procedures, pass to the receivers (scenarios "A product is handed to the receiving team after the Management Team has decided the transfer", "A product its team cannot run is handed to the cover the Management Team arranged" and "The members of a rebuilt team receive the product's knowledge").
-3. The handover is confirmed only after a person has confirmed that the receivers are ready; no AI agent confirms it (scenario "A product is handed to the receiving team after the Management Team has decided the transfer"; rests on the capability's candidate mode).
+3. The handover is confirmed only after a person has confirmed that the receivers are ready; no AI agent confirms it (scenario "A product is handed to the receiving team after the Management Team has decided the transfer"; rests on the capability's candidate mode). The confirmation is recorded in this capability; Product portfolio management only records that the transfer is complete (scenario "Product handover records the confirmation and Product portfolio management records only the completed transfer"; open register, pt-059).
 4. It chooses no receiver: not the receiving team, not the cover, not a member of a rebuilt team (scenario "A product its team cannot run is handed to the cover the Management Team arranged"; capability entry, Exceptions).
 5. It moves no member, sets no commitment and holds no TMLU, and ends nobody's employment (scenario "The members of a rebuilt team receive the product's knowledge").
 6. It assigns no intellectual property and signs no contract (capability entry, Exceptions; no scenario).
+7. During a transfer both teams hold on-call duty and production access for an overlap, so the product is never without someone able to act; Identity & access management grants the receivers' access and revokes the handing-over team's under Business Support's policy, and the handover grants or revokes no access itself (scenario "On-call and access overlap during a transfer"; Product Evolution 15).
+8. The whole catalog history passes to the receivers with its holds (scenario "On-call and access overlap during a transfer"; Product Evolution 15).
+9. When the handing-over team has lost most of its people, the remaining members speak for it; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover (scenario "A team with no remaining members is spoken for in the handover"; Product Evolution 11).
 
 ## Error behaviour
 
@@ -71,9 +82,12 @@ Promises whoever receives a product (a receiving team or successors, the cover t
 | The handover is to be confirmed and no person has confirmed that the receivers are ready | `pt.not-ready.product-receivers-not-confirmed-ready` | The handover is not confirmed (guarantee 3) | Have a person confirm readiness, or go on handing over |
 | A member is to move, a commitment to be set, employment to change, intellectual property to be assigned or a contract to be signed by the handover | `pt.not-permitted.not-part-of-product-handover` | None of it is done here (guarantees 5 and 6) | Take it to Membership & hiring, Responsibilities & TMLUs or the Management Team, where each sits |
 | A handover is looked for and none exists for the product | `pt.not-found.product-handover-not-found` | Nothing is changed | Check whether a transfer was decided, cover arranged or a rebuild begun |
-| It must be said whether the receivers are ready and no rule says what shows it or who confirms it | `pt.undecided.product-receivers-readiness` | Open | Stop and raise the open question (open question 4) |
-| It must be said whether customer contracts, vendor arrangements, production access, budget or profit participation pass by the handover, or what personal data may pass | `pt.undecided.product-handover-scope` | Only the ontology, knowledge and running procedures pass | Stop and raise the open question (open questions 5 and 7) |
-| The team's side is needed and the team has too few members to do the handover | `pt.undecided.team-side-without-members` (existing) | Open: no source says who hands over | Stop and raise the open question (open question 3) |
+| A transfer's handover is to be confirmed and the transfer plan is not agreed, the version history is not complete, the runbooks are not approved, or the receiving members are not on call with production access | `pt.not-ready.transfer-handover-conditions-not-met` (Product Evolution 14) | The handover is not confirmed (precondition 3) | Have the missing condition met where it sits, then ask again |
+| It must be said which role holds the confirmation that the receivers are ready | `pt.undecided.product-receivers-readiness` | Open (a parked role question). What shows readiness for a transfer is settled (Product Evolution 14), and the capability that records the confirmation is this one (open register, pt-059) | Stop and raise the open question (open question 4) |
+| The handover is asked to grant or revoke production access itself | `pt.not-permitted.handover-grants-no-access` (Product Evolution 15) | No access is changed here (guarantee 7) | Ask Identity & access management (Business Support Team) |
+| It must be said whether customer contracts, vendor arrangements, budget or profit participation pass by the handover, or what personal data may pass | `pt.undecided.product-handover-scope` | The ontology with its whole catalog history, knowledge and running procedures pass; on-call and access overlap (guarantees 7 and 8) | Stop and raise the open question (open questions 5 and 7) |
+
+The row for `pt.undecided.team-side-without-members` was removed: who speaks for a team that has lost most of its people is settled (Product Evolution 11; guarantee 9).
 
 ## Rules enforced
 
@@ -96,6 +110,16 @@ Report only; proposed, not in a graph. Edges to capabilities of `mgmt:journey/pr
 
 The edge `pt:capability/key-dependency-tracking` precedes `pt:capability/product-handover` is reported in the [key dependency tracking contract](key-dependency-tracking.md).
 
+Edges in `pt:journey/product-transfer` implied by Product Evolution 14 and 15, to be applied in the graphs:
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| `pt:capability/product-handover` | requires | `pt:capability/product-continuity-planning` | The agreed transfer plan (precondition 3) |
+| `pt:capability/product-handover` | requires | `pt:capability/catalog-version-history` | The complete version history (precondition 3; guarantee 8) |
+| `pt:capability/product-handover` | requires | `pt:capability/on-call-and-operating-procedures` | Approved runbooks and receiving members on call (precondition 3) |
+| `pt:capability/product-handover` | requires | `bss:capability/access-provisioning` | Receiving members' production access, granted by Identity & access management (precondition 3; guarantee 7) |
+| `bss:capability/access-revocation` | parallel_with | `pt:capability/product-handover` | The handing-over team's access is revoked after the overlap (guarantee 7) |
+
 ## Links
 
 - Capability entry: [`../capabilities/product-handover.md`](../capabilities/product-handover.md)
@@ -107,10 +131,10 @@ The edge `pt:capability/key-dependency-tracking` precedes `pt:capability/product
 ## Open questions
 
 1. Whether a rebuild is a case of this capability, or the passing of product knowledge to the new members is all New member onboarding: the graph's description names a transfer and cover only; `mgmt:journey/product-team-rebuild` uses both capabilities at stage 4.
-2. No context-map row carries the succession decision to Product succession & continuity, the handed-over product to a receiving team or to cover, the confirmation to Product portfolio management, or the arrival of formed members from Membership & hiring.
-3. Who hands over when most members have left (gap on stage 3 of `pt:journey/product-cover-handover`).
-4. What shows that the receivers are ready, who confirms it, and whether the receivers must agree.
-5. Whether customer contracts, vendor arrangements, production access, budget and profit participation pass by this capability (gaps on stages 4 and 6 of `pt:journey/product-transfer`).
+2. No context-map row carries the succession decision to Product succession & continuity, the handed-over product to a receiving team or to cover, the confirmation to Product portfolio management, the arrival of formed members from Membership & hiring, the version history from Catalog stewardship & change control, the runbooks from SRE, or the receivers' access from Identity & access management.
+3. *Settled (Product Evolution 11):* the remaining members hand over; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover. The gap on stage 3 of `pt:journey/product-cover-handover` still states the old question.
+4. *Settled in part (open register, pt-059):* Product handover is the capability that confirms that the receivers are ready; Product portfolio management only records that the transfer is complete. Role question, parked: which role holds the confirmation, and whether the receivers must agree. What shows readiness for a transfer is settled (Product Evolution 14; precondition 3).
+5. Whether customer contracts, vendor arrangements, budget and profit participation pass by this capability (gaps on stages 4 and 6 of `pt:journey/product-transfer`). Production access and on-call are settled: they overlap, and Identity & access management grants and revokes access (Product Evolution 15).
 6. What is handed back from cover and by whom, and what a handover to a buyer outside Durion may contain.
 7. What personal data may pass with product knowledge and customer relationships, in particular to cover from outside the team. No legal point is stated here; US federal and state law (states not listed), Canadian law and the customer contracts would bear on it and no source is in the RAG.
 8. Guarantee 6 has no scenario.

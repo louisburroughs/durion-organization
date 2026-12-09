@@ -21,6 +21,10 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-111)
 ---
 
 # Product continuity planning: capability contract
@@ -35,9 +39,10 @@ Promises the team that it has one continuity plan for its product, that no plan 
 | The agreed key dependency findings | What rests with a single holder, and its agreed remedy | Product succession & continuity (`pt:catalog/contract/key-dependency-tracking`, Outputs) | yes; held in Product succession & continuity | when findings exist |
 | Operational continuity input | What running the product needs to keep going as people change | Site reliability engineer (contributing role). No context-map row from SRE (open question 5) | no | Open (open question 2) |
 | The team's vendor arrangements | Which vendors the product depends on, and how the arrangements continue | Team purchasing coordinator (contributing role). No context-map row from Purchasing & outside services (open question 5) | no | Open (open question 2) |
+| The vendor services the product depends on, and vendor failure notice | The vendor services Reliability monitoring publishes as those the product depends on, and notice that one of them has failed (Product Development 11) | Reliability monitoring, SRE (`pt:capability/reliability-monitoring`). The context-map row is still to be added (open question 5) | no | when a vendor failure notice arrives: the plan records it (guarantee 8; open register, pt-111) |
 | Members' own intentions and circumstances | What each member has said of their own plans, as far as it bears on support of the product | The members themselves, in discussion (graph, reason for the mode) | yes; held in the team. Open: what may be recorded (open question 3) | Open (open question 3) |
 | The Management Team's decision on a transfer, a split or a succession | That the product is to be transferred, the team split or successors recruited | Product portfolio management, Management Team. The context-map row that carries succession decisions ends in New product & ontology proposals (open question 5) | no | when a decided action or a handover is planned |
-| The members' agreement | That the members agree, or do not agree, the proposed plan | The team's members; recorded with Consensus decisions & escalation where a consensus decision is taken (open question 4) | no | for a plan to stand |
+| The members' agreement | That the members agree, or do not agree, the plan at its periodic review | The team's members, by consensus, recorded with Consensus decisions & escalation (Product Evolution 1) | no | at the periodic review; an update between reviews does not wait for it |
 
 ## Outputs
 
@@ -47,22 +52,25 @@ Promises the team that it has one continuity plan for its product, that no plan 
 | The agreed continuity plan | How the product stays supported as the team and its members change | Product succession & continuity (kept there; read by Product handover and Succession case preparation) | Open (open question 3) |
 | A concern that the product cannot stay supported by the team's own means | A fact about the product, to be set out as a succession case | Product succession & continuity (Succession case preparation) | no |
 | The plan of a decided action | What the team must do after a succession decision, or for a handover | Work coordinator, Project management (`pt:journey/succession-decision`, stage 6; `pt:journey/product-transfer`, stage 1). No context-map row carries it (open question 5) | no |
+| The transfer plan | For a decided transfer or split: what passes to the receivers, in what order and by when; part of the continuity plan (Product Evolution 14) | Product handover (same subdomain), whose confirmation requires it agreed | no |
 
 ## Preconditions
 
-1. For a plan to stand: the Continuity steward has proposed it and the members have agreed it (specification, scenarios "A continuity plan stands once the members have agreed it" and "A plan the members have not agreed does not stand").
-2. For the plan to cover a handover: the Management Team has decided the transfer or split (scenario "The plan is brought up to date for a transfer the Management Team has decided").
+1. For a plan to stand at its periodic review: the Continuity steward has proposed it and the members have agreed it by consensus (specification, scenarios "A continuity plan stands once the members have agreed it" and "A plan the members have not agreed does not stand"; Product Evolution 1). Between reviews the Continuity steward brings the plan up to date alone (scenario "The Continuity steward updates the plan between reviews"; Product Evolution 1).
+2. For the plan to cover a handover: the Management Team has decided the transfer or split (scenario "The plan is brought up to date for a transfer the Management Team has decided"). The transfer plan is then part of the continuity plan (Product Evolution 14).
 
 Which inputs must be present before a plan is proposed is Open: no source makes any a condition (open question 2).
 
 ## Guarantees
 
 1. An agreed continuity plan shows how the product stays supported as the team and its members change (scenario "A continuity plan stands once the members have agreed it").
-2. No plan stands until the members have agreed it; an earlier agreed plan stays as it was (scenario "A plan the members have not agreed does not stand").
+2. No plan stands at its periodic review until the members have agreed it by consensus; an earlier agreed plan stays as it was (scenario "A plan the members have not agreed does not stand"). An update the Continuity steward makes between reviews stands without waiting for consensus and is taken into the next periodic review (scenario "The Continuity steward updates the plan between reviews"; Product Evolution 1).
 3. The plan decides nothing reserved to the Management Team: it splits no team, recruits no successors, transfers no product and arranges no cover. A concern the team cannot meet by its own means goes to Succession case preparation (scenario "The plan decides nothing that is reserved to the Management Team").
 4. The plan changes no TMLU, reallocates no responsibility, hires and moves nobody and ends nobody's employment (the same scenario; capability entry, Exceptions).
 5. A plan brought up to date for a decided transfer chooses no receiver (scenario "The plan is brought up to date for a transfer the Management Team has decided").
 6. The plan is the team's own: it gives no company-wide view of continuity (capability entry, Exceptions; no scenario).
+7. The transfer plan for a decided transfer or split is held in the continuity plan, not in Product handover (scenario "The plan is brought up to date for a transfer the Management Team has decided"; Product Evolution 14).
+8. A vendor failure notice is recorded against the matching vendor dependency and the plan is marked as needing review. The Continuity steward updates the plan between reviews without waiting for consensus, and the next periodic review takes the change to the team's consensus. SRE's published vendor services are used to find the sections of the plan that depend on the vendor. Where the team leaves the vendor, the plan hands over to `pt:capability/team-vendor-exit-planning`; the team's consensus decides whether to start exit planning, and neither the budget nor the purchasing limits change (scenarios "A vendor failure notice is recorded against the matching vendor dependency" and "A vendor failure that leads the team to leave the vendor hands the plan to exit planning"; open register, pt-111, Board choice).
 
 ## Error behaviour
 
@@ -78,7 +86,7 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A plan is looked for and none exists for the product | `pt.not-found.continuity-plan-not-found` | Nothing is changed | Have a plan proposed |
 | It must be said what a plan has to hold, how often it is brought up to date, or whether the product counts as successful, and no rule says | `pt.undecided.continuity-plan-content` | Open: nothing is fixed | Stop and raise the open question (open question 2) |
 | It must be said what may be recorded of a member's intentions and circumstances, or who may see it | `pt.undecided.member-intentions-in-continuity-plan` | Open: nothing about a named member is recorded on an assumed rule | Stop and raise the open question (open question 3) |
-| The members cannot agree a plan, or it must be said whether an update needs a consensus decision | `pt.undecided.continuity-plan-agreement` | Open: the earlier agreed plan stays | Stop and raise the open question (open question 4) |
+| The members cannot agree a plan at its periodic review | `pt.undecided.continuity-plan-agreement` | Open: the earlier agreed plan stays. Whether an update needs consensus is settled (Product Evolution 1); what follows a failed review is not | Stop and raise the open question (open question 4) |
 | The team has too few members to hold the accountable role or agree a plan | `pt.undecided.team-side-without-members` (existing) | Open: no source says who plans | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
@@ -95,9 +103,10 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/product-continuity-planning` | parallel_with | `pt:capability/product-handover` | Both at journey stage 1, Planning of the handover; no source shows either using the other's output there (open question 1) |
+| `pt:capability/product-handover` | requires | `pt:capability/product-continuity-planning` | The handover's confirmation requires the agreed transfer plan, which is part of the continuity plan (Product Evolution 14). Replaces the earlier `parallel_with`; stage 1 of `pt:journey/product-transfer` then uses this capability only. To be applied in the graph |
 | `pt:capability/product-continuity-planning` | precedes | `pt:capability/approved-knowledge-publishing` | Stage 1 before stage 2. Mere order |
 | `pt:capability/product-continuity-planning` | precedes | `pt:capability/catalog-version-history` | Stage 1 before stage 2. Mere order |
+| `pt:capability/product-continuity-planning` | triggers | `pt:capability/team-vendor-exit-planning` | Where the team leaves a vendor after a failure notice, the plan hands over to exit planning (guarantee 8; open register, pt-111); the exit starts only on the team's consensus. To be applied in the graph if the steward confirms the edge type |
 
 Not reported: a `requires` edge to `mgmt:capability/product-succession-and-retirement` (precondition 2 rests on its decision, but that capability is the journey's trigger, not one of its stages), and an edge to `pt:capability/key-dependency-tracking` (an input, in another journey).
 
@@ -111,10 +120,10 @@ Not reported: a `requires` edge to `mgmt:capability/product-succession-and-retir
 
 ## Open questions
 
-1. Whether the plan of a transfer (what passes, in what order, by when) is held here or in Product handover; both are at stage 1 of `pt:journey/product-transfer`.
-2. What a continuity plan holds, which inputs must be present, how often it is brought up to date, and what "successful" means.
+1. *Settled (Product Evolution 14):* the transfer plan is part of Product continuity planning. The graph still uses Product handover at stage 1 of `pt:journey/product-transfer`.
+2. What a continuity plan holds, which inputs must be present, how often the periodic review takes place, and what "successful" means. (What the plan does with a vendor failure notice is settled: guarantee 8, open register pt-111; `pt.undecided.team-side-without-members` stays.)
 3. What may be recorded of a member's own intentions and circumstances, who may see it and how long it is kept. No legal point is stated here; US federal and state law (states not listed) and Canadian law on employee personal information would bear on it and no source is in the RAG.
-4. Whether the members' agreement is a consensus decision every time, and what follows when they cannot agree.
+4. *Partly settled (Product Evolution 1):* consensus is needed at the periodic review, not for the Continuity steward's updates between reviews. What follows when the members cannot agree at a review is not recorded.
 5. No context-map row carries operational input from SRE, vendor arrangements from Purchasing & outside services, the cover plan from Responsibilities & TMLUs, the plan of a decided action to Project management, the succession decision into Product succession & continuity, or the report to the Management Team that the team cannot run its product.
 6. Who plans when most members have left (gap on stage 1 of `mgmt:journey/product-cover-arrangement`).
 7. Guarantee 6 has no scenario.

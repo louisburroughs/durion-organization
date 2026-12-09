@@ -37,26 +37,24 @@ operations:
         required: always
         note: "Flagged because a customer may be a person."
       - fact: "The confirmation that the stop or resumption took effect"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Open: no context-map row carries it from the product's embedded billing integration (contract open question 3)."
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: "The product's billing integration applies the stop and reports back (Finance & Investor Relations 5). No context-map row carries it yet."
     outputs:
       - fact: "The stop or the resumption of service"
-        to: "open"
+        to: "pt:subdomain/devops"
         personal_data: true
       - fact: "The stopped-service status"
         to: "pt:subdomain/customer-support"
         personal_data: true
     preconditions: [1, 3]
-    guarantees: [1, 3, 5, 6]
+    guarantees: [1, 3, 5, 7]
     errors:
       - "mgmt.not-ready.failed-payment-follow-up-not-ended"
       - "mgmt.not-permitted.case-by-case-non-payment-exception"
       - "mgmt.provider-unavailable.stop-or-resumption-not-applied"
-      - "mgmt.undecided.service-stop-split-with-payment-terms"
       - "mgmt.undecided.what-a-stop-withholds"
-      - "mgmt.undecided.stopped-subscription-end-not-defined"
     permission: "mgmt:permission/non-payment-service-stop/record-service-stop"
     callers:
       roles:
@@ -64,7 +62,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a stop withholds, how it reaches the product and how it divides from the Product Team's payment terms capability are open (contract open questions 1, 3 and 4)."
+    open_note: "The route and the division with the Product Team are settled (Finance & Investor Relations 5). What a stop withholds is open (contract open question 4), and no context-map row yet carries the stop to DevOps or the report back."
 
   - id: "mgmt:operation/non-payment-service-stop/record-service-resumption"
     purpose: "Resume a stopped customer's service once the overdue fee is collected, and publish the status for the Product Team."
@@ -81,19 +79,22 @@ operations:
         personal_data: true
         required: always
       - fact: "The confirmation that the stop or resumption took effect"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Open: no context-map row carries it (contract open question 3)."
+        from: "pt:subdomain/devops"
+        personal_data: true
+        required: always
+        note: "Until it comes back the status shows 'paid, resumption pending'; past the set time it is an incident here (Finance & Investor Relations 6)."
     outputs:
       - fact: "The stop or the resumption of service"
-        to: "open"
+        to: "pt:subdomain/devops"
         personal_data: true
       - fact: "The stopped-service status"
         to: "pt:subdomain/customer-support"
         personal_data: true
+      - fact: "An incident for a resumption not applied"
+        to: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
     preconditions: [2, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.overdue-fee-not-collected"
       - "mgmt.not-permitted.customer-credit-in-billing"
@@ -106,7 +107,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How the resumption reaches the product is open (contract open question 3)."
+    open_note: "Route settled (Finance & Investor Relations 5) and pending resumption settled (6). The set time before an incident is policy content and parked; no context-map row yet carries the resumption to DevOps."
 
   - id: "mgmt:operation/non-payment-service-stop/issue-customer-notice"
     purpose: "Tell the customer, mostly in-app, that service has stopped or resumed for non-payment."
@@ -170,7 +171,39 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether Customer success & accounts reads the status here as well as Customer support is open (cross-domain contract open question 1)."
+    open_note: "The status includes 'paid, resumption pending', which AI may answer from (Finance & Investor Relations 6). Whether Customer success & accounts reads the status here as well as Customer support is open (cross-domain contract open question 1)."
+
+  - id: "mgmt:operation/non-payment-service-stop/record-subscription-end"
+    purpose: "Record that a subscription stopped for non-payment past the set period has ended, and pass it to the Product Team for off-boarding."
+    kind: command
+    when_to_use: >-
+      Use it when a subscription has stayed stopped for non-payment past the set period
+      (Finance & Investor Relations 6).
+    when_not_to_use: >-
+      It off-boards no customer: Customer success & accounts in the Product Team does that. It
+      never ends a subscription while the period is not set.
+    inputs:
+      - fact: "The stopped-service status"
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The end of a long-stopped subscription"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [6]
+    errors:
+      - "mgmt.undecided.stopped-subscription-period-not-set"
+      - "mgmt.not-found.stopped-service-status-not-found"
+    permission: "mgmt:permission/non-payment-service-stop/record-subscription-end"
+    callers:
+      roles:
+        - "mgmt:role/billing-operations-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 6). The set period is policy content (open register item mgmt-104, parked). No context-map row yet carries the end to Customer success & accounts."
 
 events:
   - id: "mgmt:event/non-payment-service-stop/service-stopped"
@@ -189,5 +222,6 @@ events:
     operation: "mgmt:operation/non-payment-service-stop/record-service-resumption"
 
 open_questions:
-  - "No operation ends a stopped subscription or passes it to off-boarding: when that happens is not decided (contract open question 2)."
-  - "The stop and the resumption reach the product through its embedded billing integration (graph edge to DevOps); no context-map row carries them, so their destination is open."
+  - "A subscription stopped past a set period ends and Customer success & accounts off-boards (Finance & Investor Relations 6), and record-subscription-end ends it (open register item mgmt-040); its permission is added with scripts/generate_tools.py, and the period (parked policy content) and a context-map row to Customer success & accounts remain."
+  - "A dispute of a stop returns here from the Product Team's customer support (Finance & Investor Relations 6); no operation takes it in yet and no context-map row carries it."
+  - "The stop and the resumption reach the product's DevOps billing integration, which reports back (Finance & Investor Relations 5); no context-map row or cross-domain contract carries them yet, so no event is defined."

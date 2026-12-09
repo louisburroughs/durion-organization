@@ -21,6 +21,7 @@ sources:
   - mgmt:catalog/policy/hire-approval-on-published-conditions
   - mgmt:catalog/policy/published-roles-and-base-pay
   - pt:catalog/policy/team-selects-its-own-members
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
 ---
 
 # Talent acquisition to Membership & hiring, hiring procedures and hires: cross-domain contract
@@ -101,4 +102,4 @@ A published constraint with help to meet it (the procedures, conditions, roles a
 2. Neither map's row names the published roles and pay or the employee handed back. Both are supported elsewhere (domain map; intake specification), so they are listed under Exposed with that note; whether the row should name them is open.
 3. What the team is told when a hire is declined, given that a check outcome is personal data (background-check entry, open question 9). "May not pass the findings of a check" is *Proposed:* from "personal data stays inside this domain" (Management domain map).
 4. Who makes the offer to the selected person. *Decided (4 December 2026):* the Management Team, in Talent acquisition, on the team's selection; the offer carries the published role, its base pay and the published conditions of employment and does not reopen the team's choice (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"; Product Team domain map, the matching row). The offer goes to the selected person, not across this link, so it is not listed under Exposed; it shows under Permitted interactions. Still open: where the offer falls in the order of checks, approval and agreement, and what the team is told about the offer and its answer ([offer-of-employment](offer-of-employment.md), open questions). The Product Team entry (open question 2) still lists the question as open.
-5. Which facts about the selected person are handed over, and how Business Support's applicant record of that person reaches Human Resources: no context-map row carries it (intake entry, open question 4).
+5. Which facts about the selected person are handed over (intake entry, open question 4). How Business Support's applicant record reaches Human Resources is settled (Product Team Management 3): the team's hand-over triggers a direct transfer from Candidate screening support, on a new context-map link not yet drawn; nothing crosses to Talent acquisition when the vacancy opens.

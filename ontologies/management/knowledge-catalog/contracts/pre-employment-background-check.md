@@ -14,6 +14,10 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - mgmt:rag/research-note-background-checks
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-090)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-091)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-092)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
 ---
 
 # Pre-employment background check: capability contract
@@ -27,7 +31,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | The selected hire | The selected person's identity, as needed for the check. Open: which facts (entry, open question 1) | New-hire intake (Talent acquisition); held in Employment & separation (candidate placement) | yes | always |
 | The published condition that calls for the check | What the check tests and may cover | Conditions of employment publication (Talent acquisition) | no | always |
 | The person's part in the check | Open: what the law requires of and for the person (entry, open questions 1 and 11; US federal and state first, then Canada) | The selected person | yes | Open |
-| The provider's findings | What an outside screening provider reports | A screening provider. Open: not an external party on the context map | yes | always |
+| The provider's findings | What an outside screening provider reports | A screening provider, an external party on the Management context map through an anti-corruption layer from Employment & separation (open register mgmt-091; row to be drawn), bought by Procurement, subject to the vendor security and privacy checks and the sanctions check as conditions of signature | yes | always |
 
 ## Outputs
 
@@ -83,7 +87,7 @@ Intake `triggers` this capability; that edge is in the intake contract.
 
 ## Open questions
 
-1. Runs into parked points (Management domain map, open question 8): the screening provider as an external party and its purchase (third item); a provider holding results outside Human Resources, and the retention and privacy rules for results (second item); whether the check sits in Employment & separation or Talent acquisition (fourth item). The "From", "To" and holding subdomain above follow the graph's candidate placement.
+1. Settled (open register mgmt-090, mgmt-091, mgmt-092, mgmt-094): the screening provider is an external party bought by Procurement; the check sits in Employment & separation; the employee record holds only the outcome, and the check reports stay in a restricted store inside Human Resources held by Employment & separation under the retention schedule of Records management & retention; the check runs after the conditional offer is accepted. Still open (policy content): which retention and privacy rules cover check results, and a provider holding results outside Human Resources.
 2. Whether the check comes before or after the offer (entry, open question 6). *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection; the order was left open. *Proposed:* the check starts after the offer is accepted ([offer-of-employment](offer-of-employment.md), which lists the `precedes` edge). If that order is adopted, this contract gains the precondition "the selected person has accepted the offer" and the error `mgmt.not-ready.offer-not-accepted`; neither is stated above while the order is open.
 3. What the team is told when a hire is declined on this condition, given that the outcome is personal data (entry, open question 9).
 4. What the law allows and requires is evidenced at US federal and Canadian federal level only (`mgmt:rag/research-note-background-checks`); the US states where people work are not listed. Evidence, not legal advice.

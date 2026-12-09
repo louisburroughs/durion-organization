@@ -9,7 +9,9 @@
 #          Team; Terminating employment)
 # rules: mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team,
 #        mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: the criteria for "failing"; how the determination is reached; whether the
+# Decided in Strategy & Governance 11 (decisions-steward-survey.md): the determination and the response are reached
+# by the Management Team's consensus.
+# Not covered, because undecided: the criteria for "failing"; whether the
 # team is heard first or may contest it; whether a determination of failing refers members to a termination
 # case. See Open questions in capabilities/team-failure-determination.md.
 Feature: Team failure determination
@@ -20,6 +22,18 @@ Feature: Team failure determination
     When the Portfolio steward records the determination the Management Team has made
     Then a determination is recorded that the team is failing or that it is not
     And the determination rests on the product results and the risk signals
+
+  Scenario: The response to a failing team is chosen by the Management Team's consensus
+    Given a determination is recorded that a Product Team is failing
+    When the response is chosen
+    Then the Management Team chooses it by consensus
+    And the determination alone chooses no response
+
+  Scenario: A team's health and financial risk reach the portfolio review in its results report
+    Given a Product Team sends its results report
+    When the portfolio review is prepared
+    Then the team's health and financial risk come inside that report
+    And Enterprise risk's register summary arrives as a separate input
 
   Scenario: A Product Team does not declare a team failing
     Given a Product Team holds that a team is failing

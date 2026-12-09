@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/recruiting-partner-search
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 11; Data Management & Security 12)
 Feature: Recruiting partner search
   Outside recruiting partners and agencies that fit a team's hiring need
   are found, so the team can choose one.
@@ -20,6 +21,21 @@ Feature: Recruiting partner search
     When the partner requirements are known
     Then the requirements are passed to Sourcing & purchasing advice
     And the team receives the same sourcing advice as for any other outside service
+    And the advice reaches the team through Recruiting partner sourcing, in one hand-back with the fitting partners
+
+  Scenario: A vendor Procurement already holds is listed and the team need not choose it
+    Given a Product Team has asked Business Support to find recruiting partners
+    And the Management Team's Procurement already holds a vendor that fits the team's need
+    When the fitting partners are handed back to the team
+    Then the vendor already held is listed among them
+    And the team may choose it but need not
+
+  Scenario: The checks come before the team's choice of a partner who will handle personal data
+    Given a Product Team has been shown recruiting partners that fit its hiring need
+    And a partner among them will handle candidates' personal data
+    When the team is to choose that partner
+    Then the partner's privacy impact check and vendor security check results are known first
+    And the team chooses only after the checks
 
   Scenario: No partner fits the need
     Given a Product Team has asked Business Support to find recruiting partners

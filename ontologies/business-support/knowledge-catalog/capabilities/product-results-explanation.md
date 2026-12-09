@@ -12,6 +12,12 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-069)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Product results explanation
@@ -26,7 +32,7 @@ Subdomain **Product economics & profit participation**, in the **Financial Advis
 
 The graph relates the capability to two other places:
 
-- **Team budget & P&L** (Product Team, Finance), the "destination of the explanation". The context-map row that carries it is "team P&L explained, profit participation", out to the team; the Product Team context map ends that row in **Profit participation allocation**, not in Team budget & P&L (Open questions, 2).
+- **Team budget & P&L** (Product Team, Finance), the "destination of the explanation". It was decided on 7 December 2026 (steward survey, Financial Advisory 3) that Financial Advisory's explanations and analyses reach a Product Team as one message, "team P&L explained", landing in Team budget & P&L; Profit participation allocation and Pricing & subscriptions read it there. The Product Team context map still ends the row in Profit participation allocation and is to be changed (needs agreement from `pt-finance` and `mgmt-finance-investor-relations`).
 - **Pricing, budgeting & expense advisory** (Business Support, same domain), the "destination of product results, to ground advice" (context-map row "product results").
 
 At domain level the Business Support context map gives the pattern as an open host service: "Financial Advisory → Product Teams ... each team's P&L explained. The team decides; advice never becomes approval."
@@ -41,11 +47,13 @@ All roles are candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-autonomous**, secondary mode **AI-assisted**, provider **in-house**. Reason given there: "AI can explain drivers and derivations from the reported figures on demand; a person steps in when a team disputes its numbers." What "steps in" consists of, and where a disputed figure goes, is not recorded in any rule (Open questions, 4).
+Candidate, from the graph: mode **AI-led and human-approved**, secondary mode **AI-assisted**, provider **in-house**. Reason given there: "AI explains drivers and derivations from the reported figures; a Business Support role reviews explanations of figures that feed pay before issue, and a person steps in when a team disputes its numbers (steward survey Financial Advisory 9)."
+
+It was decided on 7 December 2026 (Financial Advisory 9) that figures that feed people's pay are reviewed by a Business Support role and confirmed against the books by Accounting & financial reporting before issue, and that a team disputing a figure takes it first to Product economics & profit participation, then to Accounting & financial reporting on the rules. An explanation of a team's profit participation carries such figures, so it is reviewed before the team receives it. The tool design shows the review as two operations, `propose-results-explanation` and `approve-results-explanation` (approval before the effect), decided on 9 December 2026 (open register bss-080).
 
 ## Starts when
 
-In `bss:journey/profit-rule-or-limit-change-impact` (stage 3, "Explanation to each affected team"): the Management Team has changed the profit rules or a delegated limit (stage 1) and the effect of the change has been modelled per team (stage 2, with Profit participation calculation, Pricing advice and Budget planning advice).
+In `bss:journey/profit-rule-or-limit-change-impact` (stage 3, "Explanation to each affected team"): the Management Team has changed the profit rules or the team pricing limit (stage 1) and the effect of the change has been modelled per team (stage 2, with Profit participation calculation, Pricing advice and Budget planning advice). It was decided on 7 December 2026 (Financial Advisory 11) that every affected team is told, that the effect is explained before the effective date on a modelled figure that states the date, and that a calculated participation is required only for a profit-rule change, not for a change to the pricing limit.
 
 Outside this journey the graph uses it when a period's product-level P&L has been built (`bss:journey/product-pl-explanation`, stage 5), when a profit participation figure has been issued (`bss:journey/profit-participation-calculation`, stage 6), and when a team questions a figure.
 
@@ -57,8 +65,8 @@ Each affected team holds an explanation of what the change does to its numbers, 
 
 - **There is no figure to explain.** No product-level P&L view has been built, or no profit participation has been calculated and approved. Nothing is explained as if it existed.
 - **No profit participation rule is in force, or the limit has no value.** The limits have no values yet (Management glossary, "Delegated limits"), and the profit rules are in no knowledge catalog (journey map, `bss:journey/profit-participation-calculation`, stage 1 gap). The effect of a change cannot then be stated.
-- **The team disputes its numbers.** The graph's reason for the mode has a person step in; where the dispute goes is the journey `bss:journey/profit-participation-query` (a candidate), and where a disagreement with the rule itself goes is open there. Not settled (Open questions, 4).
-- **The affected team is not a Product Team.** The profit rules apply to every team; the context map carries "profit participation" to the Technical Team and nothing explained to the Technical, Business Support or Management Teams (Open questions, 3).
+- **The team disputes its numbers.** The dispute comes first to Product economics & profit participation; a dispute about the rules then goes to Accounting & financial reporting (Financial Advisory 9). The journey is `bss:journey/profit-participation-query` (a candidate).
+- **The affected team is not a Product Team.** A change in the profit rules or the pricing limit is explained to every affected team (Financial Advisory 11), so the Technical, Business Support and Management Teams are told as well. The rows exist (open register bss-069): the receiving subdomain is Team budget & profit-share allocation in the Technical, Business Support and Management Teams; only a wording fix to line 295 of the Business Support context map remains. No link is drawn between a team pricing limit and the operating budget or profit share (bss-055): the notice of a change to the limit is the row above, nothing more.
 - **The change is to the outside-buying or signature limit.** The journey names the pricing limit and the outside-buying limit; what "its numbers" are for a limit on buying or signature is not recorded.
 
 ## Rules it depends on
@@ -86,12 +94,12 @@ Not rule entries, but recorded in the domain map: finance transactions are handl
 
 ## Open questions
 
-1. **What the explanation in this journey rests on.** Stage 2 models the effect per team with three capabilities; no source says what each hands to this capability, or that an effect is modelled before the changed rule has been applied to a real period.
-2. **Where the explanation arrives.** The graph says Team budget & P&L; the Product Team context map ends the row "team P&L explained, profit participation" in Profit participation allocation; in this journey the Pricing steward (Pricing & subscriptions) also receives it, over no row. Needs agreement from `pt-finance` and `pt-go-to-market`.
-3. **Which teams are explained to.** The journey says "each affected team"; rows exist only for Product Teams ("team P&L explained, profit participation") and the Technical Team ("profit participation", with nothing explained). The journey map records the same gap for Business Support's own share.
-4. **What happens when a team disputes its numbers**: who steps in, where the dispute is recorded, and where a disagreement with the rule itself goes (journey map, `bss:journey/profit-participation-query`, stage 5 gap).
-5. **Whether an explanation is given without being asked** (to every affected team on a change, as this journey implies) or only on request (the mode's "on demand").
-6. **Whether the explanation is reviewed by a person**, and when. The candidate mode is AI-autonomous; nothing records a review, and an explanation of figures that feed people's pay may warrant one before the team receives it.
+1. *Decided 7 December 2026 (Financial Advisory 11):* the effect is explained before the effective date on a modelled figure that states the date; a calculated participation is needed only for a profit-rule change. What each stage 2 capability hands over is still not recorded.
+2. *Decided 7 December 2026 (Financial Advisory 3):* the explanation arrives in Team budget & P&L as "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there. Needs agreement from `pt-finance` and `mgmt-finance-investor-relations`; the Product Team context-map row is still to be changed.
+3. *Decided 7 December 2026 (Financial Advisory 11):* every affected team is told of a change in the profit rules or the pricing limit, including the Technical, Business Support and Management Teams. *Decided 9 December 2026 (open register bss-069):* it lands in Team budget & profit-share allocation in each of those teams; the rows exist.
+4. *Decided 7 December 2026 (Financial Advisory 9):* a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules. Where the dispute is recorded is not stated.
+5. **Whether an explanation of a period's results is given without being asked** or only on request (the mode's "on demand"). For a change in rules or the pricing limit, every affected team is told (Financial Advisory 11).
+6. *Decided 7 December 2026 (Financial Advisory 9):* an explanation of figures that feed pay is reviewed by a Business Support role before issue, after Accounting & financial reporting has confirmed the figures. Whether an explanation of a period's results with no pay-related figure is also reviewed before issue is not stated.
 7. **Personal data.** The explanation is per team; whether it can ever name a member (for example in a small team) is not recorded (the profit participation contract asks the same).
 8. **Is the explanation recorded, and for how long?** Retention would sit with Records management & retention (`bss-data-management-security`).
 9. **The capability, its mode and the role names** are candidates.

@@ -11,6 +11,10 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Expense advice
@@ -28,7 +32,7 @@ The graph relates the capability to two other places:
 - **Sourcing & purchasing advice** (Business Support, Procurement Advisory), the destination of the team budget, for sourcing advice. The context map carries the row "team budgets" ("Sourcing advice works within the team's budget").
 - **Purchasing & outside services** (Product Team, Finance), where the spending within the budget is done.
 
-The advice itself goes to the team over the row "pricing, expense, budget and funding advice" (Business Support and Product Team context maps; on the Product Team side it arrives in Team budget & P&L). The product results it rests on come from Product economics & profit participation, inside the same domain.
+The advice itself goes to the team over the row "pricing, expense, budget and funding advice" (Business Support and Product Team context maps; on the Product Team side it arrives in Team budget & P&L). It was decided on 7 December 2026 (steward survey, Financial Advisory 7) that the team assembles its product results, forecast and recorded spend and shares them with its advisor when it requests advice; Financial Advisory reads nothing directly.
 
 ## Roles
 
@@ -40,7 +44,7 @@ All roles are candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-autonomous**, provider **in-house**. Reason given there: "Showing an expense's effect on product economics and budget is routine and low-risk, and the team makes the decision anyway." Under this mode the advice reaches the team without a prior review and a role reviews it afterwards; that is a proposal in the graph, not a decision (Open questions, 2).
+Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI drafts the advice on an expense's effect on product economics and budget, and a Business Support role reviews it before issue; the team makes the decision (steward survey Financial Advisory 4)." Expense advice, like budget planning advice, is reviewed by a Business Support role **before** issue (Financial Advisory 4). The tool design shows this as two operations, `propose-expense-advice` (AI prepares, nothing reaches the team) and `approve-expense-advice` (a Business Support role accepts and issues, approval before the effect), decided on 9 December 2026 (open register bss-080).
 
 ## Starts when
 
@@ -54,9 +58,9 @@ The team has been shown the effect of the expense on its product economics and o
 
 - **The expense does not fit the budget.** The advice says so and the team is offered funding, phasing or cost alternatives; the work passes to Funding and phasing options (`bss:capability/funding-and-phasing-options`). Source: policy "When a plan does not fit, alternatives are set out, not a refusal"; the glossary's "Plan that does not fit" names a purchase.
 - **The team decides against the advice.** The decision stands; see the rules below.
-- **There are no product results yet** (for example a new product). Not settled; the Budget planning advice entry raises the same point (its open question 5).
+- **There are no product results or no forecast** (for example a new product). The advice still goes out, as partial advice on the budget effect alone, naming the missing inputs (Financial Advisory 5).
 - **The expense depends on a limit for outside buying.** The limits are set by the Management Team and published in the service catalog; none has a value yet (Management glossary, "Delegated limits").
-- **The review afterwards finds the advice wrong.** What follows is not recorded; see Open questions, 2.
+- **The reviewing role does not accept the prepared advice.** Nothing is given to the team; the advice is prepared again (Financial Advisory 4).
 
 ## Rules it depends on
 
@@ -85,9 +89,9 @@ Only the first was examined for this draft.
 
 ## Open questions
 
-1. **What separates this capability from Budget planning advice at stage 3.** Both review the team's draft budget against product results. The graph descriptions suggest one looks at a single planned or recurring expense and the other at the budget as a whole; no recorded source draws the line, and the journey names one stage for both.
-2. **The mode differs from its neighbour's.** Budget planning advice is proposed as AI-led and human-approved; this capability as AI-autonomous. In the same stage a team would receive one piece of advice after a role's review and the other before it. Whether that is intended, what the review afterwards covers, and what happens when it finds the advice wrong, is not recorded. No scenario is written for it.
-3. **Recorded spend.** Stage 2 of the journey assembles recorded spend (Team spend reporting, Management Team). The context maps carry that report from Payables to the team, not to Financial Advisory. Whether this advice uses recorded spend, and how it gets it (from the team, or over a row that does not exist yet), is not recorded. Needs agreement from `mgmt-finance-investor-relations`.
+1. *Decided 7 December 2026 (Financial Advisory 4):* two capabilities. Expense advice covers one spend decision; Budget planning advice covers the whole plan.
+2. *Decided 7 December 2026 (Financial Advisory 4):* both are reviewed by a Business Support role before issue. The graph's mode is now ai-led-human-approved and the tool design shows the review before issue (propose and approve operations; open register bss-080).
+3. *Decided 7 December 2026 (Financial Advisory 7):* recorded spend is used when the team shares it with its request; Financial Advisory reads no spend report directly, and no standing link from Payables is added.
 4. **What a "recurring expense" is, and what the effect "on product economics" is measured in.** Both phrases come from the graph description; neither is defined. The second depends on the cost allocation method, which is not defined (Product P&L reporting entry, open question 2).
 5. **Which budget the effect is shown against** outside this journey: the draft operating budget (here) or the team's agreed operating budget. Not recorded.
 6. **Which teams may use it.** The domain map scopes financial advice to Product Teams (journey stage 1 gap). The Management journey `mgmt:journey/employee-expense-reimbursement` also uses this capability, at its stage 1; what expense advice means for one employee's expense is not recorded, and it could bring a person's expense (personal data) into this capability.

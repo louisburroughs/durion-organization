@@ -22,6 +22,10 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
 ---
 
 # Generator fault notification: capability contract
@@ -34,7 +38,7 @@ Promises the teams that adopted a released MCP generator that, when it is found 
 | --- | --- | --- | --- | --- |
 | The suspected generator fault | Which released generator version, what is wrong in the catalog or permission mapping it produced, and what shows it | A Product Team's Contract and tool curator (journey stage 1) or a pipeline check (journey trigger). Open: no context-map row carries a report back to MCP tool generation (entry, open question 3) | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing the fix | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build or test the fix |
-| The adopting teams | Which teams the register shows as having adopted the generator | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"; journey stage 3). Open: no row between the domains, and whether generators are in the register (entry, open question 5) | no | to send |
+| The adopting teams | Which teams the register shows as having adopted the generator | Reusable frameworks & components (register contract, Outputs, "The adopting teams of an item"; journey stage 3). Every released generator version is in the register (decisions-steward-survey, AI & Agent Engineering 1). Open: no row between the domains yet (entry, open question 5) | no | to send |
 | The decision on the fault and the draft | The MCP generator maintainer's confirmation of the fault and approval of the warning, or the decline | MCP generator maintainer (`tech:role/mcp-generator-maintainer`) | no | always, before anything is sent |
 
 ## Outputs
@@ -45,15 +49,16 @@ Promises the teams that adopted a released MCP generator that, when it is found 
 | The generator fault warning | That a generator version the team adopted produces a wrong catalog or permission mapping, and what is wrong | Each adopting team's Contracts & MCP tool catalog. Open: the "MCP generators" contract does not list a warning among what it exposes (entry, open question 4) | no |
 | That a warning was issued, and to which teams | The record of the warning | MCP tool generation, same subdomain | no |
 | That nothing is sent | The fault was not confirmed, or the draft was declined | MCP tool generation, same subdomain | no |
+| The referral of a mapping that grants more than `permissions.yaml` allows | The generator version, the mapping and what it grants beyond the file | Business Support's Data Management & Security (decisions-steward-survey, AI & Agent Engineering 3). Open: no context-map row carries it yet (entry, open question 1) | no |
 
-The fix goes to teams as a released generator version through MCP tool catalog generation (journey stage 5), not as an output of this capability (entry, open question 9). The warning names teams, never a person.
+The fix goes to teams as a released generator version through MCP tool catalog generation (journey stage 5), which approves its build and release (decisions-steward-survey, AI & Agent Engineering 8), not as an output of this capability. The warning carries the risk and a workaround, and names teams, never a person.
 
 ## Preconditions
 
 1. The fault is in what a released MCP generator produced, not in a team's own `OpenAPI.yaml` or `permissions.yaml` (graph description; journey trigger; scenario "A wrong catalog that comes from a team's own files is not a generator fault").
 2. To draft: the suspected fault is stated, with the generator version and what shows it (first and second scenarios, Given).
 3. To build or test the fix: a tools-development sandbox is ready (sandbox policy, point 1; fourth scenario).
-4. To send: the register shows the teams that adopted the generator (third scenario, Given; register contract, guarantee 3). Open: whether generators are in the register (entry, open question 5).
+4. To send: the register shows the teams that adopted the generator (third scenario, Given; register contract, guarantee 3). Every released generator version is entered there (decisions-steward-survey, AI & Agent Engineering 1).
 5. To send: the MCP generator maintainer has confirmed the fault and approved the warning (first and third scenarios; graph mode reason).
 
 ## Guarantees
@@ -62,35 +67,34 @@ The fix goes to teams as a released generator version through MCP tool catalog g
 2. A fault the maintainer does not confirm, or a draft declined, is not notified, and the released generator version stands as it was ("A fault the MCP generator maintainer does not confirm is not notified").
 3. An approved warning is sent to every adopting team the register shows, and names teams, never a person ("An approved warning reaches every team the register shows as having adopted the generator"; register contract, guarantee 8).
 4. The fix is built and tested only in the Technical Team's tools-development sandboxes; the Technical Team regenerates, changes or holds no product's MCP tool catalog ("The fix is built in a sandbox and each team regenerates its own catalog"; sandbox policy, point 1; Technical domain map, scope decision "Production operations").
-5. The warning by itself requires nothing of a team (same scenario; Technical domain map, "Demonstrate, don't police").
+5. The warning by itself requires nothing of a team: adopting teams are advised, not required, to regenerate (same scenario; decisions-steward-survey, AI & Agent Engineering 2; Technical domain map, "Demonstrate, don't police").
 6. A wrong catalog that comes from a team's own files gets no warning; its correction stays with the team ("A wrong catalog that comes from a team's own files is not a generator fault").
 7. Tracking a vulnerability and responding to a security incident are not done here (Technical domain map, scope decision "Security, identity & compliance"). No scenario states it.
+8. An approved warning goes at once, with the risk and a workaround, without waiting for the corrected version, which follows through MCP tool catalog generation ("The warning goes at once with the risk and a workaround, before the corrected version"; decisions-steward-survey, AI & Agent Engineering 2).
+9. A confirmed mapping that grants more than the team's `permissions.yaml` allows is referred to Business Support's Data Management & Security, which decides whether it is a security incident; the warning is not held back for the referral ("A mapping that grants more than permissions.yaml allows is referred to Business Support"; decisions-steward-survey, AI & Agent Engineering 3).
 
-It promises nothing about how soon a warning is sent, whether it goes before or with the corrected release, how teams the register does not show are reached, what happens to the faulty version or its refresh step, or whether a wrong permission mapping is referred to Business Support (entry, open questions 1, 5, 6 and 8).
+It promises nothing about how teams the register does not show are reached, what happens to the faulty version or its refresh step, or by which row the referral reaches Business Support (entry, open questions 1, 5 and 8).
 
 ## Error behaviour
 
-`tech.not-ready.tooling-sandbox-not-ready`, `tech.not-found.recommendation-not-in-register`, `tech.undecided.what-counts-as-a-recommendation`, `tech.not-found.generator-version-not-found`, `tech.undecided.generator-release-route-not-decided`, `tech.undecided.missing-permission-entry-handling-not-defined`, `tech.undecided.catalog-refresh-step-withdrawal-not-defined` and `tech.declined.vulnerability-handling-sits-in-security-operations` exist. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.tooling-sandbox-not-ready`, `tech.not-found.recommendation-not-in-register`, `tech.not-found.generator-version-not-found`, `tech.undecided.catalog-refresh-step-withdrawal-not-defined` and `tech.declined.vulnerability-handling-sits-in-security-operations` exist. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A warning is asked for a wrong catalog that comes from a team's own files, not from a released generator | `tech.declined.generator-fault-only-for-released-generators` | No warning is drafted (precondition 1; guarantee 6) | The team corrects its own files and regenerates (Permissions catalog maintenance, MCP catalog generation) |
 | A warning is to be drafted and the fault, the generator version or what shows it is not stated | `tech.not-ready.generator-fault-not-stated` | Nothing is drafted (precondition 2) | States the version, the fault and the evidence |
 | The named generator version does not exist | `tech.not-found.generator-version-not-found` | Nothing is drafted or returned | Checks which version is meant |
-| The reported fault is how a generator handles an operation with no `permissions.yaml` entry, and that handling is not decided | `tech.undecided.missing-permission-entry-handling-not-defined` | It is not called a fault on an assumed rule; no permission is assumed | Stops and raises the open question (`tech:catalog/capability/mcp-tool-catalog-generation`, open question 1) |
+| The reported fault is that a generator left out an operation lacking documentation or a `permissions.yaml` entry and reported it | `tech.declined.left-out-operation-is-not-a-generator-fault` | No warning is drafted: leaving the operation out and reporting it is how a generator is to behave (decisions-steward-survey, AI & Agent Engineering 4) | The team adds the documentation or the entry and regenerates |
 | A fix is to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 4) | Asks the Sandbox steward for a sandbox and tries again |
-| The register does not show the generator | `tech.not-found.recommendation-not-in-register` | No recipients are given (precondition 4) | Has the recommendation entered, if the Technical Team recommends the generator |
-| It is needed whether a generator is a recommendation the register holds | `tech.undecided.what-counts-as-a-recommendation` | Nobody is warned on an assumed list | Stops and raises the open question (entry, open question 5) |
+| The register does not show the generator version | `tech.not-found.recommendation-not-in-register` | No recipients are given (precondition 4) | Has the released version entered in the register (decisions-steward-survey, AI & Agent Engineering 1) |
 | A team that runs the generator is not shown in the register, or the register shows none | `tech.undecided.generator-adopters-beyond-register` | Nobody is warned on an assumed list | Stops and raises the open question (entry, open question 5) |
 | A warning is to be sent and the maintainer has not confirmed the fault and approved it | `tech.not-ready.generator-fault-warning-not-approved` | Nothing is sent (guarantee 1) | Puts the draft to the MCP generator maintainer |
 | The maintainer does not confirm the fault | `tech.declined.generator-fault-not-confirmed` | Nothing is sent; the version stands as it was (guarantee 2) | Closes the report, or gathers more evidence and proposes again |
 | The maintainer declines the drafted warning | `tech.declined.generator-fault-warning-not-accepted` | Nothing is sent (guarantee 2) | Changes the draft and proposes it again |
 | A drafted or issued warning is asked about, approved or declined and none exists | `tech.not-found.generator-fault-warning-not-found` | Nothing is changed or returned | Checks what is meant, or has the warning drafted |
-| A warning is to be sent and it is needed whether it waits for the corrected release or may go before a fix exists | `tech.undecided.generator-warning-and-release-order` | Nothing is sent on an assumed order | Stops and raises the open question (entry, open question 6) |
-| It is needed who releases the corrected version, MCP tool generation or Component maintenance and release | `tech.undecided.generator-release-route-not-decided` | Nothing is released on an assumed route | Stops and raises the open question (entry, open question 5) |
 | A fault report is to come from a Product Team or a pipeline check and no context-map row carries it | `tech.undecided.generator-fault-report-route` | Nothing is taken in on an assumed link | Stops and raises the open question (entry, open question 3) |
 | The warning is to go to a Product Team, or the adopting teams to come from the register, and no row or cross-domain contract carries it | `tech.undecided.generator-fault-warning-route` | Nothing crosses on an assumed link; the approved warning stays recorded here | Stops and raises the open question (entry, open questions 4 and 5) |
-| The fault is a wrong permission mapping and it is needed whether, and by which row, it goes to Business Support | `tech.undecided.generator-fault-security-referral` | Nothing is passed on an assumed link; the warning is not held back on an assumption either | Stops and raises the open question (entry, open question 1) |
+| A confirmed mapping grants more than `permissions.yaml` allows and no context-map row yet carries the referral to Business Support's Data Management & Security | `tech.undecided.generator-fault-security-referral` | Nothing is passed on an assumed link; the warning is not held back (guarantees 8 and 9) | Stops and raises the open question of the row (entry, open question 1) |
 | The faulty version, or a refresh step that runs it, is to be withdrawn, kept or superseded | `tech.undecided.catalog-refresh-step-withdrawal-not-defined` | Nothing is withdrawn on an assumed rule | Stops and raises the open question (entry, open question 8) |
 | The capability is asked to track a vulnerability or respond to a security incident | `tech.declined.vulnerability-handling-sits-in-security-operations` | None of it is done here (guarantee 7) | Security operations & incident response, in Business Support |
 | The capability is asked to regenerate, change or hold a product's catalog, set a permission, decide a product agent's tools, run a generator or a refresh step for a team, or require a team to regenerate | `tech.declined.outside-generator-fault-notification` | None of it is done here (guarantees 4 and 5) | The team regenerates and exposes its own catalog (MCP catalog generation, Agent tool exposure); a requirement comes only from an approved standard |
@@ -126,12 +130,12 @@ Not reported: an edge to the Product Team's MCP catalog generation and Agent too
 
 ## Open questions
 
-1. Whether and when a wrong permission mapping is referred to Business Support (entry, open question 1).
-2. Whether every adopting team must regenerate (entry, open question 2).
+1. The row by which a mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security; the referral itself is decided (entry, open question 1).
+2. Decided: adopting teams are advised, not required, to regenerate (decisions-steward-survey, AI & Agent Engineering 2).
 3. How a fault report arrives (entry, open question 3); the first input's source is open.
 4. The warning's route (entry, open question 4); the second output's route is open.
-5. Whether generators are in the register, and adopters it does not show (entry, open question 5).
-6. Whether the warning goes before or with the corrected release (entry, open question 6).
+5. Generators are in the register (decisions-steward-survey, AI & Agent Engineering 1); the row from Reusable frameworks & components and adopters the register does not show are open (entry, open question 5).
+6. Decided: the warning goes at once and the corrected version follows (decisions-steward-survey, AI & Agent Engineering 2).
 7. Who approves besides the MCP generator maintainer (entry, open question 7).
 8. What happens to the faulty version and the refresh step that runs it (entry, open question 8).
 9. No period for sending a warning is recorded. No law is stated: whether any law or customer contract requires notice of a fault in tooling that exposed a tool beyond its permissions (US: federal and the states involved, not listed; Canada differs federally and by province) has no source in the RAG.

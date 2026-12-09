@@ -13,6 +13,9 @@ sources:
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/capability/records-production
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-078)
 ---
 
 # Data catalog maintenance
@@ -59,6 +62,8 @@ Settled by a recorded source:
 - **Entries are written without waiting for a person and reviewed afterwards**, by the Data steward sampling them (graph mode reason, candidate).
 - **The catalog collects, hands over and grants nothing.** Records are found, collected and handed over only in Records production, with the Records manager's approval of each hand-over; a restricted repository is reached only with access granted in Identity & access management ([Records production](records-production.md); [policy](../policies/access-follows-access-policy.md)). *Proposed* wording: the graph description gives the catalog no other part.
 - **The retention schedule and legal holds still reach the data the catalog describes**, carried out by whoever holds it ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). The catalog places, lifts and disposes of nothing.
+- **Each fact has one owning record; the other only refers to it** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 17). The data catalog owns business data assets; the Technical Team's registry owns models and lists data assets by reference. Where two records disagree, the owner's side changes. **The Data steward's approval is read narrowly** (decided 9 December 2026, open register bss-078): the Data steward role approves a catalog change that settles a disagreement between two records, or changes an asset's owner, classification or meaning. Routine additions and refreshes stay AI-autonomous, with a role sampling afterwards; the mode stays AI-autonomous (secondary deterministic). Licence and decision records need agreement from `bss-legal`, `tech-architecture-standards` and `tech-knowledge-engineering`.
+- **Neither the catalog nor the Shared semantic model registry changes the other automatically** (Technical steward survey, Knowledge Engineering 5, decided 7 December 2026): a comparison lists the differences, the retirement of a data asset in the catalog triggers the comparison, and the model's governing team is told. The registry's side of the comparison is `tech-knowledge-engineering`'s.
 
 Not settled; each is an open question:
 
@@ -92,6 +97,7 @@ Not settled; each is an open question:
 3. **What starts an entry** and how entries are kept current.
 4. **Sampling.** How many entries the Data steward samples, how often, and what follows an entry found wrong after it has been relied on (for example in a records production).
 5. **"Business data asset"** is not defined, nor how it relates to "company record" (glossary, undefined) and "retained records".
-6. **The exchange with the Shared semantic model registry** (Technical Team) is a two-way context-map row; what passes each way is not recorded. No cross-domain contract was written: this journey does not use the row.
+6. **The exchange with the Shared semantic model registry** (Technical Team) is a two-way context-map row. Decided which side owns what (Data Management & Security 17): the catalog owns business data assets, the registry owns models and lists data assets by reference. What passes each way is still not recorded, and no cross-domain contract was written: this journey does not use the row.
 7. **How the data inventory reaches Privacy & data protection** beyond the Privacy officer's marking: what the inventory holds and when it passes (context-map row, inside the domain).
 8. **Whether an entry may name a person** (for example the person who holds a record). Assumed not; to be reviewed against the privacy requirements, none of which is written.
+9. **Closed** (open register bss-078, decided 9 December 2026): "the Data steward approves catalog changes" covers only a change that settles a disagreement between two records, or changes an asset's owner, classification or meaning. Routine additions and refreshes stay AI-autonomous with a role sampling afterwards; the mode does not change.

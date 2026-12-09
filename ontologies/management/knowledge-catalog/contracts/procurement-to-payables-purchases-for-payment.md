@@ -24,6 +24,7 @@ sources:
   - mgmt:catalog/contract/corporate-purchasing
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
 ---
 
 # Purchases for payment: cross-domain contract
@@ -58,6 +59,8 @@ An order that is not approved, or was declined, is never exposed as a purchase (
 | --- | --- | --- | --- |
 | Nothing is recorded as needed from Payables on this link | Open (open question 3) | no | Open |
 
+The requester confirms receipt of what was bought before Payables pays, and invoice matching stays in Payables (Shared Operations 9). The confirmation comes from the requesting subdomain, not over this link (supplier payment contract, precondition 6).
+
 ## Permitted interactions
 
 Kind of interface: an agreed message between two domains of one team.
@@ -81,7 +84,7 @@ Kind of interface: an agreed message between two domains of one team.
 | --- | --- | --- |
 | An invoice arrives for a purchase Procurement has not passed on | `mgmt.not-found.purchase-not-passed-for-payment` | Payables asks Procurement whether the purchase was placed; nothing is matched meanwhile |
 | A purchase is asked for and its order is not approved | `mgmt.not-ready.purchase-order-not-approved` | Payables waits; nothing is to be paid |
-| It is asked who confirms that the goods or services were received before payment | `mgmt.undecided.receipt-confirmation-before-payment` | Stop and raise the open question (gap in *Paying a supplier invoice*, stage 3) |
+| It is asked who confirms that the goods or services were received before payment: settled, the requester (Shared Operations 9) | `mgmt.undecided.receipt-confirmation-before-payment` is no longer raised here | Payables pays only after the requester has confirmed receipt (supplier payment contract, guarantee 8) |
 
 ## Links
 
@@ -93,6 +96,6 @@ Kind of interface: an agreed message between two domains of one team.
 ## Open questions
 
 1. The context map's section 2 names no integration pattern between Shared Operations and Finance & Investor Relations, so whether Payables translates the purchase into its own terms through an anti-corruption layer is not recorded. Needs agreement from `mgmt-finance-investor-relations`.
-2. What the purchase for payment carries beyond the order (the price agreed, the budget it is charged to, whether what was ordered has been received). *Paying a supplier invoice* records as a gap who confirms receipt before payment.
+2. What the purchase for payment carries beyond the order (the price agreed, the budget it is charged to, whether what was ordered has been received). Who confirms receipt before payment is settled: the requester (Shared Operations 9); whether the confirmation travels with the purchase is still open.
 3. Whether Procurement needs anything back from Payables (for example that the supplier was paid, for vendor management). Nothing records it.
 4. "Supplier" and "vendor" are used for the same parties and neither is in a glossary.

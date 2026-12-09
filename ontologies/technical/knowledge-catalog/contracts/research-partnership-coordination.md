@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/business-support/domain-models/domain-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 11)
 ---
 
 # Research partnership coordination: capability contract
@@ -32,7 +33,6 @@ Promises the Technical Team, and a university or member of the research communit
 | Results of joint experiments | What the joint experiments showed | Practical experimentation, same subdomain (`tech:journey/research-partnership`, stage 4) | no | when shared results are recorded |
 | The research agreement | That an agreement with the partner exists, and what it lets each side share. Open: ownership of results, intellectual property, data sharing and signature authority are not defined (entry, open question 3) | Open: Contract support (Business Support Team); no context-map row carries it | no | Open |
 | Alignment with strategic partnerships | Open: whether a research partnership needs the Management Team's agreement (entry, open question 2) | Open: Strategy (Management Team); no context-map row carries it | no | Open |
-| How graduates from a partner have fared | Open: nothing recorded lets this cross to the capability (entry, open question 1) | Open: Onboarding & capability assessment (Talent Development); no context-map row carries it | Open | Open |
 
 ## Outputs
 
@@ -42,7 +42,6 @@ Promises the Technical Team, and a university or member of the research communit
 | What is shared with the partner | Questions, experiment material and follow-ups a person has sent. Open: what may be shared (entry, open question 3) | External party: universities & research community (context-map row "research partnerships", two-way) | no |
 | The recorded shared results | What the joint research showed, as recorded | Technology research & experiments; promising results to Generalization & validation (context-map link "promising results", same domain) | no |
 | That the partnership is closed or renewed | Open (entry, open question 6) | Open | no |
-| Feedback to the partner about graduates | Open: whether anything is told, and what may be shared without personal data (entry, open question 1) | Open | Open |
 
 ## Preconditions
 
@@ -58,8 +57,9 @@ Promises the Technical Team, and a university or member of the research communit
 3. Nothing of the joint work runs in production ("Joint work with a research partner runs nothing in production").
 4. Nothing reaches a research partner except through a person holding the Technology researcher role; material prepared with the help of an AI agent is not sent by the agent ("Prepared material reaches a research partner only through a person"). Rests on the graph's candidate mode.
 5. When the joint research is completed, the shared results are recorded and promising results are available for generalization and validation ("Shared results are recorded when the joint research is completed").
+6. A university that graduates are hired from is not treated as a research partner on that ground: nothing about graduates is taken in or told here, and a request to do so is declined unless a recorded research partnership with that university exists, which then covers only the partnership's own work ("A university graduates are hired from is not a research partner on that ground"; steward survey decision, Experimentation & Innovation 11).
 
-Not promised, because nothing recorded supports it: any feedback about graduates (entry, open question 1); that a partner's people have access to a sandbox (entry, open question 4); publication of results (entry, open question 5); how long a partnership runs or how it is closed or renewed (entry, open question 6).
+Not promised, because nothing recorded supports it: that a partner's people have access to a sandbox (entry, open question 4); publication of results (entry, open question 5); how long a partnership runs or how it is closed or renewed (entry, open question 6).
 
 ## Error behaviour
 
@@ -76,7 +76,7 @@ Every code but the last is new and is reported in the run notes for `errors.md`.
 | Shared results are to be published, or shown beyond the partner and the Technical Team | `tech.undecided.shared-results-publication-not-defined` | Nothing is published | Stops and raises the open question (entry, open question 5) |
 | A partner withdraws before the joint research is completed | `tech.withdrawn.research-partner-withdrew` | Open; guarantees 2 and 3 still hold | Open (entry, open question 6) |
 | A partnership is asked about, or something is to be recorded against one, and no such partnership is recorded | `tech.not-found.research-partnership-not-found` | Nothing changes | Records the partnership first, or asks about another |
-| A university or research partner is to be told, or asks, how graduates have fared | `tech.undecided.graduate-source-exchange-not-defined` (existing code, raised so far by Graduate intake) | Nothing about a person is taken in or told | Stops and raises the open question (entry, open question 1) |
+| A university that graduates are hired from is to be told, or asks, how graduates have fared | `tech.declined.not-a-research-partner` | Nothing about a person is taken in or told (guarantee 6) | Goes to Talent Development, where a university graduates are hired from is handled (Experimentation & Innovation 11) |
 
 ## Rules enforced
 
@@ -90,7 +90,7 @@ No policy or invariant with a catalog id is enforced by this contract alone, so 
 
 Edges to other capabilities of `tech:journey/graduate-intake` only. Report only; proposed.
 
-No edge is reported. The journey puts this capability in stage 4, after Graduate intake and New-hire onboarding in stage 3, but the stage itself records that no capability covers the feedback and that whether to give it is undecided; no precondition here holds because of another capability of the journey, and an order resting on an undecided stage is not reported as `precedes`.
+No edge is reported. The capability leaves stage 4 of the journey unless a recorded research partnership exists (Experimentation & Innovation 11); the graph change is proposed in the survey knock-on notes.
 
 ## Links
 
@@ -102,11 +102,11 @@ No edge is reported. The journey puts this capability in stage 4, after Graduate
 
 ## Open questions
 
-1. Feedback about graduates (entry, open question 1): the seventh input and the fifth output are open; nothing is taken in or told until it is decided, and it is not decided that the feedback belongs to this capability at all.
+1. Settled (Experimentation & Innovation 11; guarantee 6): feedback about graduates is not this capability's; the input and output for it were removed.
 2. Strategic alignment (entry, open question 2): the sixth input is open; a partnership cannot be taken up with certainty until it is decided.
 3. The research agreement (entry, open question 3): precondition 3 and the fifth input are open. No context-map row links the Technical Team and Contract support, so no cross-domain contract carries the request for an agreement or the agreement back.
 4. The external-party row "research partnerships" is two-way; what the Technical Team exposes to a partner and requires of one is open in every line, so no cross-domain contract was written for it.
 5. Publication, closing, renewal and withdrawal (entry, open questions 5 and 6): the fourth output is open.
 6. Guarantee 4 rests on the graph's candidate mode and mode reason, and preconditions 1 and 4 and guarantees 1 and 5 on a candidate journey, not on a recorded decision.
-7. `tech.undecided.graduate-source-exchange-not-defined` is worded for Graduate intake in the error vocabulary; it is reused because the undecided point is the same. Whether this contract should be added to its "Raised by" is for the vocabulary's steward.
+7. This contract no longer raises `tech.undecided.graduate-source-exchange-not-defined`; the request is declined with `tech.declined.not-a-research-partner` (Experimentation & Innovation 11).
 8. No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada (entry, Personal data).

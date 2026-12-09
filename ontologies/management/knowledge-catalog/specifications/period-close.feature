@@ -9,10 +9,10 @@
 #          ontologies/management/knowledge-catalog/glossary.md (Closed period, Actuals),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated
-# Not covered, because undecided: what a period is and by when it is closed; what must be complete before
-# a close is proposed; how a team's accounts are closed when its product ends and how profit participation
-# is settled for a product that ends mid-period; reopening a closed period. See Open questions in
-# capabilities/period-close.md.
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7, 9)
+# Not covered, because undecided: what a period is and by when it is closed; what else must be complete
+# before a close is proposed; how a team's accounts are closed for good when its product ends; reopening a
+# closed period. See Open questions in capabilities/period-close.md.
 Feature: Period close
 
   Scenario: A period is closed once a role holder has approved the close
@@ -45,3 +45,16 @@ Feature: Period close
     When the period is closed
     Then no spending of the team has been approved or refused by the close
     And the team's budget is unchanged
+
+  Scenario: A period locks only with every fraud alert cleared or carried forward
+    Given a close of a period has been proposed
+    And a fraud alert for the period is neither cleared nor carried forward with a reason
+    When the close is to be approved
+    Then the period stays open
+    And it locks only once the alert is cleared or carried forward with a reason
+
+  Scenario: Profit participation of an ended product is settled to its end date
+    Given a product has ended under a retirement, sale or spin-off decision
+    When its team's last period is closed
+    Then its profit participation is settled to the product's end date
+    And late or unattributed money for it waits in a suspense account

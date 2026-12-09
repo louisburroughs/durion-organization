@@ -147,7 +147,7 @@ operations:
       Use it once the member and the team have themselves negotiated the member's commitments.
     when_not_to_use: >-
       Never use it for commitments set from outside the negotiation, or drafted and not negotiated.
-      It does not make the negotiated commitments the member's agreed TMLU: who agrees it, and how, is not decided, so stop and raise the open question.
+      It does not make the negotiated commitments the member's agreed TMLU: the team agrees it by consensus with the member as a decider, and it is recorded only after (steward survey, Management 8). If the member disagrees, the consensus-failure route applies.
       It never changes the team's bonus structure.
     inputs:
       - fact: "The commitments the member proposes and the expectations of the team"
@@ -171,14 +171,14 @@ operations:
         to: "pt:subdomain/project-management"
         personal_data: true
     preconditions: [2, 3, 4]
-    guarantees: [1, 4, 5, 6, 7]
+    guarantees: [1, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.tmlu-negotiation-not-opened"
       - "pt.not-permitted.commitments-not-negotiated-with-team"
       - "pt.not-permitted.tmlu-content-stays-in-team"
       - "pt.not-ready.bonus-structure-not-agreed"
-      - "pt.undecided.tmlu-negotiation-without-agreement"
-      - "pt.undecided.tmlu-acceptance-procedure"
+      - "pt.declined.consensus-not-reached"
+      - "pt.not-ready.no-consensus-decision-to-record"
       - "pt.undecided.tmlu-procedures-undefined"
     permission: "pt:permission/tmlu-negotiation/record-negotiated-commitments"
     callers:
@@ -187,10 +187,10 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 (how a negotiated TMLU becomes the member's TMLU), 3 (the TMLU procedures), 4 (no agreement) and 10 (what is done with the bonus structure)."
+    open_note: "Contract open questions 3 (the TMLU procedures) and 10 (what is done with the bonus structure). Settled by the steward survey, Management 8 (7 December 2026): a negotiated TMLU is agreed by team consensus with the member as a decider and recorded only after; a member's disagreement follows the consensus-failure route."
 
 open_questions:
   - "No event is written: the row 'TMLU negotiation & reviews' is in both context maps, but no cross-domain contract for it exists yet, and it is the Business Support Team's to write (it owns the service exposed)."
   - "The team's bonus structure is a consumed fact under pt:catalog/contract/profit-participation-allocation-to-responsibilities-tmlus-bonus-structure; the emitting side is Profit participation allocation."
-  - "Contract open question 1: no operation records the team's agreement to a TMLU; that is Consensus decision-making and TMLU record keeping in pt:journey/tmlu-agreement, and neither is a stage of the rebuild journeys."
+  - "No operation here records the team's agreement to a TMLU: that is Consensus decision-making (team consensus with the member as a decider, steward survey Management 8) and then TMLU record keeping, in pt:journey/tmlu-agreement; neither is yet a stage of the rebuild journeys (listed for the graph)."
   - "The graph's secondary mode (ai-assisted: AI may draft wording) is not designed here: every operation has ai_agent none until it is decided what an agent may see of a member's commitments (capability entry, open question 8)."

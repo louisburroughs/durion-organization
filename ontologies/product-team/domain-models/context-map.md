@@ -21,7 +21,7 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 41 links between 27 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 87 links between 27 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -53,6 +53,7 @@ Click the diagram to open it full size.
 | Consensus decisions & escalation | Product roadmap & improvement | team decisions | The roadmap is a collective decision |
 | Pricing & subscriptions | Team budget & P&L | revenue expectations | Prices drive revenue expectations |
 | Team budget & P&L | Purchasing & outside services | spend within budget | Purchases stay within the team budget |
+| Purchasing & outside services | Project management | the team's own vendor risk result | An input to the team's one risk report (decided 9 December 2026, leftover L3) |
 | Profit participation allocation | Marketing | marketing fund | The profit share can fund marketing |
 | Profit participation allocation | Product roadmap & improvement | R&D fund | The profit share can fund R&D |
 | Profit participation allocation | Responsibilities & TMLUs | bonus structure | The team sets its bonus structure within corporate rules |
@@ -68,6 +69,51 @@ Click the diagram to open it full size.
 | Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup | DevOps does the data migration and the environment |
 | Sales & customer contracts | SRE | Service levels promised to each customer | SRE monitors against the promised levels kept in the contract register |
 | Sales & customer contracts | Pricing & subscriptions | Service levels promised to each customer | Pricing & subscriptions reads the promised levels from the contract register |
+| Product succession & continuity | Customer success & accounts | One off-boarding case per customer on a retirement | Steward survey decision Customer Experience 9 |
+| Customer success & accounts | DevOps | Per-customer environment closure call | Steward survey decision Customer Experience 9 |
+| DevOps | Team budget & P&L | Capacity cost | Steward survey decision Finance 6 |
+| Product roadmap & improvement | Team budget & P&L | Agreed roadmap | Steward survey decision Finance 6 |
+| Membership & hiring | Team budget & P&L | People the work needs | Steward survey decision Finance 6 |
+| Profit participation allocation | Consensus decisions & escalation | The agreed split, for the team decision record | Steward survey decision Finance 4 |
+| Product engineering | Purchasing & outside services | Model change notice | Steward survey decision Finance 18 |
+| Pricing & subscriptions | Customer success & accounts | A failed activation after signature | Steward survey decision Go-to-Market 3 |
+| SRE | Pricing & subscriptions | Confirmation that a plan's service levels can be delivered | Steward survey decision Go-to-Market 6 |
+| Marketing | Customer support | Launch readiness request; the area's explicit confirmation back | Steward survey decision Go-to-Market 10 |
+| Marketing | Customer onboarding & education | Launch readiness request; the area's explicit confirmation back | Steward survey decision Go-to-Market 10 |
+| Consensus decisions & escalation | Marketing | The team's recorded consensus on a launch or a product brand (team decision record) | Steward survey decision Go-to-Market 10, 12 |
+| Team budget & P&L | Marketing | The agreed operating budget available for campaigns before a profit share | Steward survey decision Go-to-Market 13 |
+| Customer success & accounts | Pricing & subscriptions | Moving an existing customer at renewal after a price, plan or channel change | Steward survey decision Go-to-Market 14 |
+| Sales & customer contracts | Customer success & accounts | Notice of a channel change for existing customers | Steward survey decision Go-to-Market 14 |
+| SRE | Purchasing & outside services | Vendor services the product depends on; vendor failure notice | Steward survey decision Product Development 11 |
+| SRE | Product succession & continuity | Vendor services the product depends on; vendor failure notice | Steward survey decision Product Development 11 |
+| DevOps | Catalog stewardship & change control | Ontology check results from the pipeline | Steward survey decision Product Development 8 |
+| Product design & UX | Project management | Checked design-system change, as work to plan | Steward survey decision Product Development 13 |
+| Product design & UX | Customer success & accounts | Alignment of a design-system change with the agreed customer experience | Steward survey decision Product Development 13 |
+| Consensus decisions & escalation | SRE | A declared emergency's binding decisions, to the Incident coordinator | Steward survey decision Product Development 1 |
+| Knowledge acquisition & practitioner research | Product design & UX | Research privacy safeguards for usability session material | Steward survey decision Product Development 15 |
+| Product engineering | Purchasing & outside services | Hosting or provider chosen, to buy | Steward survey decision Product Development 16 |
+| Product engineering | Product roadmap & improvement | Assessment of an imposed change | Steward survey decision Product Evolution 3 |
+| Product succession & continuity | DevOps | Order to switch off a retired product | Steward survey decision Product Evolution 13 |
+| Customer feedback & discovery | New product & ontology proposals | Evidence of customer needs | Steward survey decision Product Evolution 9 |
+| Marketing | New product & ontology proposals | Market study, where one exists | Steward survey decision Product Evolution 9 |
+| Catalog stewardship & change control | Product succession & continuity | Complete version history with holds | Steward survey decision Product Evolution 14, 15 |
+| SRE | Product succession & continuity | Approved runbooks, on-call | Steward survey decision Product Evolution 14 |
+| Team budget & P&L | Product roadmap & improvement | The team's P&L | Steward survey decision Product Evolution 19 |
+| Customer success & accounts | Product roadmap & improvement | Account health, aggregated, without personal data | Steward survey decision Product Evolution 19 |
+| Consensus decisions & escalation | Catalog stewardship & change control | The team's decision rights, and its consensus on the first model | Steward survey decision Product Ontology 1 |
+| Consensus decisions & escalation | Domain modeling & context mapping | The team's consensus on the context map | Steward survey decision Product Ontology 1 |
+| Consensus decisions & escalation | Contracts & MCP tool catalog | The team's consensus on an agent tool exposure | Steward survey decision Product Ontology 1 |
+| Catalog stewardship & change control | DevOps | The pre-release report | Steward survey decision Product Ontology 11 |
+| Customer support | Catalog stewardship & change control | Recurring questions the approved catalog does not answer | Steward survey decision Product Ontology 11 |
+| Catalog stewardship & change control | Product roadmap & improvement | A rule needing remodeling, as a scope change | Steward survey decision Product Ontology 13 |
+| DevOps | Catalog stewardship & change control | A rollback, with whether its meaning is withdrawn | Steward survey decision Product Ontology 14 |
+| Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways | Steward survey decision Product Ontology 3 |
+| Product succession & continuity | Project management | The residual key-person dependency, an aggregate with no personal data, an input to the team's risk report | Open register decision pt-030 |
+| Team budget & P&L | Project management | Financial risk report, an input to the team's risk report | Open register decision pt-031 |
+| SRE | Project management | Periodic AI-agent risk (from production AI agent oversight), an input to the team's risk report | Open register decision pt-029 |
+| Sales & customer contracts | Customer support | Service levels promised to each customer, read from the contract register | Steward survey decision Customer Experience 6; open register item pt-092 |
+| Profit participation allocation | Local innovation | Trial funding: the R&D share committed to a trial once a profit share exists | Open register decision pt-093 |
+| Team budget & P&L | Local innovation | Trial funding: the operating budget committed to a trial until a profit share exists | Open register decision pt-093 |
 
 ## 2. Domain coupling
 
@@ -109,15 +155,15 @@ Click the diagram to open it full size.
 
 Every external interface goes through an anti-corruption layer: a customer's terms, a channel's formats or a provider's API are translated at the edge, and never become the product's model.
 
-<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Product Team external parties: nine external parties and the subdomains they deal with" width="100%"></a>
+<a href="diagrams/context-map-external.svg"><img src="diagrams/context-map-external.svg" alt="Product Team external parties: ten external parties and the subdomains they deal with" width="100%"></a>
 
 Click the diagram to open it full size.
 
 | External party | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
 | Customers | Sales & customer contracts | orders, contracts | Two-way |
-| Customers | Customer support | support requests | Two-way |
-| Customers | Customer success & accounts | renewals, reviews | Two-way |
+| Customers | Customer support | support requests; feedback outcomes, told to the customer | Two-way |
+| Customers | Customer success & accounts | renewals, reviews; feedback outcomes, told to the customer | Two-way |
 | Prospects | Marketing | interest, leads | Two-way |
 | Domain practitioners | Knowledge acquisition & practitioner research | interviews, observation | Two-way |
 | Industry reference sources standards · manuals · regulations | Knowledge acquisition & practitioner research | reference material | Into the Product Team |
@@ -126,6 +172,9 @@ Click the diagram to open it full size.
 | Candidates | Membership & hiring | applications, interviews | Two-way |
 | Billing service provider | Pricing & subscriptions | subscriptions, invoices | Two-way |
 | Cloud & technology providers | DevOps | hosting, services | Two-way |
+| Customers | Customer onboarding & education | help content, from one source to the help centre and in-product help | Out to the external party |
+| Customers | Customer onboarding & education | contact with a new customer's people, arranged for an integration | Two-way |
+| Customers' systems | Product engineering | integration with a new customer's systems | Two-way |
 
 ## 4. Other Durion teams
 
@@ -146,23 +195,49 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Pricing & subscriptions | billing data | Out to the Management Team |
 | New product & ontology proposals | proposals ⇄ venture, succession & failure decisions | Two-way |
 | Consensus decisions & escalation | limits, contract signature, escalations | Two-way |
-| Profit participation allocation | bonus allocations | Out to the Management Team |
+| Profit participation allocation | bonus allocations ⇄ failing bonus items, with reasons | Two-way |
 | Membership & hiring | hiring procedures & conditions ⇄ hires | Two-way |
 | Purchasing & outside services | purchases for payment | Out to the Management Team |
 | Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
-| SRE | Report of actions taken after customer data is lost or corrupted without a security breach | Out to the Management Team |
+| SRE | First and final reports of actions taken after customer data is lost or corrupted without a security breach | Out to the Management Team |
 | Product succession & continuity | Cover for a product whose team cannot run it | Into the Product Team |
 | Customer support | Approved outside messages in a declared emergency, which the team delivers to its own customers | Into the Product Team |
 | Project management | Mandatory cross-team changes and their dates from the Management Team; progress back | Two-way |
-| Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team |
+| Purchasing & outside services | Contracts with vendors every product depends on, and the published list of shared vendors; the team orders under a shared vendor's contract through Procurement and holds no separate contract with that vendor for what it covers (no approval gate added) | Into the Product Team |
 | Product engineering | Trade-compliance programme and screening from the Management Team; the product's classification back | Two-way |
 | Customer support | Status of service stopped or resumed for non-payment, for the team to see | Into the Product Team |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Product Team |
-| Team budget & P&L | Expense and company-card spend reported against the team's budget | Into the Product Team |
+| Team budget & P&L | Expense, company-card and supplier spend reported against the team's budget | Into the Product Team |
 | Customer success & accounts | Service credits and refunds the team has decided, to be issued through central billing | Out to the Management Team |
 | Membership & hiring | A team member's resignation, passed on for the employment side | Out to the Management Team |
 | Product engineering | Requests for an exception to an approved standard; the decision back | Two-way |
 | SRE | The risk from the team's own AI agents; risk insight back | Two-way |
+| Consensus decisions & escalation | The outcome of an escalation, as direction, and notice that the matter has stalled | Into the Product Team |
+| Profit participation allocation | Corporate bonus rules | Into the Product Team |
+| Team budget & P&L | The team's agreed budget, registered | Out to the Management Team |
+| Team budget & P&L | Actuals from the books, including issued credits and refunds as costs | Into the Product Team |
+| Team budget & P&L | Funding requests; the decision back | Two-way |
+| Team budget & P&L | Budget items above the team limit, for decision | Out to the Management Team |
+| Purchasing & outside services | Above-limit purchases for decision and signature; the signature result back | Two-way |
+| Sales & customer contracts | Above-limit customer contracts for signature; the signed contract or reasons back | Two-way |
+| Sales & customer contracts | Trade-screening referrals; the result back | Two-way |
+| Sales & customer contracts | Requests for chargeback evidence; the evidence back | Two-way |
+| Pricing & subscriptions | Agreed prices and plans for configuration in central billing, without re-checking the price | Out to the Management Team |
+| Pricing & subscriptions | Requests for a price outside the team pricing limit; the answer back | Two-way |
+| Customer success & accounts | End of a subscription stopped past the set period, for off-boarding | Into the Product Team |
+| Customer success & accounts | Customer disputes that have become claims; requests for a service-credit decision in a settlement, and the decision back | Two-way |
+| Customer support | A customer's dispute of a stop for non-payment | Out to the Management Team |
+| Product succession & continuity | Final invoices of ended vendors, and the cards that pay them | Out to the Management Team |
+| Purchasing & outside services | Requests to screen a vendor at selection | Out to the Management Team |
+| Project management | The team's one approved risk report per cycle ("no risk" when none), with the team's own vendor risk and the periodic financial risk inside; risk insight back (decided 9 December 2026, leftover L3; the Management map's row is unchanged) | Two-way |
+| Membership & hiring | Places offered to people affected by a collective measure | Out to the Management Team |
+| Membership & hiring | Exit feedback in aggregate | Into the Product Team |
+| Membership & hiring | An agreed move between teams, the member's agreement, or its withdrawal | Out to the Management Team |
+| Membership & hiring | Requests for an unpublished role | Out to the Management Team |
+| Membership & hiring | Members' objections to a rebuild, with reasons; answers on record | Two-way |
+| Membership & hiring | Notice of any departure (in a termination, when the member is told) | Into the Product Team |
+| Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into the Product Team |
+| Responsibilities & TMLUs | The fact of a long absence, and notice of return or non-return (never the reason) | Into the Product Team |
 
 ### Business Support Team
 
@@ -172,29 +247,61 @@ The team is Business Support's customer. Everything here is a service the team r
 | --- | --- | --- |
 | Purchasing & outside services | service catalog, service levels | Two-way |
 | Team budget & P&L | usage reports | Into the Product Team |
-| Profit participation allocation | team P&L explained, profit participation | Into the Product Team |
 | Team budget & P&L | pricing, expense, budget and funding advice | Two-way |
 | Sales & customer contracts | contract drafts for deals | Two-way |
 | Product roadmap & improvement | compliant-path design | Two-way |
-| Membership & hiring | people-practice training | Into the Product Team |
+| Membership & hiring | people-practice training ⇄ feedback on the materials, a new or rebuilding team's request for hiring readiness | Two-way |
 | Membership & hiring | screened candidates | Two-way |
 | Responsibilities & TMLUs | coaching | Two-way |
 | Consensus decisions & escalation | conflict coaching | Two-way |
-| Responsibilities & TMLUs | TMLU negotiation & reviews | Two-way |
+| Responsibilities & TMLUs | TMLU negotiation & reviews; fact-only notice that the first TMLU is recorded | Two-way |
 | Purchasing & outside services | sourcing and vendor advice | Into the Product Team |
 | Product engineering | security policies | Into the Product Team |
 | DevOps | access requests | Two-way |
 | Knowledge acquisition & practitioner research | privacy requirements | Into the Product Team |
-| Marketing | marketing methods, training | Into the Product Team |
+| Marketing | marketing methods, templates, training | Into the Product Team |
 | Business analytics | analytics methods, training | Into the Product Team |
 | SRE | incident handling | Two-way |
 | Customer success & accounts | The customer off-boarding process the team carries out | Into the Product Team |
-| Customer success & accounts | Data rules for customer off-boarding (what is returned, kept or deleted) | Into the Product Team |
-| Project management | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Customer success & accounts | Data rules for customer off-boarding (what is returned, kept or deleted), and the privacy policy that governs it | Into the Product Team |
+| Project management | Kaizen and gemba walks for sharing process improvements between teams, and requests for a walk | Two-way |
 | SRE | Help when customer data is lost or corrupted without a security breach | Into the Product Team |
 | SRE | Help with a non-breach data loss when personal data is involved | Into the Product Team |
-| Customer success & accounts | Advice on what a contract obliges when a service credit or refund is considered | Into the Product Team |
+| Customer success & accounts | Advice on what a contract obliges when a service credit or refund is considered, and on customer renewals | Into the Product Team |
 | Customer success & accounts | Advice on the financial effect of a service credit or refund | Into the Product Team |
+| Team budget & P&L | team P&L explained (Profit participation allocation and Pricing & subscriptions read it there) | Into the Product Team |
+| Consensus decisions & escalation | Requests for consensus facilitation on any matter, and for a check of remaining steps; facilitation, and notice that help has ended, back | Two-way |
+| SRE | Agreed security events, forwarded through the team's observability | Out to the Business Support Team |
+| SRE | Agent activity, for security monitoring | Out to the Business Support Team |
+| SRE | Exception for data other than synthetic or masked data in a sandbox | Into the Product Team |
+| Customer support | Customer security reports out of hours | Out to the Business Support Team |
+| Product engineering | Dependency-watch findings and shipped-component inventory | Out to the Business Support Team |
+| Product engineering | Single vulnerability notice | Into the Product Team |
+| Product engineering | Requests for an exception to a security policy; the decision back | Two-way |
+| Product engineering | Confirmation that a hardening closes the cause, while the incident is open | Into the Product Team |
+| Customer success & accounts | Breach decision for customers | Into the Product Team |
+| Knowledge acquisition & practitioner research | Privacy referral of research or assessment work | Out to the Business Support Team |
+| Team budget & P&L | Dispute of a figure that feeds pay | Out to the Business Support Team |
+| Sales & customer contracts | Contracts for the signature-limit check; signature within the limit, or routing above it to the Management Team | Two-way |
+| Purchasing & outside services | Vendor contracts for the signature-limit check, which confirms only that the results that apply to the route are on record, without judging them; a team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2); signature within the limit, and the signature result back | Two-way |
+| Purchasing & outside services | Requests for support with a single team vendor's exit | Out to the Business Support Team |
+| DevOps | Notice to suspend disposal and the hold check at disposal (one list of holders per team), including legal holds to preserve before a product's switch-off | Into the Product Team |
+| Product succession & continuity | Signed contract-ending notices | Into the Product Team |
+| Product succession & continuity | Approved data rules for a retirement | Into the Product Team |
+| Product succession & continuity | Receivers' access granted, and the handing-over team's revoked | Into the Product Team |
+| Contracts & MCP tool catalog | Security and privacy policies a provisional agent tool exposure is checked against | Into the Product Team |
+| Catalog stewardship & change control | The approved inventory, for recording the bundle as Durion IP by notice | Two-way |
+| Catalog stewardship & change control | The approved assessment of a wrong entry | Into the Product Team |
+| Domain modeling & context mapping | Advice on authorizing reuse of a registered model | Two-way |
+| Membership & hiring | Notice of the hand-over, which triggers the applicant-record transfer | Out to the Business Support Team |
+| Membership & hiring | Recruiting-partner services | Into the Product Team |
+| Purchasing & outside services | Summary of an incident's outcome and the notification decision, without the incident record, from Security operations & incident response and Privacy & data protection; a conditional input, never a precondition | Into the Product Team |
+| DevOps | What the vendor contract obliges on the return of data, from Contract ending and transfer support | Into the Product Team |
+| Purchasing & outside services | Vendor management advice: supplier-risk guidance and checklist, on request, for the team's own vendor contract (advice only, no gate) | Into the Product Team |
+| Purchasing & outside services | Licence advice, an optional input to a team's purchase (advice only, never a gate) | Into the Product Team |
+| Membership & hiring | The single-holder flag from the privileged access register, for the team's side of a departure and its handover | Into the Product Team |
+| Product design & UX | Notice to suspend disposal and the hold check at disposal (one list of holders per team) | Into the Product Team |
+| DevOps | Quality expectations (advice) and data-problem assessments for customer data inside the product | Into the Product Team |
 
 ### Technical Team
 
@@ -202,26 +309,36 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
-| Local innovation | innovations discovered locally | Out to the Technical Team |
+| Local innovation | innovations discovered locally ⇄ adoption report, outcome and credit of a shared innovation | Two-way |
 | Product engineering | packaged reusable assets | Into the Product Team |
 | Product engineering | technology transfer support | Two-way |
 | Domain modeling & context mapping | ontology methods, coaching | Into the Product Team |
-| Knowledge acquisition & practitioner research | practitioner research methods | Into the Product Team |
+| Knowledge acquisition & practitioner research | practitioner research methods ⇄ method pilots run in the team's research, de-identified findings | Two-way |
 | Catalog stewardship & change control | specification & contract templates | Into the Product Team |
-| Catalog stewardship & change control | ontology validation tooling | Into the Product Team |
+| Catalog stewardship & change control | ontology validation tooling ⇄ shared quality results and method experience, by the team's choice | Two-way |
 | Knowledge acquisition & practitioner research | domain agent methods | Into the Product Team |
 | Contracts & MCP tool catalog | MCP generators | Into the Product Team |
-| Product engineering | reference architectures | Into the Product Team |
+| Product engineering | reference architectures, and notice when one is withdrawn | Into the Product Team |
 | Product engineering | technical standards | Into the Product Team |
 | Product engineering | frameworks, standard billing integration | Into the Product Team |
 | Product design & UX | design methods & systems | Into the Product Team |
-| Domain modeling & context mapping | shared model registry; originating team governs | Two-way |
-| DevOps | pipeline tooling, CI checks | Into the Product Team |
-| SRE | observability practices & tooling | Into the Product Team |
+| Domain modeling & context mapping | shared model registry; originating team governs; registry and data catalog difference notice to the governing team | Two-way |
+| DevOps | pipeline tooling, CI checks; lessons from release incidents back (DevOps capacity planning reaches the reliability and observability practices through this row and the SRE row) | Two-way |
+| SRE | reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back | Two-way |
 | Membership & hiring | members available for selection | Into the Product Team |
 | Customer success & accounts | Tools that automate customer off-boarding | Into the Product Team |
 | Product engineering | Notice when an AI model provider changes a model or ends support | Into the Product Team |
 | Catalog stewardship & change control | The method for checking that a rule is right | Into the Product Team |
+| Purchasing & outside services | Requests for a build-or-buy evaluation and a vendor and licence assessment; the assessment back | Two-way |
+| SRE | Agent evaluation tooling | Into the Product Team |
+| Product engineering | Agent evaluation tooling | Into the Product Team |
+| Local innovation | Harvested ontology of a retired product | Out to the Technical Team |
+| Knowledge acquisition & practitioner research | Labelled draft proposals from a running product's code and stories, at the team's request | Into the Product Team |
+| Product engineering | Architecture decision records the team chooses to share | Out to the Technical Team |
+| Product engineering | Shipped-component records, read for adoption | Out to the Technical Team |
+| Membership & hiring | Views on advancement and transfer criteria | Out to the Technical Team |
+| Membership & hiring | Requests for a mentor for a directly hired member; the mentoring service back | Two-way |
+| Customer onboarding & education | Accessibility practice guidance for help content and training | Into the Product Team |
 
 ## Editing the diagrams
 

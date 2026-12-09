@@ -17,11 +17,14 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent framework evaluation: capability contract
 
-Promises whoever relies on a framework evaluation (the build-or-buy judgement, the register, and the teams that may later adopt) that it records a person's judgement of a candidate's fit for teams, made on trials run only in the Technical Team's tools-development sandboxes; and promises every team that an evaluation recommends, buys, selects and requires nothing. Written for `tech:journey/agent-framework-recommendation`, stage 3. The grouping of inputs and outputs, and the names "framework evaluation" and "trial results", are *Proposed*.
+Promises whoever relies on a framework evaluation (the build-or-buy judgement, the register, and the teams that may later adopt) that it records a person's judgement of a candidate's fit for teams, made on trials run only in the Technical Team's tools-development sandboxes, and that a recommendation is decided here only once the vendor, licence and security checks are done; and promises every team that an evaluation buys, selects and requires nothing. Written for `tech:journey/agent-framework-recommendation`, stage 3. The grouping of inputs and outputs, and the names "framework evaluation" and "trial results", are *Proposed*.
 
 ## Inputs
 
@@ -33,6 +36,8 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 | The practical experiments behind an evaluation | What experiments on the candidate showed | Technology research & experiments (graph edge). Open: no context-map row; whether always needed (entry, open questions 5 and 7) | no | Open |
 | The view of fit with the domain agent methods | How the candidate fits the methods domain agents follow | Agent methods engineer (`tech:role/agent-methods-engineer`; graph, contributing role) | no | Open: whether for every candidate (entry, open question 1) |
 | The Agent tooling engineer's judgement | Whether the candidate fits teams, and why | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always |
+| Whether the licence allows evaluation use without signing | That the framework's own licence allows evaluation use without anyone signing for Durion, or that licence clearance has been given | Vendor and licence assessment (Component sourcing), with Business Support's Open-source licence advice (journey stage 2). Open: who judges that the licence allows it (entry, open question 2) | no | to trial |
+| The stage 2 checks | That the vendor, licence and security checks are done | Vendor and licence assessment; Business Support's Open-source licence advice and Vendor security requirements (journey stage 2) | no | to decide a recommendation |
 
 ## Outputs
 
@@ -41,20 +46,26 @@ Promises whoever relies on a framework evaluation (the build-or-buy judgement, t
 | The framework evaluation | The judged fit of the candidate for teams, favourable or not, with the reasons and the trial results it rests on | Automation & agent tooling; Agent tooling engineer. Open: to Component sourcing (build or buy) for stage 4, no context-map row (entry, open question 5) | no |
 | That no evaluation stands | That the candidate has not been judged, or the request was not one this capability takes | Whoever asked | no |
 | The reasons for not recommending | Why a candidate judged unfit is not recommended | Open: where they are published (entry, open question 4) | no |
+| The recommendation decision | That a candidate is recommended, decided here once the stage 2 checks are done (decisions-steward-survey, AI & Agent Engineering 9) | Reusable frameworks & components, for the register entry (AI & Agent Engineering 1); Component sourcing (build or buy), only for a candidate to be bought or built; Adoption support (Packaging & dissemination), to demonstrate and help. Open: no context-map rows (entry, open question 5) | no |
 
 ## Preconditions
 
 1. A candidate agent framework or automation tool has been brought forward for evaluation (specification, first scenario, Given; journey trigger).
 2. To trial: a tools-development sandbox is available for the trial (specification, first scenario, Given; journey stage 3).
 3. For an evaluation to stand: the Agent tooling engineer has judged the candidate's fit for teams (specification, "A comparison prepared with AI is not an evaluation until a person has judged it"; graph mode reason).
+4. To trial before the stage 2 checks are done: the framework's own licence allows evaluation use without anyone signing for Durion, and no customer data is used; otherwise licence clearance has been given (specification, "A trial starts before the checks only where the licence allows evaluation use without signing" and "A trial waits for licence clearance where the licence needs someone to sign for Durion"; decisions-steward-survey, AI & Agent Engineering 9).
+5. To decide a recommendation: the stage 2 checks are done (specification, "The recommendation is decided here and requires the checks"; decisions-steward-survey, AI & Agent Engineering 9).
 
 ## Guarantees
 
 1. Trials run only in the Technical Team's tools-development sandboxes and never in production ("A candidate is trialled in a tools-development sandbox and judged by the Agent tooling engineer"; sandbox policy, statement 1).
 2. A framework evaluation stands only once the Agent tooling engineer has judged the candidate; trials and comparisons prepared with AI are not an evaluation ("A comparison prepared with AI is not an evaluation until a person has judged it").
 3. A judgement, favourable or not, is recorded with its reasons ("A candidate judged unfit is recorded with the reasons"; first scenario).
-4. An evaluation obliges no team and is not itself a recommendation: a recommendation exists only once entered in the recommendation and adoption register ("A favourable evaluation binds no team and is not itself a recommendation"; one-register policy, statement 1; "Demonstrate, don't police").
+4. An evaluation obliges no team and is not itself a recommendation: the recommendation is decided here only once the checks are done, and a recommendation exists for teams only once entered in the recommendation and adoption register ("A favourable evaluation binds no team and is not itself a recommendation"; one-register policy, statement 1; "Demonstrate, don't police"; decisions-steward-survey, AI & Agent Engineering 9 and 1).
 5. Evaluating buys nothing, selects no vendor and holds no contract, and makes no licence, legal or security judgement ("Evaluating buys nothing and makes no licence or security judgement"; shared-vendor policy; scope decision "Security, identity & compliance").
+6. No trial starts before the stage 2 checks unless the framework's own licence allows evaluation use without anyone signing for Durion, and no customer data is used in such a trial (precondition 4; decisions-steward-survey, AI & Agent Engineering 9).
+7. No recommendation is decided before the stage 2 checks are done (precondition 5; decisions-steward-survey, AI & Agent Engineering 9).
+8. Demonstration and adoption help are not done here; they are Adoption support's ("Demonstration and adoption help are left to Adoption support"; decisions-steward-survey, AI & Agent Engineering 9).
 
 ## Error behaviour
 
@@ -67,10 +78,12 @@ All codes but `tech.undecided.sandbox-data-rules-not-stated` are new with this c
 | A trial is asked for in production, in a product's environment or in a Product Team's own sandbox | `tech.declined.trial-outside-tools-development-sandbox` | No trial runs there (guarantee 1) | Asks for a tools-development sandbox |
 | An evaluation is to be recorded as standing, or relied on, and the Agent tooling engineer has not judged the candidate | `tech.not-ready.framework-evaluation-not-judged` | No evaluation stands; trial results are not returned as one (guarantee 2) | Puts the trial results to the Agent tooling engineer |
 | An evaluation is asked about and none is recorded for the candidate | `tech.not-found.framework-evaluation-not-found` | Nothing is returned as an evaluation | Asks for an evaluation |
-| The capability is asked to recommend, register, require adoption, buy, select a vendor, hold a contract, or judge a licence or a vendor's security | `tech.declined.outside-agent-framework-evaluation` | None of it is done here (guarantees 4 and 5) | Recommendation and adoption register for a recommendation; Vendor and licence assessment, Open-source licence advice (Business Support) or Vendor security requirements (Business Support) for the stage 2 checks; Procurement (Management Team) for a shared vendor contract |
+| The capability is asked to register a recommendation, require adoption, buy, select a vendor, hold a contract, judge a licence or a vendor's security, or demonstrate to teams | `tech.declined.outside-agent-framework-evaluation` | None of it is done here (guarantees 4, 5 and 8) | Recommendation and adoption register for the register entry; Vendor and licence assessment, Open-source licence advice (Business Support) or Vendor security requirements (Business Support) for the stage 2 checks; Procurement (Management Team) for a shared vendor contract; Adoption support for demonstration and help |
 | A candidate is to be judged and no criteria for fit are recorded | `tech.undecided.framework-evaluation-criteria-not-defined` | No candidate is ranked by an invented criterion | Stops and raises the open question (entry, open question 1) |
-| A trial is to start and the stage 2 checks are not all done, and no rule says whether it may | `tech.undecided.trial-before-stage-two-checks` | Nothing is trialled on an assumption | Stops and raises the open question (entry, open question 2) |
-| Data is to be used in a trial, and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used | Stops and raises the open question (entry, open question 3) |
+| A trial is to start before the stage 2 checks and the framework's licence does not allow evaluation use without someone signing for Durion, and licence clearance has not been given | `tech.not-ready.trial-awaits-licence-clearance` | No trial starts (guarantee 6) | Waits for licence clearance (Vendor and licence assessment, with Open-source licence advice) |
+| Customer data is to be used in a trial that starts before the stage 2 checks | `tech.declined.customer-data-in-early-trial` | No customer data is used (guarantee 6) | Runs the trial without customer data |
+| A recommendation is to be decided and the stage 2 checks are not all done | `tech.not-ready.recommendation-awaits-stage-two-checks` | No recommendation is decided (guarantee 7) | Waits for the checks |
+| Customer or personal data is to be used in a trial after the checks, and what Business Support's policy allows is not recorded | `tech.undecided.sandbox-data-rules-not-stated` | No such data is used (decisions-steward-survey, AI & Agent Engineering 12) | Stops and raises the open question (entry, open question 3) |
 | The reasons for not recommending a candidate are to be published, and no rule says where or by which capability | `tech.undecided.unrecommended-candidate-reasons-publication` | The reasons stay with the evaluation (guarantee 3); nothing is published on an assumption | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
@@ -87,11 +100,11 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Vendor and licence assessment (`tech:capability/vendor-and-licence-assessment`) | precedes | Agent framework evaluation | Stage 2 before stage 3. Not `requires`: whether a trial waits for the assessment is not recorded (entry, open question 2) |
+| Agent framework evaluation | requires | Vendor and licence assessment (`tech:capability/vendor-and-licence-assessment`) | Precondition 5: the recommendation decided here requires the stage 2 checks; a trial may start before them only where the licence allows evaluation use without signing (decisions-steward-survey, AI & Agent Engineering 9). Was `precedes` in the other direction. Needs agreement from `tech-architecture-standards` |
 | Agent framework evaluation | parallel_with | Practical experimentation (`tech:capability/practical-experimentation`) | Both in stage 3; the graph calls the experiments "the practical experiments behind an evaluation", but no contract shows the evaluation's precondition resting on an experiment's output (entry, open question 7) |
-| Agent framework evaluation | precedes | Build-or-buy evaluation (`tech:capability/build-or-buy-evaluation`) | Stage 3 before stage 4, with the Agent tooling engineer named in both. Not `requires`: that contract takes no framework evaluation as an input, and no context-map row carries one to Component sourcing (entry, open question 5) |
-
-No edge to stages 5 and 6 is reported: no source shows a framework evaluation reaching them except through the build-or-buy judgement.
+| Agent framework evaluation | precedes | Build-or-buy evaluation (`tech:capability/build-or-buy-evaluation`) | Stage 3 before stage 4, and only for a candidate to be bought or built (decisions-steward-survey, AI & Agent Engineering 9). Not `requires`: that contract takes no framework evaluation as an input, and no context-map row carries one to Component sourcing (entry, open question 5) |
+| Agent framework evaluation | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | The recommendation decided here goes to the register entry (stage 5; decisions-steward-survey, AI & Agent Engineering 9 and 1). Not `triggers`: no context-map row carries it yet |
+| Agent framework evaluation | precedes | Adoption support (`tech:capability/adoption-support`) | Adoption support demonstrates a recommended framework and helps teams (stage 6; decisions-steward-survey, AI & Agent Engineering 9). Needs agreement from `tech-experimentation-innovation` |
 
 ## Links
 
@@ -104,9 +117,9 @@ No edge to stages 5 and 6 is reported: no source shows a framework evaluation re
 ## Open questions
 
 1. What a candidate is evaluated against, and whether the Agent methods engineer's view is needed for every candidate (entry, open question 1).
-2. Whether a trial waits for the stage 2 checks; precondition 2 and the first edge rest only on the journey's order (entry, open question 2).
-3. Which data may be used in a trial (entry, open question 3).
+2. Decided: a trial waits for licence clearance unless the licence allows evaluation use without signing; the recommendation waits for all checks (decisions-steward-survey, AI & Agent Engineering 9). Open: who judges that the licence allows it (entry, open question 2).
+3. What Business Support's policy allows into a sandbox; no customer data in an early trial (decisions-steward-survey, AI & Agent Engineering 9 and 12; entry, open question 3).
 4. Where the reasons for not recommending are published; the third output has no destination (entry, open question 4).
 5. The candidate's arrival and the evaluation's departure cross domain boundaries with no context-map row (entry, open question 5).
-6. Whether demonstrating to teams is done here or in Adoption support; no guarantee covers a demonstration (entry, open question 6).
+6. Decided: demonstrating is Adoption support's (decisions-steward-survey, AI & Agent Engineering 9; guarantee 8).
 7. How the evaluation and Practical experimentation divide the stage (entry, open question 7).

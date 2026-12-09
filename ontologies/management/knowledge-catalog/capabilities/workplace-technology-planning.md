@@ -12,6 +12,8 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/vendor-sourcing-and-selection
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 ---
 
 # Workplace technology planning
@@ -60,13 +62,15 @@ Settled by a recorded decision:
 
 - The requirements would be met by buying something: it is sourced and bought through Procurement, not in Workplace technology & support.
 - A statement of how the HR/payroll system, the finance system or the billing service is to be configured, or of its data, is not decided here: that sits with the subdomain that owns the system's configuration and data.
+- The owning function has not accepted the requirements, or the security and data check has not been made: nothing passes to sourcing. The owning function states and accepts an internal system's or device's requirements before sourcing, confirms access and keeps or disposes of its own records; Workplace technology & support runs the platform (decisions-steward-survey.md, Shared Operations 12). The check records its result, not the underlying personal data (Shared Operations other 17).
+- The plan changes, or no longer calls for the system, after the requirements are stated: sourcing stops (Shared Operations 12, option A).
+- When AI works with no person present it acts within the limits of the approved offering; a person confirms each irreversible or outward effect (Shared Operations 15). Requirements passing to sourcing are confirmed by the planner's approval and the owning function's acceptance.
 
 Not settled; each is an open question:
 
 - The system is not one of the three a decision names an owner for (HR/payroll, finance, billing): which function owns it.
 - The owning function's needs and the security policies, or the needs of two functions that share a system, cannot both be met.
 - The requirements cannot be met within the funding the plan was agreed with.
-- The plan changes, or no longer calls for the system, after the requirements are stated.
 - A system that is being replaced: whether the retirement of the old one (stage 6) is part of the requirements.
 
 ## Rules it depends on
@@ -90,11 +94,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **What the stage produces and who approves it.** No source names the result of "Requirements with the owning function". This draft calls it the system requirements (a proposed name) and, following the graph's candidate mode, has the Workplace technology planner approve it. Whether the owning function must also accept the requirements before sourcing starts is not recorded.
+1. **What the stage produces and who approves it.** No source names the result of "Requirements with the owning function". This draft calls it the system requirements (a proposed name) and, following the graph's candidate mode, has the Workplace technology planner approve it. Decided that the owning function must also accept the requirements before sourcing starts (Shared Operations 12); whether the planner's approval stays beside it is not recorded.
 2. **How the owning function's needs reach Workplace technology & support.** The context map's rows run from Workplace technology & support to Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations (platform administration and staff access). No row carries a function's needs the other way, and those subdomains are in other domains (Human Resources; Finance & Investor Relations).
 3. **Which function owns an internal system other than the HR/payroll system, the finance system and the billing service.** Decisions name owners for those three only.
 4. **Whether the billing service is an internal system in this journey.** The journey's stage 1 names the Payroll and benefits administrator and the Financial controller; no role of Revenue collection & billing operations is listed.
-5. **Whether the security and data check is part of this stage.** *Planning workplace technology and internal systems* has a stage "Security and data check of the plan" (Security risk assessment and Data protection impact checks, Business Support Team); this journey has Vendor security requirements at stage 2 and nothing at stage 1. The content of the security policies is not in the repository, and no context-map row carries them to the Management Team.
+5. **Whether the security and data check is part of this stage.** Decided (Shared Operations 12): a security and data check is made before sourcing, and Business Support's policies arrive by their own context-map row (not yet in the maps). Where the check is made is still open. *Planning workplace technology and internal systems* has a stage "Security and data check of the plan" (Security risk assessment and Data protection impact checks, Business Support Team); this journey has Vendor security requirements at stage 2 and nothing at stage 1. The content of the security policies is not in the repository, and no context-map row carries them to the Management Team.
 6. **Whether the workplace technology plan must be agreed before requirements are gathered**, and what "calls for" means when the plan is a draft. The plan's own journey has no catalog entries yet.
 7. **What follows when the requirements do not fit the funding the plan was agreed with.** No context-map row links Workplace technology & support and Team budget; the graph relation is a candidate.
 8. **Build or buy.** Whether an internal system may be built and not bought, and where that would be decided, is not recorded for the corporation's own systems; this journey goes from requirements to sourcing.

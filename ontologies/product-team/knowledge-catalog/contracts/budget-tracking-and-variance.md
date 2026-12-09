@@ -20,6 +20,11 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
 ---
 
 # Budget tracking and variance: capability contract
@@ -34,8 +39,8 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | The spend report | The team's expense and company-card spend for the period, as issued | Payables (Management Team), over `mgmt:catalog/contract/payables-to-team-budget-pl-spend-against-budget` | Open; flagged yes until decided: whether the report shows which person claimed or spent is open in that contract. Held in Payables | for a comparison |
 | The usage report | The team's use of Business Support's services for the period | Service usage & demand reporting (Business Support Team), over `bss:catalog/contract/service-usage-demand-reporting-to-team-budget-pl-usage-reports` | no | Open: what it adds to the comparison (question 5) |
 | Reports of purchase spend | What the team has bought and committed | Purchasing & outside services; Team purchasing coordinator (same domain) | no | for a comparison |
-| Revenue actuals | What the product earned in the period | Open: no context-map row carries them (question 3) | no | Open |
-| The cost of service credits and refunds | What the credits and refunds decided in Customer success & accounts and issued through central billing cost | Open: no context-map row carries it (question 3) | Open: no, if only totals are carried | Open |
+| Revenue and cost actuals | What the product earned and cost in the period, from the books (Finance 8) | Accounting & financial reporting (Management Team). Open: no context-map row or cross-domain contract yet (question 3) | no | for a comparison, and to work out the remaining budget |
+| The cost of issued service credits and refunds | Part of the cost actuals from the books: once issued through central billing, a cost that reduces net subscription profit (Finance 10) | Accounting & financial reporting (Management Team), with the actuals | Open: no, if only totals are carried | for a comparison |
 | The unplanned need and its cost | A need the budget may not cover, with what it would cost | Team finance steward; Team purchasing coordinator. Open: whether any member may state it (question 7) | no | to set a need against the budget |
 
 ## Outputs
@@ -43,7 +48,8 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The comparison | Actuals against the agreed budget for the period, with the variances | Team budget & P&L; Team finance steward; the Product Team | Open, following the spend report |
-| The stated need set against the budget | The need, its cost, and whether what remains of the agreed budget covers it (covers / does not cover) | The Product Team, for the stages of the journey that follow; Team finance steward | no |
+| The stated need set against the budget | The need, its cost, and whether what remains of the agreed budget, worked out from the latest actuals, covers it (covers / does not cover); a shortfall is made known (Finance 8 and 9) | The Product Team, for the stages of the journey that follow; Team finance steward | no |
+| A recorded deferral or refusal | That the team deferred or refused a need it could not cover (Finance 9) | Team budget & P&L | no |
 
 Nothing leaves the team from this capability. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
 
@@ -52,6 +58,7 @@ Nothing leaves the team from this capability. The journeys show the comparison i
 1. The team has an agreed operating budget (scenarios "Actuals are compared with the agreed budget and the variances are known to the team" and "An unplanned need and its cost are set against what remains of the budget"; made true by `pt:capability/operating-budget-planning`).
 2. For a comparison: the spend report for the period has been issued to the team (first scenario; made true by `mgmt:capability/team-spend-reporting`).
 3. To set a need against the budget: the need and its cost have been stated (second scenario; journey stage 1).
+4. For a comparison, and to work out the remaining budget: the revenue and cost actuals for the period have come back from the books (scenarios "Actuals are compared with the agreed budget and the variances are known to the team" and "An unplanned need and its cost are set against what remains of the budget"; Finance 8; made true by `mgmt:capability/team-and-consolidated-bookkeeping`).
 
 ## Guarantees
 
@@ -60,7 +67,11 @@ Nothing leaves the team from this capability. The journeys show the comparison i
 3. It decides nothing: the budget is unchanged until the team agrees a change by consensus, and no purchase, hire or spending is approved or stopped by a comparison (scenario "A variance or an uncovered need changes nothing by itself"; `pt:catalog/invariant/consensus-not-voting`).
 4. The comparison shows no actual that the reports do not hold, is not a record in the books, and the spend report it reads approves nothing (scenario "The spend report informs the comparison and approves nothing"; `mgmt:catalog/policy/spend-reported-back-to-each-team`, point 4).
 
-It promises nothing about which variances are flagged for the team's decision, about the periods compared, or about revenue and the cost of credits and refunds being complete (questions 1 to 3).
+5. The remaining budget is worked out from the latest actuals from the books, and a shortfall is made known to the team (scenario "An unplanned need and its cost are set against what remains of the budget"; Finance 8 and 9).
+6. A deferral or refusal of a need is recorded here; a revised draft budget goes to the team's consensus, and extra funding is a separate funding request to Product portfolio management, never carried inside a comparison or a results report. This capability sends that request for a running team's shortfall (pt-055, 9 December 2026; the operation `request-extra-funding`), and the operation `record-need-deferral` records a deferral or refusal (scenarios "A deferral or refusal of a need is recorded in budget tracking" and "Covering a shortfall goes through a revised budget or a separate funding request"; Finance 9).
+7. An issued service credit or refund is in the comparison as a cost from the books that reduces net subscription profit; one decided but not issued is not (scenario "An issued credit or refund reaches the team from the books as a cost"; Finance 10).
+
+It promises nothing about which variances are flagged for the team's decision or about the periods compared (questions 1 and 2).
 
 ## Error behaviour
 
@@ -74,7 +85,7 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A comparison is looked for and none exists for the period | `pt.not-found.budget-comparison-not-found` (*new*) | Nothing is returned | Have the comparison made |
 | The caller asks which variances call for the team's decision, or whether one is a matter for the Management Team | `pt.undecided.variance-thresholds-undefined` (*new*) | Every variance is shown; none is ranked on an assumed threshold | Stop and raise the open question (question 1) |
 | The comparison is asked for a period no rule defines | `pt.undecided.budget-tracking-period-undefined` (*new*) | Open | Stop and raise the open question (question 2) |
-| Revenue actuals, or the cost of service credits and refunds, are to be included and no context-map row carries them | `pt.undecided.revenue-and-credit-actuals-source-undefined` (*new*) | The comparison says that they are not included; nothing is assumed | Stop and raise the open question (question 3) |
+| The actuals for the period have not come back from the books (precondition 4) | New code needed (listed in the survey knock-on notes; replaces the earlier `undecided` code for the source of actuals, which Finance 8 settles) | No comparison is given for that period, and no remaining budget is worked out; earlier comparisons are unchanged | Ask again once the books have sent the actuals |
 | The comparison, or a stated need, is to pass outside the team | `pt.undecided.budget-comparison-handover-not-agreed` (*new*) | Nothing is passed on an unrecorded link | Stop and raise the open question (question 4) |
 
 Failures of the spend report and the usage report themselves are defined by the Management and Business Support contracts, not here.
@@ -85,6 +96,7 @@ Failures of the spend report and the usage report themselves are defined by the 
 - `mgmt:catalog/policy/spend-reported-back-to-each-team` (the Management Team's rule; honoured from the team's side): guarantee 4.
 - `bss:catalog/policy/usage-is-not-a-basis-for-charging`: the usage report enters as use, never as a charge (Inputs).
 - The absence of an approval rests on the candidate mode in the graph (deterministic), not on a catalog rule.
+- Precondition 4 and guarantees 5 to 7 rest on the steward survey decisions Finance 8 to 10 (Product Team, Decisions from review).
 
 ## Related capabilities
 
@@ -114,9 +126,9 @@ Parked:
 
 1. **Variance thresholds**, and when a variance becomes a matter for the Management Team.
 2. **The budget period and the reporting period.**
-3. **The source of revenue actuals and of the cost of service credits and refunds**: no context-map row. Needs agreement from `pt-go-to-market`, `pt-customer-experience` and `mgmt-finance-investor-relations`.
+3. Settled (Finance 8 and 10): revenue and cost actuals, with the cost of issued credits and refunds, come from Accounting & financial reporting. The context-map row and its cross-domain contract are not written yet; exactly how credits count in profit participation is `mgmt-finance-investor-relations`'s to confirm.
 4. **Whether the comparison may leave the team** (to Business Support's advisors, to Enterprise risk): no row carries it. Needs agreement from `bss-financial-advisory`.
 5. **What the usage report adds to the comparison.**
-6. **How the team's agreed budget reaches Payables**, and so whether the comparison is made in Payables, in the team or both (the spend report's contract, question 1). Needs agreement from `mgmt-finance-investor-relations`.
+6. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting and the team makes the comparison from the actuals. Settled (conflict 6): the books register the agreed budget once; Payables reads it there and compares all spend, supplier spend included, against it, and does not hold it.
 7. **Who may state an unplanned need.**
 8. **Personal data** if the spend report shows spend by person; **people costs and supplier spend** in the comparison; **carry-over of unspent profit-share funds**.

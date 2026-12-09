@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
 ---
 
 # Agent action observability: capability contract
@@ -33,7 +35,7 @@ Promises every Product Team's SRE that agent observability tooling offered by th
 | --- | --- | --- | --- | --- |
 | The call for the tooling | Approved AI agent requirements, or a Product Team putting an agent into production (trigger of `tech:journey/agent-action-observability-provision`) | Requirements: Standards (Management Team), on the proposal from Technical standards (graph `relates_to`; Technical domain map, Decisions from review). A team's agent: Open, no row carries it (entry, open question 4) | no | always |
 | The agent frameworks the tooling observes | Which agent frameworks a product's agent is built on | Automation & agent tooling (graph `relates_to`). Open: no subdomain row carries it | no | Open |
-| The agent action trail tooling | Tooling that records what a product's agent did, to be fitted to this tooling | Agent action trail tooling, Automation & agent tooling (`tech:journey/agent-action-trail-tooling-release`, stage 3). Open: where the line runs (entry, open question 1) | no | Open |
+| The agent action trail component | The one built component that records and reads what a product's agent did, on which this tooling adds practices, dashboards and alerts | Agent action trail tooling, Automation & agent tooling (`tech:journey/agent-action-trail-tooling-release`, stage 3; decision, Delivery Practices & Tooling 7) | no | always; fitted only once it has been demonstrated in a sandbox and released (decision, AI & Agent Engineering 6) |
 | Built agent observability tooling | The tooling built with AI | Reliability & observability practices, same subdomain | no | always |
 | The approval or the decline of the tooling | The Observability tooling engineer's decision on the built tooling | Observability tooling engineer (`tech:role/observability-tooling-engineer`) | no | always, before tooling is offered |
 | The oversight practice for agents in production | How the tooling fits the reliability practices | Reliability practice engineer (`tech:role/reliability-practice-engineer`; graph, contributing role) | no | Open: whether needed before approval (entry, open question 7) |
@@ -43,9 +45,9 @@ Promises every Product Team's SRE that agent observability tooling offered by th
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The built tooling, awaiting approval | The build | Observability tooling engineer | no |
-| Offered agent observability tooling | Tooling with which a Product Team keeps a trail of its agent's actions and observes them in production | SRE, Product Teams (context-map row "observability practices & tooling", out to the team); used in Production AI agent oversight (`pt:capability/production-ai-agent-oversight`) | no |
+| Offered agent observability tooling | Practices, dashboards and alerts with which a Product Team observes its agent's actions in production, on the trail component (decision, Delivery Practices & Tooling 7) | SRE, Product Teams (context-map row "observability practices & tooling", renamed "reliability and observability practices & tooling", out to the team); used in Production AI agent oversight (`pt:capability/production-ai-agent-oversight`) | no |
 | That tooling is offered to no team | That the build was declined or is not approved | Whoever built or asked for it | no |
-| Agent activity for security monitoring | Open: whether what a team observes reaches Security monitoring, and by which row (entry, open question 2) | Open | Open |
+| An export of observed agent activity | The means for a team to export what it observes to Security monitoring (decision, Delivery Practices & Tooling 7) | Security monitoring (Business Support), as Business Support decides (decision, AI & Agent Engineering 6); no context-map row yet | Open |
 
 ## Preconditions
 
@@ -61,8 +63,10 @@ Promises every Product Team's SRE that agent observability tooling offered by th
 4. Provided, not run: the Technical Team keeps no agent's trail, holds no agent log, observes, halts or restricts no agent and handles no incident; the Product Team's Site reliability engineer operates the tooling and oversees the agent ("The Product Team keeps and observes its agent's trail; the Technical Team runs nothing"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 1).
 5. The Product Team holding an agent's logs carries out the retention schedule and legal holds that Records management & retention sets; the Technical Team sets no retention period and disposes of no agent log ("The team holding an agent's logs carries out the retention schedule and legal holds"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; Technical domain map, Decisions from review).
 6. Offered tooling binds no team; only AI agent requirements approved in Standards bind ("Offered tooling binds no team"; Technical domain map, Decisions from review, "Who approves technical standards?" and "Who owns AI governance for product AI agents?").
+7. The tooling builds no recorder or reader of the trail: it uses the one component Agent action trail tooling builds, fitted only after that component's sandbox demonstration and release, and adds practices, dashboards and alerts on top (scenario "Observability is built on the one trail component"; decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6).
+8. The tooling lets a team export what it observes to Security monitoring; whether and how Security monitoring takes agent activity is Business Support's decision, not this capability's (scenario "Observed agent activity can be exported to Security monitoring"; decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6). Security operations & incident response watches AI agent activity; the holder of the agent (the Product Team) forwards the agreed security events through its own observability, while the trail is recorded by Agent action trail tooling; this capability forwards nothing itself (decision, Data Management & Security 1).
 
-It promises nothing about what the trail holds, about what reaches Security monitoring, about tooling built on proposed requirements, about what personal data the tooling captures or about what the approval checks (entry, open questions 1 to 3, 5 and 7).
+It promises nothing about what the trail holds, about tooling built on proposed requirements, about what personal data the tooling captures or about what the approval checks (entry, open questions 3, 5 and 7).
 
 ## Error behaviour
 
@@ -78,8 +82,7 @@ All codes but two are new and are proposed in this run's notes. No scenario cove
 | The capability is asked to keep an agent's trail, observe, halt or restrict an agent, operate tooling in a product or handle an incident | `tech.declined.observability-is-provided-not-run` (existing) | None of it is done here (guarantee 4) | The Product Team's SRE does it (Production AI agent oversight) |
 | The capability is asked to set a retention period for agent logs, or to dispose of or hold them | `tech.declined.agent-log-retention-not-set-here` | No period is set and nothing is disposed of here (guarantee 5) | Records management & retention sets the rules; the Product Team holding the logs carries them out |
 | The capability is asked to require a team to use the tooling, or to treat it as binding | `tech.declined.agent-observability-tooling-is-not-a-requirement` | No team is required to use it (guarantee 6) | A requirement comes only from AI agent requirements approved in Standards, proposed through Technical standards |
-| It is needed which capability records the trail and which observes it (the line with Agent action trail tooling) | `tech.undecided.agent-trail-and-observability-split` | Nothing is built for the trail's content on an assumption | Stops and raises the open question (entry, open question 1) |
-| It is needed whether agent activity observed with the tooling reaches Security monitoring, and by which row | `tech.undecided.agent-activity-route-to-security-monitoring` | Nothing is passed to Security monitoring over an assumed link | Stops and raises the open question (entry, open question 2) |
+| Agent activity is to be passed to Security monitoring before Business Support has decided how it takes it, or by a row not recorded | `tech.undecided.agent-activity-route-to-security-monitoring` | The export is available to the team; nothing is passed over an assumed link | Stops and raises the open question with Business Support (entry, open question 2) |
 | Tooling is to be built or offered against AI agent requirements that are proposed but not approved | `tech.undecided.agent-observability-on-proposed-requirements` | Nothing is offered as meeting requirements that are not approved | Stops and raises the open question (entry, open question 3) |
 | A Product Team's agent going into production is to be taken in here and no row carries it | `tech.undecided.agent-observability-need-from-product-team-no-link` | Nothing is promised to the team on this contract | Stops and raises the open question (entry, open question 4) |
 | It is needed which personal data the tooling may tell a team to capture, or which security and privacy policy applies | `tech.undecided.telemetry-personal-data-handling` (existing) | Nothing is assumed about the data | Stops and raises the open question (entry, open question 5) |
@@ -98,8 +101,8 @@ Edges to other capabilities of `bss:journey/agent-and-service-identity-lifecycle
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Agent action observability | parallel_with | Security monitoring (`bss:capability/security-monitoring`) | Both in stage 5. Security monitoring's input of AI agent activity is carried by no row (its contract, open question 1), so no `requires` or `triggers` is shown |
-| Agent action trail tooling (`tech:capability/agent-action-trail-tooling`) | precedes | Agent action observability | Stage 3 before stage 5 here; in `tech:journey/agent-action-trail-tooling-release` the trail tooling is built (stage 2) before it is fitted to this capability's tooling (stage 3). Not `requires`: where the line between the two runs is not settled (entry, open question 1) |
+| Agent action observability | parallel_with | Security monitoring (`bss:capability/security-monitoring`) | Both in stage 5. The tooling can export to Security monitoring (decision, Delivery Practices & Tooling 7), but whether Security monitoring takes it is Business Support's decision and no row carries it, so no `requires` or `triggers` is shown |
+| Agent action observability | requires | Agent action trail tooling (`tech:capability/agent-action-trail-tooling`) | The tooling is built on the one trail component that Agent action trail tooling records and reads with, fitted only after its release (guarantee 7; decisions, Delivery Practices & Tooling 7 and AI & Agent Engineering 6). Proposed in place of the `precedes` edge |
 
 Not reported: `requires` on AI agent standards approval (precondition 1), which is not in this journey's stages; any edge with Production AI agent oversight (stage 3), whose contract names no input from this capability; any edge with Identity lifecycle management, Access provisioning, the Privileged access register or Access revocation, since no source shows this capability giving them anything or taking anything from them.
 
@@ -113,8 +116,8 @@ Not reported: `requires` on AI agent standards approval (precondition 1), which 
 
 ## Open questions
 
-1. The line with Agent action trail tooling (entry, open question 1; for the steward).
-2. This capability in stage 5 and whether agent activity reaches Security monitoring (entry, open question 2; for the steward).
+1. *Closed* (Delivery Practices & Tooling 7): the trail component is Agent action trail tooling's; this capability adds practices, dashboards and alerts.
+2. This capability in stage 5, and whether Security monitoring takes the export (entry, open question 2). Business Support's to decide (AI & Agent Engineering 6); needs agreement from `bss-data-management-security`.
 3. Tooling built on proposed, not approved, AI agent requirements (entry, open question 3).
 4. A Product Team's need, with no row (entry, open question 4).
 5. Personal data in the trail and which policy applies (entry, open question 5). No law is stated: what US law (federal and the states involved, not listed) and Canadian law say about keeping AI agents' action logs has no source in the RAG.

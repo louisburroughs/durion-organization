@@ -22,6 +22,8 @@ sources:
   - pt:catalog/capability/practitioner-interviews-and-observation
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-041)
 ---
 
 # Agent-conducted practitioner interviews
@@ -66,6 +68,7 @@ Settled by a domain map, a context map, the guidelines or a catalog rule:
 - **The method carries the safeguards and sets none.** It is built on the safeguards set in Practitioner research methods: informed consent before recording, minimal sensitive data, restricted access, defined retention, personal details kept out of the catalog and the graph ([policy](../policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md), points 1 to 5, *Proposed*). It adds no privacy requirement, retention period or jurisdiction of its own (same policy, point 6; Business Support policies). Agent logs of a session are reached by the retention schedule and legal holds, which cover "AI agent logs" (Technical domain map, Decisions from review; [retention policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **A draft is not the method.** A version drafted with AI help stands only once the Agent methods engineer has completed it (graph mode reason; candidate).
 - **The Product Team runs the research and its agent.** "The Technical Team owns the research methods and the interview-agent tooling. The Product Team runs the research" (guide 4). Each Product Team owns and oversees its own agent ([policy](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md)). The Technical Team runs no session, recruits no practitioner, obtains no consent, holds no research records and approves or stops no team's research (Technical context map, design principles 1 and 2; [Product Teams stay accountable for their own ontologies](../policies/product-teams-stay-accountable-for-their-ontologies.md)).
+- **A new version is piloted before it is offered.** The pilot runs inside a willing Product Team's research, is judged against success criteria written before it starts, and the judgement is recorded in Practitioner research methods (decisions-steward-survey, Knowledge Engineering 8, with Knowledge Engineering 7); this capability does not run the pilot (*Research method piloting*).
 - **Chosen, not required.** A team chooses the method or not; only a standard approved in the Management Team's Standards subdomain binds a team, and the requirements for agent behaviour, autonomy and checks follow the standards path (Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?"). None is approved yet.
 - **A person leads the relationship.** In the team's research, a person leads the relationship with practitioners; AI helps run, transcribe and analyse sessions (`pt:catalog/contract/practitioner-interviews-and-observation`, guarantee 4; Product Team graph mode reason). The method keeps that relationship with the team's Practitioner researcher.
 - **Findings are evidence.** What an agent-run session yields is evidence, not a rule of the product, until stewards and practitioners validate it ([policy](../../../product-team/knowledge-catalog/policies/evidence-becomes-knowledge-only-through-the-catalog.md); guide 4, *Established*).
@@ -73,8 +76,12 @@ Settled by a domain map, a context map, the guidelines or a catalog rule:
 Not settled; each is an open question:
 
 - Whether an agent may conduct a session with no person present (open question 1).
-- Whether a version must be piloted before teams may choose it (open question 2).
+- What a pilot must cover beyond the success criteria written beforehand, and what counts as a new version (open question 2).
 - How consent is obtained and recorded, and which jurisdictions' law applies (open questions 3 and 4).
+
+## Trial and test
+
+The pilot of a new version (Knowledge Engineering 8), judged against criteria written beforehand, is the trial of this method. The missed-ambiguity test applies to Ambiguity detection only; no test is invented for the interview method (open-register tech-041).
 
 ## Rules it depends on
 
@@ -108,7 +115,7 @@ None in the method: it describes how an agent takes part in a session, by kind, 
 ## Open questions
 
 1. **An agent alone with a practitioner.** The capability lets "agents ... run structured sessions"; the Product Team's contract promises that AI "never leads them alone" (`pt:catalog/contract/practitioner-interviews-and-observation`, guarantee 4). Whether the method may let an agent conduct a session with no person present is not decided (`tech.undecided.unattended-agent-session-not-decided`). Needs agreement from `pt-product-ontology`.
-2. **Pilot before choice.** The Technical journeys pilot a method (stage 4) before offering it; `pt:journey/practitioner-research-round` lets a team choose at stage 2 with no pilot named. Whether an unpiloted version may be chosen is not decided (`tech.undecided.agent-interview-method-pilot-before-offer-not-decided`).
+2. **Pilot before choice.** Decided: a new version is piloted before it is offered, judged against success criteria written beforehand, and the judgement is recorded in Practitioner research methods (decisions-steward-survey, Knowledge Engineering 8). Still open: `pt:journey/practitioner-research-round` names no pilot at stage 2, and what counts as a new version (against a revised one) is not stated.
 3. **Consent.** How a practitioner's consent is obtained and recorded is not defined (gap, `pt:journey/practitioner-research-round`, stage 3); the method cannot say at what point an agent asks for it (`tech.undecided.consent-recording-not-defined`).
 4. **Jurisdiction.** Which US states' (and, if practitioners there take part, Canadian) privacy, recording-consent and AI-disclosure rules apply is not recorded (gap, `tech:journey/agent-interview-method-adaptation`, stage 2); `bss.undecided.privacy-jurisdictions-in-scope`. No source in the RAG.
 5. **Order in this journey.** The method carries the safeguards set in Practitioner research methods, but `pt:journey/practitioner-research-round` names the safeguards at stage 3, after the choice at stage 2. Needs agreement from `pt-product-ontology`.

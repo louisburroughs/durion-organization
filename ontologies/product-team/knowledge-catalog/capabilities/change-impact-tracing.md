@@ -16,6 +16,9 @@ sources:
   - pt:catalog/capability/roadmap-prioritization
   - pt:catalog/capability/production-ai-agent-oversight
   - pt:catalog/capability/approved-knowledge-publishing
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Change impact tracing
@@ -48,15 +51,15 @@ Candidate, from the graph: **mode** AI-autonomous, with deterministic as the sec
 
 ## Starts when
 
-A change of meaning is to be traced: in guide 3's order, after the rule has been approved and the catalog updated. Whether tracing may also run on a proposed change, before approval, to inform it, is not recorded (open question 3).
+A change of meaning is to be traced: in guide 3's order, after the rule has been approved and the catalog updated. A proposed change may also be traced before approval, to inform it (steward survey, Product Evolution 16).
 
-In `pt:journey/external-change-into-roadmap` it is stage 2: a change the team did not choose (a mandatory cross-team change, a retired standard, or a model that is changing or ending) has been received at stage 1, and its effect on the product is assessed. Such a change is not necessarily a change of meaning in the product's catalog (open question 1).
+In `pt:journey/external-change-into-roadmap` the graph still has it at stage 2: a change the team did not choose (a mandatory cross-team change, a retired standard, or a model that is changing or ending) has been received at stage 1, and its effect on the product is assessed. It was decided on 7 December 2026 that Product engineering assesses such a change (Product Evolution 3); this capability traces only a change of meaning that follows from it (open question 1).
 
 ## Ends when
 
 An impact report for the change exists, has been made available to the contributing roles, and has been reviewed afterwards by the Catalog steward, including links it missed (graph, mode reason). The updates the report points to are not this capability: they are guide 3's step 5, in the subdomains that hold the contracts, code, help content and positioning.
 
-In `pt:journey/external-change-into-roadmap` the report is an input to stage 3, "Re-prioritization of the roadmap", where the order is the team's collective decision (`pt:capability/roadmap-prioritization`; [Consensus, never voting](../invariants/consensus-not-voting.md)). The report orders nothing.
+In `pt:journey/external-change-into-roadmap` the input to stage 3, "Re-prioritization of the roadmap", is Product engineering's assessment of the imposed change, not this report (Product Evolution 3); the order is the team's collective decision (`pt:capability/roadmap-prioritization`; [Consensus, never voting](../invariants/consensus-not-voting.md)). The report orders nothing.
 
 ## Exceptions
 
@@ -67,10 +70,12 @@ Settled by the sources:
 - **The report is taken for approved meaning.** It is not: only the approved catalog is authoritative (guidelines rule 2, Established).
 - **The report is wrong or incomplete.** A role reviews it, and missed links, afterwards (graph, mode reason). What follows a finding of the review is not recorded (open question 4).
 
+Decided 7 December 2026 (steward survey, Product Ontology 14; needs agreement from `pt-customer-experience`): Help content currency (`pt:capability/help-content-currency`, Customer onboarding & education) finds the help content a change affects; the content is rewritten there, approved in step with the catalog and published at release; on a rollback the help content reverts, and the catalog reverts only if the meaning is withdrawn.
+
+Decided 7 December 2026 (steward survey, Product Evolution 3 and 16): an imposed change is assessed in Product engineering, whose report is a required input to Roadmap prioritization, and is not traced here unless it changes meaning; a proposed change of meaning may be traced to inform approval, its version is recorded at approval, and it is in force from release.
+
 Not settled; each is an open question:
 
-- An imposed change that changes no meaning in the catalog (open question 1).
-- Tracing a change before it is approved (open question 3).
 - A part of the product that cannot be read for tracing (open question 5).
 
 ## Rules it depends on
@@ -112,9 +117,9 @@ This entry, its specification and its contract were written for the first row. T
 
 ## Open questions
 
-1. **Does this capability assess an imposed change that changes no meaning?** The graph's description is "what a change of meaning affects"; guide 3 limits knowledge-first change control to changes in business meaning. A retired standard, an ending AI model or a mandatory cross-team change may change code or operations without changing any catalog meaning. Whether stage 2 of `pt:journey/external-change-into-roadmap` should use this capability for such a change, or the assessment sits elsewhere (for example in Product engineering, where the model-change notice and approved standards arrive), is for the steward.
+1. **Does this capability assess an imposed change that changes no meaning?** *Decided* (Product Evolution 3): no; Product engineering assesses it. Stage 2 of `pt:journey/external-change-into-roadmap` still uses this capability in the graph; the Product engineering capability that replaces it is not yet named (Product Evolution survey knock-on notes).
 2. **Who assesses at stage 2.** The journey names the Product engineer, the Site reliability engineer and the Roadmap steward; the graph makes the Catalog steward accountable for this capability and gives none of the three an edge to it. Role question, parked in the Management domain map's open questions; the stage's roles may change with question 1.
-3. **Tracing before approval.** Guide 3 orders tracing after the catalog is updated. Whether a proposed change may be traced first, to inform its approval, is not recorded.
+3. **Tracing before approval.** *Decided* (Product Evolution 16): a proposed change may be traced to inform its approval; the report approves nothing.
 4. **What follows a review that finds a missed link or a wrong report** (a new report, who is told). Not recorded.
 5. **A part that cannot be read.** What the report says when code, a contract or help content cannot be traced. Not recorded.
 6. **How the change reaches the capability, and how the report leaves it.** In this journey the change arrives in Product engineering (model-change notice, approved standards) or Project management (mandatory changes); no context-map row brings it into Catalog stewardship & change control. No row carries the report to Product roadmap & improvement or to Product engineering. The rows to Marketing ("accurate positioning") and Customer onboarding & education ("approved knowledge") carry the published language, and whether they also carry an impact report is not recorded. Reported in the run's notes.

@@ -14,6 +14,9 @@ sources:
   - mgmt:rag/organizational-operating-model
   - tech:catalog/capability/adr-and-ddr-practice
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
 ---
 
 # ADR method and templates
@@ -26,7 +29,7 @@ Subdomain **Architecture decision practice (ADRs)**, in the Technical Team's **A
 
 The graph relates the capability to two subdomains outside its domain:
 
-- **Specification & contract methods** (Knowledge Engineering), whose responsibility also names "ADR and DDR practice" (Technical domain map). The graph marks this "overlap to settle"; the capability there is *ADR and DDR practice* ([entry](adr-and-ddr-practice.md)). No context-map row links the two subdomains (open question 1).
+- **Specification & contract methods** (Knowledge Engineering). It was decided that ADR practice sits here, in Architecture decision practice (ADRs), and DDR practice in Specification & contract methods, with an agreed link between them (Technical steward-survey decisions, Knowledge Engineering 10); the capability there is *ADR and DDR practice* ([entry](adr-and-ddr-practice.md)). The link carries identifiers only, in both directions (decided 9 December 2026, tech-057; open question 1).
 - **Product engineering** (Product Team): "recording of its own architecture decisions with the method". No context-map row carries the ADR method to Product Teams; the Product Teams rows in section 4 of the Technical context map do not include Architecture decision practice (ADRs) (open question 2).
 
 ## Roles
@@ -55,13 +58,14 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 Settled by the guidelines, a domain map, a context map or a catalog rule:
 
 - **Each architecture decision is linked to the business decision it implements.** The subdomain's responsibility (Technical domain map) and guide 3, *Established*: "keep technical architecture decisions in ADRs, with links to the business decisions they implement" (rule 10).
+- **A team's consensus record is the business decision.** In a Product Team, choices that change cost, vendors or the whole product (hosting and providers included) need the team's consensus, and that consensus record is the business decision the ADR links to; engineers decide choices inside the product (Product Team steward-survey decisions, Product Development 16).
+- **ADR practice sits here.** DDR practice sits in Specification & contract methods, with an agreed link (Knowledge Engineering 10).
 - **A draft is not the method.** A drafted method is offered only once the Reference architect has adopted it; AI helps draft and decides nothing (graph mode and mode reason; candidate).
 - **Practices, not execution.** The method records, approves or rejects no team's architecture decision: "Practices and tooling only. Product Teams carry out the work for their own products" (Technical domain map, scope decision "Architecture & platform services"); a team stays accountable for its own work ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 and 2, written for Knowledge Engineering and applied here by analogy; see open question 5).
 - **Demonstrate, don't police.** What the method adds binds a team only where a standard approved in the Management Team's **Standards** subdomain says so (Technical context map, design principle 2; Decisions from review, "Who approves technical standards?").
 
 Not settled; each is an open question:
 
-- Whether the ADR method sits here or in Specification & contract methods (open question 1).
 - How the method reaches Product Teams (open question 2).
 - How teams learn that the method changed (open question 3).
 
@@ -92,9 +96,9 @@ No legal point arises: the method is internal practice. Whether architecture dec
 
 ## Open questions
 
-1. **Where ADR practice sits.** The Technical domain map puts "How architecture decisions are recorded" in Architecture decision practice (ADRs) and "ADR and DDR practice" in Specification & contract methods; the graph has a capability in each and marks the overlap "to settle" (gaps in `tech:journey/specification-method-release`, stage 3, and `tech:journey/architecture-decision-recording`, stage 1); `tech.undecided.adr-practice-overlap-not-settled`. The graph's role descriptions give the Reference architect "the ADR method" and the Specification practice coach "DDR records", which suggests a split, but nothing records it. Needs agreement from `tech-knowledge-engineering`.
+1. **Where ADR practice sits.** Settled: ADR practice sits in Architecture decision practice (ADRs) and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10). Decided 9 December 2026 (tech-057): the ADR-DDR link carries identifiers only, in both directions (the id and status of the ADR or DDR, and for a DDR the ADR it should be read with), and no text; the ADR's link to its business decision stays in `business-decision-traceability`; neither practice changes or approves the other's records. The Technical domain map's wording "ADR and DDR practice" for Specification & contract methods is for the steward to correct.
 2. **How the method reaches Product Teams.** The graph relates the capability to the Product Team's Product engineering, but no context-map row in either team carries the ADR method to a Product Team; `tech.undecided.adr-method-route-to-teams-not-agreed`.
 3. **Notice of a changed method.** No capability tells teams that the ADR method changed; `tech.undecided.adr-method-change-notice-not-defined`.
-4. **Which Product Team capability records ADRs.** "pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs" (gap, `tech:journey/architecture-decision-recording`, stage 2). Needs agreement from `pt-product-development`.
+4. **Which Product Team capability records ADRs.** "pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs" (gap, `tech:journey/architecture-decision-recording`, stage 2). Needs agreement from `pt-product-development`. What the ADR links to is settled: the team's consensus record (Product Development 16).
 5. **A rule for Architecture & Standards.** The policy on accountability is written for Knowledge Engineering; no catalog rule states the same for Architecture & Standards, although the domain map's purpose and scope decisions say it.
 6. **Role question, parked:** who holds the Reference architect role belongs in the Management domain map's open questions.

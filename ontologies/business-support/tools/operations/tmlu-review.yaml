@@ -63,16 +63,17 @@ operations:
     purpose: "Record that a review of a member's commitments is open, and on which occasion."
     kind: command
     when_to_use: >-
-      Use it when a member raises that a commitment is not being met, a review falls due or is asked for, work and commitments diverge, or a member returns from a long absence.
+      Use it when any member, the member concerned included, raises a commitment missed by its agreed date, a review falls due or is asked for, a member raises a divergence between work and commitments, or a member returns from a long absence (steward survey, Team Management 7).
     when_not_to_use: >-
       Do not use it for a person who is not a member or has no current TMLU: the first TMLU is negotiated first.
+      Never open a review on a deviation progress tracking shows unless a member raises it, and never by an AI agent on its own.
       It records no result and changes no TMLU.
     inputs:
       - fact: "The occasion for the review"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "What counts as an unfulfilled commitment and who may raise it, and the interval of a scheduled review, are open (contract open questions 2 and 3)."
+        note: "An unfulfilled commitment is one missed by its agreed date, raised by any member (steward survey, Team Management 7). The interval of a scheduled review is open (contract open question 2)."
       - fact: "The member's current TMLU"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
@@ -83,11 +84,10 @@ operations:
         to: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 8]
     errors:
       - "bss.not-found.own-tmlu-review-person-not-a-team-member"
       - "bss.not-found.own-tmlu-record-not-found"
-      - "bss.undecided.own-unfulfilled-commitment-not-defined"
       - "bss.undecided.own-tmlu-review-interval-not-set"
       - "bss.undecided.own-tmlu-review-conduct-not-defined"
     permission: "bss:permission/tmlu-review/record-review-opened"
@@ -97,7 +97,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 (the interval, who may ask and who takes part) and 3 (what counts as an unfulfilled commitment and who says so)."
+    open_note: "Contract open question 2 (the interval and who takes part). Open question 3 is settled: a commitment missed by its agreed date, raised by any member (steward survey, Team Management 7)."
 
   - id: "bss:operation/tmlu-review/propose-commitment-flag"
     purpose: "Prepare, for the people who review, a flag of a commitment that appears not to fit the work delivered."
@@ -166,7 +166,7 @@ operations:
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 9]
     errors:
       - "bss.not-found.own-tmlu-review-not-found"
       - "bss.not-ready.own-tmlu-review-not-held"
@@ -187,5 +187,4 @@ operations:
 
 open_questions:
   - "No event is written: no context-map row carries anything from the team's own Responsibilities & TMLUs to Conflict coaching & advice or to Consensus facilitation & escalation support, so no cross-domain contract exists."
-  - "Contract open question 1: whether the direct discussion of bss:journey/unfulfilled-commitment-resolution, stage 1, is this capability or one of its own."
   - "Contract open question 7: no operation keeps or disposes of a review's result under the retention schedule; where it is kept is not decided."

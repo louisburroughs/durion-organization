@@ -21,6 +21,13 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
 ---
 
 # MCP tool catalog generation: capability contract
@@ -34,6 +41,7 @@ Promises every Product Team that uses it that a released generator version turns
 | The input formats | What an `OpenAPI.yaml` and a `permissions.yaml` hold, as the generator reads them | API documentation & contract tooling (context-map row "OpenAPI.yaml, permissions.yaml"; `tech:journey/mcp-generator-release`, stage 1) | no | always |
 | The need for a version | A new generator, a new feature, a revision of the input formats, or a generator update proposed from a change to the MCP specification | `tech:journey/mcp-generator-release` trigger; MCP specification tracking (same subdomain, `tech:catalog/contract/mcp-specification-tracking`) | no | to write a version |
 | A ready sandbox | That a tools-development sandbox is set up for testing the version | Tools-development sandboxes (Sandbox provisioning; `tech:journey/mcp-generator-release`, stage 4). Open: no context-map row from that subdomain to this one | no | to test |
+| The permission-mapping rules | The rules an approved standard sets for how a generator maps `permissions.yaml` to tools | Technical standards, once Standards has approved them (decisions-steward-survey, AI & Agent Engineering 3). Open: no such standard is approved yet (entry, open question 2) | no | to release |
 | The approval or the decline | The MCP generator maintainer's finding that a tested version may be released, or may not | MCP generator maintainer (`tech:role/mcp-generator-maintainer`) | no | always, before release |
 
 ## Outputs
@@ -42,22 +50,28 @@ Promises every Product Team that uses it that a released generator version turns
 | --- | --- | --- | --- |
 | A generator version awaiting release | A version written with AI and tested in a sandbox; it goes nowhere yet | MCP generator maintainer | no |
 | The released generator version | The version Product Teams may run to generate their own MCP tool catalog | Contracts & MCP tool catalog (Product Team), by the "MCP generators" row; CI/CD practices & pipeline tooling, by the "tool-catalog refresh" row | no |
-| That no version is released | That the release was declined | MCP generator maintainer | no |
+| That no version is released | That the release was declined, the permission-mapping test failed, or the approval was withdrawn after a failed validation or packaging | MCP generator maintainer | no |
+| The register entry of a released version | The generator version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row yet | no |
+| The referral of an over-granting mapping | That a version's mapping grants more than `permissions.yaml` allows | Business Support's Security operations & incident response (decisions-steward-survey, AI & Agent Engineering 3; row decided, open-register tech-052, message "Referral of a mapping that grants more than permissions.yaml allows", customer-supplier; to be drawn in both maps). A second hand-over carries `permissions.yaml` and the access capabilities to Identity & access management (same decision; row to be drawn) | no |
+| The report of operations left out | Which operations the generator left out for lacking documentation or a `permissions.yaml` entry, each named, with the catalog marked incomplete | The Product Team running the generator, in its own pipeline (decisions-steward-survey, AI & Agent Engineering 4; Product Team decisions-steward-survey, Product Ontology 8) | no |
 
 ## Preconditions
 
 1. To write a version: the input formats are given by API documentation & contract tooling (context-map row; `tech:journey/mcp-generator-release`, stage 1 before stage 2).
 2. To test a version: a tools-development sandbox is ready (sandbox policy; same journey, stage 4).
 3. To release: a version exists and has been tested in a tools-development sandbox (specification, first scenario, Given; same journey, stage 4 before stage 5).
-4. To release: Open. Whether the permission mapping must first be checked against Business Support's security policy is not decided (same journey, stage 3, gap).
+4. To release: the version's permission mapping has passed the test against the permission-mapping rules of an approved standard (decisions-steward-survey, AI & Agent Engineering 3; specification, "Release waits on the permission-mapping test against the approved standard"). Open: no such standard is approved yet.
 
 ## Guarantees
 
 1. A released version turns a product's `OpenAPI.yaml` and `permissions.yaml` into the product's MCP tool catalog, each tool described from the API documentation and carrying the permission `permissions.yaml` lists for its operation ("A released generator turns a product's OpenAPI.yaml and permissions.yaml into its MCP tool catalog"; guide 5 and rule 8, Established).
-2. No tool carries a permission the generator assumed; for an operation with no `permissions.yaml` entry, whether the run stops or leaves the operation out is open ("No tool is given an assumed permission"; guide 5, "Enforce authorization at execution time", Established).
+2. No tool carries a permission the generator assumed; an operation lacking documentation or a `permissions.yaml` entry is left out of the catalog and reported by name, the catalog is marked incomplete, and the generator does not stop the team's delivery (Product Ontology 8; "No tool is given an assumed permission"; "An operation lacking documentation or a permissions entry is left out and reported without stopping delivery"; guide 5, "Enforce authorization at execution time", Established; decisions-steward-survey, AI & Agent Engineering 4).
 3. A version is released to Product Teams only once the MCP generator maintainer has approved it; a declined version is not released ("A generator version reaches Product Teams only once the MCP generator maintainer approves its release"; graph mode reason).
 4. The Product Team runs the generator and owns the resulting catalog; the Technical Team runs it for no product and in no production environment, decides nothing about which tools a product's agent is given, and requires no team to use the release ("The team, not the Technical Team, runs the generator and owns the catalog"; Technical domain map, purpose and scope decision; graph relation to Contracts & MCP tool catalog; sandbox policy).
 5. A generated catalog is not access control: the product checks authorization when a tool is called ("A generated catalog is not access control"; guide 5, Established).
+6. No version is released until its permission mapping has passed the test against the approved standard's rules; a mapping that grants more than `permissions.yaml` allows is not released and is referred to Business Support's Data Management & Security ("Release waits on the permission-mapping test against the approved standard"; "A mapping that grants more than permissions.yaml allows is referred to Business Support"; decisions-steward-survey, AI & Agent Engineering 3).
+7. The owning capability approves the build and the release; a failed validation or packaging withdraws the approval, and the version is not offered as released ("A failed validation or packaging withdraws the approval"; decisions-steward-survey, AI & Agent Engineering 8).
+8. Every released version is entered in the one register of recommendations and adoptions, with the teams that adopt it ("A released version is entered in the one register"; decisions-steward-survey, AI & Agent Engineering 1).
 
 ## Error behaviour
 
@@ -71,9 +85,10 @@ Promises every Product Team that uses it that a released generator version turns
 | A version is to be released, or relied on, before the MCP generator maintainer has approved it | `tech.not-ready.generator-release-not-approved` | It goes nowhere (guarantee 3) | Puts the version to the MCP generator maintainer |
 | The MCP generator maintainer declines a version | `tech.declined.generator-release-not-accepted` | It is not released; a version released earlier is unchanged (guarantee 3) | Changes the version and proposes it again |
 | A version is to be released, declined or read and none exists | `tech.not-found.generator-version-not-found` | Nothing is changed or returned | Checks which version is meant |
-| A version is to be released and no rule says whether its permission mapping is first checked against Business Support's security policy | `tech.undecided.generator-security-check-not-defined` | Nothing is described as checked on an assumed rule | Stops and raises the open question (entry, open question 2) |
-| A version is to be released and it is not decided whether MCP tool generation or Component maintenance and release releases it | `tech.undecided.generator-release-route-not-decided` | Nothing is released on an assumed route | Stops and raises the open question (entry, open question 3) |
-| A version is to be written, or run by a team, and it is not decided what it does with an operation that has no `permissions.yaml` entry | `tech.undecided.missing-permission-entry-handling-not-defined` | No permission is assumed (guarantee 2) | Stops and raises the open question (entry, open question 1) |
+| A version is to be released and no standard setting the permission-mapping rules has been approved | `tech.not-ready.permission-mapping-standard-not-approved` | It is not released; nothing is described as tested on an assumed rule (precondition 4) | Raises the need for the standard with Technical standards; waits |
+| A version's permission mapping fails the test against the approved standard | `tech.declined.permission-mapping-test-failed` | It is not released (guarantee 6) | Corrects the generator and tests it again |
+| The test finds that a version's mapping grants more than `permissions.yaml` allows | `tech.declined.permission-mapping-grants-beyond-permissions-file` | It is not released, and it is referred to Business Support's Data Management & Security (guarantee 6) | Corrects the generator; Business Support decides whether it is a security incident |
+| A validation or packaging of an approved version fails | `tech.withdrawn.generator-approval-withdrawn` | The approval is withdrawn and the version is not offered as released (guarantee 7) | Corrects the version and puts it for approval again |
 | The capability is asked to run a generator for a product, generate, hold or change a product's catalog, decide which tools a product's agent gets, set a permission, require a team to use a release, package the refresh into a pipeline or validate a generator in another language | `tech.declined.outside-mcp-tool-catalog-generation` | None of it is done here (guarantee 4) | The team generates and exposes its own catalog (MCP catalog generation, Agent tool exposure, Permissions catalog maintenance); Tool-catalog refresh in pipelines; Generator validation for other languages |
 
 ## Rules enforced
@@ -82,6 +97,7 @@ Promises every Product Team that uses it that a released generator version turns
 - Product ontology guidelines, rule 8 and guide 5, "Generate the human and machine interfaces" and "Keep the MCP catalog in sync" (Established): guarantees 1, 2 and 5. No catalog entry.
 - Technical domain map, purpose and scope decision "Production operations": guarantee 4. No catalog entry.
 - Guarantee 3 rests on the graph's candidate mode and its reason; no rule in a catalog states it.
+- Guarantees 6, 7 and 8 rest on the Technical Team's steward-survey decisions (AI & Agent Engineering 3, 8 and 1); no catalog policy states them yet.
 
 ## Related capabilities
 
@@ -104,8 +120,8 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 
 ## Open questions
 
-1. What a generator does with an operation that has no `permissions.yaml` entry (entry, open question 1).
-2. Whether the permission mapping is checked against Business Support's security policy before release; precondition 4 is open (entry, open question 2).
-3. Who releases a generator version (entry, open question 3).
+1. Decided: an operation lacking documentation or a `permissions.yaml` entry is left out and reported without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4).
+2. Decided: release waits on a test of the permission mapping against an approved standard (decisions-steward-survey, AI & Agent Engineering 3). Open: no such standard is approved yet (entry, open question 2).
+3. Decided: the owning capability approves build and release, and released versions are entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Open: the rows for the register entry and the referral (entry, open question 3).
 4. How the team's exposure decision reaches the generator (entry, open question 4).
 5. No context-map row from Tools-development sandboxes to MCP tool generation; the third input is partly open.

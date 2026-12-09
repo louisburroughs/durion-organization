@@ -45,20 +45,21 @@ operations:
       - fact: "The period to be locked"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-        required: open
-        note: "Open: what the controls do at the review and lock of a period (contract open question 3)."
+        required: conditional
+        note: "At the lock of a period: every alert must be cleared or carried forward with a reason (Finance & Investor Relations 9)."
     outputs:
       - fact: "The result of the check"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
+      - fact: "The state of the alerts for a period"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 6, 7]
+    guarantees: [1, 2, 6, 7, 8, 9]
     errors:
       - "mgmt.not-ready.fraud-prevention-strategy-not-received"
       - "mgmt.undecided.fraud-controls-not-defined"
-      - "mgmt.undecided.transaction-held-by-fraud-control"
       - "mgmt.undecided.fraud-control-ai-limits-not-set"
-      - "mgmt.undecided.fraud-controls-at-period-lock"
       - "mgmt.undecided.fraud-controls-outside-named-areas"
     permission: "mgmt:permission/financial-fraud-controls/record-transaction-check"
     callers:
@@ -75,7 +76,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the outcomes of the checks stand."
     open: true
-    open_note: "What the controls are, whether a transaction may be blocked or held and who releases it, and the limits the AI works within are open (contract open questions 1, 2 and 4)."
+    open_note: "Settled: a control holds but never rejects, a role other than the requester releases, and a period locks only with alerts cleared or carried forward (Finance & Investor Relations 9). Open: what the controls are and the AI's limits beyond holding (contract open questions 1 and 4). The release operation and the codes for a self-release and an uncleared alert are to be added (knock-on notes)."
 
   - id: "mgmt:operation/financial-fraud-controls/issue-fraud-alert"
     purpose: "Raise an alert for an anomaly a control has found."
@@ -98,11 +99,16 @@ operations:
       - fact: "A fraud alert"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
+      - fact: "Findings, without names"
+        to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "A finding implicating someone in Accounting & financial reporting"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 10]
     errors:
       - "mgmt.not-permitted.finding-about-a-person-by-fraud-controls"
-      - "mgmt.undecided.fraud-alert-about-controls-operator"
     permission: "mgmt:permission/financial-fraud-controls/issue-fraud-alert"
     callers:
       roles:
@@ -115,7 +121,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, the alert and its outcome."
     open: true
-    open_note: "Who reviews an alert that concerns the accountable role holder or someone who applies the controls is open (contract open question 5)."
+    open_note: "Settled (Finance & Investor Relations 9): findings reach Compliance without names, except a finding implicating someone in Accounting & financial reporting, handed over by name for an outside investigator. No context-map row yet carries findings to Compliance."
 
   - id: "mgmt:operation/financial-fraud-controls/list-fraud-alerts"
     purpose: "List the alerts raised for an area or a period, with what became of each."
@@ -139,7 +145,6 @@ operations:
     guarantees: [4, 5]
     errors:
       - "mgmt.not-found.fraud-alert-not-found"
-      - "mgmt.undecided.fraud-alert-about-controls-operator"
     permission: "mgmt:permission/financial-fraud-controls/list-fraud-alerts"
     callers:
       roles:
@@ -149,8 +154,50 @@ operations:
     open: true
     open_note: "Which security, privacy and retention rules bind the alerts is open (contract open question 8)."
 
+  - id: "mgmt:operation/financial-fraud-controls/issue-held-transaction-release"
+    mode: ai-led-human-approved
+    purpose: "Release a payment, claim or card spend a control has held, by a role other than the one that requested it."
+    kind: command
+    when_to_use: >-
+      Use it when a role holder has read the alert on a held transaction and decides it is to go
+      on (Finance & Investor Relations 9: a control holds but never rejects).
+    when_not_to_use: >-
+      Never called by an AI agent, and never by the role that requested the transaction. It
+      rejects nothing and makes no finding about a person.
+    inputs:
+      - fact: "A fraud alert"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: always
+      - fact: "The decision to release"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The release of a hold"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+    preconditions: [2, 3]
+    guarantees: [4, 8]
+    errors:
+      - "mgmt.not-permitted.release-by-requester"
+      - "mgmt.not-found.fraud-alert-not-found"
+    permission: "mgmt:permission/financial-fraud-controls/issue-held-transaction-release"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the held transaction goes on, released by a role other than its requester."
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 9). The item that is released reaches Payables, or the area where it arose (the contract names the subdomain where the transaction arose). The operation shows a person's confirmation before an outward effect, which mgmt-082(b) shows as an ai-led-human-approved secondary mode; the capability's graph mode has none (see the notes, Open points)."
+
 open_questions:
   - "No operation changes a control: who may change one, and whether Compliance agrees, is not recorded (mgmt.undecided.fraud-control-change-authority has no operation that raises it). Under the mode's rule such a command would have to be unattended, and nothing says an AI may change a control by itself."
-  - "No operation holds or releases a transaction: blocking and holding are open (mgmt.undecided.transaction-held-by-fraud-control is listed on record-transaction-check, where it can surface)."
+  - "A held transaction is released by issue-held-transaction-release (Finance & Investor Relations 9: hold, never reject; a role other than the requester releases; open register item mgmt-040). Its permission is added with scripts/generate_tools.py."
   - "No event is defined: the strategy comes over a context-map row whose cross-domain contract is Compliance's to write, and the control status for Compliance's testing and fraud risk for Enterprise risk have no context-map row."
   - "The Compliance officer is not a caller: control testing reaches the controls in mgmt:journey/control-testing-cycle, stage 2, with no context-map row from Accounting & financial reporting to Compliance."

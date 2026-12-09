@@ -2,11 +2,11 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/release-planning-and-rollback
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/release-deployment; pt:catalog/contract/incident-response; tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/release-deployment; pt:catalog/contract/incident-response; tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10, Product Ontology 11, Product Ontology 14)
 # Roles are candidates from the Product Team graph. No times, thresholds or risk levels are stated because none is recorded.
 # The Delivery engineer's acceptance of the deployment risk rests on the graph's candidate mode (AI-led and human-approved)
 #          and its reason ("a role accepts the deployment risk for each release"); that it is this role is Proposed.
-# Not specified because undecided: who decides a roll-back during a product incident; how a higher-risk release is agreed;
+# Not specified because undecided: how a higher-risk release is agreed;
 #          notice of a release to customers themselves; when a roll-back is chosen over a fix; the state of production
 #          after a failed deployment.
 Feature: Release planning and rollback
@@ -40,11 +40,34 @@ Feature: Release planning and rollback
     And the Site reliability engineer checks production health after the roll-back
     And a product incident stays with the Incident coordinator until service is restored
 
+  # Product Team decisions-steward-survey.md, Product Development 1.
+  Scenario: During a product incident the Incident coordinator decides the roll-back and the Delivery engineer carries it out
+    Given a product incident is being handled
+    And a way back was prepared for the release
+    When the Incident coordinator decides to roll the release back
+    Then the roll-back counts as approved
+    And the Delivery engineer carries it out
+
   # Graph edge to Customer support ("destination of notice of what a release changes"); pt:journey/production-release, stage 3.
   Scenario: Customer support is told what a release changes
     Given a release plan stands
     When the release is to go to production
     Then Customer support is told what the release changes
+
+  # Product Team decisions-steward-survey.md, Product Ontology 10 and 11.
+  Scenario: The pre-release report is weighed in the release plan and blocks nothing by itself
+    Given Catalog stewardship & change control has gathered its findings into a pre-release report
+    And no approved standard makes a check in the report blocking
+    When the release is planned
+    Then the report is weighed with the release's deployment risk
+    And no finding in it blocks the release by itself
+
+  # Product Team decisions-steward-survey.md, Product Ontology 14.
+  Scenario: A roll-back is reported to Catalog stewardship, which reverts the catalog only if the meaning is withdrawn
+    Given a release that changed the catalog's meaning has been rolled back
+    When the roll-back is reported to Catalog stewardship & change control
+    Then the help content reverts with the release
+    And the catalog reverts only if the meaning is withdrawn
 
   # Product Team context map, design principle 2; tech cross-domain contract, Permitted interactions.
   Scenario: An offered release and roll-back practice is advice the team adopts by choice

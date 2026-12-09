@@ -20,13 +20,13 @@ operations:
     purpose: "Ask the third-party expert service to supply or check the legal content of a training on a recurring legal constraint."
     kind: command
     when_to_use: >-
-      Use it when recurring questions, a team's request or an approved change in the
-      obligations view show a training need and the legal content is to be supplied or
-      checked by the outside service.
+      Use it when recurring questions, a team's request, or a change in the law that
+      Compliance has recorded in the obligations register show a training need and the
+      legal content is to be supplied or checked by the outside service.
     when_not_to_use: >-
       Do not use it for a team's question about its own plan: that is legal constraint
-      explanation or compliant-path design. Do not use it for a change in the law that the
-      Regulatory advisor has not approved into the obligations view.
+      explanation or compliant-path design. Do not use it for a change in the law that is
+      not yet in Compliance's obligations register.
     inputs:
       - fact: "Training need"
         from: "open"
@@ -34,10 +34,10 @@ operations:
         required: always
         note: "Recurring questions from Service usage & demand reporting or a team's request; no context-map row carries either (contract open question 2)."
       - fact: "Approved change in the obligations view"
-        from: "bss:subdomain/regulatory-compliance-advisory"
+        from: "mgmt:subdomain/compliance"
         personal_data: false
         required: conditional
-        note: "When the need is a change in the law."
+        note: "When the need is a change in the law: the obligation as recorded in Compliance's obligations register, the single source (Legal 14). The fact name still says 'view'."
       - fact: "Recurring contract, IP and licence topics"
         from: "bss:role/contract-counsel"
         personal_data: false
@@ -55,7 +55,7 @@ operations:
     preconditions: [1, 2, 4]
     guarantees: [2, 6]
     errors:
-      - "bss.not-ready.obligation-view-change-not-approved"
+      - "bss.not-ready.obligation-change-not-in-register"
       - "bss.undecided.jurisdictions-involved-not-listed"
       - "bss.undecided.legal-awareness-training-handover-message"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
@@ -133,10 +133,10 @@ operations:
         required: open
         note: "No context-map row carries it (contract open question 2)."
       - fact: "Approved change in the obligations view"
-        from: "bss:subdomain/regulatory-compliance-advisory"
+        from: "mgmt:subdomain/compliance"
         personal_data: false
         required: conditional
-        note: "When the training or notice concerns a change in the law."
+        note: "When the training or notice concerns a change in the law: as recorded in Compliance's obligations register (Legal 14), including whether the law requires the training (Legal 6)."
     outputs:
       - fact: "Proposed training release"
         to: "bss:role/regulatory-advisor"
@@ -145,11 +145,10 @@ operations:
     guarantees: [1, 4, 5]
     errors:
       - "bss.not-ready.legal-training-content-not-checked"
-      - "bss.not-ready.obligation-view-change-not-approved"
+      - "bss.not-ready.obligation-change-not-in-register"
       - "bss.not-permitted.mandatory-change-declared-in-shared-services-management"
       - "bss.not-permitted.legal-awareness-training-as-a-condition"
       - "bss.undecided.legal-change-to-mandatory-change"
-      - "bss.undecided.required-legal-training"
       - "bss.undecided.jurisdictions-involved-not-listed"
     permission: "bss:permission/legal-awareness-training/propose-training-release"
     callers:
@@ -166,7 +165,7 @@ operations:
       moment: before_effect
       what_is_approved: "The training release or notice, before any team is taught or told."
     open: true
-    open_note: "How a legal change becomes a mandatory change (contract open question 1) and whether training may be required of a team (open question 3) are open."
+    open_note: "Training is required only where the law requires it and Compliance publishes it (Legal 6). Whether Compliance or Shared services management declares a mandatory change to teams is still open (contract open question 1)."
 
   - id: "bss:operation/legal-awareness-training/approve-training-release"
     purpose: "Approve a proposed legal awareness training release or notice so that teams can take it."

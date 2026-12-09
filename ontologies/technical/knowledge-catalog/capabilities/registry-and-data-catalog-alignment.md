@@ -16,6 +16,9 @@ sources:
   - bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
   - tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them
   - tech:catalog/capability/semantic-model-registration
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-056)
 ---
 
 # Registry and data catalog alignment
@@ -49,6 +52,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **determinis
 
 - In this journey: a business data asset has an owner, a steward and a classification (stages 2 and 3) and reaches stage 4, "Catalog entry and alignment with the semantic model registry", where the data catalog records it and, where a model was offered for it, the registry records that model (`bss:journey/business-data-asset-onboarding`).
 - In its home journey: "A review point is reached, or either the registry or the data catalog changes" (`tech:journey/registry-data-catalog-alignment`, trigger). The review points are not recorded.
+- A data asset is retired in the data catalog: the retirement triggers a comparison (Knowledge Engineering 5; `bss:journey/business-data-asset-onboarding`, stage 7).
 
 ## Ends when
 
@@ -62,10 +66,11 @@ Settled by a domain map, a context map or a catalog rule:
 - **The model is the governing team's.** Alignment changes the registry's record of a model, never the model's meaning; a difference that would need the model changed goes to its governing team ([policy](../policies/shared-semantic-models-are-governed-by-the-team-that-built-them.md), point 1).
 - **No product ontology moves.** Neither the catalog nor the registry takes over a product ontology ([Business Support policy](../../../business-support/knowledge-catalog/policies/data-catalog-leaves-product-ontologies-with-their-teams.md)).
 - **Approval before effect.** No proposed alignment changes anything until the Semantic registry curator approves it (graph mode, candidate).
+- **Neither side changes the other automatically.** When the registry and the data catalog disagree, neither the Shared semantic model registry nor the data catalog changes the other automatically: a comparison lists the difference, and the model's governing team is told. A data asset's retirement in the data catalog triggers that comparison (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 5).
+- **One owning record per fact.** The data catalog in Data governance & stewardship owns business data assets; the Shared semantic model registry owns models and lists data assets only by reference to the data catalog. When the two disagree, the owner's side changes, and the Data steward role approves changes on the catalog side (decided 7 December 2026, Business Support survey decisions, Data Management & Security 17). Alignment therefore corrects a data asset reference in the registry to follow the catalog, and lists any difference about a business data asset for the catalog side rather than recording the asset in the registry.
 
 Not settled; each is an open question:
 
-- **Which side changes when they disagree:** "Which side changes when they disagree is not decided; the context map has no agreed message for this" (gap, `tech:journey/registry-data-catalog-alignment`, stage 3; Open questions 1).
 - The knowledge formats of the registry and of the data catalog (Open questions 2).
 - Whether the Data steward also approves, or only receives, a listed difference (Open questions 3).
 - What is aligned for an asset with no registered model (Open questions 4).
@@ -88,7 +93,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/registry-and-data-catalog-alignment.md`](../contracts/registry-and-data-catalog-alignment.md) (draft). No cross-domain contract exists for the row "data catalog, stewardship" (Open questions 5).
+[`../contracts/registry-and-data-catalog-alignment.md`](../contracts/registry-and-data-catalog-alignment.md) (draft). Cross-domain contract for the row "data catalog, stewardship": [`../contracts/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship.md`](../contracts/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship.md) (draft; Open questions 5).
 
 ## Personal data
 
@@ -96,10 +101,10 @@ None intended. Alignment compares entries that describe assets and models; where
 
 ## Open questions
 
-1. **Which side changes on a disagreement** (gap, `tech:journey/registry-data-catalog-alignment`, stage 3). Until decided, a difference is listed, and nothing on either side is changed to settle it.
+1. **Which side changes on a disagreement.** Decided 7 December 2026 (Knowledge Engineering 5): neither side automatically; the difference is listed and the model's governing team is told (Exceptions). Decided 9 December 2026 (`FINAL-SET.md` tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping on the Product Team side over the existing two-way "shared model registry" row, as an output of this capability, and a change to the catalog goes through Catalog stewardship & change control as usual.
 2. **Knowledge formats.** The registry's knowledge format is not recorded, nor is the data catalog's (`bss.undecided.data-catalog-format`; Business Support entry, open question 2).
-3. **The Data steward's part.** The graph mode reason says "a role holder approves each one"; the accountable role is the Semantic registry curator. Whether a change that touches the data catalog also needs the Data steward is not recorded; Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1).
+3. **The Data steward's part.** The graph mode reason says "a role holder approves each one"; the accountable role is the Semantic registry curator. Decided 7 December 2026 (Data Management & Security 17): the Data steward approves changes on the catalog side, and the registry's side follows the owning record. Still open: whether that approval covers every catalog entry or only changes that settle a disagreement (`bss-data-management-security`'s open point); Data catalog maintenance records entries without prior approval and the Data steward samples them afterwards (`bss:catalog/contract/data-catalog-maintenance`, guarantee 1).
 4. **Assets with no registered model.** Whether stage 4 aligns anything for a business data asset that has no model in the registry (Semantic model registration, open question 1).
-5. **The cross-domain contract** for the two-way row "data catalog, stewardship" is not written; what crosses each way and which side owns which part is not recorded (`bss:catalog/contract/data-catalog-maintenance`, open question 5). Needs agreement from `bss-data-management-security`.
+5. **The cross-domain contract** for the two-way row "data catalog, stewardship" is written (draft; decided 9 December 2026, `FINAL-SET.md` tech-056: Business Support Data governance & stewardship to `tech:subdomain/shared-semantic-model-registry`, message "Data asset retired"): [`../contracts/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship.md`](../contracts/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship.md). Which side owns which part is decided (Data Management & Security 17: the catalog owns business data assets, the registry owns models and refers to data assets); what crosses each way, and how licence and decision records are held, are not recorded (licence and decision records need agreement from `bss-legal`, `tech-architecture-standards` and this domain) (`bss:catalog/contract/data-catalog-maintenance`, open question 5). Needs agreement from `bss-data-management-security`.
 6. **Review points** of the home journey's cycle are not recorded.
 7. **Role question, parked:** who holds the Semantic registry curator role belongs in the Management domain map's open questions.

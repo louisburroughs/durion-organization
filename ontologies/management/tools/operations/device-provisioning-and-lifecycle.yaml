@@ -119,7 +119,7 @@ operations:
     errors:
       - "mgmt.undecided.not-equipped-by-first-day"
       - "mgmt.withdrawn.selected-person-withdrew"
-      - "mgmt.undecided.eligibility-unverified-after-agreement"
+      - "mgmt.declined.published-condition-not-met"
     permission: "mgmt:permission/device-provisioning-and-lifecycle/record-device-issued"
     callers:
       roles:

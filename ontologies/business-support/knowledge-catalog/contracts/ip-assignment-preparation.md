@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/ip-assignment-preparation
 graph_nodes: [bss:capability/ip-assignment-preparation]
-sources: [bss:catalog/capability/ip-assignment-preparation, bss:catalog/specification/ip-assignment-preparation, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/ip-ownership-and-assignment-approval, mgmt:catalog/contract/product-sale-and-spin-off, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/ip-assignment-preparation, bss:catalog/specification/ip-assignment-preparation, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/ip-ownership-and-assignment-approval, mgmt:catalog/contract/product-sale-and-spin-off, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)]
 ---
 
 # IP assignment preparation: capability contract
@@ -61,7 +61,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | This capability is asked to approve, sign or carry out an assignment | `mgmt.not-permitted.ip-assignment-outside-management-team` | No intellectual property is assigned by it (guarantee 3) | Takes the prepared assignment to approval |
 | A licence of Durion's IP to others is asked for | `mgmt.not-permitted.ip-licensing-out-of-scope` | Nothing is prepared (guarantee 5) | None here: out of scope for now |
 | The outside service does not deliver the draft | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is handed over, and no draft is written in its place (guarantee 2). Open: what happens next | Open (entry, open question 8) |
-| The record of the assets concerned is needed and no source says where it is kept | `mgmt.undecided.ip-record-holder` | Open | Stops and raises the open question (entry, open question 5) |
+| The record of the assets concerned is needed and no source says where it is kept | `mgmt.undecided.ip-record-holder` | Settled by conflict 11 (the one record is kept in Intellectual property support, `bss:capability/ip-recording`); the code is to be retired by the Management Team | Reads the one record (entry, open question 5, closed) |
 | The Management Team's decision is to come back and no agreed message carries it | `bss.undecided.ip-assignment-decision-return-message` (*new*) | Open | Stops and raises the open question (entry, open question 4) |
 | The need for an assignment comes from another domain and no agreed message carries it | `bss.undecided.ip-assignment-need-message` (*new*) | Open | Stops and raises the open question (open question 2) |
 | The instruction would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |

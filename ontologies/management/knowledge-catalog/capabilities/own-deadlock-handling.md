@@ -15,11 +15,17 @@ sources:
   - mgmt:catalog/contract/common-consensus-decision-making
   - mgmt:catalog/capability/consensus-decision-making
   - mgmt:catalog/capability/team-decision-recording
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
 ---
 
 # Own-deadlock handling
 
 Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching through it, and, if that does not resolve it, to the CEO or the CTO to decide, by the domain the matter belongs to and its weight.
+
+What the CEO's or the CTO's answer does depends on the subject (Management domain map, Decisions from review, 7 December 2026, steward survey Team Management 2; founder intention I-11): on **strategy and product direction** the CEO's answer settles the matter; on **technical matters** the CTO's answer settles it; on **people and hiring, finance and sales** the answer is **direction only**, and the team must then reach consensus itself; **reserved matters** (such as debt, equity and a sale of the company) need **both** the CEO and the CTO, with no tie-breaker. Business Support coaches the team first in every case.
 
 It handles the Management Team's **own** deadlocks only. A deadlock another team escalates is resolved in Governance ([Escalated deadlock resolution](escalated-deadlock-resolution.md), a separate capability); this capability comes into that journey only when the Management Team itself cannot reach consensus on the matter before it.
 
@@ -55,7 +61,7 @@ When a failed consensus counts as a deadlock is not defined (Open questions, 1).
 One of two outcomes (`mgmt:journey/mgmt-own-deadlock`, Outcome):
 
 - the team resolves the matter itself, by consensus, after Business Support's coaching; or
-- the CEO or the CTO has decided the matter.
+- the CEO or the CTO has answered the matter: an answer that settles it (strategy and product direction, the CEO; technical matters, the CTO; a reserved matter, both), or direction returned to the team (people and hiring, finance and sales), after which the team must reach consensus itself.
 
 Recording the outcome is [Team decision recording](team-decision-recording.md) and carrying it out is team work planning, both separate capabilities.
 
@@ -64,21 +70,25 @@ Recording the outcome is [Team decision recording](team-decision-recording.md) a
 Settled by a source:
 
 - **Coaching comes first.** The matter goes to Business Support for coaching before it goes to the CEO or the CTO (Management domain map, Consensus decisions & escalation; Decisions from review, "How are the Management Team's own deadlocks resolved?").
-- **A hiring decision comes back as direction.** For a decision to open a vacancy or to select a new member, what the CEO or the CTO decides on the deadlock is direction to the team, not the team's decision: the team must then reach consensus itself, and no vacancy is opened and nobody is handed over for employment on that outcome alone (Decisions from review, 5 December 2026, "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?").
+- **The subject decides what the answer does.** On strategy and product direction the CEO's answer settles the matter; on technical matters the CTO's answer settles it; on people and hiring, finance and sales the answer is direction only and the team must then reach consensus itself; reserved matters need both the CEO and the CTO, with no tie-breaker (Decisions from review, 7 December 2026, "When the Management Team cannot reach consensus on its own matter and coaching has not settled it, does the CEO's or the CTO's answer settle it?").
+- **A hiring decision comes back as direction.** For a decision to open a vacancy or to select a new member, what the CEO or the CTO decides on the deadlock is direction to the team, not the team's decision: the team must then reach consensus itself, and no vacancy is opened and nobody is handed over for employment on that outcome alone (Decisions from review, 5 December 2026, "When a hiring decision has gone through consensus facilitation and escalation, does the outcome count as the team's own decision?"; confirmed for people and hiring on 7 December 2026).
+- **A declared emergency follows its own rows.** In an emergency that cannot wait for the team's consensus, the CEO or the CTO, by the emergency's domain, takes the binding decisions for its duration, reviewed afterwards; that is not this route (Decisions from review, 7 December 2026, steward survey Risk & Compliance 1).
 - **Steps taken, never coaching content.** The referral to the CEO or the CTO carries the steps taken only (`mgmt:journey/mgmt-own-deadlock`, stage 3; Business Support domain map, Consensus facilitation & escalation support: "the process history, not the content of coaching").
 - **Never a vote.** A deadlock is not settled by a majority or a tie-breaker inside the team (`pt:catalog/invariant/consensus-not-voting`, extended to the Management Team by its domain map).
-- **Another team's deadlock is not handled here.** It is resolved in Governance (Management context map, "escalated deadlocks in").
+- **Another team's deadlock is not handled here.** It is resolved in Governance by the Management Team's consensus (Management context map, "escalated deadlocks in"; steward survey decision, Strategy & Governance 6). Only when the Management Team cannot agree on it does this route apply; a CEO or CTO who is party to the matter then steps aside for the other, and the escalating team is told that the matter has stalled (same decision).
+
+- **Which matter falls under which subject** (The Board, 9 December 2026, open register mgmt-085): *technical matters* (the CTO settles) are Standards and Shared services management where the matter is technical, plus the Technical Team's standards proposals; *strategy and product direction* (the CEO settles), *people and hiring* (direction only) and the reserved *debt, equity and sale of the company* (both, no tie-breaker) are as the Decisions from review say; *finance and sales* (direction only) include a team's pricing or contract above the limit. A matter that fits no subject, or two (Governance's own operating rules, Risk & Compliance outside an emergency, Workplace technology, Procurement), is direction only and is never a tie-break inside the team. Governance keeps the classification on the executive decision list and the board approves a change to it. What the reserved list holds may be policy content, owned by Governance.
 
 Not settled; each is an open question:
 
-- Which matters go to the CEO and which to the CTO, and which count as weighty enough.
+- Which matters count as weighty enough.
 - A deadlock in which the CEO or the CTO is one of the members who disagree, or has a personal stake.
-- For a matter other than a hiring decision, whether what the CEO or the CTO decides stands as the outcome or is direction to the team.
-- The team still cannot reach consensus after direction on a hiring decision.
+- A reserved matter on which the CEO and the CTO do not agree.
+- The team still cannot reach consensus after direction.
 
 ## Rules it depends on
 
-No new rule is written. The route itself rests on a recorded decision and no policy or invariant in a catalog states it yet (Open questions, 9).
+No new rule is written. The route itself rests on recorded decisions ("How are the Management Team's own deadlocks resolved?" and its refinement of 7 December 2026) and no policy or invariant in a catalog states it yet (Open questions, 9).
 
 - [Consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md) (Product Team, draft; worded for a Product Team, extended to the Management Team by its domain map).
 - [Hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md) (Management Team, draft): a hiring decision stays the team's own.
@@ -107,14 +117,14 @@ That named members disagree on a matter, and each member's position, are persona
 ## Open questions
 
 1. **When a failed consensus is a deadlock.** No source says how long or how often the team must have tried, or who says so. The same point is open for every team (common consensus contract, open question 2).
-2. **CEO or CTO.** Which domains' matters go to the CEO and which to the CTO is not set, and which matters count as weighty enough is not set (Management domain map, Decisions from review; open question 6 there; gaps at stages 3 and 4 of `mgmt:journey/mgmt-own-deadlock`). Until it is, nothing says which of the two decides a given matter.
+2. **CEO or CTO.** *Partly settled (Decisions from review, 7 December 2026):* strategy and product direction go to the CEO, technical matters to the CTO, reserved matters to both; on people and hiring, finance and sales the answer is direction. *Settled (open register mgmt-085, 9 December 2026):* which matters fall under which subject (see Exceptions; a matter that fits no subject or two is direction only). Not set: which matters count as weighty enough, nor who gives the direction on people and hiring, finance and sales (gaps at stages 3 and 4 of `mgmt:journey/mgmt-own-deadlock`; Management domain map, open question 6).
 3. **The decider is party to the deadlock.** The CEO and the CTO are in the Management Team. No source says what happens when the one who would decide is among the members who disagree, or has a personal stake in the matter (see [Decision conflict handling](decision-conflict-handling.md), used at the same stage).
-4. **What the decision is, outside hiring.** The decision of 5 December 2026 makes the CEO's or the CTO's decision direction to the team for a hiring decision only. The domain map says "the CEO or the CTO decides" for the rest; whether that outcome stands without the team's consensus is not stated in so many words.
-5. **Still no consensus after direction** on a hiring decision: not recorded (common consensus contract, open question 12).
+4. *Settled (Decisions from review, 7 December 2026; steward survey Team Management 2):* it depends on the subject (see above).
+5. **Still no consensus after direction** (now on people and hiring, finance and sales): not recorded (common consensus contract, open question 12). Nor is what follows when the CEO and the CTO do not agree on a reserved matter.
 6. **When coaching has "not resolved" the matter.** No source says who judges that, or after how long.
-7. **An escalated deadlock the Management Team cannot resolve.** `mgmt:journey/escalated-deadlock-resolution` uses this capability at stage 6, and Escalated deadlock resolution is owned by the CEO role with the CTO contributing. Whether the Management Team resolves an escalated deadlock by its own consensus (so that this route applies when it fails) or the CEO resolves it directly is a question for that capability's entry; if the first, a hiring matter would return to the escalating team as direction either way.
+7. *Settled (steward survey decision, Strategy & Governance 6):* the Management Team resolves another team's escalated deadlock by its own consensus; if it cannot agree, this route applies to its decision, a CEO or CTO who is party to the matter steps aside for the other, and the escalating team is told when the matter stalls. Open 3 still stands for the team's own matters.
 8. **No context-map row** carries Governance's operating rules for the route to this subdomain, and none carries the referral to the CEO or the CTO if those roles are taken to act in Governance. Business Support's check of the steps taken (Escalation readiness guidance, Escalation process history, stage 3 of `mgmt:journey/mgmt-own-deadlock`) is assumed to travel on the one row "Coaching through the Management Team's own deadlocks"; the row does not say so. No cross-domain contract exists for that row; Business Support is the side that exposes the coaching.
-9. **No rule in a catalog** states the route. A policy could be written from the decision "How are the Management Team's own deadlocks resolved?"; it was not, to avoid fixing wording while questions 2 to 4 are open.
+9. **No rule in a catalog** states the route. A policy could now be written from the decisions "How are the Management Team's own deadlocks resolved?" and its refinement of 7 December 2026; writing it is a catalog step, not part of carrying the decision through.
 10. **How the outcome is recorded** when the CEO or the CTO decides is open in [Team decision recording](team-decision-recording.md) (open question 1; `mgmt.undecided.executive-outcome-recording`).
 11. **Law.** Whether Delaware corporate law, or the corporation's own documents, bear on a deadlock among those who run the corporation (United States: Delaware for the entity; Canada would differ) is not in the RAG. No law is stated here.
 12. **Role question, parked:** who holds the Management Team consensus facilitator role, and whether it rotates (Management domain map, open question 7).

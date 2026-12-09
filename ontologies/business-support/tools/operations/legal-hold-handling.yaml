@@ -43,7 +43,7 @@ operations:
         to: "mgmt:role/workplace-technology-administrator"
         personal_data: true
     preconditions: [4]
-    guarantees: [4, 5, 7]
+    guarantees: [4, 5, 7, 11, 12]
     errors:
       - "bss.undecided.legal-hold-notice-handover-message"
       - "bss.undecided.legal-hold-holder-confirmation"
@@ -55,7 +55,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "A hold reaches everything Durion holds, so every role that holds records would call it; only this journey's roles are listed. No context-map row carries the check or its answer (contract open question 2). Whether the check must come before accounts are closed or licences released is open (6)."
+    open_note: "Decided (Data Management & Security 14): each disposal checks for holds again when it takes effect, so every holder calls it; only this journey's roles are listed. No context-map row carries the check or its answer (contract open question 2). The leaver journey's stage order is still to be brought in line (6)."
 
   - id: "bss:operation/legal-hold-handling/propose-hold-scope"
     purpose: "Draft what a requested legal hold covers: which kinds of record, held where."
@@ -83,7 +83,7 @@ operations:
         to: "bss:role/records-manager"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 10]
     errors:
       - "bss.not-permitted.legal-hold-requester-not-recognised"
       - "bss.not-found.record-holder-not-identified"
@@ -128,7 +128,7 @@ operations:
         to: "bss:subdomain/records-management-retention"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 3, 4, 8]
+    guarantees: [1, 3, 4, 8, 10, 11, 13]
     errors:
       - "bss.declined.legal-hold-scope-not-accepted"
       - "bss.undecided.legal-hold-notice-handover-message"
@@ -161,16 +161,16 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "An input fact. Who may ask beyond the Legal domain is open (contract open question 4)."
+        note: "An input fact, from the requester that placed the hold only (Data Management & Security 13): Regulatory & compliance advisory through Legal hold requests, or Disputes & claims or Compliance (Management Team)."
     outputs:
       - fact: "The proposed scope of the hold"
         to: "bss:role/records-manager"
         personal_data: true
     preconditions: [3]
-    guarantees: [4, 6]
+    guarantees: [4, 6, 9]
     errors:
       - "bss.not-found.no-legal-hold-recorded"
-      - "bss.undecided.legal-hold-release-requester"
+      - "bss.not-permitted.legal-hold-release-by-another-requester"
     permission: "bss:permission/legal-hold-handling/propose-hold-release"
     callers:
       roles:
@@ -182,8 +182,8 @@ operations:
       approver_role: "bss:role/records-manager"
       moment: before_effect
       what_is_approved: "The release of the hold, before any holder is told that disposal is no longer suspended."
-    open: true
-    open_note: "Who may ask for a hold to be lifted is open (contract open question 4). The output is the hold's scope put to the approver for release."
+    open: false
+    open_note: "Decided (Data Management & Security 13): only the requester that placed the hold may ask to lift it. The output is the hold's scope put to the approver for release."
 
   - id: "bss:operation/legal-hold-handling/approve-hold-release"
     purpose: "Approve the lifting of a legal hold, so that the holders are told and the records return to the retention schedule."

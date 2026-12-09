@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
 ---
 
 # Team failure determination: capability contract
@@ -28,7 +29,7 @@ Promises a Product Team that only the Management Team determines whether it is f
 | The product's results | Product results (Management glossary) | The product's Product Team (context-map row "product results back") | no | always |
 | Risk signals | Delivery, technical and other risk about the product and its team; never a fact about a named member | Enterprise risk (journey stage 1, Enterprise risk register). Open: the row from Enterprise risk to Product portfolio management runs the other way | no | always |
 | The criteria for "failing" | Open: not defined (entry, open question 1) | Open | no | Open |
-| The determination made | That the team is failing, or is not. Open: how it is reached (entry, open question 2) | The Management Team; weighed by the CEO and the CTO (graph; candidates) | no | before anything is recorded |
+| The determination made | That the team is failing, or is not, reached by the Management Team's consensus (Strategy & Governance 11) | The Management Team; weighed by the CEO and the CTO (graph; candidates) | no | before anything is recorded |
 
 ## Outputs
 
@@ -51,11 +52,12 @@ Promises a Product Team that only the Management Team determines whether it is f
 3. No determination is recorded from monitored signals alone; the signals are put before the people who determine ("Monitoring of signals does not determine that a team is failing").
 4. A determination ends nobody's employment: every member remains an employee ("A determination that a team is failing ends nobody's employment"; invariant).
 5. When a team is determined to be failing, the product and delivery risk is passed to Enterprise risk (same scenario; context-map row).
-6. The determination chooses no response: support, cover, rebuilding, transfer and retirement are decided elsewhere. No scenario; from the journey's stages 3 and 4.
+6. The determination itself chooses no response and ends no employment; the response to a failing team (support, cover, rebuilding, transfer or retirement) is chosen here afterwards by the Management Team's consensus and carried out by the capability of that response (Strategy & Governance 11).
+7. A team's health and financial risk reach the portfolio review inside its results report; Enterprise risk's register summary arrives on a new row, and benchmarks and pricing advice are optional inputs (Strategy & Governance 11).
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.product-results-missing` exists; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-ready.product-results-missing` exists; the others are new with this contract. Strategy & Governance 11 settled how the determination is reached (Management Team consensus), so `mgmt.undecided.team-failure-decision-authority` is no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -64,7 +66,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-r
 | A determination is to be recorded and no person's determination stands behind it | `mgmt.not-ready.team-failure-determination-not-made` | Nothing is recorded from signals alone (guarantee 3) | Puts the signals before the people who determine |
 | A determination is asked about and none is recorded for the team | `mgmt.not-found.team-failure-determination-not-found` | Nothing is returned as a determination; the absence is not a finding that the team is not failing | Asks whether a determination is under way |
 | The criteria for "failing" are needed and not defined | `mgmt.undecided.failing-criteria-not-defined` | No determination is tested against an assumed criterion | Stops and raises the open question (entry, open question 1) |
-| No rule says how the determination is reached (consensus, the CEO or the CTO, or with the board) | `mgmt.undecided.team-failure-decision-authority` | Nothing is recorded as a determination | Stops and raises the open question (entry, open question 2) |
 | The team asks to be heard, or contests the determination, and no rule covers it | `mgmt.undecided.team-hearing-before-determination` | Open | Stops and raises the open question (entry, open question 3) |
 | A determination of failing is to be taken as the referral of a termination case | `mgmt.undecided.failure-determination-as-termination-referral` | Nobody's employment is affected (guarantee 4); nothing passes to Employment & separation | Stops and raises the open question (entry, open question 4) |
 | The team in question is not a Product Team | `mgmt.undecided.failure-of-team-other-than-product-team` | Nothing is recorded | Stops and raises the open question (entry, open question 5) |
@@ -96,7 +97,7 @@ No edge to Corrective outcome decisions or Member removal from team, which share
 
 ## Open questions
 
-1. The criteria, and how the determination is reached (entry, open questions 1 and 2). Guarantee 1 cannot be tested against a rule until then.
+1. The criteria (entry, open question 1). Guarantee 1 cannot be tested against a rule until then. How the determination is reached is settled (Strategy & Governance 11).
 2. Whether a determination refers members to a termination case (entry, open question 4). The output is listed and left Open; no row carries it to Employment & separation.
 3. What the team is told and by what contract: the failure decision has no cross-domain contract of its own (entry, open question 6). Needs agreement from `pt-product-evolution`.
 4. Risk signals are an input from Enterprise risk in the journey, while the context-map row runs from Product portfolio management to Enterprise risk; the row from Product Teams to Enterprise risk ("Delivery risk") is the other source. Needs agreement from `mgmt-risk-compliance`.

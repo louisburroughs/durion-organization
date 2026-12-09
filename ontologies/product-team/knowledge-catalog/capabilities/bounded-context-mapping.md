@@ -16,6 +16,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/capability/strategic-domain-modeling
   - pt:catalog/contract/strategic-domain-modeling
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
 ---
 
 # Bounded context mapping
@@ -69,9 +70,10 @@ Settled by the sources:
 - **A link is taken as a contract.** A link says what flows and by which pattern; APIs and events realize it, and a cross-domain contract is written for it in Contract definition (guide 2, step 2; guidelines rule 7, *Established*).
 - **The map is taken for approved meaning.** It becomes part of the authoritative catalog only through Catalog stewardship & change control (context map, "Agreed models are recorded in the catalog"; guidelines, rule 2, *Established*).
 
+- **A role confirms the map alone.** It is not agreed: the context map needs the team's consensus (steward survey, Product Ontology 1, decided 7 December 2026).
+
 Not settled; each is an open question:
 
-- What agreement a product's model needs before meaning is approved, and who in the team gives it (gap on stage 15 of `pt:journey/existing-product-ontology-build`; open question 1).
 - Whether the context map belongs to the "agreed model" the context-map row carries; the Product Team glossary defines "Agreed model" as the division into subdomains only (open question 2).
 - Where dividing into subdomains ends and context mapping begins (open question 3).
 
@@ -108,7 +110,7 @@ This entry, its specification and its contract were written for the first journe
 
 ## Open questions
 
-1. **What agreement the context map needs, and who gives it.** The journeys put the team's agreement of the model after the map is drawn (existing build, stage 15; scope-change remodeling, stage 4), and the gap on stage 15 says the guidelines "do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it". The specification follows the journeys (the team agrees by consensus); if the Domain modeler's confirmation is enough, scenario 1 and precondition 2 change.
+1. *Decided 7 December 2026 (steward survey, Product Ontology 1):* the context map needs the team's consensus, as the specification already says; the Domain modeler's confirmation is not enough.
 2. **Whether the context map is part of the "agreed model".** The glossary's "Agreed model" covers the division into subdomains; the context-map row "agreed model" does not say whether contexts and links travel on it. No other row carries a context map to Catalog stewardship & change control.
 3. **Where subdomains end and contexts begin.** Guide 2 puts subdomains with bounded contexts in step 2; the graph puts subdomains in Strategic domain modeling and contexts here (same question as `pt:catalog/capability/strategic-domain-modeling`, open question 6).
 4. **The design rules are proposed, not approved.** What the AI checks a map against is guide 2's *Proposed* context-mapping guidance and the repository's own design rules; none is an approved standard.

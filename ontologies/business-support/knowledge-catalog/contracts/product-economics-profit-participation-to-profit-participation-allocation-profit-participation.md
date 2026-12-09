@@ -7,15 +7,17 @@ supersedes:
 contract_kind: cross-domain
 context_map_link:
   from: bss:subdomain/product-economics-profit-participation
-  to: pt:subdomain/profit-participation-allocation
+  to: pt:subdomain/team-budget-pl
   carries: "team P&L explained, profit participation"
   maps:
     - ontologies/business-support/domain-models/context-map.md
     - ontologies/product-team/domain-models/context-map.md
 graph_nodes:
   - bss:subdomain/product-economics-profit-participation
-  - pt:subdomain/profit-participation-allocation
+  - pt:subdomain/team-budget-pl
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-095)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/domain-map.md
@@ -36,13 +38,15 @@ The two maps word the row identically:
 - Business Support context map, section 4, "Product Teams": `| Product economics & profit participation | team P&L explained, profit participation | Out to the team |` (`ontologies/business-support/domain-models/context-map.md`). This table does not name the Product Team subdomain.
 - Product Team context map, section 4, "Business Support Team": `| Profit participation allocation | team P&L explained, profit participation | Into the Product Team |` (`ontologies/product-team/domain-models/context-map.md`). This table does not name the Business Support subdomain.
 
-The two ends are joined by the identical text and by the graph, which relates `bss:capability/profit-participation-calculation` to `pt:subdomain/profit-participation-allocation` ("destination of the amount allocated there"). At domain level the pattern is **Open host service** in the Business Support map: "Financial Advisory → Product Teams ... each team's P&L explained. The team decides; advice never becomes approval."
+**Re-pointed (open register bss-095; Financial Advisory 3):** the row's Product Team end is Team budget & P&L, where Profit participation allocation and Pricing & subscriptions read the message. This contract's front matter is re-pointed to `pt:subdomain/team-budget-pl`; the contract id keeps its old name (ids are stable). Both maps' rows still end in Profit participation allocation until the cartographer redraws them (needs agreement from `pt-finance`).
+
+The two ends were joined by the identical text and by the graph, which relates `bss:capability/profit-participation-calculation` to `pt:subdomain/profit-participation-allocation` ("destination of the amount allocated there"). At domain level the pattern is **Open host service** in the Business Support map: "Financial Advisory → Product Teams ... each team's P&L explained. The team decides; advice never becomes approval."
 
 Not this link: the Technical Team's row "profit participation" (out to that team) and the Management Team's rows for the rules and the calculated allocations are separate rows.
 
 ## Owner
 
-**Product economics & profit participation**, Financial Advisory domain, Business Support Team, owns the meaning of what is issued (the calculated figure and how it was derived) and so governs this contract. **Profit participation allocation** (Product Team, Finance) is its customer and owns every decision on what the team does with its share. The rules the figure is calculated under are owned by neither: they sit in Accounting & financial reporting (Management Team).
+**Product economics & profit participation**, Financial Advisory domain, Business Support Team, owns the meaning of what is issued (the calculated figure and how it was derived) and so governs this contract. **Team budget & P&L** (Product Team, Finance) is its customer and receives the message; **Profit participation allocation** reads it there and owns every decision on what the team does with its share. The rules the figure is calculated under are owned by neither: they sit in Accounting & financial reporting (Management Team).
 
 ## Exposed
 
@@ -65,7 +69,7 @@ Kind of interface: an **agreed message** issued to the team as part of a service
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Product economics & profit participation (Business Support) | Calculate the team's profit participation under the rules in force and issue it | Decide, change or supply a rule; allocate the team's share or say how it should be spent; pay anything or record anything in the books (capability contract, guarantees 3 and 5) |
-| Profit participation allocation (Product Team) | Receive its profit participation; allocate its share to marketing, bonuses or R&D and set its bonus structure within corporate rules (Product Team domain map) | Treat a figure that has not been issued as its profit participation |
+| Team budget & P&L and Profit participation allocation (Product Team) | Receive its profit participation (in Team budget & P&L, read by Profit participation allocation); allocate its share to marketing, bonuses or R&D and set its bonus structure within corporate rules (Product Team domain map) | Treat a figure that has not been issued as its profit participation |
 
 Where a team's question about, or disagreement with, its figure goes is Open (Open question 2).
 
@@ -86,7 +90,8 @@ Codes are raised by the capability contract; the `bss` ones are in [`errors.md`]
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | No profit participation rule is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | The team waits; nothing is issued |
-| The team's product still runs on a funding envelope, before any profit | `bss.undecided.profit-participation-of-product-on-funding-envelope` | Open; no figure is issued as if a rule covered the case |
+| The team's product still runs on a funding envelope, before any profit | `bss.not-ready.product-has-no-profit` (replaces `bss.undecided.profit-participation-of-product-on-funding-envelope`, Financial Advisory 10) | No figure is issued until the product has profit |
+| The calculated allocation has not been confirmed by Accounting & financial reporting | `bss.not-ready.allocation-not-confirmed-by-accounting` (open register bss-081; Financial Advisory 9) | Nothing is issued; the team waits for the confirmation |
 | A case arises that no rule in force covers | `bss.undecided.profit-rule-does-not-cover-case` | Open; the case is with the Management Team, not the team |
 | The team asks for a figure that has been calculated and not yet approved | `bss.not-ready.profit-participation-result-not-approved` | Waits for the approval |
 | The team asks for a figure and none has been calculated | `bss.not-found.no-profit-participation-calculated` | Waits for the calculation |
@@ -103,7 +108,7 @@ Codes are raised by the capability contract; the `bss` ones are in [`errors.md`]
 For the steward:
 
 1. What a new product's team is issued while the product still runs on a funding envelope (capability contract, open question 1).
-2. Whether the Management Team confirms the figures before they are issued to the team, and where a team's disagreement with its figure goes (capability contract, open question 2; `bss:journey/profit-participation-query`).
+2. *Decided 7 and 9 December 2026 (Financial Advisory 9; open register bss-027):* Accounting & financial reporting confirms the figures (`mgmt:capability/calculated-allocation-confirmation`) before they are issued to the team; a disagreement goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (capability contract, guarantees 2 and 7; `bss:journey/profit-participation-query`).
 
 Parked:
 

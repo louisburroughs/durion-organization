@@ -20,6 +20,9 @@ sources:
   - pt:catalog/contract/backup-and-restore-operation
   - pt:catalog/contract/recovery-exercising
   - tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Backup and recovery practice
@@ -34,9 +37,9 @@ Subdomain **Reliability & observability practices** (`tech:subdomain/reliability
 
 The graph relates the capability to three subdomains in other domains:
 
-- **Technical standards** (Technical Team, Architecture & Standards), "proposal of the backup and recovery requirements". No context-map row joins Technical standards and Reliability & observability practices (open question 4; also `tech:catalog/capability/backup-and-recovery-requirements-proposal`, open question 3).
+- **Technical standards** (Technical Team, Architecture & Standards), "proposal of the backup and recovery requirements". *Decided* (open register, tech-042, 9 December 2026): this capability, in Reliability & observability practices, **drafts** the backup and recovery requirements; `tech:capability/backup-and-recovery-requirements-proposal` only submits the draft to Standards; Business Support's Records management & retention and Security policy & risk review the draft before it goes to Standards. A Technical-internal context-map row from Reliability & observability practices to Technical standards carries the draft (the cartographer draws it; the Technical map only). Needs agreement from `bss-data-management-security` for the review.
 - **Standards** (Management Team), "approval of the requirements". No context-map row carries the approved requirements to this subdomain (open question 4).
-- **SRE** (Product Team), "backup, restore and recovery exercises for the team's product". The only row from this subdomain to SRE carries "observability practices & tooling"; whether it also carries backup and recovery practice is not recorded (open question 3). The Product Team's Backup and restore operation sits in **DevOps**, where no row from this subdomain ends (open question 3).
+- **SRE** (Product Team), "backup, restore and recovery exercises for the team's product", and **DevOps**, where the Product Team's Backup and restore operation sits. The row from this subdomain to SRE becomes "reliability and observability practices & tooling" and carries recovery practice; backup and recovery *requirements* still travel the standards path (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). Its Product Team end is SRE only and it is two-way; DevOps (Backup and restore operation) has no end of this row and reads the practice through SRE and the "pipeline tooling, CI checks" row (open register, tech-074). The two context maps may still word the row "observability practices & tooling" until they are updated.
 
 The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
 
@@ -69,6 +72,7 @@ Settled by a recorded decision or a catalog rule:
 - **Provided, not run.** The Technical Team runs nothing in production; Product Teams build, deploy and run their own products (Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). "The Technical Team runs nothing for the team" (Product Team context map, section 4). So it backs up, restores and rehearses no product, and records no product's recovery result.
 - **Demonstrated only in the Technical Team's own sandboxes.** A recovery is demonstrated in a tools-development sandbox, never in production or in a Product Team's sandbox ([policy](../policies/tools-development-sandboxes-are-non-production.md), points 1 and 2).
 - **Offered, not required; the requirements are Standards'.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map). The requirements are proposed in Technical standards and approved in Standards, and each Product Team meets them (Decisions from review, "Who sets the backup and recovery requirements every product must meet?"; [policy](../../../management/knowledge-catalog/policies/corporate-continuity-plan-sits-in-enterprise-risk.md), point 2). A practice adds no requirement and binds no team.
+- **This capability drafts the requirements; it does not approve them** (open register, tech-042). The draft goes through `tech:capability/backup-and-recovery-requirements-proposal`, which only submits it; Records management & retention and Security policy & risk (Business Support) review it first; Standards approves.
 - **Not presented as meeting what is not approved.** The practice exists "so that Product Teams can meet the approved backup and recovery requirements" (graph description), and the journey defines it after the decision in Standards (stages 2 and 3). A practice is not offered as meeting requirements Standards has not approved.
 - **Retention and legal holds are not set here.** "Records management & retention sets the rules and whoever holds the record carries them out", for everything Durion holds, including customer data inside a product (Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; [policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)). A practice sets no retention period and does not override a legal hold.
 - **Not the corporate continuity plan**, which sits in Enterprise risk (same Management policy, point 1).
@@ -78,7 +82,7 @@ Not settled; each is an open question:
 
 - The Standards steward's part at stage 4, and whether publication of the approved requirements belongs in that stage (open question 1).
 - Whether a practice may be offered before any requirements are approved (open question 2).
-- Which context-map rows carry the practice and tooling to SRE and DevOps (open question 3), and the approved requirements and check definitions to this subdomain (open question 4).
+- Which context-map rows carry the approved requirements and check definitions to this subdomain (open question 4). The practice and tooling reach SRE and DevOps on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
 - The line with Standards check definition and with the observability tooling capabilities (open questions 5 and 6).
 - Whether a recovery must be demonstrated before a practice is accepted (open question 7).
 
@@ -95,8 +99,9 @@ Not settled; each is an open question:
 | Journey | Stage |
 | --- | --- |
 | `pt:journey/backup-and-recovery-assurance`, Assuring backup and recovery | 3, Definition of testable checks, practice and tooling; 4, Intake of the approved requirements and practice by the team |
+| `pt:journey/production-environment-establishment` | 4 (decided, Delivery Practices & Tooling 1; the graph does not yet show the stage using this capability) |
 
-The specification and contract are written for this journey. No other journey in the graphs uses the capability.
+The specification and contract are written for the first journey.
 
 ## Specification
 
@@ -104,7 +109,7 @@ The specification and contract are written for this journey. No other journey in
 
 ## Contract
 
-[`../contracts/backup-and-recovery-practice.md`](../contracts/backup-and-recovery-practice.md) (draft). No cross-domain contract is written: no context-map row is recorded as carrying backup and recovery practice to SRE or DevOps (open question 3). The existing [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](../contracts/reliability-observability-practices-to-sre-observability-practices-tooling.md) carries observability practices only.
+[`../contracts/backup-and-recovery-practice.md`](../contracts/backup-and-recovery-practice.md) (draft). The practice reaches SRE and DevOps on the row the cross-domain contract [`reliability-observability-practices-to-sre-observability-practices-tooling.md`](../contracts/reliability-observability-practices-to-sre-observability-practices-tooling.md) realizes, renamed "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1).
 
 ## Personal data
 
@@ -114,8 +119,8 @@ None is held here. A practice says how a team backs up and restores its product;
 
 1. **For the steward: stage 4.** The journey names this capability at stage 4, "Intake of the approved requirements and practice by the team", with the Site reliability engineer and the Standards steward. This capability only offers; intake is the team's. The Standards steward has no edge to this capability, and publishing approved requirements sits in `mgmt:capability/standards-publication-and-versioning`, which the journey does not use. Whether stage 4 should use Standards publication and versioning (and a Product Team capability for intake) instead of, or beside, this one would change the stage's capabilities and roles. Needs agreement from `mgmt-shared-operations` and `pt-product-development`.
 2. **For the steward: a practice before any approved requirements.** None are approved yet (Product Team glossary, "Approved backup and recovery requirements": "Their content is not written"). Whether a general backup and recovery practice may be offered before then, or nothing is offered until Standards approves requirements, would change the outcome of the specification's first scenario.
-3. **Route to the Product Team.** The only row from this subdomain carries "observability practices & tooling" to SRE. Whether it carries backup and recovery practice, and how the tooling reaches DevOps, where Backup and restore operation sits, is not recorded. Needs agreement from `pt-product-development`.
-4. **Route in.** No row carries the approved requirements from Standards, or the check definitions from Technical standards, to Reliability & observability practices. Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+3. *Closed* (Delivery Practices & Tooling 1): the practice and tooling reach SRE and DevOps on the row renamed "reliability and observability practices & tooling". Still needs agreement from `pt-product-development`.
+4. **Route in.** *Partly closed* (open register, tech-042): a Technical-internal row from Reliability & observability practices to Technical standards carries the drafted requirements. Still open: no row carries the approved requirements from Standards, or the check definitions from Technical standards, to Reliability & observability practices. Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
 5. **Line with Standards check definition** (`tech:capability/standards-check-definition`, same stage): a check definition states the requirements in testable form; this capability offers a way to meet them. Whether its tooling runs those checks is not recorded.
 6. **Line with the observability tooling capabilities** (`tech.undecided.observability-tooling-split`): whether backup and restore tooling is provided here or in Monitoring tooling provision.
 7. **What is checked before acceptance**, including whether a recovery must be demonstrated in a sandbox first (graph mode reason names both judging and demonstrating, without an order).

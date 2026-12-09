@@ -13,6 +13,9 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/build-or-buy-evaluation
   - tech:catalog/capability/component-maintenance-and-release
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-044)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-045)
 ---
 
 # Component intake
@@ -42,9 +45,11 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Starts when
 
-- A sourced or built component is handed over from Component sourcing (build or buy) after a build-or-buy outcome (`tech:journey/build-or-buy-decision`, stage 6, "Intake into the reusable set").
+- A sourced or built component is handed over from Component sourcing (build or buy) after a build-or-buy outcome (`tech:journey/build-or-buy-decision`, stage 6, "Intake into the reusable set"). It may be taken in only with a licence record and a standing build-or-buy outcome (steward survey, Architecture & Standards 8).
 - A packaged innovation is ready for the reusable set (`tech:journey/shared-component-lifecycle`, trigger and stage 1; `tech:journey/innovation-packaging-and-release`, stage 4, "Take-on into the maintained component set").
-- `bss:journey/open-source-licence-clearance` also uses it, in stage 1 ("Request for licence advice"). What it does there is not recorded (Open questions 4).
+- A build-or-buy outcome is withdrawn: pending intake of that component stops, and a review of components already in the set starts, without automatic removal (steward survey, Architecture & Standards 8).
+
+It was decided that intake leaves stage 1 of `bss:journey/open-source-licence-clearance`: intake is not a request for licence advice; Build-or-buy evaluation makes that request (steward survey, Architecture & Standards 8).
 
 ## Ends when
 
@@ -58,12 +63,14 @@ Settled by the graph (candidate) or a recorded decision:
 - **Provided, not run.** The Technical Team "runs nothing in production" (Technical domain map, purpose; scope decision "Production operations": "None"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1). Taking a component in puts it in no product.
 - **Intake binds no team.** "Adoption is driven by demonstrated value. Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose, "Demonstrate, don't police").
 - **Intake is not a release.** A component in the set is released by [Component maintenance and release](component-maintenance-and-release.md), whose contract needs the component to be in the maintained reusable set first (`tech.not-found.component-not-in-reusable-set`).
+- **A sourced or built component needs a licence record and a standing outcome.** Without both it is not taken in (steward survey, Architecture & Standards 8). A packaged innovation entering the maintained set needs a licence record too (tech-045, 9 December 2026).
+- **A withdrawn outcome removes nothing automatically.** It stops pending intake and starts a review of components already in the set; products embed them, so removing one without review would break adopters (same decision).
 
 Not settled; each is an open question:
 
-- What the intake criteria are (Open questions 1).
-- Whether a licence record must exist before a sourced component is taken in (Open questions 2).
+- What the intake criteria are, beyond the licence record and the standing outcome (Open questions 1).
 - What happens to a declined candidate (Open questions 3).
+- Which capability holds the review of components already in the set after a withdrawal (Open questions 2).
 
 ## Rules it depends on
 
@@ -75,7 +82,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/build-or-buy-decision`, "Deciding to build or buy a technical component", stage 6, Intake into the reusable set. The specification and contract are written for this journey.
-- Also, in the graphs: `tech:journey/shared-component-lifecycle` (stage 1), `tech:journey/innovation-packaging-and-release` (stage 4) and `bss:journey/open-source-licence-clearance` (stage 1).
+- Also, in the graphs: `tech:journey/shared-component-lifecycle` (stage 1), `tech:journey/innovation-packaging-and-release` (stage 4) and `bss:journey/open-source-licence-clearance` (stage 1; decided to leave it, steward survey, Architecture & Standards 8).
 
 ## Specification
 
@@ -91,9 +98,9 @@ None. A component is software; nothing about a person is needed to take it in.
 
 ## Open questions
 
-1. **Intake criteria.** The mode reason names "intake criteria"; none is recorded (Technical glossary, "Maintained reusable set": "What the intake criteria are is not recorded"). Conformance to approved standards and security policies, licence clearance, and the effort to maintain the component are possible conditions, none of them recorded.
-2. **Licence basis before intake.** The journey's outcome is "The component is sourced or built, its licence basis recorded, and it is available in the reusable set", with the licence record at stage 5 and intake at stage 6. No source makes the licence record a condition of intake.
+1. **Intake criteria.** The mode reason names "intake criteria". Two are decided for a sourced or built component: a licence record and a standing build-or-buy outcome (steward survey, Architecture & Standards 8). Others (conformance to approved standards and security policies, the effort to maintain the component) are not recorded. Decided (tech-045, 9 December 2026): a packaged innovation entering the maintained set needs a licence record too, in Licence clearance record keeping, like any other component.
+2. **Licence basis before intake.** Decided (steward survey, Architecture & Standards 8): intake requires a licence record; the `precedes` edges from Licence clearance record keeping and Build-or-buy evaluation become `requires` (survey knock-on notes). Decided (tech-044, 9 December 2026): Build-or-buy evaluation holds the review of components already in the set after its own outcome is withdrawn; Component advisory and withdrawal stays limited to a fault in a shared component.
 3. **A declined candidate.** Whether a declined sourced component goes back to Component sourcing, or a declined packaged innovation back to Packaging & dissemination, is not recorded.
-4. **Use from Business Support's journey.** `bss:journey/open-source-licence-clearance` puts this capability in stage 1, "Request for licence advice", beside a Product Team's shipped-component inventory. No context-map row carries anything between Reusable frameworks & components and Business Support's Legal domain, and intake is not a request for advice.
+4. **Use from Business Support's journey.** Decided (steward survey, Architecture & Standards 8): intake leaves stage 1 of `bss:journey/open-source-licence-clearance` (graph change listed in the survey knock-on notes; needs agreement from `bss-legal`).
 5. **Whether intake makes a recommendation.** In `tech:journey/build-or-buy-decision` intake and the register are in the same stage; in `tech:journey/innovation-packaging-and-release` take-on comes before recording in the register. Whether every component taken in is thereby recommended is not recorded.
 6. **Role question, parked:** who holds the Component maintainer role is a role question for the Management domain map's open questions.

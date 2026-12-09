@@ -10,6 +10,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stage 6)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Defence direction
@@ -78,12 +81,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who in the Management Team decides to settle, and at what level the board is involved (journey gap, stage 6). For the steward: it sets who acts at stages 6 and 7 and the outcome of the settlement scenarios.
-2. How much control the insurer takes over the defence. For the steward: it could change who directs at stage 6.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue, settle, withdraw or agree an agency penalty; above a limit the CEO, once Governance lists it; the board for material matters. Still open: the limits and what makes a matter material (journey gap, stage 6).
+2. *Decided in principle (steward survey Risk & Compliance 14):* the defence of an insured claim follows the policy's consent terms, checked through Insurance programme management. Still open: the terms (no policy recorded).
 3. No context-map row carries a request for records, or the records produced, between Disputes & claims and Records management & retention; the rows carry legal hold requests only. Needs agreement from `bss-data-management-security`.
 4. No context-map row carries provisions and costs arising from the case to Accounting & financial reporting. Needs agreement from `mgmt-finance-investor-relations`.
 5. The graph gives Business Support's Contract support as the source of the contract history; the context-map row names "Legal advice and case support" for the Business Support Team without a subdomain, and the journey names Dispute case support in Regulatory & compliance advisory. Needs agreement from `bss-legal`.
-6. What the coordinator may decide alone in running the case, and what must go to someone else (the CEO, the board): nothing is recorded beyond the settlement gap.
+6. What the coordinator may decide alone in running the case, and what must go to someone else (the CEO, the board): steward survey Risk & Compliance 13 settles pursuit, settlement, withdrawal and agency penalties by delegated limits; other case decisions are not covered. Once counsel is instructed the case rests on counsel's analysis, with Legal supplying history and earlier advice (Risk & Compliance 15).
 7. Whether the defence is always conducted by outside counsel: `mgmt:journey/escalated-chargeback` uses this capability without Outside counsel instruction.
 8. How legal privilege is kept when AI assists and when Business Support and other subdomains supply material. No source; see the notes of this run (`evidence_needed`).
 9. Whether the same capability directs a claim the corporation pursues, or only its defence (`mgmt:capability/supplier-claim-pursuit` exists for pursuit).

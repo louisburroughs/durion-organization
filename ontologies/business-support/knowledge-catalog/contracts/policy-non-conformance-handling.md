@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/policy-non-conformance-handling
 graph_nodes: [bss:capability/policy-non-conformance-handling]
-sources: [bss:catalog/capability/policy-non-conformance-handling, bss:catalog/specification/policy-non-conformance-handling, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/contract/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [bss:catalog/capability/policy-non-conformance-handling, bss:catalog/specification/policy-non-conformance-handling, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/contract/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)"]
 ---
 
 # Policy non-conformance handling: capability contract
@@ -31,6 +31,8 @@ Promises a team that cannot yet meet a published security or privacy policy that
 | The record of the shortfall | The policy concerned, the shortfall, the risk left open and its state (open or met) | Security policy & risk | no |
 | The agreed path | What the team will do to meet the policy, worked out with it | The team. Open: no context-map row carries it back (open question 1) | no |
 | The open risk | The risk the shortfall leaves open, as rated in the approved assessment | Enterprise risk, Management Team (context map, "security risk"; cross-domain contract) | no |
+| The record of the team's risk acceptance | That the owning team accepted the risk, in writing and time-limited, within the risk appetite and where the policy allows (Data Management & Security 11) | Security policy & risk | no |
+| An unfollowed path, for facilitation | That the team has not followed the agreed path, with the steps already taken | Consensus facilitation & escalation support (Business Support), then Governance (Management Team) (Data Management & Security 11). Open: no context-map row yet | no |
 
 ## Preconditions
 
@@ -46,6 +48,9 @@ Promises a team that cannot yet meet a published security or privacy policy that
 3. No shortfall is recorded against a draft policy (scenario "A gap against a draft policy is not recorded as a non-conformance").
 4. The open risk is passed to Enterprise risk only from an assessment the Security risk architect has approved (scenario "The open risk reaches Enterprise risk only as an approved assessment"). Open: whether every open risk is passed (entry, open question 9).
 5. The team carries out the agreed path; this capability helps and follows up, carries out none of the team's work and is not a routine approval gate (scenario "A team's shortfall is recorded and a path to meeting the policy is agreed with the team"; graph, Product Development "carrying out of the agreed path"; context map, Conformist row).
+6. A team's acceptance of a security risk is recorded only when it is within the risk appetite, in writing, time-limited and allowed by the policy; a risk above the appetite is accepted by nobody and the shortfall stays open ("The owning team accepts a security risk only within the appetite, in writing and for a limited time"; Data Management & Security 11).
+7. An agreed path that is not followed goes to consensus facilitation, then Governance; the policy keeps binding throughout ("An agreed path that is not followed goes to consensus facilitation, then Governance"; Data Management & Security 11).
+8. A team's request for an exception to a security policy is taken here as an exception request while the published policy applies; a legal obligation is not excepted here (scenario "A team that cannot meet a security policy asks for an exception, and a legal obligation is not excepted"; Shared Operations 3).
 
 ## Error behaviour
 
@@ -60,10 +65,11 @@ Codes marked *existing* are in `contracts/errors.md`; the others are new and pro
 | The open risk is to be passed on, or a path agreed, before the assessment of the risk is approved | `bss.not-ready.security-risk-assessment-not-approved` (existing) | Nothing is passed to Enterprise risk (guarantee 4) | Waits for the approval |
 | The risk left open is to be rated and no rating scale is defined | `bss.undecided.security-risk-rating-scale` (existing) | Open | Stops and raises the open question |
 | A record of a shortfall is asked for and none is recorded | `bss.not-found.no-policy-non-conformance-recorded` | No shortfall is stated that was not recorded | Reports the shortfall |
-| A team asks for an interim exception to a security policy | `bss.undecided.security-policy-exception-route` (existing) | The policy applies as published (guarantee 2) | Raises the open question; the shortfall is handled as recorded |
+| A team asks for an exception to a security policy and the risk appetite, or whether the policy allows it, is not set | `bss.undecided.security-policy-exception-route` (existing) | The policy applies as published (guarantee 2) | Raises the open question; who accepts and where it is recorded are decided |
+| A team's acceptance is above the risk appetite, not in writing or not time-limited | `bss.declined.security-risk-acceptance-outside-appetite` (new, also Vulnerability tracking) | Nothing is recorded as accepted; the shortfall stays open (guarantee 6) | The team follows the path, or makes a valid acceptance |
 | A team asks for an interim exception to a privacy requirement | `bss.undecided.privacy-requirement-exception` (existing) | The requirement applies as published | Meets the requirement as published; raises the open question |
-| The team does not follow the agreed path | `bss.undecided.non-conformance-path-not-followed` | The shortfall stays recorded as open; nothing is imposed (guarantee 5). Open: what follows | Stops and raises the open question (entry, open question 5) |
-| It is asked who accepts the open risk if the shortfall is left untreated | `bss.undecided.security-risk-treatment-and-acceptance` (existing) | The shortfall stays recorded as open | Stops and raises the open question |
+| The unfollowed path is to go to consensus facilitation and no context-map row carries it yet | `bss.undecided.policy-non-conformance-handover-message` | The shortfall stays recorded as open and the policy keeps binding (guarantee 7) | Raises the open question; the route itself is decided |
+| The open risk is to be accepted and the risk appetite is not set | `bss.undecided.security-risk-treatment-and-acceptance` (existing) | The shortfall stays recorded as open | Stops and raises the open question; who accepts is decided |
 | Business Support is asked to carry out the team's path for it | `bss.declined.non-conformance-path-carried-out-by-team` | Nothing is done in the team's product or system (guarantee 5) | The team carries out the path, with help |
 | A report, the agreed path or the follow-up is to pass to or from a team or subdomain that no context-map row links to Security policy & risk for it | `bss.undecided.policy-non-conformance-handover-message` | Open | Stops and raises the open question (open question 1) |
 | The shortfall also concerns an approved technical standard | `bss.undecided.non-conformance-standards-referral` | The security or privacy shortfall is handled here; nothing is decided on the standard | Stops and raises the open question (open question 5) |
@@ -83,22 +89,23 @@ Only edges to capabilities of `bss:journey/security-risk-assessment-cycle`.
 | --- | --- | --- | --- |
 | `bss:capability/policy-non-conformance-handling` | requires | `bss:capability/security-risk-assessment` | Precondition 3: the open risk is passed on and the path agreed only from an approved assessment of the risk left open |
 | `bss:capability/policy-non-conformance-handling` | precedes | `mgmt:capability/enterprise-risk-register` | Stage 4 before stage 5 ("Report to enterprise risk"); the open risk arrives through the row "security risk" |
+| `bss:capability/policy-non-conformance-handling` | triggers | `bss:capability/consensus-facilitation` | An agreed path that is not followed goes to consensus facilitation (Data Management & Security 11) |
 
 ## Links
 
 - Capability entry: [`../capabilities/policy-non-conformance-handling.md`](../capabilities/policy-non-conformance-handling.md)
 - Specification: [`../specifications/policy-non-conformance-handling.feature`](../specifications/policy-non-conformance-handling.feature)
 - Rules: [`../policies/security-policies-published-once-for-every-team.md`](../policies/security-policies-published-once-for-every-team.md), [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md)
-- Decisions: none recorded on this capability. Business Support domain map, Data Management & Security; context map, section 2, "Data Management & Security → Product Teams: Conformist".
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 11 (7 December 2026). Business Support domain map, Data Management & Security; context map, section 2, "Data Management & Security → Product Teams: Conformist".
 - Cross-domain contracts it relies on: [`security-policy-risk-to-enterprise-risk-security-risk.md`](security-policy-risk-to-enterprise-risk-security-risk.md) (the open risk). [`security-policy-risk-to-product-engineering-security-policies.md`](security-policy-risk-to-product-engineering-security-policies.md) carries the policies out to the team; no contract carries a shortfall back, because no row does.
 
 ## Open questions
 
 1. No context-map row carries a team's report of a shortfall into Security policy & risk, or the agreed path and the follow-up back to it, for Product Teams, the Technical Team or the Management Team (entry, open question 1).
-2. Whether an interim exception can be granted, and by whom (entry, open question 2).
+2. The risk appetite and which policies allow an exception; who accepts is decided (Data Management & Security 11; entry, open question 2).
 3. What follows a vendor's non-conformance (entry, open question 3).
 4. Which rated risks are recorded as shortfalls (entry, open question 4).
-5. What happens if the agreed path is not followed, and how a shortfall that also concerns an approved technical standard meets the Management Team's Standards exception and non-conformance handling (entry, open questions 5 and 7).
+5. The row that carries an unfollowed path to consensus facilitation (the route is decided, Data Management & Security 11), and how a shortfall that also concerns an approved technical standard meets the Management Team's Standards exception and non-conformance handling (entry, open questions 5 and 7).
 6. Which team role reports a shortfall and agrees the path (entry, open question 6; parked as a role question).
 7. Whether a report can hold personal data (entry, open question 8).
 8. Outside law and standards: whether any law (United States federal and the states involved, which are not listed; then Canada, federal and provincial) or customer commitment requires a shortfall to be recorded, reported or closed in a set time. The RAG holds nothing on it.

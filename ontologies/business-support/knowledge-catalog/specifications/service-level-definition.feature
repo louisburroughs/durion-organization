@@ -8,18 +8,23 @@
 #          ontologies/business-support/domain-models/journey-map.md (Periodic review of the method library and training offer, stages 2 to 4),
 #          ontologies/business-support/knowledge-graph/graph.yaml (the capability's description and mode),
 #          ontologies/management/domain-models/journey-map.md (Service agreement lifecycle, outcome),
-#          ontologies/business-support/knowledge-catalog/glossary.md (Service level)
+#          ontologies/business-support/knowledge-catalog/glossary.md (Service level),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics
+#          Enablement 13 and 14), ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# Limited to the journey bss:journey/method-library-review, stage 4.
+# Limited to the journey bss:journey/method-library-review, stage 4, except the last scenario, which carries
+# Shared Operations 10.
 # Not covered, because undecided: what a service level promises and its values; whether a level may be
-# published for a service with no service agreement in force; what a retired or revised method does to the
-# offer's service level; how teams are told of a change; whether the capacity planned in stage 3 binds the level.
+# published for a service other than the method offer with no service agreement in force; what a retired or
+# revised method does to the offer's service level; how teams are told of a change; whether the capacity
+# planned in stage 3 binds the level; who sets a Technical Team service's level after the Technical Team drafts it.
 # See Open questions in capabilities/service-level-definition.md.
 Feature: Service level definition
 
   Scenario: The service levels of the reviewed offer are set and published with the service catalog
     Given the marketing and analytics methods and training have been reviewed
+    And the method library review has been approved
     And capacity for the coming period has been planned
     And a service agreement is in force for the methods and training services
     When the Service catalog owner sets the service levels of the offer in step with that service agreement
@@ -45,3 +50,23 @@ Feature: Service level definition
     Then the service level states no charge to the team
     And the team needs nobody's approval to use the service
     And the service level describes what Business Support supplies, not the team's own marketing or analysis
+
+  Scenario: A declined or pending method library review keeps the last published level
+    Given a service level has been published for the method offer
+    And the method library review of the coming period is declined or still pending
+    When the service level of the method offer is to be updated
+    Then no new level is set
+    And the last published level of the method offer stays
+
+  Scenario: A service level published before its service agreement is in force is marked provisional
+    Given the method library review has been approved
+    And no service agreement is in force yet for the method offer
+    When the Service catalog owner sets the service level of the method offer
+    Then the level is published with the service catalog marked provisional
+    And it stays marked provisional until the service agreement is in force
+
+  Scenario: A Technical Team service's levels are drafted by the Technical Team
+    Given a Technical Team service is to be listed in the service catalog under a service agreement
+    When its service levels are drafted
+    Then the Technical Team drafts them as a party to the service agreement
+    And they are published in the same service catalog as Business Support's service levels

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/individual-management-coaching
 graph_nodes: [bss:capability/individual-management-coaching]
-sources: [bss:catalog/capability/individual-management-coaching, bss:catalog/specification/individual-management-coaching, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/team-coaching, bss:catalog/contract/quarterly-tmlu-review-facilitation, pt:catalog/contract/tmlu-review, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md]
+sources: [bss:catalog/capability/individual-management-coaching, bss:catalog/specification/individual-management-coaching, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/team-coaching, bss:catalog/contract/quarterly-tmlu-review-facilitation, pt:catalog/contract/tmlu-review, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)]
 ---
 
 # Individual management coaching: capability contract
@@ -18,7 +18,7 @@ Promises a colleague who asks for it coaching, by a person, on self-management; 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for individual coaching | That a colleague wants coaching on self-management | The colleague, a member of a Product Team (Responsibilities & TMLUs, Product Team, by the context-map row "coaching"); no graph role stands for the colleague. Whether it goes through Service request intake is open (open question 1); whether the team may ask on the member's behalf is open (open question 2) | yes: it shows that a named colleague asked for coaching | always |
+| Request for individual coaching | That a colleague wants coaching on self-management; only the colleague's own request (steward survey, Coaching & Advice 3) | The colleague, a member of a Product Team (Responsibilities & TMLUs, Product Team, by the context-map row "coaching"), through Service request intake (steward survey, Coaching & Advice 4); no graph role stands for the colleague | yes: it shows that a named colleague asked for coaching | always |
 | What the colleague says in coaching | What the colleague brings: the need, the situation, the ideas tried | The colleague; it stays in the engagement, in Team & individual coaching | yes | always |
 
 Nothing from the TMLU review is an input. What the review showed reaches the coach only if the colleague brings it to the coaching.
@@ -29,23 +29,26 @@ Nothing from the TMLU review is an input. What the review showed reaches the coa
 | --- | --- | --- | --- |
 | The coaching | The coaching sessions themselves | The colleague who asked | no |
 | Session plan and practice material | What the coach prepared, with the help of AI | The colleague who asked; held in Team & individual coaching | Open: whether it draws on what the colleague said (open question 5) |
-| That the coaching was given | A fact about the engagement, never anything said | The colleague; held in Team & individual coaching. Whether the team may be told is open (open question 4); when an engagement has ended is open (open question 3) | yes |
+| That the coaching was given | A fact about the engagement, never anything said | The colleague; held in Team & individual coaching. The team is not told (steward survey, Coaching & Advice 2) | yes |
+| That the help has ended | That Business Support's help with the request has ended, so that the record of the request closes (steward survey, Coaching & Advice 4) | The colleague | yes |
 
 The colleague's solutions are **not** an output of this capability. They are the colleague's.
 
 ## Preconditions
 
-1. A colleague has asked for coaching on self-management (scenario "A member who asks is coached and builds their own solution"; entry, "Starts when").
-2. The request has reached Team & individual coaching (context map, section 1, "Coaching is requested like any other service"). Open: through which route and what it may record (open question 1).
+1. A colleague has asked, on their own behalf, for coaching on self-management (scenarios "A member who asks is coached and builds their own solution" and "The team may suggest coaching but only the member starts it"; steward survey, Coaching & Advice 3).
+2. The request has reached Team & individual coaching through Service request intake (context map, section 1, "Coaching is requested like any other service"; steward survey, Coaching & Advice 4). Open: what intake may record (open question 1).
 
 ## Guarantees
 
 1. The colleague is coached on self-management, and the solution is the one the colleague builds (scenario "A member who asks is coached and builds their own solution").
 2. Neither the coach nor AI decides a solution for the colleague (scenarios "A member who asks is coached and builds their own solution" and "A person coaches and AI only helps to prepare").
-3. Nothing that was said is passed on outside the coaching, the colleague's own team included; only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the confidentiality wall (scenario "What is said in coaching stays behind the confidentiality wall").
+3. Nothing that was said, and not that the colleague is being coached, is passed on outside the coaching, the colleague's own team included; only anonymised patterns and, on escalation, the list of steps already taken cross the confidentiality wall (scenarios "What is said in coaching stays behind the confidentiality wall" and "The team is not told that a member is being coached"; steward survey, Coaching & Advice 2).
 4. Nothing of a TMLU review is taken in from TMLU facilitation, and nothing said in coaching goes to TMLU facilitation or into the team's TMLU records (scenario "Nothing of the review is handed to the coach, and nothing of the coaching to the review").
 5. Coaching is never a condition: where the colleague has not asked, nothing waits for coaching and no approval from Team & individual coaching is needed (scenario "Coaching is not a condition of a review").
 6. The coaching conversation is held by a person; AI only helps to prepare sessions and practice material (scenario "A person coaches and AI only helps to prepare").
+7. Coaching starts only on the colleague's own request; a request by the team or its TMLU steward on the colleague's behalf starts nothing (scenario "The team may suggest coaching but only the member starts it"; steward survey, Coaching & Advice 3).
+8. Business Support reports to the colleague when its help ends, and records no outcome (scenario "Business Support reports when its help ends"; steward survey, Coaching & Advice 4).
 
 ## Error behaviour
 
@@ -55,9 +58,9 @@ The colleague's solutions are **not** an output of this capability. They are the
 | The coach, or AI, is asked to decide a solution for the colleague | `bss.declined.solutions-stay-with-colleague` | Nothing is decided for the colleague | The colleague decides |
 | Somebody outside the coaching, the colleague's team included, asks what was said | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
 | Something of a TMLU review is to be passed to the coach by TMLU facilitation, or something of the coaching to TMLU facilitation | `bss.not-permitted.engagement-notes-stay-in-subdomain` | Nothing crosses between the two subdomains | The colleague brings to coaching what they choose |
-| The team asks for coaching on a member's behalf | `bss.undecided.individual-coaching-asked-for-someone-else` | No coaching starts on that request alone | Raises the open question (open question 2); the member may ask |
-| The team, or the TMLU steward, asks whether the member is being coached | `bss.undecided.individual-coaching-fact-told-to-team` | Nothing is told | Raises the open question (open question 4) |
-| It must be known whether an engagement has ended, or what may be kept of it | `bss.undecided.individual-coaching-engagement-end` | Nothing said is recorded as an outcome | Raises the open question (open question 3) |
+| The team, or its TMLU steward, asks for coaching on a member's behalf | `bss.not-ready.individual-coaching-not-requested` (exists) | No coaching starts on that request (steward survey, Coaching & Advice 3) | The team may suggest coaching to the member; the member may ask |
+| The team, or the TMLU steward, asks whether the member is being coached | `bss.not-permitted.coaching-content-behind-confidentiality-wall` (exists) | Nothing is told (steward survey, Coaching & Advice 2) | The member may tell the team themselves |
+| It must be known what may be kept of an engagement beyond that it took place and that help has ended | `bss.undecided.individual-coaching-engagement-end` | Nothing said is recorded as an outcome | Raises the open question (open question 3) |
 | Something the colleague said is to be given to AI to prepare a session | `bss.undecided.coaching-content-given-to-ai` (exists) | Nothing said is given to AI | Raises the open question (open question 5) |
 | The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
 | The colleague withdraws or changes the request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
@@ -67,6 +70,7 @@ A need that exceeds in-house coaching, or a conduct or wage concern raised in co
 ## Rules enforced
 
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantees 3 and 4; errors `bss.not-permitted.coaching-content-behind-confidentiality-wall` and `bss.not-permitted.engagement-notes-stay-in-subdomain` (context map, section 2, "Engagement and case notes stay inside each subdomain").
+- Steward survey, Coaching & Advice 3 and 4: guarantees 7 and 8.
 - Context-map design principle 2, "Enable, don't gate": guarantee 5. Not a catalog entry of its own.
 - Domain map, Team & individual coaching, "helping them build their own sustainable solutions": guarantees 1 and 2; error `bss.declined.solutions-stay-with-colleague`. Not a catalog entry of its own; the error's name is *Proposed* shape.
 
@@ -92,10 +96,10 @@ No edge to `pt:capability/tmlu-record-keeping` (stage 5): nothing of the coachin
 
 ## Open questions
 
-1. How an individual's request arrives and what intake may record of it (entry, open question 1).
-2. Whether the team may ask on a member's behalf, and with what agreement of the member (entry, open question 2).
-3. When an engagement ends, who says so and what is kept of it (entry, open question 3).
-4. Whether the team may be told that the member is being coached (entry, open question 4).
+1. What intake may record of an individual's request; the route is Service request intake (entry, open question 1).
+2. Closed (steward survey, Coaching & Advice 3): only the member starts coaching.
+3. What is kept of an engagement; Business Support reports when help ends (entry, open question 3).
+4. Closed (steward survey, Coaching & Advice 2): the team is not told.
 5. What AI may be given of what the colleague says (entry, open question 5).
 6. Other journeys and teams are not covered where they differ (entry, open question 6).
 7. Limits in law to a coach's confidentiality (entry, open question 7).

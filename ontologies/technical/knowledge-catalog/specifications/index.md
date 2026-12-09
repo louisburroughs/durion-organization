@@ -6,156 +6,158 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 
 | Entry | Description | Status |
 | --- | --- | --- |
-| [Accessibility practice guidance](accessibility-practice-guidance.feature) | 5 scenarios. | draft |
-| [Adopter fault notification](adopter-fault-notification.feature) | 4 scenarios. | draft |
+| [Accessibility practice guidance](accessibility-practice-guidance.feature) | 6 scenarios. | draft |
+| [Adopter fault notification](adopter-fault-notification.feature) | 7 scenarios. | draft |
 | [Adoption documentation](adoption-documentation.feature) | 4 scenarios. | draft |
-| [Adoption support](adoption-support.feature) | 4 scenarios. | draft |
-| [ADR and DDR practice](adr-and-ddr-practice.feature) | 4 scenarios. | draft |
-| [ADR method and templates](adr-method-and-templates.feature) | 4 scenarios. | draft |
-| [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 5 scenarios. | draft |
-| [Advancement criteria definition](advancement-criteria-definition.feature) | 5 scenarios. | draft |
-| [Agent action observability](agent-action-observability.feature) | 5 scenarios. | draft |
-| [Agent action trail tooling](agent-action-trail-tooling.feature) | 5 scenarios. | draft |
-| [Agent-conducted practitioner interviews](agent-conducted-practitioner-interviews.feature) | 4 scenarios. | draft |
-| [Agent confirmation and halt controls](agent-confirmation-and-halt-controls.feature) | 5 scenarios. | draft |
-| [Agent evaluation tooling](agent-evaluation-tooling.feature) | 5 scenarios. | draft |
-| [Agent framework evaluation](agent-framework-evaluation.feature) | 5 scenarios. | draft |
+| [Adoption support](adoption-support.feature) | 7 scenarios. | draft |
+| [ADR and DDR practice](adr-and-ddr-practice.feature) | 5 scenarios. | draft |
+| [ADR method and templates](adr-method-and-templates.feature) | 6 scenarios. | draft |
+| [Advancement and transfer reporting](advancement-and-transfer-reporting.feature) | 11 scenarios. | draft |
+| [Advancement criteria definition](advancement-criteria-definition.feature) | 10 scenarios. | draft |
+| [Agent action observability](agent-action-observability.feature) | 7 scenarios. | draft |
+| [Agent action trail tooling](agent-action-trail-tooling.feature) | 9 scenarios. | draft |
+| [Agent-conducted practitioner interviews](agent-conducted-practitioner-interviews.feature) | 5 scenarios. | draft |
+| [Agent confirmation and halt controls](agent-confirmation-and-halt-controls.feature) | 8 scenarios. | draft |
+| [Agent evaluation tooling](agent-evaluation-tooling.feature) | 9 scenarios. | draft |
+| [Agent framework evaluation](agent-framework-evaluation.feature) | 9 scenarios. | draft |
 | [Agent-led domain research](agent-led-domain-research.feature) | 5 scenarios. | draft |
-| [Agent requirements drafting](agent-requirements-drafting.feature) | 4 scenarios. | draft |
-| [Agent tooling fault notification](agent-tooling-fault-notification.feature) | 5 scenarios. | draft |
-| [Agent tooling from methods](agent-tooling-from-methods.feature) | 5 scenarios. | draft |
-| [AI agent standards proposal](ai-agent-standards-proposal.feature) | 4 scenarios. | draft |
+| [Agent requirements drafting](agent-requirements-drafting.feature) | 6 scenarios. | draft |
+| [Agent tooling fault notification](agent-tooling-fault-notification.feature) | 7 scenarios. | draft |
+| [Agent tooling from methods](agent-tooling-from-methods.feature) | 9 scenarios. | draft |
+| [AI agent standards proposal](ai-agent-standards-proposal.feature) | 6 scenarios. | draft |
 | [AI-assisted interview method](ai-assisted-interview-method.feature) | 5 scenarios. | draft |
-| [Ambiguity detection](ambiguity-detection.feature) | 5 scenarios. | draft |
+| [Ambiguity criteria writing](ambiguity-criteria-writing.feature) | 5 scenarios. | draft |
+| [Ambiguity detection](ambiguity-detection.feature) | 8 scenarios. | draft |
 | [API documentation standards](api-documentation-standards.feature) | 4 scenarios. | draft |
 | [Architecture demonstration](architecture-demonstration.feature) | 5 scenarios. | draft |
-| [Backup and recovery practice](backup-and-recovery-practice.feature) | 5 scenarios. | draft |
-| [Backup and recovery requirements proposal](backup-and-recovery-requirements-proposal.feature) | 5 scenarios. | draft |
-| [Billing service sourcing](billing-service-sourcing.feature) | 5 scenarios. | draft |
-| [Budget tracking](budget-tracking.feature) | 5 scenarios. | draft |
-| [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 4 scenarios. | draft |
-| [Business decision traceability](business-decision-traceability.feature) | 4 scenarios. | draft |
+| [Backup and recovery practice](backup-and-recovery-practice.feature) | 6 scenarios. | draft |
+| [Backup and recovery requirements proposal](backup-and-recovery-requirements-proposal.feature) | 6 scenarios. | draft |
+| [Billing service sourcing](billing-service-sourcing.feature) | 6 scenarios. | draft |
+| [Budget tracking](budget-tracking.feature) | 8 scenarios. | draft |
+| [Build-or-buy evaluation](build-or-buy-evaluation.feature) | 12 scenarios. | draft |
+| [Business decision traceability](business-decision-traceability.feature) | 9 scenarios. | draft |
 | [Capability and cross-domain contract method](capability-and-cross-domain-contract-method.feature) | 4 scenarios. | draft |
-| [Capability assessment](capability-assessment.feature) | 5 scenarios. | draft |
+| [Capability assessment](capability-assessment.feature) | 9 scenarios. | draft |
 | [Capacity planning practice](capacity-planning-practice.feature) | 4 scenarios. | draft |
-| [Commitment matching](commitment-matching.feature) | 4 scenarios. | draft |
+| [Commitment matching](commitment-matching.feature) | 10 scenarios. | draft |
 | [Component adoption support](component-adoption-support.feature) | 5 scenarios. | draft |
-| [Component advisory and withdrawal](component-advisory-and-withdrawal.feature) | 5 scenarios. | draft |
-| [Component intake](component-intake.feature) | 5 scenarios. | draft |
+| [Component advisory and withdrawal](component-advisory-and-withdrawal.feature) | 7 scenarios. | draft |
+| [Component intake](component-intake.feature) | 7 scenarios. | draft |
 | [Component inventory tooling](component-inventory-tooling.feature) | 5 scenarios. | draft |
-| [Component maintenance and release](component-maintenance-and-release.feature) | 5 scenarios. | draft |
-| [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 5 scenarios. | draft |
+| [Component maintenance and release](component-maintenance-and-release.feature) | 10 scenarios. | draft |
+| [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.feature) | 9 scenarios. | draft |
 | [Contract compatibility checking](contract-compatibility-checking.feature) | 5 scenarios. | draft |
-| [Cross-context validation](cross-context-validation.feature) | 4 scenarios. | draft |
-| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 5 scenarios. | draft |
-| [Cross-team migration method](cross-team-migration-method.feature) | 4 scenarios. | draft |
-| [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 5 scenarios. | draft |
-| [Decision input to standards](decision-input-to-standards.feature) | 4 scenarios. | draft |
+| [Cross-context validation](cross-context-validation.feature) | 9 scenarios. | draft |
+| [Cross-team improvement sharing](cross-team-improvement-sharing.feature) | 7 scenarios. | draft |
+| [Cross-team migration method](cross-team-migration-method.feature) | 8 scenarios. | draft |
+| [Customer off-boarding automation tooling](customer-off-boarding-automation-tooling.feature) | 11 scenarios. | draft |
+| [Decision input to standards](decision-input-to-standards.feature) | 6 scenarios. | draft |
 | [Dependency watch tooling](dependency-watch-tooling.feature) | 4 scenarios. | draft |
 | [Design method guidance](design-method-guidance.feature) | 4 scenarios. | draft |
-| [Design system maintenance](design-system-maintenance.feature) | 4 scenarios. | draft |
-| [Development planning](development-planning.feature) | 5 scenarios. | draft |
-| [Documentation and permissions checks](documentation-and-permissions-checks.feature) | 5 scenarios. | draft |
-| [Domain modeling and context mapping method](domain-modeling-and-context-mapping-method.feature) | 5 scenarios. | draft |
+| [Design system maintenance](design-system-maintenance.feature) | 5 scenarios. | draft |
+| [Development planning](development-planning.feature) | 8 scenarios. | draft |
+| [Documentation and permissions checks](documentation-and-permissions-checks.feature) | 7 scenarios. | draft |
+| [Domain modeling and context mapping method](domain-modeling-and-context-mapping-method.feature) | 8 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
-| [Escalation to Management](escalation-to-management.feature) | 4 scenarios. | draft |
-| [Experiment-based learning](experiment-based-learning.feature) | 5 scenarios. | draft |
-| [External training and certification](external-training-and-certification.feature) | 5 scenarios. | draft |
-| [Generator fault notification](generator-fault-notification.feature) | 5 scenarios. | draft |
-| [Generator validation for other languages](generator-validation-for-other-languages.feature) | 5 scenarios. | draft |
+| [Escalation to Management](escalation-to-management.feature) | 10 scenarios. | draft |
+| [Experiment-based learning](experiment-based-learning.feature) | 7 scenarios. | draft |
+| [External training and certification](external-training-and-certification.feature) | 8 scenarios. | draft |
+| [Generator fault notification](generator-fault-notification.feature) | 7 scenarios. | draft |
+| [Generator validation for other languages](generator-validation-for-other-languages.feature) | 7 scenarios. | draft |
 | [Gherkin acceptance criteria method](gherkin-acceptance-criteria-method.feature) | 4 scenarios. | draft |
-| [Graduate intake](graduate-intake.feature) | 4 scenarios. | draft |
+| [Graduate intake](graduate-intake.feature) | 11 scenarios. | draft |
 | [Hiring within corporate procedures](hiring-within-corporate-procedures.feature) | 5 scenarios. | draft |
-| [Incident practice guidance](incident-practice-guidance.feature) | 5 scenarios. | draft |
-| [Innovation adoption reporting](innovation-adoption-register.feature) | 5 scenarios. | draft |
+| [Incident practice guidance](incident-practice-guidance.feature) | 8 scenarios. | draft |
+| [Innovation adoption reporting](innovation-adoption-register.feature) | 7 scenarios. | draft |
 | [Innovation generalization](innovation-generalization.feature) | 4 scenarios. | draft |
-| [Innovation packaging](innovation-packaging.feature) | 4 scenarios. | draft |
-| [Knowledge graph and catalog method](knowledge-graph-and-catalog-method.feature) | 4 scenarios. | draft |
-| [Learning effectiveness review](learning-effectiveness-review.feature) | 5 scenarios. | draft |
-| [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 5 scenarios. | draft |
-| [Mandatory change tooling](mandatory-change-tooling.feature) | 5 scenarios. | draft |
-| [MCP catalog refresh](mcp-catalog-refresh.feature) | 5 scenarios. | draft |
-| [MCP specification tracking](mcp-specification-tracking.feature) | 4 scenarios. | draft |
-| [MCP tool catalog generation](mcp-tool-catalog-generation.feature) | 5 scenarios. | draft |
-| [Member transfer handover](member-transfer-handover.feature) | 4 scenarios. | draft |
-| [Membership change handling](membership-change-handling.feature) | 4 scenarios. | draft |
-| [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 3 scenarios. | draft |
-| [Mentor matching](mentor-matching.feature) | 5 scenarios. | draft |
+| [Innovation packaging](innovation-packaging.feature) | 9 scenarios. | draft |
+| [Knowledge graph and catalog method](knowledge-graph-and-catalog-method.feature) | 5 scenarios. | draft |
+| [Learning effectiveness review](learning-effectiveness-review.feature) | 6 scenarios. | draft |
+| [Licence clearance record keeping](licence-clearance-record-keeping.feature) | 7 scenarios. | draft |
+| [Mandatory change tooling](mandatory-change-tooling.feature) | 8 scenarios. | draft |
+| [MCP catalog refresh](mcp-catalog-refresh.feature) | 7 scenarios. | draft |
+| [MCP specification tracking](mcp-specification-tracking.feature) | 5 scenarios. | draft |
+| [MCP tool catalog generation](mcp-tool-catalog-generation.feature) | 10 scenarios. | draft |
+| [Member transfer handover](member-transfer-handover.feature) | 5 scenarios. | draft |
+| [Membership change handling](membership-change-handling.feature) | 6 scenarios. | draft |
+| [Mentor capacity monitoring](mentor-capacity-monitoring.feature) | 5 scenarios. | draft |
+| [Mentor matching](mentor-matching.feature) | 8 scenarios. | draft |
 | [Migration method development](migration-method-development.feature) | 4 scenarios. | draft |
-| [Model adoption record](model-adoption-record.feature) | 5 scenarios. | draft |
-| [Model integration](model-integration.feature) | 5 scenarios. | draft |
-| [Model provider watch](model-provider-watch.feature) | 4 scenarios. | draft |
+| [Model adoption record](model-adoption-record.feature) | 7 scenarios. | draft |
+| [Model integration](model-integration.feature) | 8 scenarios. | draft |
+| [Model provider watch](model-provider-watch.feature) | 6 scenarios. | draft |
 | [Model reuse compatibility assessment](model-reuse-compatibility-assessment.feature) | 4 scenarios. | draft |
 | [Monitoring tooling provision](monitoring-tooling-provision.feature) | 5 scenarios. | draft |
-| [New-hire onboarding](new-hire-onboarding.feature) | 5 scenarios. | draft |
-| [Non-production isolation](non-production-isolation.feature) | 4 scenarios. | draft |
+| [New-hire onboarding](new-hire-onboarding.feature) | 9 scenarios. | draft |
+| [Non-production isolation](non-production-isolation.feature) | 6 scenarios. | draft |
 | [Observability pattern adoption](observability-pattern-adoption.feature) | 4 scenarios. | draft |
-| [Observability pattern design](observability-pattern-design.feature) | 4 scenarios. | draft |
-| [Ontology check integration](ontology-check-integration.feature) | 5 scenarios. | draft |
-| [Ontology consistency checking](ontology-consistency-checking.feature) | 5 scenarios. | draft |
-| [Ontology coverage measurement](ontology-coverage-measurement.feature) | 5 scenarios. | draft |
-| [Ontology freshness measurement](ontology-freshness-measurement.feature) | 5 scenarios. | draft |
+| [Observability pattern design](observability-pattern-design.feature) | 6 scenarios. | draft |
+| [Ontology check integration](ontology-check-integration.feature) | 7 scenarios. | draft |
+| [Ontology consistency checking](ontology-consistency-checking.feature) | 7 scenarios. | draft |
+| [Ontology coverage measurement](ontology-coverage-measurement.feature) | 8 scenarios. | draft |
+| [Ontology freshness measurement](ontology-freshness-measurement.feature) | 7 scenarios. | draft |
 | [Ontology method coaching](ontology-method-coaching.feature) | 5 scenarios. | draft |
-| [Ontology practice assessment](ontology-practice-assessment.feature) | 4 scenarios. | draft |
+| [Ontology practice assessment](ontology-practice-assessment.feature) | 5 scenarios. | draft |
 | [Ontology rule correction method](ontology-rule-correction-method.feature) | 5 scenarios. | draft |
 | [OpenAPI specification generation](openapi-specification-generation.feature) | 5 scenarios. | draft |
-| [Pattern catalog curation](pattern-catalog-curation.feature) | 5 scenarios. | draft |
+| [Pattern catalog curation](pattern-catalog-curation.feature) | 9 scenarios. | draft |
 | [Permissions file tooling](permissions-file-tooling.feature) | 5 scenarios. | draft |
 | [Pipeline automation](pipeline-automation.feature) | 5 scenarios. | draft |
-| [Pipeline ontology checks](pipeline-ontology-checks.feature) | 5 scenarios. | draft |
-| [Pipeline tooling provision](pipeline-tooling-provision.feature) | 5 scenarios. | draft |
-| [Portability pattern capture](portability-pattern-capture.feature) | 5 scenarios. | draft |
-| [Practical experimentation](practical-experimentation.feature) | 4 scenarios. | draft |
+| [Pipeline ontology checks](pipeline-ontology-checks.feature) | 9 scenarios. | draft |
+| [Pipeline tooling provision](pipeline-tooling-provision.feature) | 8 scenarios. | draft |
+| [Placed person admission](placed-person-admission.feature) | 7 scenarios. | draft |
+| [Portability pattern capture](portability-pattern-capture.feature) | 8 scenarios. | draft |
+| [Practical experimentation](practical-experimentation.feature) | 5 scenarios. | draft |
 | [Practitioner observation method](practitioner-observation-method.feature) | 5 scenarios. | draft |
-| [Practitioner research safeguards](practitioner-research-safeguards.feature) | 5 scenarios. | draft |
-| [Product-ontology guideline drafting](product-ontology-guideline-drafting.feature) | 5 scenarios. | draft |
-| [Product Team innovation intake](product-team-innovation-intake.feature) | 5 scenarios. | draft |
-| [Profit-share allocation](profit-share-allocation.feature) | 5 scenarios. | draft |
-| [Progress tracking](progress-tracking.feature) | 5 scenarios. | draft |
-| [Readiness review](readiness-review.feature) | 4 scenarios. | draft |
-| [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 5 scenarios. | draft |
-| [Recommended component watch](recommended-component-watch.feature) | 4 scenarios. | draft |
-| [Reference architecture publication](reference-architecture-publication.feature) | 4 scenarios. | draft |
-| [Registry and data catalog alignment](registry-and-data-catalog-alignment.feature) | 5 scenarios. | draft |
-| [Release and roll-back practice](release-and-roll-back-practice.feature) | 5 scenarios. | draft |
-| [Reliability practice guidance](reliability-practice-guidance.feature) | 4 scenarios. | draft |
-| [Research agenda setting](research-agenda-setting.feature) | 4 scenarios. | draft |
-| [Research method piloting](research-method-piloting.feature) | 5 scenarios. | draft |
-| [Research partnership coordination](research-partnership-coordination.feature) | 5 scenarios. | draft |
-| [Responsibility allocation](responsibility-allocation.feature) | 4 scenarios. | draft |
-| [Responsibility cover planning](responsibility-cover-planning.feature) | 4 scenarios. | draft |
+| [Practitioner research safeguards](practitioner-research-safeguards.feature) | 9 scenarios. | draft |
+| [Product-ontology guideline drafting](product-ontology-guideline-drafting.feature) | 6 scenarios. | draft |
+| [Product Team innovation intake](product-team-innovation-intake.feature) | 9 scenarios. | draft |
+| [Profit-share allocation](profit-share-allocation.feature) | 7 scenarios. | draft |
+| [Progress tracking](progress-tracking.feature) | 7 scenarios. | draft |
+| [Readiness review](readiness-review.feature) | 7 scenarios. | draft |
+| [Recommendation and adoption register](recommendation-and-adoption-register.feature) | 10 scenarios. | draft |
+| [Recommended component watch](recommended-component-watch.feature) | 5 scenarios. | draft |
+| [Reference architecture publication](reference-architecture-publication.feature) | 6 scenarios. | draft |
+| [Registry and data catalog alignment](registry-and-data-catalog-alignment.feature) | 8 scenarios. | draft |
+| [Release and roll-back practice](release-and-roll-back-practice.feature) | 7 scenarios. | draft |
+| [Reliability practice guidance](reliability-practice-guidance.feature) | 6 scenarios. | draft |
+| [Research agenda setting](research-agenda-setting.feature) | 7 scenarios. | draft |
+| [Research method piloting](research-method-piloting.feature) | 10 scenarios. | draft |
+| [Research partnership coordination](research-partnership-coordination.feature) | 6 scenarios. | draft |
+| [Responsibility allocation](responsibility-allocation.feature) | 8 scenarios. | draft |
+| [Responsibility cover planning](responsibility-cover-planning.feature) | 5 scenarios. | draft |
 | [Reuse readiness assessment](reuse-readiness-assessment.feature) | 4 scenarios. | draft |
-| [Reverse engineer existing product](reverse-engineer-existing-product.feature) | 5 scenarios. | draft |
-| [Rule correctness review method](rule-correctness-review-method.feature) | 5 scenarios. | draft |
+| [Reverse engineer existing product](reverse-engineer-existing-product.feature) | 7 scenarios. | draft |
+| [Rule correctness review method](rule-correctness-review-method.feature) | 7 scenarios. | draft |
 | [Rule proposal for stewards](rule-proposal-for-stewards.feature) | 5 scenarios. | draft |
-| [Sandbox provisioning](sandbox-provisioning.feature) | 4 scenarios. | draft |
-| [Sandbox upkeep](sandbox-upkeep.feature) | 5 scenarios. | draft |
+| [Sandbox provisioning](sandbox-provisioning.feature) | 6 scenarios. | draft |
+| [Sandbox upkeep](sandbox-upkeep.feature) | 7 scenarios. | draft |
 | [Security policy incorporation](security-policy-incorporation.feature) | 5 scenarios. | draft |
-| [Semantic model registration](semantic-model-registration.feature) | 5 scenarios. | draft |
+| [Semantic model registration](semantic-model-registration.feature) | 6 scenarios. | draft |
 | [Shared model adoption support](shared-model-adoption-support.feature) | 5 scenarios. | draft |
-| [Shared model fault notification](shared-model-fault-notification.feature) | 5 scenarios. | draft |
-| [Shared vendor selection](shared-vendor-selection.feature) | 5 scenarios. | draft |
-| [Standard billing integration](standard-billing-integration.feature) | 5 scenarios. | draft |
+| [Shared model fault notification](shared-model-fault-notification.feature) | 7 scenarios. | draft |
+| [Shared vendor selection](shared-vendor-selection.feature) | 10 scenarios. | draft |
+| [Standard billing integration](standard-billing-integration.feature) | 6 scenarios. | draft |
 | [Standards check definition](standards-check-definition.feature) | 4 scenarios. | draft |
-| [Standards exception advice](standards-exception-advice.feature) | 4 scenarios. | draft |
-| [Standards proposal drafting](standards-proposal-drafting.feature) | 5 scenarios. | draft |
-| [Standards publication and guidance](standards-publication-and-guidance.feature) | 5 scenarios. | draft |
+| [Standards exception advice](standards-exception-advice.feature) | 5 scenarios. | draft |
+| [Standards proposal drafting](standards-proposal-drafting.feature) | 8 scenarios. | draft |
+| [Standards publication and guidance](standards-publication-and-guidance.feature) | 7 scenarios. | draft |
 | [Story-to-capability decomposition method](story-to-capability-decomposition-method.feature) | 4 scenarios. | draft |
 | [Team decision record keeping](team-decision-record-keeping.feature) | 4 scenarios. | draft |
-| [Team process improvement](team-process-improvement.feature) | 5 scenarios. | draft |
-| [Team risk reporting](team-risk-reporting.feature) | 5 scenarios. | draft |
-| [Team work planning](team-work-planning.feature) | 5 scenarios. | draft |
+| [Team process improvement](team-process-improvement.feature) | 6 scenarios. | draft |
+| [Team risk reporting](team-risk-reporting.feature) | 8 scenarios. | draft |
+| [Team work planning](team-work-planning.feature) | 15 scenarios. | draft |
 | [Technical risk reporting](technical-risk-reporting.feature) | 4 scenarios. | draft |
 | [Technical service offering](technical-service-offering.feature) | 5 scenarios. | draft |
-| [Technical skills framework](technical-skills-framework.feature) | 5 scenarios. | draft |
+| [Technical skills framework](technical-skills-framework.feature) | 6 scenarios. | draft |
 | [Technology scouting](technology-scouting.feature) | 4 scenarios. | draft |
-| [Technology transfer experiments](technology-transfer-experiments.feature) | 5 scenarios. | draft |
-| [Technology transfer support](technology-transfer-support.feature) | 5 scenarios. | draft |
-| [TMLU negotiation](tmlu-negotiation.feature) | 3 scenarios. | draft |
-| [TMLU record keeping](tmlu-record-keeping.feature) | 5 scenarios. | draft |
-| [TMLU review](tmlu-review.feature) | 4 scenarios. | draft |
+| [Technology transfer experiments](technology-transfer-experiments.feature) | 7 scenarios. | draft |
+| [Technology transfer support](technology-transfer-support.feature) | 8 scenarios. | draft |
+| [TMLU negotiation](tmlu-negotiation.feature) | 8 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 11 scenarios. | draft |
+| [TMLU review](tmlu-review.feature) | 7 scenarios. | draft |
 | [Tool-catalog refresh in pipelines](tool-catalog-refresh-in-pipelines.feature) | 4 scenarios. | draft |
 | [Tooling needs gathering](tooling-needs-gathering.feature) | 4 scenarios. | draft |
-| [Transfer candidate availability](transfer-candidate-availability.feature) | 5 scenarios. | draft |
-| [Vendor and licence assessment](vendor-and-licence-assessment.feature) | 5 scenarios. | draft |
+| [Transfer candidate availability](transfer-candidate-availability.feature) | 6 scenarios. | draft |
+| [Vendor and licence assessment](vendor-and-licence-assessment.feature) | 6 scenarios. | draft |
 | [Work coordination](work-coordination.feature) | 5 scenarios. | draft |

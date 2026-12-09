@@ -27,10 +27,10 @@ operations:
     when_not_to_use: "Gathered evidence goes nowhere until it is reviewed. Do not use it to ask Business Support for records or Compliance for readiness results: no agreed link carries either."
     inputs:
       - fact: "The decision to seek a certification"
-        from: "open"
+        from: "mgmt:subdomain/standards"
         personal_data: false
         required: conditional
-        note: "When a certification is first sought. Open: who decides."
+        note: "When a certification is first sought. The Management Team decides, on Standards' proposal (Risk & Compliance 9)."
       - fact: "The audit that falls due"
         from: "external party: standards and certification bodies"
         personal_data: false
@@ -48,7 +48,6 @@ operations:
     preconditions: [1]
     guarantees: [1]
     errors:
-      - "mgmt.undecided.certification-decision-owner"
       - "mgmt.undecided.certification-evidence-link-not-agreed"
       - "mgmt.undecided.audit-and-control-testing-split-not-defined"
     permission: "mgmt:permission/certification-and-external-audits/propose-audit-evidence"
@@ -60,7 +59,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who decides to seek a certification, how records and readiness results reach Standards, and whether evidence may show a person are open (contract open questions 1 and 4; entry open question 8)."
+    open_note: "How records and readiness results reach Standards, and whether evidence may show a person, are open (contract open question 4; entry open question 8). Who decides to seek a certification is decided (Risk & Compliance 9)."
 
   - id: "mgmt:operation/certification-and-external-audits/approve-audit-evidence"
     purpose: "Record that the Standards steward has reviewed the gathered evidence, so that it may be handed to the certification body."
@@ -104,10 +103,10 @@ operations:
       It engages or buys no body and signs nothing.
     inputs:
       - fact: "The certification body engaged"
-        from: "open"
+        from: "mgmt:subdomain/procurement"
         personal_data: false
         required: always
-        note: "Open: whether the body is chosen and bought in Procurement."
+        note: "Chosen and bought in Procurement, which holds the contract (Shared Operations 7)."
       - fact: "The audit evidence"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -118,12 +117,10 @@ operations:
         to: "external party: standards and certification bodies"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 7]
     errors:
       - "mgmt.not-ready.certification-body-not-engaged"
       - "mgmt.not-ready.audit-evidence-not-reviewed"
-      - "mgmt.undecided.certification-body-contact-point"
-      - "mgmt.undecided.outside-provider-choice-owner"
       - "mgmt.undecided.purchase-contract-and-signature"
       - "mgmt.provider-unavailable.certification-body-not-delivering"
     permission: "mgmt:permission/certification-and-external-audits/hand-over-audit"
@@ -133,7 +130,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether Compliance is the single point of contact with the body, and how the body is engaged and the engagement signed, are open (contract open questions 2 and 5)."
+    open_note: "The body is bought in Procurement (Shared Operations 7). Standards deals with the body, not Compliance (Risk & Compliance 9). Who signs the engagement is open (contract open question 5)."
 
   - id: "mgmt:operation/certification-and-external-audits/record-audit-outcome"
     purpose: "Record the certification body's outcome of an audit, and its findings, as coming from the body."
@@ -141,7 +138,7 @@ operations:
     when_to_use: >-
       Use it when the certification body gives its outcome of an audit handed to it: the certification
       gained, kept or not, with its findings.
-    when_not_to_use: "Do not use it to set a control's status or to close a finding: those sit in Compliance. Do not use it to pass findings to Compliance: no agreed link carries them."
+    when_not_to_use: "Do not use it to set a control's status or to close a finding: those sit in Compliance. Findings go to Compliance (Shared Operations 3), but no context-map row carries them yet."
     inputs:
       - fact: "The body's outcome"
         from: "external party: standards and certification bodies"
@@ -153,10 +150,10 @@ operations:
         to: "mgmt:subdomain/standards"
         personal_data: false
       - fact: "The findings, for follow-up"
-        to: "open"
+        to: "mgmt:subdomain/compliance"
         personal_data: false
     preconditions: [4]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 6, 8]
     errors:
       - "mgmt.not-ready.certification-audit-not-handed-over"
       - "mgmt.provider-unavailable.certification-body-not-delivering"
@@ -168,7 +165,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How findings reach Compliance's control remediation follow-up, and what follows a certification not granted or lost, are open (contract open question 4; entry open question 9)."
+    open_note: "Findings, a refusal and a loss go to Compliance as shortfalls (Shared Operations 3; Risk & Compliance 9); the context-map row that carries them is open (contract open question 4)."
 
   - id: "mgmt:operation/certification-and-external-audits/read-certification-status"
     purpose: "Tell which certifications stand as gained or kept on a certification body's outcome, and which audits are handed over and waiting."

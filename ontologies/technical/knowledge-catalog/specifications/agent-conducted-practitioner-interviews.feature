@@ -10,9 +10,9 @@
 # rules: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention (points 1 to 6; Proposed safeguards);
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
-# Not covered, because undecided: whether an agent may conduct a session with no person present; whether a version
-# must be piloted before teams may choose it; how consent is obtained and recorded; which US states' or Canadian law
-# applies. See Open questions in capabilities/agent-conducted-practitioner-interviews.md.
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
+# Not covered, because undecided: whether an agent may conduct a session with no person present; how consent is
+# obtained and recorded; which US states' or Canadian law applies. See Open questions in capabilities/agent-conducted-practitioner-interviews.md.
 Feature: Agent-conducted practitioner interviews
 
   Scenario: A completed agent-conducted method carries the practitioner research safeguards
@@ -34,6 +34,14 @@ Feature: Agent-conducted practitioner interviews
     When the Agent methods engineer is asked to adapt the interview and observation methods for agent-run sessions
     Then no version of the agent-conducted interview method is completed
     And the need for safeguards is put to Practitioner research methods
+
+  Scenario: A new version is piloted before it is offered
+    Given the Agent methods engineer has completed a new version of the agent-conducted interview method
+    And its pilot has not been judged against success criteria written before the pilot started
+    When the version is to be offered to Product Teams
+    Then it is not offered
+    And a version offered earlier still stands
+    And the pilot runs inside a willing Product Team's research and its judgement is recorded in Practitioner research methods
 
   Scenario: A Product Team chooses the method and runs its research itself
     Given a research question has been framed in a Product Team

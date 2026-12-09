@@ -5,6 +5,9 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/campaign-management]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -13,6 +16,7 @@ sources:
   - pt:catalog/capability/marketing-materials-production
   - pt:catalog/capability/marketing-goal-setting
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-110)
 ---
 
 # Campaign management
@@ -52,6 +56,11 @@ The campaign has run within its approved plan and spend and its review is approv
 
 ## Exceptions
 
+Settled by decision:
+
+- **Funding.** Until a profit share exists, the agreed operating budget may fund campaigns; a purchase paid from the marketing fund is checked against the fund; agreeing the profit-share split by consensus commits the fund (steward survey, Go-to-Market 13).
+- **Prices and channels.** A campaign takes the published prices and plans and the team's chosen channels as an input (Go-to-Market 14).
+
 Settled by the graph and the maps:
 
 - No campaign runs and nothing is spent on it until the accountable role has approved the plan and its spend (graph, mode reason; candidate).
@@ -61,9 +70,12 @@ Settled by the graph and the maps:
 
 Not settled; each is an open question:
 
-- How a campaign is funded when there is no profit share yet (gap in `pt:journey/marketing-campaign`, stage 1; domain map open question 4) (open question 1).
-- Whether a campaign plan is a collective decision the team agrees by consensus, or the accountable role's approval within the agreed marketing approach (open question 2).
-- Which advertising and marketing-consent rules a campaign must meet when it contacts prospects, and who checks them (open question 3).
+- Which advertising and marketing-consent rules a campaign must meet when it contacts prospects (open question 3). Who checks material is settled (below).
+
+Settled by decision (steward survey, Marketing & Analytics Enablement 8):
+
+- The Product marketer approves campaigns within an approach the team agreed by consensus; a plan within it needs no consensus of its own.
+- The team's own material is checked against advertising and marketing-consent rules in a new Go-to-Market capability, Marketing material compliance check, using Business Support's marketing compliance guidance.
 
 ## Rules it depends on
 
@@ -86,10 +98,10 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. How a campaign is funded before the product makes a profit share, and whether the "agreed budget" of the mode reason is the committed marketing fund, the team's operating budget, or both. Needs agreement from `pt-finance`.
-2. Whether a campaign plan needs the team's consensus, or only the accountable role's approval within the marketing approach the team agreed. Parked in the Product Team domain map's open questions.
-3. Which advertising and marketing-consent rules govern contacting prospects by each channel (US federal and state first, then Canada; the states are not listed), and who checks a campaign against them; the RAG holds no source, and the marketing campaign journey records the missing check at stage 3.
+1. Settled (Go-to-Market 13): the "agreed budget" is the committed marketing fund, or the agreed operating budget until a profit share exists. Still open: no context-map row carries the operating budget to Marketing; the gap at stage 1 of `pt:journey/marketing-campaign` is to be updated. Needs agreement from `pt-finance`.
+2. Settled (steward survey, Marketing & Analytics Enablement 8): the accountable role's approval within the marketing approach the team agreed by consensus.
+3. Which advertising and marketing-consent rules govern contacting prospects by each channel (US federal and state first, then Canada; the states are not listed). Who checks the material is settled (Marketing material compliance check; Marketing & Analytics Enablement 8); the RAG holds no source, and the marketing campaign journey records the missing check at stage 3.
 4. How the team asks Purchasing & outside services to engage an agency or channel: no context-map row runs from Marketing to Purchasing & outside services.
 5. Whether a campaign's results and spend are reported to Team budget & P&L, and by what route: no context-map row runs from Marketing to Finance.
-6. How far the corporate brand's usage rules, and Governance's disclosure gate, apply to a campaign (as for Marketing materials production). Needs agreement from `mgmt-strategy-governance`.
+6. Whether Governance's disclosure gate applies to a campaign (as for Marketing materials production). Needs agreement from `mgmt-strategy-governance`. Settled (open-register pt-110, Go-to-Market 12): the corporate brand's usage rules do not bind a product brand; **Proposal** (stays a Proposal): for material naming both brands, the corporate brand's rules apply to its own name and marks.
 7. What prospect data a campaign may hold and use, and under which privacy requirements (Business Support's Privacy & data protection); the Product Team context map has no row carrying privacy requirements to Marketing.

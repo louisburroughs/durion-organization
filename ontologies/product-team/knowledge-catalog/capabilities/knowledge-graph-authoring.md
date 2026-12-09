@@ -12,6 +12,7 @@ sources:
   - ontologies/_schemas/README.md
   - guidelines/product-ontology/08-how-to-build.md
   - guidelines/product-ontology/09-capabilities-and-roles.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
 ---
 
 # Knowledge graph authoring
@@ -54,11 +55,12 @@ Settled by a source:
 - A graph change the Domain modeler has not approved, or has declined, does not stand (graph mode reason).
 - A concept the catalog does not hold gets no concept node: each concept node's id is its catalog entry's id, "so every node resolves to a file" (guide 8, step 18, item 1).
 - A graph-only node names, in its sources, the concept or asset that defines it (guide 8, step 18, item 2).
+- A concept whose meaning is not approved gets no concept node: concept nodes wait for approved meaning (steward survey, Product Ontology 2, decided 7 December 2026).
 
 Not settled (open questions):
 
 - The node and edge types guide 8 proposes for product graphs (`State`, `Event`, `Operation`, `Permission` and others) are not agreed with the Technical Team or added to the schema (journey gap, stage 17); until they are, whether graph-only nodes can be added at all is open.
-- Whether the graph holds only approved entries or also drafts and candidates.
+- Whether candidate capabilities and roles may be nodes before agreement (the decision covers concept nodes only).
 - What follows when the validation tooling finds a fault in a graph change.
 
 ## Rules it depends on
@@ -87,7 +89,7 @@ No catalog policy or invariant governs it yet. It rests on:
 ## Open questions
 
 1. The node and edge types for product graphs are not agreed with the Technical Team or in the schema (journey gap on stage 17); graph-only nodes for states, operations, permissions and events wait on that.
-2. Whether the graph holds only entries whose meaning is approved, or also drafts and candidates. The organization's own layer flow puts concepts in the graph once agreed (`CLAUDE.md`), while guide 9 places candidate capabilities and roles in the graph before agreement.
+2. *Decided for concept nodes (Product Ontology 2):* they wait for approved meaning. Still open: whether candidate capabilities and roles may be nodes before agreement, as guide 9 places them.
 3. What follows when the validation tooling finds a fault in a graph change: whether it cannot stand, or may be approved with the fault recorded (the same question as Catalog change control's open question 2).
 4. Guide 8 says an edge "should" have a link between the two files and a link "should usually" have an edge; whether a mismatch stops a change or is reported only is not decided.
 5. The capability sits in Catalog stewardship & change control while its accountable role works mainly in Domain modeling & context mapping; whether that placement is intended is not recorded.

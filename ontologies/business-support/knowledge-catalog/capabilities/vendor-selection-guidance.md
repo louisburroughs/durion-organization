@@ -15,6 +15,9 @@ sources:
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements
   - bss:catalog/capability/vendor-security-requirements
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
 ---
 
 # Vendor selection guidance
@@ -63,13 +66,13 @@ Settled by a recorded source:
 - **The team has not said what it is buying or which vendors it is considering.** Nothing is tailored; the team states both and asks again. (The team may still read the standing guidance; where that is published is Open questions, 8.)
 - **The team sets the guidance aside or uses criteria of its own.** The choice of vendor is the team's and stands as the team decides (rule below).
 - **The capability is asked to choose the vendor.** It does not: "Product Teams place their own orders and manage their own vendors within their limits" (domain map, Scope decisions, "Procurement").
-- **The guidance names security criteria.** They are the published vendor security requirements, stated as published; Vendor management advice may "explain them to a team in its guidance" and may not "set, change or waive a requirement" (cross-domain contract `security-policy-risk-to-vendor-management-vendor-security-requirements`, Permitted interactions).
+- **The guidance names security criteria.** They are the published vendor security requirements, stated as published; Vendor management advice may "explain them to a team in its guidance" and may not "set, change or waive a requirement" (cross-domain contract `security-policy-risk-to-vendor-management-vendor-security-requirements`, Permitted interactions). Which requirements apply is set by the classification of the data the vendor will handle (decisions-steward-survey.md, Data Management & Security 12).
+- **The security and privacy checks come before the team's choice.** The guidance places them before the choice, and their results reach contract drafting as recommended terms the team adopts (Data Management & Security 12). For a recruiting partner who handles personal data the checks are conditions of engaging the partner, with the written risk-acceptance and exception route (People Enablement 10). For the Management Team's own purchases they run during vendor assessment and are conditions of signature, and a failed check returns the purchase to selection (Management decisions-steward-survey.md, Shared Operations 6).
 
 Not settled; each is an open question:
 
 - The content of the standing guidance: no selection criteria, steps or checklist are in the repository (Open questions, 1).
 - How a team's vendor reaches the Management Team's sanctions and export screening (Open questions, 5).
-- Whether a vendor security check or a privacy impact check must come before the team's choice (Open questions, 4).
 - A request from a team that is not a Product Team (Open questions, 6).
 - What follows when the review afterwards finds guidance wrong (Open questions, 7).
 
@@ -113,7 +116,7 @@ Nothing in the Business Support or Management RAG covers how a vendor is chosen,
 1. **The content of the standing guidance.** The graph has "criteria and steps" as standing guidance and a "vendor selection checklist" kept by the Procurement guidance curator. None is written, so no criterion can be stated or applied today.
 2. **No context-map row runs from Vendor management advice to a Product Team.** The row "sourcing and vendor advice" names Sourcing & purchasing advice only (that cross-domain contract, open question 2). Whether vendor guidance crosses on that row, or needs a row of its own, is not recorded. Needs agreement from `pt-finance`.
 3. **"Vendors chosen" or "vendors under consideration".** The context-map row from Sourcing & purchasing advice carries "vendors chosen"; the graph and `bss:journey/vendor-selection-advice` stage 1 hand over the vendors under consideration, before any choice. Which is meant is not recorded.
-4. **The order of the checks and the choice.** In `pt:journey/outside-service-contracting` selection guidance, the vendor security requirements and a security risk assessment share stage 2; in `bss:journey/recruiting-partner-engagement` the security and privacy check (stage 3) comes before the choice (stage 4). Whether a check must precede the team's choice, or is information the team may ask for, is not decided (the same question is open on `bss:catalog/capability/vendor-security-requirements`, open question 5). Needs agreement from `bss-data-management-security`.
+4. **Settled: the checks come before the team's choice** (Data Management & Security 12; People Enablement 10 for recruiting partners; Shared Operations 6 for the Management Team's own purchases). In `pt:journey/outside-service-contracting` selection guidance, the vendor security requirements and a security risk assessment still share stage 2; ordering that stage is a journey change for the graph, not made in this entry.
 5. **How a team's vendor reaches sanctions and export screening.** `bss:journey/vendor-selection-advice` stage 5 records the gap: "How a team's vendor reaches Management's screening (request, list, or self-check) is not defined." Neither journey examined here has a screening stage. Needs agreement from `mgmt-risk-compliance`.
 6. **Which teams may ask.** The domain map scopes the guidance to Product Teams; Business Support's own buying (`bss:journey/external-coach-engagement`, `bss:journey/outside-counsel-engagement`), the Technical Team (`tech:journey/external-training-and-certification`) and the Management Team (`mgmt:journey/spend-overview-cycle`) appear as users. Needs agreement from `mgmt-shared-operations` and `tech-architecture-standards`.
 7. **The review afterwards.** What the Vendor relationship advisor reviews "periodically", how often, and what follows when guidance already given is found wrong, is not recorded.

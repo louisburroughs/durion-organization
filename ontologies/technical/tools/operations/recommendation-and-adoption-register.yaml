@@ -26,8 +26,9 @@ operations:
     purpose: "Enter in the one register that the Technical Team recommends a component, a framework or a packaged innovation, or that a recommendation is confirmed, changed or withdrawn."
     kind: command
     when_to_use: >-
-      Use it when the Technical Team recommends an item, and again when a review confirms, changes
-      or withdraws the recommendation, so that the register shows the item and its standing.
+      Use it when the Technical Team recommends an item, when a version is released (every released
+      version of an AI & Agent Engineering item is entered), and when a review confirms, changes or
+      withdraws a recommendation. Enter the standard billing integration marked "required by policy".
     when_not_to_use: >-
       Never for a shared semantic model: those stay in the Shared semantic model registry. Never to
       make an item binding on a team: a recommendation is not a requirement. It warns no adopting
@@ -42,13 +43,18 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "When a recommendation is confirmed, changed or withdrawn."
+        note: "When a recommendation is confirmed, changed or withdrawn; or, for a vendor every product depends on, stands as 'returned: checks failed' until Build-or-buy evaluation confirms or changes it (L4, 9 December 2026)."
+      - fact: "A released version"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "When a version is released here or by the domain that builds it (steward survey, Architecture & Standards 10)."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 7, 8]
+    guarantees: [1, 4, 7, 8, 10, 11, 12, 13]
     errors:
       - "tech.not-ready.recommendation-not-stated"
       - "tech.not-found.recommendation-not-in-register"
@@ -65,37 +71,36 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What counts as a recommendation beyond components, frameworks and packaged innovations is open (contract open question 1)."
+    open_note: "What counts as a recommendation beyond components, frameworks, packaged innovations, the billing integration and released AI & Agent Engineering versions is open (contract open question 1)."
 
   - id: "tech:operation/recommendation-and-adoption-register/record-adoption"
-    purpose: "Record that a team has adopted an item the register shows as recommended."
+    purpose: "Record that a team has adopted an item the register shows as recommended, from its product's shipped-component record."
     kind: command
     when_to_use: >-
-      Use it when a team's adoption of a recommended item is reported or confirmed, for example
-      when a product embeds the standard billing integration, so that the team can be reached
-      later.
+      Use it when a product's shipped-component record shows that the product embeds a recommended
+      item, for example the standard billing integration, so that the team can be reached later. No
+      team is asked to report (steward survey, Architecture & Standards 9).
     when_not_to_use: >-
       Never to record what a product ships: that record is the Product Team's own. Never for an
-      item the register does not show. It approves nothing in a product and asks nothing of the
-      team.
+      item the register does not show, or for a product's AI model dependencies. It approves
+      nothing in a product and asks nothing of the team.
     inputs:
-      - fact: "An adoption"
-        from: "open"
+      - fact: "A product's shipped-component record"
+        from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "Open: the graph names Product engineering's confirmation and, for packaged innovations, Packaging & dissemination; no context-map row carries either. An input fact, never a request the team must have approved."
+        note: "Read, not reported (steward survey, Architecture & Standards 9). For ontology quality tooling, the team's own dependency record (Knowledge Engineering 4). No context-map row carries it in yet."
     outputs:
       - fact: "The register entry"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 5, 7, 8]
+    guarantees: [2, 5, 7, 8, 9, 11, 13, 14]
     errors:
       - "tech.not-ready.adoption-report-incomplete"
       - "tech.not-found.recommendation-not-in-register"
       - "tech.declined.register-is-not-the-shipped-component-record"
       - "tech.declined.one-register-only"
-      - "tech.undecided.adoption-confirmation-source"
     permission: "tech:permission/recommendation-and-adoption-register/record-adoption"
     callers:
       roles:
@@ -104,7 +109,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What makes an adoption count, and whether a team's own role may record it, are open (contract open question 2)."
+    open_note: "A team's own purchase of a recommended component is recorded here as an adoption, as for any adopter (pt-085, 9 December 2026; contract guarantee 15). What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), but no context-map row carries the records in (contract open question 5), and the mode is deterministic while a role still calls the operation."
 
   - id: "tech:operation/recommendation-and-adoption-register/list-adopting-teams"
     purpose: "List the teams the register shows as having adopted a recommended item."

@@ -15,11 +15,13 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 7)
 ---
 
 # Payroll tax withholding: capability contract
 
-Promises that a new employee's tax withholding is set up under the payroll tax and employment rules Compliance has published for the place where the employment record says the person works, and that the set-up decides no rule. It covers the set-up for a new employee only (`mgmt:journey/new-hire-employment`, stage 7). It states no law: none is in the RAG.
+Promises that a new employee's tax withholding is set up under the payroll tax and employment rules Compliance has published for the place where the employment record says the person works, with the federal default where no certificate is given, that payroll tax registration and state new-hire reporting are done here, and that the set-up decides no rule. It covers the set-up for a new employee only (`mgmt:journey/new-hire-employment`, stage 7). It states no state law: none is in the RAG.
 
 ## Inputs
 
@@ -34,7 +36,8 @@ Promises that a new employee's tax withholding is set up under the payroll tax a
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | That the employee's withholding is set up | A fact about the employee's payroll set-up; the data stays in Payroll & benefits | Payroll processing (Payroll & benefits) | yes |
-| Anything that must be passed to a government agency about a new employee | Open: not in the RAG, and no context-map row connects a tax authority to Payroll & benefits (entry, open question 5) | Open | Open |
+| The payroll tax registration for a state | Registration for withholding and state unemployment accounts (steward survey Human Resources 7) | External party: the state's tax and unemployment authorities. Open: no context-map row connects them to Payroll & benefits | no |
+| The state new-hire report | The new hire, reported as Compliance publishes (steward survey Human Resources 7). Open: content and timing are set by state law not in the RAG | External party: the state agency. Open: no context-map row | yes |
 
 ## Preconditions
 
@@ -46,6 +49,9 @@ Promises that a new employee's tax withholding is set up under the payroll tax a
 1. The employee's withholding is set up under the published rules for the place where the person works ("A new employee's withholding is set up under the rules published for where the person works").
 2. The work location used is the one in the employment record; the pay benchmark is never used as the work location ("The pay benchmark does not decide where tax is withheld").
 3. The set-up decides and changes no payroll tax or employment rule; the rules applied are the ones published in Compliance ("Setting up withholding applies the published rules and does not decide them").
+4. Where Durion has no payroll tax accounts in the state where the person works, registration for withholding and state unemployment accounts is done here; no other tax registration is ("Payroll tax registration in a new state is done in Payroll & benefits"; steward survey Human Resources 7).
+5. A new hire is reported to the state from here where Compliance has published the obligation ("A new employee is reported to the state as Compliance has published").
+6. Where a US employee gives no federal withholding certificate, the federal default is applied ("Without a withholding certificate the federal default is applied"; `mgmt:catalog/policy/payroll-tax-withholding-for-a-new-employee`).
 
 ## Error behaviour
 
@@ -54,8 +60,7 @@ Promises that a new employee's tax withholding is set up under the payroll tax a
 | No employment record is open for the person | `mgmt.not-found.employee-record-not-opened` | No withholding is set up | Asks for the record to be opened (employee record keeping) |
 | The record does not state where the person works | `mgmt.not-ready.work-location-not-recorded` | No withholding is set up; no location is assumed (guarantee 2) | Waits for the work location to be recorded |
 | Compliance has not published the rules for the place where the person works | `mgmt.not-ready.payroll-rules-not-published-for-work-location` | No withholding is set up on rules that are not published (guarantees 1 and 3) | Asks Compliance for the rules for that place |
-| The person works in a US state where Durion has no employee yet | `mgmt.undecided.payroll-tax-registration-in-new-state` | Open: registration has no capability (journey stage 7 gap) | Stops and raises the open question |
-| The employee does not supply a fact the withholding needs | `mgmt.undecided.withholding-facts-not-given` | Open: what applies then is set by law that is not in the RAG | Stops and raises the open question |
+| The employee does not supply a fact the withholding needs, other than the federal certificate | `mgmt.undecided.withholding-facts-not-given` | Open: what applies then is set by law that is not in the RAG | Stops and raises the open question |
 | The person withdraws before employment starts, after the set-up | `mgmt.withdrawn.selected-person-withdrew` | Open | Open |
 
 ## Rules enforced
@@ -84,6 +89,6 @@ The edge between Payroll processing and this capability is in the payroll proces
 ## Open questions
 
 1. Every legal point (entry, open question 1). Until the evidence is gathered, preconditions and guarantees name "the published rules" and nothing more.
-2. State payroll tax registration, and which capability does it (entry, open question 2).
+2. Settled by steward survey Human Resources 7 (guarantee 4); which states apply is not known, and no context-map row connects state authorities to Payroll & benefits.
 3. Which place's rules apply to a remote employee who lives and works in different places (entry, open question 3).
 4. Whether the obligations register is the published form of the rules, and the cross-domain contract for the row (entry, open question 4).

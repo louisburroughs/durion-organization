@@ -68,7 +68,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 8: what an AI agent may read, and who in the team may see the content of a member's TMLU, is undecided."
+    open_note: "Contract open question 8: what an AI agent may read is undecided. Who in the team reads the content of a member's TMLU is decided (Talent Development other 12: the member, the affected colleagues and whoever holds the TMLU record; role parked)."
 
   - id: "tech:operation/tmlu-review/record-review-result"
     purpose: "Record that people have reviewed a member's TMLU and which result they reached: confirmed, or a revision needed."

@@ -16,6 +16,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
 ---
 
 # Opportunity management: capability contract
@@ -30,6 +32,9 @@ Promises the Product Team that every lead handed to sales is either qualified or
 | The qualification decision | Whether the lead is worth pursuing as an opportunity | Account executive | no | always |
 | The outcome | Won or lost | Account executive | no | to close the opportunity |
 | The deal facts | What the contract is for, with whom, and the commercial terms the team wants (Business Support glossary, "Deal facts") | Account executive; held in Sales & customer contracts | Open: yes where the customer or a named signatory is a person | when a contract is asked for |
+| A blocked trade-screening result | That Compliance has blocked the prospect | Sales & customer contracts (Customer screening referral) | no | when one is returned |
+| The team's consensus to pursue an expansion that commits capacity | That the team agreed to pursue it | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | when an expansion opportunity commits capacity (steward survey, Go-to-Market 15) |
+| That the contract is signed and the subscription changed | The end of an expansion opportunity | Contract signature routing; Subscription order handling (same domain) | no | to close an expansion opportunity as won |
 
 ## Outputs
 
@@ -50,13 +55,17 @@ Promises the Product Team that every lead handed to sales is either qualified or
 2. Every qualified opportunity that is closed has a recorded outcome, won or lost ("Every opportunity ends with a recorded outcome").
 3. When the Account executive asks for a contract for the deal, the contract request and the deal facts are handed to Contract support, and the deal and its commercial terms remain the team's ("An opportunity that reaches the contract stage becomes a contract request").
 4. It agrees no commercial terms and signs nothing: an opportunity, whatever its outcome, binds nobody ("An opportunity binds nobody"; Business Support policy, points 1 to 3).
+5. An opportunity whose prospect has a blocked trade-screening result is closed, and is not worked further; a pending match does not stop it ("A blocked screening result closes the opportunity"; steward survey, Go-to-Market 2).
+6. An expansion opportunity ends when the contract is signed and the subscription changed, or when it fails; one that commits capacity is pursued only once the team has reached consensus to pursue it ("An expansion opportunity ends on signature and change"; "An expansion that commits capacity needs the team's consensus"; Go-to-Market 15).
 
 ## Error behaviour
 
-All codes below with the prefix `pt` are new with this contract.
+All codes below with the prefix `pt` are new with this contract. `pt.declined.prospect-blocked-by-screening` and `pt.not-ready.capacity-commitment-not-agreed` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
+| The opportunity is to be worked further and Compliance has returned a blocked result for the prospect | `pt.declined.prospect-blocked-by-screening` | The opportunity is closed (guarantee 5) | Nothing further; the result binds |
+| An expansion opportunity that commits capacity is to be pursued and the team has not reached consensus to pursue it | `pt.not-ready.capacity-commitment-not-agreed` | It is not worked further (guarantee 6) | Takes it to the team's consensus |
 | Qualification is asked for and no lead has been handed over | `pt.not-ready.lead-not-handed-over` | Nothing is recorded as an opportunity | Has the lead handed over (Lead generation, Marketing) |
 | An outcome or a contract request is asked for and the lead has not been qualified | `pt.not-ready.opportunity-not-qualified` | No outcome is recorded and nothing is handed to Contract support | Has the Account executive decide the qualification |
 | An opportunity is looked for and none is recorded | `pt.not-found.opportunity-not-found` | Nothing is returned | Checks whether the lead was handed over and qualified |
@@ -71,6 +80,7 @@ All codes below with the prefix `pt` are new with this contract.
 
 - `bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team`: guarantee 4 and the not-permitted error.
 - Guarantee 1 rests on the graph's mode (candidate), not on a catalog rule.
+- Steward survey, Go-to-Market 2 (Product Team decisions): guarantee 5. Not yet a catalog rule.
 
 ## Related capabilities
 

@@ -9,7 +9,10 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: who makes the offer, 4 December 2026;
 #          abstract and concrete journeys, 4 and 5 December 2026)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
-# Not specified because undecided: a member's personal stake; who interviews; lawful selection criteria and what AI may
+# Decided 7 December 2026 (steward survey: Management other 18, Product Team; Team Management 7, Technical Team;
+#          Team Management 10, Management Team): a member with a personal stake in a selection declares it and stands
+#          aside; if too few remain to reach consensus, the failed-hiring route applies.
+# Not specified because undecided: who interviews; lawful selection criteria and what AI may
 #          do; how facilitation and escalation work; what happens if the team still cannot reach consensus after the
 #          matter has returned to it; whether the team may keep looking instead. See the entry's Differences and Open
 #          questions.
@@ -81,6 +84,14 @@ Feature: Member selection (common)
     Then the matter returns to the team
     And no candidate is the team's selection on the outcome of the escalation alone
     And no selection passes to the hand-over for employment until the team itself reaches consensus on a candidate
+
+  # Steward survey decisions of 7 December 2026: Management other 18 (Product Team); Team Management 7 (Technical Team).
+  Scenario: A member with a personal stake in the selection stands aside
+    Given a member has declared a personal stake in a candidate
+    When the team selects among the candidates
+    Then the member stands aside from the selection
+    And the other members select by consensus
+    And if too few remain to reach consensus, the selection goes the route of a selection the team cannot reach by consensus
 
   Scenario: Selection by the team does not offer or employ
     Given the team has selected a candidate by consensus

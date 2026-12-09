@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
 # Period close: capability contract
@@ -32,6 +34,8 @@ Promises everyone who plans or reports from the books that a period counts as cl
 | That the period has ended | Which financial period is to be closed. Open: what a period is (entry, open question 1) | Accounting & financial reporting | no | always |
 | The period's books | The per-team and consolidated books for the period (bookkeeping contract) | Accounting & financial reporting | no for the close; the entries follow the bookkeeping contract | always |
 | The cut-offs and reconciliations for the period | That billing and collection data, payables, expenses and card spend are cut off, and bank and cash are reconciled (graph, contributing roles) | Billing operations specialist; Payables specialist; Treasurer (same domain). Open: whether each is confirmed, and what else must be complete (entry, open question 2) | no | Open |
+| The state of the fraud alerts for the period | That every alert of the financial fraud controls is cleared, or carried forward with a reason (Finance & Investor Relations 9) | Accounting & financial reporting (financial fraud controls; same subdomain) | no: alerts are passed by state, not by name | always, before a period is closed |
+| The end date of a product that has ended | The date to which its team's profit participation is settled (Finance & Investor Relations 7) | Product portfolio management (Strategy & Governance), through the retirement decision | no | in a wind-down |
 | The approval or the decline of a proposed close | A role holder's decision on the close | Financial controller (candidate role). Open: who may approve (entry, open question 7) | no | always, before a period is closed |
 
 ## Outputs
@@ -47,6 +51,7 @@ Promises everyone who plans or reports from the books that a period counts as cl
 1. The period has ended ("A period is closed once a role holder has approved the close", first Given).
 2. For a period to be closed: a close has been proposed for it (same scenario, second Given).
 3. For a period to be closed: a role holder has approved the proposed close (same scenario, When; rests on the capability's candidate mode).
+4. For a period to be closed: every fraud alert for it is cleared or carried forward with a reason ("A period locks only with every fraud alert cleared or carried forward"; Finance & Investor Relations 9).
 
 ## Guarantees
 
@@ -55,8 +60,9 @@ Promises everyone who plans or reports from the books that a period counts as cl
 3. A declined close does not stand; the period stays open and the close can be proposed again ("A declined close does not stand").
 4. The actuals of a closed period are not changed by an item that arrives afterwards ("The actuals of a closed period are not changed").
 5. Closing approves or refuses no spending of a team and changes no budget ("Closing the books decides nothing for a team").
-6. No team's accounts are closed for good, and no profit participation is settled, on an assumption when a product ends: neither is defined (entry, open questions 3 and 4; no scenario).
+6. When a product ends, its team's profit participation is settled to the end date, and late or unattributed money waits in a suspense account rather than reopening the team's closed accounts ("Profit participation of an ended product is settled to its end date"; Finance & Investor Relations 7). How a team's accounts are closed for good is not defined (entry, open question 4).
 7. No closed period is reopened here: whether one can be is not recorded (entry, open question 6; no scenario).
+8. No period locks with a fraud alert that is neither cleared nor carried forward with a reason; an alert carried forward keeps its reason (Finance & Investor Relations 9).
 
 ## Error behaviour
 
@@ -72,14 +78,15 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A close is asked about, approved or declined and none has been proposed for the period | `mgmt.not-found.period-close-not-found` (*new*) | Nothing is changed | Checks the period |
 | An item arrives that belongs to a closed period | `mgmt.undecided.entry-for-closed-period` | The closed period's actuals are unchanged (guarantee 4) | Stops and raises the open question (entry, open question 6) |
 | A closed period is to be reopened | `mgmt.undecided.reopening-a-closed-period` (*new*) | The period stays closed (guarantee 7) | Stops and raises the open question (entry, open question 6) |
-| A team's accounts are to be closed for good because its product is retired, sold or spun off | `mgmt.undecided.team-accounts-closing-at-wind-down` (*new*) | The accounts stay as they are (guarantee 6) | Stops and raises the open question (entry, open question 4) |
-| Profit participation is to be settled for a product that ends mid-period | `mgmt.undecided.profit-participation-for-a-product-ending-mid-period` (*new*) | Nothing is settled on an assumed rule (guarantee 6) | Stops and raises the open question (entry, open question 3; journey gap, stage 5) |
+| A team's accounts are to be closed for good because its product is retired, sold or spun off | `mgmt.undecided.team-accounts-closing-at-wind-down` | The accounts stay as they are; late items wait in the suspense account (guarantee 6) | Stops and raises the open question (entry, open question 4) |
+| A close is proposed or approved and a fraud alert for the period is neither cleared nor carried forward with a reason | Code to be added (see the knock-on notes for this domain) | The period stays open (guarantee 8) | Clears the alert, or carries it forward with a reason, then proposes the close again |
 
 ## Rules enforced
 
 - `mgmt:catalog/policy/books-kept-per-team-and-consolidated`: guarantee 1 (per-team and consolidated books) and guarantee 5 (point 5).
 - Management glossary, "Closed period" and "Actuals" (final once the period is closed): guarantees 1 and 4.
-- `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: guarantee 6 (no rule covers a product that ends mid-period, so nothing is settled).
+- `mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support`: guarantee 6 (participation settled to the end date; Finance & Investor Relations 7).
+- Management steward survey decisions, Finance & Investor Relations 9 (no catalog entry yet): precondition 4, guarantee 8.
 - The capability's candidate mode (graph: "a role holder must approve the close because it makes the figures final"): precondition 3, guarantees 1 to 3. A candidate, not a rule.
 
 ## Related capabilities
@@ -94,6 +101,8 @@ Edges to other capabilities of the journey *Financial wind-down of a retired, so
 
 The edges from fixed-asset accounting, provision and liability accounting and refund and credit issuance to this capability (`precedes`) are reported from their contracts.
 
+*Proposed after Finance & Investor Relations 9* (the graph is not changed here; see the knock-on notes): Period close `requires` Financial fraud controls (`mgmt:capability/financial-fraud-controls`), for precondition 4.
+
 ## Links
 
 - Capability entry: [`../capabilities/period-close.md`](../capabilities/period-close.md)
@@ -106,7 +115,7 @@ The edges from fixed-asset accounting, provision and liability accounting and re
 
 1. What a period is and by when it is closed (entry, open question 1).
 2. What must be complete before a close is proposed (entry, open question 2). The third input is open for that reason, and no precondition states it.
-3. Profit participation for a product that ends mid-period, and the closing of a team's accounts for good (entry, open questions 3 and 4). Guarantee 6 holds until they are decided.
+3. Settled: profit participation for a product that ends is settled to its end date, and late or unattributed money waits in a suspense account (Finance & Investor Relations 7). Still open: the closing of a team's accounts for good (entry, open question 4).
 4. Reopening a closed period, and where an item for a closed period goes (entry, open question 6).
 5. Who approves a close (entry, open question 7).
 6. What announces that a period is closed (entry, open question 8): the output "That the period is closed" has no row of its own.

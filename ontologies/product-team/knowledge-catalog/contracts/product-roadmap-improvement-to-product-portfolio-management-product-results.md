@@ -11,7 +11,7 @@ context_map_link:
   carries: product results ⇄ portfolio decisions, funding, capacity
   maps: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/product-roadmap-improvement, mgmt:subdomain/product-portfolio-management]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/product-results-reporting, pt:catalog/specification/product-results-reporting, pt:catalog/contract/product-results-reporting, pt:catalog/invariant/consensus-not-voting, mgmt:catalog/contract/investment-case-management]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, pt:catalog/capability/product-results-reporting, pt:catalog/specification/product-results-reporting, pt:catalog/contract/product-results-reporting, pt:catalog/invariant/consensus-not-voting, mgmt:catalog/contract/investment-case-management, "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)"]
 ---
 
 # Product roadmap & improvement to Product portfolio management, product results: cross-domain contract
@@ -52,7 +52,7 @@ Outward this is an **agreed message**: the team reports, and the report is not a
 | Product roadmap & improvement (Product Team) | Send a product results report its accountable role has approved; hold portfolio decisions, funding and capacity as received | Send a draft that is not approved; make, change or interpret a portfolio decision, funding or capacity; treat funding received as a revised operating budget before the team agrees one by consensus |
 | Product portfolio management (Management Team) | Use the results it receives (for the investment case: `mgmt:catalog/contract/investment-case-management`, precondition 2); pass portfolio decisions, funding and capacity to the team | Open: whether it may ask for a report to be changed or redone, and whether it may use this link to approve or decline a team's roadmap or budget (open question 5) |
 
-A request by the team for funding beyond its budget is not carried by this contract: no source says how a team asks or which Management capability decides (`pt:journey/budget-revision`, stage 4, gap; open question 7).
+A request by the team for funding beyond its budget is not carried by this contract: it is a separate funding request to Product portfolio management, which decides with Capital planning (decisions from the steward survey, Finance 9).
 
 ## Shared meaning
 
@@ -73,7 +73,6 @@ A request by the team for funding beyond its budget is not carried by this contr
 | Something not from Product portfolio management is put forward as a portfolio decision, funding or capacity | `pt.not-permitted.portfolio-decision-not-from-portfolio-management` | Nothing: it is not recorded as received |
 | It cannot be said which results the report must hold | `pt.undecided.product-results-content-undefined` | Nothing until the open question is answered |
 | The team disagrees with a portfolio decision | `pt.undecided.portfolio-decision-contested-by-team` | Nothing until the open question is answered; the decision is held as received |
-| A request for funding beyond the team's budget is to cross | `pt.undecided.funding-request-route-not-defined` | Nothing until the open question is answered |
 | Product portfolio management cannot pass on a decision, funding or capacity | Open: the code belongs to the Management Team's side | Open |
 
 ## Links
@@ -91,6 +90,6 @@ A request by the team for funding beyond its budget is not carried by this contr
 4. Whether a portfolio decision, funding or capacity is due after a report, and by when.
 5. Whether a portfolio decision binds the team's roadmap, and what Product portfolio management may ask of a report.
 6. What "capacity" means on this link and whether it can name a person.
-7. How a team asks for funding beyond its budget, and whether that request crosses this link.
+7. *Settled (Finance 9):* a team asks for funding beyond its budget by a separate funding request to Product portfolio management, which decides with Capital planning; the request does not cross this link.
 8. "Product results": one meaning or two across the Business Support and Management glossaries.
 9. Other journeys send a referral of a reserved change, a risk report and a report of a completed retirement through the same capability; whether those cross under this row is not recorded. This contract does not cover them.

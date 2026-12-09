@@ -16,6 +16,11 @@ sources:
   - tech:catalog/contract/pipeline-ontology-checks
   - tech:catalog/contract/ontology-quality-validation-tooling-to-ci-cd-practices-pipeline-tooling-ontology-checks
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Ontology check integration
@@ -51,7 +56,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **determinis
 
 ## Ends when
 
-The Pipeline tooling engineer has approved or declined the packaged steps (*Proposed:* "packaged pipeline steps"); approved steps are held in CI/CD practices & pipeline tooling, ready to be offered to Product Teams. By which row they reach a Product Team is not recorded (Open questions 1). Running them is the Product Team's own work (Delivery pipeline operation, `tech:journey/ontology-quality-tool-release`, stage 5).
+The Pipeline tooling engineer has approved or declined the packaged steps (*Proposed:* "packaged pipeline steps"); approved steps are held in CI/CD practices & pipeline tooling, ready to be offered to Product Teams' DevOps on the row "pipeline tooling, CI checks"; the ontology quality tools themselves reach Catalog stewardship & change control on the row "ontology validation tooling" (decision, Knowledge Engineering 3). Running them is the Product Team's own work (Delivery pipeline operation, `tech:journey/ontology-quality-tool-release`, stage 5).
 
 ## Exceptions
 
@@ -62,11 +67,12 @@ Settled by a recorded decision, a domain or context map, a catalog rule or the g
 - **Only what has been released is packaged.** What crosses on the row is a release of the pipeline ontology checks; checks asked for before a release exists are not packaged (cross-domain contract, Exposed and Error behaviour).
 - **The Technical Team runs nothing for a team.** It runs no team's pipeline and nothing in production, only its own tools-development sandboxes (Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md)).
 - **The steps bind no team.** They change nothing in a team's ontology, no team is required to adopt them, and the Technical Team approves or blocks nothing in a team's release; only a standard approved in the Management Team's Standards subdomain binds a team ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md); Technical context map, Domain coupling, "Tooling the teams run themselves").
+- **Both routes.** Packaged steps reach DevOps on "pipeline tooling, CI checks"; the tools reach Catalog stewardship & change control on "ontology validation tooling" (decision, Knowledge Engineering 3).
+- **A failed step is a finding; the team sets whether it blocks.** A failed packaged ontology check is a finding the Product Team weighs, and the team sets whether it blocks its own pipeline. Once the team adopts a step, it is one of Delivery pipeline operation's checks in DevOps, enforced by the team's own pipeline, and Catalog stewardship & change control reads the ontology results. A failure is a non-conformance only where an approved standard requires the check (decisions, Knowledge Engineering 2; Product Development 8).
+- **Faults are warned about from here.** A fault in packaged steps supplied here, not being a packaged innovation, is handled by this subdomain, which warns its adopters using the one register (decision, Experimentation & Innovation 4).
 
 Not settled; each is an open question:
 
-- The row by which the steps reach a Product Team (Open questions 1).
-- Whether a failed step stops a team's pipeline or release (Open questions 2).
 - Where packaging the measurements as checks ends and packaging checks as pipeline steps begins (Open questions 3).
 
 ## Rules it depends on
@@ -96,10 +102,10 @@ None is needed. Packaged steps hold checks and automation, not records of people
 
 ## Open questions
 
-1. **The route to Product Teams.** This subdomain's row to the Product Teams is "pipeline tooling, CI checks" (to DevOps; [cross-domain contract](../contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md), whose open question 1 expects ontology checks to be added); Ontology quality & validation tooling also reaches Catalog stewardship & change control with "ontology validation tooling". Which carries the packaged steps is not recorded (`tech:catalog/capability/pipeline-ontology-checks`, open question 1). Needs agreement from `tech-knowledge-engineering` and `pt-product-ontology`.
-2. **A failed step.** Whether a packaged step that fails stops the team's pipeline, or is a finding for the team to weigh, is not decided (`pt:journey/pre-release-ontology-check`, stage 6, gap). Nothing here packages a step to stop a pipeline.
+1. *Closed* (Knowledge Engineering 3): both routes; the packaged steps reach DevOps on "pipeline tooling, CI checks", the tools reach Catalog stewardship & change control on "ontology validation tooling". Earlier text: This subdomain's row to the Product Teams is "pipeline tooling, CI checks" (to DevOps; [cross-domain contract](../contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md), whose open question 1 expects ontology checks to be added); Ontology quality & validation tooling also reaches Catalog stewardship & change control with "ontology validation tooling". Which carries the packaged steps is not recorded (`tech:catalog/capability/pipeline-ontology-checks`, open question 1). Needs agreement from `tech-knowledge-engineering` and `pt-product-ontology`.
+2. *Closed* (Knowledge Engineering 2; Product Development 8): a failed step is a finding the team weighs; the team sets whether it blocks its own pipeline; it is a non-conformance only where an approved standard requires the check.
 3. **The line with Pipeline ontology checks.** That capability "packages the measurements as checks"; this one packages "checks ... so they run as pipeline steps". Nothing beyond the graph descriptions draws the line (`tech:catalog/capability/pipeline-ontology-checks`, open question 3). Needs agreement from `tech-knowledge-engineering`.
 4. **Agent automation.** The row "automation" from Automation & agent tooling has no cross-domain contract, and what makes automation ready to package (Pipeline automation, `tech:capability/pipeline-automation`, no entry) is not recorded. Not used in this journey.
-5. **Fault and correction.** How teams running a faulty step are warned and given a corrected version (`tech:journey/ontology-quality-tool-fault`; Responding to a fault in delivery tooling) is outside this entry.
+5. **Fault and correction.** *Partly closed* (Experimentation & Innovation 4): the subdomain that supplied the faulty tooling warns its adopters using the one register. How a corrected version is given (`tech:journey/ontology-quality-tool-fault`; Responding to a fault in delivery tooling) is outside this entry.
 6. **The approving role.** The graph's mode reason says "a role approves the packaging" without naming it; this entry takes the owner. Role question, parked for the Management domain map's open questions.
 7. **Shared register.** Whether packaged steps are listed in the register of recommendations and adoptions (stage 6 gap: needs agreement from `tech-architecture-standards`).

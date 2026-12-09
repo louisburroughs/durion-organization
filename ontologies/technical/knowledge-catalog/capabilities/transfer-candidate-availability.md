@@ -15,6 +15,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - tech:catalog/policy/transfer-needs-selection-by-the-receiving-team
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-064)
 ---
 
 # Transfer candidate availability
@@ -58,20 +61,22 @@ Which steps the secondary deterministic mode covers is not recorded (Open questi
 
 Outside this capability: the selection (the receiving team's), the hand-over of a selected member (Member transfer handover), the adjustment of the Technical Team's membership, and the report of outcomes and of members who stay unselected (Advancement and transfer reporting).
 
-When a listing ends (on selection, on the member's withdrawal, on leaving the team) is not recorded (Open questions 5).
+A listing ends when the readiness finding it rests on lapses (Technical steward survey, Talent Development 3: a finding lapses after a set period and needs a new review). When else a listing ends (on selection, on the member's withdrawal, on leaving the team) is not recorded (Open questions 5).
 
 ## Exceptions
 
 Settled by a recorded decision:
 
 - **Availability decides nothing.** The member must be selected by a Product Team or the Business Support Team ([policy](../policies/transfer-needs-selection-by-the-receiving-team.md)). A request to have a member assigned, placed or moved on availability alone is declined.
+- **A person the Technical Team has declined is not marked unfit.** When the team declines a placed person (`tech:capability/placed-person-admission`), the decline limits the asking, not the person (leftover L2, 9 December 2026); the person's development plan continues where they are, and nothing about the decline is listed here as a fact about the person.
 - **No member is listed who has not been found ready.** Readiness is judged in Readiness review against the published criteria (graph description of `tech:capability/readiness-review`); this capability does not judge it.
+- **No member is listed on a lapsed finding.** A readiness finding lapses after a set period and needs a new review (Talent Development 3); a member whose finding has lapsed is not listed, and a listing resting on it ends. The transfer journeys start at the finding, so this capability is their first stage.
 
 Not settled; each is an open question:
 
 - Forming the first members of a new Product Team, where no team yet exists to select (Open questions 1).
 - The member does not confirm the profile, or does not want to be put forward (Open questions 4).
-- A ready member stays unselected for a long time: handled in `tech:journey/unselected-ready-member`; what counts as a long time is not defined there.
+- A ready member stays unselected for a long time: handled in `tech:journey/unselected-ready-member`. Decided (tech-064): a ready member left unselected for long is one whose readiness finding still stands (not lapsed), who is listed as available here, and whom no team has selected for the whole of the set period; Advancement and transfer reporting gives the count to the Management Team, not by name. The period is policy content (`tech-089`), not set.
 - A listed member is no longer ready, or leaves the team (Open questions 5).
 
 ## Rules it depends on
@@ -107,7 +112,7 @@ No law is stated here. Which rules apply to passing an employee's assessment and
 2. **No context-map row carries members available for selection to Product portfolio management** (Management Team). The Management graph and journey map show the use; neither team's context map has the link, so no cross-domain contract was written for it and nothing says what the forming roles may be shown.
 3. **What a profile holds, who may see it and for how long.** "Readiness evidence for the selecting team" is the only wording (graph). Whether remaining development needs are shown before selection (they are handed over after it, in Member transfer handover) is not recorded.
 4. **The member's say.** The graph's mode reason has the member confirm the profile before it is listed. Whether a member may decline to be put forward at all, for one team or for every team, is undecided (Technical journey map, *Answering a team's request*, stage 3, gap: "No capability covers asking a member whether they want to be put forward").
-5. **When a listing ends,** and which role ends it: on selection, on the member's withdrawal, when the member is no longer judged ready, or when the member leaves the team.
+5. **When a listing ends,** and which role ends it: on selection, on the member's withdrawal, or when the member leaves the team. Decided for one case: a listing ends when its readiness finding lapses (Talent Development 3); the period is not set.
 6. **The Business Support side.** The Technical context map shows "members available for selection" out to the Business Support Team; the Business Support context map has no such row, and the Technical journey map records that `bss:capability/member-selection` does not mention members made available by the Technical Team.
 7. **Use for cover, redeployment and retirement.** Four Management journeys use this capability (cover for a product, rebuilding a team, collective separation, a retired product's team). Their own gaps are open (whether Technical Team people may provide cover as individuals; whether affected people are offered places first). Not covered here.
 8. **How a receiving team selects** from those available is not yet defined (Product Team journey map, gap).

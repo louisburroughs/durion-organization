@@ -12,6 +12,8 @@ sources:
   - bss:catalog/contract/new-member-onboarding
   - bss:catalog/contract/tmlu-negotiation
   - bss:catalog/contract/member-departure-handover
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
 ---
 
 # Responsibility allocation
@@ -42,7 +44,7 @@ Candidate, from the graph: mode **human-only**, with an **AI-assisted** secondar
 
 One of, from the journeys that use it:
 
-- A new member has been introduced to the team's ways of working and passed on for the allocation of first responsibilities (`bss:journey/new-member-onboarding`, stage 3; `bss:catalog/contract/new-member-onboarding`, guarantee 1 and its second output).
+- A new member has been introduced to the team's ways of working and passed on for the allocation of first responsibilities (`bss:journey/new-member-onboarding`, stage 3; `bss:catalog/contract/new-member-onboarding`, guarantee 1 and its second output), or a member has arrived by transfer (`tech:journey/transfer-to-business-support`; steward survey, Team Management 5).
 - A service is added, changed or withdrawn, or a decision moves a responsibility into or out of the team (`bss:journey/responsibility-reallocation`, stages 1 and 2; `bss:journey/new-service-introduction`, stage 6).
 - A member leaves, or starts or returns from a long absence (`bss:journey/member-resignation`, stage 3; `bss:journey/member-departure-other-separation`, stage 2; `bss:journey/long-absence-cover`, stages 2 and 4).
 - A covering member is to be agreed for a single-member dependency (`bss:journey/key-person-cover-planning`, stage 2), or capacity falls short of demand (`bss:journey/capacity-shortfall-response`, stage 4).
@@ -62,10 +64,12 @@ Settled by a source:
 - **Onboarding allocates nothing.** Onboarding "never allocates responsibilities" (`bss:catalog/contract/new-member-onboarding`, guarantee 2); it passes the new member on.
 - **An allocation is not a TMLU.** The commitments are negotiated in TMLU negotiation and recorded in TMLU record keeping; this capability negotiates and records no TMLU (`bss:journey/new-member-onboarding`, stages 3 and 4).
 - **In a long absence the leave is not the team's.** Administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities sits here (domain map, Decisions from review, "Where does a team member's long absence sit?").
+- **First responsibilities are allocated by the team's consensus, before the first TMLU.** A new or transferred member's first responsibilities are allocated by the team's consensus; then the first TMLU is negotiated and agreed by consensus; then it is recorded (steward survey, Team Management 5, 7 December 2026).
+- **Needs come before allocation.** In every journey, a rebuilt team included, the team's needs are identified (TMLU facilitation, `bss:capability/tmlu-needs-identification`, where the team asks for the support) before responsibilities are allocated and commitments negotiated (steward survey, Coaching & Advice 5, 7 December 2026). In `bss:journey/new-member-onboarding` needs identification still sits in stage 4, after allocation in stage 3; the reordering is listed for the graph.
 
 Not settled; each is an open question:
 
-- Whether an allocation needs the whole team's consensus. `bss:journey/responsibility-reallocation` has a stage "Consensus on the new allocation"; the onboarding journey has none.
+- Whether an allocation outside onboarding and the reallocation journey needs the whole team's consensus. `bss:journey/responsibility-reallocation` has a stage "Consensus on the new allocation", and first responsibilities now need it too.
 - The member and the rest of the team do not agree on first responsibilities.
 - No member agrees to take a responsibility (the departure handover contract leaves the same point open, `bss.undecided.responsibility-no-member-takes`).
 - Where the list of the team's responsibilities comes from.
@@ -100,7 +104,7 @@ Which member carries which responsibility, and that a member agreed to carry it,
 
 ## Open questions
 
-1. **Whether an allocation needs the team's consensus**, and if so whether first responsibilities of a new member do too. The two journeys differ.
+1. Settled for first responsibilities: a new or transferred member's first responsibilities are allocated by the team's consensus, before the first TMLU (steward survey, Team Management 5, 7 December 2026). The onboarding journey's stage 3 has no consensus capability yet (listed for the graph). Still open: whether every other allocation needs it where a journey has no consensus stage.
 2. **What happens when the member and the rest of the team do not agree** on first responsibilities, or when no member takes a responsibility.
 3. **Where the list of the team's responsibilities comes from.** `bss:journey/responsibility-reallocation`, stage 1, uses Service catalog publication; no graph relation or context-map row links the service catalog to Responsibilities & TMLUs.
 4. **In what record the allocation is kept**, and whether it is anything apart from the member's TMLU.

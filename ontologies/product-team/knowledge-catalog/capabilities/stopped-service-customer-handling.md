@@ -16,6 +16,7 @@ sources:
   - pt:catalog/contract/account-health-monitoring
   - pt:catalog/contract/customer-off-boarding
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
 ---
 
 # Stopped-service customer handling
@@ -51,13 +52,14 @@ The customer knows why service stopped and how to restore it, and customer succe
 Settled by the sources:
 
 - The customer asks the team to resume service without payment, to waive the stop, or to pay later on credit. Not done here: Revenue collection & billing operations stops and resumes service and tells the customer, and there is no customer credit ([subscription fees rule](../policies/subscription-fees-by-card-on-file-or-prepayment.md), points 1, 3 and 4).
-- The customer disputes the stop or the charge. A person, the Support specialist, takes the case (graph mode reason, "disputes escalate to a person").
+- The customer disputes the stop or the charge. A person, the Support specialist, takes the case (graph mode reason, "disputes escalate to a person"), and a dispute of the stop is sent to Revenue collection & billing operations, which decides it (steward survey, Finance & Investor Relations 6).
 - Service has been resumed. The customer who asks is told so from the status; the team resumed nothing.
+- The customer has paid and service is not yet resumed. The status shows "paid, resumption pending" and the customer is told so; a resumption still pending after a set time is an incident for Revenue collection & billing operations (Finance & Investor Relations 6).
+- A subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded (Finance & Investor Relations 6); no end date is told to the customer while the period is not set.
 
 Not settled; each is an open question:
 
-- Where a disputed stop or charge goes after the Support specialist takes it (open question 4).
-- Whether customer success acts on a stopped account, and when a long-stopped account ends and passes to off-boarding (open question 5).
+- Whether customer success acts on a stopped account, and the set period after which a stopped subscription ends (open question 5).
 - Whether a service credit or refund, decided in Customer success & accounts, may be asked for on a stopped account (open question 6).
 
 ## Rules it depends on
@@ -86,7 +88,7 @@ Jurisdiction: what a customer must be told when a paid service is stopped for no
 1. Where the team reads the stopped-service status: the context-map row lands in Customer support, but no cross-domain contract for it is written (the Management Team owns what is exposed), and whether it reaches the team through the embedded billing integration is not recorded.
 2. The steps a customer takes to restore service (how to pay an overdue fee, update a card on file or top up a prepayment); billing holds them and none is published to the team.
 3. No context-map row carries the customer's plan and subscription state from Pricing & subscriptions (Go-to-Market) to Customer support, though the graph relates them.
-4. Where a disputed stop or charge goes after the Support specialist takes it: to Revenue collection & billing operations, to the chargeback journey, or to Customer dispute referral. No row or rule says.
-5. Whether customer success acts on a stopped account, and when an unpaid stopped subscription ends and passes to customer off-boarding (gaps in `pt:journey/stopped-service-enquiry`, stage 3, and `mgmt:journey/non-payment-stop-and-resume`, stage 5).
+4. Settled (steward survey, Finance & Investor Relations 6): a dispute of the stop goes to Revenue collection & billing operations. No context-map row carries it yet.
+5. Whether customer success acts on a stopped account (gap in `pt:journey/stopped-service-enquiry`, stage 3). Partly settled (Finance & Investor Relations 6): a stopped subscription ends after a set period and passes to customer off-boarding; the period is not set.
 6. Whether a service credit or refund may be considered for a stopped account; the domain map places that decision in Customer success & accounts but says nothing of stopped accounts.
 7. What is kept of the enquiry and answer, and for how long (as in `pt:catalog/contract/support-request-handling`, open question 6).

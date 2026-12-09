@@ -7,12 +7,16 @@
 #          Technical Team keep of what it has recommended and who adopted it?"),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
 #          tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components
-#          (Permitted interactions)
+#          (Permitted interactions),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2;
+#          Architecture & Standards 9; Knowledge Engineering 4)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions
-# Not covered, because undecided: whether ontology quality and validation tooling is a packaged innovation the
-# register holds; what makes an item recommended and which role decides; what shows an adoption; whether
-# changes and withdrawals of a recommendation pass through here; the report back to an originating Product
-# Team. See Open questions in capabilities/innovation-adoption-register.md.
+# Not covered, because undecided: whether items other than ontology quality tooling, not packaged here, are
+# recommendations the register holds; what makes an item recommended and which role decides; how the teams'
+# records reach this subdomain; whether
+# changes and withdrawals of a recommendation pass through here; what the report to the origin team holds
+# beyond the item and the adopting teams, and when it is sent.
+# See Open questions in capabilities/innovation-adoption-register.md.
 Feature: Innovation adoption reporting
 
   Scenario: A recommended packaged innovation is passed to the one register
@@ -46,3 +50,17 @@ Feature: Innovation adoption reporting
     When the recommendation or a team's adoption of it is reported
     Then no team is required to adopt it
     And nothing in any product is approved or changed
+
+  Scenario: The team where an innovation started is told of its adoption
+    Given a packaged innovation started in a Product Team that shared it with the Technical Team
+    And a team's adoption of it is reported to the register
+    When the adoption is reported
+    Then the origin team is sent an adoption report on the "innovations discovered locally" link
+    And the report names the adopting teams and no person
+    And it asks nothing of the origin team
+
+  Scenario: An adoption is counted from the team's own record
+    Given the register shows a recommended packaged innovation
+    When a team's adoption of it is to be reported
+    Then the adoption is counted from the team's own record: its product's shipped-component record, or for ontology quality tooling its own dependency record
+    And no report of the adoption is asked of the team

@@ -20,7 +20,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a reporting period for enterprise risk opens and the register holds the
-      risks reported. The draft goes to the Enterprise risk officer and to nobody else.
+      risks reported, or at once when Cash flow and treasury management reports a shortfall
+      above the risk appetite. The draft goes to the Enterprise risk officer and to nobody else.
     when_not_to_use: >-
       Do not use it to set or change the risk appetite, or to measure against an appetite
       nobody has set. A fact about one person never enters the draft.
@@ -44,17 +45,21 @@ operations:
         personal_data: false
         required: conditional
         note: "When reported; read from the register."
+      - fact: "A shortfall above appetite"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: conditional
+        note: "From Cash flow and treasury management; it triggers the immediate report (steward survey Finance & Investor Relations 4; contract guarantee 6)."
     outputs:
       - fact: "The drafted report"
         to: "mgmt:role/enterprise-risk-officer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 6]
     errors:
       - "mgmt.undecided.risk-appetite-not-set"
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
       - "mgmt.undecided.risk-position-with-reports-missing"
-      - "mgmt.undecided.forecast-shortfall-escalation"
     permission: "mgmt:permission/risk-appetite-reporting/propose-risk-position-report"
     callers:
       roles:
@@ -68,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted position stands as the report; nothing reaches Governance until then."
     open: true
-    open_note: "No risk appetite is recorded as set, so no position can be measured today (contract open question 1). The reporting period, a report outside it and reporting with a report missing are open (open questions 3 and 4)."
+    open_note: "No risk appetite is recorded as set, so no position can be measured today (contract open question 1). A shortfall above appetite triggers the immediate report (Finance & Investor Relations 4); the reporting period and reporting with a report missing are open (open questions 3 and 4)."
 
   - id: "mgmt:operation/risk-appetite-reporting/approve-risk-position-report"
     purpose: "Approve the drafted report, so that it reaches Governance as the risk appetite reporting."
@@ -190,5 +195,5 @@ events:
 
 open_questions:
   - "No operation takes the risk appetite in: how it is set and reaches Enterprise risk is not recorded (contract open question 1)."
-  - "No operation starts a report after a forecast shortfall: mgmt:journey/cash-and-payment-run-cycle stage 6 names the escalation only."
+  - "A shortfall above appetite from Cash flow and treasury management starts propose-risk-position-report at once (steward survey Finance & Investor Relations 4); no event is defined for it, because the cash flow side's tool design does not emit one yet."
   - "Who else may read the report (the reporting domains and teams, through risk insight sharing) is that capability's to design."

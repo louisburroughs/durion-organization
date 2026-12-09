@@ -8,10 +8,12 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, owner, relation to Local
 #          innovation), ontologies/business-support/knowledge-graph/graph.yaml (kaizen-gemba-walk trigger, stages,
 #          gaps and outcome)
-# rules: pt:catalog/invariant/consensus-not-voting
-# Not specified because undecided: whether the team decides by consensus which agreed changes it shows; what may be
-# shown when real work touches customer or personal data; whether taking part is expected of every team. See Open
-# questions in capabilities/cross-team-improvement-sharing.md.
+# rules: pt:catalog/invariant/consensus-not-voting, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 6 and 13):
+# offering to show an agreed change needs no consensus of its own; a lesson adopted at a walk is the team's agreement;
+# the team's side declines coaching content offered for a walk.
+# Not specified because undecided: what may be shown when real work touches customer or personal data; whether taking
+# part is expected of every team. See Open questions in capabilities/cross-team-improvement-sharing.md.
 Feature: Cross-team improvement sharing
   Taking part in the kaizen and gemba walks Business Support organizes with other teams: showing the Product
   Team's own process improvements and bringing back what other teams have learned.
@@ -22,6 +24,20 @@ Feature: Cross-team improvement sharing
     When the Work coordinator prepares what the team offers to show
     Then only process changes the team has agreed by consensus are offered to the Improvement walk host
     And a change the team has not agreed is not offered as the team's improvement
+
+  # Steward survey, Management 6 (7 December 2026).
+  Scenario: Offering to show an agreed change needs no further consensus
+    Given a kaizen and gemba walk organized in Team and individual coaching is due
+    And the team has agreed a process change by consensus through Team process improvement
+    When the Work coordinator offers that change to show at the walk
+    Then the offer is made without a further consensus decision
+
+  # Steward survey, Management 13 (7 December 2026).
+  Scenario: The team declines coaching content offered for a walk
+    Given the team is preparing what it offers to show at a walk
+    When material offered for the walk holds coaching content
+    Then the team does not offer that material
+    And the coaching content stays behind the confidentiality wall
 
   Scenario: The team takes part in walks and organizes none
     Given the team wants to share its process improvements with other teams

@@ -10,11 +10,26 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-089)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-123)
 ---
 
 # Operating budget planning
 
-Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. In the journey "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
+Drafting and agreeing the team's operating budget for the product, by consensus, with Business Support's budget advice. The budget is drafted from the revenue and cost forecast, Business Support then advises and gives limit guidance on the draft, and the team agrees it by consensus last; the agreed budget is sent to the Management Team's books (steward survey, Finance 5, 6 and 8). In the journey "Hiring a team member" it is the capability through which the cost of a planned hire is set against the team's operating budget before a vacancy is opened.
 
 This is a candidate capability (`props.status: candidate` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -37,6 +52,7 @@ All roles are candidates from the graph. None is agreed.
   - Pricing steward (`pt:role/pricing-steward`): expected subscription revenue from prices and plans.
   - Membership coordinator (`pt:role/membership-coordinator`): cost of planned hires for the budget.
   - Team purchasing coordinator (`pt:role/team-purchasing-coordinator`): planned outside spend for the budget.
+  - These inputs, with capacity cost and the agreed roadmap as it stands, reach the draft through Revenue and cost forecasting; Operating budget planning requires only the forecast (Finance 6). The graph still names the three roles here.
 - **In the hiring journey, stage 2:** Team finance steward, with the Pricing and budget advisor (Business Support Team, `bss:role/pricing-and-budget-advisor`) through the capability Budget planning advice.
 
 ## How it is done
@@ -57,14 +73,19 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 
 ## Ends when
 
-- The team has agreed the operating budget, or a revised budget, by consensus, and the decision is recorded by the team.
+- The team has agreed the operating budget, or a revised budget, by consensus, and the decision is recorded by the team. Only the budget and any change to it are agreed by consensus; the plans that shape spending (a capacity plan, a revenue expectation, a results report, a work match, a credit or refund within limits) stand on their accountable role's approval, and nothing commits spend until the agreed budget holds it (Finance 7).
+- Team budget & P&L has sent the agreed budget to Accounting & financial reporting (Management Team) as an agreed message, so that the books hold it (Finance 8). The books are the one register of the budget: Payables reads it there and holds none (conflict 6).
 - In "Hiring a team member": the team knows whether the planned hire fits its operating budget. The check is the team's own: a check, not an approval, and there is no confirmation of the budget by any role, any other team or the Management Team (decision of 5 December 2026). On a result of "fits" the journey moves to the consensus to open, and the opening of, the vacancy within corporate hiring procedures (stage 3). On a result of "does not fit" the journey does not move to stage 3: the vacancy cannot be opened until the hire fits the existing budget (decision of 5 December 2026).
 
 ## Exceptions
 
 - **The planned hire does not fit the budget.** The result binds: the vacancy cannot be opened until the hire fits the existing budget, and the team's consensus to open it can only be taken on a result of "fits" (decision of 5 December 2026, Management domain map, Decisions from review). The check stays the team's own and nobody approves or confirms it. Opening the vacancy anyway by consensus, and changing the budget by consensus first so that the hire fits, were put to the steward and not chosen. As advice only: Business Support explores funding, phasing, pricing or cost alternatives with the team; it does not simply say no. It advises and the Product Team decides. (Operating model, section 09; evidence only, see "Rules it depends on".) Taking an alternative does not by itself open the vacancy; which alternatives can still lead to a result of "fits" against the existing budget is not recorded (open question 11).
 - **The team cannot reach consensus on the budget.** The budget is not settled by a vote or a tie-breaker. Business Support can coach and advise the team; an unresolved issue goes to the Management Team. (Domain map, Consensus decisions & escalation.)
-- **The need is not covered after reprioritization** (a need other than a planned hire; for a hire, see the first exception). The journey "Revising the budget for an unplanned need" ends with the need covered by a revised agreed budget, deferred or refused. How a team asks for funding beyond its budget is a recorded gap (see Open questions).
+- **The need is not covered after reprioritization** (a need other than a planned hire; for a hire, see the first exception). The journey "Revising the budget for an unplanned need" ends with the need covered by a revised agreed budget, deferred or refused. A revised draft budget goes to the team's consensus; Budget tracking and variance records a deferral or refusal; extra funding is a separate funding request to Product portfolio management (Management Team), which decides with Capital planning (Finance 9).
+- **The limits or the budget have no values yet.** Business Support's limit guidance on the draft is not skipped and does not hold up the budget: it is recorded as "not given, values missing" and the team goes on to its consensus (Procurement Advisory 2, Business Support).
+- **The team asks for budget advice without product results or a forecast.** The team assembles what it has (product results, forecast, recorded spend) and shares it with its request; advice still goes out, as partial advice naming the missing inputs (Financial Advisory 5 and 7, Business Support). For the operating budget itself the forecast is always there (Finance 6).
+- **Sales targets.** They never reach the draft; commercial plans arrive only as the revenue expectation carried in the forecast (Marketing & Analytics Enablement other 18, Business Support).
+- **An item in the draft is above a limit** (outside buying, contract signature or team pricing). The team may plan it in the draft; the Management Team decides the item, as for signature. Whether it is above the limit is checked once, by the one check against the value published in the service catalog (Finance 11). The limits are not yet defined.
 
 ## Rules it depends on
 
@@ -117,14 +138,14 @@ Other teams' journeys (from their graphs):
 
 1. **The corporate personnel and budget procedures a hire must fit are not defined** (domain map open question 3; the gap on stage 2 of "Hiring a team member"). Until they are, what "the hire fits the budget" must mean to the Management Team is unknown, and no scenario is written for it.
 2. Settled; no longer open: a result of "does not fit" stops the vacancy, which cannot be opened until the hire fits the existing budget, whether or not an alternative is taken (decision of 5 December 2026, Management domain map, Decisions from review). What is still open is in questions 11 to 13.
-3. **How a team asks for funding beyond its budget**, and which Management Team capability decides it, is not stated (gap on stage 4 of "Revising the budget for an unplanned need").
+3. Settled (Finance 9): extra funding is a separate funding request to Product portfolio management, which decides with Capital planning. Which Management Team capability takes the request is not in the graph. Settled (pt-055, 9 December 2026): this capability sends the request for a new product's first budget, and Budget tracking and variance sends it for a running team's shortfall; both send it to Product portfolio management and no longer carry it "for now". Settled (pt-089): the agreed budget is sent to the books by the operation `hand-over-agreed-budget` of this capability's tool design. Settled (conflict 16): the funding request is handed off to Product portfolio management and is not a stage of the budget-revision journey; the Management Team's own-budget capabilities (`team-spending-decisions`) and `trade-off-reporting` do not return to a Product Team stage.
 4. **How a planned hire is costed.** Whether the cost is the published base pay for the role, and whether it includes benefits, employer payroll taxes and equipment, is not recorded. The figures sit with the Management Team (Human Resources; Finance & Investor Relations).
 5. **Whether the budget check in the hiring journey needs its own consensus decision.** Settled in part by the decisions of 5 December 2026: the check is self-managed by the team, a check and not an approval, and the only consensus before selection is the consensus to open the vacancy (stage 3). The hire must fit the existing budget, and changing the budget by consensus first so that the hire fits was not chosen; whether anything of this question remains (a hire that "changes the budget") is for the steward.
-6. **No agreed message carries the team's agreed budget to the Management Team's books** (gap on stage 6 of "Setting the team's operating budget").
+6. Settled (Finance 8): Team budget & P&L sends the agreed budget to Accounting & financial reporting as an agreed message. The context-map row and its cross-domain contract are not written yet.
 7. **The budget period** (how long a budget runs and when it is set) is not recorded.
 8. **Whether Business Support services are charged to a team's budget**, and on what basis, is not recorded (gap on stage 2 of "Setting the team's operating budget").
 9. **Funding for products that are not yet profitable**, and how the operating budget relates to profit participation (which "supplements" it, operating model section on profit participation), wait on the profit definitions (domain map open question 4).
 10. **The role "Team finance steward" is a candidate.** Who holds it is a role question, parked in the Management domain map's open questions.
-11. **What the team does after a result of "does not fit"** is not recorded: whether the need is dropped, kept or restated, whether and when the check may be made again, and which of the alternatives Business Support can set out (funding, phasing, pricing or cost) may still lead to a result of "fits" against the existing budget (common entry, open question 9).
+11. Settled in part (pt-123, 9 December 2026): after a result of "does not fit", Budget tracking records a deferral or refusal, a revised draft budget goes to the team's consensus, extra funding is a separate request to Product portfolio management, and the vacancy is not opened while the hire does not fit. Still not recorded: whether the need is dropped, kept or restated, whether and when the check may be made again, and which alternatives (funding, phasing, pricing or cost) may still lead to a result of "fits" against the existing budget (common entry, open question 9).
 12. **What "the existing budget" covers** is not recorded: whether a budget that the team later changes by consensus for another reason, or the agreed budget of a later period, counts as the existing budget for a new check (common entry, open question 10; see also question 7).
 13. **How the binding result is held to** is not recorded: where the result is recorded, for how long a result of "fits" stands, and where it is noticed that a vacancy was opened without one. Nobody approves or confirms the check, so this may not be answered with an approval (common entry, open question 11).

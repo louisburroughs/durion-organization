@@ -15,6 +15,10 @@ sources:
   - tech:catalog/capability/migration-method-development
   - tech:catalog/capability/adoption-support
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)
 ---
 
 # Technology transfer support
@@ -61,13 +65,15 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 - **Never an approval gate.** Product Teams are customers; interfaces to them are services or published constraints with help to meet them, never routine approval gates (context-map design rules). The decision to transfer is the team's own (`tech:journey/product-technology-transfer-support`, stage 1, the team's consensus). Support approves, requires and stops nothing.
 - **Support during a transfer follows the team's decision or a declared change.** Help with a transfer follows the team's decision to transfer (stage 1 before stages 2 and 4 of the home journey) or, for a mandatory change, the declaration (stage 1 of this journey). The method a team is helped to apply for a mandatory change is the one supplied by Cross-team migration method.
 - **Support is not a recommendation.** Recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)); a method matched to a team's transfer binds no team (Technical domain map, purpose: only Standards-approved standards bind).
+- **The method for a mandatory change is offered.** Only the change by the fixed date binds a Product Team; the method is offered, so support helps a team apply it, or helps a team that makes the change its own way (steward survey decision, Experimentation & Innovation 8).
+- **The Product Team runs the ontology check.** Whether a transfer kept the product's ontology is measured against the product's catalog and graph before the transfer (same concepts, rules and contracts, with their specifications still passing); ontology coverage states domain coverage and guide 6 completeness. The Product Team runs the check; Technology portability & migration methods supplies tooling and helps on request (steward survey decision, Experimentation & Innovation 9). The check waits for the transfer to be released, and coverage and consistency are measured after the release (steward survey decision, Knowledge Engineering 12).
+- **A change that failed because of Technical Team tooling.** The team reports it to the subdomain that supplied the tooling as a tooling fault; help with the team's change comes through this capability (steward survey decision, Experimentation & Innovation 4). Support does not correct the tooling.
 
 Not settled; each is an open question:
 
 - Whether support is given to teams other than Product Teams (Open questions 1).
 - What flows back on the two-way row (Open questions 2).
-- What help a team that is stuck or will miss the fixed date receives (Open questions 3).
-- Whether a team must follow the method for a mandatory change (Open questions 4).
+- What help a team that is stuck or will miss the fixed date receives, beyond help with a change that failed because of tooling (Open questions 3).
 - Whether advice before a team has decided to transfer is part of this capability (Open questions 5).
 
 ## Rules it depends on
@@ -100,7 +106,7 @@ None intended. Support is recorded with the team and the method, not with a memb
 1. **Teams other than Product Teams.** The mandatory change binds "every team" in the Technical context-map rows and "every Product Team" in the Management decision (existing code `mgmt.undecided.mandatory-change-team-scope`). The only row for this support runs to the Product Teams; support to Business Support or the Technical Team itself has no row.
 2. **What flows back.** Both context maps mark the row two-way, but neither says what comes back to the Technical Team. *Proposed* reading: the team's request and what its transfer taught, which Portability pattern capture uses. Needs agreement from `pt-product-development`.
 3. **A team that is stuck or late.** "What happens to a team that cannot finish by the date is a Management Team question (cover arrangement), not this domain's" (gap, `tech:journey/mandatory-change-method-supply`, stage 8); `tech:journey/mandatory-change-tooling-supply`, stage 6, uses this capability for "help for teams that are stuck". What help is given, short of doing the work, is not recorded (Management code `mgmt.undecided.missed-fixed-date-handling` for what follows a missed date).
-4. **Must teams follow the method?** Cross-team migration method, open question 1 (existing code `tech.undecided.migration-method-binding-on-teams`). Until it is decided, support helps a team apply the method and says nothing about a team that makes the change its own way.
+4. **Must teams follow the method? Settled** (steward survey decision, Experimentation & Innovation 8): the method is offered; only the change by the fixed date binds. Support helps a team whichever way it makes the change.
 5. **Advice before the decision.** Whether a team may ask for advice before it has decided to transfer, and whether that is this capability or Migration method development, is not recorded.
 6. **Migration guidance on a model change.** The Model provider watcher contributes "migration guidance when a model a team depends on changes or ends"; whether guidance is part of the model change notice is the Automation & agent tooling contract's open question (`tech.undecided.model-notice-timing-and-guidance`). Needs agreement from `tech-ai-agent-engineering`.
 7. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

@@ -11,7 +11,7 @@ context_map_link:
   carries: The customer off-boarding process the tools automate
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/contract-support, tech:subdomain/automation-agent-tooling]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/off-boarding-process-development, bss:catalog/specification/off-boarding-process-development, pt:catalog/policy/team-carries-out-customer-off-boarding, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)"]
 ---
 
 # Contract support to Automation & agent tooling, the customer off-boarding process: cross-domain contract
@@ -74,5 +74,5 @@ An **agreed message** between two teams: the published process, and each revisio
 ## Open questions
 
 1. The row is one-way. Whether what the tools can automate, or a step they cannot, comes back to Contract support is not carried by a row.
-2. The data rules are part of what the tools must respect; the graph names Automation & agent tooling beside subscription-end data handling, and no row carries the data rules to the Technical Team. Needs agreement from `bss-data-management-security` and `tech-ai-agent-engineering`.
+2. *Closed by Data Management & Security 15 (7 December 2026):* the data rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies, on this row; no separate row carries them. The decision records that it needs agreement from `tech-ai-agent-engineering`.
 3. Whether a revision of the process obliges a revision of the tools, and by when, is not recorded (`tech:journey/off-boarding-automation-revision`).

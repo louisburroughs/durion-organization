@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/security-risk-assessment
 graph_nodes: [bss:capability/security-risk-assessment]
-sources: [bss:catalog/capability/security-risk-assessment, bss:catalog/specification/security-risk-assessment, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md]
+sources: [bss:catalog/capability/security-risk-assessment, bss:catalog/specification/security-risk-assessment, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)"]
 ---
 
 # Security risk assessment: capability contract
@@ -30,6 +30,7 @@ Promises whoever owns a matter an assessment of its security risk (the risks ide
 | The approved assessment | The risks identified, their ratings and the recommended treatment | Whoever owns the matter assessed; in the outside-service journey, the team that will contract the provider. Open: no context-map row (open question 1) | no |
 | The rated security risk | The security risk, as rated, for the enterprise risk register | Enterprise risk, Management Team (context map, "security risk") | no |
 | The record of the approval | That the Security risk architect approved the ratings and the recommended treatment before they were passed on | Security policy & risk | no |
+| Recommended contract terms | The treatment a vendor's assessment recommends, as terms the team may adopt in the contract | Contract drafting (Legal, Contract support) (Data Management & Security 12). Open: no context-map row yet | no |
 
 ## Preconditions
 
@@ -44,6 +45,8 @@ Promises whoever owns a matter an assessment of its security risk (the risks ide
 3. The rated security risk of an approved assessment is passed to Enterprise risk (scenario "An assessment is passed on once the Security risk architect has approved it"). Open: whether every risk is passed or only some (entry, open question 7).
 4. An assessment chooses no provider and approves or refuses no purchase or contract (scenario "The security risk of an outside service provider is assessed for the team that will contract it"; `bss:catalog/policy/procurement-advice-is-advisory`).
 5. An assessment sets and changes no security policy and no vendor security requirement (entry, Exceptions).
+6. For a vendor, the approved assessment reaches the team before it chooses, and its results reach contract drafting as recommended terms; the team decides which it adopts ("A vendor's assessment comes before the team's choice and reaches contract drafting as recommended terms"; Data Management & Security 12).
+7. A risk left untreated is accepted only by the owning team, in writing, time-limited and within the risk appetite, and recorded in Security policy & risk ("A risk left untreated is accepted only by the owning team, within the appetite"; Data Management & Security 11).
 
 ## Error behaviour
 
@@ -56,8 +59,9 @@ Every code below is new and proposed in this run, unless marked existing.
 | The Security risk architect declines a proposed assessment | `bss.declined.security-risk-assessment-not-accepted` | Nothing from it is passed on. Open: what happens beyond a new assessment | Has the matter assessed again |
 | An approved assessment is asked for and none is recorded for the matter | `bss.not-found.no-security-risk-assessment-recorded` | No rating is stated that has not been approved | Asks for an assessment |
 | A risk is to be rated and no rating scale is defined | `bss.undecided.security-risk-rating-scale` | Open | Stops and raises the open question (entry, open question 4) |
-| A team asks what it must do with a recommended treatment, or who may accept the risk untreated | `bss.undecided.security-risk-treatment-and-acceptance` | The assessment stands as approved; nothing is chosen or refused (guarantee 4). Open: what follows | Stops and raises the open question (entry, open question 3) |
-| It is asked whether a provider contract may be negotiated or signed without an assessment | `bss.undecided.security-risk-assessment-required-before-contract` | Open | Stops and raises the open question (entry, open question 2) |
+| A risk is to be accepted untreated and the risk appetite is not set | `bss.undecided.security-risk-treatment-and-acceptance` | The assessment stands as approved; nothing is chosen or refused (guarantee 4) | Stops and raises the open question; who accepts is decided (entry, open question 3) |
+| An acceptance is above the risk appetite, not in writing or not time-limited | `bss.declined.security-risk-acceptance-outside-appetite` (new, also Vulnerability tracking) | Nothing is recorded as accepted (guarantee 7) | The team treats the risk, or makes a valid acceptance |
+| It is asked whether a given provider must be assessed, and the data classification does not settle it | `bss.undecided.security-risk-assessment-required-before-contract` | Open; where an assessment is made, it comes before the choice (guarantee 6) | Stops and raises the open question (entry, open question 2) |
 | A request, a description or an approved assessment is to pass to or from a team or subdomain that no context-map row links to Security policy & risk for it | `bss.undecided.security-risk-assessment-handover-message` | Open | Stops and raises the open question (open question 1) |
 
 ## Rules enforced
@@ -74,21 +78,22 @@ Only edges to capabilities of `pt:journey/outside-service-contracting`.
 | `mgmt:capability/shared-vendor-contract-ownership` | precedes | `bss:capability/security-risk-assessment` | Stage 1 (check for an existing corporate contract) before stage 2 |
 | `bss:capability/security-risk-assessment` | parallel_with | `bss:capability/vendor-security-requirements` | Both at stage 2; no source orders them (entry, open question 5) |
 | `bss:capability/security-risk-assessment` | parallel_with | `bss:capability/vendor-selection-guidance` | Both at stage 2; no source orders them |
-| `bss:capability/security-risk-assessment` | precedes | `pt:capability/outside-service-contracting` | Stage 2 before stage 3. Not `requires`: no source makes the assessment a condition of contracting (entry, open question 2) |
+| `bss:capability/security-risk-assessment` | precedes | `pt:capability/outside-service-contracting` | Stage 2 before stage 3: the check comes before the team's choice (Data Management & Security 12) |
+| `bss:capability/security-risk-assessment` | precedes | `bss:capability/contract-drafting` | Its results reach contract drafting as recommended terms the team adopts (Data Management & Security 12); not `requires`, since the team decides what it adopts |
 
 ## Links
 
 - Capability entry: [`../capabilities/security-risk-assessment.md`](../capabilities/security-risk-assessment.md)
 - Specification: [`../specifications/security-risk-assessment.feature`](../specifications/security-risk-assessment.feature)
 - Rules: [`../policies/procurement-advice-is-advisory.md`](../policies/procurement-advice-is-advisory.md)
-- Decisions: none recorded on this capability. Business Support domain map, Scope decisions, "Data management & security"; Decisions from review, "Who buys, and who advises?".
+- Decisions: Business Support decisions from the steward survey, Data Management & Security 11 and 12 (7 December 2026). Business Support domain map, Scope decisions, "Data management & security"; Decisions from review, "Who buys, and who advises?".
 - Cross-domain contracts it relies on: [`security-policy-risk-to-enterprise-risk-security-risk.md`](security-policy-risk-to-enterprise-risk-security-risk.md), written with this contract for the row "security risk". No contract exists towards a Product Team, the Technical Team or Procurement Advisory for an assessment, because no context-map row carries one there.
 
 ## Open questions
 
 1. No context-map row carries a request for an assessment, a description of the matter or the approved result between Security policy & risk and a Product Team, the Technical Team or Procurement Advisory (entry, open question 1). No cross-domain contract was written for those.
-2. Whether an assessment is required before a provider contract is negotiated or signed (entry, open question 2).
-3. What follows a rating, and who accepts a risk left untreated (entry, open question 3).
+2. Whether every provider is assessed, or only those the data classification calls for; that the check comes before the choice is decided (Data Management & Security 12; entry, open question 2).
+3. Whether a rating stops a purchase or a signature, and the risk appetite; who accepts a risk left untreated is decided (Data Management & Security 11; entry, open question 3).
 4. The rating scale is not defined, so precondition 3 cannot hold today (entry, open question 4).
 5. How this assessment and the vendor assessment under Vendor security requirements relate (entry, open question 5).
 6. Whether the description of a provider holds personal data (entry, open question 6).

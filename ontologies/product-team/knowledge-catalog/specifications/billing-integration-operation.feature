@@ -2,37 +2,49 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/billing-integration-operation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/journey-map.md
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/context-map.md; ontologies/management/domain-models/journey-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 20); ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
 # Roles are candidates from the Product Team graph. No amounts, periods or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate secondary mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: what happens when the standard billing service cannot be reached; the split between
-#          the team's and central billing's configuration; which facts about a customer's means of payment pass through
-#          the integration; whether taking in a new release unchanged is a change that needs approval.
+# Not specified because undecided: the split between the team's and central billing's configuration; which facts about
+#          a customer's means of payment pass through the integration; whether taking in a new release unchanged is a
+#          change that needs approval.
 Feature: Billing integration operation
   Embedding the standard billing service in the product and keeping the
   integration running.
 
   # Journeys: pt:journey/lead-to-signed-contract, stage 7; mgmt:journey/subscription-billing-to-cash, stage 1
-  Scenario: A new customer's subscription is put in place in the standard billing service
+  # Product Team decisions-steward-survey.md, Go-to-Market 3: Subscription order handling activates the subscription and
+  # puts it in place; Billing integration operation only keeps the integration running.
+  Scenario: The integration is kept running so that Subscription order handling can put a subscription in place
     Given the standard billing service is embedded in the product and the integration is running
-    And a subscription order for the customer has come from Subscription order handling
-    When the subscription is activated
-    Then the customer's subscription is in place in the standard billing service
-    And billing data from the product's embedded billing is available to Revenue collection & billing operations
+    When Subscription order handling activates a customer's subscription
+    Then Subscription order handling puts the subscription in place in the standard billing service through the integration
+    And Billing integration operation has not itself activated the subscription or put it in place
+
+  # Management decisions-steward-survey.md, Finance & Investor Relations 5.
+  Scenario: A stop or resumption set by central billing is applied automatically and reported back
+    Given the integration is running
+    And Revenue collection & billing operations has set a customer's service to stop
+    When the stop reaches the product's billing integration
+    Then the customer's service is stopped in the product automatically
+    And the integration reports back to Revenue collection & billing operations that the stop was applied
 
   # Domain map, Pricing & subscriptions: billing runs through the standard billing service; the Management Team collects revenue centrally.
+  # Product Team decisions-steward-survey.md, Product Evolution 20: the one standard billing service, revenue collected centrally.
   Scenario: The integration bills through the standard billing service and collects nothing itself
     Given a customer has an active subscription
     When a subscription fee falls due
-    Then the fee is billed through the standard billing service
+    Then the fee is billed through the one standard billing service
     And no revenue is collected by the product or by a role of the Product Team
 
   # Decisions from review: "Who stops and resumes service on non-payment, and who tells the customer?"
-  Scenario: No role of the Product Team stops or resumes service for non-payment
+  # Management decisions-steward-survey.md, Finance & Investor Relations 5.
+  Scenario: No role of the Product Team decides a stop or resumption for non-payment
     Given a customer has not paid a subscription fee
     When service is stopped or resumed for non-payment
-    Then it is stopped or resumed by Revenue collection & billing operations
-    And no role of the Product Team has acted to stop or resume it
+    Then the stop or resumption was set by Revenue collection & billing operations
+    And the product's billing integration applied it automatically
+    And no role of the Product Team has decided to stop or resume it
 
   # Graph mode reason: changes touch customers' money, so a role approves each one.
   Scenario: A change to the integration takes effect only once the Delivery engineer has approved it

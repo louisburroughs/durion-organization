@@ -21,6 +21,7 @@ sources:
   - pt:catalog/contract/campaign-management
   - pt:catalog/contract/marketing-goal-setting
   - pt:catalog/policy/team-allocates-its-own-profit-participation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 13)
 ---
 
 # Profit participation allocation to Marketing, marketing fund: cross-domain contract
@@ -42,7 +43,7 @@ Profit participation allocation (Product Team, Finance) owns the meaning of "mar
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The committed marketing fund | What the team committed from its marketing portion, and to which named marketing work | no | When the team has agreed the commitment by consensus (`pt:catalog/contract/marketing-fund-allocation`, guarantee 1; whether a consensus of its own is needed is that contract's open question 2) |
+| The committed marketing fund | What the team committed from its marketing portion, and to which named marketing work | no | When the team has agreed by consensus the profit-share split that holds the commitment; that consensus commits it (`pt:catalog/contract/marketing-fund-allocation`, guarantee 1; Go-to-Market 13). A purchase paid from the fund is checked against it (guarantee 7) |
 | That no marketing fund has been committed for the period | The absence of a fund | no | When asked |
 
 ## Required
@@ -73,8 +74,8 @@ An **agreed message** between two domains of one team.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| No marketing fund has been committed for the period | `pt.not-found.marketing-fund-not-found` | Plans without one only if a funding source is decided (`pt.undecided.campaign-funding-without-profit-share`) |
-| A commitment has been proposed and the team has not agreed it | `pt.not-ready.marketing-fund-commitment-not-agreed` | Waits; a proposal is not the marketing fund |
+| No marketing fund has been committed for the period | `pt.not-found.marketing-fund-not-found` | Before a profit share exists, funds the campaign from the team's agreed operating budget (Go-to-Market 13) |
+| A commitment has been proposed and the team has not agreed the split that holds it | `pt.not-ready.marketing-fund-commitment-not-agreed` | Waits; a proposal is not the marketing fund |
 | Unspent marketing funds are to be carried into a later period | `pt.undecided.marketing-fund-carry-over` | Stops and raises the open question |
 
 ## Links
@@ -82,7 +83,7 @@ An **agreed message** between two domains of one team.
 - Capability contracts on each side: [`marketing-fund-allocation.md`](marketing-fund-allocation.md); [`campaign-management.md`](campaign-management.md); [`marketing-goal-setting.md`](marketing-goal-setting.md).
 - Specifications: [`../specifications/marketing-fund-allocation.feature`](../specifications/marketing-fund-allocation.feature)
 - Rules: [`../policies/team-allocates-its-own-profit-participation.md`](../policies/team-allocates-its-own-profit-participation.md) (point 4)
-- Decisions: none.
+- Decisions: Product Team steward survey, Go-to-Market 13 (the split's consensus commits the fund; the operating budget funds campaigns before a profit share).
 
 ## Open questions
 

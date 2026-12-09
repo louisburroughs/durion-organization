@@ -25,6 +25,7 @@ operations:
     when_not_to_use: >-
       Do not use it to decide a term for the team or to deal with the counterparty. The
       team's request is an input fact, never something this operation approves. Do not use
+      it for financing documents (financing counsel handles them, bss-119). Do not use
       it for the negotiation of a sale or spin-off until the open question on scope is
       settled.
     inputs:
@@ -50,7 +51,7 @@ operations:
     guarantees: [2, 3]
     errors:
       - "bss.not-ready.negotiation-terms-not-stated"
-      - "bss.undecided.transaction-contract-support-scope"
+      - "bss.declined.financing-documents-not-drafted-in-contract-support"
       - "bss.undecided.contract-support-handover-message"
       - "bss.undecided.personal-data-to-legal-expert-service"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"

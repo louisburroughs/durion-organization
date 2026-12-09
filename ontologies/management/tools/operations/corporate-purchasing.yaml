@@ -24,23 +24,28 @@ operations:
       Use it when a Management Team subdomain or the workplace technology plan has stated a need
       for something to be bought for the corporation and a supplier has been chosen.
     when_not_to_use: >-
-      Do not use it for a Product Team's own purchase; the team places its own order. It chooses
-      no supplier, places no order and commits no money.
+      Do not use it for a Product Team's or the Business Support Team's own purchase; the team
+      places its own order. It chooses no supplier, places no order and commits no money.
     inputs:
       - fact: "The need for a purchase"
         from: "open"
         personal_data: false
         required: always
-        note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Employment & separation (outplacement) and other domains have none (contract open question 1). Never a fact about a person."
+        note: "From the subdomain that has the need. Workplace technology & support has a context-map row; Organizational well-being and Employment & separation (benefits, well-being and outplacement providers, engaged in advance, Human Resources 4 and 18), Disputes & claims (outside counsel, Risk & Compliance 14), Governance (the outside auditor it chooses, Strategy & Governance 8), Finance & Investor Relations (financing counsel; one instructing subdomain named and recorded on the engagement, open point 5) and other domains have none (contract open question 1). Never a fact about a person."
       - fact: "The chosen supplier"
         from: "mgmt:subdomain/procurement"
         personal_data: false
         required: always
-      - fact: "That the need and budget are confirmed"
+      - fact: "The vendor checks' clearance"
+        from: "mgmt:capability/vendor-sourcing-and-selection"
+        personal_data: false
+        required: always
+        note: "Security, privacy and sanctions checks; the purchase waits on them (Finance & Investor Relations other 18)."
+      - fact: "The recorded capital decision"
         from: "mgmt:subdomain/team-budget"
         personal_data: false
-        required: open
-        note: "Open: whether it is required before every order (contract open question 2)."
+        required: always
+        note: "Shared Operations 9: Team budget & profit-share allocation for routine spending; for larger items the board through Board reporting. The amount that separates them is parked (#659); no context-map row carries either."
       - fact: "That a contract with the supplier is in force"
         from: "open"
         personal_data: false
@@ -55,8 +60,8 @@ operations:
       - fact: "The proposed order"
         to: "mgmt:role/corporate-buyer"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [2, 5, 6]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16]
     errors:
       - "mgmt.not-ready.purchase-need-not-stated"
       - "mgmt.not-ready.supplier-not-chosen"
@@ -77,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The order: what is bought for the corporation, and from which supplier."
     open: true
-    open_note: "Whether a confirmed budget, a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5)."
+    open_note: "A recorded capital decision is required (Shared Operations 9), but the line between routine and larger spending is parked (#659). Whether a contract in force and a limit for outside buying are conditions of an order is open (contract open questions 1, 2 and 5). The new code `mgmt.not-ready.capital-decision-not-recorded` is to be defined in errors.md before it is listed here."
 
   - id: "mgmt:operation/corporate-purchasing/approve-purchase-order"
     purpose: "Approve a proposed order, so that it may be placed and the corporation's money committed."
@@ -96,8 +101,8 @@ operations:
       - fact: "The approved order"
         to: "mgmt:subdomain/procurement"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [2]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 7]
     errors:
       - "mgmt.undecided.outside-buying-limit-not-defined"
       - "mgmt.withdrawn.purchase-need-withdrawn"
@@ -113,7 +118,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this order is placed for the corporation."
     open: true
-    open_note: "Who approves an order, and whether this approval and the confirmation of need and budget are one or two, is open (contract open question 2); the approver here is the capability's candidate owner."
+    open_note: "Whether this approval remains beside the recorded capital decision (Shared Operations 9) is open (contract open question 2); the approver here is the capability's candidate owner."
 
   - id: "mgmt:operation/corporate-purchasing/decline-purchase-order"
     purpose: "Decline a proposed order, so that it is not placed."
@@ -169,11 +174,12 @@ operations:
       - fact: "The purchase for payment"
         to: "mgmt:subdomain/payables"
         personal_data: false
+        note: "Carries the clearance of the vendor checks; Payables pays only a cleared purchase (Finance & Investor Relations other 18)."
       - fact: "That the order is placed"
         to: "open"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 6]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6, 8, 11, 12]
     errors:
       - "mgmt.not-ready.purchase-order-not-approved"
       - "mgmt.provider-unavailable.supplier-order-not-confirmed"
@@ -239,7 +245,8 @@ events:
 
 open_questions:
   - "The need for a purchase is an input fact, not a command: a subdomain that asks Procurement to buy is not approved or declined as a requester. From another domain (Employment & separation for outplacement) no context-map row or cross-domain contract carries it, so no event is defined for it."
-  - "The mode's rule puts an approval block on issue-purchase-order; it repeats the approval given in approve-purchase-order and is not a second approval."
+  - "The mode's rule puts an approval block on issue-purchase-order; it repeats the approval given in approve-purchase-order and is not a second approval. It is also the person's confirmation of an outward effect that Shared Operations 15 requires when the agent works unattended."
+  - "The requester's confirmation of receipt (Shared Operations 9) is not an operation here: it is given by the subdomain that has the need and reaches Payables; whether it travels with the purchase for payment is to be agreed with mgmt-finance-investor-relations. The new code `mgmt.not-ready.receipt-not-confirmed` is to be defined in errors.md."
   - "Telling Workplace technology & support that an order is placed stays inside Shared Operations, which may share a model; no cross-domain contract is needed or referenced."
   - "The order to the supplier crosses to an external party through an anti-corruption layer (context map, Suppliers and Procurement); no contract for that link exists, so no event is defined."
   - "The graph's secondary mode (deterministic) is not designed: no source says which orders could be placed by rule."

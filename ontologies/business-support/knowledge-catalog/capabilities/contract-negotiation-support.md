@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-negotiation-support]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)"]
 ---
 
 # Contract negotiation support
@@ -36,7 +36,7 @@ In `mgmt:journey/product-sale-or-spin-off`, stage 3, "Negotiation and transactio
 
 ## Ends when
 
-Not recorded as such. In `bss:journey/contract-request-to-signature` the next stage is the check against the delegated signature limits, which reads as: the terms are agreed and the contract is ready for that check. What ends the support when no agreement is reached is open (open question 4).
+Not recorded as such. Drafting and negotiation alternate (decided 7 December 2026, Legal 5): negotiation starts from a first draft, and once terms are agreed the team brings them back to contract drafting for the final draft, which then goes to the check against the delegated signature limits. What ends the support when no agreement is reached is open (open question 4).
 
 ## Exceptions
 
@@ -49,7 +49,9 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- The negotiation is of a sale or spin-off, or of financing documents.
+- The negotiation is of a sale or spin-off.
+
+Settled by the open register (bss-119, confirmed 9 December 2026): Contract support does not support the negotiation of financing documents; financing counsel, instructed by the named Finance & Investor Relations subdomain, handles them, and Legal advises on request and does not instruct. `bss.undecided.transaction-contract-support-scope` is retired for this capability; the sale and spin-off half stays an open question with no code.
 - The outside service cannot deliver a position in time for the negotiation.
 - The counterparty withdraws, or no agreement is reached.
 - The team acts against a position it was given.
@@ -85,7 +87,7 @@ The RAG holds no source on contract law or on who may negotiate for a party, in 
 
 1. **Does negotiation support cover the negotiation of a product's sale or spin-off?** The description names "customers, partners and vendors"; a buyer is none of them, and no context map names a buyer as an external party.
 2. No context-map row names negotiation support. The one row between Contract support and a Product Team's deal is "contract drafts for deals" (Sales & customer contracts, two-way); none exists with Purchasing & outside services, the Technical Team, or the Management Team's Product portfolio management, Governance or Procurement for negotiation.
-3. Order of drafting and negotiation differs between the journeys that use both (see the Contract drafting entry, open question 5).
+3. *Closed by Legal 5:* drafting and negotiation alternate, a first draft before negotiation and the final draft after it.
 4. What ends the support: agreed terms, a decision of the team to stop, or the counterparty's withdrawal; and what is handed over at the end.
 5. Whether the Contract counsel or the outside service may deal with the counterparty directly, or only through the team. External parties connect through an anti-corruption layer; none is recorded for a counterparty in Contract support.
 6. Whether positions given during a negotiation are kept, where and for how long.

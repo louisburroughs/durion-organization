@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/capability/termination-decision
   - mgmt:catalog/capability/payroll-processing
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 ---
 
 # Corrective outcome decisions
@@ -32,7 +33,7 @@ From the graph's `relates_to` edges: the correction of pay where a wage complain
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Employee relations investigator (`mgmt:role/employee-relations-investigator`). The journey map records a gap: "Whether the investigator also decides the outcome, or someone else does, is not decided" (`mgmt:journey/conduct-complaint`, stage 5). See Open questions, 1.
+- Accountable in the graph: Employee relations investigator (`mgmt:role/employee-relations-investigator`). Since steward survey Human Resources 5, someone other than the investigator decides the outcome, so the investigator cannot be the deciding role; which role decides is not named (Open questions, 1).
 - Contributing: Payroll and benefits administrator ("Correction of pay where a wage complaint is upheld"); Well-being and safety coordinator ("Continued protection and support after the outcome").
 - For a complaint about a Management Team member, the Chief executive officer, the Chief technology officer and the Board member are the roles at the decision on the outcome (`mgmt:journey/management-member-complaint`, stage 5).
 
@@ -56,10 +57,11 @@ Settled by recorded decisions:
 - The outcome of a complaint about a Management Team member is decided by the C-level executives for a member below C-level and by the board for a C-level executive (Decisions from review). It is the one entry named so far on Governance's list of decisions that belong to the CEO or the CTO.
 - A complaint about a C-level executive is investigated by an external investigator managed by the board; nobody investigates a complaint about themselves (Decisions from review).
 - Conduct is measured against the code of conduct that Governance sets (Decisions from review, "Who sets the code of conduct ...?"; context-map row "Code of conduct").
+- Someone other than the person who investigated the complaint decides its outcome (steward survey Human Resources 5).
 
 Not settled; each is an open question:
 
-- Who decides the outcome of a complaint that is not about a Management Team member.
+- Which role decides the outcome of a complaint that is not about a Management Team member, other than the investigator.
 - Which outcomes may be decided, and on what grounds.
 - What the person who complained, the person complained about and that person's team are told.
 - What a correction of pay holds and by when it is paid.
@@ -89,7 +91,7 @@ This entry was written for the first journey; the others are listed from the gra
 
 ## Open questions
 
-1. Who decides the outcome of a complaint that is not about a Management Team member: the investigator, or someone else (journey gap). The graph makes the Employee relations investigator accountable for the capability; that is a candidate, not a decision. For the steward: it changes the capability's owner.
+1. Partly closed (steward survey Human Resources 5): someone other than the investigator decides. Which role that is is a role question, parked (Management domain map, open question 7); until it is named the graph's accountable role (the investigator) states the old position.
 2. Which outcomes exist short of termination, and on what grounds each may be decided. Nothing is recorded, so no specification scenario names an outcome other than a correction of pay.
 3. What a correction of pay holds, how it is calculated and by when it must be paid. US federal and state wage law and Canadian law on unpaid wages are not in the RAG.
 4. Whether a complaint that is not upheld has an outcome that is recorded here.

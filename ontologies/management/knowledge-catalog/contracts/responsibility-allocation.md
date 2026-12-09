@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6, 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-069)
 ---
 
 # Responsibility allocation: capability contract
@@ -35,14 +37,15 @@ Promises the Management Team that a responsibility is allocated to a member only
 | The current allocation of responsibilities | Which member holds which responsibility now | Responsibilities & TMLUs | yes; held in Responsibilities & TMLUs | always |
 | A proposed allocation | A balanced allocation proposed with AI help | Management Team responsibilities steward | yes | when one is proposed |
 | The member's acceptance | That the member who is to take a responsibility on has accepted it | The member; the graph has no role for a member as such | yes | always, before the member is recorded as holding it (graph mode reason, candidate) |
-| The team's consensus | That the team has reached consensus on the allocation | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain; Management Team consensus facilitator | yes (each member's position stays with the team) | always, before an allocation stands (graph mode reason; journey stage 4) |
+| The team's consensus | That the team has reached consensus on the allocation. The consensus outcome is the team's decision record (steward survey decision, Team Management 1) | Consensus decisions & escalation (`mgmt:capability/consensus-decision-making`), same domain; Management Team consensus facilitator | yes (each member's position stays with the team) | always, before an allocation stands (graph mode reason; journey stage 4) |
+| That a member's responsibilities need cover for a time | Only that cover is needed and for how long, with no complaint content | Employment & separation (Human Resources), where a complaint about the member is investigated (steward survey decision, Team Management 11). Open: no context-map row carries it | yes | when a complaint about a member is being investigated |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The allocation of responsibilities | Which member holds which responsibility, after the change | Responsibilities & TMLUs (read by Member departure handover, Responsibility deputy cover, Responsibility coverage review); Project management (`mgmt:capability/commitment-matching`), same domain | yes; held in Responsibilities & TMLUs |
-| A responsibility no member takes on | Which responsibility no member has accepted; it names no person | Management Team responsibilities steward. Open: whether it passes to Membership & hiring from here or only through the handover's gap and the coverage review (entry, open question 4) | no |
+| A responsibility no member takes on | Which responsibility no member has accepted after reallocation was tried; it names no person | Membership & hiring (Membership needs assessment), same domain; Management Team membership steward (steward survey decisions, Team Management 5 and 6) | no |
 
 ## Preconditions
 
@@ -57,6 +60,10 @@ Promises the Management Team that a responsibility is allocated to a member only
 3. No allocation is settled by a vote or a tie-breaker; without consensus the matter stays with the team's consensus decision, and a deadlock follows the Management Team's own route in Consensus decisions & escalation ("The team does not settle an allocation by vote"; `pt:catalog/invariant/consensus-not-voting`; Management domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?").
 4. The allocation administers no leave, states no membership need, opens no vacancy and plans no work ("The allocation stays inside the team's own work"; Decisions from review, "Where does a team member's long absence sit?" and 5 December 2026; domain map, Project management).
 5. The allocation holds no reason for a member's departure or absence (entry, Personal data; no scenario).
+6. In a departure, who takes each responsibility is decided here, by the team's consensus; the departure handover records no reallocation of its own ("Who takes a departing member's responsibility is decided here, not by the handover"; steward survey decision, Team Management 5).
+7. A gap or unmatched work comes back here first; only a responsibility reallocation has not closed is passed to Membership & hiring, as a gap that names no person ("A responsibility reallocation has not closed goes to Membership & hiring"; steward survey decisions, Team Management 5 and 6).
+8. During an investigation of a complaint about a member, cover is allocated from the notice that the member's responsibilities need cover for a time; the allocation holds no complaint content ("During an open complaint the team plans cover from a notice without complaint content"; steward survey decision, Team Management 11).
+9. Used at stage 1 of `mgmt:journey/mgmt-member-hiring` as a "consider" use only: the team considers how a new member's responsibilities would be allocated when it states the need; nothing is allocated, accepted or recorded, and no hand-over edge is drawn ("Responsibility allocation is only considered when the need is stated"; open register mgmt-069).
 
 ## Error behaviour
 
@@ -70,11 +77,8 @@ New codes are proposed in the run's notes for `contracts/errors.md`.
 | An allocation is to stand and the team has not reached consensus | `mgmt.declined.consensus-not-reached` (existing) | No allocation stands (guarantees 2 and 3) | Keeps working on it; Business Support coaches the team through a deadlock and, if that does not resolve it, the CEO or the CTO decides |
 | A vote or tie-breaker is proposed to settle an allocation | `mgmt.declined.vote-or-tie-breaker` (existing) | No allocation is recorded (guarantee 3) | Returns to seeking consensus |
 | The allocation is asked to administer a leave, state a membership need, open a vacancy or plan work | `mgmt.not-permitted.leave-need-or-plan-outside-allocation` (new) | Nothing of the leave, the membership need, a vacancy or the plan changes (guarantee 4) | Takes it to Payroll & benefits, Membership & hiring or Project management |
-| Whether this capability or the departure handover decides who takes a departing member's responsibility has to be known | `mgmt.undecided.handover-and-allocation-division` (existing) | Nothing is recorded on either capability's word alone | Stops and raises the open question (entry, open question 1) |
-| No member accepts a responsibility | `mgmt.undecided.no-member-accepts-responsibility` (new) | The responsibility is reported as one no member takes on; nothing is passed to Membership & hiring on this capability's word | Stops and raises the open question (entry, open question 4) |
 | An allocation touches the CEO's or the CTO's named authority | `mgmt.undecided.allocation-touching-named-authority` (new) | No allocation is recorded for that responsibility | Stops and raises the open question (entry, open question 3) |
 | Responsibilities are to be handed back to a member returning from a long absence | `mgmt.undecided.handing-back-after-long-absence` (new) | The allocation in force during the absence stands | Stops and raises the open question (entry, open question 5) |
-| Responsibilities are to change because a complaint about a member is open | `mgmt.undecided.responsibilities-during-open-complaint` (new) | The allocation is unchanged on that ground | Stops and raises the open question (entry, open question 6) |
 | The allocation is to be reflected in a member's TMLU | `mgmt.undecided.management-tmlu-not-ratified` (existing; worded for onboarding, would need widening) | No TMLU is read or changed | Stops and raises the open question (Management domain map, open question 2) |
 
 ## Rules enforced
@@ -90,7 +94,7 @@ Edges to capabilities of `mgmt:journey/mgmt-member-departure-handover` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Member departure handover (`mgmt:capability/member-departure-handover`) | precedes | Responsibility allocation | Stage 3 before stage 4: the handover lists the departing member's responsibilities and passes who is to hold them to Responsibility allocation (handover contract, second output). Mere order, not `requires`: which of the two decides is open (`mgmt.undecided.handover-and-allocation-division`) |
+| Member departure handover (`mgmt:capability/member-departure-handover`) | precedes | Responsibility allocation | Stage 3 before stage 4: the handover lists the departing member's responsibilities for Responsibility allocation, which decides (steward survey decision, Team Management 5). Mere order: the handover then carries the decision out |
 | Responsibility allocation | requires | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | Precondition 3: an allocation stands only on the team's consensus, which Consensus decision-making produces (journey stage 4; graph mode reason "the team must agree") |
 
 
@@ -108,11 +112,11 @@ Commitment matching (`mgmt:capability/commitment-matching`, stage 5) `requires` 
 
 ## Open questions
 
-1. Whether this capability or the departure handover decides who takes a departing member's responsibility (entry, open question 1).
+1. *Settled (steward survey decision, Team Management 5):* this capability decides; guarantee 6.
 2. Whether a responsibility is a subdomain, a role or something finer (entry, open question 2).
 3. An allocation that touches the CEO's or the CTO's named authority (entry, open question 3).
-4. What follows when no member accepts a responsibility, and where a responsibility no member takes on goes (entry, open question 4).
+4. *Settled (steward survey decisions, Team Management 5 and 6):* guarantee 7.
 5. Handing responsibilities back after a long absence (entry, open question 5).
-6. Responsibilities during an open complaint (entry, open question 6).
-7. Whether the team's consensus on an allocation is also recorded in Team decision recording (entry, open question 8).
+6. *Settled (steward survey decision, Team Management 11):* guarantee 8. No context-map row carries the notice from Employment & separation, so no cross-domain contract was written.
+7. *Settled (steward survey decision, Team Management 1):* the consensus outcome is the decision record; there is no second record in Team decision recording.
 8. Guarantee 5 has no scenario.

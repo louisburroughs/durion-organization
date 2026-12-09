@@ -66,26 +66,36 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a team is known to have adopted a packaged innovation the register shows as
-      recommended, so that the team can be reached later.
+      recommended, so that the team can be reached later. Where the innovation started in a Product
+      Team, the origin team is sent an adoption report too.
     when_not_to_use: >-
       Never for an item the register does not show, for a shared semantic model, or for what a
       product ships. It asks nothing of the team and approves nothing in its product.
     inputs:
       - fact: "An adoption"
-        from: "open"
+        from: "pt:subdomain/product-engineering"
         personal_data: false
         required: always
-        note: "Open: the graph names Product engineering's confirmation; in this journey the team's record sits in Shared asset dependency tracking. No context-map row carries either back. An input fact, never a request the team must have approved."
+        note: "Read from the team's own record, with no report asked of the team: each product's shipped-component record (Architecture & Standards 9) or, for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4; in this journey Shared asset dependency tracking). No context-map row carries either to this subdomain. An input fact, never a request the team must have approved."
       - fact: "The register's standing for an item"
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
         required: always
+      - fact: "The origin team"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "When the packaged innovation started in a Product Team (steward survey decision, Experimentation & Innovation 2)."
     outputs:
       - fact: "An adoption report"
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
-    preconditions: [3, 4]
-    guarantees: [2, 3, 4, 5, 6, 7, 8]
+      - fact: "An adoption report to the origin team"
+        to: "pt:subdomain/local-innovation"
+        personal_data: false
+        note: "On the existing 'innovations discovered locally' link (Experimentation & Innovation 2); the context-map rows do not name it yet."
+    preconditions: [3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "tech.not-ready.adoption-report-incomplete"
       - "tech.not-found.recommendation-not-in-register"
@@ -93,7 +103,6 @@ operations:
       - "tech.declined.register-is-not-the-shipped-component-record"
       - "tech.declined.recommendation-is-not-a-requirement"
       - "tech.provider-unavailable.adoption-register-unavailable"
-      - "tech.undecided.adoption-confirmation-source"
     permission: "tech:permission/innovation-adoption-register/hand-over-adoption"
     callers:
       roles:
@@ -101,7 +110,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What shows an adoption, and how it reaches Packaging & dissemination, are open (contract open question 4)."
+    open_note: "What shows an adoption is decided (the team's own record; Architecture & Standards 9, Knowledge Engineering 4); how it reaches Packaging & dissemination has no context-map row (contract open question 4). The report to the origin team is decided (Experimentation & Innovation 2); its context-map rows are not yet updated (contract open question 6)."
 
   - id: "tech:operation/innovation-adoption-register/check-report-status"
     purpose: "Check whether a packaged innovation's recommendation, and which adoptions of it, have been passed to the register."
@@ -139,4 +148,4 @@ open_questions:
   - "No event is written: no context-map row or cross-domain contract carries a recommendation or adoption report from Packaging & dissemination to Reusable frameworks & components, or an adoption back from a Product Team (contract open questions 3 and 4)."
   - "The mode is deterministic ('a rule-based data transfer'), yet no rule says what makes an item recommended or what shows an adoption, so both commands are called by a role until those are decided."
   - "No operation passes a change or withdrawal of a recommendation (contract open question 5)."
-  - "No operation reports an adoption back to the originating Product Team, the meaning pt:journey/local-innovation-sharing stage 7 gives this capability; no context-map row carries it."
+  - "hand-over-adoption also sends the originating Product Team an adoption report (Experimentation & Innovation 2; pt:journey/local-innovation-sharing stage 7). No event is written for it: no cross-domain contract carries the 'innovations discovered locally' link."

@@ -13,6 +13,9 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - guidelines/product-ontology/README.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
 ---
 
 # API documentation
@@ -50,9 +53,15 @@ Settled by the guidelines (*Established*, no catalog entry):
 - The documentation describes the exposed interface; the contract defines the obligation. Documentation adds no obligation the contract does not hold (guide 5; guidelines rule 7).
 - An operation's description is at most eight sentences (guide 5).
 
+Decided 7 December 2026 (steward survey):
+
+- Documentation goes on to guide 5 (*Established*) while no Technical Team documentation standard is maintained; a missing standard does not stop it (Product Ontology 8; needs agreement from `tech-ai-agent-engineering` and `tech-delivery-practices-tooling`).
+- "Stale" documentation means documentation out of step with the capability contract or with the OpenAPI document (Product Ontology 8).
+- Missing or stale documentation is a finding for the team's release decision; it blocks only where an approved standard, or a check the team adopted into its own pipeline, makes it blocking (Product Ontology 10, as amended).
+- `OpenAPI.yaml`, with `permissions.yaml`, is the input from which the MCP tool catalog is generated after implementation (Product Ontology 7).
+
 Not settled (open questions):
 
-- Whether missing or stale documentation is rejected in the pipeline (guidelines rule 14, *Proposed*).
 - No product API exists yet in this repository's generic Product Team; what "the product's API" covers is the product's own (`CLAUDE.md`, Known gaps).
 
 ## Rules it depends on
@@ -77,7 +86,7 @@ Not settled (open questions):
 
 ## Open questions
 
-1. Whether missing or stale documentation is rejected in the pipeline (rule 14, *Proposed*), and what happens to an operation without complete documentation until then.
+1. *Decided (Product Ontology 8 and 10):* reported as a finding, not rejected unless a blocking check applies; an operation without complete documentation is left out of the MCP catalog and named.
 2. Guide 5 generates the documentation "from the same implementation metadata" as the code, while the graph says it is "generated from the contracts": which is the source when they differ is not recorded beyond "the contract defines the intended obligation; OpenAPI describes its exposed interface".
 3. The graph relates this capability to the Technical Team's API documentation & contract tooling; the Product Team context map carries only "MCP generators" into Contracts & MCP tool catalog.
 4. What "set limits" bound the AI-written explanatory text (graph mode reason), and how often the review afterwards happens.

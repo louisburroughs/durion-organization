@@ -39,7 +39,12 @@ operations:
         from: "tech:role/innovation-generalizer"
         personal_data: false
         required: always
-        note: "What counts as the origin for tooling built from a published method is open (contract open question 2)."
+        note: "For agent tooling, the team whose method or process it was built from (steward survey decision, AI & Agent Engineering 11)."
+      - fact: "Use beyond the origin team"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "For agent tooling built from a domain agent method or another team's process: in use beyond its origin team, in at least one product (AI & Agent Engineering 11). Open: which record shows it; the number of teams is parked as policy content."
       - fact: "A validation sandbox"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
@@ -54,7 +59,7 @@ operations:
         to: "tech:role/innovation-generalizer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6, 9]
     errors:
       - "tech.not-ready.nothing-to-validate"
       - "tech.not-ready.validation-sandbox-not-ready"
@@ -76,7 +81,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result is a true account of the trials, before it stands."
     open: true
-    open_note: "Contract open questions 1, 2 and 5: the route the tooling takes here, which contexts count as beyond the origin, and which data a run may use."
+    open_note: "Contract open questions 1, 2 and 5: the route the tooling takes here, which record shows use beyond the origin team (the number of teams is parked as policy content), and what Business Support's policy allows into a run. Pipeline tooling is not validated here (Delivery Practices & Tooling 4)."
 
   - id: "tech:operation/cross-context-validation/approve-validation-result"
     purpose: "Approve a validation result, so that an item shown to work beyond its origin passes to Packaging & dissemination as a validated innovation."
@@ -100,8 +105,11 @@ operations:
       - fact: "The approved validation result"
         to: "tech:subdomain/packaging-dissemination"
         personal_data: false
-    preconditions: [4, 5]
-    guarantees: [1, 2, 4, 5]
+      - fact: "Agent tooling returned on failure"
+        to: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+    preconditions: [4, 5, 6]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "tech.not-ready.validation-result-not-prepared"
       - "tech.undecided.validation-contexts-not-defined"
@@ -117,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the validation result stands and, where it shows the item working beyond its origin, that the item passes on as a validated innovation."
     open: true
-    open_note: "Contract open questions 2, 4 and 6: no criterion for the contexts, no route for an item that does not hold up, and no readiness judgement before packaging in this journey."
+    open_note: "Agent tooling not shown to work is returned to Automation & agent tooling and tooling that holds up goes on to Reuse readiness assessment (AI & Agent Engineering 11); no context-map row carries the return, and the code for a result on agent tooling not in use beyond its origin team is to be defined (survey knock-on notes). Still open: how many teams count, and what happens to other items that do not hold up (contract open questions 2 and 4). For agent tooling the result must state whether the tooling leaves meaning to human stewards in other teams' contexts (Experimentation & Innovation 15); the code for a result that does not state it is to be defined (survey knock-on notes)."
 
   - id: "tech:operation/cross-context-validation/decline-validation-result"
     purpose: "Decline a prepared validation result, so that it stands for nothing."
@@ -200,5 +208,5 @@ events: []
 open_questions:
   - "No event is defined: the validated innovation passes to Packaging & dissemination inside the same domain, and no cross-domain contract carries anything from this capability."
   - "No operation takes in the built tooling from Automation & agent tooling as a command: it is an input fact, and no row carries it here (contract open question 1)."
-  - "No operation handles an item that does not hold up beyond recording the approved result (contract open question 4)."
+  - "Agent tooling that does not hold up is returned through the approve operation's output; no operation handles other items that do not hold up beyond recording the approved result (contract open question 4)."
   - "No review of the personal-data flags by Data Management & Security has been done."

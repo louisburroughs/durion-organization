@@ -1,0 +1,80 @@
+---
+id: bss:catalog/capability/delegated-contract-signing
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [bss:capability/delegated-contract-signing]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, bss:catalog/capability/signature-routing, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)"]
+---
+
+# Delegated contract signing
+
+A person holding a Contract support role on Governance's list of signatories signs, for the corporation, a final contract that the check found within the delegated signature limit, and hands the signed result to the team that asked.
+
+A proposal of the open register (bss-013, confirmed by The Board on 9 December 2026), written as a candidate capability: it is not agreed. A subdomain says where the responsibility lives; it does not act.
+
+## Where it sits
+
+Contract support, in the Legal domain of the Business Support Team (`bss:subdomain/contract-support`). Governance's part is the list of who may sign, kept in `mgmt:capability/signing-authority-register`; Governance adds no capability for this step.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Delegated contract signatory (`bss:role/delegated-contract-signatory`), "signing external contracts that fall within delegated limits". Which role holds the "Contract support role on Governance's list" is a parked role question (open register, bss-014).
+- Contributing: Contract counsel (`bss:role/contract-counsel`), "Preparation of the final contract for signature".
+
+## How it is done
+
+Candidate: **human-only**, **in-house**. Signing binds the corporation, so a person signs and no AI agent calls any operation. The step is separate from [Signature routing](signature-routing.md) so that the deterministic check does not blur with a human act.
+
+## Starts when
+
+[Signature routing](signature-routing.md) has found a final contract within the delegated signature limit and recorded the result, and each result the contract's type requires is on record (`bss:journey/contract-request-to-signature`, stage 7).
+
+## Ends when
+
+The contract has been signed under the delegated authority by a person on Governance's list, and Sales & customer contracts (or the team that asked) has received the signed result.
+
+## Exceptions
+
+Settled by a recorded source:
+
+- **Within the limit only.** A contract above the limit is not signed here: nobody in Business Support signs above the limit; it goes to Governance, through the check (Legal 1; bss-017). The Product Team's row to Governance for such a contract stays.
+- **Only a person on Governance's list signs.** Nobody who is not on the list signs for the corporation (Legal 1; policy `contract-signature-by-delegated-authority-or-the-management-team`).
+- **A sale's terminations and assignments do not come here.** They go straight to Management Team signature (Legal 1).
+- **The check is not repeated.** This capability reads the result of Signature routing and never makes the check itself.
+
+Not settled; each is an open question:
+
+- Which role is the signer (bss-014, parked).
+- What a person does when the person on the list does not sign (no source says whether the contract returns to the team or is re-routed).
+- Whether the signed contract is kept here or only in the register of signed contracts (the Product Team keeps the register of signed customer contracts).
+
+## Rules it depends on
+
+- [Contract support prepares; signature is under delegated authority or by the Management Team](../policies/contract-signature-by-delegated-authority-or-the-management-team.md) (Business Support Team, draft).
+- [Contracts above a delegated signature limit are signed in Governance](../../../management/knowledge-catalog/policies/contracts-above-delegated-limits-signed-in-governance.md) (Management Team, draft).
+
+## Used by
+
+- `bss:journey/contract-request-to-signature`, stage 7 (proposed: the within-limit signing; the graph change is listed in `apply/bss-legal.md`)
+
+## Specification
+
+[`../specifications/delegated-contract-signing.feature`](../specifications/delegated-contract-signing.feature)
+
+## Contract
+
+[`../contracts/delegated-contract-signing.md`](../contracts/delegated-contract-signing.md) (draft).
+
+## Evidence
+
+The RAG holds no source on what makes a signature bind the corporation (Delaware, US, and the corporate documents), on electronic signature, or on the same points in Canada. This entry states no law.
+
+## Open questions
+
+1. Which role signs (bss-014, parked until roles are agreed).
+2. What happens if the person on the list does not sign.
+3. Where the signed contract is kept besides the register held by the team that asked.
+4. The delegated signature limit has no value (see Signature routing, open question 3), so the step cannot be carried out today.

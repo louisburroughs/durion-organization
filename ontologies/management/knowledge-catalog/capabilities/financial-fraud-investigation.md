@@ -9,9 +9,12 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Accounting & financial reporting; no row carries fraud findings out of Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/supplier-or-third-party-claim; mgmt:journey/suspected-financial-fraud; mgmt:journey/insurance-claim; mgmt:journey/fraud-prevention-strategy-cycle)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, its edges, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - mgmt:catalog/capability/financial-fraud-controls
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
 ---
 
 # Financial fraud investigation
@@ -100,13 +103,13 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. Who investigates when the suspicion concerns the Financial controller or someone who works on the investigation. The decision that nobody investigates a complaint about themselves covers complaints about Management Team members only.
+1. **Settled (Finance & Investor Relations 9, amended in review, 7 December 2026):** a finding or suspicion that implicates someone in Accounting & financial reporting passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator; other findings reach Compliance without names. No context-map row carries either yet, and how the outside investigator is engaged is not recorded.
 2. How an investigation that involves an employee joins HR's investigation (`mgmt:capability/complaint-investigation`) and what facts about the employee cross (gap in `mgmt:journey/suspected-financial-fraud`, stage 4).
-3. How the findings reach Compliance, Employment & separation, Disputes & claims and Enterprise risk: the graph names all four as destinations, and no context-map row carries any of them.
+3. How the findings reach Compliance, Employment & separation, Disputes & claims and Enterprise risk: the graph names all four as destinations. Settled for two: findings reach Compliance without names, with a named hand-over when someone in Accounting & financial reporting is implicated (Finance & Investor Relations 9), and a row runs straight from Accounting & financial reporting to Disputes & claims (Risk & Compliance 15). Neither row is drawn in the context map yet; Employment & separation and Enterprise risk have none.
 4. How records are preserved: Accounting & financial reporting may not request a legal hold itself; the journey gap says it "would go through Compliance or Disputes & claims", which is not recorded as a route.
 5. When a finding that a supplier or another party owes the corporation becomes a claim for Disputes & claims; the same point is open for a vendor issue (`mgmt.undecided.vendor-issue-to-claim-handover`).
 6. Whether and by whom suspected fraud is reported to law enforcement or another authority. No source in the repository; Compliance is the single point of contact for government inquiries, which is not the same thing.
-7. Whether an outside investigator is used, and when (for example where the suspicion concerns a C-level executive, whose complaints the board has investigated externally).
+7. **Settled for one case (open register item mgmt-065, confirmed 9 December 2026):** where the suspected person is the Financial controller, the capability `mgmt:capability/controller-fraud-outside-investigation` (Compliance; human-only, third-party provider, outside investigator engaged through Corporate purchasing and instructed by Compliance, accountable role the Compliance officer) replaces this capability at stage 4 of `mgmt:journey/suspected-financial-fraud`, and the Financial controller is removed from the roles of stages 4 to 6 of that branch, where the Compliance officer takes them. Still open: whether an outside investigator is used in other cases (for example a C-level executive).
 8. What the AI may analyse and which records it may read; the mode's reason says only that AI analyses the transactions.
 9. Who, besides the Financial controller, may read the findings.
 10. Whether payroll is covered. Payroll sits in Human Resources and is not among the areas the journeys name; the financial fraud controls entry leaves the same point open.

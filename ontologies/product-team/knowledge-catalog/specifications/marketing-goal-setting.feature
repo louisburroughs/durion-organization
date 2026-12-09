@@ -8,7 +8,8 @@
 #          pt:catalog/invariant/consensus-not-voting,
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only
 # Not covered, because undecided: the period goals are set for; which measures, segments and channels; whether
-# measures must use common metric definitions; changing agreed goals; goals against the marketing fund; whether
+# measures must use common metric definitions; goals against the marketing fund (changing agreed goals is settled by
+# Management 7: reopened only by consensus, resting on the Team decision record's specification); whether
 # baselines are a condition. See Open questions in capabilities/marketing-goal-setting.md.
 Feature: Marketing goal setting
 

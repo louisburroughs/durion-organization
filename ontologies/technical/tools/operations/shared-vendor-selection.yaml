@@ -81,10 +81,10 @@ operations:
         personal_data: false
         required: always
       - fact: "That a vendor must be replaced"
-        from: "open"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "When a vendor is reselected. Open: who decides it (contract open question 4)."
+        note: "When a vendor is reselected: a changed recommendation approved in Build-or-buy evaluation on the watch's finding (steward survey, Architecture & Standards 13)."
     outputs:
       - fact: "The shared vendor selection"
         to: "tech:subdomain/component-sourcing-build-or-buy"
@@ -99,7 +99,7 @@ operations:
       - "tech.declined.not-a-shared-component-vendor"
       - "tech.undecided.shared-vendor-not-defined"
       - "tech.undecided.vendor-selection-agreement-not-defined"
-      - "tech.undecided.vendor-replacement-decision-not-defined"
+      - "tech.not-ready.recommendation-change-not-approved"
     permission: "tech:permission/shared-vendor-selection/record-vendor-selection"
     callers:
       roles:
@@ -107,7 +107,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether anyone besides the Sourcing analyst must agree a selection, and who decides that a vendor must be replaced, are open (contract open questions 2 and 4). The personal-data flags are false on the footing that a vendor is an organization; a sole trader or a named contact person would make them true."
+    open_note: "Whether anyone besides the Sourcing analyst must agree a selection is open (contract open question 2); what starts a reselection is decided (Architecture & Standards 13). The personal-data flags are false on the footing that a vendor is an organization; a sole trader or a named contact person would make them true."
 
   - id: "tech:operation/shared-vendor-selection/hand-over-vendor-selection"
     purpose: "Hand a decided selection, or reselection, over to Procurement for contracting."
@@ -128,12 +128,14 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 8, 9, 10]
     errors:
       - "tech.not-ready.vendor-selection-not-decided"
       - "tech.not-found.no-shared-vendor-selected"
       - "tech.declined.selection-holds-no-contract-and-runs-no-change"
       - "tech.withdrawn.vendor-selection-withdrawn"
+      - "tech.not-ready.vendor-selection-returned-checks-failed"
+      - "tech.not-ready.vendor-selection-returned-terms-not-agreed"
     permission: "tech:permission/shared-vendor-selection/hand-over-vendor-selection"
     callers:
       roles:
@@ -141,7 +143,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a selection holds beyond the vendor chosen, and so what is handed over, is open (contract open question 8)."
+    open_note: "What a selection holds beyond the vendor chosen, and so what is handed over, is open (contract open question 8). Decided (OUTCOME.md, conflict 22): what is handed over is the Technical Team's recommendation; Procurement confirms the vendor checks (not the Technical Team's choice) and contracts with the vendor (open point P4), and a vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check returns to the Technical Team with the failed check and why (contract guarantees 8 and 9; L4, 9 December 2026). A returned recommendation stands as 'returned: checks failed' and is not handed over again until Build-or-buy evaluation confirms the same vendor or approves a changed recommendation; the outcome goes back on the same row."
 
   - id: "tech:operation/shared-vendor-selection/read-vendor-selection"
     purpose: "Read which vendor has been selected for a component every product depends on."
@@ -166,11 +168,13 @@ operations:
         to: "tech:role/component-maintainer"
         personal_data: false
     preconditions: [3]
-    guarantees: [1]
+    guarantees: [1, 9]
     errors:
       - "tech.not-found.no-shared-vendor-selected"
       - "tech.not-ready.vendor-selection-not-decided"
       - "tech.withdrawn.vendor-selection-withdrawn"
+      - "tech.not-ready.vendor-selection-returned-checks-failed"
+      - "tech.not-ready.vendor-selection-returned-terms-not-agreed"
       - "tech.undecided.selection-notice-to-product-teams"
     permission: "tech:permission/shared-vendor-selection/read-vendor-selection"
     callers:
@@ -209,7 +213,6 @@ operations:
     guarantees: [3]
     errors:
       - "tech.not-found.no-shared-vendor-selected"
-      - "tech.undecided.selected-vendor-fails-later-check"
       - "tech.declined.selection-holds-no-contract-and-runs-no-change"
     permission: "tech:permission/shared-vendor-selection/withdraw-vendor-selection"
     callers:
@@ -218,7 +221,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What follows when a selected vendor fails a later check or cannot be contracted, and how Procurement is told, are open (contract open question 3)."
+    open_note: "Decided (L4, 9 December 2026): a vendor that fails a check is returned, not withdrawn, and Procurement is told on the existing selection row. Decided (mgmt-055, mgmt-060, 9 December 2026): a vendor that passes the checks but will not sign on acceptable terms is returned the same way as 'returned: terms not agreed'; no new Technical operation and no new event carry it, and it is received by the existing re-recommendation path (contract guarantee 10)."
 
 events:
   - id: "tech:event/shared-vendor-selection/shared-vendor-selected"

@@ -1,4 +1,7 @@
 # Tool design for one capability. Specification-first: nothing here is implemented or deployed.
+# Updated for the Technical steward survey decisions of 7 December 2026, Talent Development 5, 8 and 9:
+# the mentor is matched first; the person and the matched mentor agree each plan and revision; the plan
+# is an input to the first TMLU; plans stay in the Technical Team's own record.
 id: "tech:tools/operations/development-planning"
 status: draft
 steward: TBD
@@ -15,12 +18,11 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/development-planning/propose-development-plan"
-    purpose: "Draft a development plan for a person from the person's assessment and the approved technical skills framework, for agreement."
+    purpose: "Draft a development plan, or a revision, for a person from the person's assessment and the approved technical skills framework, for the person's and the matched Mentor's agreement."
     kind: command
     when_to_use: >-
-      Use it when a person's assessment has been recorded and a plan is to be drafted with the
-      person. Nothing stands as the plan until the person and the Mentor have agreed the draft
-      and it is approved.
+      Use it when a person's assessment has been recorded and a mentor is matched, to draft the plan
+      or a revision with the person. Nothing stands until the person and the matched Mentor agree.
     when_not_to_use: >-
       Do not use it to assess the person, to match a mentor, or to allocate responsibilities or
       negotiate a TMLU; those are other capabilities. It sets no role and no pay.
@@ -33,6 +35,11 @@ operations:
         from: "tech:subdomain/onboarding-capability-assessment"
         personal_data: false
         required: always
+      - fact: "The pairing"
+        from: "tech:subdomain/mentoring-skill-growth"
+        personal_data: true
+        required: always
+        note: "The mentor is matched first (Talent Development 8)."
       - fact: "The fit of the plan with available experiments and mentoring"
         from: "tech:role/mentor"
         personal_data: false
@@ -40,38 +47,39 @@ operations:
         note: "When the draft is reviewed."
     outputs:
       - fact: "A drafted plan, awaiting agreement"
-        to: "tech:role/capability-assessor"
+        to: "tech:role/mentor"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 4, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 4, 5, 6]
     errors:
       - "tech.not-ready.assessment-not-recorded"
+      - "tech.not-ready.member-has-no-mentor"
       - "tech.not-found.technical-skills-framework-not-approved-yet"
       - "tech.withdrawn.person-left-during-development"
     permission: "tech:permission/development-planning/propose-development-plan"
     callers:
       roles:
-        - "tech:role/capability-assessor"
         - "tech:role/mentor"
+        - "tech:role/capability-assessor"
       ai_agent: unattended
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "tech:role/capability-assessor"
+      approver_role: "tech:role/mentor"
       moment: before_effect
-      what_is_approved: "The drafted plan, agreed by the person and the Mentor, before it stands as the person's development plan."
+      what_is_approved: "The drafted plan or revision, agreed by the person and the matched Mentor, before it stands as the person's development plan."
     open: true
-    open_note: "What a plan holds is not recorded (contract open question 4), and whether the Capability assessor is the approving role is open (contract open question 2)."
+    open_note: "What a plan holds is not recorded (contract open question 4)."
 
   - id: "tech:operation/development-planning/approve-development-plan"
-    purpose: "Approve a drafted plan that the person and the Mentor have agreed, so that it stands and passes to mentoring."
+    purpose: "Record the person's and the matched Mentor's agreement to a drafted plan or revision, so that it stands and passes on."
     kind: command
     when_to_use: >-
-      Use it when the person the plan is for and a person holding the Mentor role have agreed the
-      draft. Declining leaves the draft without effect.
+      Use it when the person the plan is for and the matched Mentor have agreed the draft or
+      revision. Declining leaves the draft without effect.
     when_not_to_use: >-
       Never called by an AI agent. Do not use it before both have agreed. It approves no
-      assessment, no pairing with a mentor, no TMLU, no role and no pay.
+      assessment, no pairing with a mentor, no TMLU commitment, no role and no pay.
     inputs:
       - fact: "A drafted plan, awaiting agreement"
         from: "tech:subdomain/onboarding-capability-assessment"
@@ -81,7 +89,7 @@ operations:
         from: "tech:role/mentor"
         personal_data: true
         required: always
-        note: "Open: which person holding the Mentor role, when no mentor is matched yet."
+        note: "The matched Mentor (Talent Development 8)."
       - fact: "The person's agreement to the plan"
         from: "open"
         personal_data: true
@@ -94,34 +102,36 @@ operations:
       - fact: "The development plan"
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
-    preconditions: [1, 2, 3]
-    guarantees: [2, 3, 5]
+      - fact: "The development plan"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [2, 3, 5, 6, 7]
     errors:
       - "tech.not-ready.development-plan-not-drafted"
       - "tech.not-ready.development-plan-not-agreed"
       - "tech.declined.development-plan-not-accepted"
-      - "tech.undecided.development-plan-agreement-not-defined"
       - "tech.withdrawn.person-left-during-development"
     permission: "tech:permission/development-planning/approve-development-plan"
     callers:
       roles:
-        - "tech:role/capability-assessor"
+        - "tech:role/mentor"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "tech:role/capability-assessor"
+      approver_role: "tech:role/mentor"
       moment: before_effect
-      what_is_approved: "The drafted plan, agreed by the person and the Mentor, before it stands as the person's development plan."
+      what_is_approved: "The drafted plan or revision, agreed by the person and the matched Mentor, before it stands as the person's development plan."
     open: true
-    open_note: "Contract open questions 1 and 2: who agrees the first plan when no mentor is matched yet, and whether the Capability assessor also approves. How the two agreements are given and recorded is not designed."
+    open_note: "How the person's agreement is given and recorded is not designed (no role in a graph); no context-map row yet carries the plan to Responsibilities & TMLUs (contract open question 3)."
 
   - id: "tech:operation/development-planning/read-development-plan"
     purpose: "Read a person's agreed development plan."
     kind: query
     when_to_use: >-
-      Use it when a mentor is matched to the plan, when mentoring works from it, or when progress
-      is checked against it.
+      Use it when mentoring works from the plan, when progress is checked against it, or when the
+      first TMLU is negotiated with the plan's goals in view.
     when_not_to_use: >-
       Do not use it to read a draft as the plan; an unagreed draft is not returned as the plan.
       It gives nothing about employment, role, pay or a TMLU.
@@ -134,8 +144,11 @@ operations:
       - fact: "The development plan"
         to: "tech:subdomain/mentoring-skill-growth"
         personal_data: true
+      - fact: "The development plan"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 6]
     errors:
       - "tech.not-ready.development-plan-not-agreed"
       - "tech.not-ready.development-plan-not-drafted"
@@ -148,13 +161,12 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who else may read a plan, and for how long it is kept, is not recorded (contract open question 5)."
+    open_note: "Who else may read a plan, and for how long it is kept, is not recorded; it stays in the Technical Team's own record (Talent Development 5; contract open question 5)."
 
 events: []
 
 open_questions:
-  - "No event is defined: the context-map row 'development plans' runs between two subdomains of Talent Development, which may share a model, so no cross-domain contract exists or is needed."
-  - "No operation revises or closes a plan: only the first plan after an initial assessment is specified (contract open question 4)."
-  - "Nothing passes to Responsibilities & TMLUs: how the plan and the first TMLU relate is not decided and no context-map row links the domains (contract open question 3)."
+  - "No event is defined: the plan moves between subdomains of Talent Development, which may share a model; its passage to Responsibilities & TMLUs (Talent Development 9) has no context-map row or cross-domain contract yet (contract open question 3)."
+  - "No operation closes a plan; a revision uses the same two operations (contract open question 4)."
   - "No role exists in a graph for the person the plan is for, so the person's agreement is an input fact with no caller."
   - "No review of the personal-data flags by Data Management & Security has been done."

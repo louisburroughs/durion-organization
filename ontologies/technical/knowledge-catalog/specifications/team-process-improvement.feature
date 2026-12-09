@@ -7,7 +7,8 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, owner, contributing role
 #          and relation to Consensus decisions & escalation), ontologies/technical/domain-models/journey-map.md
 #          (team-process-improvement stages 1 to 4), ontologies/management/domain-models/journey-map.md
-#          (service-performance-review stages 3 and 4)
+#          (service-performance-review stages 3 and 4),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
 # rules: none in the Technical Team's catalog; mgmt:catalog/capability/common-consensus-decision-making;
 #        pt:catalog/invariant/consensus-not-voting
 # Not specified because undecided: whether an improvement action agreed with the Management Team in a service
@@ -48,3 +49,10 @@ Feature: Team process improvement
     When an improvement is asked of Team process improvement that would change another team's processes, a service agreement or a published service level
     Then nothing of these is changed here
     And the request is pointed to the team that owns the process, to Shared services management for the agreement, or to where the service level is defined
+
+  Scenario: A lesson from another team's walk comes here first
+    Given the Technical Team has brought back a lesson from another team's kaizen or gemba walk
+    When the lesson is taken up
+    Then it is considered first in Team process improvement
+    And any change it leads to is put to the team's consensus
+    And nothing changes in how the team works until the team has agreed it

@@ -169,7 +169,7 @@ operations:
     open_note: "The handling when the person does not accept is open (contract error behaviour)."
 
 open_questions:
-  - "No operation raises mgmt.undecided.eligibility-unverified-after-agreement: what happens to a signed agreement when eligibility is then not verified is a recorded gap (contract open question 1), so no operation to undo or suspend an agreement is designed."
+  - "Settled (open register mgmt-094, mgmt-095): eligibility is verified before the hire approval and the agreement, so no signed agreement exists when eligibility is not verified; no operation to undo or suspend an agreement is designed, and mgmt.undecided.eligibility-unverified-after-agreement is retired once nothing cites it."
   - "Guarantees 4 and 5 are upheld by the absence of an operation: nothing here ends an agreement when a team removes a member, and nothing here touches a TMLU. Ending employment sits in termination, outside this file."
   - "The approved hire and the fact that an agreement is in force pass inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced, and no event is defined."
   - "No contract is written for the link to the selected person, so no event is defined for the agreement going out or the signature coming in."

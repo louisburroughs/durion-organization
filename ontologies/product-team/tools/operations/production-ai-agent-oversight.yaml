@@ -75,8 +75,9 @@ operations:
       Use it when the Site reliability engineer has read the draft and
       accepts it.
     when_not_to_use: >-
-      Never called by an AI agent. For a return to service after a halt the
-      approver is not decided.
+      Never called by an AI agent. A halted agent is not restored to full
+      service before its rule is corrected and the corrected tools are
+      released; it may run restricted meanwhile (Product Development 5).
     inputs:
       - fact: "The draft awaiting approval"
         from: "pt:subdomain/sre"
@@ -88,14 +89,26 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "The corrected rule and the released tools"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: conditional
+        note: "Before a halted agent returns to full service; the correction comes from Catalog stewardship & change control, the release from Release deployment."
+      - fact: "The Security incident responder's agreement"
+        from: "bss:role/security-incident-responder"
+        personal_data: false
+        required: conditional
+        note: "Before an agent halted in a security incident is restored (Data Management & Security 3)."
     outputs:
       - fact: "The agent's state"
         to: "pt:subdomain/sre"
         personal_data: false
-    preconditions: [1, 4]
-    guarantees: [2, 3, 6]
+    preconditions: [1, 4, 5, 6]
+    guarantees: [2, 3, 6, 8, 9]
     errors:
       - "pt.not-found.agent-control-change-not-found"
+      - "pt.not-ready.agent-control-change-not-approved"
+      - "pt.not-ready.agent-correction-not-released"
       - "pt.undecided.agent-return-to-service-approver"
     permission: "pt:permission/production-ai-agent-oversight/approve-agent-control-change"
     callers:
@@ -109,7 +122,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted restriction, restoration, disposal or report."
     open: true
-    open_note: "Contract open question 1: who agrees the agent's return to service after a halt."
+    open_note: "Contract open question 1: which role besides the Site reliability engineer agrees the agent's return to service after a halt outside a security incident. What must be in place first is settled (Product Development 5); after a halt in a security incident the Security incident responder agrees (Data Management & Security 3)."
 
   - id: "pt:operation/production-ai-agent-oversight/decline-agent-control-change"
     purpose: "Decline a drafted restriction, restoration, disposal or report, so that it does not stand."
@@ -238,6 +251,48 @@ operations:
       what_is_approved: "The report of the agent's risk, before it goes to Enterprise risk."
     open: true
     open_note: "Contract open question 6: content, frequency and sending role of the report."
+
+  - id: "pt:operation/production-ai-agent-oversight/issue-periodic-agent-risk-input"
+    purpose: "Send the team's periodic input on its own AI agent's risk, through Project management, to the team's risk report."
+    kind: command
+    when_to_use: >-
+      Use it when the team's periodic risk report is being prepared. The input
+      goes only once the Site reliability engineer approves it. What the
+      periodic report holds is Enterprise risk's policy content and is not
+      fixed here (open register, pt-029).
+    when_not_to_use: >-
+      Not for an event (an AI-agent incident, customer data loss, an
+      emergency): that keeps its own route, issue-agent-risk-report. It sends
+      nothing to Enterprise risk itself; the team's consensus approves the whole
+      report.
+    inputs:
+      - fact: "The action trail"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: open
+        note: "What the input draws on is not recorded."
+    outputs:
+      - fact: "The periodic agent-risk input"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [11]
+    errors:
+      - "pt.not-ready.agent-control-change-not-approved"
+      - "pt.undecided.agent-risk-report-content"
+    permission: "pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The periodic agent-risk input, before it goes to Project management."
+    open: true
+    open_note: "Contract open question 6: content and frequency. No context-map row from SRE to Project management yet (carried through Project management)."
 
   - id: "pt:operation/production-ai-agent-oversight/read-agent-action-trail"
     purpose: "Read the agent's action trail and its current state."

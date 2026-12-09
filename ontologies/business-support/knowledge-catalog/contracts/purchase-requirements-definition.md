@@ -17,6 +17,8 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
 ---
 
 # Purchase requirements definition: capability contract
@@ -38,6 +40,7 @@ Promises a team that asks for it draft requirements drawn from the need it state
 | --- | --- | --- | --- |
 | Draft purchase requirements | What the purchase must provide, drawn from the need the team stated; a draft the team reviews | Purchasing & outside services (Product Team) | no (subject to Open question 7) |
 | Draft request to vendors | A request the team can send to the vendors it chooses; a draft, sent by nobody but the team | Purchasing & outside services (Product Team) | no (subject to Open question 7) |
+| Pointer to the Technical Team | Where the need is a technical component: that the team reaches the Technical Team's build-or-buy evaluation and vendor and licence assessment by a service request (decisions-steward-survey.md, Procurement Advisory 4) | Purchasing & outside services (Product Team) | no |
 | The vendor contract facts | What the requirements establish about the purchase, for the drafting of a vendor contract (Contract drafting contract, Inputs) | Contract support (Business Support), over the row "vendor contracts"; what passes, when, and on whose say is Open (Open question 2) | Open |
 | Record of the help | Open (entry, open question 11) | Open | Open |
 
@@ -54,6 +57,7 @@ Promises a team that asks for it draft requirements drawn from the need it state
 3. It sends no request to a vendor, chooses no vendor, places no order, pays nothing and charges the team nothing for the help. Same scenario; domain map, scope decisions "Procurement" and "Funding".
 4. Where the team changes or sets aside the drafts, the requirements and the request are what the team decides they are. Scenario: "The team changes the drafts and its own version stands".
 5. Published vendor security requirements are stated in the draft request as published; the help never sets, changes or waives one. Scenario: "A draft request carries the published vendor security requirements unchanged".
+6. Where the need is a technical component, the team is pointed to a service request for the Technical Team's build-or-buy evaluation and vendor and licence assessment; no build-or-buy decision is taken here. Scenario: "A technical component is pointed to the Technical Team by service request". Procurement Advisory 4.
 
 ## Error behaviour
 
@@ -66,10 +70,11 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The request must carry vendor security requirements and none is published (precondition 3) | `bss.undecided.request-without-vendor-security-requirements` | No security requirement is written in place of a published one (guarantee 5) | Open: Open question 4 |
 | What the requirements establish is to pass to Contract support for a vendor contract | `bss.undecided.vendor-contract-facts-handover` | Nothing is passed on by an unrecorded rule | The team gives the facts with its own contract request; the open question stays raised (Open question 2) |
 | The help is asked for at the drafting of a contract, when a vendor and a purchase already exist | `bss.undecided.requirements-definition-at-contract-drafting` | No requirements are redefined by an unrecorded rule | Open: Open question 1 |
-| The need is a technical component | `bss.undecided.build-or-buy-routing-of-buying-request` | No build-or-buy decision is taken or assumed here | Open: Open question 5; the decision is the Technical Team's |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 3 |
 | The review afterwards finds a draft already handed over to be wrong | `bss.undecided.purchase-requirements-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 8 |
 | Drafts are looked for and none has been prepared | `bss.not-found.no-purchase-requirements-drafted` | Nothing is returned as a draft | Asks for the help |
+
+A need that is a technical component is no longer an error: the team is pointed to a service request to the Technical Team (guarantee 6; Procurement Advisory 4), so `bss.undecided.build-or-buy-routing-of-buying-request` is not used here.
 
 ## Rules enforced
 
@@ -107,7 +112,7 @@ For the steward (the answer would change a stage or a specification outcome):
 Parked:
 
 4. A request drafted when no vendor security requirements are published, which purchases must carry them, and the missing context-map row for them (entry, open question 4).
-5. How a need that is a technical component reaches the Technical Team's build-or-buy decision (entry, open question 5).
+5. Settled: a need that is a technical component goes to the Technical Team by service request (guarantee 6; Procurement Advisory 4).
 6. The team's request and need travel against a one-way row (entry, open question 8).
 7. Whether a need or a request can name an individual; if so, inputs and outputs are personal data (entry, open question 9).
 8. The review afterwards and what follows when it finds a draft wrong (entry, open question 6).

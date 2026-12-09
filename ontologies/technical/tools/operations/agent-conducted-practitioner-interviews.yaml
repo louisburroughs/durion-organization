@@ -120,7 +120,8 @@ operations:
       carries the safeguards that have been set. Teams may then choose it for a research round.
     when_not_to_use: >-
       Never on an AI agent's own initiative or for a draft no person has reviewed. It requires nothing of
-      any team, approves no research, and does not say the version was piloted.
+      any team, approves no research, and runs no pilot. A new version is offered only after its pilot was
+      judged and the judgement recorded in Practitioner research methods (Knowledge Engineering 8).
     inputs:
       - fact: "A drafted agent-conducted method version"
         from: "tech:subdomain/domain-agent-methods"
@@ -137,13 +138,13 @@ operations:
       - fact: "The agent-conducted interview method"
         to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
-    preconditions: [2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    preconditions: [2, 3, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "tech.not-found.agent-interview-method-not-found"
       - "tech.not-found.research-safeguards-not-found"
       - "tech.not-ready.agent-interview-method-not-completed"
-      - "tech.undecided.agent-interview-method-pilot-before-offer-not-decided"
+      - "tech.not-ready.agent-interview-method-not-piloted"
       - "tech.declined.outside-agent-conducted-practitioner-interviews"
     permission: "tech:permission/agent-conducted-practitioner-interviews/publish-agent-interview-method"
     callers:
@@ -152,7 +153,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a version must be piloted before teams may choose it is open (contract open question 2)."
+    open_note: "A new version is piloted before it is offered (Knowledge Engineering 8). Still open: what counts as a new version, and no operation records the pilot judgement (it is recorded in Practitioner research methods) (contract open question 2)."
 
   - id: "tech:operation/agent-conducted-practitioner-interviews/read-agent-interview-method"
     purpose: "Read the published agent-conducted interview method, with the safeguards it carries, to choose a research method."
@@ -200,7 +201,7 @@ events:
 
 open_questions:
   - "No operation lets an agent conduct a session with no person present: not decided (contract open question 1)."
-  - "No operation records a pilot result; whether a pilot must precede publication is not decided (contract open question 2)."
+  - "No operation records a pilot result: the judgement is recorded in Practitioner research methods, and a pilot precedes the offer of a new version (Knowledge Engineering 8; contract open question 2)."
   - "No operation runs a session, records consent or holds research records: the Product Team does, and how consent is recorded is not decided (contract open question 3)."
   - "No operation takes in a Product Team's request for an agent-conducted method: no context-map row carries it (contract open question 6)."
   - "The 'domain agent methods' cross-domain contract does not yet name this method among what it exposes."

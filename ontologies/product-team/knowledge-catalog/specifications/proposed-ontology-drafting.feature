@@ -6,11 +6,12 @@
 #          What the team decides, and what is reserved); ontologies/product-team/domain-models/context-map.md
 #          (New product & ontology proposals to Domain modeling & context mapping, "proposed ontology"; Product roadmap
 #          & improvement to Domain modeling & context mapping, "scope changes"); ontologies/product-team/knowledge-graph/graph.yaml
-#          (mode and mode reason; roles); ontologies/management/domain-models/journey-map.md; guidelines/product-ontology/README.md
+#          (mode and mode reason; roles); ontologies/management/domain-models/journey-map.md; guidelines/product-ontology/README.md;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1, 2 and 7)
 # Roles are candidates from the Product Team graph. The mode (AI-led, human-approved) is a candidate.
 # Not specified because undecided: what a proposed ontology must contain; an idea whose place inside or outside the
-#          existing product's scope is unclear; whether the proposed ontology needs the team's consensus; what becomes
-#          of it when the proposal is declined; drafting when the Technical Team or the Management Team proposes.
+#          existing product's scope is unclear; what becomes of it when the proposal is declined; drafting when the
+#          Technical Team or the Management Team proposes.
 # See Open questions in capabilities/proposed-ontology-drafting.md.
 Feature: Proposed ontology drafting
   Outlining the proposed ontology that a new product would start from.
@@ -24,6 +25,15 @@ Feature: Proposed ontology drafting
     Then the outline is the proposed ontology
     And the proposed ontology can support the new venture proposal
     And the proposed ontology is available to Domain modeling & context mapping
+
+  # Basis: decisions from the steward survey, Product Evolution 1 and 2
+  Scenario: The outline is drafted in Strategic domain modeling and kept as a draft with the proposing team
+    Given an idea for a new product outside the existing product's scope has been taken up in New product & ontology proposals
+    When the outline of its ontology is drafted
+    Then Strategic domain modeling drafts it, not Scope change modeling
+    And the Domain modeler drafts it without waiting for the team's consensus
+    And it is kept as status draft in the proposing team's product ontology repository
+    And it moves to the new product's own repository only once the Management Team authorizes the venture
 
   # Basis: graph mode reason ("a role holder reviews it before it supports a proposal")
   Scenario: An outline that is not approved supports no proposal

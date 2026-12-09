@@ -11,7 +11,7 @@ context_map_link:
   carries: "Notice when an AI model provider changes a model or ends support"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/automation-agent-tooling, pt:subdomain/product-engineering]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, tech:catalog/policy/model-providers-watched-in-automation-agent-tooling, tech:catalog/capability/model-provider-watch, tech:catalog/specification/model-provider-watch, tech:catalog/contract/model-provider-watch]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, tech:catalog/policy/model-providers-watched-in-automation-agent-tooling, tech:catalog/capability/model-provider-watch, tech:catalog/specification/model-provider-watch, tech:catalog/contract/model-provider-watch, "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)"]
 ---
 
 # Automation & agent tooling to Product engineering, model change notice: cross-domain contract
@@ -29,7 +29,7 @@ The two maps word what crosses the same way. The Technical map names no receivin
 
 Automation & agent tooling (Technical Team, AI & Agent Engineering) owns the meaning of the notice. Product engineering (Product Team) is its customer and owns what follows in the product. (A subdomain says where the responsibility lives; the accountable role is a separate question.)
 
-Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `pt:journey/ai-model-change` (stage 1) and `pt:journey/external-change-into-roadmap` (stage 1); in `pt:journey/team-vendor-exit` (stage 1) the receiving roles sit in other subdomains (open question 1).
+Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `pt:journey/ai-model-change` (stage 1) and `pt:journey/external-change-into-roadmap` (stage 1); in `pt:journey/team-vendor-exit` (stage 1) the receiving roles sit in other subdomains, and Product engineering passes the notice to Purchasing & outside services and SRE inside the team (Product Team decisions-steward-survey, Finance other 18).
 
 ## Exposed
 
@@ -42,7 +42,7 @@ Source capability: `tech:capability/model-provider-watch`. Receiving journeys: `
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Which models the team's product depends on | Open: nothing is recorded as flowing back on this row, which is one-way; the watch knows a team only from the register of adopted integrations (open question 2) | no | Open |
+| Which models the team's product depends on | The AI models the Product Team records with the components it ships, read by the watch from the product's shipped-component record; not kept in the one register (Technical decisions-steward-survey, Architecture & Standards 9; Finance other 18). Open: whether this row or another carries it (open question 2) | no | To tell the team |
 
 ## Permitted interactions
 
@@ -61,15 +61,14 @@ Kind of interface: a **service** to the Product Team, as an agreed message. It i
 | Model change notice | Technical Team | Proposed term; not yet in a glossary |
 | AI model provider | Technical Team | The external party of the Technical context map; not yet in a glossary |
 | End of support (of a model) | Technical Team | Proposed term; no definition is recorded beyond the domain map's wording |
-| Team known to depend on a model | Technical Team | Proposed term; what makes a dependency known is open (open question 2) |
+| Team known to depend on a model | Technical Team | Proposed term; a dependency is known from the product's shipped-component record |
 
 ## Error behaviour
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | A notice is asked about and no provider announcement has been detected for the model | `tech.not-found.no-provider-announcement` | Checks which model and provider are meant |
-| A team expected a notice and was not known to depend on the model | `tech.undecided.model-dependency-record` | Either side stops and raises the open question; the team follows its own provider's announcements meanwhile |
-| The notice is wanted in another subdomain of the team than Product engineering | `tech.undecided.model-notice-handover-not-agreed` | The team passes it on itself; the open question stays raised |
+| A team expected a notice and its shipped-component record does not name the model | `tech.not-found.no-team-known-to-depend-on-model` | The team records the model with the components it ships; it follows its own provider's announcements meanwhile |
 | The team asks through this link for a change to its product, a choice of replacement or a risk report | `tech.declined.outside-model-provider-watch` | Does it itself, in its own product; reports its own risk |
 | It is needed how soon a notice comes or whether guidance comes with it | `tech.undecided.model-notice-timing-and-guidance` | Stops and raises the open question |
 
@@ -82,7 +81,7 @@ Kind of interface: a **service** to the Product Team, as an agreed message. It i
 
 ## Open questions
 
-1. Whether the notice also reaches Purchasing & outside services and SRE (the roles of `pt:journey/team-vendor-exit`, stage 1), by this row, by a new row or inside the team.
-2. How the watch comes to know which models a team's product depends on, and whether the team tells it; the row is one-way.
+1. Decided: the notice reaches Purchasing & outside services and SRE inside the team, from Product engineering (Finance other 18). Which Product engineering capability passes it on is the Product Team's.
+2. Decided: the watch reads the product's shipped-component record (Architecture & Standards 9; Finance other 18). Open: whether this row, which is one-way, or another row carries the record.
 3. How soon a team is told, and whether migration guidance is part of what crosses.
 4. Needs agreement from `pt-product-development`: the Product Team side is stated only as its context map and its journeys state it.

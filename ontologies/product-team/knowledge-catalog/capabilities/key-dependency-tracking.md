@@ -13,6 +13,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - mgmt:catalog/contract/product-team-rebuilding
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
 ---
 
 # Key dependency tracking
@@ -29,6 +31,8 @@ The graph relates the capability to four other subdomains: Responsibilities & TM
 
 No context-map row carries anything between Product succession & continuity and those four subdomains, or to Product portfolio management for a rebuild. See Open questions, 1.
 
+Settled (open register, pt-030): the residual key-person dependency, as an aggregate with no personal data and no member named, is an input to the team's risk report. The capability `precedes` `pt:capability/team-risk-reporting`, and a row from Product succession & continuity to Project management carries it (drawn by the cartographer).
+
 ## Roles
 
 All candidates from the graph; none is agreed.
@@ -37,7 +41,7 @@ All candidates from the graph; none is agreed.
 - **Contributing:** Site reliability engineer (`pt:role/site-reliability-engineer`; identification of single-holder production access and operational knowledge).
 - **In the journeys, from other roles:** TMLU steward (`pt:role/tmlu-steward`; single holders of responsibilities, and reallocation); Workplace technology administrator (`mgmt:role/workplace-technology-administrator`; break-glass custody of the critical accounts); Enterprise risk officer (`mgmt:role/enterprise-risk-officer`; the dependency reported as risk); Portfolio steward (`mgmt:role/portfolio-steward`; the assessment of what remains in a rebuild).
 
-Who holds the Continuity steward role after a team has lost most of its people is not recorded (Open questions, 4).
+When a team has lost most of its people, the remaining members speak for it in the assessment; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover (decisions from the steward survey, Product Evolution 11).
 
 ## How it is done
 
@@ -59,11 +63,12 @@ Settled by a recorded decision or by the sources:
 - **Emergency access to a critical account is sought here.** It is not held here: break-glass access is held by the Management Team, in Workplace technology & support (Management domain map, Decisions from review). This capability identifies the critical accounts; it never holds or uses emergency access.
 - **A remedy means reallocating a responsibility, changing a TMLU, changing access or hiring.** None is done here: reallocation and TMLUs sit in Responsibilities & TMLUs, access requests go from DevOps to Business Support (context map, "access requests"), and hiring sits in Membership & hiring (`pt:journey/key-person-dependency-reduction`, stages 2, 4 and 5).
 - **Findings the accountable role has not agreed.** They do not stand (the graph's reason for the mode; candidate).
+- **The team has lost most of its people.** The remaining members speak for it; if none remain, the role in Product portfolio management that holds the rebuild does (Product Evolution 11).
 
 Not settled; each is an open question:
 
 - The single holder is unavailable or has left before the dependency was reduced.
-- The team has lost most of its people and nobody holds the accountable role.
+- Nobody holds the accountable role to agree findings.
 - The dependency is on a vendor, not a person (`pt:journey/team-vendor-exit`, stage 1, uses the capability; the graph's description speaks only of a "single holder").
 - A remedy is agreed and cannot be carried out (for example nobody is able to take the cover on).
 
@@ -92,7 +97,7 @@ Not settled; each is an open question:
 1. **No agreed message carries what this capability takes in or passes on.** No context-map row links Product succession & continuity with Responsibilities & TMLUs or DevOps (the sources of who holds what), with Workplace technology & support (the critical accounts identified for break-glass), with Enterprise risk (the product's continuity risk; the only risk rows are "delivery risk" from DevOps and the AI-agent risk from SRE) or with Product portfolio management (what remains of the team, which `mgmt:catalog/contract/product-team-rebuilding` takes as an input "always").
 2. **What the Portfolio steward is given in a rebuild.** The Management contract names "which responsibilities and product knowledge are still covered, and by how many members", from Product succession & continuity. Whether that is the agreed findings as they stand, a fresh assessment, or something the Portfolio steward gathers, is not recorded; nor is whether it names the remaining members. No scenario states it.
 3. **What counts, and when.** What makes an account "critical", when a dependency "threatens support of the product", and whether the tracking runs on a schedule or only on the events the journeys name, are not defined.
-4. **Who holds the team's side when most members have left.** Not recorded (compare the gap on stage 3 of `pt:journey/product-cover-handover`). A rebuild is exactly the case in which the accountable role may have no holder.
+4. *Settled (Product Evolution 11):* the remaining members hold the team's side; if none remain, the role in Product portfolio management that holds the rebuild does, with the people arranged as cover. Who agrees findings when the accountable role has no holder is not recorded.
 5. **Whether the team agrees findings and remedies by consensus.** The graph's reason says "a role holder agrees"; `pt:journey/product-health-and-continuity-review` puts "Team agreement and record" after the review (stage 5). Whether the role holder's agreement is enough for a finding to stand is not recorded.
 6. **Vendor dependencies.** Whether a dependency on a single vendor or provider is tracked here or only in Purchasing & outside services.
 7. **Personal data.** The findings say which member alone holds a responsibility, knowledge or access. Who may see them, how long they are kept, and whether the report to Enterprise risk names a holder are not recorded. No legal point is stated here; no source in the RAG covers what US federal or state law (states not listed) or Canadian law would require for such a record about employees.

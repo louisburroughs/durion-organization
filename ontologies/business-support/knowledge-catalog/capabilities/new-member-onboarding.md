@@ -13,6 +13,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - mgmt:catalog/contract/new-hire-intake
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
 ---
 
 # New member onboarding
@@ -44,7 +46,7 @@ A new member joins the Business Support Team (`bss:journey/new-member-onboarding
 
 ## Ends when
 
-The new member has been introduced to the team's ways of working (`bss:journey/new-member-onboarding`, stage 2) and has been passed to Responsibilities & TMLUs for the allocation of first responsibilities and the negotiation of the first TMLU (stages 3 and 4).
+The new member has been introduced to the team's ways of working (`bss:journey/new-member-onboarding`, stage 2) and has been passed to Responsibilities & TMLUs for the allocation of first responsibilities and the negotiation of the first TMLU (stages 3 and 4). There, in this order, the team allocates the first responsibilities by consensus, then negotiates and agrees the first TMLU by consensus, then records it; the same holds for a member who arrives by transfer (steward survey, Team Management 5, 7 December 2026).
 
 The onboarding journey as a whole ends when "the member holds agreed first responsibilities under a recorded first TMLU and has the access and equipment to work". Access and equipment are set up in the Management Team and in Identity & access management; responsibilities are allocated and the TMLU negotiated and recorded in Responsibilities & TMLUs. None of that is done here. Who judges that onboarding has ended is open.
 
@@ -54,6 +56,7 @@ Settled by the sources:
 
 - **Onboarding does not allocate responsibilities and does not negotiate or record the TMLU.** Those sit in Responsibilities & TMLUs ("Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records", domain map). Onboarding handles the first TMLU only as a fact about it (that its negotiation is due), never its content.
 - **Onboarding does not employ, pay or equip the person.** The employee record, payroll, benefits and devices sit in the Management Team and access in Identity & access management (`mgmt:journey/new-hire-employment`, stages 6 to 8).
+- **Coaching on request only.** Team coaching is not built into every new member's introduction; it is offered when the member or the team asks. Business Support may coach its own team, and facilitate its TMLUs, by a Coaching & Advice member not party to the matter (steward survey, Team Management 16, 7 December 2026).
 
 Not settled; each is an open question:
 
@@ -95,7 +98,7 @@ Who the new member is and what they have been introduced to are the team's own r
 2. **When a person counts as a member of the team** (signature, start date, first day, hand-back) is open in the New-hire intake entry (open question 7). This entry treats the hand-back as the start, as the employment journey orders it.
 3. **What onboarding must cover and who judges that it has ended.** No source defines "the team's ways of working" for this purpose or sets a time limit.
 4. **Devices, accounts and access.** How the team learns that they are ready, and what onboarding does when they are not, is not recorded; no context-map row joins Membership & hiring to Workplace technology & support or to Identity & access management.
-5. **Onboarding materials and team coaching for the team's own members.** `bss:journey/new-member-onboarding` (stage 2) uses Onboarding and feedback training and materials and Team coaching, but the context map says "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)", and Membership & hiring is one of the four. Whether the Business Support Team uses its own services as a Product Team does, on request, is not recorded.
+5. **Onboarding materials and team coaching for the team's own members.** `bss:journey/new-member-onboarding` (stage 2) uses Onboarding and feedback training and materials and Team coaching, but the context map says "Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation)", and Membership & hiring is one of the four. Settled for coaching: the Business Support Team may use its own coaching, on request, from a member not party to the matter, and coaching is not built into every introduction (steward survey, Team Management 16, 7 December 2026). Still open: the context-map rows inside Business Support for onboarding materials and team coaching of its own members.
 6. **A member arriving by transfer.** `tech:journey/transfer-to-business-support` uses this capability; what the Technical Team hands over, and through which link, is not recorded here.
 7. **Introduction to the shared marketing and analytics methods.** `bss:journey/new-member-method-introduction` notes the gap: how a team's onboarding asks for that introduction is not set out.
 8. **Role question, parked:** who holds the Business Support membership coordinator role is a role question for the Management domain map's open questions.

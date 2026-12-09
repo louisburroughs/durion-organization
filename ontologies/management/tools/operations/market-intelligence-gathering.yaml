@@ -33,7 +33,7 @@ operations:
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
         required: open
-        note: "Open: which Management subdomain uses the methods (Management domain map, open question 3)."
+        note: "Used by Strategy (Marketing & Analytics Enablement 12)."
     outputs:
       - fact: "The gathered market intelligence"
         to: "mgmt:subdomain/strategy"
@@ -99,7 +99,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the recorded input is what the key account said to the person who held the conversation."
     open: true
-    open_note: "The route of key-account input when a Product Team holds the relationship is open (entry, open question 3). The primary mode's rule makes this command unattended; the graph's secondary mode (AI-assisted) is the one that fits it, since a person holds the conversation."
+    open_note: "Key-account input comes through the Product Team that holds the relationship (Strategy & Governance 2); whether it may name a customer is open (entry, open question 4). The primary mode's rule makes this command unattended; the graph's secondary mode (AI-assisted) is the one that fits it, since a person holds the conversation."
 
   - id: "mgmt:operation/market-intelligence-gathering/read-market-intelligence"
     purpose: "See the market intelligence and strategic account input gathered so far."

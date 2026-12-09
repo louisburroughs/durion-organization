@@ -29,9 +29,9 @@ operations:
       Use it when a financial period has ended and its books are to be made final,
       including the period in which a product's wind-down was recorded.
     when_not_to_use: >-
-      It closes nothing. It never closes a team's accounts for good and never settles
-      profit participation for a product that ends mid-period: neither is defined. It does
-      not reopen a closed period.
+      It closes nothing. It never closes a team's accounts for good, which is not defined;
+      for a product that has ended, participation is settled to the end date and late money
+      waits in suspense (Finance & Investor Relations 7). It does not reopen a closed period.
     inputs:
       - fact: "That the period has ended"
         from: "mgmt:subdomain/accounting-financial-reporting"
@@ -46,18 +46,27 @@ operations:
         personal_data: false
         required: open
         note: "From the Billing operations specialist, the Payables specialist and the Treasurer (graph). Open: whether each is confirmed and what else must be complete."
+      - fact: "The state of the fraud alerts for the period"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+        note: "Every alert cleared or carried forward with a reason (Finance & Investor Relations 9)."
+      - fact: "The end date of a product that has ended"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: conditional
+        note: "In a wind-down only: participation is settled to it (Finance & Investor Relations 7)."
     outputs:
       - fact: "The proposed close, awaiting approval"
         to: "mgmt:role/financial-controller"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 5, 6, 7]
+    guarantees: [2, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.period-not-ended"
       - "mgmt.undecided.financial-period-not-defined"
       - "mgmt.undecided.close-readiness-not-defined"
       - "mgmt.undecided.team-accounts-closing-at-wind-down"
-      - "mgmt.undecided.profit-participation-for-a-product-ending-mid-period"
       - "mgmt.undecided.reopening-a-closed-period"
     permission: "mgmt:permission/period-close/propose-period-close"
     callers:
@@ -71,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the period's books are closed and its actuals final."
     open: true
-    open_note: "What a period is, what must be complete before a close, and the wind-down cases are open (contract open questions 1 to 3)."
+    open_note: "Settled: participation to the end date, suspense for late money (Finance & Investor Relations 7), and the fraud-alert condition (Finance & Investor Relations 9; its error code is to be added, see the knock-on notes). Still open: what a period is, what else must be complete before a close, and closing a team's accounts for good (contract open questions 1 to 3)."
 
   - id: "mgmt:operation/period-close/approve-period-close"
     purpose: "Approve a proposed close, so that the period's books are closed and its actuals are final."
@@ -97,8 +106,8 @@ operations:
       - fact: "Actuals"
         to: "mgmt:subdomain/capital-planning"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 4, 5]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 4, 5, 8]
     errors:
       - "mgmt.not-found.period-close-not-found"
     permission: "mgmt:permission/period-close/approve-period-close"

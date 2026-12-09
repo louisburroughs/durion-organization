@@ -7,32 +7,47 @@
 #          ontologies/management/domain-models/context-map.md (Product portfolio management to
 #          Talent acquisition, team capacity needs),
 #          ontologies/management/domain-models/journey-map.md (Setting the people strategy and
-#          workforce plan, stages 4 to 6), ontologies/management/knowledge-graph/graph.yaml
+#          workforce plan, stages 4 to 6), ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3, 15)
 # rules: mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: how the teams' staffing intentions are gathered; needs that do not
-# fit the funding envelopes; a team's need that differs from the plan; a Management Team that does
-# not reach consensus on the plan; identifying who is affected by collective measures.
+# Not covered, because undecided: how the teams' staffing intentions are gathered; a Management Team
+# that does not reach consensus on the plan.
 # See Open questions in capabilities/workforce-planning.md.
 Feature: Workforce planning
 
   Scenario: A workforce plan is drafted for the company as a whole
     Given the team capacity needs from the product portfolio plans are known
-    And the funding envelopes are set
     When the workforce plan is drafted
     Then the plan states the numbers and kinds of roles the company as a whole will need
     And the plan names no person
+    And the funding envelopes are not an input to the plan
 
-  Scenario: A draft stands as the workforce plan to be agreed only when the accountable role approves it
+  Scenario: The Management Team's consensus is the only approval of the plan
     Given a workforce plan has been drafted
-    When the People and pay framework steward approves the draft
-    Then the draft is put to the Management Team for its agreement
-    And a draft that is not approved is not put to the Management Team
+    When the draft is put to the Management Team
+    Then the plan stands only once the Management Team agrees it by consensus
+    And no role holder's approval comes before or replaces that agreement
+
+  Scenario: A plan that does not fit is cut and the gap goes to Capital planning
+    Given a drafted workforce plan does not fit
+    When the plan is settled
+    Then the plan is cut until it fits
+    And the gap is passed to Capital planning
+    And no funding envelope is reopened by the plan
 
   Scenario: The plan does not decide a team's hiring
     Given a workforce plan has been agreed by the Management Team
     When a team decides whether to hire a member
     Then the hiring decision remains the team's
+    And the plan informs the team and binds none
     And the plan opens no vacancy and selects no person
+
+  Scenario: The signal of a collective measure is sized in aggregate
+    Given a product retirement, sale, team change or company restructuring has been signalled
+    When the signal reaches workforce planning
+    Then the measure is sized in numbers and kinds of roles
+    And no person is named
+    And the sized measure is passed to Collective separation measures, which names the people
 
   Scenario: An agreed plan is carried into the role frameworks and hiring procedures
     Given the Management Team has agreed the workforce plan

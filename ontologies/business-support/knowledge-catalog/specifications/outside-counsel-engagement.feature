@@ -7,13 +7,17 @@
 #          ontologies/business-support/domain-models/context-map.md (section 3, External law firms),
 #          ontologies/business-support/domain-models/journey-map.md (Responding to a capacity shortfall;
 #          Engagement of outside counsel for specialist advice),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
 # rules: none linked as enforced; bss:catalog/policy/legal-advice-from-third-party-expert-service is related
 #        (whether an external law firm is that service is open).
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: who buys outside legal services and from which budget; a fee above the
-# outside-buying limit; a firm that cannot deliver; a brief that identifies a person; what outside help means for
-# Legal when advice already comes from a third-party expert service. See Open questions in
+# Not covered, because undecided: who buys outside legal services and from which budget outside a capacity
+# shortfall; a fee above the outside-buying limit; a firm that cannot deliver outside a capacity shortfall;
+# a brief that identifies a person. See Open questions in
 # capabilities/outside-counsel-engagement.md.
 Feature: Outside counsel engagement
   Specialist advice is obtained from external law firms and translated into Durion's own terms.
@@ -36,9 +40,41 @@ Feature: Outside counsel engagement
     Then no external law firm is instructed through this capability
     And the need is referred to the Management Team's Disputes & claims, where such counsel is instructed
 
+  Scenario: Counsel for a financing is not instructed here
+    Given the need is for counsel on a financing, such as a raise from new investors or a credit facility
+    When outside counsel engagement is asked for
+    Then no external law firm is instructed through this capability
+    And the need is referred to Finance & Investor Relations, where one named subdomain instructs the counsel through Corporate purchasing
+    And Legal advises that subdomain on request and does not instruct the counsel
+
   Scenario: In a capacity shortfall outside counsel follows the team's choice of remedy
     Given demand for the Legal domain's services exceeds Business Support's capacity
     And the Business Support Team has chosen outside help as the remedy by consensus
     When specialist advice is obtained from an external law firm
     Then the advice is given in Durion's own terms to the one who needs it
     And the choice of remedy stays the Business Support Team's
+
+  Scenario: In a capacity shortfall outside counsel takes more of the work and never stands in for the roles
+    Given the Business Support Team has chosen outside help for the Legal domain's work in a capacity shortfall
+    When outside counsel takes on more of the work
+    Then a person holding a Business Support role still instructs it and approves its work
+    And no instruction or approval is moved to outside counsel or to the Management Team
+    And cover for that role is found in the team's own capacity planning
+
+  Scenario: In a capacity shortfall Business Support buys outside counsel from its own budget before the engagement
+    Given the Business Support Team has chosen outside help for the Legal domain's work in a capacity shortfall
+    When outside counsel is to be engaged
+    Then Business Support has first bought the firm's services from its own team budget, within its limits
+    And the purchase went through sourcing advice, a contract and signature routing before the engagement
+
+  Scenario: The owning role starts the engagement and the work coordinator only coordinates
+    Given outside help has been chosen for the Legal domain's work in a capacity shortfall
+    When the engagement with the firm starts
+    Then a person holding the Regulatory advisor role starts it
+    And the Business Support work coordinator only coordinates
+
+  Scenario: A firm that does not deliver returns the matter to the choice of remedy
+    Given an external law firm was engaged as outside help in a capacity shortfall
+    When the firm does not deliver its advice
+    Then no advice is written in its place
+    And the matter returns to the Business Support Team's choice of remedy

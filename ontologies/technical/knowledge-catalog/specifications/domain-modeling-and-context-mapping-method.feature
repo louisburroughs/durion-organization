@@ -6,10 +6,13 @@
 #          ontologies/technical/domain-models/domain-map.md (Ontology engineering methods),
 #          ontologies/technical/domain-models/context-map.md (design principles 1 and 2; rows "ontology methods, coaching" and "knowledge-engineering method"),
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 7),
-#          guidelines/product-ontology/02-lifecycle.md (steps 1 and 2, Established)
+#          guidelines/product-ontology/02-lifecycle.md (steps 1 and 2, Established),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11 and 12)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
-# Not covered, because undecided: how teams learn of a revised or retired method; how a change of method
-# reaches Domain agent methods. See Open questions in capabilities/domain-modeling-and-context-mapping-method.md.
+# decisions: Knowledge Engineering 11 (a "method revised" message on the row "knowledge-engineering method"),
+#            Knowledge Engineering 12 (the method is used at stage 8, drawing of the context map)
+# Not covered, because undecided: how Product Teams learn of a revised or retired method.
+# See Open questions in capabilities/domain-modeling-and-context-mapping-method.md.
 Feature: Domain modeling and context mapping method
 
   Scenario: A method set by the Ontology methodologist is available to every Product Team
@@ -42,3 +45,22 @@ Feature: Domain modeling and context mapping method
     When the method is set
     Then that part is offered as a method
     And a revision of the product ontology guidelines is proposed for Standards to approve
+
+  Scenario: A revised method reaches Domain agent methods as a message
+    Given the Ontology methodologist has set a revision of the method
+    When the revision is handed to Domain agent methods
+    Then it crosses as a "method revised" message on the row "knowledge-engineering method"
+    And no other hand-off step or capability is used
+
+  Scenario: A revision not yet set is not sent to Domain agent methods
+    Given an AI agent has drafted a revision of the method
+    And the Ontology methodologist has not set the revision
+    When the revision is to be sent to Domain agent methods
+    Then no "method revised" message is sent
+    And the method set before still stands
+
+  Scenario: The method is used to draw the context map
+    Given a Product Team has drawn the domain map of its existing product
+    When the team draws its context map
+    Then the team can take up the method for context mapping without asking for it
+    And the Technical Team approves or changes nothing in the team's context map

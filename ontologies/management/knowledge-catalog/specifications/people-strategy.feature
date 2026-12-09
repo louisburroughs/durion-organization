@@ -5,11 +5,12 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Talent acquisition;
 #          Team Management, Consensus decisions & escalation),
 #          ontologies/management/domain-models/journey-map.md (Setting the people strategy and workforce plan),
-#          ontologies/management/knowledge-graph/graph.yaml (the capability's description and relates_to edges)
+#          ontologies/management/knowledge-graph/graph.yaml (the capability's description and relates_to edges),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: what a people strategy holds; what happens when the Management Team
-# does not reach consensus on it; how far it reaches a team's own hiring; how it relates to the
-# workforce plan. See Open questions in capabilities/people-strategy.md.
+# does not reach consensus on it; how it relates to the workforce plan.
+# See Open questions in capabilities/people-strategy.md.
 Feature: People strategy
 
   Scenario: The people strategy follows the corporate themes and goals
@@ -22,6 +23,7 @@ Feature: People strategy
     Given the People and pay framework steward has drafted the people strategy
     When the Management Team agrees the drafted strategy by consensus
     Then the people strategy stands as agreed
+    And no other approval comes before or after that agreement
     And until then nothing is carried from it into pay, benefits or well-being programmes
 
   Scenario: The agreed people strategy is carried into pay, benefits and well-being programmes
@@ -35,3 +37,4 @@ Feature: People strategy
     When the drafted strategy is put to the Management Team
     Then it holds no personal data
     And the hiring decisions of each team remain that team's own
+    And the strategy informs the teams and binds none

@@ -11,6 +11,13 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md (Responding to a security incident, stage 1)
   - bss:catalog/capability/security-incident-response
   - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 20)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 7)
 ---
 
 # Security monitoring
@@ -53,10 +60,12 @@ Settled by a recorded source:
 - **Monitoring enforces policies; it sets none.** Policies are set in Security policy & risk (graph relation; context-map row "security policies").
 - **An alert is not yet an incident.** Whether an event is a security incident, and how severe, is decided in Security incident response; the criteria are not defined (gap in `bss:journey/security-incident-response`, stage 2).
 - **No emergency is declared here** ([policy](../policies/security-incidents-coordinated-below-declared-emergency.md)).
+- **What is watched, and how events arrive** (decided 7 December 2026, Data Management & Security 1): Security operations & incident response watches products, corporate systems and AI agent activity. Each holder sends agreed security events: the Technical Team's trail tooling records the trail, and the holder's own observability forwards security events. The holders keep running their own systems; only agreed messages cross. **Decided 9 December 2026 (open register tech-076):** the row from the Technical Team's Reliability & observability practices to Security operations & incident response carries the security-event format as a published constraint from Business Support (content owned by Security policy & risk and Security operations), and a practice naming where a security cause passes to Security operations; Technical tooling forwards no security events at run time, each holder's own observability forwards them, and the Technical Team never decides whether a cause is a security incident. The row is drawn in both teams' maps by the cartographer. **Also (tech-052):** a row from MCP tool generation (Technical) to Security operations & incident response carries "Referral of a mapping that grants more than permissions.yaml allows" (customer-supplier). The remaining holders' rows are still to be added. Agent activity reaches monitoring from a Product Team's SRE, or by export from the Technical Team's Agent action observability; Business Support decides which of it reaches monitoring, and only agreed events do (Product Development 5; Product Ontology 20; Delivery Practices & Tooling 7).
+- **An alert starts triage, not incident response** (decided 7 December 2026, Data Management & Security 5): any alert starts triage in Security operations & incident response; incident response starts once triage confirms.
 
 Not settled; each is an open question:
 
-- Which systems and accounts are watched, and how their events reach this subdomain.
+- Which security events each holder sends (the "agreed" list), and the rows that carry them.
 - What "needs action" means while no classification or severity rating exists.
 
 ## Rules it depends on
@@ -79,7 +88,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **What is watched, and how events arrive.** Products are run by their Product Teams (SRE watches its product through Reliability monitoring), corporate systems sit in the Management Team's Workplace technology & support, and the practices for observing AI agent activity sit in the Technical Team (Agent action observability; the Technical Team runs nothing in production). No context-map row carries security events from any of them to Security operations & incident response; the row "incident handling" carries incidents, not monitoring data.
+1. **Which events each holder sends.** Decided (Data Management & Security 1): products, corporate systems and AI agent activity are watched, and each holder sends agreed security events through its own observability, with the trail recorded by the Technical Team's trail tooling. Still open: which events are agreed with each holder (Product Teams, Workplace technology & support), and the context-map rows that carry them (needs agreement from `tech-delivery-practices-tooling` and `tech-ai-agent-engineering`).
 2. **What "needs action" means.** The classification and severity rating of security events are not defined (journey stage 2 gap), so the limits AI triage applies cannot be stated.
 3. **Outside monitoring.** Whether monitoring is bought from security vendors (external-party row) or kept in-house (graph provider) is not recorded; who buys it within which limit is not recorded either.
 4. **Personal data in monitoring.** Watching accounts means watching activity tied to people. What is collected, who may see it, how long it is kept (Records management & retention) and what privacy requirements apply are not recorded; Privacy & data protection is not linked.

@@ -13,6 +13,10 @@ sources:
   - tech:catalog/capability/technology-transfer-experiments
   - tech:catalog/capability/technology-transfer-support
   - tech:catalog/capability/migration-method-development
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)
 ---
 
 # Portability pattern capture
@@ -58,11 +62,11 @@ Settled by a recorded decision, a domain or context map or a catalog rule:
 - **A person approves.** A pattern drafted with AI is available to nobody until the Portability method steward has approved it (graph mode reason; candidate).
 - **A pattern shapes; it does not bind.** The row says portability lessons "shape" reference architectures; reference architectures are Architecture & Standards' work, and only standards approved by the Management Team's Standards subdomain bind (Technical domain map, purpose and Decisions from review "Who approves technical standards?"). Capturing a pattern changes no reference architecture and proposes no standard.
 - **A pattern is not a recommendation.** Recommendations and adoptions are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)).
+- **What a pattern passes before the pattern catalog.** A portability pattern enters the pattern catalog only once it has been generalized beyond one team (through Generalization & validation) and used in at least one product (steward survey decision, Experimentation & Innovation 10; needs agreement from `tech-architecture-standards`). An approved pattern that has not passed both stays with this subdomain and is not offered for the catalog.
+- **"Ontology check missing".** The measure of "without losing its ontology" is decided: a product's catalog and graph from before the transfer (Experimentation & Innovation 9). Until that measure is in use for the transfers a pattern draws on, a pattern may be catalogued only marked "ontology check missing" (Experimentation & Innovation 10).
 
 Not settled; each is an open question:
 
-- Whether a pattern can be shown as preserving the ontology (Open questions 1).
-- Whether a pattern drawn from one team's transfer must first be generalized out of that team's terms (Open questions 2).
 - What closes a mandatory change for the capture of its lessons (Open questions 3).
 - How ontology check results reach this subdomain (Open questions 4).
 
@@ -92,8 +96,8 @@ None. A portability pattern describes how applications move between technologies
 
 ## Open questions
 
-1. **Preserving the ontology.** "What 'without losing its ontology' is measured against is not defined" (gap, `tech:journey/migration-method-development`, stage 4). No pattern is shown as preserving the ontology until it is (existing code `tech.undecided.ontology-preservation-measure-not-defined`).
-2. **Generalizing out of a team's terms.** Design principle 3 says an innovation from a Product Team "arrives in that team's terms" and is translated into a general, reusable asset "so no product's internal model leaks into what other teams reuse". Whether lessons drawn from one team's transfer count as such an innovation, and must pass through Generalization & validation before a pattern is approved, is not recorded.
+1. **Preserving the ontology.** The measure is decided (Experimentation & Innovation 9): a product's catalog and graph from before the transfer, with ontology coverage stating domain coverage and guide 6 completeness. **Settled** (open register, tech-053): the measure applies only to a product's catalog and graph before the transfer. A trial or pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology (code `tech.not-ready.ontology-check-missing`, proposed).
+2. **Generalizing out of a team's terms. Settled** (Experimentation & Innovation 10): a pattern enters the pattern catalog only once generalized beyond one team and used in at least one product. Which capability of Generalization & validation generalizes a pattern (Innovation generalization, `tech:capability/innovation-generalization`, is the candidate) is not recorded. **What counts as "used in a product" is settled** (open register, tech-054): the adopting team's own record of the shipped component, read in the one register in Reusable frameworks & components through `tech:capability/innovation-adoption-register`; a Product Team's architecture decision record in `pt:capability/architecture-and-framework-selection`, once the team has chosen to share it (tech-051), may be an optional supplementary source, never the only record.
 3. **When a mandatory change closes.** The journey's outcome captures lessons "once the change closes"; no capability or decision says what closes a change (all teams done, the fixed date passed, or Shared services management's word), and no context-map row tells this subdomain. Capture is therefore not tied to a closure here. Needs agreement from `mgmt-shared-operations`.
 4. **Ontology check results.** The check that an ontology survived a transfer sits in Ontology consistency checking and Ontology coverage measurement (Knowledge Engineering; `tech:journey/migration-method-development`, stage 4); no context-map row carries their results here (existing code `tech.undecided.migration-method-input-not-agreed`). Needs agreement from `tech-knowledge-engineering`.
 5. **What comes back.** The row runs one way; whether Reference architectures & patterns tells this subdomain which patterns it has used is not recorded. Needs agreement from `tech-architecture-standards`.

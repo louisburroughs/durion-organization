@@ -2,10 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/post-incident-review
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk; bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk; bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling; ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
 # Roles are candidates from the graphs. "Blameless" rests on the candidate Incident coordinator role and on a candidate journey stage name.
 # Not specified because undecided: how lessons from a declared emergency reach the continuity plan and the risk register;
-#          how lessons reach the Technical Team; whether committing to fixes is a decision of the team by consensus;
+#          whether committing to fixes is a decision of the team by consensus;
 #          which incidents are reviewed.
 Feature: Post-incident review
   Reviewing incidents and turning what was learned into fixes for the product.
@@ -46,3 +46,11 @@ Feature: Post-incident review
     When the team holds its post-incident review
     Then the review covers the product side of the incident
     And it does not review or change the binding decisions made in Enterprise risk
+
+  # Technical decisions-steward-survey.md, Delivery Practices & Tooling 3: a lesson from an incident goes directly into
+  # Incident practice guidance as an input; Product Team innovation intake leaves the journey.
+  Scenario: Lessons for reliability practice go directly to Incident practice guidance
+    Given the people taking part have agreed a lesson for reliability practice
+    When the review's results are handed over
+    Then the lesson goes to Incident practice guidance in the Technical Team as an input
+    And it does not pass through Product Team innovation intake

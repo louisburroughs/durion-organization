@@ -24,7 +24,7 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/agent-action-trail-tooling/propose-agent-action-trail-tooling"
-    purpose: "Build trail tooling that records an agent's action, tool and ontology rule in a tools-development sandbox and put it forward for approval."
+    purpose: "Build trail tooling, and its reader, that records an agent's action, tool and ontology rule in a tools-development sandbox and put it forward for approval."
     kind: command
     when_to_use: >-
       Use it when AI agent requirements or a Product Team's need call for a trail of an agent's
@@ -32,7 +32,9 @@ operations:
       build the tooling. It is available to no team until it is approved.
     when_not_to_use: >-
       Never set a retention period or build disposal into the tooling. Never build outside a
-      tools-development sandbox or run the tooling on a product.
+      tools-development sandbox or run the tooling on a product. Never fit it into the monitoring
+      tooling (Reliability & observability practices does, after sandbox demonstration and release),
+      and never decide what agent activity reaches Security monitoring (Business Support decides).
     inputs:
       - fact: "The call for a trail"
         from: "open"
@@ -44,11 +46,6 @@ operations:
         personal_data: false
         required: always
         note: "Graph relation; no context-map row and no published period (contract open question 2)."
-      - fact: "The monitoring tooling the trail fits into"
-        from: "tech:subdomain/reliability-observability-practices"
-        personal_data: false
-        required: conditional
-        note: "When the tooling is fitted to monitoring; the split is open (contract open question 3)."
       - fact: "A ready sandbox"
         from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
@@ -57,17 +54,16 @@ operations:
         from: "open"
         personal_data: false
         required: open
-        note: "Which data may enter a sandbox is not stated; the flag is false on the footing that no personal data is used."
+        note: "No customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not recorded, so the flag is false on the footing that none is used."
     outputs:
       - fact: "Built trail tooling, awaiting approval"
         to: "tech:role/agent-tooling-engineer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7, 8]
     errors:
       - "tech.not-ready.no-trail-call-stated"
       - "tech.undecided.agent-log-retention-rules-not-received"
-      - "tech.undecided.trail-and-observability-split"
       - "tech.not-ready.tooling-sandbox-not-ready"
       - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.undecided.agent-tooling-for-corporate-systems"
@@ -84,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The built trail tooling's completeness, before any team can rely on it."
     open: true
-    open_note: "Contract open questions 1 to 4: route of a team's need, retention rules for agent logs, split with observability, corporate systems."
+    open_note: "Contract open questions 1, 2, 4 and 6: route of a team's need, retention rules for agent logs, corporate systems, and what Business Support's policy allows as test data. Settled: the split with observability (AI & Agent Engineering 6)."
 
   - id: "tech:operation/agent-action-trail-tooling/approve-agent-action-trail-tooling"
     purpose: "Approve built trail tooling as complete, so that Product Teams can rely on it to trace their agents."
@@ -108,8 +104,11 @@ operations:
       - fact: "The approved trail tooling"
         to: "tech:subdomain/automation-agent-tooling"
         personal_data: false
+      - fact: "The register entry of a released version"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [4]
-    guarantees: [1, 3, 5, 6]
+    guarantees: [1, 3, 5, 6, 9]
     errors:
       - "tech.not-found.agent-action-trail-tooling-not-found"
       - "tech.undecided.trail-completeness-not-defined"
@@ -126,7 +125,81 @@ operations:
       moment: before_effect
       what_is_approved: "That the built trail tooling is complete and may be relied on by Product Teams."
     open: true
-    open_note: "Contract open questions 1 and 5: no row carries the tooling to a Product Team; what a complete trail contains."
+    open_note: "Contract open questions 1 and 5: no row carries the tooling to a Product Team or the register entry; what a complete trail contains. Settled: this capability approves build and release (AI & Agent Engineering 8)."
+
+  - id: "tech:operation/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring"
+    purpose: "Offer the trail tooling and its reader, once demonstrated in a sandbox and released, to Reliability & observability practices to fit into the monitoring tooling."
+    kind: command
+    when_to_use: >-
+      Use it when approved trail tooling and its reader have been demonstrated in a tools-development
+      sandbox and released. An AI agent may prepare the hand-over; a person holding the Agent tooling
+      engineer role approves it.
+    when_not_to_use: >-
+      Never before sandbox demonstration and release. It fits nothing into the monitoring tooling
+      itself and decides nothing about what reaches Security monitoring.
+    inputs:
+      - fact: "The approved trail tooling"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The released trail tooling and its reader, for fitting"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [7, 8]
+    errors:
+      - "tech.not-found.agent-action-trail-tooling-not-found"
+      - "tech.not-ready.trail-tooling-not-demonstrated-and-released"
+    permission: "tech:permission/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the demonstrated and released trail tooling is offered for fitting into the monitoring tooling."
+    open: true
+    open_note: "No context-map row yet carries the released trail tooling to Reliability & observability practices (contract open question 3)."
+
+  - id: "tech:operation/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval"
+    purpose: "Withdraw the approval of trail tooling whose later validation or packaging failed, so that it is not available as released."
+    kind: command
+    when_to_use: >-
+      Use it when a validation or packaging of approved trail tooling has failed. An AI agent may
+      propose the withdrawal; a person holding the Agent tooling engineer role approves it.
+    when_not_to_use: >-
+      It changes no product's trail and requires no team to stop using a version it already runs.
+    inputs:
+      - fact: "The approved trail tooling"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no tooling stands"
+        to: "tech:role/agent-tooling-engineer"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [9]
+    errors:
+      - "tech.not-found.agent-action-trail-tooling-not-found"
+      - "tech.withdrawn.agent-tooling-approval-withdrawn"
+    permission: "tech:permission/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval"
+    callers:
+      roles:
+        - "tech:role/agent-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/agent-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the approval is withdrawn and the tooling is not available as released."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/agent-action-trail-tooling/decline-agent-action-trail-tooling"
     purpose: "Decline built trail tooling, so that it does not stand."

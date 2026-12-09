@@ -20,6 +20,10 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Vendor dependency advice: capability contract
@@ -38,6 +42,7 @@ Promises a Product Team that asks for it advice on a vendor its product depends 
 | Fallback sources | Other providers the team could turn to (graph, Sourcing advisor's contribution) | Sourcing & purchasing advice (same domain; `bss:capability/sourcing-options-advice`) | no | Open: when a fallback is advised on |
 | Data-return and exit expectations | What the security and privacy policies expect of a vendor on the return of data and on exit (graph, Vendor security liaison's contribution) | Open: which policy states them is not recorded (Open question 8) | no | Open |
 | The team's vendor exit plan | The plan the team holds, where one exists and is being activated | Purchasing & outside services (Product Team; `pt:capability/team-vendor-exit-planning`). Open: no row carries it; the team states it (Open question 7) | Open (that contract, question 8) | Open (Open question 3) |
+| Summary of a vendor incident | A summary of the outcome of a security or data incident at the team's vendor and of the notification decision, without the incident record (decisions-steward-survey.md, Procurement Advisory 10) | Security operations & incident response (Business Support). No context-map row carries it yet | no: the record does not cross | conditional: in `bss:journey/vendor-failure-advice` (stage 4), when the failure was such an incident |
 
 ## Outputs
 
@@ -62,9 +67,13 @@ Promises a Product Team that asks for it advice on a vendor its product depends 
 3. What to prepare and how to leave the vendor stay with the team; no approval from Business Support is needed for the decision. Scenario: "The team decides what to prepare; the advice plans nothing and ends nothing".
 4. It approves and activates no vendor exit plan, chooses no replacement, drafts, signs and ends no contract, gives no notice, and charges the team nothing for the advice. Same scenario; domain map, scope decisions "Procurement" and "Funding"; graph (Contract support drafts the exit and data-return terms).
 5. Where the team decides otherwise than the advice suggests, its vendor exit plan is as the team decided. Scenario: "The team decides otherwise than the advice suggests and its decision stands".
-6. No advice on a fallback source or a way out is prepared for a vendor every product depends on; the team is told that its supplier risk and exit planning sit in Procurement (Management Team). Scenario: "A vendor every product depends on is not advised on as a team vendor".
+6. No advice on a fallback source or a way out is prepared for a vendor every product depends on; the team is told that its supplier risk and exit planning sit in Procurement (Management Team). Scenario: "A vendor every product depends on is not advised on as a team vendor". Where such a vendor fails Procurement's checks, the selection is returned to the Technical Team, whose Build-or-buy evaluation confirms the vendor or approves a changed recommendation; that rule is the Technical Team's and Procurement's (`tech:catalog/contract/shared-vendor-selection`), is not restated here, and does not reach a Product Team's own vendor (guarantee 9). The team is pointed to the Technical Team and Procurement for a returned or replaced selection. Leftovers decision L4.
+7. Where the advice follows a vendor incident, it draws on the summary of the incident's outcome and the notification decision and never on the incident record. Scenario: "Advice after a vendor incident draws on a summary, not the incident record"; Procurement Advisory 10.
+8. What crosses to the team is advice only, never a draft plan: the team's dependency assessment and exit plan are drafted and approved in Team vendor exit planning (`pt:capability/team-vendor-exit-planning`), and the decision on what to prepare (stage 5 of `bss:journey/vendor-dependency-preparation`) is the team's. Advice on the way out from a vendor already failing is Renewal and exit advice's. Scenario: "The team decides what to prepare; the advice plans nothing and ends nothing". Product Team decisions-steward-survey.md, Finance 15.
 
-It promises nothing about what makes a vendor one the product cannot run without, or about what the advice holds once a vendor has already failed (Open questions 3 and 6).
+9. For a team's own vendor, a Procurement supplier risk result is not needed and nobody outside the team approves the team's result; on the team's request the capability gives supplier-risk guidance and a checklist as advice, and the team makes and keeps its own result. Scenario: "A team asks for supplier-risk guidance on its own vendor". OUTCOME.md, point 2.
+
+It promises nothing about what makes a vendor one the product cannot run without (Open question 6).
 
 ## Error behaviour
 
@@ -80,7 +89,7 @@ Codes are defined in an `errors.md` where marked existing; the others are new an
 | The capability is asked to decide what the team prepares, to approve, refuse or activate its vendor exit plan, or to choose the replacement | `bss.declined.dependency-preparation-stays-with-team` | Nothing is decided, approved, refused, activated or chosen (guarantees 3, 4 and 5) | The team decides, within its limits |
 | The capability is asked to draft exit or data-return terms, to give notice or to end the contract | `bss.not-permitted.exit-and-data-return-terms-handled-elsewhere` | Nothing is drafted, no notice is given and no contract is ended (guarantee 4) | The team takes it to Contract support with its own contract request |
 | It must be said whether a vendor is one the product cannot run without, and no rule says what makes it so | `bss.undecided.critical-vendor-not-defined` | No vendor is declared critical, or not critical, by an unrecorded rule | Open: Open question 6; the judgement stays with the team |
-| The advice is asked for when the vendor has already failed or is ending, and it must be known what it then covers | `bss.undecided.dependency-advice-after-vendor-loss` | Advice reaches only as far as the description: a fallback source, the return of data and a way out | Open: Open question 3 |
+| The advice is asked for when the vendor has already failed or is ending, and it must be known what it then covers | `bss.undecided.dependency-advice-after-vendor-loss` | No advice on the way out is prepared here: Renewal and exit advice covers a vendor already failing (guarantee 8; Finance 15). Advice reaches only as far as the description: a fallback source and the return of data | Asks Renewal and exit advice for the way out; whether this capability leaves the failure stages is Open question 3 |
 | The team's vendor record, dependency list or exit plan, the data-return expectations, or the advice itself, are to cross to or from a subdomain no context-map row links to Vendor management advice | `bss.undecided.vendor-dependency-facts-handover` | Nothing is taken from or passed to another subdomain by an unrecorded rule | The team states the facts itself and takes terms to Contract support itself; the open question stays raised (Open questions 4, 5, 7 and 8) |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 10 |
 | Advice is looked for and none has been asked for or prepared | `bss.not-found.no-vendor-dependency-advice-given` | Nothing is returned as advice | Asks for the advice |
@@ -116,11 +125,11 @@ Edges within `pt:journey/team-vendor-exit` only.
 
 ## Open questions
 
-Questions 1, 2, 3 and 5 are for the steward (the answer would change a stage, an owner or a specification outcome); the rest are parked.
+Questions 1, 3 and 5 are for the steward (the answer would change a stage, an owner or a specification outcome); question 2 was settled by the steward survey; the rest are parked.
 
 1. Whether the capability exists: it is a proposal, not in the domain map's wording for the subdomain (entry, open question 1).
-2. Advice only, or a draft plan the team adopts: the mode reason has AI draft "fallback and exit plans", and the team's own capability drafts and approves the vendor exit plan (entry, open question 2). Would change guarantee 4 and what crosses to the team.
-3. What the advice is once a vendor has already failed or is ending, and whether it or Renewal and exit advice advises on the way out then (entry, open question 3). Would change the capabilities at stage 2 and add scenarios.
+2. Settled: advice only (guarantee 8; Finance 15).
+3. Settled in part: Renewal and exit advice advises on the way out from a vendor already failing (guarantee 8; Finance 15). Whether this capability then leaves stage 2 of `pt:journey/team-vendor-exit` and stage 4 of `bss:journey/vendor-failure-advice` is a graph change not made here (entry, open question 3).
 4. No context-map row runs from Vendor management advice to a Product Team (entry, open question 4).
 5. How it is known that a vendor is one every product depends on, with no row to Procurement (Management Team) (entry, open question 5). Would decide whether precondition 3 can be met and whether stage 2 needs a Management capability before it.
 6. What "cannot run without" means and who determines it (entry, open question 7).

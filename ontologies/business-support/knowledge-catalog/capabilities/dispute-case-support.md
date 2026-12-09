@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/dispute-case-support]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/outside-counsel-engagement, bss:catalog/capability/contract-obligation-advice]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-supports-disputes-run-by-the-management-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/outside-counsel-engagement, bss:catalog/capability/contract-obligation-advice, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)", "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"]
 ---
 
 # Dispute case support
@@ -39,7 +39,8 @@ Candidate, from the graph: **AI-assisted**, **third-party**. "Legal analysis for
 ## Starts when
 
 - "Disputes & claims opens a dispute or claim, or a team refers a customer dispute" (`bss:journey/dispute-case-support`, trigger).
-- In `mgmt:journey/lawsuit-defence`: at stage 2, "Intake and recording of the claim", where the journey names the Regulatory advisor beside the Disputes and claims coordinator; and at stage 6, "Direction of the defence", where it names the Contract counsel and the Records manager beside the coordinator.
+- A question about what a contract obliges becomes a dispute: it passes whole to Disputes & claims, and Contract support's work on it continues only here, as dispute case support (decided 7 December 2026, Legal 7).
+- In `mgmt:journey/lawsuit-defence`: at stage 2, "Intake and recording of the claim", where the journey names the Regulatory advisor beside the Disputes and claims coordinator; and at stage 6, "Direction of the defence", where it names the Contract counsel and the Records manager beside the coordinator. Which role is named at stage 6 is parked as a role question (Legal 7, modified).
 
 ## Ends when
 
@@ -93,12 +94,12 @@ The RAG holds no source on litigation, on the duty to preserve or produce record
 
 ## Open questions
 
-1. **Whose legal analysis does a case rest on when Disputes & claims has instructed outside counsel?** The policy says the Legal domain's legal analysis comes from the third-party expert service; the Management context map says outside counsel gives "advice and representation back" to Disputes & claims. No source says whether both analyse the same case, whether the service's analysis goes to counsel, or whether this capability then supplies history only. Whether the service and an external law firm are the same party is itself open (policy, open question 1). Needs agreement from `mgmt-risk-compliance`.
+1. *Closed by Risk & Compliance 15 (7 December 2026, Management Team):* once counsel is instructed the case rests on counsel's analysis, and the Legal domain supplies history and earlier advice, not the case analysis. Earlier text, kept for the record: the policy says the Legal domain's legal analysis comes from the third-party expert service; the Management context map says outside counsel gives "advice and representation back" to Disputes & claims. No source says whether both analyse the same case, whether the service's analysis goes to counsel, or whether this capability then supplies history only. Whether the service and an external law firm are the same party is itself open (policy, open question 1). Needs agreement from `mgmt-risk-compliance`.
 2. Where earlier advice is kept: no capability keeps a record of advice Legal has given, apart from licence clearance (journey gap). Until one does, "earlier advice" can only be what is found.
 3. Hand-overs with no context-map row: the opening of a dispute and what the case needs, in from Disputes & claims (the row runs out to the Management Team only); the signed contract in from Sales & customer contracts; anything passed directly to Disputes & claims' outside counsel (`bss:journey/dispute-case-support`, stage 5, names "Disputes & claims and its outside counsel").
 4. Whether what is supplied is protected from disclosure, and what handling keeps it so (no source in the RAG; US federal and the states involved, then Canada).
 5. A case may identify a person (an employee, a former employee, a customer who is a person, a named contact). Which subdomain holds that fact, and what may go to the outside service, is not recorded. Where the claim is by an employee or former employee, what Legal supplies beside Employment & separation is not recorded.
-6. What "supports" covers at stage 2 of `mgmt:journey/lawsuit-defence` (intake): the journey names the Regulatory advisor there, and no source says what is supplied before the case is recorded.
+6. *Partly closed by Risk & Compliance 15:* at stage 2 of `mgmt:journey/lawsuit-defence`, intake runs beside the Legal domain's first reading. What the first reading contains is not recorded.
 7. Who places the hold for a case: in `mgmt:journey/lawsuit-defence` Disputes & claims asks at stage 3; in `bss:journey/dispute-case-support` the Legal hold requester asks at stage 2. Both may ask; no source says which does for a given case, or how a double request is avoided.
 8. What happens when the outside service cannot deliver, and whether any time limit applies. Court and limitation dates are not stated here.
 9. Whether support goes on until the dispute is resolved, or ends at the first hand-over; and whether Legal learns the outcome.

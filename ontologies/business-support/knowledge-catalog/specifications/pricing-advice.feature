@@ -5,13 +5,15 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Financial Advisory; scope decisions; Decisions from review),
 #          ontologies/business-support/domain-models/context-map.md (Financial Advisory -> Product Teams),
 #          ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
-#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft)
+#          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
 # rules: bss:catalog/policy/financial-advice-is-advisory,
 #        mgmt:catalog/policy/venture-authorization-reserved-to-the-management-team
 # Written for bss:journey/new-product-economics, stage 1. Roles named here are candidates from the knowledge graph.
-# Scenarios cover only what recorded sources settle. No scenario is written for: a pricing limit with no value,
-# a proposed product with no product results, or a preferred price outside the limit; see the capability entry's
-# open questions.
+# Scenarios cover only what recorded sources settle. No scenario is written for a pricing limit with no value;
+# see the capability entry's open questions.
 Feature: Pricing advice
   Advises a team on pricing options within the published pricing limits.
   The pricing decision stays with the team; advice never becomes approval.
@@ -23,14 +25,27 @@ Feature: Pricing advice
   Scenario: Pricing options are set out within the published pricing limits
     When the Venture proposer asks the Business Support Team for pricing advice
     Then the Pricing and budget advisor sets out pricing options and the effect of each
-    And every option is within the published team pricing limit
+    And every option is within the published team pricing limit as it would apply to the proposed product
     And the options are given as advice
+
+  Scenario: Pricing advice for a proposed product rests on cost estimates and comparable products
+    Given the proposed product has no product results
+    When the Venture proposer asks the Business Support Team for pricing advice
+    Then the pricing options are grounded in cost estimates and comparable products
+    And no profit participation figure is given for the proposed product
 
   Scenario: The pricing decision stays with those who asked
     Given pricing options have been given as advice
     When those who asked settle on a price within the published team pricing limit that is not one of the options
     Then their decision stands
     And no approval from the Business Support Team is needed for the decision
+
+  Scenario: A preferred price outside the limit goes to Governance as a request
+    Given pricing options have been given as advice
+    When those who asked prefer a price outside the published team pricing limit
+    Then no option outside the limit is given as advice
+    And the price goes from Price setting to Governance as a request
+    And the Business Support Team does not make the request on their behalf
 
   Scenario: Pricing advice does not authorize the proposed product
     Given pricing options have been given for the proposed product

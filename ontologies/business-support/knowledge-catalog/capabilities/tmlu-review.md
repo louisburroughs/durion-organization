@@ -15,11 +15,13 @@ sources:
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - bss:catalog/contract/tmlu-negotiation
   - bss:catalog/contract/tmlu-record-keeping
-  - bss:catalog/contract/tmlu-commitment-mediation
+  - bss:catalog/contract/disagreement-mediation
   - bss:catalog/contract/escalation-process-history
   - mgmt:catalog/invariant/only-management-ends-employment
   - pt:catalog/capability/tmlu-review
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
 ---
 
 # TMLU review
@@ -52,7 +54,7 @@ So an AI agent may prepare a review and flag a commitment; the review and its re
 
 ## Starts when
 
-- A member's TMLU commitment is not being met (trigger of `bss:journey/unfulfilled-commitment-resolution`; stage 1, "Direct discussion within the team"). What counts as not met, and who says so, is not recorded (Business Support glossary, "Unfulfilled TMLU commitment"; Open questions, 3).
+- A member's TMLU commitment has been missed by its agreed date, and a member raises it (trigger of `bss:journey/unfulfilled-commitment-resolution`; stage 1, "Direct discussion within the team"). Any member may raise it, the member concerned included; the direct discussion is part of this review (steward survey, Team Management 7, 7 December 2026).
 - A TMLU review falls due under the TMLU procedures, or a member or the team asks for one (trigger of `bss:journey/tmlu-review-cycle`).
 - The team's work and members' commitments diverge (`bss:journey/team-work-planning-cycle`, stage 5), or a member returns from a long absence (`bss:journey/long-absence-cover`, stage 4).
 
@@ -64,7 +66,8 @@ The people in the review have reached a result about the commitments under revie
 
 Settled by the sources:
 
-- **A flag is not a review.** What an AI agent flags, or what progress tracking shows, is material for the people who review; the judgement is theirs (graph mode reason, a candidate).
+- **A flag is not a review.** What an AI agent flags, or what progress tracking shows, is material for the people who review; the judgement is theirs (graph mode reason, a candidate). Progress tracking only shows deviations; it never opens a review of a member (steward survey, Team Management 7).
+- **A held review comes before renegotiation.** A commitment is renegotiated in TMLU negotiation only after a review of it has been held (steward survey, Team Management 7).
 - **The content of a TMLU, and of its review, stays in the team.** Only a fact about a review leaves Responsibilities & TMLUs ([The Business Support Team keeps its own TMLU records](../policies/business-support-team-keeps-its-own-tmlu-records.md), points 1 and 4; point 4 *Proposed* there).
 - **The current TMLU stands until a renegotiated one replaces it** in the team's own TMLU records (`bss:catalog/contract/tmlu-record-keeping`, guarantee 1; `bss:catalog/contract/tmlu-negotiation`, guarantee 1).
 - **A review ends nobody's employment.** Only the Management Team ends employment ([invariant](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)); in this journey a termination is something the journey "leads to" in the Management Team, never a result of the review.
@@ -75,7 +78,7 @@ Not settled; each is an open question:
 
 - The direct discussion does not settle the commitment and the member does not agree that it is unmet.
 - A member with a personal stake in another member's review (the conflict-of-interest rule is Governance's and is not in a catalog).
-- Conflict coaching of the team's own members by a Conflict coach from the same team (the journey's stage 3 gap).
+- Conflict coaching of the team's own members: Business Support may coach its own team by a member not party to the matter (steward survey, Team Management 16), but no context-map row carries the matter from the team's own Responsibilities & TMLUs to Conflict coaching & advice (the journey's stage 3 gap).
 - The member leaves the team, or starts a long absence, while a review is open.
 
 ## Rules it depends on
@@ -107,10 +110,10 @@ A member's commitments, a flag or evidence set against them, that a named member
 
 ## Open questions
 
-1. **Whether the direct discussion is this capability.** The journey's stage 1 gap says "No capability names the direct discussion between members that comes before renegotiation", yet the stage uses TMLU review, whose graph description is a periodic review. Whether the direct discussion is part of the review or a capability of its own is for the steward.
+1. Settled; no longer open: the direct discussion is part of TMLU review (steward survey, Team Management 7, 7 December 2026). The journey's stage 1 gap can be closed in the graph.
 2. **The TMLU procedures.** Governance owns them; their content is not recorded: the interval of a scheduled review ("quarterly" is a proposal in the operating model), who takes part, who may ask for one and how a result is reached. The only context-map row carries them to TMLU facilitation, not to the team's own Responsibilities & TMLUs.
-3. **What counts as an unfulfilled commitment, and who says so.** Not recorded (glossary). Until it is, a review is opened on what a member raises, and no scenario states who may raise it.
-4. **The hand-over to conflict coaching.** The graph relates this capability to Conflict coaching & advice; no context-map row carries it from the team's own Responsibilities & TMLUs, and whether a Conflict coach may coach a disagreement inside the coach's own team is not decided (`bss.undecided.tmlu-commitment-coaching-for-team-without-link`).
+3. Settled; no longer open: an unfulfilled commitment is one missed by its agreed date, and any member may raise it, the member concerned included (steward survey, Team Management 7, 7 December 2026). The glossary term "Unfulfilled TMLU commitment" needs the same wording.
+4. **The hand-over to conflict coaching.** The graph relates this capability to Conflict coaching & advice; no context-map row carries it from the team's own Responsibilities & TMLUs (`bss.undecided.tmlu-commitment-coaching-for-team-without-link`). That Business Support may coach its own team by a member not party to the matter is settled (steward survey, Team Management 16).
 5. **How the steps already taken become known on escalation.** The Management Team learns from Business Support which steps were taken (domain map); how the fact that a direct discussion was held reaches Escalation process history is not described (`bss:catalog/contract/escalation-process-history`, open question 1).
 6. **What AI may read.** The mode lets AI flag commitments that no longer fit; nothing agreed says which agent may read a member's TMLU (for Data Management & Security). Who else in the team may read a TMLU is open in TMLU record keeping.
 7. **Where the result of a review is kept and for how long**, and whether it is part of the TMLU record and under the same retention.

@@ -10,6 +10,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Team decision log
@@ -33,7 +34,7 @@ The steward is accountable for the record being kept, not for the content of any
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI drafts each entry from the meeting; a member confirms the wording, since the log is what the team is held to."
+Candidate, from the graph: mode **AI-led and human-approved**, with **deterministic** as a secondary mode; provider **in-house**. Reason given there: "AI drafts each entry from the meeting; a member confirms the wording, since the log is what the team is held to." The member who confirms is the named role, the consensus steward (candidate), and recording the consensus and its log entry are one act (steward survey, Team Management 4, 7 December 2026).
 
 ## Starts when
 
@@ -48,7 +49,7 @@ The decision and its status are in the log, in wording a member has confirmed, a
 Settled by the sources:
 
 - **No consensus.** A matter the team has not reached consensus on is not recorded as a decision of the team (domain map, Consensus decisions & escalation; operating model, "Consensus, not voting").
-- **Wording not confirmed.** A drafted entry does not stand as the team's record until a member has confirmed its wording (graph, mode reason; candidate).
+- **Wording not confirmed.** A drafted entry does not stand as the team's record until the consensus steward has confirmed its wording (graph, mode reason; steward survey, Team Management 4).
 - **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself"; "whoever holds the record carries out the rule" (domain map, Decisions from review). The decision record is not disposed of while a hold covers it.
 
 Not settled; each is an open question:
@@ -93,10 +94,10 @@ Whether an entry holds personal data depends on the decision. The decision to op
 ## Open questions
 
 1. **Statuses and revisiting.** The graph says decisions are recorded with "their status" so members can "revisit them". No source names the statuses, or says how a decision is revisited, changed or replaced, and whether that needs a new consensus decision.
-2. **Who confirms the wording.** The graph's reason says "a member confirms"; the accountable candidate role is the consensus steward. Whether any member may confirm, or all must, is not recorded.
+2. Settled; no longer open: a named role confirms the record's wording, here the consensus steward (candidate); the consensus itself is the team's (steward survey, Team Management 4, 7 December 2026).
 3. **Retention period.** The retention schedule reaches the team's decision record, but no period for it is recorded, and the schedule's content is not in the repository.
 4. **No context-map row carries the retention schedule or a legal hold** from Records management & retention to Consensus decisions & escalation; the links the context map now records for Consensus decisions & escalation (the code of conduct and conflict-of-interest rule from Governance; the team's own failed hiring consensus to Consensus facilitation & escalation support; its own hiring decisions escalated to the Management Team) do not include one.
-5. **One recording or two.** Whether recording the outcome in Consensus decision-making and the entry in this log are one act or two is not settled (the same question is open for the Product Team).
+5. Settled; no longer open: recording a consensus in Consensus decision-making and its entry in this log are one act (steward survey, Team Management 4, 7 December 2026). The same question for the Product Team is that team's.
 6. **Decisions that name a person.** `bss:journey/member-hiring` uses this log at stage 2 only, not at stage 6 (selection). Whether a selection is logged, and how personal data in the log is limited, is not recorded.
 7. **Matters left undecided or escalated.** Whether the log also shows that a matter is undecided, or was taken to the Management Team, is not recorded (`bss:journey/unresolved-issue-escalation` uses the log for the resolution).
 8. **Other teams.** A Business Support journey notes that "where other teams record decisions is not modelled"; the Product Team graph holds a candidate `pt:capability/team-decision-record`.

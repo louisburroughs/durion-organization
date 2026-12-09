@@ -13,6 +13,13 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and mode; none agreed)
   - bss:catalog/capability/service-level-definition
   - bss:catalog/contract/service-level-definition
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
 ---
 
 # Service agreement management
@@ -58,12 +65,19 @@ Settled by the sources:
 - A change is put forward that Business Support has not decided: the agreement is not changed on it (journey order, stage 2 before stage 3).
 - Only one side has agreed: the agreement in force stays as it was (graph description, "Agreeing"; mode reason; the context-map link is two-way).
 
+Settled by a recorded decision:
+
+- The service is the Technical Team's. It is under a service agreement in the same way as Business Support's: the Technical Team drafts the service levels and is a party, the service catalog lists its services, and simple measures are reviewed (decisions-steward-survey.md, Shared Operations 10; needs agreement from `tech-experimentation-innovation` and `bss-service-management`).
+- The agreement is withdrawn: the offering is withdrawn with it (Shared Operations 10).
+- A service performance review finds a lasting shortfall: it feeds a change to the agreement, which still needs the providing team's decision and both sides' agreement (Shared Operations 11).
+- A new Business Support service: its check against the service standards (Service standards alignment) is finished before its service agreement is made (Business Support decisions, Service Management 5).
+- The Shared services agreement owner does not accept a change or withdrawal Business Support has decided: the current agreement stays in force, and the disagreement goes to escalation (Governance), which gives a new perspective and returns the matter to the two sides rather than deciding (Service Management 6).
+- The withdrawal or change would move a responsibility a decision from review assigned: it goes to the steward first, and nothing is withdrawn before the steward decides (Service Management 6).
+
 Not settled; each is an open question:
 
-- The withdrawal or change would move a responsibility a decision from review assigned to Business Support (journey gap, stage 2: "that needs the user's decision, not Business Support's alone").
-- The Shared services agreement owner does not agree to a change Business Support has decided.
 - Open requests for a service that changes or ends (journey gap, stage 4: no capability covers them).
-- Whether a changed agreement must first be checked against the service standards.
+- Whether a changed (not new) agreement must first be checked against the service standards.
 
 ## Rules it depends on
 
@@ -88,11 +102,11 @@ No catalog rule yet. Recorded in the maps, not yet as catalog entries:
 
 ## Open questions
 
-1. **A withdrawal that moves a responsibility.** Withdrawing a service a decision from review assigned to Business Support would move responsibility between teams (journey gap, stage 2). Where such a case goes, and whether the agreement may be withdrawn before the user decides, is not recorded.
-2. **Disagreement.** What happens when the Shared services agreement owner does not agree to a change Business Support has decided: whether Business Support's decision stands, whether the Management side can hold the agreement as it is, or whether it goes to escalation. Not recorded. The rule that an interface is never a routine approval gate is stated for Product Teams (`CLAUDE.md`, context-map design rules), and Business Support is not a Product Team.
-3. **Service standards.** Whether a changed agreement is checked against the service standards (Service standards alignment) before it is agreed; the lifecycle journey has that check at stage 3, this journey has no such stage.
+1. **A withdrawal that moves a responsibility.** Decided (Service Management 6): it goes to the steward first, and nothing is withdrawn before the steward decides.
+2. **Disagreement.** Decided (Service Management 6): the current agreement stays in force and the disagreement goes to escalation (Governance), which returns the matter to the two sides. No context-map row yet carries the escalation from Shared services management to Governance for this case.
+3. **Service standards.** Decided for a new service (Service Management 5): the check against the service standards precedes the agreement, as in the lifecycle journey. Whether a changed agreement is checked again is not recorded.
 4. **Open requests.** Whether the withdrawn agreement says what happens to open requests, or that sits only in Business Support (journey gap, stage 4).
 5. **Product Teams' voice.** How Product Teams, as customers, are heard on the terms and service levels (gap in `mgmt:journey/service-agreement-lifecycle`, stage 4).
 6. **What an agreement contains** and whether it states service levels itself or refers to the published ones. Business Support keeps service levels "in step with the service agreements"; the lifecycle journey "agrees" service levels at stage 4. Not settled.
 7. **First agreements and renewals.** No service agreement is recorded for any service; when one falls due for renewal, and what a first agreement needs, are not specified.
-8. **The Technical Team.** The Technical Team row ("Service agreements for research, tools and methods") has no cross-domain contract; this entry covers Business Support's services only.
+8. **The Technical Team.** Decided that its services are under agreements as Business Support's are (Shared Operations 10). Closed on 9 December 2026 (mgmt-076 with tech-081, Board choice): the Technical party to the row "Service agreements for research, tools and methods" is `tech:subdomain/packaging-dissemination`, through `tech:capability/technical-service-offering`, as a single contact point; the agreement names the subdomain that provides each service; Business Support's side stays `bss:subdomain/service-catalog-service-levels`. One cross-domain contract names that capability as the Technical side: [`shared-services-management-to-packaging-dissemination-service-agreements`](../contracts/shared-services-management-to-packaging-dissemination-service-agreements.md). The `parallel_with` edge between `pt:capability/contract-signature-routing` and `bss:capability/signature-routing` is pt-016, not decided here.

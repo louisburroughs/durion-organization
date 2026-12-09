@@ -17,6 +17,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 ---
 
 # Team risk reporting: capability contract
@@ -29,6 +32,7 @@ Promises the Management Team that what reaches Enterprise risk as the Technical 
 | --- | --- | --- | --- | --- |
 | Progress of the team's work | How the team's planned work stands (`tech:capability/progress-tracking`; `tech:journey/team-risk-reporting`, stage 1) | Project management; Work coordinator (`tech:role/work-coordinator`) | no | always |
 | The work plan and members' commitments | The planned work and how it is matched to members' TMLU commitments, including unmatched work (graph mode reason: "plans, commitments") | Project management; the commitments themselves are held in Responsibilities & TMLUs, same domain | yes: a commitment is one member's; held in the team's own TMLU records | always |
+| A gap replanning did not close | Work the plan counts on that cannot be met in time even after replanning (`tech:capability/team-work-planning`, guarantee 8; Team Management 14) | Project management | no | when Team work planning reports one |
 | Spend against the operating budget | Where spending diverges from the team's operating budget (`tech:capability/budget-tracking`; graph edge "source of budget risk") | Team budget & profit-share allocation; Team budget steward (`tech:role/team-budget-steward`) | no | always |
 | What a team risk is, and how it is described | The terms a risk to the team's work, commitments or budget is put in. Open: nothing is defined (entry, open question 2) | Open | no | Open |
 | A reporting point | That a reporting period for enterprise risk has opened, or a reporting point of the team's own has fallen due. Open: when reporting happens (entry, open question 3) | Enterprise risk (Management Team); an input fact, not a request to approve | no | Open |
@@ -47,15 +51,18 @@ Promises the Management Team that what reaches Enterprise risk as the Technical 
 1. A reporting point has been reached: a reporting period for enterprise risk has opened, or a new risk to the team's work or budget has appeared (specification, first scenario, Given; `mgmt:journey/enterprise-risk-reporting-cycle`, trigger; `tech:journey/team-risk-reporting`, trigger). Open: what a reporting point is (entry, open question 3).
 2. A team risk report has been drafted (graph mode reason; specification, "A drafted report reports nothing until the Work coordinator has approved it").
 3. The Work coordinator has approved the report (graph mode; same scenario).
+4. The team has agreed the report by consensus before it is sent to Enterprise risk (open register tech-068; "the team's own rules" read as the Technical Team's consensus).
 
 ## Guarantees
 
-1. Nothing is reported to the Management Team until the Work coordinator has approved the report; a drafted report reports nothing, and the enterprise risk position rests on nothing in it ("A drafted report reports nothing until the Work coordinator has approved it").
+1. Nothing is reported to the Management Team until the Work coordinator has approved the report and the team has agreed it by consensus (precondition 4); a drafted report reports nothing, and the enterprise risk position rests on nothing in it ("A drafted report reports nothing until the Work coordinator has approved it").
 2. An approved report of the team's risks reaches the Management Team, in Enterprise risk ("The team's risks are reported to the Management Team once the report is approved"). Open: over which agreed link (entry, open question 1).
 3. The report is in the Technical Team's own terms; the team does not translate it into the enterprise risk taxonomy (same scenario; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
 4. A report agrees no treatment of any risk and changes no work plan, TMLU or operating budget ("Reporting agrees no treatment and changes no plan").
 5. Technical risk found in architecture decisions is not reported as team risk; it stays with Technical risk reporting ("Technical risk found in architecture decisions is not reported as team risk").
 6. A report names no member ("A team risk report names no member"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 4). *Proposed shape.*
+7. A gap that remains after Team work planning has replanned for something the plan counts on and cannot meet in time is taken in as a team risk ("A gap replanning did not close is taken in as a team risk"; Team Management 14). For the team's method or tooling for a mandatory change, Shared services management is told directly by Team work planning; this capability does not decide what gives way.
+8. The team pushes one approved report per cycle; when it finds no risk the report says "no risk"; the report carries the team's residual key-person dependency and continuity input, as aggregates, naming no member ("One approved report is given each cycle, saying no risk when there is none"; Risk & Compliance 5).
 
 ## Error behaviour
 
@@ -66,7 +73,7 @@ All codes are new in this run and are reported for `errors.md`.
 | A report is to reach the Management Team, or to be read as reported, and the Work coordinator has not approved it | `tech.not-ready.team-risk-report-not-approved` | Nothing is reported (guarantee 1) | Puts the drafted report to the Work coordinator; the Management side waits or asks for the report |
 | A report is to be approved and none has been drafted | `tech.not-ready.team-risk-report-not-drafted` | Nothing is approved or reported | Drafts the report first |
 | The Work coordinator declines the drafted report | `tech.declined.team-risk-report-not-accepted` | The draft does not stand and nothing is reported | Changes the draft and proposes it again |
-| A report is asked for and no risk to the team's work, commitments or budget is found | `tech.not-found.no-team-risk-to-report` | Open: whether a report saying so is given | Nothing; asks again at the next reporting point |
+| A report is asked for and no risk to the team's work, commitments or budget is found | `tech.not-found.no-team-risk-to-report` | The approved report for the cycle says "no risk" and is given (guarantee 8; Risk & Compliance 5); the code is no longer raised for a cycle's report | Nothing; asks again at the next reporting point |
 | A report is asked about and none exists | `tech.not-found.no-team-risk-report` | Nothing is returned; a draft is not returned in its place | Checks which report is meant |
 | The capability is asked to assess, rank, treat or accept a risk, or to change a work plan, a TMLU or the budget | `tech.declined.outside-team-risk-reporting` | Nothing changes (guarantee 4) | Enterprise risk for assessment and treatment; Team work planning, Responsibilities & TMLUs or Team budget & profit-share allocation for the change |
 | A technical risk found in architecture decisions is put forward to be reported as team risk | `tech.declined.technical-risk-not-reported-as-team-risk` | It is not reported under this contract (guarantee 5) | Takes it to Technical risk reporting (`tech:capability/technical-risk-reporting`) |
@@ -74,8 +81,8 @@ All codes are new in this run and are reported for `errors.md`.
 | An approved report is to be carried to Enterprise risk, and no context-map row carries it | `tech.undecided.team-risk-report-link-not-agreed` | The approved report stands in the Technical Team; nothing is carried on an assumed link | Stops and raises the open question (entry, open question 1) |
 | It is needed what makes something a team risk, or how it is described or rated, and nothing is defined | `tech.undecided.team-risk-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | It is needed when reporting happens, and no reporting point is agreed | `tech.undecided.team-risk-reporting-point-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
-| A breached sandbox isolation, a fixed date that cannot be met or a dependency on a single member is put forward, and no rule says whether or how it is reported here | `tech.undecided.team-risk-scope-not-defined` | Nothing is reported under this contract on an assumption | Stops and raises the open question (entry, open questions 5, 6 and 8) |
-| It is needed whether the team must agree the report by consensus before it is approved, and no rule says | `tech.undecided.team-risk-report-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 4) |
+| A breached sandbox isolation or a dependency on a single member is put forward, and no rule says whether or how it is reported here (a fixed date that cannot be met after replanning is taken in, guarantee 7) | `tech.undecided.team-risk-scope-not-defined` | Nothing is reported under this contract on an assumption | Stops and raises the open question (entry, open questions 5 and 8) |
+| A report is to be sent to Enterprise risk and the team has not agreed it by consensus | `tech.not-ready.team-risk-report-not-agreed` (new; listed in the notes) | Nothing is reported (guarantee 1) | Puts the report to the team's consensus (Consensus decision-making), then sends it |
 
 ## Rules enforced
 
@@ -108,9 +115,9 @@ No edge to the other stage 1 capabilities (Business Support's Team risk reportin
 
 1. No context-map row carries the team's delivery and financial risk to Enterprise risk; guarantee 2 and the second output rest on a graph edge and the Management domain map only (entry, open question 1).
 2. What a team risk is and how it is described (entry, open question 2).
-3. When reporting happens, and whether a report is given when there is nothing to report; precondition 1 rests on it (entry, open question 3).
-4. Whether the team agrees the report by consensus before the Work coordinator approves it (entry, open question 4).
-5. A breached sandbox isolation, a fixed date that cannot be met and a dependency on a single member (entry, open questions 5, 6 and 8).
+3. When reporting happens; precondition 1 rests on it (entry, open question 3). Settled (Risk & Compliance 5): one approved report is given each cycle, and it says "no risk" when there is none (guarantee 8).
+4. *Closed (open register tech-068, 9 December 2026):* the team agrees its risk report by consensus before it is sent to Enterprise risk; "the team's own rules" is read as the Technical Team's consensus (entry, open question 4).
+5. A breached sandbox isolation and a dependency on a single member (entry, open questions 5 and 8). A fixed date that cannot be met is settled (Team Management 14): a gap left after replanning is taken in here (guarantee 7).
 6. One report or two with Technical risk reporting, and which role sends it (entry, open question 7).
 7. Nothing takes in what comes back from the Management Team: risk insight (stage 6 of the journey) and agreed treatments have no row to Project management (entry, open question 9).
 8. Whether the Team budget steward approves the financial part of the report (entry, open question 10).

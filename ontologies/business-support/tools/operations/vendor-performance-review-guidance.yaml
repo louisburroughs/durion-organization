@@ -42,7 +42,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Asking is the team's choice. An input fact, never something this operation approves. From Purchasing & outside services (Product Team); in this journey from People-practice training & materials, with no context-map row (contract open questions 1 and 4)."
+        note: "Asking is the team's choice. An input fact, never something this operation approves. From Purchasing & outside services (Product Team); in this journey from the People-practice trainer (People-practice training & materials), on request, for its Training provider review (steward survey, People Enablement 8 and 9); no context-map row yet (contract open question 4)."
       - fact: "The vendor under review"
         from: "open"
         personal_data: false
@@ -66,7 +66,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "bss.not-ready.vendor-under-review-not-stated"
       - "bss.declined.vendor-review-stays-with-team"
@@ -86,7 +86,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the guidance handed to the team was sound; never the team's review of its vendor."
     open: true
-    open_note: "Contract open questions 1, 2 and 5: which teams may ask (the asker in this journey is not a Product Team), no standing method or checklist is written, and whether any tracking is done outside the team."
+    open_note: "Contract open questions 1, 2 and 5: which teams may ask beyond this journey (the People-practice trainer's request for a training provider is settled, guarantee 6), no standing method or checklist is written, and whether any tracking is done outside the team."
 
   - id: "bss:operation/vendor-performance-review-guidance/list-vendor-performance-review-guidance"
     purpose: "List the vendor performance review guidance handed to teams, for the review afterwards."

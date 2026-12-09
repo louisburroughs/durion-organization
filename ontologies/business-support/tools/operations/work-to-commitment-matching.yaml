@@ -4,8 +4,11 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Kept visible: no operation here changes a TMLU commitment, states a staffing need, keeps a
-# TMLU record or passes the content of a TMLU on. What an AI agent may read of a member's
-# commitments is not decided, so every operation that would read them is marked open.
+# TMLU record or passes the content of a TMLU on. Decided (steward survey, Team Management 8,
+# 7 December 2026): work is planned first, then matched; matching, and an AI agent proposing a
+# match, reads commitment facts only (capacity, availability); a match stands on the member's
+# acceptance within the agreed plan, and the work coordinator only confirms that the record
+# matches that acceptance (the mode still needs a named role to confirm before effect).
 
 id: "bss:tools/operations/work-to-commitment-matching"
 status: draft
@@ -23,7 +26,7 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "bss:operation/work-to-commitment-matching/list-unmatched-work"
-    purpose: "List the planned work that no member's commitments cover or that no member has confirmed."
+    purpose: "List the planned work that no member's commitments cover or that no member has accepted."
     kind: query
     when_to_use: >-
       Use it after matching, or when the plan or a TMLU changes, to see which planned work is unmatched,
@@ -32,16 +35,16 @@ operations:
       It changes nothing and shows no commitment's content. It states no staffing need and decides nothing
       about what follows for the unmatched work.
     inputs:
-      - fact: "Which planned work is matched to which member, who confirmed it"
+      - fact: "Which planned work is matched to which member, who accepted it"
         from: "bss:subdomain/project-management"
         personal_data: true
         required: always
         note: ""
     outputs:
-      - fact: "Which planned work no member's commitments cover, or no member has confirmed"
+      - fact: "Which planned work no member's commitments cover, or no member has accepted"
         to: "bss:role/bss-work-coordinator"
         personal_data: false
-      - fact: "Which planned work no member's commitments cover, or no member has confirmed"
+      - fact: "Which planned work no member's commitments cover, or no member has accepted"
         to: "bss:role/bss-tmlu-record-keeper"
         personal_data: false
     preconditions: [1]
@@ -64,34 +67,33 @@ operations:
     purpose: "Propose which planned work matches which member's recorded commitments."
     kind: command
     when_to_use: >-
-      Use it when work has been planned or replanned, or a member's TMLU has been recorded or revised, to
-      prepare the match for the member's confirmation and the work coordinator's approval.
+      Use it when work has been planned or replanned and the plan agreed by the team, or a member's TMLU
+      has been recorded or revised, to prepare the match for the member's acceptance.
     when_not_to_use: >-
-      It records no match: the member must confirm and the work coordinator approve. Never use it to
-      change a commitment or to state a staffing need.
+      It records no match: the member must accept the work within the agreed plan. Never use it on a
+      draft plan, to read the content of a TMLU, to change a commitment or to state a staffing need.
     inputs:
       - fact: "Which work the team plans, and which member is planned to do it"
         from: "bss:subdomain/project-management"
         personal_data: true
         required: always
-        note: "Whether a draft plan is enough is open (contract open question 5)."
-      - fact: "What members have committed to in their TMLUs"
+        note: "The plan the team agreed by consensus; a draft is not enough (steward survey, Team Management 8)."
+      - fact: "Facts about members' commitments: capacity and availability"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
-        required: open
-        note: "What of it matching, or an AI agent doing it, may read is open (contract open question 1)."
+        required: always
+        note: "Commitment facts only, never the content of a TMLU (steward survey, Team Management 8)."
     outputs:
       - fact: "The proposed match of planned work to members"
         to: "bss:role/bss-work-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "bss.not-ready.own-planned-work-not-set-out"
       - "bss.not-ready.own-member-commitments-not-recorded"
       - "bss.declined.own-matching-changes-no-commitment"
-      - "bss.undecided.own-tmlu-commitments-for-matching"
-      - "bss.undecided.own-planning-and-matching-order"
+      - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
     permission: "bss:permission/work-to-commitment-matching/propose-work-match"
     callers:
       roles:
@@ -102,18 +104,19 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "The proposed match, once the member has confirmed the work assigned against the member's TMLU."
-    open: true
-    open_note: "What an AI agent may read of members' commitments is open, so the agent runs only in a session a person drives (contract open question 1)."
+      what_is_approved: "That the match put to the member is the one proposed; the match stands only on the member's acceptance (steward survey, Team Management 8)."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/work-to-commitment-matching/approve-work-match"
-    purpose: "Approve a proposed match that the member has confirmed, so that the work is recorded as matched."
+    purpose: "Record a match the member has accepted within the agreed plan, so that the work is recorded as matched."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Business Support work coordinator role confirms a proposed match the
-      member has confirmed against the member's TMLU.
+      Use it when the member has accepted the work assigned within the plan the team agreed. The work
+      coordinator adds no approval of their own and only confirms that the record matches the member's
+      acceptance (steward survey, Team Management 8).
     when_not_to_use: >-
-      Never called by an AI agent, and never without the member's confirmation. It changes no commitment
+      Never called by an AI agent, and never without the member's acceptance. It changes no commitment
       and no work plan.
     inputs:
       - fact: "The proposed match of planned work to members"
@@ -121,20 +124,22 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "That the member confirms the work assigned against the member's TMLU"
+      - fact: "That the member accepts the work assigned within the agreed plan"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "The member's own confirmation; no role in the graph stands for a member."
+        note: "The member's own acceptance; no role in the graph stands for a member."
     outputs:
-      - fact: "Which planned work is matched to which member, who confirmed it"
+      - fact: "Which planned work is matched to which member, who accepted it"
         to: "bss:subdomain/project-management"
         personal_data: true
+      - fact: "Evidence of delivered work against the member's commitments"
+        to: "bss:role/bss-tmlu-record-keeper"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 6, 7]
     errors:
       - "bss.not-ready.own-matching-member-not-confirmed"
-      - "bss.not-ready.own-matching-not-approved"
     permission: "bss:permission/work-to-commitment-matching/approve-work-match"
     callers:
       roles:
@@ -145,14 +150,15 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "That the work is recorded as matched to the member who confirmed it."
+      what_is_approved: "That the record matches the member's acceptance within the agreed plan (steward survey, Team Management 8); not an approval of the match."
     open: true
-    open_note: "What the approval adds to the member's confirmation, and what happens when a member does not confirm, are open (contract open questions 2 and 3)."
+    open_note: "Settled: no approval beyond the member's acceptance (steward survey, Team Management 8). Still open: what happens when a member does not accept (contract open question 3), and when the evidence of delivered work is passed on (contract open question 7)."
 
 events: []
 
 open_questions:
   - "No event is written: every hand-over stays inside Team Management, where the context map records no links and no cross-domain contract exists."
-  - "The member's confirmation is an input fact, not an operation: the graph has no role id for a team member as such."
+  - "The member's acceptance is an input fact, not an operation: the graph has no role id for a team member as such."
+  - "The operation id approve-work-match is kept so the permission id stays stable; it now records an accepted match and approves nothing (steward survey, Team Management 8)."
   - "No operation acts on unmatched work: what follows is not decided (contract open question 4)."
   - "Members' commitments are personal data from the team's own TMLU records; no review of the AI-agent and personal-data flags by Data Management & Security has been done."

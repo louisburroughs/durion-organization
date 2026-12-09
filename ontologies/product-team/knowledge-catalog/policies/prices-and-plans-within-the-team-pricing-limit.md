@@ -12,6 +12,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
   - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
 ---
 
 # The team sets its own prices and plans, within the team pricing limit
@@ -24,6 +25,7 @@ Draft. Not agreed until a steward approves it.
 2. **Within the limit.** Prices and plans are set within the Management Team's pricing limits. The team does not set, change or waive the limit: the Management Team sets it, in Governance, and Business Support publishes it in the service catalog.
 3. **Advice stays advice.** Business Support advises on pricing; the team decides, and the advice never becomes approval.
 4. **One limit.** Service credits and refunds fall under the same team pricing limit; no separate limit exists for them.
+5. **A price outside the limit.** The team sends it to Governance as a request. Governance's answer approves that one price (or credit or refund) as a recorded exception and does not change the limit. A change of the limit is a separate act under Governance's reserved authority, published by Business Support, after which prices are re-checked (open register pt-022).
 
 ## Where it comes from
 
@@ -41,7 +43,6 @@ Draft. A policy, not an invariant: Durion's choice of what is delegated and wher
 ## What this entry does not say
 
 - What the limit measures (a floor, a ceiling, a discount, a margin) or its value. Neither is defined (Product Team domain map, open question 1).
-- What happens when the team's preferred price falls outside the limit. No route to Governance is described.
 - That the team agrees prices and plans by consensus. The journey *Introducing or changing prices and plans* has "Team agreement of prices and plans" (stage 5) and the team's collective matters are decided by [consensus, never by voting](../invariants/consensus-not-voting.md); no domain-map line says which pricing matters are collective, so the capability entries carry it as a reading, not this rule.
 - Whether a discount or non-standard term agreed with one customer counts against the limit.
 - Any law on pricing (US or Canada): none is in the RAG.

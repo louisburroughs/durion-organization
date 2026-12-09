@@ -6,8 +6,8 @@
 # Scope: tech:journey/shared-vendor-reselection, stage 1, and the capability contract only.
 # Kept visible: no operation here changes a product, requires anything of a team, selects a
 # vendor, ends a contract or assesses supplier risk. The approval blocks are the Sourcing analyst's
-# review AFTER the effect. The approval of a changed recommendation (secondary mode, AI-led and
-# human-approved) is not an operation here: which role approves, and in which capability, is open.
+# review AFTER the effect. The approval of a changed recommendation is not an operation here: it sits in
+# Build-or-buy evaluation (steward survey, Architecture & Standards 13).
 
 id: "tech:tools/operations/recommended-component-watch"
 status: draft
@@ -25,7 +25,7 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/recommended-component-watch/record-outside-change"
-    purpose: "Record that a vulnerability advisory, a licence change or an end of support affects a component the Technical Team has recommended."
+    purpose: "Record that a vulnerability advisory, a licence change, an end of support, a vendor failure or an unmet requirement affects a component the Technical Team has recommended."
     kind: command
     when_to_use: >-
       Use it when an outside change is detected for a component the register shows as recommended.
@@ -44,6 +44,11 @@ operations:
         personal_data: false
         required: always
         note: "Open: advisories from Business Support's Security operations & incident response arrive on no context-map row (contract open question 4)."
+      - fact: "A supplier-risk finding"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "From Supplier risk and exit planning (steward survey, Architecture & Standards 13); no context-map row yet."
       - fact: "The limits of unattended watching"
         from: "open"
         personal_data: false
@@ -54,13 +59,12 @@ operations:
         to: "tech:role/sourcing-analyst"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 6]
+    guarantees: [1, 6, 7]
     errors:
       - "tech.not-found.recommendation-not-in-register"
       - "tech.undecided.what-counts-as-a-recommendation"
       - "tech.provider-unavailable.outside-change-sources-not-readable"
       - "tech.undecided.component-watch-limits-not-set"
-      - "tech.undecided.vendor-failure-outside-component-watch"
       - "tech.declined.register-is-not-the-shipped-component-record"
     permission: "tech:permission/recommended-component-watch/record-outside-change"
     callers:
@@ -74,14 +78,15 @@ operations:
       moment: after_effect
       what_is_approved: "That what was recorded matches the outside change detected, and that no change was missed."
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: what counts as a recommendation, the limits, vendor failure, unreadable sources."
+    open_note: "Contract open questions 1, 2 and 6: what counts as a recommendation, the limits, unreadable sources. Vendor failure is decided (Architecture & Standards 13)."
 
   - id: "tech:operation/recommended-component-watch/propose-recommendation-review"
-    purpose: "Put the recommendation an outside change affects up for review, with the watch's proposal to confirm, change or withdraw it."
+    purpose: "Put the recommendation an outside change affects up for review in Build-or-buy evaluation, with the watch's proposal to confirm, change or withdraw it."
     kind: command
     when_to_use: >-
-      Use it after an outside change is recorded, so the Sourcing analyst reviews the recommendation it
-      affects. The proposal is a proposal only.
+      Use it after an outside change is recorded: the finding triggers Build-or-buy evaluation, which
+      approves any changed recommendation (steward survey, Architecture & Standards 13). The proposal is a
+      proposal only.
     when_not_to_use: >-
       It changes no recommendation, tells no adopting team and requires nothing of anyone. It never
       selects a replacement vendor or decides that a vendor must be replaced.
@@ -97,17 +102,17 @@ operations:
         note: "When a licence changed; no context-map row from Business Support's Intellectual property support (contract open question 4)."
     outputs:
       - fact: "A recommendation put up for review"
-        to: "tech:role/sourcing-analyst"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
       - fact: "A finding about a shared component's vendor"
-        to: "tech:role/sourcing-analyst"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
     preconditions: [1, 2]
     guarantees: [2, 3, 4, 5]
     errors:
       - "tech.not-found.no-outside-change-recorded"
       - "tech.undecided.component-watch-limits-not-set"
-      - "tech.undecided.vendor-replacement-decision-not-defined"
+      - "tech.not-ready.recommendation-change-not-approved"
       - "tech.declined.selection-holds-no-contract-and-runs-no-change"
       - "tech.declined.components-are-provided-not-run"
       - "tech.declined.recommendation-is-not-a-requirement"
@@ -124,14 +129,14 @@ operations:
       moment: after_effect
       what_is_approved: "That the recommendation put up for review is the one the change affects; never the change to the recommendation itself."
     open: true
-    open_note: "Contract open questions 3 and 4: who approves a changed recommendation; licence advice and findings for Procurement on no context-map row."
+    open_note: "Contract open question 4: licence advice and supplier-risk findings on no context-map row. Who approves a changed recommendation is decided (Build-or-buy evaluation; Architecture & Standards 13)."
 
   - id: "tech:operation/recommended-component-watch/hand-over-recommendation-change"
     purpose: "Pass an approved confirmation, change or withdrawal of a recommendation to the register, so adopters can be warned."
     kind: command
     when_to_use: >-
-      Use it only once a role has approved the change to the recommendation. The register and the
-      Component maintainer take it from there.
+      Use it only once Build-or-buy evaluation has approved the change to the recommendation. The
+      register and the Component maintainer take it from there.
     when_not_to_use: >-
       Never use it on the watch's proposal alone: an unapproved change is refused and the
       recommendation stands as it was. It warns no team itself and changes nothing in any product.
@@ -141,10 +146,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The approval of a changed recommendation"
-        from: "open"
+        from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: always
-        note: "Which role approves, and in which capability, is open (contract open question 3)."
+        note: "Approved in Build-or-buy evaluation (steward survey, Architecture & Standards 13)."
     outputs:
       - fact: "A change to a recommendation"
         to: "tech:subdomain/reusable-frameworks-components"
@@ -153,7 +158,6 @@ operations:
     guarantees: [3]
     errors:
       - "tech.not-ready.recommendation-change-not-approved"
-      - "tech.undecided.recommendation-change-approver-not-defined"
       - "tech.not-found.recommendation-not-in-register"
     permission: "tech:permission/recommended-component-watch/hand-over-recommendation-change"
     callers:
@@ -167,8 +171,8 @@ operations:
       approver_role: "tech:role/sourcing-analyst"
       moment: after_effect
       what_is_approved: "That only an approved change was passed to the register, and that it was passed as approved."
-    open: true
-    open_note: "Contract open question 3: the approval this operation waits on is not designed here."
+    open: false
+    open_note: "Closed by the steward survey (Architecture & Standards 13): the approval is Build-or-buy evaluation's."
 
   - id: "tech:operation/recommended-component-watch/list-outside-changes"
     purpose: "List the outside changes recorded and the recommendations put up for review, for the review afterwards or for shared vendor selection."
@@ -207,8 +211,7 @@ operations:
     open_note: "Contract open question 7: what the review covers and what follows a missed or false finding."
 
 open_questions:
-  - "No operation approves a changed recommendation: the secondary mode says a role approves, but which role and in which capability is open (contract open question 3)."
-  - "No operation passes a finding to Procurement or takes advisories and licence advice from Business Support: no context-map row (contract open question 4)."
-  - "No operation covers a vendor failing or no longer meeting requirements (contract open question 5)."
+  - "No operation approves a changed recommendation: Build-or-buy evaluation approves it (steward survey, Architecture & Standards 13), so the secondary mode AI-led and human-approved has no operation here."
+  - "No event takes supplier-risk findings from Procurement or advisories and licence advice from Business Support: no context-map row (contract open question 4)."
   - "The secondary mode deterministic has no operation of its own: which part of the watch is plain code is not recorded."
   - "Other journeys use this capability; those uses are outside this design."

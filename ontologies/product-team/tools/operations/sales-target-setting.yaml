@@ -76,7 +76,7 @@ operations:
     when_not_to_use: >-
       Never use it for a draft the team has not agreed, or on a vote or a tie-breaker.
       Never use it with no person present.
-      It sends nothing to Team budget & P&L: no context-map row carries the targets there.
+      It sends nothing to Team budget & P&L: the targets reach the budget only as the revenue expectation (steward survey, Marketing & Analytics Enablement other 18).
     inputs:
       - fact: "The draft of the sales targets"
         from: "pt:subdomain/sales-customer-contracts"
@@ -94,21 +94,21 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6, 7]
     errors:
       - "pt.not-ready.sales-targets-not-drafted"
       - "pt.declined.consensus-not-reached"
       - "pt.declined.vote-or-tie-breaker"
-      - "pt.undecided.decision-revisiting"
-      - "pt.undecided.sales-targets-handover-to-budget-not-agreed"
+      - "pt.not-ready.no-consensus-decision-to-record"
+      - "pt.not-permitted.sales-targets-sent-to-budget-directly"
     permission: "pt:permission/sales-target-setting/publish-agreed-sales-targets"
     callers:
       roles:
         - "pt:role/account-executive"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Changing agreed targets and their way to the budget are open (contract open questions 3 and 4)."
+    open: false
+    open_note: "Settled: targets reach the budget only as the revenue expectation (Marketing & Analytics Enablement other 18); agreed targets are reopened only by the team's consensus (Management 7; contract guarantee 7)."
 
   - id: "pt:operation/sales-target-setting/read-sales-targets"
     purpose: "Read the team's sales targets and their measures, or a draft marked as a draft."
@@ -148,6 +148,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row carries the targets to Team budget & P&L or the draft to Consensus decisions & escalation (contract open questions 4 and the notes)."
-  - "The Team finance steward reads the targets for the budget inside the team; whether that read is the hand-over to Team budget & P&L is open."
+  - "No event is written: the targets stay inside Go-to-Market (Marketing & Analytics Enablement other 18), and no context-map row carries the draft to Consensus decisions & escalation."
+  - "The Team finance steward may read the targets as a team member; that read is not a hand-over to Team budget & P&L, which receives only the revenue expectation."
   - "The personal-data flags assume targets name no customer; not reviewed by Data Management & Security."

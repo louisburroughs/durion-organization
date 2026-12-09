@@ -15,6 +15,8 @@ sources:
   - mgmt:catalog/contract/role-competency-definition
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:rag/organizational-operating-model
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 ---
 
 # Technical skills framework
@@ -61,10 +63,14 @@ Settled by the Management domain map:
 
 - The framework determines no role a person is hired into and no base pay: the Management Team determines both (Decisions from review, "How are roles and base pay set?").
 
+Settled by the Technical steward survey, 7 December 2026:
+
+- The technical skills framework and the Management Team's role and pay framework are drafted in parallel, and neither waits for the other; it is the publication of the advancement criteria, not the framework, that reads the published role and pay framework as a precondition (Talent Development 2). Needs agreement from `mgmt-human-resources`.
+
 Not settled by any recorded decision; each is an open question:
 
-- The framework and the Management Team's role competencies say different things. Which prevails is not decided (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5; `mgmt.undecided.competencies-and-technical-skills-framework`).
-- No framework has been approved yet when role competencies for a technical role are to be defined, or when a person is to be assessed.
+- The framework and the Management Team's role competencies say different things. *Decided (Management steward survey, Human Resources 12):* competencies are published with each role in Talent acquisition, and the skills framework is read against them and must fit them, so a revision that does not fit is not approved and the competencies stand (`mgmt.undecided.competencies-and-technical-skills-framework` is no longer used here; the gap in `tech:journey/technical-skills-framework-upkeep`, stage 5, is settled).
+- No framework has been approved yet when a person is to be assessed. (When role competencies for a technical role are to be defined, neither framework waits for the other: Talent Development 2.)
 - The framework is revised while a person's assessment, development plan or advancement review rests on the earlier version.
 - The team does not reach consensus on a revision (upkeep journey, stage 4).
 
@@ -94,8 +100,8 @@ Not settled by any recorded decision; each is an open question:
 
 ## Open questions
 
-1. Whether the Management Team must agree the technical skills framework, or only be informed, and which prevails where the framework and the role competencies differ (gap in `tech:journey/technical-skills-framework-upkeep`, stage 5; Role competency definition, open question 6). The Technical graph says the role frameworks are what "the skills framework must fit"; the Management contract takes the skills framework as an input to the competencies. The two directions are not reconciled by any decision.
-2. What stage 2 of *Defining and publishing roles and base pay* asks of this capability: reading the approved framework, or revising it together with the competencies. No scenario covers a revision started from that stage.
+1. Partly settled (Talent Development 2): the two frameworks are drafted in parallel and neither waits; the existing `parallel_with` edge in the graph holds. Which prevails where the framework and the role competencies differ is decided: the framework must fit the published competencies (Human Resources 12). Still open: whether the Management Team must agree the technical skills framework, or only be informed (Role competency definition, open question 6).
+2. Partly settled (Talent Development 2): stage 2 of *Defining and publishing roles and base pay* runs in parallel with the framework's own drafting and does not wait for it. Whether that stage may start a revision of the framework is not recorded, and no scenario covers one.
 3. Whether the framework stands on the accountable role's approval, or needs the Technical Team's consensus first (upkeep journey, stage 4, a candidate). The graph's mode reason says only "a role must approve them".
 4. What the framework holds (which skills, how many levels, how a level is described) is not recorded. Nothing here assumes it.
 5. Whether the framework covers only people placed in the Technical Team (graph description), or also technical roles in Product Teams and Business Support, whose competencies the Management Team defines. The transfer journeys use it to match members to another team's need.

@@ -16,11 +16,13 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
 ---
 
 # Finance system configuration: capability contract
 
-Promises Accounting & financial reporting, and through it the rest of Finance & Investor Relations, that the finance system can hold a funding envelope against each product and team concerned, in a change a role holder approved, with the data already in the system intact, and that configuration never sets or alters an envelope. It covers only that change (`mgmt:journey/portfolio-capital-allocation`, stage 6); the capability's other configuration and data changes are not covered.
+Promises Accounting & financial reporting, and through it the rest of Finance & Investor Relations, that the finance system can hold a funding envelope against each product and team concerned, in a tested, reversible change a role holder approved, made only after the capital allocation is approved and only where an envelope needs new accounts or forms, by someone who does not post entries, with the data already in the system intact, and that configuration never sets or alters an envelope. It covers only that change (`mgmt:journey/portfolio-capital-allocation`, stage 6); the capability's other configuration and data changes are not covered.
 
 ## Inputs
 
@@ -29,6 +31,8 @@ Promises Accounting & financial reporting, and through it the rest of Finance & 
 | The change needed | That funding envelopes are to be recorded in the books for named products and teams, and what the finance system cannot yet hold. Open: what is configured for an envelope (entry, open question 3) | Accounting & financial reporting (funding envelope accounting; same subdomain) | no | always |
 | That the platform work a change needs is done | A fact about the platform: accounts, integrations or vendor contact | Workplace technology & support | no | when a change needs platform work. Open: how the need reaches it (entry, open question 5) |
 | The approval or the decline of a prepared change | A role holder's decision on the change | Financial controller (candidate role). Open: who may approve (entry, open question 2) | no | always, before a change takes effect |
+| That the capital allocation is approved | The board's approval after the Management Team's consensus (Finance & Investor Relations 2 and 3) | Capital planning (capital allocation; same domain) | no | always |
+| The test result of a prepared change | That the change was tested before use (Finance & Investor Relations 3). Open: how a test is run and recorded | Accounting & financial reporting (same subdomain) | no | always, before a change takes effect |
 
 ## Outputs
 
@@ -44,6 +48,8 @@ No input or output is a fact about a person. The finance system's other data may
 1. The change needed is stated: funding envelopes are to be recorded in the books for the products and teams concerned (`mgmt:journey/portfolio-capital-allocation`, stage 6; `mgmt:journey/finance-system-change`, stage 1, "Statement of the change"; specification, "An approved change lets the finance system hold funding envelopes").
 2. The change is a change to the system's configuration or data, not to its platform (Management domain map, Decisions from review, "Who runs the corporation's HR/payroll and finance systems?"; specification, "Platform work is not done as configuration").
 3. Where a change needs platform work, Workplace technology & support has done it (Management context map, Workplace technology & support to Accounting & financial reporting). Open: what a change does while it waits (entry, Exceptions).
+4. The capital allocation has been approved, and an approved envelope needs accounts or a form the finance system does not yet hold (Finance & Investor Relations 3; specification, "No change is made for an allocation that is not approved"; "No change is made when the envelope fits the accounts and forms already held").
+5. For a change to take effect: it has been tested (Finance & Investor Relations 3; specification, "An untested change does not take effect").
 
 ## Guarantees
 
@@ -52,6 +58,9 @@ No input or output is a fact about a person. The finance system's other data may
 3. A configuration change never sets or alters a funding envelope; an envelope comes only from the decided capital allocation ("Configuration does not set or alter a funding envelope").
 4. The data already in the finance system, the actuals in the books among it, is as it was after a change takes effect ("The data in the finance system is intact after a change"; rests on the candidate outcome of `mgmt:journey/finance-system-change`).
 5. Platform matters (accounts, integrations, vendor contact) are not changed here ("Platform work is not done as configuration").
+6. No change is made for an allocation that is not approved, or where the accounts and forms already held fit the approved envelopes (Finance & Investor Relations 3).
+7. Every change in effect can be reversed to the configuration held before it ("A change in effect can be reversed").
+8. The role holder who prepares or makes a configuration change does not post entries ("Whoever configures does not post entries").
 
 ## Error behaviour
 
@@ -64,8 +73,9 @@ No input or output is a fact about a person. The finance system's other data may
 | What is asked for is platform work | `mgmt.not-permitted.finance-platform-work-not-configuration` | Nothing is changed here (guarantee 5) | Takes it to Workplace technology & support |
 | A change needs platform work that is not done | `mgmt.not-ready.finance-platform-work-not-done` | The change does not take effect. Open: how the need reaches Workplace technology & support | Waits for the platform work |
 | What is to be configured for an envelope is needed and what a funding envelope contains is not defined | `mgmt.undecided.funding-envelope-content-not-defined` (existing) | Nothing is assumed about an envelope's content | Stops and raises the open question (entry, open question 3) |
-| A change is to be tested before it is in use | `mgmt.undecided.finance-system-change-testing` | Open | Stops and raises the open question (entry, open question 1) |
-| The approver of a change is also the one who posts entries, and segregation is asked for | `mgmt.undecided.configuration-and-posting-segregation` | Open | Stops and raises the open question (entry, open question 2) |
+| A change is put forward for an allocation that is not approved | `mgmt.not-ready.capital-allocation-not-decided` | No change is made (guarantee 6) | Waits for the approved allocation |
+| A change is to take effect and has not been tested | `mgmt.not-ready.finance-system-change-not-tested` | The change does not take effect | Tests it, then proposes it again |
+| The role holder who configures is to post an entry | `mgmt.not-permitted.configurer-posting-entries` | The entry is not posted by that role holder (guarantee 8) | Another role holder posts it |
 
 ## Rules enforced
 
@@ -80,7 +90,7 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Finance system configuration | parallel_with | Funding envelope accounting (`mgmt:capability/funding-envelope-accounting`) | Both are used in stage 6. Whether recording an envelope always needs a configuration change first is open (entry, open question 4), so no `requires` is claimed |
-| Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Finance system configuration | Order only: stage 4 comes before stage 6 in the journey map. Configuration takes no envelope and sets none (guarantee 3) |
+| Finance system configuration | requires | Capital allocation (`mgmt:capability/capital-allocation`) | Precondition 4: a change is made only after the allocation is approved (Finance & Investor Relations 3). Replaces the earlier `precedes`; not yet in the graph. Configuration takes no envelope and sets none (guarantee 3) |
 
 ## Links
 
@@ -92,9 +102,9 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 
 ## Open questions
 
-1. Testing before a change is in use (entry, open question 1): guarantee 2 covers approval, not testing.
-2. Who may approve a change, and segregation from posting entries (entry, open question 2).
-3. What is configured for an envelope (entry, open question 3), and whether a change is needed in every planning round (entry, open question 4).
+1. Testing, reversal and segregation are settled (Finance & Investor Relations 3); how a test is run and recorded, and the error codes for an untested change and for a configurer posting, are not yet defined. `mgmt.undecided.finance-system-change-testing` and `mgmt.undecided.configuration-and-posting-segregation` are no longer raised here.
+2. Who may approve a change is a role question (entry, open question 2).
+3. What is configured for an envelope (entry, open question 3). A change is needed only when an approved envelope needs new accounts or forms, not in every round (Finance & Investor Relations 3).
 4. How a need for platform work reaches Workplace technology & support: the context-map row runs one way (entry, open question 5).
 5. The change needed and the result pass inside Accounting & financial reporting, one subdomain; no cross-domain contract is needed for them.
 6. Whether the same contract holds for the capability's other uses (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use): not written here. The funding envelope accounting contract (open question 6) expects this contract to take over the question of a product and team's accounts in the books; it does not yet.

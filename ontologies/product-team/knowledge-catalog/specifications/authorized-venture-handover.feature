@@ -8,10 +8,11 @@
 #          Durion's intellectual property?");
 #          ontologies/product-team/domain-models/journey-map.md ("Handing over an authorized venture");
 #          ontologies/management/domain-models/journey-map.md ("Authorizing and establishing a new venture", stages 5 and 6);
-#          ontologies/product-team/knowledge-graph/graph.yaml (the capability and its edges)
+#          ontologies/product-team/knowledge-graph/graph.yaml (the capability and its edges);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 # Not specified because undecided: whether members of the proposing team may join the venture; a venture taken
 #          up by the proposing team or another existing team; what "what the team learned" holds; whether the
-#          receiver acknowledges the hand-over; the order of hand-over and IP assignment.
+#          receiver acknowledges the hand-over; the order of hand-over and IP assignment for IP Durion already owns.
 #          See Open questions in capabilities/authorized-venture-handover.md.
 Feature: Authorized venture handover
   Passing the proposal, the drafted ontology and what the proposing team learned to whoever
@@ -35,6 +36,14 @@ Feature: Authorized venture handover
     When the Venture proposer hands over the venture
     Then no intellectual property is assigned by the hand-over
     And approval of any IP assignment remains with Product portfolio management
+
+  Scenario: The hand-over waits for the assignment of IP from outside Durion
+    Given the Management Team has authorized the proposed venture
+    And the venture needs intellectual property from outside Durion
+    And its assignment to Durion has not been executed
+    When a hand-over of the venture is asked for
+    Then nothing is handed over
+    And the hand-over goes ahead once Product portfolio management has approved the assignment and a listed signatory has signed it
 
   Scenario: The proposing team keeps its own product
     Given the Management Team has authorized the proposed venture

@@ -22,6 +22,8 @@ sources:
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/contract/corporate-communications
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-047)
 ---
 
 # Declared emergencies: cross-domain contract
@@ -45,7 +47,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team. It owns th
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | That an emergency is declared | The declaration, its scope as known and that it is coordinated from Enterprise risk | no | When the emergency is declared and recorded (capability contract, guarantee 2) |
-| The closure of the emergency | That the emergency is no longer declared | no | Open: how an emergency is closed is not defined (open question 1) |
+| The closure of the emergency | That the emergency is no longer declared, closed in Enterprise risk (`mgmt:capability/emergency-declaration-and-coordination`, guarantee 9; operation `record-emergency-closure`) | no | When Enterprise risk closes the emergency (steward survey Risk & Compliance 1) |
 
 ## Required
 
@@ -76,7 +78,7 @@ Kind of interface: an agreed message between two domains of the Management Team.
 | An emergency message is asked for and no emergency is declared | `mgmt.not-ready.emergency-not-declared` (existing) | Waits for the declaration |
 | Something is asked of an emergency that is not recorded | `mgmt.not-found.declared-emergency-not-found` (new, this run) | Checks which emergency is meant |
 | An outside message is to be approved in Enterprise risk | `mgmt.not-permitted.outside-message-not-approved-in-enterprise-risk` (new, this run) | Approves it in Brand & corporate communications |
-| The emergency is to be closed | `mgmt.undecided.emergency-closure` (new, this run) | Treats the emergency as still declared; raises the open question |
+| Something is asked of an emergency after it is closed | `mgmt.not-ready.emergency-not-declared` (existing) | Treats the emergency as no longer declared; an emergency message waits for a new declaration |
 
 ## Links
 
@@ -87,5 +89,5 @@ Kind of interface: an agreed message between two domains of the Management Team.
 
 ## Open questions
 
-1. How an emergency is closed, and how its closure reaches Brand & corporate communications.
+1. *Decided (steward survey Risk & Compliance 1; carried through 9 December 2026, open register mgmt-047):* the emergency is closed in Enterprise risk, and the closure is made known to Brand & corporate communications over this row; the undecided code for closure is no longer raised by this contract. Closed.
 2. Whether a record of what was said outside comes back to Enterprise risk for the emergency's record (the journey *Communicating during a declared emergency* keeps it in Corporate records keeping, stage 6).

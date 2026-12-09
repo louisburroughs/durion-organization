@@ -11,6 +11,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md (bss:journey/cost-allocation-method-upkeep)
   - ontologies/management/knowledge-catalog/glossary.md (The books; Closed period)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis proposal; roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Accounting policy maintenance
@@ -55,7 +56,7 @@ Not settled; each is an open question:
 - The revenue recognition policy (Open questions 2).
 - Whether anyone beyond the accountable role holder agrees a policy (Open questions 3).
 - A policy changes and a closed period was kept under the earlier one (Open questions 4).
-- The cost allocation method Business Support applies is asked for as a policy (Open questions 5).
+- The cost allocation method is set here as a policy and Business Support applies it (settled: Finance & Investor Relations 10).
 - No financial reporting obligation is published for the matter (Open questions 6).
 
 ## Rules it depends on
@@ -93,9 +94,9 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. Which accounting standards the books follow. Nothing in the domain map, the catalog or the RAG says. US first (Delaware entity; federal securities and tax rules, and any lender or investor requirement, may bear on the choice), then where Canada differs; none of it is sourced.
 2. The revenue recognition policy: when subscription revenue counts as earned, and whether refunds, service credits, chargebacks and sales tax collected are taken out before revenue is attributed to a team (central revenue collection entry, open question 2; journey gap).
-3. Who agrees a policy besides the accountable role holder: whether the board, the outside auditor (who reports to the board) or the Management Team by consensus has a part. Not recorded.
+3. **Settled (Finance & Investor Relations 10, 7 December 2026):** material policies need the Management Team's consensus and go to the outside auditor. What makes a policy material is not stated.
 4. What a change of policy does to periods already closed, and from when a changed policy applies.
-5. Whether the cost allocation method is an accounting policy set here or a method Business Support owns (gap in `mgmt:journey/period-close`, stage 4, and in `bss:journey/cost-allocation-method-upkeep`, stage 4). It moves profit participation between teams.
+5. **Settled (Finance & Investor Relations 10):** the cost allocation method is an accounting policy set here; Business Support advises on it and applies it. No context-map row yet carries the advice in or the method out.
 6. How Compliance's financial reporting obligations reach this capability: the context map carries only the fraud-prevention strategy from Compliance to Accounting & financial reporting.
 7. To whom the policies are published. The graph names Business Support's Product economics & profit participation as explaining team numbers "prepared under the policies"; no context-map row carries the policies to it, to the teams or to the outside auditor.
-8. Whether the policies for provisions, fixed assets and accruals are needed before stage 3 of the period close can be done at all (no source makes it a condition).
+8. **Settled (Finance & Investor Relations 10):** entries require a policy in force, so the policies for provisions and fixed assets are needed before those entries can be made.

@@ -19,6 +19,12 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # User guide and help content authoring: capability contract
@@ -33,7 +39,7 @@ Promises Customer support, the team's launch readiness check and, through public
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([cross-domain contract](catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md)) | no | always, for any description of what the product does |
 | What a release changes | Notice of what the release changes | Release planning and rollback, DevOps. Open: that contract tells Customer support only, and no context-map row runs from DevOps to Customer Experience (open question 3) | no | when the content is for a release; Open |
 | The impact report | The help content a change of meaning reaches | Change impact tracing, Catalog stewardship & change control (graph role edge to the Education content author). Open: no context-map row carries it (change impact tracing contract, open question 4) | no | when a change of meaning is traced; not a condition |
-| Accessibility requirements for help content | What the content must meet to be accessible | Open: no capability covers it (open question 1) | no | Open |
+| Accessibility guidance for help content | How content a customer uses is made accessible | Technical Team, accessibility practice guidance (`tech:capability/accessibility-practice-guidance`), on a new context-map row to Customer onboarding & education; Product design & UX, Accessibility design (same team) (steward survey, Customer Experience 11 and Go-to-Market 11). Open: the row is not yet in either team's context map, and which standard binds in law is not in the RAG (open question 1) | no | always, at the check before approval |
 | The approval of the content | That the accountable role, having checked the content, approves or declines it | Education content author (candidate role) | no | always, before publication |
 
 ## Outputs
@@ -41,15 +47,15 @@ Promises Customer support, the team's launch readiness check and, through public
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The draft content | A guide or piece of help content awaiting the accountable role's check | Education content author | no, as *Proposed*; Open (open question 7) |
-| The approved content | A guide or piece of help content the accountable role approved for publication | Customers. Open: no context-map row runs from Customer onboarding & education to Customers (open question 4) | no, as *Proposed*; Open (open question 7) |
+| The approved content | A guide or piece of help content the accountable role approved for publication, published from one source | Customers, through the support desk's help centre and as in-product help, and any further channel the team adds (steward survey, Shared Operations other 19, answered by Customer Experience). Open: no context-map row runs from Customer onboarding & education to Customers (open question 4) | no, as *Proposed*; Open (open question 7) |
 | Notice of what the published content says | That approved content has been published, and what it now says | Customer support; Support specialist (Customer Experience shared kernel; `pt:journey/help-content-update`, stage 5) | no |
-| The state of the content for a release | Whether the help content asked for a release has been approved | Product launch coordination, Marketing (`pt:journey/product-launch`, stage 4; `pt:journey/release-education-readiness`, stage 4). Open: no context-map row carries it (open question 2) | no |
+| The state of the content for a release | Whether the help content asked for a release has been approved | Product launch coordination, Marketing, as part of the result of `pt:journey/release-education-readiness` (stage 4), which the launch's readiness check calls (steward survey, Customer Experience 10). Open: no context-map row carries it (open question 2) | no |
 
 ## Preconditions
 
 1. A help content need has been stated (scenario "Approved help content can be published and support is told", first Given; entry, Starts when).
 2. What the content says the product does is in the published language, that is, approved and published by Approved knowledge publishing (scenario "Help content describes the product only in the published language", Given; cross-domain contract, Exposed).
-3. Before publication: the Education content author has checked and approved the content (scenarios "Approved help content can be published and support is told" and "Help content that is not approved is not published"; rests on the candidate mode).
+3. Before publication: the Education content author has checked and approved the content, its accessibility included (scenarios "Approved help content can be published and support is told", "Help content that is not approved is not published" and "Help content is checked for accessibility when it is approved"; rests on the candidate mode and on the steward survey, Customer Experience 11 and Go-to-Market 11).
 
 ## Guarantees
 
@@ -58,13 +64,17 @@ Promises Customer support, the team's launch readiness check and, through public
 3. Content that is not approved is never published ("Help content that is not approved is not published").
 4. Declined content does not stand; content approved earlier for the same need stays as it was ("Declined help content does not stand").
 5. What the content says the product does comes only from the approved catalog; evidence, proposals and drafts are not described as the product's behaviour, and the content changes the meaning of no entry ("Help content describes the product only in the published language"; cross-domain contract, Permitted interactions).
-6. For a release being launched, whether the help content asked for has been approved can be stated at the readiness check ("The state of the help content for a release is known at the launch readiness check"). It promises no route to Product launch coordination and no definition of "ready" (open question 2).
+6. For a release being launched, whether the help content asked for has been approved is confirmed explicitly at the readiness check, as part of the result of release education readiness, which the launch stage calls; the launch does not call this capability directly ("The state of the help content for a release is known at the launch readiness check"; Customer Experience 10; Go-to-Market 10: each area confirms its own readiness explicitly). It promises no context-map row to Product launch coordination and no definition of "ready" (open question 2).
+7. Approved content is published from one source, both to the support desk's help centre and as in-product help, and to any further channel the team has added; the two never hold different versions ("Approved help content is published from one source to the help centre and in-product help"; Shared Operations other 19, answered by Customer Experience).
+8. No content is approved without an accessibility check made here, using Product design & UX's Accessibility design and the Technical Team's accessibility practice guidance ("Help content is checked for accessibility when it is approved"; Customer Experience 11; Go-to-Market 11).
 
-It promises nothing about accessibility, about how content reaches customers, about the disclosure gate, or about content already published from a corrected entry (open questions 1, 4, 6 and 8).
+9. When Help content currency finds content affected by a catalog change ahead of behaviour, this capability rewrites it, approved in step with the catalog; it is published at release, and reverts on a rollback ("Content found lagging is rewritten here and published at release"; steward survey, Product Ontology 14).
+
+It promises nothing about which accessibility standard binds in law, about the disclosure gate, or about content already published from a corrected entry (open questions 1, 6 and 8).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist. The code `pt.not-ready.help-content-accessibility-not-checked` carries the steward survey decisions (Customer Experience 11; Go-to-Market 11). `pt.undecided.help-content-channel-to-customers` is no longer used here: the channel is settled (Shared Operations other 19).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -75,10 +85,10 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A term or rule the content would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not described with it (guarantee 5) | Check whether the entry is approved |
 | The content would rest on an entry not yet approved | `pt.not-ready.entry-not-approved-for-publishing` | The entry is treated as evidence or a proposal (guarantee 5) | Wait for approval, or write the content without it |
 | Catalog content itself would be published outside the team in the content | `pt.undecided.publication-outside-the-team` | Nothing is published on a guess | Stop and raise the open question (open question 5) |
-| It must be known who checks the accessibility of the content, and against what | `pt.undecided.help-content-accessibility-check` (*new*) | No content is presented as having passed an accessibility check | Stop and raise the open question (open question 1) |
+| Content is to be approved and has not passed the accessibility check | `pt.not-ready.help-content-accessibility-not-checked` | It is not approved (guarantee 8) | Check it against Accessibility design and the Technical Team's accessibility practice guidance |
+| It must be known which accessibility standard binds help content in law | `pt.undecided.help-content-accessibility-check` (*new*) | No content is presented as meeting a legal standard | Stop and raise the open question (open question 1) |
 | The state of the content is to be passed to Product launch coordination, or a request received from it, and no context-map row carries it | `pt.undecided.launch-readiness-handover-not-agreed` (*new*) | Nothing crosses on an unrecorded link | Stop and raise the open question (open question 2) |
 | Notice of what a release changes is to reach Customer onboarding & education from DevOps and no context-map row carries it | `pt.undecided.release-notice-to-education-not-agreed` (*new*) | Open | Stop and raise the open question (open question 3) |
-| Approved content is to be made available to customers and no context-map row or channel is recorded | `pt.undecided.help-content-channel-to-customers` (*new*) | The content is approved but not delivered on an unrecorded route | Stop and raise the open question (open question 4) |
 | It must be known whether help content passes Governance's disclosure gate | `pt.undecided.help-content-disclosure-gate` (*new*) | Nothing is published as having passed the gate | Stop and raise the open question (open question 6) |
 
 ## Rules enforced
@@ -90,14 +100,14 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 
 ## Related capabilities
 
-Edges within `pt:journey/product-launch` only. Proposed; not in a graph.
+Edges within `pt:journey/product-launch` only. Proposed; not in a graph. By the steward survey (Customer Experience 10) the launch reaches this capability only through `pt:journey/release-education-readiness`; the stage-4 rows below follow the graph as it stands and should be reviewed once the direct use at stage 4 is removed.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/product-launch-coordination` | triggers | `pt:capability/user-guide-and-help-content-authoring` | Launch coordination takes in the release at stage 1; the trigger of `pt:journey/release-education-readiness` is "Launch coordination asks Customer Experience to prepare for a launch or major release", and that journey's stage 2 is this capability. The hand-over has no context-map row (open question 2) |
 | `pt:capability/change-impact-tracing` | precedes | `pt:capability/user-guide-and-help-content-authoring` | Order only: stage 2 before stage 4. The impact report reaches the Education content author (graph role edge) but is not a condition of writing content |
-| `pt:capability/user-guide-and-help-content-authoring` | parallel_with | `pt:capability/release-planning-and-rollback` | Both at stage 4; no source states an order within the stage |
-| `pt:capability/user-guide-and-help-content-authoring` | precedes | `pt:capability/campaign-management` | Order only: stage 4 before stage 5; no source makes approved help content a condition of the campaign |
+| `pt:capability/user-guide-and-help-content-authoring` | parallel_with | `pt:capability/release-planning-and-rollback` | Both at stage 4; no source states an order within the stage. To be removed with the direct use at stage 4 (Customer Experience 10) |
+| `pt:capability/user-guide-and-help-content-authoring` | precedes | `pt:capability/campaign-management` | Order only: stage 4 before stage 5; no source makes approved help content a condition of the campaign. To be removed with the direct use at stage 4 (Customer Experience 10) |
 
 Not reported: `requires` towards Approved knowledge publishing (precondition 2), because that capability is not used in this journey.
 
@@ -111,10 +121,10 @@ Not reported: `requires` towards Approved knowledge publishing (precondition 2),
 
 ## Open questions
 
-1. Who checks the accessibility of help content, and against what standard; no capability covers it, and the binding rules (US federal and state first, then Canada) are not in the RAG.
-2. What counts as help content being ready for a launch, and how a request and the readiness answer pass between Marketing and Customer onboarding & education; no context-map row. Needs agreement from `pt-go-to-market`.
+1. Settled where and with what (steward survey, Customer Experience 11; Go-to-Market 11): checked here at approval, using Accessibility design and the Technical Team's accessibility practice guidance. Still open: the binding legal standard (US federal and state first, then Canada), not in the RAG; and the new context-map row from the Technical Team, not yet in either map.
+2. Partly settled (Customer Experience 10): the launch calls the result of release education readiness. Still open: what counts as help content being ready, and the context-map row between Marketing and Customer onboarding & education. Needs agreement from `pt-go-to-market`.
 3. Whether notice of what a release changes reaches this subdomain from DevOps, and how; no context-map row.
-4. How approved content reaches customers; no context-map row from Customer onboarding & education to Customers.
+4. Settled (Shared Operations other 19, answered by Customer Experience): from one source to the help centre and as in-product help. Still open: no context-map row from Customer onboarding & education to Customers.
 5. Where describing the product in help content ends and publishing catalog content outside the team begins (guidelines rule 15).
 6. Whether help content passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
 7. Whether content may show customer data or a person; the personal-data flags assume not.

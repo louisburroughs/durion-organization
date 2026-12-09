@@ -12,6 +12,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 ---
 
 # Standards publication and versioning
@@ -22,7 +24,7 @@ Publishes approved standards in one stable, versioned form to the Product Teams,
 
 Standards subdomain, Shared Operations domain, Management Team (domain map: Standards approves the technical standards the Technical Team proposes, turns regulatory requirements into working standards, approves the retirement of a standard and decides exceptions; "Only approved standards bind teams"). A subdomain says where the responsibility lives; it does not act.
 
-It publishes what has been approved elsewhere in Standards; it approves nothing itself. The approvals are in Technical standards approval (`mgmt:capability/technical-standards-approval`) and its sibling capabilities (`mgmt:capability/regulatory-requirements-translation`, `mgmt:capability/product-ontology-guideline-approval`, `mgmt:capability/ai-agent-standards-approval`, `mgmt:capability/backup-and-recovery-requirements-approval`). The Technical Team has a publication capability of its own, with guidance to help teams meet a standard (*Standards publication and guidance*); the boundary between the two is not stated (Technical journey map, gap).
+It publishes what has been approved elsewhere in Standards; it approves nothing itself. The approvals are in Technical standards approval (`mgmt:capability/technical-standards-approval`) and its sibling capabilities (`mgmt:capability/regulatory-requirements-translation`, `mgmt:capability/product-ontology-guideline-approval`, `mgmt:capability/ai-agent-standards-approval`, `mgmt:capability/backup-and-recovery-requirements-approval`). The Technical Team has a publication capability of its own, with guidance to help teams meet a standard (*Standards publication and guidance*). The boundary is decided (Architecture & Standards 5): Standards publishes the approved text; the Technical Team publishes guidance naming the testable checks, and marks its advice for a proposal Standards returned "returned", with the reason.
 
 The graph relates it to the Product Team's Product Development domain ("work within the approved standards") and to Shared services management ("destination of service standards"; context map: Standards to Shared services management, "Service standards").
 
@@ -41,7 +43,7 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: o
 
 Standards has approved a standard, a change to one, or its retirement.
 
-In `bss:journey/reporting-standard-lifecycle`, stage 4 ("Approval of the standard where required"), it is used only if reporting standards are ruled to be Management-approved standards; that is an open question in the journey itself.
+In `bss:journey/reporting-standard-lifecycle`, stage 4 ("Approval of the standard where required"), it is used only for a reporting standard needed for company-wide reporting, once Standards has approved it (Marketing & Analytics Enablement 10).
 
 ## Ends when
 
@@ -49,9 +51,14 @@ The approved standard, the new version or the retirement is published in one sta
 
 ## Exceptions
 
-None is settled by a recorded decision. Open:
+Settled by a recorded decision:
 
-- A reporting standard (Business Support) reaches Standards before anyone has ruled whether it is a Management-approved standard.
+- A reporting standard that Business Support publishes as a shared definition teams adopt by choice is not published here and binds no team; only one needed for company-wide reporting goes to Standards for approval, binds once approved, and is then published here (Marketing & Analytics Enablement 10).
+- Standards returns a proposal it does not approve, with its reason; nothing is published as a standard, and the Technical Team marks its advice for that proposal "returned" with the reason (Architecture & Standards 5).
+
+Open:
+
+- Who decides that a reporting standard is company-wide is not recorded.
 - A team needs time to move to a revised standard (Technical journey map, gap: "How teams are given time to move to a revised standard is not decided").
 
 ## Rules it depends on
@@ -78,9 +85,9 @@ No catalog rule yet. Recorded in the domain and context maps, not yet as catalog
 
 ## Open questions
 
-1. Whether reporting standards are Management-approved standards (`bss:journey/reporting-standard-lifecycle`, stages 3 and 4; `bss:catalog/capability/reporting-standards-definition`, open question 1). If they are, this capability publishes them; if not, the journey's stage 4 does not use it.
+1. **Reporting standards.** Decided (Marketing & Analytics Enablement 10): only those needed for company-wide reporting are Management-approved standards; this capability publishes them once approved. Still open: who decides that a reporting standard is company-wide.
 2. No context-map row carries a published standard from Standards to Business Support (the Management map has Standards rows to Product Teams and the Technical Team only). Whether Business Support receives approved standards, and by which link, is open.
-3. The boundary between this capability and the Technical Team's *Standards publication and guidance*.
+3. **Boundary with the Technical Team's *Standards publication and guidance*.** Decided (Architecture & Standards 5): Standards publishes the approved text and returns a proposal with its reason; the Technical Team publishes the guidance.
 4. What counts as a new version, and how teams are given time to move to a revised standard.
 5. Whether a granted exception is published with the standard (Management journey, recording and review of an exception, stage 6 gap: no register of granted exceptions).
 6. Where the published standards are kept (the knowledge catalog is named for versioned obligations, not for standards).

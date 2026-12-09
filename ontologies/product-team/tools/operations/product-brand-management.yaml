@@ -40,8 +40,8 @@ operations:
       - fact: "The corporate brand and its usage rules"
         from: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
-        required: open
-        note: "No context-map row carries them; how far they bind is open (contract open question 1)."
+        required: conditional
+        note: "For reference only: they do not bind a product brand (steward survey, Go-to-Market 12). No context-map row carries them (contract open question 1)."
       - fact: "Marketing methods"
         from: "bss:subdomain/marketing-methods-training"
         personal_data: false
@@ -52,9 +52,8 @@ operations:
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: []
-    guarantees: [2, 5]
+    guarantees: [2, 5, 6]
     errors:
-      - "pt.undecided.corporate-brand-rules-for-product-marketing"
       - "mgmt.undecided.corporate-and-product-brand-boundary"
       - "bss.declined.marketing-and-analysis-stay-with-team"
     permission: "pt:permission/product-brand-management/propose-product-brand"
@@ -64,7 +63,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 5 and 6: corporate brand rules, positioning as a condition, what a product brand consists of."
+    open_note: "Settled: corporate brand rules do not bind a product brand (Go-to-Market 12). Still open, contract open questions 1, 5 and 6: material naming both brands, positioning as a condition, what a product brand consists of."
 
   - id: "pt:operation/product-brand-management/record-product-brand"
     purpose: "Record the product brand the team agreed by consensus, so that it stands as the team's product brand."
@@ -85,7 +84,7 @@ operations:
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: ""
+        note: "As recorded in the Team decision record (steward survey, Go-to-Market 12)."
     outputs:
       - fact: "The team's product brand"
         to: "pt:subdomain/marketing"

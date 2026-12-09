@@ -7,7 +7,9 @@
 #          ontologies/management/domain-models/context-map.md (Compliance to Accounting & financial reporting),
 #          ontologies/management/domain-models/journey-map.md (Investigating suspected financial fraud, stages 5
 #          and 6; Setting and revising the fraud-prevention strategy, trigger, outcome and stages 1 and 4),
-#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason, edge to Enterprise risk)
+#          ontologies/management/knowledge-graph/graph.yaml (description, mode reason, edge to Enterprise risk),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15;
+#          Finance & Investor Relations 9)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
 # The Compliance officer as the one who sets the strategy rests on the candidate role graph (owned_by) and the
 # candidate mode (AI-assisted). Neither is agreed.
@@ -45,3 +47,17 @@ Feature: Fraud-prevention strategy
     Given the fraud-prevention strategy has been set or revised
     When the fraud risk it addresses is reported
     Then the fraud risk is passed to Enterprise risk for the enterprise risk register
+
+  Scenario: Fraud implicating the Financial controller is investigated under Compliance
+    Given a suspected financial fraud implicates the Financial controller
+    When the suspicion is to be investigated
+    Then it is not investigated in Accounting & financial reporting
+    And it is investigated under Compliance with an outside investigator
+
+  Scenario: A finding implicating someone in Accounting & financial reporting passes by named hand-over
+    Given a financial fraud control in Accounting & financial reporting has a finding
+    And the finding implicates someone in Accounting & financial reporting
+    When the finding is passed on
+    Then it reaches Compliance by named hand-over
+    And Compliance has it investigated by an outside investigator
+    And every other finding reaches Compliance without names

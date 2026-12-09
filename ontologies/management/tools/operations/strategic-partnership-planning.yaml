@@ -101,7 +101,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Where the draft goes for decision (the Management Team's consensus or the CEO) is open (contract open question 1)."
+    open_note: "The draft goes to the Management Team's consensus (Strategy & Governance 1)."
 
   - id: "mgmt:operation/strategic-partnership-planning/record-partnership-decision"
     purpose: "Record the decision to pursue the partnership or decline the opportunity, with the reasons."
@@ -127,7 +127,6 @@ operations:
     preconditions: [2]
     guarantees: [2, 6]
     errors:
-      - "mgmt.undecided.partnership-decision-authority"
       - "mgmt.withdrawn.partner-withdrew-before-agreement"
     permission: "mgmt:permission/strategic-partnership-planning/record-partnership-decision"
     callers:
@@ -136,7 +135,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Where the decision sits, and what is kept when a partner withdraws, are open (contract open questions 1 and 4)."
+    open_note: "The decision is the Management Team's consensus (Strategy & Governance 1); what is kept when a partner withdraws is open (contract open question 4)."
 
   - id: "mgmt:operation/strategic-partnership-planning/hand-over-partnership-plan"
     purpose: "Take a partnership the decision says to pursue forward to screening and to negotiation of terms."

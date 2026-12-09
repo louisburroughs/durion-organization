@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/unresolved-issue-handover
 graph_nodes: [bss:capability/unresolved-issue-handover]
-sources: [bss:catalog/capability/unresolved-issue-handover, bss:catalog/specification/unresolved-issue-handover, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/escalation-readiness-guidance, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/unresolved-issue-handover, bss:catalog/specification/unresolved-issue-handover, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/contract/disagreement-mediation, bss:catalog/contract/consensus-facilitation, bss:catalog/contract/escalation-readiness-guidance, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
 ---
 
 # Unresolved issue handover: capability contract
@@ -42,6 +42,7 @@ A facilitated discussion, a request for one and an escalation are **not** output
 3. The hand-over starts no facilitated discussion and escalates nothing: asking for consensus facilitation and escalating stay the team's own (scenario "The hand-over starts no facilitated discussion and no escalation"; `bss:catalog/contract/consensus-facilitation`; context map, design principle 2).
 4. A matter that is a disagreement between people and not a collective issue is not passed on (scenario "A disagreement that is not a collective issue is not passed on").
 5. The judgement and the hand-over are a person's: no AI agent takes part (graph mode, a candidate). No scenario.
+6. Where the team concerned is the Business Support Team itself, the hand-over goes ahead as for any team; the consensus facilitation it may lead to is given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6). No scenario.
 
 ## Error behaviour
 
@@ -55,7 +56,6 @@ A facilitated discussion, a request for one and an escalation are **not** output
 | It must be known whether the people coached must agree, or what the hand-over may name of the issue | `bss.undecided.unresolved-issue-handover-agreement-and-content` | Nothing is passed on | Raises the open question (open questions 1 and 2) |
 | It must be known whether conflict coaching has failed to settle the matter | `bss.undecided.conflict-coaching-engagement-end` (exists) | As that code states | Raises the open question |
 | It must be known what the Consensus facilitator does on receipt | `bss.undecided.unresolved-issue-handover-receipt` | The issue is known to exist; nothing more is done | Raises the open question (open question 4) |
-| The team concerned is the Business Support Team itself | `bss.undecided.consensus-facilitation-of-own-team` (exists) | As that code states | Raises the open question |
 
 ## Rules enforced
 
@@ -91,4 +91,5 @@ No edge to `bss:capability/escalation-process-history`, though both are in stage
 4. What the Consensus facilitator does on receipt (entry, open question 4).
 5. Who judges that an issue is collective (entry, open question 5).
 6. Whether the capability is kept (entry, open question 6).
-7. Guarantee 5 has no scenario.
+7. Guarantees 5 and 6 have no scenario.
+8. How the hand-over, which tells the Consensus facilitator that conflict coaching has not settled a matter, fits the decision that whether the people settled is never told (steward survey, Coaching & Advice 2). The decision speaks of escalation to the Management Team; the hand-over stays inside Coaching & Advice. Not decided.

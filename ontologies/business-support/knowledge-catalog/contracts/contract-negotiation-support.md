@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-negotiation-support
 graph_nodes: [bss:capability/contract-negotiation-support]
-sources: [bss:catalog/capability/contract-negotiation-support, bss:catalog/specification/contract-negotiation-support, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/contract-negotiation-support, bss:catalog/specification/contract-negotiation-support, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)"]
 ---
 
 # Contract negotiation support: capability contract
@@ -42,6 +42,7 @@ Promises a team that is negotiating contract terms with a customer, partner or v
 3. The decision on every term, and the relationship with the counterparty, stay with the team: this capability never accepts or refuses a term for it (scenario "The team leads the relationship and decides the terms").
 4. A position that a term runs against a legal constraint says why and offers an alternative the team could put to the counterparty (scenario "A term that meets a legal constraint comes with a way forward").
 5. Agreed terms bind nobody, and this capability never signs: a contract is signed only under delegated authority within the limits or by the Management Team above them (scenario "Agreed terms bind nobody until the contract is signed").
+6. Negotiation works from a first draft, and agreed terms go back to contract drafting for the final draft; nothing goes from negotiation straight to signature routing (Legal 5; scenario "Negotiation starts from a first draft and agreed terms go back for the final draft").
 
 ## Error behaviour
 
@@ -53,7 +54,7 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | This capability is asked to accept or refuse a term, or to lead the relationship | `bss.declined.negotiation-decision-stays-with-team` (*new*) | No term is accepted or refused for the team (guarantee 3) | Decides itself, with the position it was given |
 | Agreed terms are to be treated as signed, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` (*new*) | Nobody is bound (guarantee 5) | Takes the final contract to the check against the delegated signature limits |
 | The outside service does not deliver its position | `bss.provider-unavailable.legal-expert-service-not-delivered` | No position is given in its place (guarantee 2). Open: what happens next | Open (entry, open question 8) |
-| The negotiation is of a sale or spin-off, or of financing documents | `bss.undecided.transaction-contract-support-scope` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| The negotiation is of financing documents | `bss.declined.financing-documents-not-drafted-in-contract-support` (*new*; replaces `bss.undecided.transaction-contract-support-scope`, retired by bss-119; the name says drafting, the refusal covers negotiation support of the same documents) | Nothing is put to the outside service | Takes the need to the named instructing subdomain of Finance & Investor Relations; Legal advises it on request |
 | The support is asked for by a subdomain no context-map row links to Contract support for it | `bss.undecided.contract-support-handover-message` (*new*) | Open | Stops and raises the open question (entry, open question 2) |
 | The support is to end and no source says on what | `bss.undecided.negotiation-support-ending` (*new*) | Open | Stops and raises the open question (entry, open question 4) |
 | The question would carry a person's identity to the outside service | `bss.undecided.personal-data-to-legal-expert-service` (*new*) | Nothing that identifies a person is handed over on an assumption | Stops and raises the open question (entry, open question 7) |
@@ -73,7 +74,7 @@ Only edges to capabilities of `mgmt:journey/product-sale-or-spin-off`.
 | `bss:capability/ip-assignment-preparation` | precedes | `bss:capability/contract-negotiation-support` | Stage 2 before stage 3. Order only |
 | `bss:capability/contract-negotiation-support` | precedes | `mgmt:capability/above-limit-contract-signature` | Stage 3 before stage 4, "Board approval and signature" |
 
-No edge is reported to `bss:capability/contract-drafting` or `bss:capability/contract-ending-and-transfer-support`: the three share stage 3 and no source orders them (entry, open question 3).
+No edge is reported to `bss:capability/contract-ending-and-transfer-support`, which shares stage 3. With `bss:capability/contract-drafting`, Legal 5 settles that the two alternate (guarantee 6); the graph change this needs is in the survey knock-on notes for `bss-legal`.
 
 ## Links
 

@@ -5,13 +5,14 @@
 # sources: ontologies/business-support/knowledge-graph/graph.yaml (the capability's description, mode reason and role edges),
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding";
 #          Decisions from review, "Who buys, and who advises?"),
-#          ontologies/business-support/domain-models/context-map.md (design principle 2; row "sourcing and vendor advice")
+#          ontologies/business-support/domain-models/context-map.md (design principle 2; row "sourcing and vendor advice"),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
 # rules: bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
 # No scenario covers the use at stage 4 of bss:journey/contract-request-to-signature as distinct from any other use,
 # what passes to Contract support for a vendor contract, a request drafted when no vendor security requirements are
-# published, a need that is a technical component, a team that is not a Product Team, or the review after the drafts
-# are handed over: each is an open question in the capability entry.
+# published, a team that is not a Product Team, or the review after the drafts are handed over: each is an open
+# question in the capability entry.
 Feature: Purchase requirements definition
   Helps a team turn a need into clear requirements and a request it can send to vendors.
   The team reviews and sends the request; the help never becomes approval.
@@ -44,3 +45,9 @@ Feature: Purchase requirements definition
     When a draft request to vendors is prepared for the team
     Then the draft request states those requirements as published
     And no security requirement is set, changed or waived by the help
+
+  Scenario: A technical component is pointed to the Technical Team by service request
+    Given the need the team stated is a technical component
+    When the team asks the Business Support Team for help defining its purchase requirements
+    Then the team is pointed to a service request for the Technical Team's build-or-buy evaluation and vendor and licence assessment
+    And no build-or-buy decision is taken by the Business Support Team

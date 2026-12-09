@@ -9,10 +9,9 @@
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/suspected-financial-fraud),
 #          ontologies/management/knowledge-graph/graph.yaml (capability description and candidate mode)
 # rules: mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
-# Not covered, because undecided: what the controls are and what each requires; what happens to a
-# transaction a control blocks or holds; what the controls do at the review and lock of a period; the
-# limits the AI works within; who reviews an alert about someone who operates the controls; who may change
-# a control; whether payroll is covered.
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+# Not covered, because undecided: what the controls are and what each requires; the limits the AI works
+# within beyond holding; who may change a control; whether payroll is covered.
 # See Open questions in capabilities/financial-fraud-controls.md.
 Feature: Financial fraud controls
 
@@ -43,3 +42,26 @@ Feature: Financial fraud controls
     When the alert is reviewed
     Then no finding about the person is made by the controls
     And establishing the facts and the loss is left to financial fraud investigation
+
+  Scenario: A control holds but never rejects, and another role releases
+    Given a control has found an anomaly in a payment or claim
+    When the control acts on it
+    Then the payment or claim is held and not rejected
+    And only a role other than the one that requested it may release it
+
+  Scenario: A period locks only with every fraud alert cleared or carried forward
+    Given a period is to be locked
+    When an alert for the period is neither cleared nor carried forward with a reason
+    Then the period does not lock
+
+  Scenario: Findings reach Compliance without names
+    Given the controls have findings for Compliance
+    And no finding implicates someone in Accounting & financial reporting
+    When the findings are passed to Compliance
+    Then no person is named in them
+
+  Scenario: A finding that implicates someone in Accounting & financial reporting is handed over by name
+    Given a finding implicates someone in Accounting & financial reporting
+    When it is passed to Compliance
+    Then it is handed over by name
+    And Compliance has it investigated by an outside investigator

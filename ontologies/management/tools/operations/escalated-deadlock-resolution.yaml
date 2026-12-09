@@ -66,8 +66,8 @@ operations:
       - fact: "That consensus facilitation has been tried"
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
-        required: conditional
-        note: "When the matter is a hiring decision; open otherwise."
+        required: always
+        note: "For every escalated matter (Strategy & Governance 7); the only step required (conflict 4: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md). Direct discussion is asked of the team and recorded as information, never required or verified by Business Support. The team supplies the steps Business Support never saw (Strategy & Governance other 17). The fact of a suitability check carries team, date and result only (conflict 3)."
     outputs:
       - fact: "The steps already taken, as learned"
         to: "mgmt:subdomain/governance"
@@ -86,8 +86,8 @@ operations:
         - "mgmt:role/governance-rules-steward"
       ai_agent: none
       on_behalf_of: required
-    open: true
-    open_note: "Which steps must come first for a matter that is not a hiring decision is open (entry, open question 4). The graph's secondary mode lets AI summarize the steps; under the primary mode no agent calls this."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/escalated-deadlock-resolution/record-resolution"
     purpose: "Record the resolution a person holding an accountable role has given on an escalated decision."
@@ -110,8 +110,8 @@ operations:
       - fact: "The outcome of the check for conflicts of interest"
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
-        required: open
-        note: "Open: whether the check is a condition, and what the rule requires (contract Inputs)."
+        required: always
+        note: "The Management Team applies the check before it decides (Strategy & Governance 3); a CEO or CTO who is party steps aside (Strategy & Governance 6)."
     outputs:
       - fact: "The resolution, for recording"
         to: "mgmt:subdomain/governance"
@@ -119,15 +119,15 @@ operations:
       - fact: "The resolution, for recording"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
-    preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4, 5]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 3, 4, 5, 6, 7]
     errors:
       - "mgmt.not-found.no-escalated-decision"
       - "mgmt.not-ready.steps-already-taken-not-learned"
       - "mgmt.not-ready.consensus-facilitation-not-tried"
+      - "mgmt.not-ready.escalation-conflict-of-interest-check-not-applied"
+      - "mgmt.not-permitted.matter-reserved-outside-team"
       - "mgmt.not-permitted.resolution-not-given-by-accountable-role"
-      - "mgmt.undecided.escalated-deadlock-resolving-authority"
-      - "mgmt.undecided.escalation-outcome-for-other-matters"
       - "mgmt.undecided.conflict-of-interest-in-escalated-resolution"
       - "mgmt.withdrawn.escalated-decision-resolved-in-team"
     permission: "mgmt:permission/escalated-deadlock-resolution/record-resolution"
@@ -138,7 +138,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Which role gives the resolution, whether it is the Management Team's consensus, and what the outcome is for a matter that is not a hiring decision are open (entry, open questions 1 and 2)."
+    open_note: "Settled (Strategy & Governance 6): the resolution is the Management Team's consensus and the outcome is direction, binding only on a reserved matter. Still open: what the conflict-of-interest rule requires of a person with a stake who is not a CEO or CTO party to the matter (entry, open question 4)."
 
   - id: "mgmt:operation/escalated-deadlock-resolution/hand-over-outcome"
     purpose: "Return the outcome of an escalated decision to the team that escalated it."
@@ -158,12 +158,11 @@ operations:
         to: open
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 8]
     errors:
       - "mgmt.not-found.no-escalated-decision"
       - "mgmt.not-permitted.resolution-not-given-by-accountable-role"
       - "mgmt.declined.escalation-outcome-not-the-teams-decision"
-      - "mgmt.undecided.escalation-outcome-for-other-matters"
       - "mgmt.withdrawn.escalated-decision-resolved-in-team"
     permission: "mgmt:permission/escalated-deadlock-resolution/hand-over-outcome"
     callers:

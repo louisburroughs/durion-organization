@@ -5,11 +5,12 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Data Management & Security),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; section 1, "legal
 #          requirements"; section 2, Conformist row; section 4, "privacy requirements"),
-#          ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14; People Enablement 4;
+#          Marketing & Analytics Enablement 2)
 # rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: whether the Privacy officer checks revised people-practice materials and what
-# a result would do; a team that asks for an exception to a requirement or disagrees with it; a requirement
+# Not covered, because undecided: a team that asks for an exception to a requirement or disagrees with it; a requirement
 # that is needed and has not been published (candidate data included); a published requirement that proves
 # wrong; how a change is made known to teams. See Open questions in
 # capabilities/privacy-requirements-publication.md.
@@ -18,7 +19,7 @@ Feature: Privacy requirements publication
   meet them.
 
   Scenario: Privacy requirements are published for every team once the Privacy officer has approved them
-    Given Regulatory & compliance advisory has handed over the legal requirements that privacy law places on Durion
+    Given Compliance's obligations register holds the legal requirements that privacy law places on Durion
     And privacy requirements have been drafted from them
     When the Privacy officer has reviewed and approved the draft
     Then the privacy requirements are published once, for every team, including the Technical Team
@@ -52,3 +53,20 @@ Feature: Privacy requirements publication
     When the Privacy officer has approved the explanation
     Then the People-practice trainer and the Candidate screener are told which published requirements bear on them and why
     And the materials and screening guides are changed where they sit, not in Privacy & data protection
+    And the People-practice trainer checks the release against the published requirements at approval
+
+  # Business Support steward survey, People Enablement 4.
+  Scenario: Revision does not wait for a requirement to be published
+    Given people-practice materials are being revised
+    And no privacy requirement bearing on them has been published
+    When the People-practice trainer goes on with the revision
+    Then the revision is not held back for a requirement to be published
+    And the Privacy officer gives no result on the materials and helps only when asked
+
+  # Business Support steward survey, Marketing & Analytics Enablement 2.
+  Scenario: Privacy constraints in a new or changed method are confirmed once
+    Given a marketing or analytics method, template or data-use guidance is new or changed
+    When the privacy constraints built into it are to be relied on
+    Then Privacy & data protection confirms those privacy constraints
+    And the method steward approves the method
+    And a later reuse of the confirmed constraints needs no second confirmation

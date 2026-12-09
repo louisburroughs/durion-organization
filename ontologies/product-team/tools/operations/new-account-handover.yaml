@@ -38,17 +38,17 @@ operations:
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
         required: always
-      - fact: "That the subscription is active"
+      - fact: "The state of the subscription"
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
-        required: open
-        note: "Open: whether an active subscription is a condition (contract open question 1)."
+        required: conditional
+        note: "When known: active, or taken and not active after a failed activation. Not a condition (steward survey, Go-to-Market 3)."
     outputs:
       - fact: "The new account and its agreed terms"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 4]
     errors:
       - "pt.not-ready.customer-not-won"
       - "pt.undecided.opportunity-won-not-defined"
@@ -57,7 +57,6 @@ operations:
       - "pt.undecided.self-service-terms-in-register"
       - "pt.not-permitted.handover-changes-no-terms"
       - "pt.undecided.handover-to-onboarding-not-agreed"
-      - "pt.undecided.handover-before-subscription-active"
     permission: "pt:permission/new-account-handover/hand-over-new-account"
     callers:
       roles:
@@ -70,7 +69,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the handover received states the new account and its agreed terms, reviewed afterwards."
     open: true
-    open_note: "What starts the handover, and whether it also goes to Customer onboarding & education, are open (contract open questions 1 and 2)."
+    open_note: "What starts the handover, and whether it also goes to Customer onboarding & education, are open (contract open questions 1 and 2). Settled: an active subscription is not a condition (steward survey, Go-to-Market 3)."
 
   - id: "pt:operation/new-account-handover/read-new-account-handover"
     purpose: "Read a handover: the new account and the agreed terms passed with it."

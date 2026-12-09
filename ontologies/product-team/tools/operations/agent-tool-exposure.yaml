@@ -5,8 +5,11 @@
 #
 # Kept visible: the mode is AI-assisted. AI lists candidate tools and checks
 # them against the AI standards; people decide what the product's AI agent
-# may do. No AI agent standard is written yet, and who decides (the Contract
-# and tool curator or the team) is open, so the recording operations are open.
+# may do. Decided 7 December 2026 (steward survey, Product Ontology 1, 7, 9):
+# the team decides an exposure by consensus; permissions come first; while no
+# AI agent standard is approved, an exposure is provisional after a check
+# against Business Support's security and privacy policies, and is rechecked
+# once a standard is approved.
 
 id: "pt:tools/operations/agent-tool-exposure"
 status: draft
@@ -31,8 +34,9 @@ operations:
       first decided, or when a changed contract or a wrong action by the agent
       calls the exposure into question.
     when_not_to_use: >-
-      A candidate is not an exposure; it changes nothing. It checks against
-      approved AI standards only, and none is written yet.
+      A candidate is not an exposure; it changes nothing. While no AI agent
+      standard is approved, it checks against Business Support's security and
+      privacy policies instead (Product Ontology 9).
     inputs:
       - fact: "The request for a tool"
         from: "open"
@@ -46,8 +50,13 @@ operations:
       - fact: "The approved AI standards"
         from: "mgmt:subdomain/standards"
         personal_data: false
-        required: open
-        note: "None is written, and no row carries them to this subdomain (contract open questions 1 and 4)."
+        required: conditional
+        note: "Once one is approved; no row carries them to this subdomain (contract open question 4)."
+      - fact: "Business Support's security and privacy policies"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "While no AI agent standard is approved (Product Ontology 9); no row carries them to this subdomain (contract open question 4)."
       - fact: "What a wrong action was traced to"
         from: "pt:subdomain/sre"
         personal_data: false
@@ -62,7 +71,6 @@ operations:
     errors:
       - "pt.not-found.contract-not-found"
       - "pt.not-ready.contract-not-approved"
-      - "pt.undecided.approved-standards-not-written"
     permission: "pt:permission/agent-tool-exposure/list-candidate-tools"
     callers:
       roles:
@@ -72,15 +80,17 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: no AI agent standard is written, and none reaches this subdomain on a context-map row."
+    open_note: "What to check against before a standard exists is decided (Product Ontology 9). Still open, contract open question 4: neither the standards nor the security policies reach this subdomain on a context-map row."
 
   - id: "pt:operation/agent-tool-exposure/record-exposure-decision"
-    purpose: "Records that people have decided to expose a capability to the product's AI agent, with the permissions its tool requires."
+    purpose: "Records that the team has decided by consensus to expose a capability to the product's AI agent, with the permissions its tool requires, and whether the exposure is provisional."
     kind: command
     when_to_use: >-
       Use it once a capability with an approved contract falls within the
-      approved AI standards (or has an exception), its permissions are
-      defined, and people have decided to expose it.
+      approved AI standards (or has an exception), or, while no standard is
+      approved, meets Business Support's security and privacy policies (then
+      recorded as provisional); its permissions are defined; and the team
+      has decided by consensus to expose it.
     when_not_to_use: >-
       Never on an AI-listed candidate alone, and never to keep the agent from
       acting by leaving a tool off the list. It generates no tool and changes
@@ -99,6 +109,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When an exception was asked; no row (contract open question 4)."
+      - fact: "The team's consensus decision"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: always
+        note: "Product Ontology 1; no context-map row runs this way."
     outputs:
       - fact: "The exposure decision"
         to: "pt:subdomain/contracts-mcp-tool-catalog"
@@ -107,7 +122,7 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 3, 4, 5, 6]
+    guarantees: [1, 3, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.contract-not-approved"
       - "pt.not-ready.tool-permissions-not-defined"
@@ -116,8 +131,7 @@ operations:
       - "pt.not-ready.standards-exception-not-decided"
       - "pt.declined.standards-exception-refused"
       - "pt.not-permitted.tool-list-filtering-is-not-access-control"
-      - "pt.undecided.approved-standards-not-written"
-      - "pt.undecided.exposure-decision-holder"
+      - "pt.declined.consensus-not-reached"
       - "pt.undecided.tool-confirmation-not-decided"
     permission: "pt:permission/agent-tool-exposure/record-exposure-decision"
     callers:
@@ -126,7 +140,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: no AI standard is written, who decides is open, which actions need confirmation is open, and the cross-domain contract does not yet list the decision."
+    open_note: "Who decides (the team by consensus, Product Ontology 1) and what to check against before a standard exists (Product Ontology 9) are decided. Still open, contract open questions 3 and 5: which actions need confirmation, and the cross-domain contract does not yet list the decision. The error code for a provisional exposure outside the security policies is `pt.declined.provisional-exposure-outside-security-policies`, defined in errors.md."
 
   - id: "pt:operation/agent-tool-exposure/decline-exposure-request"
     purpose: "Records that a request for a tool is declined, with its reasons."
@@ -154,15 +168,14 @@ operations:
     guarantees: [2]
     errors:
       - "pt.declined.exposure-request-not-accepted"
-      - "pt.undecided.exposure-decision-holder"
     permission: "pt:permission/agent-tool-exposure/decline-exposure-request"
     callers:
       roles:
         - "pt:role/contract-and-tool-curator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: who decides is open; the member who asked is not a role in a graph."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 1): the team decides by consensus. The member who asked is not a role in a graph, so the output goes to 'open'."
 
   - id: "pt:operation/agent-tool-exposure/request-standards-exception"
     purpose: "Asks Standards for an exception when a wanted exposure falls outside the approved AI standards."
@@ -186,7 +199,6 @@ operations:
     guarantees: [4]
     errors:
       - "pt.not-ready.contract-not-approved"
-      - "pt.undecided.approved-standards-not-written"
     permission: "pt:permission/agent-tool-exposure/request-standards-exception"
     callers:
       roles:
@@ -232,6 +244,6 @@ operations:
     open_note: "Contract open question 6: the Site reliability engineer reads it across a domain boundary no context-map row carries."
 
 open_questions:
-  - "No AI agent standard is approved or written; until one is, every exposure is undecided (contract open question 1)."
-  - "Who decides an exposure (contract open question 2); no approval block is set because the mode is AI-assisted and the decision holder is open."
+  - "No AI agent standard is approved or written; until one is, exposures are provisional after a check against Business Support's security and privacy policies (Product Ontology 9)."
+  - "The team decides an exposure by consensus (Product Ontology 1); no approval block is set because the mode is AI-assisted."
   - "No event is declared: the cross-domain contract to Product engineering does not list the exposure decision among what it exposes (contract open question 5)."

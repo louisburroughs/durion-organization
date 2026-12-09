@@ -5,10 +5,11 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, Employment & separation;
 #          Procurement), ontologies/management/knowledge-graph/graph.yaml (mode reason; edges to
 #          Procurement and Organizational well-being), ontologies/management/domain-models/journey-map.md
-#          (collective-separation, stage 7)
+#          (collective-separation, stage 7),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4, 18)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: which departing employees are offered the help; what happens when
-# no provider is contracted, when the provider does not deliver or when the person does not take the
+# Not covered, because undecided: whether a resignation or a retirement counts as a separation by
+# Durion; what happens when the provider does not deliver or when the person does not take the
 # help up; which facts are handed to the provider; whose budget carries the cost.
 # See Open questions in capabilities/outplacement-support.md.
 Feature: Outplacement support
@@ -25,10 +26,17 @@ Feature: Outplacement support
     When the arrangement has not been approved
     Then the departing employee is not handed over to the outplacement provider
 
-  Scenario: The outplacement provider is contracted in Procurement
-    Given no outplacement provider has been contracted
-    When help is to be arranged for a departing employee
-    Then the contracting of a provider is asked of Procurement
+  Scenario: Outplacement is offered to anyone Durion separates
+    Given Durion separates an employee, in a collective measure or otherwise
+    When the separation is established
+    Then the employee is offered outplacement support
+
+  Scenario: The outplacement provider is chosen and engaged in advance
+    Given no departure has yet been established
+    When outplacement providers are arranged
+    Then the provider is chosen in Organizational well-being
+    And Procurement sources the provider, contracts it and holds the contract
+    And the provider is engaged before any departure needs it
     And no provider is contracted in Employment & separation
 
   Scenario: Arranging help decides nothing about the separation

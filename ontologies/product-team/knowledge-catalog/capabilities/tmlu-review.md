@@ -21,6 +21,12 @@ sources:
   - bss:catalog/contract/tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-073)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
 ---
 
 # TMLU review
@@ -55,11 +61,12 @@ The operating model (a working draft; evidence, not policy) proposes "quarterly 
 
 - A scheduled TMLU review falls due, or a member or the team asks for one (trigger of `pt:journey/tmlu-review`).
 - A member's responsibilities change: a reallocation (`pt:journey/responsibility-reallocation`, stage 3), an exchange (`pt:journey/member-exchange`, stage 2), the hand-back after a long absence (`pt:journey/long-absence-cover`, stage 5).
-- Members raise that a member should leave the team, and the concern is first looked at against the member's commitments (`pt:journey/member-removal`, stage 1, "Attempt to resolve the concern"). Whether this must happen before a removal is not defined (the journey's gap; Open questions, 1).
+- A removal of a member has been raised and recorded; the recorded removal is the occasion of the review, which must be held (or a direct renegotiation instead) before the team decides the removal. A member with no TMLU skips the review with a recorded reason, a review already open closes as overtaken, and no AI agent prepares the comparison on this occasion (steward survey, Management 10 and 12, 7 December 2026).
+- The team considers escalating a commitment a member has not fulfilled: a review or a direct renegotiation must come first (steward survey, Management 10).
 
 ## Ends when
 
-The people in the review have reached a result: the member's TMLU is confirmed, or a revision is needed (outcome of `pt:journey/tmlu-review`: "Each reviewed TMLU is confirmed or revised and recorded"). In that journey a revision is then agreed by consensus (stage 4) and recorded (stage 5); the other journeys carry no such stages (Open questions, 3).
+The people in the review have reached a result: the member's TMLU is confirmed, or a revision is needed (outcome of `pt:journey/tmlu-review`: "Each reviewed TMLU is confirmed or revised and recorded"). A revision is then negotiated, agreed by the team's consensus with the member as a decider, and recorded, as for a first TMLU (steward survey, Management 8); `pt:journey/tmlu-review` has those stages, the other journeys do not yet (Open questions, 3).
 
 ## Exceptions
 
@@ -71,10 +78,13 @@ Settled by the sources:
 - **The current TMLU stands until an agreed one replaces it** in the team's own TMLU records (`pt:catalog/contract/tmlu-record-keeping`, guarantee 1 and its error rows).
 - **Evidence is not a review.** What AI compares, or what progress tracking shows, is material for the people who review; the judgement is theirs (graph mode reason, a candidate).
 
+- **Resolution before removal or escalation.** A review or direct renegotiation is the team's own condition before it decides a removal or escalates an unfulfilled commitment; Business Support's coaching stays offered, never a condition (steward survey, Management 10).
+- **A member who disagrees with a revision** follows the consensus-failure route (steward survey, Management 8).
+- **A personal stake.** A member with a personal stake in another member's review declares it and stands aside (steward survey, Management other 18).
+
 Not settled; each is an open question:
 
-- The member disagrees with the result, or the review shows commitments not met. `pt:journey/tmlu-review`, stage 3, has the disagreement worked through with conflict coaching "where the members ask for it"; nothing says what follows if it is not.
-- A member with a personal stake in another member's review (the graph's Conflict of interest handling names "a TMLU review" as an example; the conflict-of-interest rule is not recorded).
+- The review shows commitments not met and the member does not disagree: what follows beyond a revision or the escalation route.
 - The member leaves the team, or is on a long absence, while a review is open.
 
 ## Rules it depends on
@@ -105,11 +115,11 @@ A member's commitments, the evidence set against them, what is said in a review 
 
 ## Open questions
 
-1. **Whether resolution must be attempted before a removal** (gap on `pt:journey/member-removal`, stage 1), and so whether a review is a condition of a removal decision or only something the team may do first.
+1. Settled; no longer open: **a review is a condition** of a removal decision (after the removal is raised and recorded) and of escalating an unfulfilled commitment, unless a direct renegotiation is held instead (steward survey, Management 10 and 12).
 2. **The TMLU procedures.** Governance owns them; their content is not recorded: the interval of a scheduled review ("quarterly" is in the operating model as a proposal and in the Business Support domain map's description of TMLU facilitation), who takes part in a review, who may ask for one and how its result is reached. No context-map row brings the procedures to Responsibilities & TMLUs.
-3. **How a revision becomes the member's TMLU.** The graph says the review revises a TMLU "when responsibilities change"; `pt:journey/tmlu-review` agrees revisions by consensus and records them; `pt:journey/responsibility-reallocation`, `pt:journey/member-exchange` and `pt:journey/long-absence-cover` have no agreement stage. Whether a revision is negotiated (TMLU negotiation), agreed by the whole team or by the colleagues affected is not decided (`pt:catalog/contract/tmlu-negotiation`, open questions 1 and 5).
+3. **How a revision becomes the member's TMLU.** The graph says the review revises a TMLU "when responsibilities change"; `pt:journey/tmlu-review` agrees revisions by consensus and records them; `pt:journey/responsibility-reallocation`, `pt:journey/member-exchange` and `pt:journey/long-absence-cover` have no agreement stage. Settled: a revision is negotiated (TMLU negotiation) and agreed by the team's consensus with the member as a decider (steward survey, Management 8). Still open: the three journeys without an agreement stage (listed for the graph).
 4. **What follows when the member disagrees, or commitments are not met.** The operating model's progression (direct discussion, renegotiation, Business Support's help, corrective commitments, a consensus-based membership decision) is a proposal; Business Support's part is now conflict coaching and advice, not mediation (Business Support domain map).
-5. **Whether the reviewed member takes part in decisions about their own TMLU,** and how a personal stake in another member's review is handled.
+5. Settled; no longer open: the reviewed member is a decider on their own TMLU (Management 8); a personal stake in another member's review is declared and the member stands aside (Management other 18).
 6. **What AI may read.** The mode lets AI compare commitments with delivered work; nothing agreed says which agent may read a member's TMLU. For Data Management & Security (Business Support Team) and the Technical Team. Who else in the team may read a TMLU is open in TMLU record keeping.
 7. **Where the result of a review is kept and for how long:** whether it is part of the TMLU record and under the same retention.
 8. **What a review passes to Profit share and bonus allocation** (`pt:journey/tmlu-review`, "Leads to"); no source says which fact, if any.

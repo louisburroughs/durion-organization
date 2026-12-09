@@ -16,6 +16,11 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - bss:catalog/contract/contract-drafting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Outside service contracting
@@ -63,14 +68,17 @@ From the triggers of the journeys that use it (candidates):
 ## Ends when
 
 - Terms are agreed with the provider and the contract has been passed on for signature: under the delegated authority within the delegated limits, to the Management Team above them (graph description; [`contract-signature-by-delegated-authority-or-the-management-team`](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), points 2 and 3).
+- The signature result has come back to this capability: signed, or returned with reasons (steward survey, Finance 12), as it does for customer contracts.
 - Or the team or the provider withdraws before signature, and nothing is signed.
 
-Agreeing terms is not signing. The signed contract is recorded, and the provider becomes a team vendor, in [`team-vendor-management`](team-vendor-management.md).
+Agreeing terms is not signing. The provider becomes a team vendor only once the contract is signed; the signed contract is then recorded, and the provider becomes a team vendor, in [`team-vendor-management`](team-vendor-management.md) (Finance 12).
 
 ## Exceptions
 
-- **The provider is a vendor every product depends on.** Contracts with such vendors come into the team from Procurement (context-map row "Contracts with vendors every product depends on", Into the Product Team); buying for the corporation sits in Procurement ([`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)). Whether a team may still contract separately with such a vendor is not recorded (open question 5).
-- **The delegated limits have no values.** A contract cannot yet be tested against them (`CLAUDE.md`, Known gaps; open question 1).
+- **The provider is a vendor every product depends on.** Procurement publishes which vendors are shared and holds their contracts (context-map row "Contracts with vendors every product depends on", Into the Product Team; [`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md)). The team reads that list first and considers shared vendors first, but is not bound to them (Finance 13). A shared vendor's contract stays with Procurement.
+- **Supplier risk applies to shared vendors, not to the team's own vendor** (decided 9 December 2026, open point 2). The supplier risk condition covers the corporation's own purchases and the vendors every product depends on; Procurement (`mgmt:capability/supplier-risk-and-exit-planning`) produces its result. A team's own vendor contract, within the team's limits, needs no Procurement result. Signature routing checks only that the results that apply to that route are on record, without judging them, and no Product Team subdomain produces or judges a supplier risk result. On request, Procurement Advisory gives the team supplier-risk guidance and a checklist; the team makes and keeps its own result, and nobody outside the team approves it. The risk of a team vendor reaches Enterprise risk through the team's own risk report.
+- **The delegated limits have no values.** A contract cannot yet be tested against them (`CLAUDE.md`, Known gaps; open question 1). When they have, the contract is tested by the one check of each limit against the value published in the service catalog, which this capability calls; above a limit the team may plan the contract, and the Management Team decides it (Finance 11).
+- **The contract is returned unsigned, with reasons.** The provider is not a team vendor; the team may change the terms and pass the contract on again, or withdraw (Finance 12).
 - **Contract support's view differs from the team's.** Drafting and negotiation support decide nothing about the deal: whether to enter it, with whom and on what commercial terms stays with the team (`bss:catalog/contract/contract-drafting`, guarantee 6; [`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
 - **The contract's commitments do not fit the budget.** "Purchases stay within the team budget" (context-map row Team budget & P&L to Purchasing & outside services, "spend within budget"). What follows when a commitment does not fit is not recorded for a contract (open question 6).
 
@@ -120,8 +128,8 @@ Other teams' journeys:
 1. **The delegated signature limit has no value**, and neither has the outside-buying limit. Until they are set, no contract can be tested against them.
 2. **No context-map row carries a vendor contract between Contract support and Purchasing & outside services.** The Product Team map has "contract drafts for deals" to Sales & customer contracts only, and "service catalog, service levels" (two-way) to this subdomain, which may carry the request but names no draft. Nor does a row carry the build-or-buy position from the Technical Team to this subdomain. Needs agreement from `bss-legal` and `tech-architecture-standards`.
 3. **Which subdomain routes a vendor contract for signature.** The context map puts "limits, contract signature, escalations" in Consensus decisions & escalation; the graph gives the routing of a vendor contract to this capability; the Business Support journey uses its own Signature routing and, for customer contracts, the Product Team's Contract signature routing in Sales & customer contracts. Needs agreement from `pt-management`, `pt-go-to-market` and `bss-legal`.
-4. **Who signs within the delegated limits** (Contract support or the Product Team) is not stated (gap at stage 7 of `bss:journey/contract-request-to-signature`; a role question parked in the Management domain map).
-5. **Whether a team may contract separately with a vendor every product depends on.**
+4. Settled (conflict 10, The Board, 9 December 2026): within the delegated limits a Contract support role on Governance's list of delegated signatories signs. This capability `requires` `bss:capability/signature-routing` for the one limit check and has no check of its own; signature routing routes and never approves. Which role is on the list is a role question, parked.
+5. Settled in part (Finance 13): Procurement publishes which vendors are shared and holds their contracts; a team considers them first but is not bound to them. Whether a team may also hold a separate contract of its own with a shared vendor is not stated.
 6. **Whether the decision to engage a provider, or to accept the agreed terms, is a collective decision** made by consensus or one the Team purchasing coordinator makes within delegated authority, and what follows when the commitment does not fit the budget.
 7. **Personal data.** Where the provider, its signatory or its contact is a person, the deal facts and the contract identify that person. Which facts are held, and where, is not recorded.
 8. **Whether renewals, terminations and notices follow the same limits** as new contracts (open in Business Support's policy, question 4).

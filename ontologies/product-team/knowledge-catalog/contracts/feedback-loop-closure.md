@@ -19,6 +19,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
 ---
 
 # Feedback loop closure: capability contract
@@ -39,12 +41,12 @@ Promises customers who gave feedback that they are told what became of it, what 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted reply | What a customer is to be told became of its feedback, drafted from the agreed roadmap | Customer insight steward | yes; addressed to a customer contact |
-| The feedback reply | The approved reply | Account customers: Customer success partner, for delivery (graph: "Delivery of outcomes to account customers"; same domain). Other customers: external party, customers; Open: no context-map row (open question 3) | yes, as above |
+| The feedback reply | The approved reply | Account customers: Customer success partner, for delivery (graph: "Delivery of outcomes to account customers"; same domain). Other customers: through Customer support (steward survey, Product Evolution 19). Open: no context-map row carries the reply to either (open question 3) | yes, as above |
 
 ## Preconditions
 
 1. The team has agreed its roadmap by consensus (scenarios "Customers are told what became of their feedback once the roadmap is agreed" and "A reply rests only on the agreed roadmap"; made true by `pt:capability/roadmap-prioritization` with `pt:capability/consensus-decision-making`).
-2. The feedback the reply concerns is in the body of feedback (first scenario; `pt:capability/feedback-collection-and-consolidation`).
+2. The feedback the reply concerns is in the body of feedback; feedback not yet in it is added through Feedback collection and consolidation before any reply (first scenario; scenario "Feedback not yet in the body of feedback is added before a reply"; `pt:capability/feedback-collection-and-consolidation`; steward survey, Customer Experience 7).
 3. Before a reply is given: the Customer insight steward has approved it (scenario "No reply is given until a person has approved it"; graph mode reason).
 
 ## Guarantees
@@ -54,23 +56,24 @@ Promises customers who gave feedback that they are told what became of it, what 
 3. Nothing in a prioritization proposal or an order the team has not agreed is reported to customers as taken up or not taken up ("A reply rests only on the agreed roadmap"; `pt:catalog/contract/roadmap-prioritization`, guarantee 2).
 4. An approved reply to an account customer reaches it through the Customer success partner ("Account customers hear the outcome through the Customer success partner"; graph role edge).
 5. A declined reply is not given ("A declined reply is not given").
+6. No reply is given about feedback that is not in the body of feedback; such feedback is added there first, so every reply traces to the consolidated record ("Feedback not yet in the body of feedback is added before a reply"; Customer Experience 7).
+7. A reply reaches customers through Customer success & accounts and Customer support, and not directly from Customer feedback & discovery ("Customers hear the outcome through Customer success & accounts and Customer support"; steward survey, Product Evolution 19).
 
 It promises nothing about timing or delivery dates, about feedback the round did not consider, or about customers who have left or asked not to be contacted (open questions 4 to 6). It changes nothing on the roadmap.
 
 ## Error behaviour
 
-`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found`, `pt.undecided.roadmap-outcome-handover-not-agreed`, `pt.undecided.customer-reply-channel-not-agreed` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found`, `pt.undecided.roadmap-outcome-handover-not-agreed` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A reply is to be drafted and the team has not agreed the roadmap by consensus | `pt.not-ready.roadmap-order-not-agreed` | Nothing is reported to customers (guarantee 3) | Waits for the team's consensus decision |
 | A reply is to be drafted and the product has no agreed roadmap | `pt.not-found.roadmap-not-found` | Nothing is reported | Has one prioritized and agreed |
-| A reply is to be drafted for feedback not held in the body of feedback | `pt.not-found.consolidated-feedback-not-found` | No reply is drafted | Checks the body of feedback |
+| A reply is to be drafted for feedback not held in the body of feedback | `pt.not-found.consolidated-feedback-not-found` | No reply is drafted (guarantee 6) | Has the feedback added to the body of feedback in Feedback collection and consolidation, then drafts the reply |
 | A reply is to be given and the Customer insight steward has not approved it | `pt.not-ready.feedback-reply-not-approved` | It is not given (guarantee 2) | Has the Customer insight steward approve or decline it |
 | The Customer insight steward declines a drafted reply | `pt.declined.feedback-reply-not-accepted` | It is not given (guarantee 5) | Drafts again from the agreed roadmap, or leaves it |
 | A reply is looked for and none exists | `pt.not-found.feedback-reply-not-found` | Nothing is returned | Checks whether a reply was drafted |
 | The roadmap outcome is to be taken from Product roadmap & improvement and no agreed message carries it | `pt.undecided.roadmap-outcome-handover-not-agreed` | Open: nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
-| A reply is to go to a customer who is not an account customer, and no row says how customers are reached | `pt.undecided.customer-reply-channel-not-agreed` | The reply is not given on an assumed channel | Stops and raises the open question (open question 3) |
 | A reply must say something about feedback the round did not consider, about timing, or is for a customer who has left or asked not to be contacted, and no rule says what | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open questions 4 and 6) |
 
 ## Rules enforced
@@ -87,6 +90,7 @@ Edges within `pt:journey/roadmap-cycle` only.
 | --- | --- | --- | --- |
 | Feedback loop closure | requires | Roadmap prioritization (`pt:capability/roadmap-prioritization`) | Precondition 1 holds only because that capability keeps the agreed roadmap (its guarantee 1); stage 6 and 7 before stage 9 |
 | Roadmap item handoff (`pt:capability/roadmap-item-handoff`) | precedes | Feedback loop closure | Stage 8 before stage 9. Mere order: no source makes the handoff a condition of a reply |
+| Feedback loop closure | requires | Feedback collection and consolidation (`pt:capability/feedback-collection-and-consolidation`) | Precondition 2 holds only because that capability holds the body of feedback; feedback not yet in it is added before a reply (steward survey, Customer Experience 7). Stage 2 before stage 9 |
 
 Not reported: an edge to Consensus decision-making or Team decision record (stage 7); the agreed roadmap reaches this capability as Roadmap prioritization keeps it.
 
@@ -102,7 +106,7 @@ Not reported: an edge to Consensus decision-making or Team decision record (stag
 
 1. Whether reporting back to customers sits in Customer feedback & discovery (the capability is a proposal).
 2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery. Needs agreement from `pt-product-evolution`.
-3. How customers who are not account customers are reached; no external-party row connects Customers with Customer feedback & discovery.
+3. Settled (steward survey, Product Evolution 19): customers are reached through Customer success & accounts and Customer support. Still open: how customers are split between them, and the context-map rows that carry the reply.
 4. What a customer is told about feedback the round did not consider, about an item held but not scheduled, and about timing.
 5. Whether one reply goes per customer, per item of feedback or per round.
 6. What follows when a customer has left or asked not to be contacted. No law is stated on contacting customers (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).

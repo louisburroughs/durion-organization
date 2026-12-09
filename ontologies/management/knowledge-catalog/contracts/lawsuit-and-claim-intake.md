@@ -18,6 +18,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
 ---
 
 # Lawsuit and claim intake: capability contract
@@ -30,7 +34,11 @@ Promises the corporation that every lawsuit, claim or legal demand by or against
 | --- | --- | --- | --- | --- |
 | A lawsuit or claim served on the corporation | The item and the fact of its receipt | Governance (`mgmt:capability/corporate-records-keeping`, Outputs; the registered agent and official mail). Open: no context-map row | yes where the other party is a person: that party's identity; held in Disputes & claims | for a claim that is served |
 | A claim referred or raised inside Durion | A customer disagreement that has become a dispute or claim; a failure by a supplier or another party; a chargeback the billing provider has handed back | Sales & customer contracts (Product Team; graph); Procurement; Revenue collection & billing operations (context-map row "Chargebacks the billing provider hands back"). Open: no context-map row for the first two | Open: yes where the other party is a person | for such a claim |
-| A first legal reading of the claim | What the claim is in law, as first read | Regulatory & compliance advisory (Business Support; `bss:capability/dispute-case-support`; context-map row "Legal advice and case support on disputes and litigation") | no | Open: whether intake waits for it (entry, open question 6) |
+| A customer dispute that has become a claim | That a customer disagreement has become a dispute or claim | Product Team, Customer success & accounts, straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | Open: yes where the customer is a person | for such a claim |
+| A claim by an employee or former employee | That an employee or former employee has brought a claim | Employment & separation (Human Resources), straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | yes: held in Disputes & claims | for such a claim |
+| A fraud finding that caused a loss | That a party owes the corporation for a loss found in an investigation | Accounting & financial reporting, straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | Open | for such a claim |
+| A contract-obligation question that has become a dispute | The whole matter: the question, the contract and what Contract support has advised so far | Business Support, Contract support (Legal domain), passed whole to Disputes & claims (steward survey, Business Support, Legal 7). Contract support continues only as dispute case support. No context-map row of its own; the row "Legal advice and case support on disputes and litigation" is the nearest | Open: yes where the other party is a person | for such a dispute |
+| A first legal reading of the claim | What the claim is in law, as first read | Regulatory & compliance advisory (Business Support; `bss:capability/dispute-case-support`; context-map row "Legal advice and case support on disputes and litigation") | no | beside intake; intake does not wait for it (steward survey Risk & Compliance 15) |
 | The confirmation of the claim record | That the accountable role holder has confirmed, or not accepted, the prepared record | Disputes and claims coordinator | no | before a claim is recorded |
 | The confirmation of the legal hold request | That the accountable role holder has confirmed the prepared request | Disputes and claims coordinator | no | before a hold is requested |
 
@@ -53,12 +61,16 @@ Promises the corporation that every lawsuit, claim or legal demand by or against
 ## Guarantees
 
 1. A claim that reaches Disputes & claims is recorded there once the accountable role holder has confirmed the prepared record, and its handling starts ("A lawsuit or claim against the corporation is recorded once the role holder confirms it").
-2. Nothing is recorded as a claim, and no legal hold request leaves Disputes & claims, until the role holder has confirmed it ("Nothing is recorded or requested until the role holder has confirmed it"; rests on the capability's candidate mode).
+2. Nothing is recorded as a claim, and no legal hold request leaves Disputes & claims, until the role holder has confirmed it ("Nothing is recorded or requested until the role holder has confirmed it"; rests on the capability's candidate mode). One exception is decided: a chargeback the billing provider has handed back is recorded as a claim on the hand-back alone, and the coordinator may only send its file back for correction (`mgmt:catalog/contract/escalated-chargeback-takeover`, guarantees 1 and 2; steward survey, Product Team, Go-to-Market 17).
 3. The legal hold a claim needs is requested directly from Records management & retention; what the hold covers is set there ("A legal hold is requested directly from Records management & retention"; `bss:catalog/contract/legal-hold-handling`, guarantee 1).
 4. A claim is taken in whoever the other party is, and whether it is by or against the corporation ("A claim is taken in whoever the other party is"; policy, point 3).
 5. A card chargeback the billing provider has not handed back is not taken in as a claim and stays in Revenue collection & billing operations ("A card chargeback is taken in only once the billing provider has handed it back").
 6. Enterprise risk is told of every claim recorded (first scenario, second Then; graph, contributing role).
 7. Intake decides nothing about the claim: it is not a view on liability, a direction of the defence or an agreement to anything. No scenario; it follows from the graph description.
+8. Intake runs beside Business Support's first legal reading and does not wait for it ("Intake runs beside Legal's first reading"; steward survey Risk & Compliance 15).
+9. A claim from Customer success & accounts, Employment & separation or Accounting & financial reporting comes straight to Disputes & claims and is taken in like any other ("A claim by an employee comes straight from Employment & separation"; steward survey Risk & Compliance 15).
+10. A contract-obligation question that has become a dispute is taken in whole from Contract support, which keeps no part of it except dispute case support; it is taken in like any other claim ("A contract-obligation question that has become a dispute is taken in whole"; steward survey, Business Support, Legal 7).
+11. Disputes & claims asks Records management & retention to lift only a hold Disputes & claims itself requested, through its own capabilities; a hold placed at another requester's request (Compliance, Legal) is never lifted at Disputes & claims' request (steward survey, Business Support, Data Management & Security 13). When a hold of its own is released is still open (open question 4). No scenario of its own.
 
 ## Error behaviour
 
@@ -72,7 +84,7 @@ Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](
 | A chargeback is brought as a claim and the billing provider has not handed it back | `mgmt.declined.chargeback-not-handed-back` (*new*) | It is not taken in (guarantee 5) | Keeps it in Revenue collection & billing operations |
 | A notice that opens a government inquiry or audit is brought as a claim | `mgmt.declined.matter-is-a-government-inquiry` (*new*) | It is not taken in as a claim | Takes it to Compliance |
 | Served papers are to pass from Governance and no agreed link carries them | `mgmt.undecided.served-papers-handover-not-agreed` (*new*) | Nothing is assumed about the hand-over | Stops and raises the open question (entry, open question 1) |
-| The claim is by an employee or former employee | `mgmt.undecided.claim-by-employee-or-former-employee` (*new*) | The claim is recorded; nothing about the person passes to or from Employment & separation on an assumption | Stops and raises the open question (entry, open question 2) |
+| The claim is by an employee or former employee and what passes back to Employment & separation, beyond the claim itself, is needed (the row from Employment & separation is decided; steward survey Risk & Compliance 15) | `mgmt.undecided.claim-by-employee-or-former-employee` (*new*) | The claim is recorded; nothing about the person passes back to Employment & separation on an assumption | Stops and raises the open question (entry, open question 2) |
 | The claim's exposure is to reach Accounting & financial reporting and no agreed link carries it | `mgmt.undecided.claim-exposure-handover-to-accounting-not-agreed` (*new*) | Nothing is passed over an assumed link | Stops and raises the open question (entry, open question 3) |
 | A supplier failure is brought and it is not defined whether it has become a claim | `mgmt.undecided.vendor-issue-to-claim-handover` | It is not taken in on an assumption | Stops and raises the open question |
 | The hold is to be released because the claim has ended | `mgmt.undecided.legal-hold-release-not-defined` (*new*, shared with `mgmt:catalog/contract/government-inquiry-response`) | The hold stays in place | Stops and raises the open question (entry, open question 4) |
@@ -95,7 +107,7 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Corporate records keeping (`mgmt:capability/corporate-records-keeping`) | triggers | Lawsuit and claim intake | A lawsuit or claim served on the corporation is forwarded (that contract, Outputs; graph edge). No context-map row carries it |
-| Lawsuit and claim intake | parallel_with | Dispute case support (`bss:capability/dispute-case-support`) | Both are used at stage 2; no source says intake waits for the first legal reading |
+| Lawsuit and claim intake | parallel_with | Dispute case support (`bss:capability/dispute-case-support`) | Both are used at stage 2; intake runs beside the first legal reading (guarantee 8; steward survey Risk & Compliance 15) |
 | Lawsuit and claim intake | triggers | Legal hold handling (`bss:capability/legal-hold-handling`) | The legal hold request starts the hold (guarantee 3; that contract, precondition 1; context-map row) |
 | Lawsuit and claim intake | triggers | Insurance programme management (`mgmt:capability/insurance-programme-management`) | Enterprise risk is told of the claim so that insurers are notified (guarantee 6; stage 4) |
 | Lawsuit and claim intake | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Order only: the exposure is recorded at stage 4 |
@@ -114,9 +126,9 @@ The `requires` edges from Outside counsel instruction, Defence direction and Dis
 ## Open questions
 
 1. No context-map row for served papers from Governance (entry, open question 1).
-2. A claim by an employee or former employee (entry, open question 2).
+2. A claim by an employee or former employee (entry, open question 2). *Decided in part (steward survey Risk & Compliance 15):* it comes straight from Employment & separation; what passes back is not stated, and the context-map rows from Employment & separation, Customer success & accounts and Accounting & financial reporting are not yet added.
 3. No context-map row for the claim's exposure to Accounting & financial reporting (entry, open question 3).
 4. The release of the hold (entry, open question 4). No operation asks for a release.
 5. What a legal hold request must hold, and which side writes the cross-domain contract for the row.
-6. Whether intake waits for the first legal reading (entry, open question 6).
+6. *Decided (steward survey Risk & Compliance 15):* intake runs beside the first legal reading and does not wait for it (guarantee 8).
 7. Guarantee 7 has no scenario; guarantee 2 rests on a candidate mode.

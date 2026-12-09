@@ -10,12 +10,15 @@
 #          ontologies/technical/domain-models/journey-map.md (Investigating an innovation a Product Team
 #          discovered; Setting the research agenda),
 #          ontologies/product-team/domain-models/journey-map.md (Retiring a product, stage 8),
-#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate)
+#          ontologies/technical/knowledge-graph/graph.yaml (mode and mode reason; candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079, pt-075)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1)
 # The first scenario covers a Product Team retiring its product (pt:journey/product-retirement, stage 8)
 # as it covers any other Product Team: nothing recorded makes the harvest a different outcome.
 # Not covered, because undecided: reusable knowledge in a harvest that is not an innovation; a reply to
-# the origin team with the findings; whether a local trial is needed before sharing; with whom the
+# the origin team with the findings of an experiment; with whom the
 # conversation is held once a retired product's team no longer exists; data in what is shared and
 # receiving after records are disposed of and the product is switched off; withdrawal by the origin
 # team; innovations from a team that is not a Product Team and post-incident findings; where intake
@@ -51,3 +54,27 @@ Feature: Product Team innovation intake
     When the innovation has not been generalized
     Then product team innovation intake has offered nothing of it to another team for reuse
     And promising results are available for generalization and validation
+
+  Scenario: An untrialled innovation is received; a trial's result is kept with it
+    Given a Product Team has shared an innovation it discovered locally
+    When the team has run a local trial in its own sandbox, or has run none
+    Then the innovation is received either way
+    And when a trial was run, its result is recorded with the received innovation as the shared write-up carries it
+
+  Scenario: The origin team is told the outcome and given credit
+    Given an innovation a Product Team shared has been generalized and validated, or has not
+    And Innovation generalization has reported the outcome
+    When the outcome is reported to the origin team
+    Then the origin team is sent the outcome and the credit back to Local innovation by Product Team innovation intake
+    And no other capability sends it
+
+  Scenario: No outcome is reported before generalization and validation has reported one
+    Given Innovation generalization has reported no outcome for an innovation
+    When the outcome is to be reported to the origin team
+    Then nothing is sent to the origin team
+
+  Scenario: A post-incident finding is not received through intake
+    Given a lesson has come out of an incident
+    When the lesson is put forward to product team innovation intake
+    Then it is not recorded as a received innovation
+    And it goes directly into incident practice guidance as an input

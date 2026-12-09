@@ -4,6 +4,10 @@
 # Kept visible: conflict coaching is a service people ask for and never a gate; it gives no
 # approval of a removal. The capability is human-only: no AI agent may call any operation.
 # No operation stores anything that was said, an outcome, or the reasons for a removal.
+# The request itself is the team's own operation (pt:capability/facilitation-and-mediation-requests),
+# made by a person and reaching Business Support through Service request intake (steward survey,
+# Coaching & Advice 4). An unfulfilled TMLU commitment is one case of this capability (Coaching &
+# Advice 8).
 
 id: "bss:tools/operations/disagreement-mediation"
 status: draft
@@ -20,50 +24,55 @@ realization: manual
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a Business Support service request desk."
 
 operations:
-  - id: "bss:operation/disagreement-mediation/request-conflict-coaching"
-    purpose: "Ask Business Support for conflict coaching for people in a disagreement."
+  - id: "bss:operation/disagreement-mediation/record-conflict-coaching-request"
+    purpose: "Record the receipt of a request for conflict coaching that reached Business Support through Service request intake."
     kind: command
     when_to_use: >-
-      Use it when people in a disagreement within a team want to be coached and advised on
-      ways through it, for example while members have raised that a member should leave the
-      team.
+      Use it when a request that people in a disagreement, or one member alone, made through
+      the team's own request operation reaches the Conflict coach from Service request intake,
+      including a disagreement over an unfulfilled TMLU commitment.
     when_not_to_use: >-
-      Nothing waits for it and it approves nothing: a team decides a removal by its own
-      consensus. Do not use it to ask for a go-between, a settlement or an outside mediator.
-      Do not use it for a collective decision of the whole team, which is consensus
-      facilitation, or for a conduct or wage complaint, which belongs to Human Resources.
+      It is not the request, and it approves nothing: a team decides a removal by its own
+      consensus. Do not use it for a go-between, a settlement or an outside mediator, for a
+      member who has not asked, for a collective decision (consensus facilitation), or for a
+      conduct or wage complaint (Human Resources).
     inputs:
       - fact: "Request for conflict coaching"
-        from: "pt:subdomain/consensus-decisions-escalation"
+        from: "bss:subdomain/service-catalog-service-levels"
         personal_data: true
         required: always
-        note: "An input fact, not something approved. It shows that named people are in a disagreement; what intake may record is open (contract open question 5), and so is who must ask (contract open question 2)."
+        note: "The team's own request, made by a person and passed on by Service request intake (steward survey, Coaching & Advice 3 and 4). It shows that named people are in a disagreement; what intake may record is open (contract open question 5)."
       - fact: "That a removal has been raised"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
         required: open
         note: "Never the reasons. Whether the Conflict coach is told at all is open (contract open question 2)."
+      - fact: "That a TMLU commitment is unfulfilled"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: conditional
+        note: "When the disagreement is over a TMLU commitment; never the TMLU record."
     outputs:
       - fact: "That the request for conflict coaching was received"
         to: "bss:role/mediator"
         personal_data: true
-    preconditions: [2]
-    guarantees: [4, 6]
+    preconditions: [1, 2]
+    guarantees: [4, 6, 8]
     errors:
+      - "bss.not-ready.conflict-coaching-not-requested"
       - "bss.declined.conflict-coach-not-a-go-between"
       - "bss.declined.outside-mediator-not-arranged"
-      - "bss.undecided.conflict-coaching-without-every-person"
+      - "bss.not-permitted.tmlu-record-not-held-in-business-support"
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
-    permission: "bss:permission/disagreement-mediation/request-conflict-coaching"
+    permission: "bss:permission/disagreement-mediation/record-conflict-coaching-request"
     callers:
       roles:
-        - "pt:role/consensus-facilitator"
-        - "pt:role/tmlu-steward"
+        - "bss:role/mediator"
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "How the request reaches the subdomain, who must ask and what may be recorded of it are open (contract open questions 1, 2 and 5). The callers are the roles the journey and the Product Team's request capability name; a person in a disagreement who asks for themselves has no role in a graph."
+    open_note: "What intake may record of the request (contract open question 5) and whether the Conflict coach is told that a removal has been raised (contract open question 2) are open."
 
   - id: "bss:operation/disagreement-mediation/record-conflict-coaching-given"
     purpose: "Record that conflict coaching took place, as a fact about the engagement and nothing of its content."
@@ -72,9 +81,8 @@ operations:
       Use it when the Conflict coach has coached the people who asked. The fact is what an
       escalation later shows as a step already taken.
     when_not_to_use: >-
-      Do not use it to record anything that was said, a position, an outcome, a resolution
-      or anything about a removal. Do not use it to say that an engagement has ended: when
-      it ends is open.
+      Do not use it to record anything that was said, a position, an outcome, a resolution,
+      a TMLU or anything about a removal.
     inputs:
       - fact: "Request for conflict coaching"
         from: "pt:subdomain/consensus-decisions-escalation"
@@ -92,7 +100,6 @@ operations:
       - "bss.declined.conflict-coach-not-a-go-between"
       - "bss.declined.resolution-stays-with-the-people"
       - "bss.undecided.conflict-coaching-engagement-end"
-      - "pt.undecided.resolution-before-removal"
     permission: "bss:permission/disagreement-mediation/record-conflict-coaching-given"
     callers:
       roles:
@@ -100,7 +107,40 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "When an engagement ends and what may be kept of it are open (contract open question 4)."
+    open_note: "What may be kept of an engagement beyond that it took place and that help has ended is open (contract open question 4)."
+
+  - id: "bss:operation/disagreement-mediation/record-help-ended"
+    purpose: "Report that Business Support's help with a request for conflict coaching has ended, so that the record of the request closes."
+    kind: command
+    when_to_use: >-
+      Use it when the Conflict coach's help with a request has ended, whether or not the
+      people settled.
+    when_not_to_use: >-
+      Do not use it to say whether the people settled, what was said, or anything about a
+      commitment or a removal. It escalates nothing.
+    inputs:
+      - fact: "Request for conflict coaching"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the help has ended"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [5, 9]
+    errors:
+      - "bss.not-ready.conflict-coaching-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/disagreement-mediation/record-help-ended"
+    callers:
+      roles:
+        - "bss:role/mediator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
   - id: "bss:operation/disagreement-mediation/read-conflict-coaching-status"
     purpose: "See whether conflict coaching that was asked for has been received or has taken place."
@@ -140,10 +180,9 @@ operations:
 events: []
 
 open_questions:
-  - "How a request reaches Conflict coaching & advice is not recorded: the service-catalog row names Team & individual coaching as the destination (contract open question 1)."
-  - "Who must ask, and whether people may be coached without the other person in the disagreement, is not decided (contract open question 2)."
+  - "A request reaches Conflict coaching & advice through Service request intake (steward survey, Coaching & Advice 4); the service-catalog context-map row still names Team & individual coaching as the destination (contract open question 1)."
   - "What intake, service usage and usage reports may record of a request that by itself shows named people are in a disagreement is not decided (contract open question 5)."
-  - "When an engagement ends and what may be kept of it is not decided; no operation stores anything said or any outcome (contract open question 4)."
+  - "What may be kept of an engagement beyond that it took place and that help has ended is not decided; no operation stores anything said or any outcome (contract open question 4)."
   - "No event is defined: the cross-domain contract announces nothing about an engagement across the boundary."
   - "Whether the people coached may themselves read the status is not designed: a person in a disagreement has no role in a graph."
   - "Callers in the Technical, Management and Business Support Teams are not defined; no context-map row carries conflict coaching to them (contract open question 8)."

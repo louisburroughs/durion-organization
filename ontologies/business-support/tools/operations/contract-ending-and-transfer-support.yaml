@@ -31,8 +31,13 @@ operations:
       - fact: "The portfolio decision"
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
-        required: always
-        note: "Open: no context-map row carries it."
+        required: conditional
+        note: "For a product's ending. Open: no context-map row carries it."
+      - fact: "The request for an ending"
+        from: "open"
+        personal_data: true
+        required: conditional
+        note: "For any other ending a team or the Management Team asks support for, such as a single team vendor's exit (Legal 11), or a customer non-renewal whose contract requires a written notice (Legal 9). Open: no context-map row."
       - fact: "The affected customer contracts"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: true
@@ -57,7 +62,6 @@ operations:
     errors:
       - "bss.not-ready.portfolio-decision-not-received"
       - "bss.not-ready.affected-contracts-not-listed"
-      - "bss.undecided.contract-ending-outside-product-ending"
       - "bss.undecided.contract-support-handover-message"
       - "bss.undecided.personal-data-to-legal-expert-service"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
@@ -178,11 +182,14 @@ operations:
       - fact: "The prepared notices, terminations and assignments"
         to: "pt:subdomain/product-succession-continuity"
         personal_data: true
+      - fact: "What a vendor contract obliges on data return"
+        to: "pt:subdomain/devops"
+        personal_data: false
       - fact: "The record of the Contract counsel's approval"
         to: "bss:subdomain/contract-support"
         personal_data: false
     preconditions: [1, 2, 4]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7, 8]
     errors:
       - "bss.declined.contract-ending-document-not-accepted"
       - "bss.not-permitted.contract-ending-carried-out-elsewhere"
@@ -202,7 +209,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared notices, terminations and assignments, before they are handed over."
     open: true
-    open_note: "No context-map row carries the prepared documents to the Product Team or the Management Team; the receiving subdomain is the one the graph names for a retirement. Who signs and whether the limits apply are open (contract open questions 1 and 4)."
+    open_note: "No context-map row carries the prepared documents to the Product Team or the Management Team; the receiving subdomain is the one the graph names for a retirement, and for a team vendor's exit (Legal 11) it is open. A sale's terminations and assignments go straight to Management Team signature (Legal 1); who signs in other endings and whether the limits apply are open (contract open questions 1 and 4). What a vendor contract obliges on data return goes to Product Team DevOps, to `pt:capability/vendor-data-recovery` (bss-037, 9 December 2026); the cross-domain contract for that row is not written."
 
   - id: "bss:operation/contract-ending-and-transfer-support/read-contract-ending-documents"
     purpose: "Read the approved notices, terminations and assignments for a product's affected contracts."

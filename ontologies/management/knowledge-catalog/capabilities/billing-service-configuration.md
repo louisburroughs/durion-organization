@@ -14,6 +14,12 @@ sources:
   - ontologies/technical/domain-models/context-map.md (Component sourcing, "billing requirements ⇄ standard billing service")
   - ontologies/management/knowledge-catalog/glossary.md (Finance system, Configuration change (finance system), Shared vendor, Delegated limits)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Billing service configuration
@@ -55,6 +61,7 @@ Settled by a map, a decision or a catalog entry:
 - The contract and the relationship with the billing provider are not held here; they sit in Procurement (Decisions from review, shared vendor).
 - Prices and plans are the Product Team's to set within the pricing limit: configuration does not weigh, approve or refuse a team's agreed prices (Product Team domain map, Pricing & subscriptions; an interface to a Product Team is never a routine approval gate).
 - Sales tax is handled by the billing provider (domain map, Tax & statutory filings).
+- Configuration changes stay approved by a role holder (mode above). Collecting a customer-started first fee within the approved offering runs unattended in billing operations once configured; Shared Operations 15 is named here: a person confirms any irreversible or outward effect beyond that (conflict 15). No separate cap is required: the approved offering bounds the first fee, and a start outside it goes to a person (point 3, confirmed 9 December 2026). If the owner of billing sets a cap on unattended charge amounts, it is one optional value held in this capability's configuration, a person confirms any charge above it, and no figure is recorded here. It is an exception threshold, not a second pricing limit.
 
 Not settled; each is an open question:
 
@@ -96,11 +103,14 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **The split with the Product Team's capability of the same name.** Both graphs hold a billing service configuration capability; the domain map puts the configuration and data here, and the Product Team sets prices and plans. Who may change a plan's configuration is not stated (Management journey map, *Setting up billing for a new product*, stage 2; Product Team journey map, stage 6). The contract stops on `mgmt.undecided.billing-configuration-split-with-team-plan-setup`.
-2. What happens when a price or plan to be configured is outside the team pricing limit, and what is checked while the limit has no value. Whether configuration checks the limit at all is not stated.
+1. **The split with the Product Team's capability of the same name.** Both graphs hold a billing service configuration capability; the domain map puts the configuration and data here, and the Product Team sets prices and plans. *Settled* (Go-to-Market 5): the team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over, and this capability configures them in the billing service as a service, without re-checking the price. What the Product Team's capability of the same name still does is for `pt-go-to-market`.
+2. *Settled* (Go-to-Market 5): configuration does not re-check the price, so the limit is not checked here. The limit's value is still not defined.
 3. Whether, and how, a change is tested before it is approved (the graph's reason says AI can prepare and test; no source says what a test must show).
 4. Who may approve a change, and whether the Financial controller's view on consistency with the finance system is needed before approval.
 5. What happens when a change is wrong after it took effect, and how customers charged wrongly are put right.
 6. What looking after the billing data covers, and which of Business Support's security and privacy policies bind it.
 7. How a need reaches this capability from a Product Team and from the Technical Team (billing requirements): no row carries a configuration need.
 8. Outside rules that bear on billing configuration (card-data security, sales tax on new plans, notice to customers of a price change; US federal and the states involved, then Canada) have no source in the RAG.
+9. **Settled (Finance & Investor Relations 13, 7 December 2026):** this capability sets a new plan's sales tax treatment before the plan goes live; a plan does not go live without it. A sales tax difference found later is corrected here only after Tax & statutory filings has decided it. What the treatment must be (which states, which product taxability) is not stated and no source is in the RAG.
+10. **Settled (Finance & Investor Relations 7):** at a product's financial wind-down, billing for the product ends only after the unused prepayments have been refunded.
+11. **Settled (Finance & Investor Relations 5):** Durion runs billing itself on a bought service; the mode and in-house provider stand. The split with the Product Team's own configuration capability (question 1) is not settled by it.

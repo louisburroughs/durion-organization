@@ -56,12 +56,10 @@ operations:
         to: "mgmt:role/reward-and-retention-specialist"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 5, 7]
+    guarantees: [2, 5, 7, 8, 9]
     errors:
       - "mgmt.not-ready.retention-risk-signals-not-available"
-      - "mgmt.undecided.engagement-signals-shared-within-human-resources"
       - "mgmt.undecided.individual-or-aggregate-outcome"
-      - "mgmt.undecided.response-to-long-unselected-member"
       - "mgmt.declined.outside-retention-risk-review"
     permission: "mgmt:permission/retention-risk-review/propose-retention-risk-review"
     callers:
@@ -76,7 +74,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the compiled review and its suggested actions may stand and be passed on."
     open: true
-    open_note: "Which signals a review draws on, whether the Technical Team's report names members, and what may be suggested about a ready member long unselected are open (contract open questions 1, 2 and 4)."
+    open_note: "The response to a ready member long unselected is noting, a suggestion, or action within published rates, and engagement signals come in aggregate only (steward survey Human Resources 17). Which signals a review draws on, and whether the Technical Team's report names members, are open (contract open questions 2 and 4)."
 
   - id: "mgmt:operation/retention-risk-review/approve-retention-risk-review"
     purpose: "Approve a compiled retention-risk review, pass its suggested actions to where retention actions are decided and its trends, in aggregate, to people-risk reporting."
@@ -103,7 +101,7 @@ operations:
         to: "mgmt:subdomain/organizational-well-being"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 8]
     errors:
       - "mgmt.not-found.retention-risk-review-not-found"
       - "mgmt.undecided.people-risk-aggregation-level"

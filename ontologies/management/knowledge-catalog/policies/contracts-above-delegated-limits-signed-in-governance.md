@@ -11,13 +11,14 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Contracts above a delegated signature limit are signed in Governance
 
 Draft. Not agreed until the steward approves it.
 
-1. **A team signs within its limit.** A team may sign a contract within its delegated signature limit. It may not sign an external contract above it.[^1]
+1. **Within the limit, a Contract support role signs.** Within a delegated signature limit, the signer is a Contract support role on Governance's list of delegated signatories; the one limit check is made in Signature routing, and Sales receives the signed result.[^6] A team may not sign an external contract above its limit.[^1]
 2. **Above the limit, Governance.** Signing contracts above delegated limits sits in Governance (Strategy & Governance, Management Team). It is a reserved decision of the Management Team.[^2]
 3. **Who sets and who publishes the limit.** The limit for delegated contract signature is set in Governance and published by Business Support in its service catalog.[^3]
 4. **Who may sign.** The list of who may sign for or bind the company is kept in Governance.[^4]
@@ -39,3 +40,4 @@ Draft. Not agreed until the steward approves it.
 [^3]: `ontologies/management/domain-models/domain-map.md`, Governance row and "Responsibilities confirmed in review"; Decisions from review, "Is there a separate delegated limit for service credits and refunds?" ("that Governance already sets and Business Support publishes in the service catalog").
 [^4]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who keeps the corporation's own records and the list of who may bind it ...?".
 [^5]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who owns what Durion owes a customer after a contract is signed ...?".
+[^6]: `ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md`, conflict 10 (the Board answered on 9 December 2026: the within-limit signer is a Contract support role on Governance's list; wording as facilitated in `facilitation.md`). The limit's value stays undefined.

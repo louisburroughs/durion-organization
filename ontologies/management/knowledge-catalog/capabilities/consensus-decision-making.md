@@ -12,6 +12,10 @@ sources:
   - mgmt:catalog/capability/common-consensus-decision-making
   - mgmt:catalog/specification/common-consensus-decision-making
   - mgmt:catalog/contract/common-consensus-decision-making
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1, 2, 13, 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
 ---
 
 # Consensus decision-making
@@ -62,8 +66,11 @@ This capability has no specification, contract or tool design of its own. The sl
 | The team's membership role (contributing, stages 3 and 6) | Management Team membership steward (`mgmt:role/management-membership-steward`). Bound through the journey's stages only: no `relates_to` edge joins that role to this capability (open question 1). |
 | The team's members (deciding) | The members of the Management Team. No graph role stands for "a member". |
 | "Consensus" | *Consensus (Management Team)* (Management glossary). |
-| "Reserved outside the team" | For the Management Team, the graph's own description: the decisions Governance lists as belonging to the CEO or the CTO (`mgmt:subdomain/governance`). The only entry named so far is the outcome of a complaint about a member below C-level (Management domain map, Decisions from review). |
-| Where a hiring decision without consensus goes | As the slot states for the Management Team's own hires: Own-deadlock handling (`mgmt:capability/own-deadlock-handling`), same subdomain. |
+| "Reserved outside the team" | For the Management Team, the graph's own description: the decisions Governance lists as belonging to the CEO or the CTO (`mgmt:subdomain/governance`). The only entry named so far is the outcome of a complaint about a member below C-level (Management domain map, Decisions from review). When the team finds that a matter is on that list, it hands the matter to the executive the list names and the consensus ends for the team; the version of the list in force when the matter was checked holds (steward survey decision, Team Management 13; needs agreement from `mgmt-strategy-governance`). |
+| Where a hiring decision without consensus goes | As the slot states for the Management Team's own hires: Own-deadlock handling (`mgmt:capability/own-deadlock-handling`), same subdomain. The CEO's or the CTO's answer on people and hiring is direction only (Decisions from review, 7 December 2026). |
+| The decision record | The consensus outcome is the team's decision record: recording it is the same act, not a second one in Team decision recording. Team decision recording (`mgmt:capability/team-decision-recording`) is kept and narrowed to keeping the record: stable ids, binding decisions received from outside the team, correction on the record, and reopening only by consensus (steward survey decision, Team Management 1; conflict 8, A). |
+| A situation that crosses teams | The Management Team, when it owns the situation, refers it to Enterprise risk through this subdomain by its consensus; any member who holds the incident role may refer it without waiting for consensus. The first referral opens the case and a later one joins it; nobody waits for the Privacy officer's notification assessment (steward survey decision, Risk & Compliance 2). |
+| Exit from a vendor every product depends on | The Management Team decides the exit by consensus, after Enterprise risk has checked the continuity plan; Procurement prepares the risk assessment and exit plan (steward survey decision, Shared Operations 5). |
 | Stage 3 (`open`) and stage 6 (`selection`) | `mgmt:journey/mgmt-member-hiring`, stage 3, "Consensus to open, and opening of the search within corporate hiring procedures", and stage 6, "Selection of the new member by consensus". |
 
 Other Management Team capabilities it meets, from the graph (same journey stages; the Management graph holds no typed edge from or to this capability):
@@ -94,8 +101,8 @@ As the slot's contract says: each member's position on a matter, and at stage 6 
 The slot's open questions apply and are not repeated. The Management Team's own:
 
 1. **The membership steward's part.** The slot names the team's membership role as contributing at stages 3 and 6; the Management graph binds it through the journey's stage roles only, and names the work coordinator as the contributing role. Whether a `relates_to` edge is wanted is for the graph.
-2. **The stage 3 gap.** Where a C-level role is being filled, the board sets the C-level roles; how a board-level search joins the team's own consensus to open is not modelled (gap in the journey's stage 3).
+2. *Settled (steward survey decision, Team Management 14):* for the CEO and CTO founder roles the board states the need, defines the vacancy and selects, so the team takes no consensus to open or to select; it checks the hire against its operating budget and gives the board its view. For any other C-suite role, held as a regular team member, the team runs the hiring journey, with both consensus uses, as for any member, within a role the board has set.
 3. **No context-map row** carries Governance's list of CEO and CTO decisions, or Business Support's facilitation of consensus on request, to the Management Team's own Consensus decisions & escalation. The one row is "Coaching through the Management Team's own deadlocks" (two-way, with the Business Support Team).
-4. **A hiring deadlock and "the domain the matter belongs to".** Whether the CEO or the CTO gives the direction on a deadlocked hiring decision depends on the domain and the weight of the matter; neither is set for a hire (Management domain map, Decisions from review, "How are the Management Team's own deadlocks resolved?"; open question 6 there).
+4. **A hiring deadlock and "the domain the matter belongs to".** On people and hiring the answer is direction only (Decisions from review, 7 December 2026); whether the CEO or the CTO gives it is still not set for a hire (open question 6 of the domain map).
 5. **How a member's personal stake changes the decision** is in [Decision conflict handling](decision-conflict-handling.md), open question 1.
 6. **Role question, parked:** who holds the Management Team consensus facilitator role, and whether it rotates (Management domain map, open question 7).

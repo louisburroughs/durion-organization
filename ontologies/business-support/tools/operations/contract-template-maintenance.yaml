@@ -193,8 +193,8 @@ operations:
       - fact: "The record of the Contract counsel's approval"
         to: "bss:subdomain/contract-support"
         personal_data: false
-    preconditions: [3]
-    guarantees: [2, 3, 4, 5, 6]
+    preconditions: [3, 5]
+    guarantees: [2, 3, 4, 5, 6, 8]
     errors:
       - "bss.declined.template-change-not-accepted"
       - "bss.not-ready.template-change-not-approved"
@@ -215,7 +215,7 @@ operations:
     open_note: "What the approval covers, and where the approved template is published, are open (contract open questions 4 and 5)."
 
 open_questions:
-  - "Whether keeping standard templates is an agreed responsibility of Contract support (contract open question 1); the capability is a graph proposal."
+  - "Keeping standard templates is part of drafting in Contract support (Legal 4, 7 December 2026); a template carrying regulatory terms is held until the law change behind it is assessed (precondition 5). The error code for that hold is not yet defined (survey knock-on notes, bss-legal)."
   - "No cross-domain contract carries a template to a Product Team, so no event is defined."
   - "The third-party expert service is not named on the context map and no contract covers the link, so no event is defined for the hand-over or the hand-back."
-  - "What happens when no template fits, the service cannot deliver or a change is not accepted is open; no decline or withdraw operation is designed."
+  - "When no template fits, drafting goes ahead without one (Legal 4). What happens when the service cannot deliver or a change is not accepted is open; no decline or withdraw operation is designed."

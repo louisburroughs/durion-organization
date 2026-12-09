@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
 ---
 
 # Product cover arrangement: capability contract
@@ -60,18 +61,18 @@ Promises a Product Team that cannot run its product that the Management Team arr
 4. Each person is asked and the terms are agreed by the holder of a role; AI only helps find who is available, and no AI agent arranges cover on its own ("People are asked and terms agreed by a person"; graph mode reason, candidate).
 5. Cover lasts until a team takes the product back; the return is recorded in Product portfolio management ("Cover lasts until a team takes the product back").
 6. Arranging cover decides no succession, transfer or retirement of the product and no rebuilding, and ends nobody's employment ("Arranging cover decides nothing about the product's future or anyone's employment"; succession policy; invariant).
+7. Cover is arranged only for a team that cannot run its product; it is chosen as a response by the Management Team's consensus in Team failure determination and is not imposed on a team that can still run its product (Strategy & Governance 11).
+8. A Technical Team member covers only by joining the team (Strategy & Governance 11).
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undecided.emergency-access-request-and-authorisation` exists; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.undecided.emergency-access-request-and-authorisation` exists; the others are new with this contract. Strategy & Governance 11 settled who chooses cover as a response, who may be given it, and how a Technical Team member covers, so `mgmt.undecided.cover-as-response-to-failing-team` and `mgmt.undecided.technical-team-member-as-cover` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Cover is asked for and nothing settles whether the team cannot run its product, or who may report it | `mgmt.undecided.team-cannot-run-product-not-defined` | No cover is arranged on an assumed meaning | Stops and raises the open question (entry, open question 3) |
-| Cover is asked for as the response to a failing team and no rule says who chooses the response, or whether cover may be given to a team that can still run its product | `mgmt.undecided.cover-as-response-to-failing-team` | No cover is arranged; nothing is imposed on the team | Stops and raises the open question (entry, open questions 1 and 2) |
 | Named people are needed and no agreed message carries them to Product portfolio management | `mgmt.undecided.cover-people-source-not-agreed` | No personal data is taken on an unrecorded link | Stops and raises the open question (entry, open question 4) |
 | The Technical Team is asked to run the product as its operator | `mgmt.not-permitted.technical-team-runs-product-in-production` | Nothing is arranged with the Technical Team as operator (guarantee 3) | Looks for other people available |
-| A Technical Team member is the person available, and nothing decides whether such a member may cover as an individual | `mgmt.undecided.technical-team-member-as-cover` | The member is not arranged as cover | Stops and raises the open question (entry, open question 5) |
 | No suitable person is available | `mgmt.not-found.no-person-available-for-cover` | No cover is arranged. Open: what follows (rebuilding, transfer, retirement) | Open |
 | An arrangement is to be recorded and a person has not agreed, or the terms have not been agreed by a person | `mgmt.not-ready.cover-not-agreed` | Nothing is recorded as cover (guarantee 4) | The holder of the role asks the person and agrees the terms |
 | A person asked declines, or withdraws while covering | `mgmt.withdrawn.cover-person-declined` | The person does not cover. Open: what follows | Looks for other people available; open |
@@ -111,7 +112,7 @@ Not reported: an edge to Product succession and retirement (a successor team may
 
 ## Open questions
 
-1. Who chooses cover as the response to a failing team, and whether cover may be given to a team that can still run its product (entry, open questions 1 and 2).
+1. Settled (Strategy & Governance 11): the Management Team chooses the response by consensus in Team failure determination, and cover is only for a team that cannot run its product.
 2. What "cannot run" means and who reports it (entry, open question 3). Precondition 1 cannot be tested until then.
 3. Where named people come from, and where the record of who covers is held (entry, open question 4 and Personal data).
 4. Whether Technical Team members may cover as individuals (entry, open question 5).

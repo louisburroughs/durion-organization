@@ -10,21 +10,23 @@
 #          the product");
 #          ontologies/product-team/domain-models/journey-map.md ("Transferring a product to successors or another team",
 #          stage 1; "Reviewing product health and continuity", stages 4 and 5);
-#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode)
+#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1 and 14);
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-111)
 # The steps "the members have agreed it" rest on the graph's candidate mode and its reason ("which they must discuss
-#          and agree") and on the candidate journey's consensus stage.
-# The last scenario rests on the candidate journey pt:journey/product-transfer, stage 1 (capability entry, open
-#          question 1).
-# Not specified because undecided: what a continuity plan must hold and how often it is brought up to date; what may be
-#          recorded of a member's intentions and circumstances; what follows when the members cannot agree a plan; who
-#          plans when most members have left; whether every update needs a consensus decision.
+#          and agree"), on the candidate journey's consensus stage and on Product Evolution 1 (consensus at the
+#          periodic review).
+# The last scenario rests on the candidate journey pt:journey/product-transfer, stage 1, and on Product Evolution 14.
+# Not specified because undecided: what a continuity plan must hold and how often the periodic review takes place; what
+#          may be recorded of a member's intentions and circumstances; what follows when the members cannot agree a plan
+#          at a review; who plans when most members have left.
 Feature: Product continuity planning
   Planning how a successful product stays supported as the team and its members change.
 
   Scenario: A continuity plan stands once the members have agreed it
-    Given the Continuity steward has proposed a continuity plan for the product
+    Given the Continuity steward has proposed a continuity plan for the product at its periodic review
     And the members have discussed their own intentions and circumstances
-    When the members agree the plan
+    When the members agree the plan by consensus
     Then the continuity plan stands as the team's plan for keeping the product supported
     And it shows how the product stays supported as the team and its members change
 
@@ -46,4 +48,30 @@ Feature: Product continuity planning
     Given the Management Team has decided to transfer the product to a receiving team
     When the Continuity steward brings the continuity plan up to date for the handover
     Then the plan shows how the product stays supported until the receiving team runs it
+    And the transfer plan, of what passes, in what order and by when, is part of the continuity plan
     And the plan has chosen no receiver
+
+  Scenario: The Continuity steward updates the plan between reviews
+    Given the team has an agreed continuity plan
+    And the periodic review of the plan is not yet due
+    When the Continuity steward brings the plan up to date
+    Then the updated plan stands without waiting for the team's consensus
+    And the update is taken into the next periodic review, which the team agrees by consensus
+
+  # Open register, pt-111 (Board choice, option B).
+  Scenario: A vendor failure notice is recorded against the matching vendor dependency
+    Given the team has a continuity plan
+    And Reliability monitoring has published the vendor services the product depends on
+    When a vendor failure notice arrives for one of those vendors
+    Then the notice is recorded against the matching vendor dependency in the plan
+    And the sections of the plan that depend on that vendor are found from the published vendor services
+    And the plan is marked as needing review
+    And the Continuity steward may update the plan before the next periodic review without waiting for consensus
+    And the next periodic review takes the change to the team's consensus
+    And no budget limit and no purchasing limit has changed
+
+  Scenario: A vendor failure that leads the team to leave the vendor hands the plan to exit planning
+    Given a vendor failure notice has been recorded and the plan is marked as needing review
+    When the team decides by consensus to start exit planning for that vendor
+    Then the plan hands over to Team vendor exit planning
+    And the plan has not itself started the exit

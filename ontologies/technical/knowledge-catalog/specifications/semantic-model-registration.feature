@@ -11,11 +11,14 @@
 #          ontologies/technical/domain-models/journey-map.md (Registering a shared semantic model, stage 3 and outcome),
 #          pt:catalog/contract/shared-model-registration (output "A model offered for registration"),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate)
+# decisions: ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17),
+#            ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
 # rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them;
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 2)
-# Not covered, because undecided: whether a business data asset with no model offered is registered; registration
-# criteria; when a person checks an unclear entry; the versioning convention and entry statuses; offers from teams
+# Not covered, because undecided: whether the knowledge a business data asset carries is registered when no model is
+# offered; registration criteria; when a person checks an unclear entry; the versioning convention and the names of
+# entry statuses; offers from teams
 # that are not Product Teams; rights to reuse. See Open questions in capabilities/semantic-model-registration.md.
 Feature: Semantic model registration
 
@@ -46,3 +49,10 @@ Feature: Semantic model registration
     Given a business data asset under governance has a model registered for it
     When the registry entry is recorded
     Then no entry in Business Support's data catalog has been made or changed by registration
+    And the registry lists the data asset only by reference to its data catalog entry
+
+  Scenario: A faulty or withdrawn model stays findable with a warning
+    Given a registered model has been found faulty or withdrawn by its governing team
+    When another team looks for the model in the registry
+    Then the registry entry is still found
+    And it carries a warning that the model is faulty or withdrawn

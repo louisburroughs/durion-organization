@@ -199,7 +199,6 @@ operations:
       - "mgmt.not-permitted.team-selects-for-itself"
       - "mgmt.not-found.no-person-available-for-team"
       - "mgmt.withdrawn.chosen-person-declined"
-      - "mgmt.undecided.proposing-team-member-joining-venture"
     permission: "mgmt:permission/venture-establishment/record-first-member-choice"
     callers:
       roles:
@@ -217,8 +216,7 @@ operations:
       Use it when a choice of first member has been recorded and the person is to join the team.
     when_not_to_use: >-
       Never called by an AI agent. Do not use it to approve, offer or employ: that is new-hire intake
-      and the offer of employment. Do not use it while no agreed message carries a named person
-      across the boundary.
+      and the offer of employment.
     inputs:
       - fact: "The first member chosen"
         from: "mgmt:subdomain/product-portfolio-management"
@@ -234,7 +232,6 @@ operations:
     preconditions: [1, 3]
     guarantees: [3]
     errors:
-      - "mgmt.undecided.chosen-person-handover-not-agreed"
       - "mgmt.withdrawn.chosen-person-declined"
     permission: "mgmt:permission/venture-establishment/hand-over-first-member"
     callers:
@@ -243,7 +240,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries a named person from Product portfolio management to Talent acquisition or to the team (contract open question 1). Whether the hire approval, the offer and the checks apply is open (open question 5)."
+    open_note: "The hand-over is named and goes to Talent acquisition (Strategy & Governance 12); the context-map row is not yet written (contract open question 1). Whether the hire approval, the offer and the checks apply is open (open question 5)."
 
   - id: "mgmt:operation/venture-establishment/record-establishment-end"
     purpose: "Record that the first members are formed, or that the team runs itself and the establishment has ended."
@@ -258,7 +255,7 @@ operations:
         from: open
         personal_data: false
         required: conditional
-        note: "To end the establishment. Open: what shows it and who says so."
+        note: "To end the establishment: the team can reach consensus (Strategy & Governance 12)."
     outputs:
       - fact: "That the first members are formed"
         to: "pt:subdomain/membership-hiring"
@@ -271,8 +268,7 @@ operations:
         personal_data: false
     preconditions: [1]
     guarantees: [2, 5]
-    errors:
-      - "mgmt.undecided.team-runs-itself-not-defined"
+    errors: []
     permission: "mgmt:permission/venture-establishment/record-establishment-end"
     callers:
       roles:
@@ -280,7 +276,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How many members are 'first members' and what shows that a team runs itself are not defined (contract open question 2; gap in mgmt:journey/new-venture-to-running-team stage 7). Whether the two records are one moment or two is open."
+    open_note: "How many members are 'first members' is not defined (contract open question 2). The team runs itself once it can reach consensus (Strategy & Governance 12). Whether the two records are one moment or two is open."
 
 events:
   - id: "mgmt:event/venture-establishment/team-capacity-needs-stated"

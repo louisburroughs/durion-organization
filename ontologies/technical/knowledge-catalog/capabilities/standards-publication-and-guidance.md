@@ -16,11 +16,12 @@ sources:
   - mgmt:catalog/contract/standards-to-product-engineering-approved-standards
   - tech:catalog/capability/standards-proposal-drafting
   - pt:catalog/contract/architecture-and-framework-selection
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 ---
 
 # Standards publication and guidance
 
-Publishes approved standards to teams with help to meet them, and keeps unapproved proposals clearly marked as advice (graph description). It approves nothing, and it never presents a proposal as a standard.
+Publishes guidance to meet approved standards, naming the testable checks, and keeps unapproved proposals clearly marked as advice. The graph description says it "publishes approved standards to teams with help to meet them"; it was decided that Standards publishes the approved text and this capability publishes the guidance (steward survey, Architecture & Standards 5). It approves nothing, and it never presents a proposal as a standard.
 
 ## Where it sits
 
@@ -33,7 +34,7 @@ The graph relates the capability to the Product Team's **Product Development** d
 
 Written as a cross-domain contract with this entry: [`technical-standards-to-product-engineering-technical-standards`](../contracts/technical-standards-to-product-engineering-technical-standards.md).
 
-**The boundary with Standards' own publication is not stated.** Standards (Management Team) publishes every approved standard "in one stable, versioned form" to the Product Teams on its own row ("approved standards"; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 1). `tech:journey/technical-standard-proposal`, stage 6, records the gap: "Two publication capabilities ... the boundary between them is not stated" (`mgmt.undecided.standards-publication-boundary-with-technical-team`). Until it is decided, this entry holds only what is not in doubt: the help to meet an approved standard, and the marking of proposals as advice. Whether this capability also publishes the approved text is Open (Open questions 1).
+**The boundary with Standards' own publication is decided.** Standards (Management Team) publishes every approved standard "in one stable, versioned form" to the Product Teams on its own row ("approved standards"; `mgmt:catalog/contract/standards-publication-and-versioning`, guarantee 1). It was decided that Standards publishes the approved text; the Technical side publishes guidance naming the testable checks, and marks advice for a proposal Standards returns as "returned" with the reason (steward survey, Architecture & Standards 5). This capability does not publish the approved text.
 
 ## Roles
 
@@ -53,10 +54,11 @@ Candidate, from the graph: mode **AI-autonomous** (secondary: deterministic); pr
 - Standards has approved a standard and it is published (`tech:journey/technical-standard-proposal`, stage 6 after the decision in stage 5; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1).
 - A team works within an approved standard and needs help to meet it (same journey, stage 8, "Help for teams working within the standard").
 - A proposed standard is to be shown to teams before Standards has decided it: it is shown only as advice (graph description; context map, section 2). When a proposal is shown to teams is not recorded (Open questions 3).
+- Standards returns a proposal that has been shown as advice: the advice is marked "returned" with Standards' reason (steward survey, Architecture & Standards 5).
 
 ## Ends when
 
-Guidance to meet the approved standard is available to the teams, and every unapproved proposal this capability shows is marked as advice (graph description). Help in stage 8 ends when the team has what it asked for; the team's own choice is recorded in its product (`pt:capability/architecture-and-framework-selection`).
+Guidance to meet the approved standard, naming its testable checks, is available to the teams; every unapproved proposal this capability shows is marked as advice; and advice for a proposal Standards returned is marked "returned" with the reason (graph description; steward survey, Architecture & Standards 5). Help in stage 8 ends when the team has what it asked for; the team's own choice is recorded in its product (`pt:capability/architecture-and-framework-selection`).
 
 ## Exceptions
 
@@ -68,10 +70,10 @@ Settled by a recorded decision, a domain or context map, or a contract:
 - **Exceptions are not decided here.** A team asks Standards for an exception, and Standards decides after the Technical Team's advice (domain maps, Decisions from review); that advice sits in `tech:capability/standards-exception-advice`.
 - **The team does the work.** Product Teams carry out the work for their own products (scope decision "Architecture & platform services").
 - **No person waits before guidance is given.** Review is afterwards (graph mode and mode reason; candidate).
+- **Standards publishes the approved text; this capability publishes guidance.** Guidance names the testable checks for the standard. Advice for a returned proposal is marked "returned" with the reason, not withdrawn, so its history stays visible (steward survey, Architecture & Standards 5).
 
 Not settled; each is an open question:
 
-- The boundary with Standards' publication (Open questions 1).
 - How a team's question reaches Technical standards (Open questions 2).
 - When a proposal is shown to teams (Open questions 3).
 - What follows a review that finds guidance wrong (Open questions 4).
@@ -103,7 +105,7 @@ None. Guidance names a standard and how to meet it; a proposal marked as advice 
 
 ## Open questions
 
-1. **The boundary with Standards' publication.** Both this capability and `mgmt:capability/standards-publication-and-versioning` publish to the Product Teams, on two rows ("technical standards" from Technical standards; "approved standards" from Standards). Which side publishes the approved text, and whether this side only gives help and marks proposals, is not stated (gap, `tech:journey/technical-standard-proposal`, stage 6; `mgmt.undecided.standards-publication-boundary-with-technical-team`; `mgmt:catalog/contract/standards-to-product-engineering-approved-standards`, open question 3). For the steward: it decides stage 6 and which capability owns publishing the text. Needs agreement from `mgmt-shared-operations`.
+1. **The boundary with Standards' publication.** Decided (steward survey, Architecture & Standards 5): Standards publishes the approved text; this capability publishes guidance naming the testable checks and marks returned advice. Stage 6 of `tech:journey/technical-standard-proposal` then needs only Standards publication and versioning, and the graph description of this capability still says it publishes approved standards (both listed in the survey knock-on notes). Which checks a guidance names comes from Standards check definition (stage 7), so guidance follows it.
 2. **How a team's question arrives.** The row is "Out to the team" on the Technical map and "Into the Product Team" on the Product Team map; no row carries a team's question into Technical standards. The mode reason has AI answering teams' questions. Until a route is agreed, answers are given only where a question has reached Technical standards by an agreed route (`tech.undecided.standards-question-route-not-defined`).
 3. **When a proposal is shown to teams.** Whether the teams a standard would bind see a draft before submission is undecided (gap, `tech:journey/technical-standard-proposal`, stage 4; `tech.undecided.standards-consultation-before-submission`). This capability only guarantees that a proposal shown is marked as advice.
 4. **What follows a review that finds guidance or an answer wrong** (`tech.undecided.standard-guidance-found-wrong-at-review`).

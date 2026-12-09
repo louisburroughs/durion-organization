@@ -24,6 +24,7 @@ sources:
   - guidelines/product-ontology/02-lifecycle.md
   - guidelines/product-ontology/03-knowledge-authority.md
   - guidelines/product-ontology/07-domain-agents.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11)
 ---
 
 # Agent-led domain research: capability contract
@@ -35,7 +36,7 @@ Promises every Product Team that applies it that the research method makes each 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The knowledge-engineering method | The domain-first lifecycle the research method follows, including step 4, knowledge acquisition | Ontology engineering methods (context-map row "knowledge-engineering method") | no | always |
-| A revised ontology engineering method | That a method was drafted or revised in stage 3 of this journey and the research method is to be aligned with it | Ontology engineering methods (same row). Open: no hand-off step is defined (entry, open question 1) | no | to align a version in this journey |
+| A revised ontology engineering method | That a method was drafted or revised in stage 3 of this journey and the research method is to be aligned with it | Ontology engineering methods, as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (decisions-steward-survey, Knowledge Engineering 11) | no | to align a version in this journey |
 | The need for a new or revised method | That domain agents need a new or revised way to research | A Product Team, Knowledge Engineering or the Technical Team's own experiments (`tech:journey/domain-agent-method-release`, trigger). Open: no context-map row carries a Product Team's need into Domain agent methods | no | to draft a new version outside this journey |
 | The approval or the decline | The Agent methods engineer's finding that a drafted version keeps findings cited, allowed and apart from policy, or does not | Agent methods engineer (`tech:role/agent-methods-engineer`); Ontology methodologist contributing on fit with the lifecycle | no | always, before a version is available |
 
@@ -52,7 +53,7 @@ Promises every Product Team that applies it that the research method makes each 
 1. To draft a version: the knowledge-engineering method it follows is available from Ontology engineering methods (context-map row "knowledge-engineering method"; this journey, stage 3 before stage 4).
 2. To approve or decline: a drafted version exists (specification, fourth scenario, Given).
 3. For a Product Team to rely on the method: the Agent methods engineer has approved the version (fourth and fifth scenarios; graph mode reason).
-4. To align a version with a revised ontology engineering method in this journey: the revision has reached Domain agent methods. Open: no hand-off step is defined (entry, open question 1).
+4. To align a version with a revised ontology engineering method in this journey: the "method revised" message has reached Domain agent methods on the row "knowledge-engineering method" (Knowledge Engineering 11).
 
 ## Guarantees
 
@@ -66,12 +67,12 @@ Not promised, because nothing recorded supports it: that a revised ontology engi
 
 ## Error behaviour
 
-`tech.not-ready.knowledge-engineering-method-not-available`, `tech.not-ready.domain-agent-method-not-published` and `tech.undecided.ontology-method-to-agent-methods-handoff-not-defined` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.knowledge-engineering-method-not-available` and `tech.not-ready.domain-agent-method-not-published` exist (`tech.undecided.ontology-method-to-agent-methods-handoff-not-defined` is no longer raised: Knowledge Engineering 11); the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A version is to be drafted and the knowledge-engineering method it follows is not available | `tech.not-ready.knowledge-engineering-method-not-available` | Nothing is drafted on an assumed lifecycle (precondition 1) | Has Ontology engineering methods supply the method, then tries again |
-| A version is to be aligned with a revised ontology engineering method, and no step says how the revision reaches Domain agent methods | `tech.undecided.ontology-method-to-agent-methods-handoff-not-defined` | Nothing is aligned on an assumed hand-off; the approved version stands (precondition 4) | Stops and raises the open question (entry, open question 1) |
+| A version is to be aligned with a revised ontology engineering method, and no "method revised" message has arrived on the row "knowledge-engineering method" | `tech.not-ready.knowledge-engineering-method-not-available` | Nothing is aligned on an assumed revision; the approved version stands (precondition 4) | Waits for the "method revised" message from Ontology engineering methods |
 | A version is to be approved, declined or read and none exists | `tech.not-found.domain-research-method-not-found` | Nothing is changed or returned | Checks which version is meant, or has one drafted |
 | A drafted version is to be relied on, or passed to a team, before the Agent methods engineer has approved it | `tech.not-ready.domain-research-method-not-approved` | It goes nowhere (guarantee 4) | Puts the drafted version to the Agent methods engineer |
 | The Agent methods engineer finds a drafted version does not keep findings cited, allowed or apart from policy | `tech.declined.domain-research-method-not-accepted` | The version does not stand; a version approved earlier is unchanged (guarantee 4) | Changes the draft and proposes it again |
@@ -93,7 +94,7 @@ Edges to other capabilities of `tech:journey/ontology-method-development` only. 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Domain modeling and context mapping method (`tech:capability/domain-modeling-and-context-mapping-method`) | precedes | Agent-led domain research | Stage 3 before stage 4; row "knowledge-engineering method". Not `requires`: the hand-off of a revision is not defined (precondition 4) |
+| Domain modeling and context mapping method (`tech:capability/domain-modeling-and-context-mapping-method`) | precedes | Agent-led domain research | Stage 3 before stage 4; row "knowledge-engineering method", which carries the "method revised" message (Knowledge Engineering 11). Kept as `precedes`: whether alignment `requires` the message is for the graph to decide |
 | Knowledge graph and catalog method (`tech:capability/knowledge-graph-and-catalog-method`) | precedes | Agent-led domain research | Stage 3 before stage 4; same row. Not `requires`, for the same reason |
 | Agent-led domain research | parallel_with | Rule proposal for stewards (`tech:capability/rule-proposal-for-stewards`) | Both in stage 4, with no order given; both align the agent methods with the revised method |
 | Agent-led domain research | precedes | Cross-context validation (`tech:capability/cross-context-validation`) | Stage 4 before stage 5; mere order |
@@ -108,7 +109,7 @@ Edges to other capabilities of `tech:journey/ontology-method-development` only. 
 
 ## Open questions
 
-1. How a revised ontology engineering method reaches Domain agent methods (entry, open question 1): precondition 4 and the second input are open.
+1. Decided: a revised ontology engineering method reaches Domain agent methods as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (Knowledge Engineering 11; entry, open question 1).
 2. How a version of the research method is tested (entry, open question 2).
 3. Whether the Agent methods engineer alone approves (entry, open question 3).
 4. Whether and on what consent a version is tried on a Product Team's domain (entry, open question 4).

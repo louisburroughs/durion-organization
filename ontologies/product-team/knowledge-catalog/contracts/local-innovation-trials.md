@@ -20,6 +20,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-093)
 ---
 
 # Local innovation trials: capability contract
@@ -32,15 +35,16 @@ Promises the rest of Local innovation that a trial of an innovation ends in a pe
 | --- | --- | --- | --- | --- |
 | The innovation | An innovation held in Local innovation | Local innovation (same subdomain; `pt:capability/innovation-capture`) | no, as *Proposed* | always |
 | The choice to try it | That the innovation is to be tried, what is tried and at what scale | Innovation liaison (candidate role; graph mode reason). Open: whether the team decides instead (open question 4) | no | always, before a trial is recorded |
-| A sandbox for the trial | A non-production environment to try the innovation in | SRE (Product Development; graph contributing role "Provision of the non-production sandbox for a trial"). No context-map row into Local innovation | no | Open: whether a trial runs in a sandbox or on the live product (open question 1) |
-| Funding for the trial | What the team has committed to pay for the trial | Open: Profit participation allocation (graph contributing role, "committed R&D fund") or the operating budget; no context-map row into Local innovation | no | Open (open question 2) |
+| A sandbox for the trial | The Product Team's own non-production sandbox, where a trial runs (Experimentation & Innovation 14) | SRE (Product Development; graph contributing role "Provision of the non-production sandbox for a trial"). No context-map row into Local innovation | no | always, when a trial is run |
+| Business Support's privacy rules | What customer data, if any, a trial may use | Privacy & data protection, Business Support Team (published constraint) | no | when a trial would use customer data |
+| Funding for the trial | What the team has committed to pay for the trial | The R&D share, from Profit participation allocation, once a profit share exists, committed when the team agrees the split by consensus with no separate consensus for the trial; until then the team's operating budget, from Team budget & P&L (Product Evolution 6). Both rows into Local innovation (trial funding) are decided and drawn by the cartographer (open register, pt-093) | no | always, before a trial is recorded |
 | The judgement of value | Whether the trial showed the innovation has value, as the Innovation liaison judges it | Innovation liaison (candidate role) | no | always, before a trial result is recorded |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The trial result | *Proposed term.* The Innovation liaison's judgement of whether a trial showed the innovation has value, recorded with the innovation | Local innovation (same subdomain): Innovation sharing, New product idea referral | no, as *Proposed* (open question 6) |
+| The trial result | *Proposed term.* The Innovation liaison's judgement of whether a trial showed the innovation has value, recorded with the innovation; the shared write-up carries it when there is one (Experimentation & Innovation 14) | Local innovation (same subdomain): Innovation sharing, New product idea referral | no, as *Proposed* (open question 6) |
 | A trial under way | That a trial of the innovation has been chosen and is being run | Local innovation (same subdomain) | no |
 
 No input or output is personal data as the sources describe them. That a trial result names no person and no customer is *Proposed* and has not been reviewed by Data Management & Security.
@@ -50,6 +54,8 @@ No input or output is personal data as the sources describe them. That a trial r
 1. The innovation is held in Local innovation (scenario "There is nothing to try until the innovation is captured"; `pt:journey/local-innovation-sharing`, stage 1 before stage 3; `pt:catalog/contract/innovation-capture`, guarantee 1).
 2. Before a trial is recorded: the Innovation liaison has chosen to try the innovation on a small scale (scenario "A trial ends with the Innovation liaison's judgement of the innovation's value", second Given; graph mode reason, "Choosing what to try ... needs a person").
 3. Before a trial result is recorded: the Innovation liaison has judged whether the trial showed value (same scenario, When; scenario "An assessment drafted by AI is not a trial result"; graph mode reason, "judging its value needs a person").
+4. Before a trial is recorded: the trial is funded, from the R&D share in an agreed split once a profit share exists, otherwise from the team's operating budget (scenarios "A trial is funded from the R&D share once a profit share exists" and "Until a profit share exists, a trial is funded from the operating budget"; Product Evolution 6).
+5. Before a trial is recorded: it is to run in the Product Team's own sandbox, and any customer data it uses is allowed by Business Support's privacy rules (scenario "A trial runs in the team's own sandbox"; Experimentation & Innovation 14).
 
 ## Guarantees
 
@@ -57,7 +63,11 @@ No input or output is personal data as the sources describe them. That a trial r
 2. No trial result is recorded until the Innovation liaison has judged the trial; an AI-drafted assessment is not one ("An assessment drafted by AI is not a trial result"; graph mode, AI-assisted, and its reason).
 3. A trial hands nothing to the Technical Team, passes nothing on as a new product idea, and records or assigns no intellectual property ("A trial shares and passes on nothing"; `pt:catalog/contract/innovation-sharing`, guarantee 2; `pt:catalog/contract/new-product-idea-referral`, guarantee 2; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, points 3 and 4).
 
-It promises nothing about where a trial runs, what it costs or who pays, nor that a trial must come before sharing or referral (open questions 1, 2 and 5).
+4. A trial draws on the R&D share only through a split the team has agreed by consensus, and asks for no separate consensus of its own; before a profit share exists it draws on the operating budget (precondition 4; Product Evolution 6).
+5. A trial runs only in the Product Team's own sandbox, never on the live product, and uses customer data only as Business Support's privacy rules allow (precondition 5; scenario "A trial runs in the team's own sandbox"; Experimentation & Innovation 14).
+6. A trial is optional: an innovation may be shared or referred without one, and when a trial was run the shared write-up carries its result (scenario "An innovation may be shared without a trial"; Experimentation & Innovation 14).
+
+It promises nothing about what a trial costs (open question 3).
 
 ## Error behaviour
 
@@ -70,8 +80,8 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A trial is to be recorded and the Innovation liaison has not chosen to try the innovation | `pt.not-ready.local-innovation-trial-not-chosen` | No trial is recorded (precondition 2) | Take the innovation to the Innovation liaison |
 | A trial result is asked for, or is to be recorded, and the Innovation liaison has not judged the trial | `pt.not-ready.local-innovation-trial-result-not-judged` | No trial result is recorded or returned (guarantee 2) | Take the trial to the Innovation liaison for judgement |
 | A trial is asked to hand the innovation to the Technical Team, pass it on as a new product idea, or record or assign intellectual property | `pt.not-permitted.local-innovation-trial-hands-nothing-over` | Nothing is handed over, passed on, recorded as IP or assigned (guarantee 3) | Use Innovation sharing or New product idea referral; take IP to Intellectual property support (Business Support Team) |
-| It must be said whether a trial runs on the live product or in a non-production sandbox, or whether it may use customer data, and no rule says | `pt.undecided.local-innovation-trial-environment-undefined` | Open: no trial is run on an assumed environment | Stop and raise the open question (open question 1) |
-| A trial is to be funded and it is not decided whether from the R&D share or the operating budget | `pt.undecided.innovation-trial-funding-source` (existing) | Open: nothing is committed to the trial on an assumption | Stop and raise the open question (open question 2) |
+| A trial is to run outside the Product Team's own sandbox, or to use customer data Business Support's privacy rules do not allow | `pt.not-permitted.local-innovation-trial-outside-sandbox`; replaces `pt.undecided.local-innovation-trial-environment-undefined`, settled by Experimentation & Innovation 14 | No trial is recorded (precondition 5; guarantee 5) | Set the trial up in the team's own sandbox, with only the customer data the privacy rules allow |
+| A trial is to be recorded and neither the agreed R&D share nor, before a profit share exists, the operating budget funds it | `pt.not-ready.innovation-trial-not-funded`; replaces `pt.undecided.innovation-trial-funding-source`, settled by Product Evolution 6 | No trial is recorded (precondition 4) | Have the trial covered in the team's agreed split, or in its operating budget, then ask again |
 | It must be said whether the team decides what is tried, or what "small scale" bounds, and no rule says | `pt.undecided.local-innovation-trial-decision-undefined` | Open: no trial is recorded on an assumed rule | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
@@ -87,7 +97,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `tech:journey/in
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Local innovation trials | requires | Innovation capture (`pt:capability/innovation-capture`) | Precondition 1 holds because capture produced the innovation (its guarantee 1) |
-| Local innovation trials | precedes | Innovation sharing (`pt:capability/innovation-sharing`) | Mere order: `pt:journey/local-innovation-sharing` stage 3 before stage 5, and the graph description "before sharing or proposing it". Not a requirement: no rule makes a trial a condition of sharing (open question 5) |
+| Local innovation trials | precedes | Innovation sharing (`pt:capability/innovation-sharing`) | Mere order: `pt:journey/local-innovation-sharing` stage 3 before stage 5, and the graph description "before sharing or proposing it". Not a requirement: a trial is optional (guarantee 6; Experimentation & Innovation 14) |
 
 ## Links
 
@@ -99,10 +109,10 @@ Report only; proposed, not in a graph. Edges to capabilities of `tech:journey/in
 
 ## Open questions
 
-1. Whether a trial runs on the live product (graph mode reason) or in a non-production sandbox (SRE's contribution; journey stage 3), and whether it may touch customers or customer data.
-2. Whether a trial is funded from the R&D share or the operating budget.
-3. Which rows carry a sandbox from SRE and funding from Profit participation allocation into Local innovation: none exists.
+1. *Settled (Experimentation & Innovation 14):* a trial runs in the Product Team's own sandbox and uses customer data only as Business Support's privacy rules allow.
+2. *Settled (Product Evolution 6):* from the R&D share once a profit share exists, committed when the team agrees the split; until then from the operating budget.
+3. Which rows carry a sandbox from SRE into Local innovation: none exists. *Settled (open register, pt-093):* funding enters Local innovation by two rows, from Profit participation allocation (the R&D share committed to a trial once a profit share exists) and from Team budget & P&L (the operating budget committed to a trial until a profit share exists).
 4. Whether the Innovation liaison or the team by consensus chooses what is tried, and what "small scale" bounds.
-5. Whether a trial must come before sharing or referral.
+5. *Settled (Experimentation & Innovation 14):* a trial is optional; when one is run, the shared write-up carries its result.
 6. What a trial result holds, and whether it may name members or hold customer information. *Proposed:* it names no person and no customer.
 7. What happens to an innovation whose trial shows no value.

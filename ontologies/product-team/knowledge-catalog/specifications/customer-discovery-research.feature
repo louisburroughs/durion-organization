@@ -9,7 +9,8 @@
 #          ontologies/product-team/domain-models/context-map.md ("Customer feedback & discovery | Product roadmap & improvement | feedback & needs");
 #          ontologies/product-team/domain-models/domain-map.md (Product Evolution, "The Management Team decides whether to authorize a new venture");
 #          bss:catalog/policy/privacy-requirements-published-once-for-every-team (points 2 and 4)
-# Not specified because undecided: which privacy safeguards apply to customer research (journey-map gap); how findings
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
+# Not specified because undecided: the content of the widened Research privacy safeguards; how findings
 #          cross to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research
 #          (no context-map row); whether findings may identify a customer or a person; what happens when too few
 #          customers take part or a participant withdraws; who may be researched for a new product idea.
@@ -43,3 +44,10 @@ Feature: Customer discovery research
     When the Customer insight steward supplies the findings as evidence of customer needs for the opportunity assessment
     Then the findings support the claims about who the product would serve
     And the findings decide nothing about the venture
+
+  Scenario: Research for a new product idea sits here, including among non-customers
+    Given a new product idea is being assessed
+    And the customers it would serve include people who are not customers of the existing product
+    When the Customer insight steward explores their problems
+    Then the research is done in Customer feedback & discovery under the Research privacy safeguards, widened to cover it
+    And Marketing, not this capability, studies the new market

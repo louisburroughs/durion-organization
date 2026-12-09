@@ -12,6 +12,11 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/domain-map.md (open question 4)
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)
 ---
 
 # Profit participation rule-setting
@@ -82,12 +87,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **The year of a move.** How profit share is apportioned in the year an employee moves between a team that shares in corporate profits and a Product Team is not decided in the profit participation rules (journey gap, stage 3). The recorded decisions say which profits a member of each team shares in, not what holds for a period spent in two teams. No scenario is written for it.
+1. **The year of a move: settled in principle.** In the year of a move, profit share is split by time in each team, product-to-product moves included, under a rule Accounting & financial reporting publishes and the eligibility set-up requires (Human Resources 14, 7 December 2026). The rule's wording is not yet published; until it is, the contract stops on `mgmt.undecided.profit-share-apportionment-in-year-of-move`.
 2. **Approval of the other teams' rules.** Who approves the profit participation rules for the Product, Business Support and Technical Team shares is not stated (gap in `mgmt:journey/profit-participation-rule-change`, stage 3). Only the board's approval of the rules the Management Team is paid under is decided.
 3. **The Management Team's share.** How it is set and who agrees it is tabled (Management domain map, open question 5).
-4. **The rules themselves.** They are in no knowledge catalog. Distributable profit, cost allocation, losses, reserves, payout timing and funding for products that are not yet profitable are open (Product Team domain map, open question 4).
+4. **The rules themselves.** They are in no knowledge catalog. Distributable profit, losses, reserves, payout timing and funding for products that are not yet profitable are open (Product Team domain map, open question 4). Settled since: participation of a product that ends is settled to its end date (Finance & Investor Relations 7, 7 December 2026); the cost allocation method is an accounting policy of this subdomain (Finance & Investor Relations 10; see [Accounting policy maintenance](accounting-policy-maintenance.md)).
 5. **What this capability does in a single move.** The graph description is about defining and maintaining rules; the journey uses the capability at the moment one employee's eligibility changes. This entry reads that use as "the rule in force that applies to the move is made known", with no fact about the employee crossing into Finance & Investor Relations. Whether the journey instead means a rule decision per move is not stated.
 6. **How the rule reaches Payroll & benefits.** No context-map row carries profit participation rules or eligibility between Accounting & financial reporting and Payroll & benefits (the only row is "Payroll costs", the other way). Both are in the Management Team but in different domains, so only an agreed message may cross.
-7. **Receiving a change need and settling a disagreement.** No capability receives a request to change the rules, and where a team's disagreement with a rule or its application goes is open (gaps in `mgmt:journey/profit-participation-rule-change`, stage 1, and `bss:journey/profit-participation-query`, stage 5).
-8. **Confirmation of calculated allocations.** Whether the calculated allocations that come back are confirmed here before they are final is not stated.
+7. **Receiving a change need and settling a disagreement.** No capability receives a request to change the rules (gap in `mgmt:journey/profit-participation-rule-change`, stage 1). *Settled:* a team's dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules (Business Support decision Financial Advisory 9).
+8. **Confirmation of calculated allocations: settled.** Figures that feed pay are reviewed by a Business Support role and confirmed against the books by Accounting & financial reporting before issue (Financial Advisory 9; Finance & Investor Relations agrees). The capability that confirms is [`mgmt:capability/calculated-allocation-confirmation`](calculated-allocation-confirmation.md) in this subdomain (open register items mgmt-077 and bss-027, confirmed 9 December 2026).
 9. **Legal and tax treatment.** How a profit share paid to an employee is treated for wages, tax and benefit plans (US federal and the states involved, which are not listed; then Canada) is not stated here: no source for it was gathered for this capability (see [Bonus payout](bonus-payout.md) for what is held on paying a bonus).

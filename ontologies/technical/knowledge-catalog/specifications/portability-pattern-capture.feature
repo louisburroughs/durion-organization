@@ -7,13 +7,14 @@
 #          purpose; Decisions from review "Who approves technical standards?"),
 #          ontologies/technical/domain-models/context-map.md (the row "portability patterns"),
 #          ontologies/technical/domain-models/journey-map.md (Supplying the method for a mandatory
-#          cross-team change, stage 9 and outcome)
+#          cross-team change, stage 9 and outcome),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9 and 10),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053, tech-054)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # The first two scenarios rest on the graph's candidate mode (AI-led and human-approved) and its reason,
 # not on a recorded decision.
-# Not covered, because undecided: whether a pattern can be shown as preserving the ontology; whether
-# lessons from one team's transfer must be generalized first; what closes a mandatory change; how
-# ontology check results arrive. See Open questions in capabilities/portability-pattern-capture.md.
+# Not covered, because undecided: what closes a mandatory change; how ontology check
+# results arrive. See Open questions in capabilities/portability-pattern-capture.md.
 Feature: Portability pattern capture
 
   Scenario: An approved portability pattern is available to Reference architectures & patterns
@@ -42,3 +43,22 @@ Feature: Portability pattern capture
     When Reference architectures & patterns considers it
     Then no reference architecture has been changed and no standard proposed by the capture
     And nothing is required of any team and nothing is recorded as a recommendation
+
+  Scenario: A pattern from one team's transfer is not offered for the catalog until generalized and used
+    Given the Portability method steward has approved a pattern drawn from one Product Team's transfer
+    And the pattern has not been generalized beyond that team or has not been used in any product
+    And use in a product is shown by the adopting team's own record in the innovation adoption register
+    When the pattern is to be offered for the pattern catalog
+    Then it is not offered and stays with Technology portability & migration methods
+
+  Scenario: A pattern is marked when its ontology check is missing
+    Given a pattern has been generalized beyond one team and used in at least one product
+    And its transfer records were not checked against a product's catalog and graph from before the transfer
+    When the pattern is offered for the pattern catalog
+    Then it is offered only marked "ontology check missing"
+
+  Scenario: A pattern on a sample application is never shown as preserving the ontology
+    Given a pattern was drawn from trials on a sample application that has no product catalog
+    When the pattern is shown
+    Then it is marked "ontology check missing"
+    And it is not shown as preserving the ontology

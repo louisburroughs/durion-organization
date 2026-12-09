@@ -14,18 +14,20 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Outplacement support: capability contract
 
-Promises a departing employee that help to find the next work is arranged with an outside provider only under an arrangement a role holder has approved for that departure, and promises the Management Team that the arrangement contracts nobody and decides nothing about the separation. Who is offered the help is not recorded.
+Promises anyone Durion separates that help to find the next work is offered, with an outside provider engaged in advance, under an arrangement a role holder has approved for that departure, and promises the Management Team that the arrangement contracts nobody and decides nothing about the separation (steward survey Human Resources 4 and 18).
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The departing employee | The person's identity and that the departure is established | Employment & separation (in a collective separation: termination decision and execution); held there | yes | always |
-| The contracted outplacement provider | That a provider is under contract, and what the contract covers | Procurement. Open: no context-map row links Procurement and Employment & separation | no | always |
+| The contracted outplacement provider | That a provider, chosen in Organizational well-being, is under contract, engaged in advance, and what the contract covers (steward survey Human Resources 18) | Procurement, which holds the contract. Open: no context-map row links Procurement and Employment & separation | no | always |
 | Whether the person takes up the help | The departing employee's own choice | The departing employee. Open: how it is asked (entry, open question 3) | yes | Open |
 
 ## Outputs
@@ -36,32 +38,32 @@ Promises a departing employee that help to find the next work is arranged with a
 | The departing employee, handed over to the provider | The person's identity. Open: which further facts (entry, open question 3) | External party: outplacement provider. Open: not in the context map | yes |
 | What comes back from the provider | That the help has started, or could not be given. Open: anything further (entry, open question 4) | Employment & separation | yes |
 | That a person is in transition support | A fact about the departure | Organizational well-being (graph edge) | yes |
-| The request to contract a provider | That a provider is needed | Procurement. Open: no context-map row | no |
 
 ## Preconditions
 
 1. The person's departure is established; in a collective separation, a decision to terminate is recorded for the person (`mgmt:capability/termination-decision`, contract guarantee 4; "Help to find the next work is arranged for a departing employee").
-2. An outplacement provider has been contracted through Procurement (graph edge to Procurement; "The outplacement provider is contracted in Procurement").
+2. An outplacement provider, chosen in Organizational well-being, has been contracted through Procurement in advance (graph edge to Procurement; "The outplacement provider is chosen and engaged in advance"; steward survey Human Resources 18).
 
 ## Guarantees
 
 1. An arrangement takes effect only when the accountable role has approved it for that departure; until then nobody is handed over to the provider ("An arrangement takes effect only when a role holder has approved it"; graph mode reason, candidate).
-2. The help is given by an outside provider contracted through Procurement; this capability contracts no provider ("The outplacement provider is contracted in Procurement").
+2. The help is given by an outside provider chosen in Organizational well-being and contracted, in advance, through Procurement; this capability chooses and contracts no provider ("The outplacement provider is chosen and engaged in advance").
 3. The arrangement ends nobody's employment and changes no termination decision ("Arranging help decides nothing about the separation").
 4. What comes back from the provider is recorded in Employment & separation ("Help to find the next work is arranged for a departing employee").
 5. A departing employee's identity leaves Human Resources only to the contracted provider and only under an approved arrangement (entry, Rules it depends on; no scenario; how "personal data stays inside this domain" fits an outside provider is open).
+6. Anyone Durion separates is offered outplacement, not only people separated in a collective measure ("Outplacement is offered to anyone Durion separates"; steward survey Human Resources 4).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Help is asked for a person whose departure is not established | `mgmt.not-ready.departure-not-established` | No arrangement is proposed | Waits for the departure to be established |
-| No outplacement provider is contracted | `mgmt.not-ready.no-outplacement-provider-contracted` | Nobody is handed over (guarantee 2) | Asks Procurement to contract a provider. Open: what the person is told meanwhile |
+| No outplacement provider is contracted (providers are engaged in advance, so this is a failure of that arrangement) | `mgmt.not-ready.no-outplacement-provider-contracted` | Nobody is handed over (guarantee 2) | Tells Organizational well-being, which chooses a provider for Procurement to contract. Open: what the person is told meanwhile |
 | A hand-over is asked for and the arrangement is not approved | `mgmt.not-ready.outplacement-arrangement-not-approved` | Nobody is handed over (guarantee 1) | Takes the arrangement to approval |
 | The approver declines the proposed arrangement | `mgmt.declined.outplacement-arrangement-not-approved` | The arrangement does not stand | Changes the proposal and proposes again |
 | The provider does not deliver the help, or is late | `mgmt.provider-unavailable.outplacement-support-not-delivered` | Nothing is recorded as help given. Open: what then happens | Asks the provider again; who takes it up when that fails is open |
 | The departing employee does not take up the help | `mgmt.withdrawn.outplacement-not-taken-up` | Nobody is handed over against their choice. Open: whether the offer stays open | Open |
-| Whether a person is offered the help, with what scope, for how long or at whose cost is asked | `mgmt.undecided.outplacement-eligibility-and-scope` | Nothing is assumed | Stops and raises the open question (entry, open questions 1 and 5) |
+| Whether a person who resigns or retires is offered the help, or with what scope, for how long or at whose cost, is asked | `mgmt.undecided.outplacement-eligibility-and-scope` | Nothing is assumed beyond guarantee 6 | Stops and raises the open question (entry, open questions 1 and 5) |
 | Which facts about the person may be handed to the provider, and on what basis, is asked | `mgmt.undecided.personal-data-to-outplacement-provider` | Nothing beyond the person's identity is handed over | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced

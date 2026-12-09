@@ -100,7 +100,6 @@ operations:
     guarantees: [1, 2, 3]
     errors:
       - "pt.not-found.capacity-plan-not-found"
-      - "pt.undecided.capacity-plan-budget-commitment"
     permission: "pt:permission/capacity-and-cost-planning/approve-capacity-plan"
     callers:
       roles:
@@ -113,7 +112,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted capacity plan and its cost forecast, before they are the plan and the cost forecast."
     open: true
-    open_note: "Contract open question 1: what the role's approval commits, and whether a plan that commits spend needs the team's consensus. Contract open question 5: no context-map row carries the cost forecast to Team budget & P&L. Contract open question 4: what happens to the earlier approved plan."
+    open_note: "Contract open question 5: no context-map row carries the cost forecast to Team budget & P&L (to Revenue and cost forecasting, Finance 6). Contract open question 4: what happens to the earlier approved plan. Question 1 is settled (Finance 7): the plan stands on this approval and commits no spend until the agreed budget holds it."
 
   - id: "pt:operation/capacity-and-cost-planning/decline-capacity-plan"
     purpose: "Decline the drafted capacity plan so that it does not stand."

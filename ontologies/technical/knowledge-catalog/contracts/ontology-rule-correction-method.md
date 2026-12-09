@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/03-knowledge-authority.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
 ---
 
 # Ontology rule correction method: capability contract
@@ -91,8 +92,8 @@ Edges to other capabilities of `pt:journey/catalog-error-correction` only. Repor
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `tech:capability/ontology-rule-correction-method` | parallel_with | `pt:capability/rule-correctness-review` | Both used at stage 2, "Confirmation against evidence", with no order given |
-| `tech:capability/ontology-rule-correction-method` | precedes | `pt:capability/catalog-error-correction` | Journey order (stage 2, then stage 5). Not `requires`: no precondition of Catalog error correction rests on the method (`pt:catalog/contract/catalog-error-correction`, preconditions 1 to 4) |
+| `pt:capability/rule-correctness-review` | precedes | `tech:capability/ontology-rule-correction-method` | Review at stage 2, "Confirmation against evidence"; the method is offered at stage 5, "Correction of the entry" (decided 9 December 2026, `FINAL-SET.md` pt-007; earlier both were at stage 2 as `parallel_with`) |
+| `tech:capability/ontology-rule-correction-method` | parallel_with | `pt:capability/catalog-error-correction` | Both used at stage 5; the method is optional coaching during the correction. Not `requires`: no precondition of Catalog error correction rests on the method (`pt:catalog/contract/catalog-error-correction`, preconditions 1 to 4). Earlier shown as `precedes` (stage 2, then stage 5) |
 
 ## Links
 

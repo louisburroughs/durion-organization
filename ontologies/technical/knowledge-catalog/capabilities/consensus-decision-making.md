@@ -13,6 +13,9 @@ sources:
   - mgmt:catalog/capability/common-consensus-decision-making
   - mgmt:catalog/specification/common-consensus-decision-making
   - mgmt:catalog/contract/common-consensus-decision-making
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
 ---
 
 # Consensus decision-making
@@ -55,7 +58,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 - **Capabilities it meets in `tech:journey/member-hiring`** (graph, `uses` edges):
   - stage 3 (`open`): after [Operating budget planning](operating-budget-planning.md) at stage 2 (the slot's budget check), and with Vacancy definition (`tech:capability/vacancy-definition`), which fills Vacancy definition (common);
   - stage 6 (`selection`): with [Member selection](member-selection.md), which fills Member selection (common), and with the team's own addition [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md).
-- **Where a failed hiring consensus goes for this team:** the route of the slot, on two context-map rows of the Technical Team's map for Consensus decisions & escalation: "Consensus facilitation when the team's own hiring consensus fails" (Business Support Team, two-way) and "Hiring decisions escalated when consensus is still not reached after facilitation" (Management Team, out to the team); Technical domain map, Decisions from review, 5 December 2026. The team's own capability for escalating is Escalation to Management (`tech:capability/escalation-to-management`, no catalog entry yet).
+- **Where a failed hiring consensus goes for this team:** the route of the slot, on two context-map rows of the Technical Team's map for Consensus decisions & escalation: "Consensus facilitation when the team's own hiring consensus fails" (Business Support Team, two-way) and "Hiring decisions escalated when consensus is still not reached after facilitation" (Management Team, out to the team); Technical domain map, Decisions from review, 5 December 2026. The team's own capability for escalating is [Escalation to Management](escalation-to-management.md). The same route holds for every matter (Technical decisions from the steward survey, Team Management 3), and for a failed consensus on a new research agenda the previous agenda stands meanwhile; Business Support's consensus facilitation advises, then Governance gives a new perspective and returns the matter to the team, which must agree itself (Experimentation & Innovation 12).
 - **Recording the decision** (a separate capability in each team, per the slot): Team decision record keeping (`tech:capability/team-decision-record-keeping`, no catalog entry yet). It is not a stage of `tech:journey/member-hiring`.
 
 ## Recorded differences
@@ -69,7 +72,7 @@ None. The three differences in the `props.deviations` of `tech:journey/member-hi
 
 ## Open questions
 
-1. The slot's open questions hold for this team as written there (what counts as consensus, who must take part, time limits, what happens if the team still cannot reach consensus after an escalation has returned the matter to it).
+1. The slot's open questions hold for this team as written there (what counts as consensus, who must take part, time limits). *Closed for this team (open register tech-066, 9 December 2026, Board choice B):* there is no second escalation to Governance. If the team still cannot agree after an escalation returns a matter, nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; facilitation may be offered again. This holds for every matter, as for the hiring route.
 2. **The consensus method is not decided for the Technical Team** (`tech:journey/team-consensus-decision`, stage 3, gap: "The consensus method itself (for example consent-based) is not decided for the Technical Team").
 3. **What is reserved from the Technical Team's own decisions** is not set out in its domain map (the slot's difference 4).
 4. **A member with a personal stake.** The slot stops on it (`mgmt.undecided.personal-stake-in-decision`); this team's Conduct and conflict-of-interest application says a member declares the interest and stands aside where the rule requires it, and the rule's content is not recorded. The two are to be read together once Governance's rule is in a catalog.

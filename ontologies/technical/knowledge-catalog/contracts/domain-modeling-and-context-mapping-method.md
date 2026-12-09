@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/02-lifecycle.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11 and 12)
 ---
 
 # Domain modeling and context mapping method: capability contract
@@ -30,7 +31,7 @@ Promises every Product Team, and the Technical Team's Domain agent methods, a do
 | --- | --- | --- | --- | --- |
 | The product-ontology guidelines' lifecycle | Steps 1 and 2 of the building lifecycle and the context-mapping guidance the method must stay consistent with | Published in the organization ontology (proposed by the Technical Team, approved in the Management Team's Standards subdomain; guidelines README). Open: no context-map row names the route (entry, open question 4) | no | always |
 | The method gap and the practices tried | What the current method lacks and what candidate practices showed | Ontology methodologist (`tech:role/ontology-methodologist`); `tech:journey/ontology-method-development`, stages 1 and 2 | no | for a revision |
-| The agent side of the method | What the method must say for domain agents that follow the lifecycle | Agent methods engineer (`tech:role/agent-methods-engineer`), contributing role in the graph. Open: no hand-off step (entry, open question 2) | no | when domain agents follow the method |
+| The agent side of the method | What the method must say for domain agents that follow the lifecycle | Agent methods engineer (`tech:role/agent-methods-engineer`), contributing role in the graph | no | when domain agents follow the method |
 | The methodologist's setting | That a person holding the Ontology methodologist role has set the method | Ontology methodologist | no | for the method to stand |
 
 ## Outputs
@@ -38,6 +39,7 @@ Promises every Product Team, and the Technical Team's Domain agent methods, a do
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The domain modeling and context mapping method | How to model a product's domains (core, supporting, generic), decompose them into subdomains and map the contexts between them | Domain modeling & context mapping, Product Team (cross-domain contract, row "ontology methods, coaching"); Domain agent methods, Technical Team (row "knowledge-engineering method") | no |
+| Method revised | That the method has been revised and set, with what changed | Domain agent methods, Technical Team: an agreed message on the existing row "knowledge-engineering method", with no new capability (Knowledge Engineering 11) | no |
 | A drafted revision, with a comparison of options | A method drafted or revised with AI help, not yet set, and how it differs from the method in use | Ontology methodologist; held in Ontology engineering methods | no |
 | A proposal to revise the guidelines | The part of the method that should bind every product ontology, put forward as a rule | Open: `tech:journey/ontology-method-development` hands it to "Revision of the product-ontology guidelines"; no context-map row names the route to Standards | no |
 
@@ -45,7 +47,7 @@ Promises every Product Team, and the Technical Team's Domain agent methods, a do
 
 1. For a method to stand or be offered: a person holding the Ontology methodologist role has set it ("A method drafted with AI help is not the method until the methodologist sets it"; graph mode reason).
 2. For the method to be read or taken up: a method has been set (guarantee 1).
-3. For a revision to reach domain agents: the change is known to Domain agent methods. Open: no hand-off step is defined (entry, open question 2).
+3. For a revision to reach domain agents: the methodologist has set it; it then crosses as the "method revised" message on the row "knowledge-engineering method" (Knowledge Engineering 11).
 
 ## Guarantees
 
@@ -55,8 +57,10 @@ Promises every Product Team, and the Technical Team's Domain agent methods, a do
 4. The method requires nothing of a team on its own authority; a requirement on every team comes only from a standard approved in Standards ("The method binds no team on its own authority"; policy, point 3; Technical context map, design principle 2).
 5. A part of the method that should bind every product ontology is put forward as a proposal to revise the guidelines, never offered as a rule ("A method that should become a rule goes on as a proposal").
 6. The method holds no personal data (entry, Personal data).
+7. A revision the methodologist has set reaches Domain agent methods as a "method revised" message on the row "knowledge-engineering method"; no other hand-off step or capability is used ("A revised method reaches Domain agent methods as a message"; Knowledge Engineering 11).
+8. The method covers drawing the context map as well as the domain map, and journeys that build or move an ontology use it for both ("The method is used to draw the context map"; Knowledge Engineering 12).
 
-Not promised, because nothing recorded supports it: that teams are told when the method changes or is retired (entry, open question 1); that a change reaches Domain agent methods by a defined step (open question 2).
+Not promised, because nothing recorded supports it: that Product Teams are told when the method changes or is retired (entry, open question 1).
 
 ## Error behaviour
 
@@ -68,7 +72,7 @@ All codes are new and reported in the run notes.
 | The method is asked for and none has been set | `tech.not-found.ontology-method-not-found` | No draft is given in its place | Waits for, or asks for, the method; the team's own modeling is unaffected |
 | The method is asked to model a team's domain, approve or change a team's domain map or context map, or be required of a team | `tech.declined.outside-domain-modeling-method` | Nothing of it is done (guarantees 3 and 4) | The team models and agrees its own maps; a requirement comes only from Standards |
 | Teams are to be told that the method was revised or retired | `tech.undecided.ontology-method-change-notice-not-defined` | The set method can be read; no notice is sent on an assumption | Stops and raises the open question (entry, open question 1) |
-| A revision is to reach Domain agent methods by a step nobody has defined | `tech.undecided.ontology-method-to-agent-methods-handoff-not-defined` | Nothing is handed off on an assumed step; the set method can be read | Stops and raises the open question (entry, open question 2) |
+| A revision that the methodologist has not set is to be sent to Domain agent methods as "method revised" | `tech.not-ready.ontology-method-not-set` | No message is sent; the method set before stands (guarantees 2 and 7) | Puts the draft to the Ontology methodologist |
 
 ## Rules enforced
 
@@ -83,6 +87,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 | --- | --- | --- | --- |
 | `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/strategic-domain-modeling` | Both at stage 7, "Drawing of the domain map", with no order given. Not `requires`: the Product Team's contract leaves the methods open as a condition (`pt:catalog/contract/strategic-domain-modeling`, input "Ontology methods and coaching") |
 | `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/model-decision-record` | Both at stage 7, with no order given |
+| `tech:capability/domain-modeling-and-context-mapping-method` | parallel_with | `pt:capability/bounded-context-mapping` | Both at stage 8, "Drawing of the context map", once Knowledge Engineering 12 is carried into the journey; proposed, not yet in the graph |
 | `tech:capability/domain-modeling-and-context-mapping-method` | precedes | `tech:capability/gherkin-acceptance-criteria-method` | Technical context map, row "specification practice": "Specifications follow from the domain model"; stage 7, then stage 12 |
 
 ## Links
@@ -91,11 +96,11 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 - Specification: [`../specifications/domain-modeling-and-context-mapping-method.feature`](../specifications/domain-modeling-and-context-mapping-method.feature)
 - Rules: [`product-teams-stay-accountable-for-their-ontologies`](../policies/product-teams-stay-accountable-for-their-ontologies.md)
 - Decisions: Technical domain map, Knowledge Engineering (Ontology engineering methods); Decisions from review, "Is there a method for building an ontology from a product that already exists" (that work is *Reverse engineer existing product*, not this capability).
-- Cross-domain contracts it relies on: [`ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching`](ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching.md) (draft). None is written for the row "knowledge-engineering method" to Domain agent methods.
+- Cross-domain contracts it relies on: [`ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching`](ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching.md) (draft). None is written for the row "knowledge-engineering method" to Domain agent methods; it would carry the agreed "method revised" message (Knowledge Engineering 11).
 
 ## Open questions
 
-1. How teams learn that the method was revised or retired (entry, open question 1).
-2. How a change of method reaches Domain agent methods (entry, open question 2): precondition 3 and the third input are open.
-3. Whether stage 8 of the journey should use the method (entry, open question 3).
+1. How Product Teams learn that the method was revised or retired (entry, open question 1).
+2. Settled 7 December 2026 (Knowledge Engineering 11): "method revised" on the row "knowledge-engineering method" (precondition 3; guarantee 7).
+3. Settled 7 December 2026 (Knowledge Engineering 12): stage 8 uses the method (guarantee 8).
 4. Guarantees 1 to 5 rest on the graph's candidate mode, draft maps, a draft policy and guidelines not shown to be approved; none is ratified.

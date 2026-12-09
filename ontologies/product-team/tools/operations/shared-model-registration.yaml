@@ -161,7 +161,6 @@ operations:
     errors:
       - "pt.not-permitted.model-not-built-by-team"
       - "pt.not-ready.offered-model-not-in-approved-catalog"
-      - "pt.undecided.shared-model-contribution-ip-step"
       - "pt.undecided.shared-model-registrability-not-defined"
     permission: "pt:permission/shared-model-registration/propose-model-offer"
     callers:
@@ -176,7 +175,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the model is offered to the registry with this team as its governing team."
     open: true
-    open_note: "Whether an IP step is needed and what makes a model registrable are not decided (contract open questions 1 and 3)."
+    open_note: "Offers wait for approved meaning (Product Ontology 2) and reuse inside Durion is authorized by the governing team (Product Ontology 15). Still open: what makes a model registrable (contract open question 3)."
 
   - id: "pt:operation/shared-model-registration/approve-model-offer"
     purpose: "Approve the offer of a model the team built, so it is handed to the Technical Team's registry with the team as its governing team."
@@ -199,7 +198,7 @@ operations:
     guarantees: [3, 4, 5]
     errors:
       - "pt.not-ready.shared-model-proposal-not-approved"
-      - "pt.undecided.shared-model-contribution-ip-step"
+      - "pt.not-ready.offered-model-not-in-approved-catalog"
       - "pt.undecided.shared-model-generalization"
     permission: "pt:permission/shared-model-registration/approve-model-offer"
     callers:
@@ -289,9 +288,78 @@ operations:
     open: true
     open_note: "How reusing teams are consulted before a change, and the versioning convention, are not defined (contract open questions 2 and 5)."
 
+  - id: "pt:operation/shared-model-registration/record-reuse-authorization"
+    purpose: "Record the governing team's authorization, or refusal, of reuse of a model it governs by another Durion product."
+    kind: command
+    when_to_use: >-
+      Use it when another Durion product asks to reuse a model this team governs; Intellectual property support advises.
+    when_not_to_use: >-
+      The authorization assigns no intellectual property. It is not for a model another team governs.
+    inputs:
+      - fact: "A request to reuse a registered model"
+        from: "open"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The reuse authorization or refusal"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [7]
+    errors:
+      - "pt.not-permitted.shared-model-changed-only-by-governing-team"
+    permission: "pt:permission/shared-model-registration/record-reuse-authorization"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "Whether reuse is authorized, and that it assigns no intellectual property."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102; Product Ontology 15)."
+
+  - id: "pt:operation/shared-model-registration/record-adoption-decline"
+    purpose: "Record, when the team chooses to share it, a decision not to adopt a registered model, with its reason."
+    kind: command
+    when_to_use: >-
+      Use it only when the team chooses to share a decision not to adopt a registered model (Knowledge Engineering 6).
+    when_not_to_use: >-
+      Nothing is sent by default. It is never called to report a decision the team has not chosen to share.
+    inputs:
+      - fact: "The team's decision not to adopt, with its reason"
+        from: "pt:role/domain-modeler"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The decision not to adopt, with its reason"
+        to: "tech:subdomain/shared-semantic-model-registry"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "pt.not-found.registered-model-not-found"
+    permission: "pt:permission/shared-model-registration/record-adoption-decline"
+    callers:
+      roles:
+        - "pt:role/domain-modeler"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/domain-modeler"
+      moment: before_effect
+      what_is_approved: "That the team chooses to share the decision and its reason."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102; Knowledge Engineering 6)."
+
 events: []
 
 open_questions:
   - "No event: the two-way row 'shared model registry; originating team governs' has no cross-domain contract, and which side owns one is not recorded (contract open question 6)."
   - "Whether a team building its ontology may offer a model before approval of first meaning is open (contract open question 7)."
   - "The personal-data flags (none) assume a registered model names no person; not reviewed by Data Management & Security."
+  - "Decided 7 December 2026 (Knowledge Engineering 6): a decision not to adopt reaches the registry only when the team chooses to share it, with its reason (contract guarantee 8). The operation record-adoption-decline shares it (added 9 December 2026, open register pt-102); permissions.yaml and access-capabilities.yaml are to be reassembled."

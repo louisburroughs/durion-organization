@@ -10,6 +10,11 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:rag/research-note-employment-eligibility
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-090)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-092)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
 ---
 
 # Employment eligibility verification
@@ -20,7 +25,7 @@ Verifies that a person a team has selected may lawfully be employed in the juris
 
 ## Where it sits
 
-Proposed: Employment & separation subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The alternative is Talent acquisition, beside intake; see Open questions. The approval itself stays in Talent acquisition, as the recorded decision says.
+Employment & separation subdomain, Human Resources domain, Management Team (decided, open register mgmt-092: both checks stay in Employment & separation; new-hire intake in Talent acquisition receives the result, met or not met, and does not run them). (A subdomain says where the responsibility lives; it does not act.) The approval itself stays in Talent acquisition, as the recorded decision says. The employee record holds only the outcome (verified, when, and whether each published condition was met); the verification documents are not copied into it and stay in a restricted store inside Human Resources, held by Employment & separation, under the retention schedule of Records management & retention (open register mgmt-090).
 
 ## Roles
 
@@ -87,10 +92,10 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 1. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing: what the law requires of the employer, by whom, when and with what record, in the US (federal, and the states where people work, which are not listed) and then in Canada. Nothing here states it. An earlier gap text in the graph named a US form; no source for it is in the RAG.
 2. The right to work is not yet a published condition: the decision gives it as an example only.
-3. Where the capability sits: Employment & separation (proposed, with the employee record) or Talent acquisition (beside intake).
-4. Order. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified. In `mgmt:journey/new-hire-employment` the background check and approval are stage 3, the agreement stage 4 and eligibility verification stage 5 (the offer is a candidate stage 2). *Decided (4 December 2026):* the offer whose acceptance this timing runs from is made by the Management Team, in Talent acquisition, on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the acceptance comes from the candidate capability [Offer of employment](offer-of-employment.md), as a new journey stage after receipt, which would move this verification to stage 5; where the offer falls in the order is not decided.
+3. **Closed** (open register mgmt-092): Employment & separation.
+4. Order. **Decided** (open register mgmt-094): conditional offer first. Order: intake receives the selected person; the offer, conditional on the published conditions, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. The stage numbers of `mgmt:journey/new-hire-employment` above are the earlier numbering. If eligibility is not verified, intake declines the hire on that published condition and on no other ground; the conditional offer lapses; no agreement is prepared and nothing is handed to the team (mgmt-095).
 5. Whether a person must examine the evidence, and whether that can be done remotely for a remote workforce: depends on the law in question 1 and decides the mode.
 6. Where the verification record is kept, for how long and who may see it: the retention rule sits in Records management & retention and the privacy rule in Privacy & data protection (Business Support); needs agreement from `bss-data-management-security`.
 7. What Compliance tracks and reports about the verifications, and in what form (never individual data in enterprise risk signals).
-8. Whether a transfer, a member exchange or a move to another country needs the verification again.
+8. **Closed in part** (open register mgmt-093): a transfer between teams or a member exchange involves no new employment and needs no verification; it goes through Advancement outcome intake. Every journey that reaches intake for a person new to Durion as an employee uses it. A move to another country is not decided.
 9. No state model is written: the states of a verification are not recorded.

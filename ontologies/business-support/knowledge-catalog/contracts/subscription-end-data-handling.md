@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)
 ---
 
 # Subscription-end data handling: capability contract
@@ -43,7 +44,7 @@ Promises the Product Team that carries out an off-boarding, and Contract support
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted data rules | For each kind of customer data in scope: returned, kept as a company record or deleted | Records manager | no |
-| The approved data rules | The same, approved | Customer success & accounts (Product Team), by the context-map row "Data rules for customer off-boarding (what is returned, kept or deleted)". Open for Product succession & continuity, Contract support and Automation & agent tooling: the graph names each, and no row carries the rules there (open question 1) | no |
+| The approved data rules | The same, approved | Customer success & accounts (Product Team), by the context-map row "Data rules for customer off-boarding (what is returned, kept or deleted)". Contract support, to carry inside the off-boarding process it supplies, with the privacy check, to Automation & agent tooling (Data Management & Security 15); no context-map row carries them to Contract support yet. Open for Product succession & continuity (open question 1) | no |
 | The record of the approval | That the Records manager approved the data rules, and which | Held in Records management & retention | no |
 
 No customer data enters or leaves this capability; it stays with whoever holds it. This file names kinds of fact only and holds no personal data.
@@ -63,6 +64,8 @@ No customer data enters or leaves this capability; it stays with whoever holds i
 5. Supplying the data rules approves and refuses nothing: the decision on the product stays the Management Team's, and the off-boarding stays the Product Team's ("Supplying the data rules approves nothing").
 6. No retention period and no privacy requirement is assumed: a rule that needs one that is not published is not drafted on a guess (entry, Exceptions; *Proposed* shape, no scenario covers it).
 7. The approved data rules and the record of their approval can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
+8. The data rules are drafted in parallel with the off-boarding process; only the process's data steps wait for the approved rules ("The data rules and the off-boarding process are drafted in parallel"; Data Management & Security 15).
+9. The approved rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies, not by a separate hand-over from Records management & retention (same scenario; Data Management & Security 15).
 
 ## Error behaviour
 
@@ -113,12 +116,12 @@ No edge is reported to `pt:capability/product-handover`: what applies to custome
 - Capability entry: [`../capabilities/subscription-end-data-handling.md`](../capabilities/subscription-end-data-handling.md)
 - Specification: [`../specifications/subscription-end-data-handling.feature`](../specifications/subscription-end-data-handling.feature)
 - Rules: [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md); [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md); [`../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md`](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)
-- Decisions: Business Support domain map, Decisions from review, "Who owns the end of a customer subscription (off-boarding)?", "Which subdomains hold customer off-boarding in each team?" and "How far do legal holds and the retention schedule reach?"
+- Decisions: Business Support domain map, Decisions from review, "Who owns the end of a customer subscription (off-boarding)?", "Which subdomains hold customer off-boarding in each team?" and "How far do legal holds and the retention schedule reach?"; Business Support decisions from the steward survey, Data Management & Security 15 (7 December 2026; needs agreement from `bss-legal` and `tech-ai-agent-engineering`).
 - Cross-domain contracts it relies on: [`records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding.md`](records-management-retention-to-customer-success-accounts-data-rules-for-customer-off-boarding.md) (draft, written with this contract).
 
 ## Open questions
 
-1. Hand-overs with no context-map row: the retirement decision in; the customer data in scope in from the Product Team; the contract's data terms in from Contract support, and the data rules out to it; the data rules out to Product succession & continuity and to Automation & agent tooling; evidence back (entry, open question 5). Reported, not invented.
+1. Hand-overs with no context-map row: the retirement decision in; the customer data in scope in from the Product Team; the contract's data terms in from Contract support, and the data rules out to it (which then carries them to Automation & agent tooling, Data Management & Security 15); the data rules out to Product succession & continuity; evidence back (entry, open question 5). Reported, not invented.
 2. What applies to customer data on a succession or a transfer (entry, open question 2), and whether the check at stage 3 can send the decision back (entry, open question 1).
 3. Which prevails where a customer contract and a data rule differ, and whether the contract terms are needed before the rules are approved (entry, open question 4). Needs agreement from `bss-legal`.
 4. What evidence is kept, by whom, and whether it is checked (entry, open question 6).

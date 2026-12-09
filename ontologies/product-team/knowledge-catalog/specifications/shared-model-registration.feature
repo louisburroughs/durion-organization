@@ -8,10 +8,15 @@
 #          governs shared semantic models?"); guidelines/product-ontology/02-lifecycle.md ("Reuse across products",
 #          Established); ontologies/product-team/domain-models/journey-map.md (pt:journey/existing-product-ontology-build,
 #          stage 9; pt:journey/shared-model-contribution); ontologies/technical/knowledge-graph/graph.yaml
-#          (tech:journey/shared-model-reuse, tech:journey/shared-model-registration)
-# Not specified because undecided: whether contributing a model needs an IP step; how reusing teams are consulted before
-#          a change; what makes a model registrable; whether generalization changes the model; whether a model may be
-#          offered before its meaning is approved in the build journey; the versioning convention.
+#          (tech:journey/shared-model-reuse, tech:journey/shared-model-registration);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2 and 15);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
+# Decided 7 December 2026: contributions to the registry wait for approved meaning (Product Ontology 2); the governing
+#          team authorizes reuse inside Durion, with Intellectual property support advising (Product Ontology 15); a
+#          decision not to adopt reaches the registry only if the team chooses to share it, with its reason
+#          (Knowledge Engineering 6).
+# Not specified because undecided: how reusing teams are consulted before a change; what makes a model registrable;
+#          whether generalization changes the model; the versioning convention.
 Feature: Shared model registration
   Registering and governing the models this team originates in the shared semantic model registry, and reusing models
   registered by others.
@@ -46,3 +51,22 @@ Feature: Shared model registration
     When a change to the model is put forward
     Then whether the model changes is decided by this team as its governing team
     And the Technical Team, which keeps the registry, does not decide it
+
+  Scenario: A model is not offered before its meaning is approved
+    Given the team is building its ontology
+    And the meaning of a model it built has not been approved
+    When offering the model to the Shared semantic model registry is proposed
+    Then the model is not offered
+
+  Scenario: Reuse of a model inside Durion is authorized by its governing team
+    Given a model this team governs is in the Shared semantic model registry
+    When another Durion product asks to reuse it
+    Then the reuse is authorized or refused by this team as the governing team
+    And Business Support's Intellectual property support advises
+    And no intellectual property is assigned by the authorization
+
+  Scenario: A decision not to adopt is shared only by the team's choice
+    Given the team has decided not to adopt a registered model
+    When the team has not chosen to share that decision
+    Then nothing about it is sent to the Shared semantic model registry
+    And when the team chooses to share it, it goes to the registry with its reason

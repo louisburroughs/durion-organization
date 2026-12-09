@@ -12,6 +12,12 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)
 ---
 
 # Analytics method library
@@ -47,7 +53,7 @@ One of these, each from a journey map (candidates):
 
 ## Ends when
 
-A shared analytics method is published in the shared library and kept current, and the teams that want it hold it and use it themselves (`bss:journey/analytics-method-lifecycle`, outcome). Retirement of a method is named in that outcome, and no capability covers it (see Open questions).
+A shared analytics method is published in the shared library and kept current, and the teams that want it hold it and use it themselves (`bss:journey/analytics-method-lifecycle`, outcome). At a scheduled review each method is marked to keep, revise or retire; a retired method stays readable, marked retired, for a notice period; Service catalog & service levels receives all three marks (decided, Marketing & Analytics Enablement 4).
 
 ## Exceptions
 
@@ -55,20 +61,26 @@ Settled by recorded text:
 
 - Business Support is asked to produce a team's analysis, or in the strategy cycle to gather the Management Team's market intelligence: it declines; the team still holds the methods and produces its own analysis ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
 
+Settled by decision (Business Support, `decisions-steward-survey.md`):
+
+- **Check before publication** (Marketing & Analytics Enablement 1): a new or changed method is published only after its data-use check (Analytics data-use guidance) passes; an unchecked or failed method is not published.
+- **Revision and retirement** (Marketing & Analytics Enablement 4): a scheduled review may mark a method to keep, revise or retire; a method marked to revise stays published as last approved until a revised release is approved; a retired method stays readable, marked retired, for a notice period.
+- **A legal question raised while helping a team apply a method** (Marketing & Analytics Enablement 15): the Analytics methods steward refers it to Legal (Regulatory & compliance advisory); the alternatives go to the team subdomain that asked; if no compliant path is found, the team decides with Legal's advice on record, and legal obligations still bind.
+
 Resting on the graph's mode (candidate):
 
 - A drafted method has not been approved by the Analytics methods steward: it is not published, and the last approved release of a method stays the published one.
 
 Not settled; each is an open question:
 
-- A published method is to be revised or retired.
+- How long the notice period for a retired method is.
 - A team's own practice that is product-specific or competitively sensitive is offered for the library.
 - A draft method is to be tried with a team before it is published.
 
 ## Rules it depends on
 
 - [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft).
-- [Privacy requirements published once for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): a method that touches personal data is checked against the published privacy requirements (`bss:journey/analytics-method-lifecycle`, stage 3). How that check shows in this capability is open.
+- [Privacy requirements published once for every team](../policies/privacy-requirements-published-once-for-every-team.md) (Business Support Team, draft): a method that touches personal data is checked against the published privacy requirements (`bss:journey/analytics-method-lifecycle`, stage 3), and publication waits for the check to pass (Marketing & Analytics Enablement 1).
 - Business Support context map, design principles 1 and 2 ("Product Teams are customers", "Enable, don't gate"): a team needs no approval to use a published method. No catalog entry states the principles yet.
 
 ## Used by
@@ -94,13 +106,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Which Management subdomain uses Business Support's analytics methods: Management domain map, open question 3; the context maps place it in Strategy until decided. The strategy cycle's stage 1 carries the same gap.
-2. Revision and retirement: no capability covers versioning or retirement of a method (gap in `bss:journey/analytics-method-lifecycle`, stage 6), and who decides to retire a method is a role question not yet agreed (gap in `bss:journey/method-library-review`, stage 2). No scenario was written.
-3. Whether a method must pass the check against data-governance and privacy rules before it is published, or only may (`bss:journey/analytics-method-lifecycle` lists the check as stage 3, before publication in stage 4; the journey is a candidate and no rule states the order).
-4. How a method need reaches this subdomain from Service request intake, and how a published method is listed in the service catalog: both cross to the Service Management domain and no context-map row carries either (`bss:journey/analytics-method-lifecycle`, stages 1 and 4).
+1. Closed: Management's use of Business Support's analytics methods sits in Strategy, as the context map shows; reporting standards needed company-wide go to Standards for approval, which is approval and not use (open register mgmt-086).
+2. Revision and retirement (decided, Marketing & Analytics Enablement 4): the notice period's length and who marks a method to retire (a role question not yet agreed; gap in `bss:journey/method-library-review`, stage 2) are not recorded. No tool operation records the review marks yet.
+3. Settled (Marketing & Analytics Enablement 1): a method must pass the data-use check (stage 3) before it is published (stage 4).
+4. How a method need reaches this subdomain from Service request intake, and how a published method and the review marks reach the service catalog: both cross to the Service Management domain and no context-map row carries either (`bss:journey/analytics-method-lifecycle`, stages 1 and 4). Service level definition for the method offer waits for an approved review (decided, Marketing & Analytics Enablement 13; carried in Service Management's files).
 5. Whether a team's practice that is product-specific or competitively sensitive may be shared (gap in `bss:journey/team-practice-harvest`, stage 2).
 6. How a draft method is tried with a team before publication is not described.
-7. Where help with applying a method stops and doing the team's analysis begins (gap in `bss:journey/method-application-help`, stage 2). No scenario covers giving that help.
+7. Where help with applying a method stops and doing the team's analysis begins (gap in `bss:journey/method-application-help`, stage 2). Only the referral of a legal question raised in that help is decided (Marketing & Analytics Enablement 15).
 8. Whether the goal and measure-setting method and the reporting standards are published through this library or by their own capabilities: the journey map names this capability at the publication stage of both lifecycles; the graph descriptions do not say.
 9. Whether the Technical Team uses the library: the Business Support context map has no row for it.
 10. Which published practice the methods are drafted from is not recorded, and the RAG holds no source for analytics methods.

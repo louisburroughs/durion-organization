@@ -18,6 +18,8 @@ sources:
   - tech:catalog/capability/product-team-innovation-intake
   - tech:catalog/capability/consensus-decision-making
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 13)
 ---
 
 # Research agenda setting
@@ -70,10 +72,13 @@ Settled by a domain map, a context map, the graph or a catalog rule:
 - **A draft is not the agreed agenda.** A collective decision of a team exists only when the team has reached consensus; no vote or tie-breaker settles it (`pt:catalog/invariant/consensus-not-voting`, points 1 and 2, resting for every team on the operating model; Technical domain map, Consensus decisions & escalation). The research agenda is agreed by consensus in `tech:journey/research-agenda-cycle`, stage 4.
 - **A topic on the agenda is not a recommendation and asks nothing of any team.** "Adoption is driven by demonstrated value" (Technical domain map, purpose); recommendations are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)). Placing a Product Team's innovation on the agenda is not an approval of that team's work: interfaces to Product Teams are "never routine approval gates" (context-map design rules).
 - **Choosing commits and runs nothing.** Choosing a topic buys, licenses and agrees nothing (that sits in Vendor and licence assessment and Component sourcing), and anything investigated runs only in a tools-development sandbox ([policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
+- **A reserved share for scouted work.** The agreed research agenda reserves a share of capacity for scouted work that the Technology researcher may use alone; beyond that share, a topic needs the team's consensus (steward survey decision, Experimentation & Innovation 12; needs agreement from `tech-team-management`). The size of the share is policy content, not yet written.
+- **When consensus on a new agenda fails.** The previous agreed agenda stands; Business Support's consensus facilitation advises, then Governance gives a new perspective and returns the matter to the team, which must agree itself (Experimentation & Innovation 12).
+- **A change to the MCP specification is not a scouting signal.** It does not start the scouting journey and is not taken in as a candidate topic; MCP specification change uptake keeps its own journey (Experimentation & Innovation 13; needs agreement from `tech-ai-agent-engineering`).
 
 Not settled; each is an open question:
 
-- Whether a single topic chosen between planning cycles, as in the scouting journey, needs the team's consensus (open question 1).
+- The size of the share reserved for scouted work (open question 1).
 - How candidate topics are ranked against each other (open question 2).
 - Whether a candidate not chosen is set aside with a reason or stays a candidate (open question 3).
 - How strategic themes and technical priorities enter, and whether they bind (open question 4).
@@ -106,11 +111,12 @@ None intended. The agenda names technologies, tools, methods and their origin (s
 
 ## Open questions
 
-1. **Selection between planning cycles.** In `tech:journey/technology-scouting-to-experiment` stage 2 selects a topic with no consensus stage; in `tech:journey/research-agenda-cycle` the agenda is drafted (stage 3) and agreed by consensus (stage 4), and the cycle's trigger includes "a new strategic theme or urgent need". Whether one scouted topic may go to the experiment on the Technology researcher's choice (as delegated authority; `pt:catalog/invariant/consensus-not-voting`, point 4, on the operating model only) or needs the team's consensus first is not recorded. Until it is, a topic chosen outside an agreed agenda stops on `tech.undecided.topic-selection-outside-agreed-agenda`.
+1. **Selection between planning cycles. Decided in principle** (Experimentation & Innovation 12): a scouted topic may go to the experiment on the Technology researcher's choice alone within the share of capacity the agreed agenda reserves for scouted work. The size of the share is policy content not yet written; until it is, a topic chosen outside an agreed agenda stops on `tech.undecided.topic-selection-outside-agreed-agenda`.
 2. **Ranking.** "How the agenda ranks a Product Team innovation against scouting results and stated needs is not decided" (gap, `tech:journey/innovation-intake-and-experiment`, stage 3). The mode reason lets AI rank; no criteria exist.
 3. **A candidate not chosen.** The scouting journey's outcome allows the technology to be "set aside with the reason"; whether that happens here or only after an experiment (Practical experimentation, guarantee 3), and whether an unchosen candidate stays a candidate, is not recorded.
 4. **Strategic themes and technical priorities.** The graph names Strategy as the source of strategic themes, and `tech:journey/research-agenda-cycle` stage 2 reads them from Strategic theme setting; the only context-map row into this subdomain from the Management Team is "technical priorities", sent from Product portfolio management. No row carries strategic themes to the Technical Team, no cross-domain contract carries either, and whether either binds the agenda is not recorded (the Management glossary: "Whether a theme binds a team's roadmap is not recorded"). Needs agreement from `mgmt-strategy-governance`.
 5. **Hand-on to planning.** The graph has the agreed agenda planned in Project management; the Technical context map records no link between Technology research & experiments and any Team Management subdomain (section 1). The same gap is recorded from the other side in Team work planning (contract open question 4). Needs agreement from `tech-team-management`.
-6. **Signals from AI & Agent Engineering.** Stage 1 of the scouting journey also uses MCP specification tracking and Model provider watch; no context-map row carries their signals to Technology research & experiments (the same gap as Technology scouting, open question 4). Needs agreement from `tech-ai-agent-engineering`.
+6. **Signals from AI & Agent Engineering.** A change to the MCP specification is not a scouting signal, and MCP specification tracking leaves stage 1 of the scouting journey (Experimentation & Innovation 13; graph change proposed in the survey knock-on notes). Stage 1 still uses Model provider watch; no context-map row carries its signals to Technology research & experiments (the same gap as Technology scouting, open question 4). Needs agreement from `tech-ai-agent-engineering`.
 7. **What the agenda holds** and how long a draft or an agreed agenda is kept (the retention schedule reaches it; no period is set).
 8. **Role question, parked:** who holds the Technology researcher role belongs in the Management domain map's open questions.
+9. **Facilitation and escalation for the agenda.** Experimentation & Innovation 12 sends a failed agenda consensus to Business Support's consensus facilitation and then to Governance; the Technical context map's facilitation and escalation rows carry this for hiring decisions only. Widening them, and adding Consensus facilitation and Escalated deadlock resolution to stage 4 of `tech:journey/research-agenda-cycle`, is proposed in the survey knock-on notes. Needs agreement from `tech-team-management`.

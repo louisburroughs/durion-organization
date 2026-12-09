@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, mode, roles; none agreed)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)
 ---
 
 # Product design system upkeep: capability contract
@@ -33,7 +34,9 @@ Promises the team that its product's design system changes only by changes the P
 | The accessibility practice | Practice the team may adopt | Design systems & UX practices, Technical Team (same row; `tech:capability/accessibility-practice-guidance`) | no | when accessibility guidance changes |
 | The design system inconsistencies found | Where the product's interface or design system departs from the design system | Checks run in Product design & UX (graph mode reason, secondary deterministic mode) | no | when the interface has drifted |
 | Implementation input | The Product engineer's view on implementing a component in the product | Product engineer (`pt:role/product-engineer`, graph contribution) | no | when the change touches components |
-| The Product designer's decision | Approval of the drafted change, or not | Product designer (`pt:role/product-designer`) | no | always |
+| The approval | Approval of the drafted change, or not, by the Product designer with the Product engineer | Product designer (`pt:role/product-designer`); Product engineer (Product Development 13) | no | always |
+| The checks' results | That the accessibility review, the usability testing and the alignment with the customer experience are done, or the alignment recorded as not applicable | Accessibility design and Usability testing (same subdomain); Customer experience design, Customer success & accounts (Product Development 13) | no | before the change reaches Product engineering |
+| The team's consensus on a clash | How a clash with the agreed customer experience is settled | Consensus decisions & escalation (Product Development 13) | no | when the change clashes with the agreed customer experience |
 | The binding accessibility requirements | Which requirements the product must meet | Open: not decided; depends on where the customers are (open question 3) | no | open |
 
 ## Outputs
@@ -42,24 +45,27 @@ Promises the team that its product's design system changes only by changes the P
 | --- | --- | --- | --- |
 | A drafted design system change | A change to the product's design system prepared with AI help; not current until approved | Product designer | no |
 | The design system inconsistencies found | A report of findings; changes nothing | Product designer | no |
-| The product's updated design system | The design system with the approved change current | Product design & UX; Product engineering, on the row "designs" (same domain) | no |
+| The product's updated design system | The design system with the approved change current | Product design & UX | no |
+| The checked change, as work to plan | An approved change whose checks are done, to become planned work | Work planning, Project management (Product Development 13; no context-map row yet from Product design & UX) | no |
 | That the change is not made | That the drafted change was declined; the design system is unchanged | Product design & UX | no |
 
 ## Preconditions
 
 1. A change to the product's design system has been drafted from a stated reason: a shared release or accessibility practice taken in, or a design system inconsistency found (specification, scenarios 1 to 3, Given; journey trigger).
-2. For the change to become current: the Product designer has approved it (graph mode reason; scenario "A drafted design system change the Product designer approves becomes current").
+2. For the change to become current: the Product designer has approved it with the Product engineer (graph mode reason; scenario "A drafted design system change the Product designer and the Product engineer approve becomes current"; Product Development 13).
 3. For a change made because of accessibility requirements: which requirements bind the product is decided. Open (open question 3); until then no conformance is claimed and such a requirement stops on `pt.undecided.binding-accessibility-requirements`.
+4. For the change to reach Product engineering: its accessibility review, usability testing and alignment with the customer experience are done, alignment being recorded as not applicable where no customer experience is agreed (scenarios "An approved change reaches engineering only after accessibility review, usability testing and alignment", "An approved change whose checks are not done does not reach engineering" and "With no agreed customer experience, alignment is recorded as not applicable"; Product Development 13).
 
 ## Guarantees
 
-1. A change is current in the product's design system only once the Product designer has approved it; AI drafts changes and finds inconsistencies and approves none (scenarios "A drafted design system change the Product designer approves becomes current", "An inconsistency found in the interface is a finding until a change is approved"; graph mode reason).
+1. A change is current in the product's design system only once the Product designer has approved it with the Product engineer; AI drafts changes and finds inconsistencies and approves none (scenarios "A drafted design system change the Product designer and the Product engineer approve becomes current", "An inconsistency found in the interface is a finding until a change is approved"; graph mode reason; Product Development 13).
 2. A drafted change that is declined or not approved leaves the product's design system as it was and is not passed to Product engineering as a design to implement (scenario "A drafted design system change that is not approved does not become current").
 3. Taking in a shared design system release is the team's own choice; no Technical Team approval is asked for, and nobody outside the team changes or approves a change to the product's design system (scenario "The team chooses whether to take in a shared design system release"; policy `pt:catalog/policy/team-designs-its-own-product`).
-4. An approved change is available to Product engineering to implement on the row "designs"; nothing is implemented or deployed here (scenario 1; context map; journey stage 5).
+4. An approved change reaches Product engineering only after its accessibility review, usability testing and alignment, and then as planned work through Work planning in Project management; nothing is implemented or deployed here (scenarios "An approved change reaches engineering only after accessibility review, usability testing and alignment" and "An approved change whose checks are not done does not reach engineering"; journey stage 5; Product Development 13).
 5. It does not state that the product or its design system conforms to any law or accessibility requirement (open question 3). No scenario.
+6. A clash with the agreed customer experience is settled by team consensus; with no customer experience agreed, alignment is recorded as not applicable (scenarios "A clash with the agreed customer experience is settled by team consensus" and "With no agreed customer experience, alignment is recorded as not applicable"; Product Development 13).
 
-It promises nothing about who else must approve a change (open question 2) or about undoing a change already current (open question 5).
+It promises nothing about undoing a change already current (open question 5).
 
 ## Error behaviour
 
@@ -69,10 +75,10 @@ Codes are defined in the Product Team's [`errors.md`](errors.md). `pt.undecided.
 | --- | --- | --- | --- |
 | A drafted change is asked about, approved or declined and none exists | `pt.not-found.design-system-change-not-found` | Nothing changes | Has the change drafted |
 | The product's design system is asked for and none is kept yet | `pt.not-found.product-design-system-not-found` | Nothing is returned in its place | Starts the product's design system in Product design & UX |
-| A drafted change is to be implemented, or read as current, and the Product designer has not approved it | `pt.not-ready.design-system-change-not-approved` | It is not current and not passed on (guarantee 2) | Takes the draft to the Product designer |
+| A drafted change is to be implemented, or read as current, and the Product designer, with the Product engineer, has not approved it | `pt.not-ready.design-system-change-not-approved` | It is not current and not passed on (guarantee 2) | Takes the draft to the Product designer and the Product engineer |
+| An approved change is to reach Product engineering and its accessibility review, usability testing or alignment is not done (precondition 4) | `pt.not-ready.design-system-change-checks-not-done` | It is not passed on (guarantee 4) | Has the checks done, or the alignment recorded as not applicable |
 | The Product designer declines a drafted change | `pt.declined.design-system-change-not-accepted` | The design system is unchanged (guarantee 2) | Changes the draft and proposes it again, or drops it |
 | A change to the product's design system is made or approved outside the team, for example by the Technical Team | `pt.not-permitted.product-design-system-changed-outside-team` | Nothing in the product's design system changes (guarantee 3) | Brings the change to the team's Product designer |
-| A change is to be approved and it is needed whether anyone besides the Product designer must also approve it | `pt.undecided.design-system-change-approver` | Nothing becomes current on an assumed approval | Stops and raises the open question (open question 2) |
 | It must be known which accessibility requirements bind the product | `pt.undecided.binding-accessibility-requirements` | No conformance is claimed (guarantee 5) | Stops and raises the open question (open question 3) |
 
 ## Rules enforced
@@ -93,7 +99,7 @@ Edges within `pt:journey/design-system-upkeep`. Report only; proposed.
 | Product design system upkeep | precedes | Usability testing (`pt:capability/usability-testing`) | Stage 2 before stage 3 |
 | Product design system upkeep | precedes | Feature implementation (`pt:capability/feature-implementation`) | Guarantee 4: the approved change is implemented in stage 5 by Product engineering; order only, as feature implementation also builds other planned work |
 
-No edge to Customer experience design (stage 4): no context-map row joins the two subdomains (open question 4).
+Not yet in the graph (Product Development 13): Product design system upkeep `requires` Accessibility design, Usability testing and Customer experience design (`pt:capability/customer-experience-design`) for passing a change on (precondition 4), and `precedes` Work planning (`pt:capability/work-planning`) in a new step before stage 5. No context-map row yet joins Product design & UX with Customer success & accounts or Project management for this (open question 4).
 
 ## Links
 
@@ -106,7 +112,7 @@ No edge to Customer experience design (stage 4): no context-map row joins the tw
 ## Open questions
 
 1. The Technical Team's cross-domain contract lists "A design system" as open; its owner should complete it from `tech:catalog/contract/design-system-maintenance`.
-2. Whether the Product engineer named in stage 2, or the team by consensus, must also approve a change that "alters the whole product's look" (graph mode reason).
+2. Settled on 7 December 2026 (Product Development 13): the Product designer approves with the Product engineer; a clash with the agreed customer experience is settled by team consensus. Needs agreement from `pt-customer-experience` and `pt-management`.
 3. Which accessibility requirements bind the product (US federal and the states of its customers, not listed; Canada and its provinces if it sells there). No source is in the RAG.
 4. No context-map row joins Product design & UX to Customer success & accounts for stage 4, "Alignment with the customer experience", nor carries proven patterns back to Design systems & UX practices (`tech:journey/design-system-release-and-adoption`, stage 1).
 5. Undoing a change already current, and telling Product engineering.

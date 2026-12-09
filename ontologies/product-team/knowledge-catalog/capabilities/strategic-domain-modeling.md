@@ -16,6 +16,7 @@ sources:
   - guidelines/product-ontology/02-lifecycle.md
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/capability/proposed-ontology-drafting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
 ---
 
 # Strategic domain modeling
@@ -33,7 +34,7 @@ The graph relates the capability to two other subdomains:
 - **Ontology engineering methods** (Technical Team, `tech:subdomain/ontology-engineering-methods`): "source of ontology methods and coaching". Both teams' context maps carry the link: "Domain modeling & context mapping | ontology methods, coaching | Into the Product Team" (Product Team map) and "Ontology engineering methods | ontology methods, coaching | Out to the team" (Technical Team map). The pattern is an open host service: "Methods, tooling and reusable assets, adopted by demonstrated value. The team stays accountable for its ontology and its product."
 - **Catalog stewardship & change control** (Product Team, same domain): "destination of the agreed model for the catalog". The Product Team context map: "Domain modeling & context mapping | Catalog stewardship & change control | agreed model | Agreed models are recorded in the catalog".
 
-The graph gives this capability no relation to New product & ontology proposals, although `pt:journey/new-product-proposal` uses it at the stage where the proposed ontology is drafted (open question 1).
+The graph gives this capability no relation to New product & ontology proposals, although `pt:journey/new-product-proposal` uses it at the stage where the proposed ontology is drafted. It was decided on 7 December 2026 that this capability drafts that outline (steward survey, Product Evolution 2; open question 1).
 
 ## Roles
 
@@ -75,6 +76,10 @@ Settled by the sources:
 - **The model is taken for approved meaning.** An agreed model becomes part of the authoritative catalog only when it is recorded there, in Catalog stewardship & change control (context map, "Agreed models are recorded in the catalog"; guidelines, rule 2, Established).
 - **The Technical Team's method or coaching is taken as the decision.** The methods are "adopted by demonstrated value" and "the team stays accountable for its ontology" (context map, Technical Team to Product Ontology, open host service).
 - **A draft division for a new product idea is taken for more than a proposal.** It authorizes nothing: "The Management Team decides whether to authorize a new venture" (domain map); the proposed ontology it supports "authorizes no venture and approves no meaning" (`pt:catalog/contract/proposed-ontology-drafting`, guarantee 4).
+
+Decided 7 December 2026 (steward survey, Product Evolution 2):
+
+- **The outline of a new product idea's proposed ontology** is drafted here, by the proposing team, kept as `status: draft` in the proposing team's product ontology repository, and moved to the new product's repository once the venture is authorized. Scope change modeling stays for changes to an existing product.
 
 Not settled; each is an open question:
 
@@ -119,11 +124,11 @@ Only the first has been taken through phases 5 to 8. This entry, its specificati
 
 ## Open questions
 
-1. **Which capability models a proposed ontology.** `pt:journey/new-product-proposal` uses Strategic domain modeling at stage 3. The graph gives Scope change modeling (`pt:capability/scope-change-modeling`, same subdomain, same accountable role) the description "Rework the model first when the roadmap changes scope or a new ontology is proposed", the relation to New product & ontology proposals ("source of the proposed ontology") and the Venture proposer as a contributor ("Proposed ontology of a new product as a starting model"); Strategic domain modeling has none of the three. Whether stage 3 should use this capability, Scope change modeling or both is for the steward.
+1. **Which capability models a proposed ontology.** *Decided* (Product Evolution 2): this one; Scope change modeling stays for changes to an existing product. The graph still gives Scope change modeling (`pt:capability/scope-change-modeling`) the description "Rework the model first when the roadmap changes scope or a new ontology is proposed", the relation to New product & ontology proposals ("source of the proposed ontology") and the Venture proposer as a contributor; those graph edges and descriptions now state the old position (listed in the survey knock-on notes).
 2. **Whether a draft division for a new product idea needs the team's consensus** before it supports the outline of the proposed ontology. The graph's mode reason says the division is made "by consensus"; Proposed ontology drafting has the Venture proposer alone approve the outline, and whether the proposed ontology needs consensus is that entry's open question 3. The team's agreement to submit comes later (stage 5). No scenario states either answer.
 3. **What consensus on a model requires**: who takes part, and what counts as agreement (the invariant leaves both open). Also whether every later change to the division needs the team's consensus, or only the first division.
 4. **What a model must contain before it can be agreed.** Guide 2 names the business scope and core, supporting and generic domains; no source states a test, or how far the proposed ontology of a new product must go.
-5. **Which team's Domain modeling & context mapping does the work for a new product idea**: the proposing team's (this journey, stage 3) or the new team's after authorization (`pt:journey/initial-ontology-establishment`, stage 6). Open in the cross-domain contract (its question 1).
+5. **Which team's Domain modeling & context mapping does the work for a new product idea.** *Decided* (Product Evolution 2): the proposing team's, which keeps the draft until the venture is authorized; it then moves to the new product's repository (`pt:journey/initial-ontology-establishment`, stage 6, is where the new product's domain map is drawn).
 6. **Where dividing into subdomains ends and context mapping begins.** Guide 2 puts subdomains with bounded contexts in step 2; the graph puts subdomains here and bounded contexts in Bounded context mapping.
 7. **What becomes of the model of a new product idea when the proposal is declined or withdrawn.** Not recorded (the same question as Proposed ontology drafting, open question 5).
 8. **The other eight journeys.** A research question is framed, a term is placed in the model, a model is adapted to a shared asset's change and a domain map is drawn, all with this capability. Whether each of those needs the team's consensus, or only the Domain modeler's work inside an agreed model, is not recorded; the specification covers only what the sources state for any use.

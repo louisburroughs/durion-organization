@@ -377,7 +377,19 @@ nodes:
       mode_secondary: [deterministic]
       provider: in-house
       mode_reason: "Environment setup is scripted and AI maps and migrates the data; a role approves the result because each customer's data differs."
+  - id: pt:capability/vendor-data-recovery
+    type: Capability
+    label: "Vendor data recovery"
+    description: "Recovers the product's data from a vendor the team is leaving."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The export and transfer are scripted and AI maps the data; a role approves the result before the team leaves the vendor."
 
+    sources: ["pt:catalog/capability/vendor-data-recovery", "pt:catalog/contract/vendor-data-recovery"]
   # Capabilities of SRE
     sources: ["pt:catalog/capability/customer-environment-and-data-migration", "pt:catalog/contract/customer-environment-and-data-migration"]
   - id: pt:capability/reliability-monitoring
@@ -472,7 +484,19 @@ nodes:
       mode: ai-assisted
       provider: in-house
       mode_reason: "AI helps establish what was affected and recover it; a person is accountable for the findings and the report to Enterprise risk."
+  - id: pt:capability/go-live-readiness-check
+    type: Capability
+    label: "Go-live readiness check"
+    description: "Checks, before a product serves its first customers, that a recovery rehearsal has passed and monitoring works, against approved backup and recovery requirements or, until they are approved, the team's own recorded targets."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The checks run automatically (the recovery rehearsal has passed, monitoring works); a role approves the go-live."
 
+    sources: ["pt:catalog/capability/go-live-readiness-check", "pt:catalog/contract/go-live-readiness-check"]
   # Capabilities of Marketing
     sources: ["pt:catalog/capability/customer-data-loss-handling", "pt:catalog/contract/customer-data-loss-handling"]
   - id: pt:capability/product-positioning
@@ -564,6 +588,17 @@ nodes:
       mode: ai-led-human-approved
       provider: in-house
       mode_reason: "AI can gather and synthesize market evidence; a role checks each study before it informs positioning and pricing."
+  - id: pt:capability/marketing-material-compliance-check
+    type: Capability
+    label: "Marketing material compliance check"
+    description: "Checks the team's own marketing material against advertising and consent rules, using Business Support's guidance."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI checks material against Business Support's advertising and consent guidance and fixed checklists; the Product marketer approves release because published claims bind the team."
 
   # Capabilities of Sales & customer contracts
     sources: ["pt:catalog/capability/market-and-competitor-analysis", "pt:catalog/contract/market-and-competitor-analysis"]
@@ -651,14 +686,14 @@ nodes:
   - id: pt:capability/customer-screening-referral
     type: Capability
     label: "Customer screening referral"
-    description: "Passes a prospective customer's details to Compliance for trade screening before terms are agreed, and acts on the result."
+    description: "Passes a prospective customer's details to Compliance for trade screening before the contract is signed or the subscription activated, and acts on the result."
     props:
       status: candidate
       basis: proposal
       mode: deterministic
       mode_secondary: [ai-assisted]
       provider: in-house
-      mode_reason: "Sending prospect details to Compliance and blocking terms until cleared is rule-driven; acting on an adverse result needs a person."
+      mode_reason: "Sending prospect details to Compliance and blocking signature and activation until cleared is rule-driven; acting on an adverse result needs a person."
     sources: ["pt:catalog/capability/customer-screening-referral", "pt:catalog/contract/customer-screening-referral"]
   - id: pt:capability/customer-dispute-referral
     type: Capability
@@ -697,15 +732,15 @@ nodes:
     sources: ["pt:catalog/capability/plan-and-subscription-design", "pt:catalog/contract/plan-and-subscription-design"]
   - id: pt:capability/billing-service-configuration
     type: Capability
-    label: "Billing service configuration"
-    description: "Keeps plans and prices correctly set up in the standard billing service embedded in the product."
+    label: "Agreed price and plan handover"
+    description: "Hands over the team's agreed and published prices and plans to Revenue collection & billing operations, which configures them in the billing service without re-checking the price."
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
       mode_secondary: [deterministic]
       provider: in-house
-      mode_reason: "AI can translate agreed plans and prices into billing setup; a role approves each change because errors misbill customers."
+      mode_reason: "AI assembles the agreed prices and plans into the handover; a role approves each handover because a wrong handover misbills customers, and the receiving side does not re-check the price."
     sources: ["pt:catalog/capability/billing-service-configuration", "pt:catalog/contract/billing-service-configuration"]
   - id: pt:capability/revenue-expectation-forecasting
     type: Capability
@@ -751,8 +786,9 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
+      mode_secondary: [ai-led-human-approved]
       provider: in-house
-      mode_reason: "AI can analyse usage data continuously and report insights; the team judges them when it uses them for the roadmap."
+      mode_reason: "AI can analyse usage data continuously and report insights; routine usage insights are reviewed afterwards, and insights that inform a decision are approved by the Business analyst before use."
     sources: ["pt:catalog/capability/usage-analysis", "pt:catalog/contract/usage-analysis"]
   - id: pt:capability/customer-analysis
     type: Capability
@@ -797,7 +833,7 @@ nodes:
       basis: proposal
       mode: ai-autonomous
       provider: in-house
-      mode_reason: "Channel measurement against agreed measures is recurring analysis; the team reviews the findings when it receives them."
+      mode_reason: "Channel measurement against baselines recorded as starting values is recurring analysis; the team reviews the findings when it receives them."
     sources: ["pt:catalog/capability/channel-performance-analysis", "pt:catalog/contract/channel-performance-analysis"]
   - id: pt:capability/analytics-data-preparation
     type: Capability
@@ -1118,7 +1154,7 @@ nodes:
   - id: pt:capability/scope-change-modeling
     type: Capability
     label: "Scope change modeling"
-    description: "Rework the model first when the roadmap changes scope or a new ontology is proposed."
+    description: "Reworking the product's domain model first, when the roadmap changes the scope of an existing product."
     props:
       status: candidate
       basis: proposal
@@ -1221,7 +1257,7 @@ nodes:
   - id: pt:capability/evidence-handoff
     type: Capability
     label: "Evidence handoff"
-    description: "Prepare gathered evidence, with its provenance, for the catalog to consider as approved knowledge."
+    description: "Prepare gathered evidence, with its provenance, and hand it over as evidence; it approves nothing."
     props:
       status: candidate
       basis: proposal
@@ -1453,7 +1489,7 @@ nodes:
   - id: pt:capability/facilitation-and-mediation-requests
     type: Capability
     label: "Facilitation, coaching and advice requests"
-    description: "Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or settle a disagreement on its own. The team and its members stay the ones who settle it."
+    description: "Asking Business Support for consensus facilitation, coaching or advice in a disagreement. Every request for help in a disagreement goes through this capability, which checks which steps remain; any member may ask alone, and the Consensus facilitator may also offer it after a failed facilitation. The team and its members stay the ones who settle it."
     props:
       status: candidate
       basis: map
@@ -1568,7 +1604,7 @@ nodes:
   - id: pt:capability/member-departure-handling
     type: Capability
     label: "Member departure handling"
-    description: "Receiving a member's resignation and passing it to Employment & separation, and handling the team's side of the departure."
+    description: "Handling the team's side of every member's departure, which the team learns of from Employment & separation."
     props:
       status: candidate
       basis: map
@@ -1652,7 +1688,7 @@ nodes:
   - id: pt:capability/work-planning
     type: Capability
     label: "Work planning"
-    description: "Turning roadmap items into planned work for the team."
+    description: "Turning roadmap items, and work that lands on the team from other journeys, into planned work for the team."
     props:
       status: candidate
       basis: map
@@ -1790,6 +1826,17 @@ nodes:
 
   # Capabilities of Profit participation allocation
     sources: ["pt:catalog/capability/financial-risk-reporting", "pt:catalog/contract/financial-risk-reporting"]
+  - id: pt:capability/team-risk-reporting
+    type: Capability
+    label: "Team risk reporting"
+    description: "Assembling the team's one risk report for each cycle ('no risk' when there is none), agreeing it by the team's consensus and sending it to the Management Team's Enterprise risk register."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can gather the team's financial, vendor and key-person risks and draft the report; the team agrees it by consensus before anything goes to Enterprise risk."
+    sources: ["pt:catalog/capability/team-risk-reporting", "pt:catalog/contract/team-risk-reporting"]
   - id: pt:capability/profit-share-allocation
     type: Capability
     label: "Profit share allocation"
@@ -2247,7 +2294,7 @@ nodes:
   - id: pt:role/team-governance-liaison
     type: Actor
     label: "Team governance liaison"
-    description: "Responsibility for acting as the team's agreed point of contact for requests and notices that cross into the Management Team's and Business Support's governance channels, carrying out what the team has decided."
+    description: "Responsibility for acting as the team's point of contact for requests and notices that cross into the Management Team's and Business Support's governance channels, carrying out what the team has decided; a member may ask for help in a disagreement alone."
     props:
       status: candidate
       basis: proposal
@@ -2376,12 +2423,10 @@ nodes:
           roles: ["pt:role/product-engineer", "pt:role/onboarding-specialist"]
         - name: "Customer acceptance of the setup"
           roles: ["pt:role/onboarding-specialist", "pt:role/account-executive"]
-          gap: "Acceptance criteria and what happens when a customer does not accept are not defined in the domain map."
         - name: "Initial training of the customer's users"
           roles: ["pt:role/education-content-author", "pt:role/onboarding-specialist"]
         - name: "Hand-over to customer success"
           roles: ["pt:role/onboarding-specialist", "pt:role/customer-success-partner"]
-          gap: "The point at which onboarding ends and the relationship passes to Customer success & accounts is not defined."
   - id: pt:journey/support-request-resolution
     type: Journey
     label: "Resolving a customer support request"
@@ -2420,7 +2465,6 @@ nodes:
       stages:
         - name: "Recognition and recording of the complaint"
           roles: ["pt:role/support-specialist"]
-          gap: "No capability distinguishes a complaint from an ordinary support request; whether complaints have their own handling is not decided."
         - name: "Investigation against the contract and the catalog"
           roles: ["pt:role/support-specialist", "pt:role/customer-success-partner"]
         - name: "Choice of remedy"
@@ -2549,10 +2593,12 @@ nodes:
           roles: ["pt:role/customer-success-partner", "pt:role/account-executive"]
         - name: "Agreement of expanded terms"
           roles: ["pt:role/account-executive"]
+        - name: "Additional setup"
+          roles: ["pt:role/onboarding-specialist"]
         - name: "Change of the subscription"
           roles: ["pt:role/pricing-steward", "pt:role/customer-success-partner"]
-        - name: "Additional setup and training"
-          roles: ["pt:role/onboarding-specialist", "pt:role/education-content-author"]
+        - name: "Additional training"
+          roles: ["pt:role/education-content-author", "pt:role/onboarding-specialist"]
   - id: pt:journey/customer-account-review
     type: Journey
     label: "Customer account review cycle"
@@ -2593,7 +2639,6 @@ nodes:
           roles: ["pt:role/customer-success-partner", "pt:role/support-specialist"]
         - name: "Recovery actions"
           roles: ["pt:role/customer-success-partner", "pt:role/education-content-author", "pt:role/support-specialist"]
-          gap: "No capability names a recovery plan for an at-risk account; the actions draw on training, support and the roadmap."
         - name: "Check of the result"
           roles: ["pt:role/customer-success-partner"]
         - name: "Passing of the cause as a customer signal"
@@ -2691,7 +2736,6 @@ nodes:
           roles: ["pt:role/education-content-author", "pt:role/catalog-steward"]
         - name: "Accessibility check of the content"
           roles: ["pt:role/education-content-author", "pt:role/product-designer"]
-          gap: "No capability covers the accessibility of help content and training; Accessibility design covers the product interface."
         - name: "Publication and notice to support"
           roles: ["pt:role/education-content-author", "pt:role/support-specialist"]
   - id: pt:journey/release-education-readiness
@@ -2820,15 +2864,14 @@ nodes:
         - name: "Collection of people, purchasing and Business Support usage costs"
           roles: ["pt:role/membership-coordinator", "pt:role/team-purchasing-coordinator", "bss:role/service-demand-analyst"]
           gap: "Whether Business Support services are charged to a team's budget, and on what basis, is not recorded in the domain maps."
-        - name: "Budget advice from Business Support"
-          roles: ["bss:role/pricing-and-budget-advisor", "pt:role/team-finance-steward"]
         - name: "Drafting of the operating budget"
           roles: ["pt:role/team-finance-steward", "pt:role/pricing-steward", "pt:role/membership-coordinator", "pt:role/team-purchasing-coordinator"]
+        - name: "Budget advice from Business Support"
+          roles: ["bss:role/pricing-and-budget-advisor", "pt:role/team-finance-steward"]
         - name: "Agreement of the budget by consensus"
           roles: ["pt:role/consensus-facilitator", "pt:role/team-finance-steward"]
         - name: "Registration of the agreed budget in the books"
           roles: ["mgmt:role/financial-controller"]
-          gap: "No agreed message carries the team's agreed budget to the Management Team's books; the context map only shows spend reported back against it."
   - id: pt:journey/new-product-initial-budget
     type: Journey
     label: "Funding and first budget for a newly authorized product"
@@ -2864,7 +2907,7 @@ nodes:
       stages:
         - name: "Collection of spend and revenue reports"
           roles: ["mgmt:role/payables-specialist", "bss:role/service-demand-analyst", "pt:role/business-analyst", "pt:role/team-finance-steward"]
-        - name: "Inclusion of service credit and refund costs"
+        - name: "Inclusion of issued credits and refunds as a cost from the books"
           roles: ["pt:role/customer-success-partner", "mgmt:role/billing-operations-specialist", "bss:role/service-credit-financial-advisor"]
         - name: "Comparison of actuals with budget"
           roles: ["pt:role/team-finance-steward", "pt:role/team-purchasing-coordinator", "pt:role/membership-coordinator"]
@@ -2891,9 +2934,6 @@ nodes:
           roles: ["bss:role/pricing-and-budget-advisor"]
         - name: "Decision on reprioritization within the budget"
           roles: ["pt:role/team-finance-steward", "pt:role/consensus-facilitator", "pt:role/work-coordinator"]
-        - name: "Request for additional funding from the Management Team"
-          roles: ["pt:role/roadmap-steward", "pt:role/team-finance-steward", "mgmt:role/portfolio-steward"]
-          gap: "How a team asks for funding beyond its budget, and which Management capability decides it, is not stated; the context map shows only 'funding' flowing into Product roadmap & improvement. Whether mgmt:capability/team-spending-decisions applies to Product Teams is unconfirmed."
         - name: "Recording of the revised budget"
           roles: ["pt:role/team-finance-steward"]
   - id: pt:journey/revenue-and-cost-forecast
@@ -2905,7 +2945,7 @@ nodes:
       basis: proposal
       kind: cycle
       trigger: "Budget planning begins, or prices, plans, usage or infrastructure costs change materially"
-      outcome: "An agreed forecast of revenue and costs is available to the team"
+      outcome: "An approved forecast of revenue and costs is available to the team"
       hands_from: ["Go-to-Market: revenue expectation forecasting", "Product Development: capacity and cost planning"]
       hands_to: ["pt-finance: operating-budget-setting", "Go-to-Market: price setting"]
       stages:
@@ -2943,13 +2983,13 @@ nodes:
   - id: pt:journey/financial-risk-reporting
     type: Journey
     label: "Identifying and reporting the product's financial risks"
-    description: "The team identifies financial risks in its budget, forecast and P&L, agrees a response and reports them to the Management Team's enterprise risk register."
+    description: "The team identifies financial risks in its budget, forecast and P&L, agrees a response and gives them as an input to the team's one risk report to Enterprise risk."
     props:
       status: candidate
       basis: proposal
       kind: cycle
       trigger: "A budget, forecast or P&L review reveals a financial risk, or a risk-reporting point comes round"
-      outcome: "The risk and the team's response are recorded in the enterprise risk register"
+      outcome: "The risk and the team's response are an input to the team's one risk report to Enterprise risk"
       hands_to: ["Management: enterprise risk assessment and treatment"]
       stages:
         - name: "Identification of financial risks"
@@ -2958,9 +2998,8 @@ nodes:
           roles: ["bss:role/pricing-and-budget-advisor"]
         - name: "Agreement of the response and of what to report"
           roles: ["pt:role/consensus-facilitator", "pt:role/team-finance-steward"]
-        - name: "Recording in the enterprise risk register"
-          roles: ["mgmt:role/enterprise-risk-officer"]
-          gap: "Financial risk reporting by the team is a proposal capability; no agreed link carries it in the Product Team context map yet."
+        - name: "Input to the team's risk report"
+          roles: ["pt:role/work-coordinator", "pt:role/team-finance-steward"]
   - id: pt:journey/profit-share-allocation
     type: Journey
     label: "Allocating the team's profit share"
@@ -3000,9 +3039,8 @@ nodes:
           roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/profit-participation-steward"]
         - name: "Design or update of the bonus structure"
           roles: ["pt:role/profit-participation-steward", "pt:role/membership-coordinator", "pt:role/tmlu-steward"]
-        - name: "Agreement of the structure and allocations by consensus"
+        - name: "Agreement of the standing bonus structure by consensus"
           roles: ["pt:role/consensus-facilitator", "pt:role/profit-participation-steward"]
-          gap: "How a member's own interest in a bonus allocation is handled is not stated beyond the conflict-of-interest rule."
         - name: "Submission of bonus allocations for payout"
           roles: ["pt:role/profit-participation-steward", "mgmt:role/payroll-and-benefits-administrator"]
   - id: pt:journey/profit-funded-marketing-and-r-d
@@ -3116,8 +3154,8 @@ nodes:
           roles: ["pt:role/team-purchasing-coordinator"]
         - name: "Return of data and closure of the contract"
           roles: ["bss:role/contract-counsel", "pt:role/delivery-engineer", "pt:role/team-purchasing-coordinator"]
-        - name: "Report of supplier risk"
-          roles: ["mgmt:role/corporate-buyer", "mgmt:role/enterprise-risk-officer"]
+        - name: "Input to the team's risk report"
+          roles: ["pt:role/team-purchasing-coordinator", "pt:role/work-coordinator"]
         - name: "Retention of vendor and purchase records"
           roles: ["bss:role/records-manager"]
   - id: pt:journey/team-vendor-dispute
@@ -3181,12 +3219,10 @@ nodes:
       stages:
         - name: "Commitment of the marketing fund"
           roles: ["pt:role/profit-participation-steward", "pt:role/product-marketer"]
-          gap: "How a campaign is funded when there is no profit share yet (the operating budget) is not set out; profit definitions and funding for products not yet profitable are an open question in the domain map."
         - name: "Campaign planning"
           roles: ["pt:role/product-marketer", "pt:role/business-analyst", "bss:role/marketing-methods-steward"]
         - name: "Production of materials"
           roles: ["pt:role/product-marketer"]
-          gap: "No Product Team capability checks campaign material against advertising and marketing-consent rules before release; Business Support builds the constraints into its templates, but the team's own check is not named."
         - name: "Engagement of outside agencies or channels"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/product-marketer"]
         - name: "Campaign delivery and capture of leads"
@@ -3210,6 +3246,8 @@ nodes:
           roles: ["pt:role/product-marketer", "pt:role/account-executive"]
         - name: "Trade screening of the prospect"
           roles: ["pt:role/account-executive", "mgmt:role/trade-compliance-officer", "bss:role/regulatory-advisor"]
+        - name: "First draft of the contract"
+          roles: ["bss:role/contract-counsel", "pt:role/account-executive"]
         - name: "Negotiation of terms on the team's plans and prices"
           roles: ["pt:role/account-executive", "pt:role/pricing-steward", "bss:role/contract-counsel"]
           gap: "Whether a negotiated discount or non-standard term counts against the team pricing limit is not defined; the limits' values are open."
@@ -3217,7 +3255,7 @@ nodes:
           roles: ["bss:role/contract-counsel", "pt:role/account-executive"]
         - name: "Signature under delegated or Management authority"
           roles: ["pt:role/account-executive", "bss:role/delegated-contract-signatory"]
-          gap: "Which role holds delegated signature authority inside a Product Team is not decided; the domain map says contracts within limits are signed 'under that authority' without naming the holder."
+          gap: "A contract within the limit is signed by a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; above the limit Governance signs or returns reasons. Not yet recorded: which Contract support role is on the list, and the values of the limits."
         - name: "Recording in the contract register, with promised service levels"
           roles: ["pt:role/account-executive", "pt:role/customer-success-partner"]
         - name: "Activation of the subscription"
@@ -3241,7 +3279,7 @@ nodes:
           gap: "How a customer's acceptance of standard terms online is captured and who approves the standard terms as a contract form is not set out."
         - name: "Trade screening of the sign-up"
           roles: ["mgmt:role/trade-compliance-officer", "pt:role/account-executive"]
-          gap: "Whether screening of self-service sign-ups is automated in the billing or sign-up flow is not decided."
+          gap: "A self-service sign-up waits for a clear screening result before it is billed (Go-to-Market 2), and the first fee may run with no person present (Go-to-Market 4). Not yet recorded: whether the screening runs inside the sign-up or the billing flow, and whether existing customers are screened again."
         - name: "Taking of the order and payment method"
           roles: ["pt:role/pricing-steward", "pt:role/delivery-engineer", "mgmt:role/billing-operations-specialist"]
         - name: "Recording of the customer and accepted terms"
@@ -3309,15 +3347,14 @@ nodes:
           roles: ["pt:role/pricing-steward", "bss:role/pricing-and-budget-advisor"]
         - name: "Check against the team pricing limit"
           roles: ["pt:role/pricing-steward", "bss:role/service-catalog-owner"]
-          gap: "The pricing limit's value and what happens when a proposed price falls outside it (a request route to Governance) are not defined."
+          gap: "The pricing limit's value is not defined."
         - name: "Team agreement of prices and plans"
           roles: ["pt:role/consensus-facilitator", "pt:role/pricing-steward"]
         - name: "Configuration in the billing service"
           roles: ["pt:role/pricing-steward", "pt:role/delivery-engineer", "mgmt:role/billing-operations-specialist"]
-          gap: "The split between the team's plan setup and the Management Team's configuration of the billing service is not drawn in either domain map."
         - name: "Notice and migration of existing subscribers"
           roles: ["pt:role/pricing-steward", "pt:role/customer-success-partner", "bss:role/contract-counsel"]
-          gap: "No capability covers telling existing customers about a price change and moving them between plans; notice obligations depend on each contract and on the customer's state or province (open)."
+          gap: "Notice obligations depend on each contract and on the customer's state or province (open)."
         - name: "Update of revenue expectations"
           roles: ["pt:role/pricing-steward", "pt:role/team-finance-steward"]
   - id: pt:journey/pricing-limit-change
@@ -3653,9 +3690,6 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator", "pt:role/membership-coordinator"]
         - name: "Introduction to the team, its product and its ways of working"
           roles: ["pt:role/membership-coordinator", "bss:role/people-practice-trainer", "tech:role/onboarding-guide"]
-        - name: "Matching with a mentor"
-          roles: ["tech:role/mentor", "pt:role/membership-coordinator"]
-          gap: "Whether Technical Team mentoring applies to members hired directly by a Product Team is not stated."
         - name: "Negotiation of first commitments"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
   - id: pt:journey/tmlu-agreement
@@ -3779,6 +3813,8 @@ nodes:
       outcome: "The person is no longer a member of the team, their responsibilities are reallocated, and any employment question sits with Employment & separation"
       hands_to: ["Termination decision and execution (Management Team, Employment & separation)"]
       stages:
+        - name: "Raising and recording of the removal"
+          roles: ["pt:role/membership-coordinator"]
         - name: "Attempt to resolve the concern, with coaching and advice where asked"
           roles: ["pt:role/tmlu-steward", "bss:role/self-management-coach", "bss:role/mediator"]
           gap: "Whether resolution must be attempted before a removal is not defined."
@@ -4110,6 +4146,8 @@ nodes:
           gap: "Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known"
         - name: "Joint post-incident review"
           roles: ["pt:role/incident-coordinator", "bss:role/security-incident-responder"]
+        - name: "Building of the review fixes"
+          roles: ["pt:role/product-engineer"]
   - id: pt:journey/customer-data-loss
     type: Journey
     label: "Handling customer data loss without a breach"
@@ -4400,6 +4438,8 @@ nodes:
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
         - name: "Update of the API documentation"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+        - name: "Documentation and permissions checks"
+          roles: []
         - name: "Deployment"
           roles: ["pt:role/delivery-engineer"]
   - id: pt:journey/billing-integration-change
@@ -4581,7 +4621,6 @@ nodes:
           roles: ["pt:role/delivery-engineer", "pt:role/product-engineer"]
         - name: "Readiness of on-call"
           roles: ["pt:role/site-reliability-engineer"]
-          gap: "No capability covers a go-live readiness check across these stages"
   - id: pt:journey/design-system-upkeep
     type: Journey
     label: "Keeping the product's design system and accessibility current"
@@ -4602,6 +4641,8 @@ nodes:
           gap: "Which accessibility requirements bind the product depends on its US customers (and Canadian provinces if it sells there); not decided"
         - name: "Alignment with the customer experience"
           roles: ["pt:role/customer-success-partner", "pt:role/product-designer"]
+        - name: "Planning of the change as work"
+          roles: ["pt:role/work-coordinator", "pt:role/product-designer"]
         - name: "Rollout in the product"
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
   - id: pt:journey/product-trade-classification
@@ -4677,7 +4718,6 @@ nodes:
       stages:
         - name: "Statement of the intended result"
           roles: ["pt:role/roadmap-steward"]
-          gap: "How intended results are expressed for a roadmap item is not decided."
         - name: "Release to customers"
           roles: ["pt:role/delivery-engineer", "pt:role/education-content-author"]
         - name: "Collection of usage, feedback and support signals"
@@ -4790,7 +4830,7 @@ nodes:
       basis: proposal
       kind: lifecycle
       trigger: "A member notices a new technique, tool or pattern while building or running the product"
-      outcome: "The innovation is recorded, tried and handed to the Technical Team, and the team learns whether it was generalized and adopted"
+      outcome: "The innovation is recorded, tried and handed to the Technical Team, which reports the outcome and the credit back through its own journey"
       hands_from: ["Product Development: building and running the product"]
       hands_to: ["Technical Team: generalization and dissemination of innovations", "Product Evolution: new product proposal, when the innovation points beyond the product"]
       stages:
@@ -4798,7 +4838,6 @@ nodes:
           roles: ["pt:role/innovation-liaison", "pt:role/product-engineer"]
         - name: "Funding of a trial"
           roles: ["pt:role/profit-participation-steward", "pt:role/innovation-liaison"]
-          gap: "Whether an innovation trial must be funded from the R&D share or the operating budget is not decided."
         - name: "Small-scale trial"
           roles: ["pt:role/innovation-liaison", "pt:role/product-engineer", "pt:role/delivery-engineer"]
         - name: "Recording of intellectual property"
@@ -4806,10 +4845,6 @@ nodes:
           gap: "When a local innovation needs to be recorded as Durion IP is not decided."
         - name: "Handoff to the Technical Team"
           roles: ["pt:role/innovation-liaison", "tech:role/innovation-generalizer"]
-        - name: "Generalization and packaging"
-          roles: ["tech:role/innovation-generalizer", "tech:role/innovation-disseminator"]
-        - name: "Report of adoption back to the originating team"
-          roles: ["tech:role/innovation-disseminator", "pt:role/innovation-liaison"]
   - id: pt:journey/new-product-proposal
     type: Journey
     label: "Proposing a new product or ontology"
@@ -4984,7 +5019,6 @@ nodes:
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/continuity-and-emergency-coordinator"]
         - name: "Handover to the cover"
           roles: ["pt:role/continuity-steward", "pt:role/site-reliability-engineer"]
-          gap: "The domain map does not say who in the team does the handover when most members have left."
         - name: "Running of the product under cover"
           roles: ["pt:role/site-reliability-engineer", "pt:role/product-engineer"]
           gap: "Roles held by cover from outside the team are not modelled."
@@ -5016,12 +5050,12 @@ nodes:
           roles: ["pt:role/customer-success-partner", "pt:role/delivery-engineer", "bss:role/data-steward"]
         - name: "Ending of vendor contracts"
           roles: ["pt:role/team-purchasing-coordinator", "bss:role/vendor-relationship-advisor"]
+        - name: "Harvest of reusable knowledge and innovations"
+          roles: ["pt:role/innovation-liaison", "tech:role/innovation-generalizer"]
         - name: "Keeping or disposal of records"
           roles: ["bss:role/records-manager", "pt:role/retirement-coordinator"]
         - name: "Switching off the product"
           roles: ["pt:role/retirement-coordinator", "pt:role/delivery-engineer"]
-        - name: "Harvest of reusable knowledge and innovations"
-          roles: ["pt:role/innovation-liaison", "tech:role/innovation-generalizer"]
         - name: "Report of completion to the Management Team"
           roles: ["pt:role/team-governance-liaison", "mgmt:role/portfolio-steward"]
           gap: "What happens to the team and its members after retirement is not decided."
@@ -5039,14 +5073,13 @@ nodes:
       stages:
         - name: "Framing of the research question"
           roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher"]
-        - name: "Choice of research method"
-          roles: ["pt:role/practitioner-researcher", "tech:role/practitioner-research-methodologist"]
         - name: "Application of privacy requirements"
           roles: ["pt:role/practitioner-researcher", "bss:role/privacy-officer"]
           gap: "How a practitioner's consent is obtained and recorded is not defined; the applicable US state privacy law depends on where practitioners are, which is open."
+        - name: "Choice of research method"
+          roles: ["pt:role/practitioner-researcher", "tech:role/practitioner-research-methodologist"]
         - name: "Recruitment of practitioners"
           roles: ["pt:role/practitioner-researcher", "pt:role/customer-success-partner"]
-          gap: "No capability covers finding and recruiting practitioners (customers' staff or others) to interview or observe, or any incentive to them."
         - name: "Interviews and observation"
           roles: ["pt:role/practitioner-researcher"]
         - name: "Preparation of evidence with provenance"
@@ -5099,7 +5132,6 @@ nodes:
           roles: ["pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
         - name: "Approval of meaning"
           roles: ["pt:role/catalog-steward", "pt:role/domain-modeler"]
-          gap: "Whether the catalog steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team."
         - name: "Recording of the version"
           roles: ["pt:role/catalog-steward"]
         - name: "Publication to support, marketing and education"
@@ -5172,11 +5204,11 @@ nodes:
       stages:
         - name: "Receipt of the request"
           roles: ["pt:role/contract-and-tool-curator"]
+        - name: "Definition of the tool's permissions"
+          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
         - name: "Check against the approved AI standards"
           roles: ["pt:role/contract-and-tool-curator", "mgmt:role/standards-steward"]
           gap: "Until AI agent standards are approved, there is nothing to check the exposure against."
-        - name: "Definition of the tool's permissions"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
         - name: "Decision on confirmation and halt controls"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/agent-tooling-engineer"]
           gap: "Which tool actions need human confirmation is not decided in the domain map."
@@ -5443,7 +5475,6 @@ nodes:
           roles: ["pt:role/practitioner-researcher", "pt:role/domain-modeler"]
         - name: "Team agreement of the model"
           roles: ["pt:role/consensus-facilitator", "pt:role/domain-modeler"]
-          gap: "The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it."
         - name: "Approval of first meaning"
           roles: ["pt:role/catalog-steward", "pt:role/domain-modeler"]
         - name: "Building of the knowledge graph"
@@ -5510,6 +5541,7 @@ nodes:
           gap: "The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it."
         - name: "Approval of first meaning"
           roles: ["pt:role/catalog-steward", "pt:role/practitioner-researcher"]
+          note: "The evidence handoff stays here, after the team's agreement of the model: it hands over evidence only and approves nothing (OUTCOME.md, conflict 19)."
         - name: "Building of the knowledge graph"
           roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
           gap: "The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema."
@@ -5551,7 +5583,6 @@ nodes:
           roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "pt:role/support-specialist"]
         - name: "Report of findings for the team's release decision"
           roles: ["pt:role/catalog-steward", "pt:role/delivery-engineer"]
-          gap: "How a failed ontology check bears on the team's release decision is not decided."
   - id: pt:policy/team-selects-its-own-members
     type: Rule
     label: "The team selects its own members"
@@ -5785,13 +5816,13 @@ nodes:
   - id: pt:capability/vacancy-definition
     type: Capability
     label: "Vacancy definition"
-    description: "Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    description: "Describing the role the team needs to fill; the role description is agreed inside the team's consensus to open the vacancy under the corporate hiring procedures."
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
+      mode_reason: "AI drafts the role description from the identified need; the team agrees it inside its consensus to open the vacancy, which it opens within the published hiring procedures. Mirrors Business Support's filler of the same slot (decision of 5 December 2026 that every team fills every slot); not yet reviewed by the team's domain agent."
     sources: ["pt:catalog/capability/vacancy-definition"]
   - id: pt:policy/bonus-structure-within-corporate-rules
     type: Rule
@@ -7350,6 +7381,13 @@ nodes:
       status: draft
       kind: specification
     sources: ["pt:catalog/specification/financial-risk-reporting"]
+  - id: pt:specification/team-risk-reporting
+    type: Document
+    label: "Team risk reporting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/team-risk-reporting"]
   - id: pt:specification/lead-generation
     type: Document
     label: "Lead generation (specification)"
@@ -7499,6 +7537,14 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/financial-risk-reporting"]
+  - id: pt:contract/team-risk-reporting
+    type: Document
+    label: "Team risk reporting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/team-risk-reporting"]
   - id: pt:contract/lead-generation
     type: Document
     label: "Lead generation: capability contract"
@@ -11828,6 +11874,168 @@ nodes:
       status: draft
       glossary: pt:catalog/glossary
     sources: ["pt:catalog/glossary"]
+  - id: pt:capability/customer-breach-notice-delivery
+    type: Capability
+    label: "Customer breach notice delivery"
+    description: "Delivering to the team's customers the breach notice that Privacy & data protection has approved, through the Customer success partner and Customer support, with no wording of its own."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI can prepare the delivery to each affected customer; a person approves that the approved notice goes out as approved, because a wrong or altered notice has legal and customer consequences."
+    sources: ["pt:catalog/capability/customer-breach-notice-delivery", "pt:catalog/contract/customer-breach-notice-delivery"]
+  - id: pt:specification/customer-breach-notice-delivery
+    type: Document
+    label: "Customer breach notice delivery (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/customer-breach-notice-delivery"]
+  - id: pt:contract/customer-breach-notice-delivery
+    type: Document
+    label: "Customer breach notice delivery: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/customer-breach-notice-delivery"]
+  - id: pt:capability/support-launch-readiness-confirmation
+    type: Capability
+    label: "Support launch readiness confirmation"
+    description: "Confirming explicitly, for a launch or major release, that support is ready: the support service design is agreed, help content is published and the limits for AI answering are set."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "The checks run from records; a person confirms readiness, because the launch depends on it."
+    sources: ["pt:catalog/capability/support-launch-readiness-confirmation", "pt:catalog/contract/support-launch-readiness-confirmation"]
+  - id: pt:specification/support-launch-readiness-confirmation
+    type: Document
+    label: "Support launch readiness confirmation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/support-launch-readiness-confirmation"]
+  - id: pt:contract/support-launch-readiness-confirmation
+    type: Document
+    label: "Support launch readiness confirmation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/support-launch-readiness-confirmation"]
+  - id: pt:capability/sales-readiness-confirmation
+    type: Capability
+    label: "Sales readiness confirmation"
+    description: "Confirms explicitly that sales is ready to sell a launch's release; for a launch that sells, not until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Sales readiness is a person's explicit confirmation that the team can sell the release; AI tracks the checklist of conditions and drafts nothing that stands as the confirmation."
+    sources: ["pt:catalog/capability/sales-readiness-confirmation", "pt:catalog/contract/sales-readiness-confirmation"]
+  - id: pt:specification/sales-readiness-confirmation
+    type: Document
+    label: "Sales readiness confirmation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/sales-readiness-confirmation"]
+  - id: pt:contract/sales-readiness-confirmation
+    type: Document
+    label: "Sales readiness confirmation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/sales-readiness-confirmation"]
+  - id: pt:capability/plan-service-level-confirmation
+    type: Capability
+    label: "Plan service level confirmation"
+    description: "Confirms, before the team agrees a plan, that the service levels the plan offers can be kept, on measured reliability or, where there are none, on the team's recorded targets."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "AI compares each service level a drafted plan offers with measured reliability and the team's recorded targets; a role confirms, because a plan that promises what cannot be kept breaks promises to customers."
+    sources: ["pt:catalog/capability/plan-service-level-confirmation", "pt:catalog/contract/plan-service-level-confirmation"]
+  - id: pt:specification/plan-service-level-confirmation
+    type: Document
+    label: "Plan service level confirmation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/plan-service-level-confirmation"]
+  - id: pt:contract/plan-service-level-confirmation
+    type: Document
+    label: "Plan service level confirmation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/plan-service-level-confirmation"]
+  - id: pt:capability/imposed-change-assessment
+    type: Capability
+    label: "Imposed change assessment"
+    description: "Assesses what an imposed change (a mandatory cross-team change, a retired standard, or an AI model changing or ending) does to the product, with any binding date, and reports it to Roadmap prioritization."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "AI helps read the imposed change against the product's code and dependencies; a person writes and records the assessment."
+    sources: ["pt:catalog/capability/imposed-change-assessment", "pt:catalog/contract/imposed-change-assessment"]
+  - id: pt:specification/imposed-change-assessment
+    type: Document
+    label: "Imposed change assessment (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/imposed-change-assessment"]
+  - id: pt:contract/imposed-change-assessment
+    type: Document
+    label: "Imposed change assessment: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/imposed-change-assessment"]
+  - id: pt:specification/go-live-readiness-check
+    type: Document
+    label: "Go-live readiness check (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/go-live-readiness-check"]
+  - id: pt:contract/go-live-readiness-check
+    type: Document
+    label: "Go-live readiness check: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/go-live-readiness-check"]
+  - id: pt:specification/vendor-data-recovery
+    type: Document
+    label: "Vendor data recovery (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["pt:catalog/specification/vendor-data-recovery"]
+  - id: pt:contract/vendor-data-recovery
+    type: Document
+    label: "Vendor data recovery: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/vendor-data-recovery"]
 
 edges:
   - from: pt:domain/product-development
@@ -12488,11 +12696,6 @@ edges:
     type: relates_to
     props:
       role: "source of scope changes"
-  - from: pt:capability/scope-change-modeling
-    to: pt:subdomain/new-product-ontology-proposals
-    type: relates_to
-    props:
-      role: "source of the proposed ontology"
   - from: pt:capability/rag-source-curation
     to: pt:subdomain/knowledge-acquisition-practitioner-research
     type: part_of
@@ -13723,7 +13926,7 @@ edges:
     to: mgmt:subdomain/employment-separation
     type: relates_to
     props:
-      role: "destination of the resignation from the team; handling of the employment side"
+      role: "source of the notice of every member's departure; handling of the employment side (steward survey, Management 15)"
   - from: pt:capability/member-departure-handling
     to: pt:subdomain/responsibilities-tmlus
     type: relates_to
@@ -13765,11 +13968,6 @@ edges:
   - from: pt:capability/financial-risk-reporting
     to: pt:subdomain/team-budget-pl
     type: part_of
-  - from: pt:capability/financial-risk-reporting
-    to: mgmt:subdomain/enterprise-risk
-    type: relates_to
-    props:
-      role: "destination of the team's financial risk, for the enterprise risk register"
   - from: pt:capability/financial-risk-reporting
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
@@ -15352,7 +15550,7 @@ edges:
     to: pt:capability/facilitation-and-mediation-requests
     type: relates_to
     props:
-      role: "Submission of the team's agreed request to Business Support"
+      role: "Submission of a request for help to Business Support; any member may also ask alone (steward survey, Management 11)"
   - from: pt:capability/deadlock-escalation
     to: pt:role/consensus-facilitator
     type: owned_by
@@ -16136,11 +16334,6 @@ edges:
   - from: pt:capability/scope-change-modeling
     to: pt:role/domain-modeler
     type: owned_by
-  - from: pt:role/venture-proposer
-    to: pt:capability/scope-change-modeling
-    type: relates_to
-    props:
-      role: "Proposed ontology of a new product as a starting model"
   - from: pt:role/catalog-steward
     to: pt:capability/scope-change-modeling
     type: relates_to
@@ -16726,17 +16919,17 @@ edges:
     to: pt:capability/subscription-order-handling
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: pt:journey/account-expansion
     to: pt:capability/customer-onboarding
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: pt:journey/account-expansion
     to: pt:capability/customer-training-delivery
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/account-expansion
     to: pt:domain/customer-experience
     type: relates_to
@@ -16798,7 +16991,7 @@ edges:
     props:
       stage: 3
   - from: pt:journey/at-risk-account-recovery
-    to: pt:capability/account-health-monitoring
+    to: pt:capability/customer-account-reviews
     type: uses
     props:
       stage: 4
@@ -17266,27 +17459,27 @@ edges:
     to: bss:capability/budget-planning-advice
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: bss:capability/expense-advice
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: bss:capability/funding-and-phasing-options
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: bss:capability/budget-and-limit-guidance
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/operating-budget-setting
     to: pt:capability/operating-budget-planning
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: pt:journey/operating-budget-setting
     to: pt:capability/consensus-decision-making
     type: uses
@@ -17363,7 +17556,7 @@ edges:
     props:
       home: true
   - from: pt:journey/budget-tracking-and-variance
-    to: mgmt:capability/budget-spend-tracking
+    to: mgmt:capability/team-spend-reporting
     type: uses
     props:
       stage: 1
@@ -17394,11 +17587,6 @@ edges:
       stage: 2
   - from: pt:journey/budget-tracking-and-variance
     to: mgmt:capability/refund-and-credit-issuance
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/budget-tracking-and-variance
-    to: bss:capability/credit-and-refund-advice
     type: uses
     props:
       stage: 2
@@ -17463,30 +17651,10 @@ edges:
     props:
       stage: 3
   - from: pt:journey/budget-revision
-    to: pt:capability/trade-off-reporting
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/budget-revision
-    to: pt:capability/product-results-reporting
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/budget-revision
-    to: mgmt:capability/capital-allocation
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/budget-revision
-    to: mgmt:capability/team-spending-decisions
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/budget-revision
     to: pt:capability/team-decision-record
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: pt:journey/budget-revision
     to: pt:domain/finance
     type: relates_to
@@ -17527,11 +17695,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: pt:journey/revenue-and-cost-forecast
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 5
   - from: pt:journey/revenue-and-cost-forecast
     to: pt:domain/finance
     type: relates_to
@@ -17607,16 +17770,6 @@ edges:
     type: uses
     props:
       stage: 3
-  - from: pt:journey/financial-risk-reporting
-    to: mgmt:capability/enterprise-risk-register
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/financial-risk-reporting
-    to: mgmt:capability/risk-assessment-and-treatment
-    type: uses
-    props:
-      stage: 4
   - from: pt:journey/financial-risk-reporting
     to: pt:domain/finance
     type: relates_to
@@ -17818,7 +17971,7 @@ edges:
     props:
       stage: 6
   - from: pt:journey/product-purchase-to-payment
-    to: mgmt:capability/budget-spend-tracking
+    to: mgmt:capability/team-spend-reporting
     type: uses
     props:
       stage: 7
@@ -17983,7 +18136,7 @@ edges:
     props:
       stage: 2
   - from: pt:journey/team-vendor-exit
-    to: bss:capability/vendor-dependency-advice
+    to: bss:capability/renewal-and-exit-advice
     type: uses
     props:
       stage: 2
@@ -18014,11 +18167,6 @@ edges:
       stage: 4
   - from: pt:journey/team-vendor-exit
     to: mgmt:capability/supplier-risk-and-exit-planning
-    type: uses
-    props:
-      stage: 5
-  - from: pt:journey/team-vendor-exit
-    to: mgmt:capability/enterprise-risk-register
     type: uses
     props:
       stage: 5
@@ -18246,62 +18394,62 @@ edges:
     to: pt:capability/customer-terms-negotiation
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/contract-negotiation-support
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/contract-drafting
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/contract-template-maintenance
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/contract-signature-routing
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/lead-to-signed-contract
     to: bss:capability/signature-routing
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/lead-to-signed-contract
     to: mgmt:capability/above-limit-contract-signature
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/customer-contract-register
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/subscription-order-handling
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/payment-terms-and-service-suspension
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/billing-integration-operation
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/lead-to-signed-contract
     to: pt:capability/new-account-handover
     type: uses
     props:
-      stage: 8
+      stage: 9
   - from: pt:journey/lead-to-signed-contract
     to: pt:domain/go-to-market
     type: relates_to
@@ -18769,11 +18917,6 @@ edges:
       stage: 4
   - from: pt:journey/product-launch
     to: pt:capability/release-planning-and-rollback
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/product-launch
-    to: pt:capability/user-guide-and-help-content-authoring
     type: uses
     props:
       stage: 4
@@ -19256,20 +19399,15 @@ edges:
     props:
       stage: 2
   - from: pt:journey/new-member-integration
-    to: tech:capability/mentor-matching
+    to: pt:capability/tmlu-negotiation
     type: uses
     props:
       stage: 3
   - from: pt:journey/new-member-integration
-    to: pt:capability/tmlu-negotiation
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/new-member-integration
     to: pt:capability/responsibility-allocation
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: pt:journey/new-member-integration
     to: pt:domain/management
     type: relates_to
@@ -20784,7 +20922,7 @@ edges:
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/contract-change-implementation
     to: pt:domain/product-development
     type: relates_to
@@ -20977,11 +21115,6 @@ edges:
       stage: 1
   - from: pt:journey/on-call-arrangement
     to: pt:capability/on-call-and-operating-procedures
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/on-call-arrangement
-    to: tech:capability/incident-practice-guidance
     type: uses
     props:
       stage: 2
@@ -21184,12 +21317,12 @@ edges:
     to: pt:capability/feature-implementation
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/design-system-upkeep
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/design-system-upkeep
     to: pt:domain/product-development
     type: relates_to
@@ -21461,11 +21594,6 @@ edges:
     props:
       stage: 1
   - from: pt:journey/external-change-into-roadmap
-    to: pt:capability/change-impact-tracing
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/external-change-into-roadmap
     to: pt:capability/production-ai-agent-oversight
     type: uses
     props:
@@ -21570,26 +21698,6 @@ edges:
     type: uses
     props:
       stage: 5
-  - from: pt:journey/local-innovation-sharing
-    to: tech:capability/innovation-generalization
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/local-innovation-sharing
-    to: tech:capability/reuse-readiness-assessment
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/local-innovation-sharing
-    to: tech:capability/innovation-packaging
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/local-innovation-sharing
-    to: tech:capability/innovation-adoption-register
-    type: uses
-    props:
-      stage: 7
   - from: pt:journey/local-innovation-sharing
     to: pt:domain/product-evolution
     type: relates_to
@@ -21881,11 +21989,6 @@ edges:
     props:
       home: true
   - from: pt:journey/product-transfer
-    to: pt:capability/product-handover
-    type: uses
-    props:
-      stage: 1
-  - from: pt:journey/product-transfer
     to: pt:capability/product-continuity-planning
     type: uses
     props:
@@ -22084,27 +22187,27 @@ edges:
     to: bss:capability/records-disposal
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: pt:journey/product-retirement
     to: pt:capability/product-retirement-execution
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/product-retirement
     to: pt:capability/production-infrastructure-operation
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: pt:journey/product-retirement
     to: pt:capability/innovation-sharing
     type: uses
     props:
-      stage: 8
+      stage: 6
   - from: pt:journey/product-retirement
     to: tech:capability/product-team-innovation-intake
     type: uses
     props:
-      stage: 8
+      stage: 6
   - from: pt:journey/product-retirement
     to: pt:capability/product-results-reporting
     type: uses
@@ -22124,27 +22227,27 @@ edges:
     to: tech:capability/practitioner-observation-method
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/practitioner-research-round
     to: tech:capability/agent-conducted-practitioner-interviews
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/practitioner-research-round
     to: pt:capability/research-privacy-safeguards
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/practitioner-research-round
     to: bss:capability/privacy-requirements-publication
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/practitioner-research-round
     to: tech:capability/practitioner-research-safeguards
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/practitioner-research-round
     to: pt:capability/practitioner-interviews-and-observation
     type: uses
@@ -22444,22 +22547,22 @@ edges:
     to: pt:capability/agent-tool-exposure
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/agent-tool-exposure-request
     to: mgmt:capability/ai-agent-standards-approval
     type: uses
     props:
-      stage: 2
+      stage: 3
   - from: pt:journey/agent-tool-exposure-request
     to: pt:capability/permissions-catalog-maintenance
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/agent-tool-exposure-request
     to: tech:capability/permissions-file-tooling
     type: uses
     props:
-      stage: 3
+      stage: 2
   - from: pt:journey/agent-tool-exposure-request
     to: tech:capability/agent-confirmation-and-halt-controls
     type: uses
@@ -22504,7 +22607,8 @@ edges:
     to: tech:capability/ontology-rule-correction-method
     type: uses
     props:
-      stage: 2
+      stage: 5
+      optional: true
   - from: pt:journey/catalog-error-correction
     to: pt:capability/catalog-version-history
     type: uses
@@ -23330,7 +23434,7 @@ edges:
     to: bss:capability/ip-recording
     type: uses
     props:
-      stage: 4
+      stage: 6
   - from: pt:journey/existing-product-ontology-build
     to: pt:capability/existing-knowledge-inventory
     type: uses
@@ -24076,11 +24180,6 @@ edges:
     props:
       stage: 2
   - from: pt:journey/tmlu-review
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/tmlu-review
     to: pt:capability/facilitation-and-mediation-requests
     type: uses
     props:
@@ -24109,62 +24208,62 @@ edges:
     to: pt:capability/tmlu-review
     type: uses
     props:
-      stage: 1
+      stage: 2
   - from: pt:journey/member-removal
     to: bss:capability/team-coaching
     type: uses
     props:
-      stage: 1
+      stage: 2
   - from: pt:journey/member-removal
     to: bss:capability/disagreement-mediation
     type: uses
     props:
-      stage: 1
+      stage: 2
   - from: pt:journey/member-removal
     to: pt:capability/member-removal-from-team
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/consensus-decision-making
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/conflict-of-interest-handling
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: mgmt:capability/conflict-of-interest-rule-setting
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/member-removal
-    to: pt:capability/team-decision-record
     type: uses
     props:
       stage: 3
   - from: pt:journey/member-removal
-    to: pt:capability/responsibility-allocation
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-removal
+    to: pt:capability/conflict-of-interest-handling
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-removal
+    to: mgmt:capability/conflict-of-interest-rule-setting
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/member-removal
+    to: pt:capability/team-decision-record
     type: uses
     props:
       stage: 4
+  - from: pt:journey/member-removal
+    to: pt:capability/responsibility-allocation
+    type: uses
+    props:
+      stage: 5
   - from: pt:journey/member-removal
     to: pt:capability/commitment-and-capacity-matching
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: pt:journey/member-removal
     to: pt:capability/member-removal-from-team
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/member-removal
     to: mgmt:capability/termination-decision
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/member-removal
     to: pt:domain/management
     type: relates_to
@@ -24543,10 +24642,10 @@ edges:
       note: "Stage 3 before stage 4; no source makes the record a precondition of the payout."
   - from: pt:capability/bonus-structure-design
     to: mgmt:capability/bonus-payout
-    type: precedes
+    type: triggers
     props:
-      basis: "pt:journey/bonus-structure-and-payout stages"
-      note: "Stage 2 before stage 4; the payout does not test the structure."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)"
+      note: "Profit participation allocation keeps the per-member allocations in its own record and sends them to Payroll & benefits."
   - from: pt:capability/bonus-structure-design
     to: pt:capability/consensus-decision-making
     type: requires
@@ -24801,10 +24900,10 @@ edges:
       note: "The first members who take the venture up are formed there (stage 5; graph edge 'formation of the first members who take it up'); precondition 3. Venture establishment is also used at stage 7, after the hand-over: if the Management agent reports the reverse edge, the pair would form a cycle and one must become 'precedes'."
   - from: pt:capability/authorized-venture-handover
     to: mgmt:capability/ip-ownership-and-assignment-approval
-    type: precedes
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4 of pt:journey/authorized-venture-handover; mere order. The Management journey places both in stage 6."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Strategy & Governance 13)"
+      note: "The hand-over waits for the executed assignment of IP from outside Durion."
   - from: pt:capability/proposed-ontology-drafting
     to: pt:capability/product-business-model-outline
     type: precedes
@@ -25003,18 +25102,18 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Stage 2 before stage 4; mere order."
-  - from: pt:capability/opportunity-assessment
-    to: pt:capability/new-product-idea-referral
-    type: requires
+  - from: pt:capability/new-product-idea-referral
+    to: pt:capability/opportunity-assessment
+    type: precedes
     props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/opportunity-assessment.md, precondition 1; contracts/new-product-idea-referral.md, guarantee 1"
-      note: "Opportunity assessment's precondition 1 (a new product idea has been referred) holds only because the referral was approved."
-  - from: pt:capability/proposed-ontology-drafting
-    to: pt:capability/new-product-idea-referral
-    type: requires
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)"
+      note: "Ideas from a local innovation come through the referral; ideas from a customer need or a scope review go straight to New product & ontology proposals."
+  - from: pt:capability/new-product-idea-referral
+    to: pt:capability/proposed-ontology-drafting
+    type: precedes
     props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/proposed-ontology-drafting.md, precondition 1"
-      note: "Proposed ontology drafting's precondition 1 names this capability as what makes it true."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)"
+      note: "Ideas from a local innovation come through the referral; ideas from a customer need or a scope review go straight to New product & ontology proposals."
   - from: pt:capability/new-product-idea-referral
     to: pt:capability/market-and-competitor-analysis
     type: precedes
@@ -25317,12 +25416,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md (Setting the team's operating budget, stage 1)"
       note: "Both in stage 1; no source shows either using the other's output."
-  - from: pt:capability/revenue-expectation-forecasting
-    to: pt:capability/operating-budget-planning
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/knowledge-catalog/contracts/operating-budget-planning.md"
-      note: "Stage 1 before stage 4; the expectations are handed to the budget (pt:journey/revenue-expectation stage 3). Not requires: the budget contract names no revenue expectations among its preconditions."
   - from: pt:capability/roadmap-prioritization
     to: pt:capability/commitment-and-capacity-matching
     type: precedes
@@ -25335,12 +25428,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Both are in stage 2; no source orders or relates them."
-  - from: pt:capability/commitment-and-capacity-matching
-    to: pt:capability/operating-budget-planning
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 2 before stage 4; no source shows the draft budget uses an output of the matching."
   - from: pt:capability/revenue-and-cost-forecasting
     to: pt:capability/capacity-and-cost-planning
     type: requires
@@ -25379,10 +25466,10 @@ edges:
       note: "Both in stage 1 of pt:journey/operating-budget-setting; no source shows either using the other's output."
   - from: pt:capability/roadmap-prioritization
     to: pt:capability/revenue-and-cost-forecasting
-    type: parallel_with
+    type: precedes
     props:
-      basis: "journey-map.md stage 1; pt:catalog/contract/revenue-and-cost-forecasting"
-      note: "Both in stage 1; the forecasting contract names no roadmap among its inputs."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)"
+      note: "The agreed roadmap goes to Revenue and cost forecasting."
   - from: pt:capability/roadmap-prioritization
     to: pt:capability/capacity-and-cost-planning
     type: parallel_with
@@ -25647,42 +25734,6 @@ edges:
     props:
       basis: "pt:catalog/contract/trade-off-reporting; ontologies/product-team/domain-models/context-map.md (progress & trade-offs)"
       note: "The approved report is put to the team, which then decides (contract guarantee 4). Not requires: the consensus contract has no precondition on a report."
-  - from: pt:capability/operating-budget-planning
-    to: pt:capability/product-results-reporting
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4 of pt:journey/budget-revision; mere order."
-  - from: pt:capability/consensus-decision-making
-    to: pt:capability/product-results-reporting
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4; mere order."
-  - from: pt:capability/trade-off-reporting
-    to: pt:capability/product-results-reporting
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4; mere order."
-  - from: pt:capability/product-results-reporting
-    to: mgmt:capability/capital-allocation
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both in stage 4; the stage's gap says which Management capability decides is not stated, so no source shows either using the other's output."
-  - from: pt:capability/product-results-reporting
-    to: mgmt:capability/team-spending-decisions
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both in stage 4; whether that capability applies to Product Teams is unconfirmed."
-  - from: pt:capability/product-results-reporting
-    to: pt:capability/team-decision-record
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 4 before stage 5; mere order."
   - from: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
     to: mgmt:term/product-results
     type: relates_to
@@ -25794,6 +25845,18 @@ edges:
       note: "The limit a contract is tested against is the published one."
   - from: pt:capability/contract-signature-routing
     to: bss:capability/signature-routing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)"
+      note: "The one delegated-limit check is in Signature routing; this capability calls it and has no check of its own."
+  - from: pt:capability/outside-service-contracting
+    to: bss:capability/signature-routing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)"
+      note: "The one delegated-limit check is in Signature routing; this capability has no check of its own."
+  - from: pt:capability/contract-signature-routing
+    to: bss:capability/signature-routing
     type: parallel_with
     props:
       basis: "bss:journey/contract-request-to-signature stage 6"
@@ -25837,12 +25900,12 @@ edges:
     props:
       basis: "pt:catalog/contract/conflict-of-interest-handling; pt:journey/consensus-decision stages 2 and 3; pt:journey/tmlu-agreement stage 3"
       note: "Declared stakes are known to the team before it decides (contract guarantee 1). Not requires: the consensus contract has no precondition on it and the rule's content is open."
-  - from: pt:capability/consensus-decision-making
-    to: pt:capability/tmlu-record-keeping
-    type: precedes
+  - from: pt:capability/tmlu-record-keeping
+    to: pt:capability/consensus-decision-making
+    type: requires
     props:
-      basis: "pt:catalog/contract/tmlu-record-keeping; ontologies/product-team/domain-models/journey-map.md (Agreeing a member's TMLU)"
-      note: "Stage 3 before stage 4 of pt:journey/tmlu-agreement. Mere order: whether the team's agreement is a condition of recording is open."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)"
+      note: "A TMLU is agreed by team consensus with the member as a decider, and recorded only after."
   - from: pt:capability/payment-terms-and-service-suspension
     to: pt:policy/subscription-fees-by-card-on-file-or-prepayment
     type: governed_by
@@ -26190,10 +26253,10 @@ edges:
       note: "Both in stage 3, Transfer of operation and access; no source shows either using the other's output."
   - from: pt:capability/product-handover
     to: pt:capability/on-call-and-operating-procedures
-    type: precedes
+    type: requires
     props:
-      basis: "journey map; pt:catalog/contract/on-call-and-operating-procedures precondition 3"
-      note: "Stages 1 and 2 before stage 3. The precondition is the Management Team's decision, which Product handover does not produce, so not requires."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)"
+      note: "Handover requires approved runbooks and receiving members on call."
   - from: pt:capability/product-handover
     to: pt:capability/production-infrastructure-operation
     type: precedes
@@ -26236,12 +26299,12 @@ edges:
     props:
       basis: "journey map"
       note: "Stage 3 before stage 4. Mere order."
-  - from: pt:capability/product-continuity-planning
-    to: pt:capability/product-handover
-    type: parallel_with
+  - from: pt:capability/product-handover
+    to: pt:capability/product-continuity-planning
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both at stage 1, Planning of the handover; no source shows either using the other's output there."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)"
+      note: "Handover requires an agreed transfer plan, which is part of Product continuity planning."
   - from: pt:capability/product-continuity-planning
     to: pt:capability/approved-knowledge-publishing
     type: precedes
@@ -26266,12 +26329,12 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Both at stage 2 of pt:journey/product-transfer; no source states an order or a dependency."
-  - from: pt:capability/catalog-version-history
-    to: pt:capability/product-handover
-    type: parallel_with
+  - from: pt:capability/product-handover
+    to: pt:capability/catalog-version-history
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/knowledge-graph/graph.yaml"
-      note: "Both at stage 2 of pt:journey/product-transfer; the Continuity steward contributes 'Completeness of the history for handover'. pt:journey/ontology-handover-readiness puts the history (stage 2) before the hand-over (stage 4), so the steward may prefer precedes."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)"
+      note: "Handover requires complete version history."
   - from: pt:contract/catalog-stewardship-change-control-to-customer-support-grounded-answers
     to: pt:term/approved-catalog
     type: relates_to
@@ -26302,12 +26365,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: pt:capability/financial-risk-reporting
-    to: mgmt:capability/enterprise-risk-register
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Reviewing the product portfolio, stages 1 and 2); gap in pt:journey/financial-risk-reporting stage 4"
-      note: "Stage 1 before stage 2. Not triggers: no agreed link carries a Product Team's financial risk report."
   - from: pt:capability/financial-risk-reporting
     to: pt:capability/product-results-reporting
     type: parallel_with
@@ -26375,12 +26432,6 @@ edges:
       basis: "pt:catalog/contract/price-setting precondition 1"
       note: "Prices are proposed for defined plans."
   - from: pt:capability/price-setting
-    to: bss:capability/delegated-limits-publication
-    type: requires
-    props:
-      basis: "pt:catalog/contract/price-setting precondition 2; pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit"
-      note: "A price can be found within the limit only when the limit is published."
-  - from: pt:capability/price-setting
     to: bss:capability/pricing-advice
     type: parallel_with
     props:
@@ -26422,23 +26473,11 @@ edges:
     props:
       basis: "pt:catalog/contract/billing-service-configuration precondition 1"
       note: "Only plans and prices the team has agreed are set up."
-  - from: pt:capability/billing-service-configuration
-    to: pt:capability/billing-integration-operation
-    type: requires
-    props:
-      basis: "graph edge to pt:subdomain/devops; contract precondition 2"
-      note: "The setup is made through the embedded billing integration."
-  - from: pt:capability/billing-service-configuration
-    to: mgmt:capability/billing-service-configuration
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6 gap)"
-      note: "Both are stage 6 and the split between them is not drawn."
   - from: pt:capability/subscription-order-handling
-    to: pt:capability/billing-service-configuration
+    to: mgmt:capability/billing-service-configuration
     type: requires
     props:
-      basis: "pt:catalog/contract/subscription-order-handling precondition 2"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5); pt:catalog/contract/subscription-order-handling precondition 2"
       note: "An order is activated only on a plan and price set up in the billing service."
   - from: pt:capability/billing-service-configuration
     to: pt:capability/revenue-expectation-forecasting
@@ -26590,12 +26629,12 @@ edges:
     props:
       basis: "graph edge to pt:subdomain/devops; contract precondition 3"
       note: "The terms are a setting in the billing service, reached through the embedded integration."
-  - from: pt:capability/customer-contract-register
-    to: pt:capability/subscription-order-handling
-    type: precedes
+  - from: pt:capability/subscription-order-handling
+    to: pt:capability/customer-contract-register
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (Winning a customer)"
-      note: "Stage 6 before stage 7; no rule makes a register entry a condition of activation."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)"
+      note: "An order is taken on a signed contract in the register."
   - from: pt:capability/subscription-order-handling
     to: pt:capability/billing-integration-operation
     type: requires
@@ -26656,12 +26695,12 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md, 'Facilitating a team's consensus decision'; bss:catalog/contract/consensus-facilitation"
       note: "The team's request starts the facilitation (journey trigger; bss consensus-facilitation contract precondition 1)."
-  - from: pt:capability/tmlu-review
-    to: pt:capability/member-removal-from-team
-    type: precedes
+  - from: pt:capability/member-removal-from-team
+    to: pt:capability/tmlu-review
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md, 'Removing a member from the team'; pt:catalog/contract/member-removal-from-team (input 'That resolution was attempted' is Open)"
-      note: "Stage 1 before stage 2 of pt:journey/member-removal; mere order, because whether resolution must be attempted before a removal is not defined."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)"
+      note: "A TMLU review or direct renegotiation is a condition before the team decides a member's removal."
   - from: pt:capability/tmlu-review
     to: bss:capability/team-coaching
     type: parallel_with
@@ -27046,17 +27085,11 @@ edges:
   - from: pt:capability/customer-environment-closure
     to: pt:contract/customer-environment-closure
     type: documented_by
-  - from: pt:capability/tmlu-review
-    to: bss:capability/tmlu-commitment-mediation
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md; context map section 1, 'unfulfilled commitments'"
-      note: "Stage 1 (direct discussion within the team) before stages 3 and 5. Mere order: no decision makes the earlier steps a condition."
   - from: pt:capability/tmlu-negotiation
-    to: bss:capability/tmlu-commitment-mediation
+    to: bss:capability/disagreement-mediation
     type: precedes
     props:
-      basis: "graph description of bss:capability/tmlu-commitment-mediation; context map section 1"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-085); graph description of bss:capability/disagreement-mediation; context map section 1"
       note: "Stage 2 (renegotiation) before stages 3 and 5; 'after direct discussion and renegotiation'. Mere order, same reason."
   - from: pt:capability/customer-off-boarding
     to: bss:capability/off-boarding-process-development
@@ -27064,18 +27097,6 @@ edges:
     props:
       basis: "pt:catalog/contract/customer-off-boarding precondition 2; context-map row 'The customer off-boarding process the team carries out'"
       note: "Its precondition 2 (the off-boarding process has been supplied to the team) holds only because the process was published; the context-map row carries it."
-  - from: pt:capability/commercial-results-reporting
-    to: bss:capability/credit-and-refund-advice
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
-      note: "Stage 1 before stage 2; order only"
-  - from: pt:capability/service-credit-and-refund-decisions
-    to: bss:capability/credit-and-refund-advice
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (stage 2); pt:catalog/contract/service-credit-and-refund-decisions guarantee 5"
-      note: "Both are stage 2 of the journey; the advice is not a condition of the decision, so no requires."
   - from: pt:capability/service-credit-and-refund-decisions
     to: pt:capability/budget-tracking-and-variance
     type: precedes
@@ -27138,10 +27159,10 @@ edges:
     props:
       role: "shared-meaning"
   - from: pt:capability/key-dependency-tracking
-    to: bss:capability/vendor-dependency-advice
+    to: bss:capability/renewal-and-exit-advice
     type: precedes
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15); ontologies/product-team/domain-models/journey-map.md (pt:journey/team-vendor-exit)"
       note: "Stage 1 before stage 2; the team states the dependency itself, no row carries it."
   - from: pt:capability/reliability-monitoring
     to: bss:capability/vendor-dependency-advice
@@ -27227,12 +27248,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/context-map.md and ontologies/technical/domain-models/context-map.md, row 'innovations discovered locally'; pt:catalog/contract/innovation-sharing (guarantee 1)"
       note: "The approved hand-over is what the Technical Team's intake receives."
-  - from: pt:capability/product-retirement-execution
-    to: pt:capability/innovation-sharing
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (Retiring a product)"
-      note: "Journey stage 7 before stage 8; mere order, and whether the order is right is open."
   - from: pt:capability/innovation-sharing
     to: pt:capability/product-results-reporting
     type: precedes
@@ -27928,24 +27943,6 @@ edges:
     props:
       basis: "ontologies/product-team/knowledge-catalog/contracts/trade-off-reporting.md (Inputs); ontologies/product-team/domain-models/context-map.md ('progress & trade-offs')"
       note: "Stage 4 before stage 5; Trade-off reporting takes the progress of the planned work when a trade-off touches work under way, so not requires."
-  - from: pt:capability/live-product-maintenance
-    to: bss:capability/retention-schedule-management
-    type: requires
-    props:
-      basis: "pt:catalog/contract/live-product-maintenance"
-      note: "A disposal of records the product holds rests on the published period (precondition 2)."
-  - from: pt:capability/live-product-maintenance
-    to: bss:capability/legal-hold-handling
-    type: requires
-    props:
-      basis: "pt:catalog/contract/live-product-maintenance; bss:catalog/contract/legal-hold-handling guarantee 5"
-      note: "That no hold covers the records comes from the check at stage 4 (precondition 3)."
-  - from: pt:capability/live-product-maintenance
-    to: pt:capability/production-ai-agent-oversight
-    type: parallel_with
-    props:
-      basis: "bss:journey/retention-and-disposal-cycle stage 5"
-      note: "Both dispose of records the product holds at stage 5; no source orders them."
   - from: pt:capability/production-ai-agent-oversight
     to: bss:capability/retention-schedule-management
     type: requires
@@ -28359,12 +28356,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Both used at stage 2 with no order given."
-  - from: pt:capability/change-impact-tracing
-    to: pt:capability/roadmap-prioritization
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/change-impact-tracing"
-      note: "Order only: stage 2 before stage 3; the report is an input but no source makes it a condition of re-prioritization."
   - from: pt:capability/feature-implementation
     to: pt:capability/mandatory-change-planning
     type: requires
@@ -28682,12 +28673,12 @@ edges:
     props:
       basis: "pt:catalog/contract/accessibility-design; graph contributing role"
       note: "Stage 3 before stage 5; the Product engineer implements accessibly."
-  - from: pt:capability/usability-testing
-    to: pt:capability/feature-implementation
-    type: precedes
+  - from: pt:capability/feature-implementation
+    to: pt:capability/usability-testing
+    type: requires
     props:
-      basis: "pt:catalog/contract/usability-testing; journey map"
-      note: "Stage 4 before stage 5. Mere order: testing before build is undecided."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)"
+      note: "Usability testing is required for any change to a user workflow; otherwise at the team's choice."
   - from: pt:capability/sandbox-environment-provisioning
     to: pt:capability/feature-implementation
     type: precedes
@@ -28872,10 +28863,10 @@ edges:
       note: "Precondition 2: the product brand stands only on the team's consensus."
   - from: pt:capability/product-brand-management
     to: pt:capability/team-decision-record
-    type: precedes
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 4 before stage 5, where the team's agreement is recorded."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)"
+      note: "A product brand stands as the team's once its consensus is recorded in the Team decision record."
   - from: pt:capability/research-privacy-safeguards
     to: bss:capability/privacy-requirements-publication
     type: requires
@@ -29332,12 +29323,12 @@ edges:
     props:
       basis: "pt:catalog/contract/knowledge-graph-authoring precondition 2; graph relation 'Source of graph validation and consistency checks'"
       note: "A graph change is merged only after it is checked with the tooling that capability provides."
-  - from: pt:capability/meaning-approval
-    to: pt:capability/knowledge-graph-authoring
-    type: precedes
+  - from: pt:capability/knowledge-graph-authoring
+    to: pt:capability/meaning-approval
+    type: requires
     props:
-      basis: "pt:catalog/contract/knowledge-graph-authoring (Related capabilities, open question 2)"
-      note: "Stage 16 before stage 17; not requires, since whether the graph holds only approved entries is open."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)"
+      note: "Graph concept nodes wait for approved meaning."
   - from: pt:capability/knowledge-graph-authoring
     to: pt:capability/contract-definition
     type: precedes
@@ -29362,12 +29353,12 @@ edges:
     props:
       basis: "pt:catalog/contract/mcp-catalog-generation precondition 3; context-map row 'MCP generators'"
       note: "The generators come from the Technical Team's MCP tool catalog generation."
-  - from: pt:capability/consensus-decision-making
-    to: pt:capability/meaning-approval
-    type: precedes
+  - from: pt:capability/meaning-approval
+    to: pt:capability/consensus-decision-making
+    type: requires
     props:
-      basis: "pt:catalog/contract/meaning-approval (Related capabilities, open question 2)"
-      note: "Stage 15 before stage 16; not requires, since whether the team's agreement is a condition of approval is open."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)"
+      note: "The first model needs team consensus; ordinary entries are approved under the decision rights the team agreed by consensus."
   - from: pt:capability/catalog-version-history
     to: pt:capability/meaning-approval
     type: requires
@@ -29386,12 +29377,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/model-decision-record"
       note: "Both at stage 8 with no order given"
-  - from: pt:capability/model-decision-record
-    to: pt:capability/rule-classification-and-state-modeling
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/model-decision-record"
-      note: "Both at stage 13 with no order given; whether business-rule decisions are recorded here is open"
   - from: pt:capability/ontology-bundle-setup
     to: pt:capability/consensus-decision-making
     type: requires
@@ -29404,12 +29389,6 @@ edges:
     props:
       basis: "graph relation pt:capability/ontology-bundle-setup to pt:subdomain/responsibilities-tmlus; pt:catalog/contract/ontology-bundle-setup"
       note: "Precondition 2: the bundle records the stewardship allocated there"
-  - from: pt:capability/ontology-bundle-setup
-    to: bss:capability/ip-recording
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/ontology-bundle-setup"
-      note: "Both at stage 4 with no order given; no context-map row links them"
   - from: pt:capability/permissions-catalog-maintenance
     to: pt:capability/contract-definition
     type: requires
@@ -29452,12 +29431,6 @@ edges:
     props:
       basis: "ontologies/product-team/knowledge-catalog/contracts/rule-classification-and-state-modeling.md; pt:catalog/contract/rag-source-curation"
       note: "An external constraint or invariant with no held source is listed as needing evidence; stage 14 gathers evidence for unsupported rules, and RAG source curation takes 'Where evidence is short' from the Domain modeler."
-  - from: pt:capability/rule-classification-and-state-modeling
-    to: pt:capability/model-decision-record
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (pt:journey/existing-product-ontology-build stage 13)"
-      note: "Both at stage 13; whether rule decisions go to Model decision record is the stage's gap."
   - from: pt:capability/rule-classification-and-state-modeling
     to: tech:capability/rule-proposal-for-stewards
     type: parallel_with
@@ -29747,12 +29720,6 @@ edges:
       basis: "ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/rule-correctness-review"
       note: "Stage 1 before stage 2; order only"
   - from: pt:capability/rule-correctness-review
-    to: tech:capability/ontology-rule-correction-method
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both at stage 2, 'Confirmation against evidence'; which method applies is open"
-  - from: pt:capability/rule-correctness-review
     to: pt:capability/catalog-version-history
     type: precedes
     props:
@@ -29883,10 +29850,10 @@ edges:
       note: "The team offers to show only process changes it agreed in Team process improvement (precondition 1)."
   - from: pt:capability/cross-team-improvement-sharing
     to: bss:capability/kaizen-and-gemba-walk-organization
-    type: requires
+    type: triggers
     props:
-      basis: "Product Team domain map, Decisions from review ('Who organizes the kaizen and gemba walks'); graph description"
-      note: "The team takes part only in a walk organized in Team & individual coaching (precondition 2)."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10)"
+      note: "Sharing an improvement can start a kaizen or gemba walk."
   - from: pt:capability/cross-team-improvement-sharing
     to: pt:capability/consensus-decision-making
     type: precedes
@@ -30137,14 +30104,14 @@ edges:
     to: pt:capability/customer-training-delivery
     type: precedes
     props:
-      basis: "pt:catalog/contract/customer-account-reviews, Related capabilities"
-      note: "Stage 2 before stage 3; no recovery plan capability is named, so no precondition rests on the diagnosed cause"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 3); pt:catalog/contract/customer-account-reviews, Related capabilities"
+      note: "Recovery actions are agreed in customer account reviews as review follow-ups and may call for training. Not requires: training also starts from other journeys."
   - from: pt:capability/customer-account-reviews
     to: pt:capability/support-request-handling
-    type: precedes
+    type: triggers
     props:
-      basis: "pt:catalog/contract/customer-account-reviews, Related capabilities"
-      note: "Stage 2 before stage 3; same reason"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4); pt:catalog/contract/customer-account-reviews, Related capabilities"
+      note: "Customer success & accounts may open a support case for the customer, with its agreement, marked as raised by it."
   - from: pt:capability/customer-account-reviews
     to: pt:capability/feedback-collection-and-consolidation
     type: precedes
@@ -30206,12 +30173,6 @@ edges:
       basis: "graph journey bss:journey/data-quality-issue stage 1; pt:catalog/contract/analytics-data-preparation input 'A data quality problem found'"
       note: "A problem found while preparing data starts the journey at stage 1; no context-map row carries it yet."
   - from: pt:capability/subscription-order-handling
-    to: pt:capability/customer-onboarding
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/customer-onboarding.md"
-      note: "Stage 4 before stage 5 of pt:journey/account-expansion. Not requires: onboarding's precondition 1 also holds for a new account, and how the changed subscription reaches Customer onboarding & education is open."
-  - from: pt:capability/subscription-order-handling
     to: pt:capability/customer-training-delivery
     type: precedes
     props:
@@ -30219,10 +30180,10 @@ edges:
       note: "Stage 4 before stage 5. Mere order."
   - from: pt:capability/customer-onboarding
     to: pt:capability/customer-training-delivery
-    type: parallel_with
+    type: precedes
     props:
-      basis: "ontologies/product-team/knowledge-catalog/contracts/customer-onboarding.md"
-      note: "Both at stage 5 of pt:journey/account-expansion with no order stated. In pt:journey/customer-onboarding training (stage 7) follows acceptance (stage 6): see for_steward."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2); pt:catalog/contract/customer-onboarding"
+      note: "Training follows acceptance in an expansion as for a new customer. Not requires: training also starts from other journeys."
   - from: pt:contract/customer-onboarding-education-to-devops-data-migration-and-environment
     to: pt:term/setup-request
     type: relates_to
@@ -30295,3 +30256,946 @@ edges:
     props:
       basis: "ontologies/product-team/knowledge-catalog/contracts/support-service-design.md; journey map"
       note: "Stage 3 before stage 5; the proposal is what the team agrees; not requires because no row carries it."
+  # Steward survey decisions of 7 December 2026 (survey knock-on, pass 2)
+  - from: pt:capability/account-expansion
+    to: pt:capability/customer-onboarding
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)"
+      note: "An expansion that needs new configuration, migration or integration is asked for setup by Customer success & accounts."
+  - from: pt:journey/at-risk-account-recovery
+    to: pt:capability/customer-account-reviews
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/feedback-loop-closure
+    to: pt:capability/feedback-collection-and-consolidation
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7); pt:catalog/contract/feedback-loop-closure, Related capabilities"
+      note: "Feedback not yet in the body of feedback is added before the team replies to the customer."
+  - from: pt:capability/customer-off-boarding
+    to: bss:policy/privacy-requirements-published-once-for-every-team
+    type: governed_by
+  - from: pt:capability/product-retirement-execution
+    to: pt:capability/customer-off-boarding
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)"
+      note: "A product retirement opens one off-boarding case per customer in Customer success & accounts."
+  - from: pt:journey/bonus-structure-and-payout
+    to: pt:capability/bonus-structure-design
+    type: uses
+    props:
+      stage: 4
+  - from: pt:capability/operating-budget-planning
+    to: pt:capability/revenue-and-cost-forecasting
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)"
+      note: "Cost, roadmap and people inputs reach the draft budget through Revenue and cost forecasting; Operating budget planning requires only the forecast."
+  - from: pt:capability/commitment-and-capacity-matching
+    to: pt:capability/revenue-and-cost-forecasting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)"
+      note: "People inputs reach the draft budget through the forecast."
+  - from: pt:capability/operating-budget-planning
+    to: bss:capability/budget-and-limit-guidance
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)"
+      note: "The budget is drafted first; Business Support advises and gives limit guidance on the draft before the team's consensus."
+  - from: pt:capability/operating-budget-planning
+    to: bss:capability/budget-planning-advice
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 5)"
+      note: "The budget is drafted first; Business Support advises and gives limit guidance on the draft before the team's consensus."
+  - from: pt:journey/operating-budget-setting
+    to: pt:capability/revenue-and-cost-forecasting
+    type: uses
+    props:
+      stage: 2
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)"
+      note: "Team budget & P&L sends the agreed budget to Accounting & financial reporting as an agreed message."
+  - from: pt:capability/budget-tracking-and-variance
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)"
+      note: "Revenue and cost actuals come back from the books; remaining budget is worked out from the latest actuals."
+  - from: pt:capability/operating-budget-planning
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "Receives the team's agreed budget as an agreed message (steward survey, Finance 8)"
+  - from: pt:capability/budget-tracking-and-variance
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "Returns revenue and cost actuals from the books (steward survey, Finance 8)"
+  - from: pt:journey/budget-revision
+    to: pt:capability/budget-tracking-and-variance
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/outside-service-contracting
+    to: pt:capability/outside-service-contracting
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:capability/above-limit-contract-signature
+    to: pt:capability/outside-service-contracting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)"
+      note: "The signature result (signed, or returned with reasons) goes to Outside service contracting."
+  - from: pt:capability/outside-service-contracting
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)"
+      note: "A provider becomes a team vendor in Purchasing & outside services only once the contract is signed."
+  - from: pt:capability/contract-signature-routing
+    to: pt:capability/customer-screening-referral
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)"
+      note: "A trade-screening result is a condition of signing and of activation; negotiation may continue while a match is pending."
+  - from: pt:capability/subscription-order-handling
+    to: pt:capability/customer-screening-referral
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)"
+      note: "A trade-screening result is a condition of signing and of activation; negotiation may continue while a match is pending."
+  - from: pt:journey/price-and-plan-change
+    to: pt:capability/price-setting
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/product-launch
+    to: pt:capability/product-launch-coordination
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/team-decision-record
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)"
+      note: "The team decides go or no-go on a launch by consensus."
+  - from: pt:capability/opportunity-management
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)"
+      note: "Only for an account expansion that commits capacity: pursuing it needs the team's consensus."
+  - from: pt:capability/incident-response
+    to: bss:capability/security-incident-response
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)"
+      note: "Incident response in SRE carries a confirmed report into triage and triggers Security incident response."
+  - from: pt:capability/secure-coding
+    to: bss:capability/security-incident-response
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)"
+      note: "Only while a security incident is open: Security operations confirms that a hardening closes the cause before release."
+  - from: pt:journey/security-incident-product-side
+    to: pt:capability/secure-coding
+    type: uses
+    props:
+      stage: 8
+  - from: pt:capability/post-incident-review
+    to: pt:capability/secure-coding
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)"
+      note: "Review fixes are built in a new stage, after the joint review, through Secure coding."
+  - from: pt:role/incident-coordinator
+    to: pt:capability/release-planning-and-rollback
+    type: relates_to
+    props:
+      role: "Decides a roll-back during a product incident; the Delivery engineer carries it out (steward survey, Product Development 1)"
+  - from: pt:capability/emergency-referral-and-response
+    to: pt:capability/incident-response
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1)"
+      note: "A declared emergency's binding decisions reach the Incident coordinator through Consensus decisions & escalation and prevail."
+  - from: pt:capability/production-ai-agent-oversight
+    to: bss:capability/security-monitoring
+    type: relates_to
+    props:
+      role: "Agent activity feeds Security monitoring (steward survey, Product Development other 18)"
+  - from: pt:capability/feature-implementation
+    to: pt:capability/automated-testing
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)"
+      note: "A change passes to DevOps only after its automated tests pass; a failing change is never released."
+  - from: pt:capability/customer-integration-building
+    to: pt:capability/release-deployment
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)"
+      note: "Every change bound for production, customer integrations included, is deployed through Release deployment before hand-back."
+  - from: pt:capability/go-live-readiness-check
+    to: pt:subdomain/sre
+    type: part_of
+  - from: pt:capability/go-live-readiness-check
+    to: pt:capability/recovery-exercising
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)"
+      note: "Before first customers, the check requires a passed recovery rehearsal and working monitoring."
+  - from: pt:capability/go-live-readiness-check
+    to: pt:capability/reliability-monitoring
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)"
+      note: "Before first customers, the check requires a passed recovery rehearsal and working monitoring."
+  - from: pt:journey/production-environment-establishment
+    to: pt:capability/go-live-readiness-check
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/vendor-data-recovery
+    to: pt:subdomain/devops
+    type: part_of
+  - from: pt:capability/reliability-monitoring
+    to: pt:capability/team-vendor-exit-planning
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)"
+      note: "Reliability monitoring sends failure notice of a vendor service the product depends on to Purchasing & outside services."
+  - from: pt:capability/production-infrastructure-operation
+    to: pt:capability/customer-environment-closure
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)"
+      note: "A product's switch-off requires every customer environment closure confirmed or recorded as an exception."
+  - from: pt:capability/production-infrastructure-operation
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)"
+      note: "Data under legal hold is preserved before a product's switch-off."
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/accessibility-design
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change reaches engineering after accessibility review, usability testing and alignment."
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/usability-testing
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change reaches engineering after accessibility review, usability testing and alignment."
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/customer-experience-design
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change reaches engineering after accessibility review, usability testing and alignment."
+  - from: pt:journey/design-system-upkeep
+    to: pt:capability/work-planning
+    type: uses
+    props:
+      stage: 5
+  - from: pt:capability/product-design-system-upkeep
+    to: pt:capability/work-planning
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)"
+      note: "A design-system change becomes planned work through Work planning in Project management."
+  - from: pt:capability/feature-implementation
+    to: pt:capability/accessibility-design
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)"
+      note: "A known accessibility barrier holds the design."
+  - from: pt:capability/usability-testing
+    to: pt:capability/research-privacy-safeguards
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)"
+      note: "Usability session material may sit in the research repository with restricted access and its own retention."
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:capability/product-purchasing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)"
+      note: "Hosting and providers are an architecture choice, then bought through Purchasing & outside services."
+  - from: pt:capability/architecture-and-framework-selection
+    to: pt:capability/outside-service-contracting
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)"
+      note: "Hosting and providers are an architecture choice, then bought through Purchasing & outside services."
+  - from: pt:capability/delivery-pipeline-operation
+    to: pt:capability/catalog-change-control
+    type: relates_to
+    props:
+      role: "Catalog stewardship & change control reads the ontology results of the pipeline's checks (steward survey, Product Development 8)"
+  - from: pt:capability/marketing-material-compliance-check
+    to: pt:subdomain/marketing
+    type: part_of
+  - from: pt:capability/marketing-material-compliance-check
+    to: bss:capability/marketing-compliance-guidance
+    type: requires
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)"
+      note: "Checking the team's own marketing material uses Business Support's guidance."
+  - from: pt:journey/marketing-campaign
+    to: pt:capability/marketing-material-compliance-check
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/lead-to-signed-contract
+    to: bss:capability/contract-drafting
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/team-process-improvement
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "A process change binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/profit-share-allocation
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "The period's profit-share split binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/sales-channel-selection
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "A sales channel choice binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/new-venture-proposal
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)"
+      note: "A product proposal binds the team, so the team's consensus is a precondition."
+  - from: pt:capability/member-selection-and-hiring
+    to: bss:capability/applicant-record-keeping
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)"
+      note: "The team's hand-over triggers a direct transfer of the selected person's applicant record from Candidate screening support to Human Resources."
+  - from: pt:capability/tmlu-record-keeping
+    to: bss:capability/tmlu-commitment-negotiation-support
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9)"
+      note: "A fact-only event that a facilitated first TMLU was recorded, never its content."
+  - from: pt:capability/member-removal-from-team
+    to: pt:capability/tmlu-review
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)"
+      note: "A removal is raised and recorded first, then reviewed; a member with no TMLU skips the review with a recorded reason."
+  - from: pt:capability/facilitation-and-mediation-requests
+    to: bss:capability/escalation-readiness-guidance
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)"
+      note: "Every request for help in a disagreement goes through Facilitation and mediation requests, which gains a check of remaining steps."
+  - from: pt:capability/cross-team-improvement-sharing
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: pt:capability/team-process-improvement
+    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
+    type: governed_by
+  - from: pt:journey/member-removal
+    to: pt:capability/member-removal-from-team
+    type: uses
+    props:
+      stage: 1
+  - from: pt:journey/support-service-review
+    to: pt:capability/work-planning
+    type: uses
+    props:
+      stage: 4
+  - from: pt:capability/consensus-decision-making
+    to: pt:capability/long-absence-cover
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)"
+      note: "On non-return the cover stands until the team reallocates by consensus."
+  - from: pt:journey/product-retirement
+    to: pt:capability/innovation-capture
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/innovation-sharing
+    to: pt:capability/production-infrastructure-operation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)"
+      note: "At retirement the harvest comes before records are disposed of and the product is switched off."
+  - from: pt:capability/innovation-sharing
+    to: bss:capability/records-disposal
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)"
+      note: "At retirement the harvest comes before records are disposed of and the product is switched off."
+  - from: pt:capability/product-retirement-execution
+    to: pt:capability/production-infrastructure-operation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)"
+      note: "Product retirement execution orders the switch-off; Production infrastructure operation in DevOps carries it out."
+  - from: pt:capability/proposed-ontology-drafting
+    to: pt:capability/strategic-domain-modeling
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)"
+      note: "Strategic domain modeling drafts a new product idea's ontology outline."
+  - from: pt:capability/improvement-outcome-review
+    to: pt:capability/roadmap-item-handoff
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)"
+      note: "Every roadmap item states a measurable intended result when handed on; the review compares against it."
+  - from: pt:capability/product-handover
+    to: bss:capability/access-provisioning
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)"
+      note: "Handover requires receiving members with production access, granted by Identity & access management under Business Support's policy."
+  - from: pt:capability/product-handover
+    to: bss:capability/access-revocation
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)"
+      note: "Both teams hold on-call and access for an overlap during a transfer."
+  - from: pt:journey/product-transfer
+    to: bss:capability/access-provisioning
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/product-transfer
+    to: bss:capability/access-revocation
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/meaning-approval
+    to: pt:capability/ontology-bundle-setup
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)"
+      note: "The team agrees its decision rights once by consensus in Ontology bundle setup; approval uses those rights."
+  - from: pt:capability/agent-tool-exposure
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)"
+      note: "Agent tool exposures need team consensus."
+  - from: pt:capability/agent-tool-exposure
+    to: pt:capability/permissions-catalog-maintenance
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)"
+      note: "Permissions come first; exposure selects a subset for the product's agent."
+  - from: pt:capability/existing-knowledge-inventory
+    to: pt:capability/research-privacy-safeguards
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)"
+      note: "The inventory lists personal-data material by kind and passes it to Research privacy safeguards."
+  - from: pt:capability/existing-knowledge-inventory
+    to: bss:capability/ip-recording
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)"
+      note: "A product's ontology bundle is recorded as Durion IP by notice after the inventory."
+  - from: pt:journey/practitioner-research-round
+    to: pt:capability/practitioner-interviews-and-observation
+    type: uses
+    props:
+      stage: 4
+  - from: pt:capability/rule-classification-and-state-modeling
+    to: pt:capability/model-decision-record
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)"
+      note: "Each business rule's decision is held in Model decision record as a Domain Decision Record."
+  - from: pt:capability/mcp-catalog-generation
+    to: pt:capability/feature-implementation
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)"
+      note: "The MCP tool catalog is generated in the pipeline after implementation."
+  - from: pt:capability/support-issue-pattern-capture
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)"
+      note: "A recurring unanswered support question is a gap in the pre-release report."
+  - from: pt:capability/catalog-change-control
+    to: pt:capability/release-planning-and-rollback
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)"
+      note: "Catalog stewardship & change control gathers all findings into one pre-release report for Release planning."
+  - from: pt:capability/bundle-indexing-and-competency-testing
+    to: pt:capability/catalog-change-control
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)"
+      note: "Check and competency-test findings go into the one pre-release report."
+  - from: pt:capability/rule-correctness-review
+    to: tech:capability/rule-correctness-review-method
+    type: relates_to
+    props:
+      role: "The method that governs a rule review (steward survey, Product Ontology 12)"
+  - from: pt:journey/catalog-error-correction
+    to: tech:capability/rule-correctness-review-method
+    type: uses
+    props:
+      stage: 2
+  - from: pt:capability/catalog-error-correction
+    to: pt:capability/support-request-handling
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)"
+      note: "Support request handling tells affected customers."
+  - from: pt:capability/change-impact-tracing
+    to: pt:capability/help-content-currency
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)"
+      note: "Help content currency finds affected content when the catalog changes ahead of behaviour."
+  - from: pt:capability/shared-model-registration
+    to: pt:capability/shared-asset-dependency-tracking
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)"
+      note: "Recording the dependency is order only."
+  - from: pt:capability/innovation-capture
+    to: pt:capability/innovation-sharing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)"
+      note: "Capturing the innovation comes before it is shared; the harvest in a retirement follows the same order."
+  - from: pt:capability/product-retirement-execution
+    to: mgmt:capability/company-card-administration
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
+      note: "Vendors are ended in the retirement first; then the cards that pay them are dealt with in Company card administration."
+  - from: pt:capability/catalog-error-correction
+    to: pt:capability/scope-change-initiation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)"
+      note: "A rule found to need remodeling is taken in as a candidate scope change."
+  - from: pt:capability/rule-correctness-review
+    to: pt:capability/scope-change-initiation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)"
+      note: "A rule found to need remodeling is taken in as a candidate scope change."
+  - from: pt:journey/tmlu-review
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/tmlu-review
+    to: bss:capability/disagreement-mediation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Coaching & Advice 8)"
+      note: "Review before mediation; the earlier edge to the folded capability is moved here."
+  - from: pt:capability/outside-service-contracting
+    to: mgmt:capability/sanctions-and-export-screening
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Risk & Compliance 12)"
+      note: "Screening at selection, on request."
+  - from: pt:journey/backup-and-recovery-assurance
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/feature-delivery
+    to: tech:capability/accessibility-practice-guidance
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/shipped-component-inventory
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Architecture & Standards 9)"
+      note: "The inventory of shipped components comes before the register."
+  - from: pt:journey/on-call-arrangement
+    to: tech:capability/reliability-practice-guidance
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/production-environment-establishment
+    to: tech:capability/backup-and-recovery-practice
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/production-environment-establishment
+    to: tech:capability/incident-practice-guidance
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/post-incident-review
+    to: tech:capability/incident-practice-guidance
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)"
+      note: "A post-incident review passes its findings to incident practice guidance."
+  - from: pt:journey/contract-change-implementation
+    to: tech:capability/documentation-and-permissions-checks
+    type: uses
+    props:
+      stage: 5
+  - from: pt:capability/api-documentation
+    to: tech:capability/documentation-and-permissions-checks
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)"
+      note: "Stage 4 before stage 5."
+  - from: tech:capability/documentation-and-permissions-checks
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)"
+      note: "Stage 5 before stage 6."
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: uses
+    props:
+      stage: 8
+  - from: pt:capability/bounded-context-mapping
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)"
+      note: "The method and the capability run together."
+  - from: pt:capability/marketing-material-compliance-check
+    to: bss:policy/marketing-and-analytics-methods-and-training-only
+    type: governed_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/project-management
+    type: part_of
+  - from: pt:capability/team-risk-reporting
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "destination of the team's one risk report per cycle"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "source of the team's financial risks"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/purchasing-outside-services
+    type: relates_to
+    props:
+      role: "source of the team's own vendor risk result"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/product-succession-continuity
+    type: relates_to
+    props:
+      role: "source of the residual key-person dependency and continuity input"
+  - from: pt:capability/team-risk-reporting
+    to: pt:subdomain/consensus-decisions-escalation
+    type: relates_to
+    props:
+      role: "the team's agreement on the report"
+  - from: pt:capability/team-risk-reporting
+    to: pt:role/work-coordinator
+    type: owned_by
+  - from: pt:role/team-finance-steward
+    to: pt:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "The team's financial risks"
+  - from: pt:role/team-purchasing-coordinator
+    to: pt:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "The team's own vendor risk result"
+  - from: pt:role/consensus-facilitator
+    to: pt:capability/team-risk-reporting
+    type: relates_to
+    props:
+      role: "The team's agreement on the report"
+  - from: pt:capability/team-risk-reporting
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:policy/team-manages-its-own-key-person-dependency
+    type: governed_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:specification/team-risk-reporting
+    type: documented_by
+  - from: pt:capability/team-risk-reporting
+    to: pt:contract/team-risk-reporting
+    type: documented_by
+  - from: pt:capability/team-risk-reporting
+    to: mgmt:capability/enterprise-risk-register
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "Stage 1 before stage 2 of mgmt:journey/enterprise-risk-reporting-cycle. Not triggers or requires: the register draws risk from every domain and team."
+  - from: pt:capability/team-risk-reporting
+    to: pt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting precondition 3"
+  - from: pt:capability/financial-risk-reporting
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "An input to the team's risk report."
+  - from: pt:capability/team-vendor-management
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "An input to the team's risk report."
+  - from: pt:capability/team-vendor-exit-planning
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "pt:catalog/contract/team-risk-reporting; leftovers L3"
+      note: "An input to the team's risk report."
+  - from: pt:capability/customer-breach-notice-delivery
+    to: pt:subdomain/customer-success-accounts
+    type: part_of
+  - from: pt:capability/customer-breach-notice-delivery
+    to: pt:role/customer-success-partner
+    type: owned_by
+  - from: pt:role/support-specialist
+    to: pt:capability/customer-breach-notice-delivery
+    type: relates_to
+    props:
+      role: "Delivers through Customer support and handles customers' replies"
+  - from: pt:capability/customer-breach-notice-delivery
+    to: pt:capability/support-request-handling
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)"
+      note: "Customers' replies to the notice."
+  - from: pt:capability/customer-breach-notice-delivery
+    to: pt:specification/customer-breach-notice-delivery
+    type: documented_by
+  - from: pt:capability/customer-breach-notice-delivery
+    to: pt:contract/customer-breach-notice-delivery
+    type: documented_by
+  - from: pt:capability/support-launch-readiness-confirmation
+    to: pt:subdomain/customer-support
+    type: part_of
+  - from: pt:capability/support-launch-readiness-confirmation
+    to: pt:role/support-specialist
+    type: owned_by
+  - from: pt:capability/support-launch-readiness-confirmation
+    to: pt:specification/support-launch-readiness-confirmation
+    type: documented_by
+  - from: pt:capability/support-launch-readiness-confirmation
+    to: pt:contract/support-launch-readiness-confirmation
+    type: documented_by
+  - from: pt:journey/release-education-readiness
+    to: pt:capability/support-launch-readiness-confirmation
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/sales-readiness-confirmation
+    to: pt:subdomain/sales-customer-contracts
+    type: part_of
+  - from: pt:capability/sales-readiness-confirmation
+    to: pt:role/account-executive
+    type: owned_by
+  - from: pt:capability/product-launch-coordination
+    to: pt:capability/sales-readiness-confirmation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)"
+      note: "Launch readiness needs sales readiness confirmed explicitly."
+  - from: pt:capability/sales-readiness-confirmation
+    to: pt:capability/billing-service-configuration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)"
+      note: "For a launch that sells, the hand-over of the agreed prices and plans is accepted before sales readiness is confirmed."
+  - from: pt:capability/sales-readiness-confirmation
+    to: mgmt:capability/billing-service-configuration
+    type: relates_to
+    props:
+      role: "acceptance of the hand-over of agreed prices and plans"
+  - from: pt:capability/sales-readiness-confirmation
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/sales-readiness-confirmation
+    to: pt:specification/sales-readiness-confirmation
+    type: documented_by
+  - from: pt:capability/sales-readiness-confirmation
+    to: pt:contract/sales-readiness-confirmation
+    type: documented_by
+  - from: pt:journey/product-launch
+    to: pt:capability/sales-readiness-confirmation
+    type: uses
+    props:
+      stage: 4
+  - from: pt:capability/plan-service-level-confirmation
+    to: pt:subdomain/sre
+    type: part_of
+  - from: pt:capability/plan-service-level-confirmation
+    to: pt:role/site-reliability-engineer
+    type: owned_by
+  - from: pt:capability/plan-and-subscription-design
+    to: pt:capability/plan-service-level-confirmation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052)"
+      note: "A plan is the product's only once SRE has confirmed its service levels."
+  - from: pt:capability/plan-service-level-confirmation
+    to: pt:specification/plan-service-level-confirmation
+    type: documented_by
+  - from: pt:capability/plan-service-level-confirmation
+    to: pt:contract/plan-service-level-confirmation
+    type: documented_by
+  - from: pt:capability/imposed-change-assessment
+    to: pt:subdomain/product-engineering
+    type: part_of
+  - from: pt:capability/imposed-change-assessment
+    to: pt:capability/change-impact-tracing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)"
+  - from: pt:capability/imposed-change-assessment
+    to: pt:role/product-engineer
+    type: owned_by
+  - from: pt:capability/imposed-change-assessment
+    to: pt:capability/roadmap-prioritization
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)"
+      note: "Stage 2 before stage 3 of pt:journey/external-change-into-roadmap; order only."
+  - from: pt:capability/imposed-change-assessment
+    to: pt:specification/imposed-change-assessment
+    type: documented_by
+  - from: pt:capability/imposed-change-assessment
+    to: pt:contract/imposed-change-assessment
+    type: documented_by
+  - from: pt:journey/external-change-into-roadmap
+    to: pt:capability/imposed-change-assessment
+    type: uses
+    props:
+      stage: 2
+  - from: pt:capability/go-live-readiness-check
+    to: pt:specification/go-live-readiness-check
+    type: documented_by
+  - from: pt:capability/go-live-readiness-check
+    to: pt:contract/go-live-readiness-check
+    type: documented_by
+  - from: pt:capability/vendor-data-recovery
+    to: pt:specification/vendor-data-recovery
+    type: documented_by
+  - from: pt:capability/vendor-data-recovery
+    to: pt:contract/vendor-data-recovery
+    type: documented_by
+  - from: pt:capability/key-dependency-tracking
+    to: pt:capability/team-risk-reporting
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)"
+      note: "An input to the team's risk report."
+  - from: pt:capability/tmlu-review
+    to: pt:capability/deadlock-escalation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-073)"
+      note: "For an unfulfilled commitment only; not requires."
+  - from: pt:capability/product-purchasing
+    to: tech:capability/recommendation-and-adoption-register
+    type: relates_to
+    props:
+      role: "records a team's own purchase of a recommended component as an adoption"
+  - from: pt:capability/catalog-version-history
+    to: pt:capability/approved-knowledge-publishing
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-077)"
+      note: "The version is recorded at approval, before publishing; in force from release (stage 2 of pt:journey/product-transfer)."
+  - from: pt:capability/innovation-sharing
+    to: tech:capability/semantic-model-registration
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-076)"
+      note: "An offer, not an obligation: the harvested ontology goes to registration by offer, at the harvest stage of pt:journey/product-retirement."
+  - from: pt:capability/local-innovation-trials
+    to: pt:subdomain/profit-participation-allocation
+    type: relates_to
+    props:
+      role: "source of trial funding: the R&D share committed to a trial once a profit share exists"
+  - from: pt:capability/local-innovation-trials
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "source of trial funding: the operating budget committed to a trial until a profit share exists"
+  - from: pt:capability/customer-onboarding
+    to: pt:capability/subscription-order-handling
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-079)"
+      note: "Stage 4 before stage 5 of pt:journey/account-expansion: setup is agreed before the subscription changes. Order only, not requires."
+  - from: pt:capability/backup-and-restore-operation
+    to: bss:capability/retention-schedule-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)"
+      note: "A disposal of product records held in production, backups included, rests on the published retention period."
+  - from: pt:capability/backup-and-restore-operation
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)"
+      note: "Disposal follows a fresh check for legal holds."
+  - from: pt:journey/financial-risk-reporting
+    to: pt:capability/team-risk-reporting
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/team-vendor-exit
+    to: pt:capability/team-risk-reporting
+    type: uses
+    props:
+      stage: 5
+  - from: pt:journey/bonus-structure-and-payout
+    to: mgmt:capability/corporate-bonus-rule-setting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:capability/corporate-bonus-rule-setting
+    to: pt:capability/bonus-structure-design
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050)"
+      note: "Order only, not requires: the rules' content is not recorded."
+  - from: pt:capability/post-incident-review
+    to: tech:capability/release-and-roll-back-practice
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-075)"
+      note: "A lesson from a release or roll-back incident, the same route as Delivery Practices & Tooling 3; arrives on the DevOps row pipeline tooling, CI checks."

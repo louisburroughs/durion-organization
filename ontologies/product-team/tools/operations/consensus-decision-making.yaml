@@ -84,7 +84,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 3: whether a member with a personal stake, or a candidate for membership, takes part is not recorded. Open question 4: whether opening a vacancy or the selection may be delegated to one member. Open question 7: no error code is defined for a decision on opening a vacancy asked for before the result of the budget check is known."
+    open_note: "Contract open question 3: whether a candidate for membership takes part, and whether the member whose own matter it is counts as having a personal stake, are not recorded (a member with a personal stake stands aside: steward survey, Management other 18). Open question 4: whether opening a vacancy or the selection may be delegated to one member. Open question 7: no error code is defined for a decision on opening a vacancy asked for before the result of the budget check is known."
 
   - id: "pt:operation/consensus-decision-making/record-consensus-outcome"
     purpose: "Record how a matter ended: the team reached consensus on it, or it stays undecided."
@@ -122,7 +122,7 @@ operations:
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "pt.declined.consensus-not-reached"
       - "pt.declined.vote-or-tie-breaker"

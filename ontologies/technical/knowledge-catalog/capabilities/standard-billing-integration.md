@@ -16,6 +16,9 @@ sources:
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - tech:catalog/contract/shared-vendor-selection
   - pt:catalog/contract/billing-integration-operation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 ---
 
 # Standard billing integration
@@ -52,7 +55,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Ends when
 
-A change to the integration has been approved by the Component maintainer and a release containing it is available to every Product Team for embedding; or the change has been declined and no release contains it. Embedding and running the release in a product is the Product Team's work.
+A change to the integration has been approved by the Component maintainer and a release containing it, made through Component maintenance and release, is available to every Product Team for embedding; or the change has been declined and no release contains it. Embedding and running the release in a product is the Product Team's work.
 
 ## Exceptions
 
@@ -62,6 +65,7 @@ Settled by a recorded decision or a catalog rule:
 - **One integration, to the one standard billing service.** No integration to a second billing service is provided for one product (same policy, point 1).
 - **A release changes no product by itself.** A product changes only when its team embeds the release, on its own accountable role's approval (`pt:catalog/contract/billing-integration-operation`, guarantee 4).
 - **A drafted change is not a release.** Each change is approved by a role (graph mode reason; candidate).
+- **Released through Component maintenance and release, with one approval.** The integration is built here and released through [Component maintenance and release](component-maintenance-and-release.md); the Component maintainer approves it once, not once here and again at release (steward survey, Architecture & Standards 10). Each released version is entered in the [one register](recommendation-and-adoption-register.md), marked "required by policy" (Architecture & Standards 9 and 10). The one approval is the release approval in Component maintenance and release; this capability builds and changes the integration and has no approval of its own (tech-048, 9 December 2026).
 
 Not settled; each is an open question:
 
@@ -98,9 +102,10 @@ None is held here. The integration is a component; the Technical Team runs it no
 
 1. **What is checked before a change is approved.** Conformance to the billing requirements, to Business Support's security and privacy policies and to approved standards, and testing in a sandbox, are not recorded as conditions of approval.
 2. **Uptake of a release.** Whether a Product Team must take a new release, by when, and how teams are told. A change every team must make by a fixed date is tracked by the Management Team (Technical domain map, Decisions from review); whether a billing release is ever such a change is not recorded. The Product Team's contract asks the mirror question: "Which changes need the role's approval, in particular a new release of the standard billing integration taken in unchanged".
-3. **Before the contract is signed.** The journey orders contract ownership (stage 5) before operational set-up (stage 6); whether the integration may be drafted or tested against the provider's service before the contract is signed is not recorded.
+3. **Before the contract is signed.** The journey orders contract ownership (stage 5) before operational set-up (stage 6); whether the integration may be drafted or tested against the provider's service before the contract is signed is not recorded. For a replacement provider it was decided that the new contract is signed before any product switches over, and the old one ends only when every product has switched or has an agreed fallback (steward survey, Architecture & Standards 15); that gates the switch-over in each product, not work on the integration.
 4. **Billing and payment data.** Which facts the integration handles, whether any is held in the product, and which security and privacy policy applies. No source is in the RAG; the Product Team's contract records the same gap.
 5. **Links the graph has and the context maps do not:** Reusable frameworks & components to Revenue collection & billing operations. The context-map row to Product Teams ends in Product engineering; the Product Team's capability that runs the integration sits in DevOps.
 6. **A faulty release.** Component advisory and withdrawal (same subdomain, no entry yet) warns adopting teams and corrects or withdraws a component; how it applies to the billing integration, which every product embeds, is not written.
 7. **Configuration.** "Billing service configuration exists in both Management and Product Team graphs; the split is not stated" (gap, `tech:journey/billing-service-sourcing-and-integration`, stage 6). What of the configuration the integration fixes for every product is not recorded.
 8. **Role question, parked:** who holds the Component maintainer role is a role question for the Management domain map's open questions.
+9. **Where the one approval is given.** Decided (steward survey, Architecture & Standards 10; tech-048, 9 December 2026): the integration is released through Component maintenance and release with one approval, and it is the release approval there. This capability's approve operation is removed. Whether the publish operation here is folded into the release operation there is for the tool design (see the Technical tool design's note).

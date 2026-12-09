@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
 ---
 
 # Legal hold requests: capability contract
@@ -58,6 +59,8 @@ Promises Records management & retention, and the matters the Legal domain advise
 5. No record is preserved, kept or disposed of here; whether and what is placed is decided in Records management & retention and disposal is suspended by whoever holds the records ("A legal hold request preserves nothing itself"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 6. A request to lift is made only once the matter has ended; the hold stays in place until the Records manager approves the release ("The Legal domain asks for its hold to be lifted when the matter ends"; `bss:catalog/contract/legal-hold-handling`, guarantee 6).
 7. Each request and request to lift, with the view and the approval behind it, can be read afterwards (Outputs; *Proposed* shape, no scenario covers it).
+8. The Legal domain asks to lift only the holds it placed; only the requester that placed a hold may ask for its lifting (Data Management & Security 13; scenario "The Legal domain asks to lift only the holds it placed").
+9. An urgent request may go before the third-party expert service's view, with the Legal hold requester's approval, and is confirmed or corrected once the view is given (Data Management & Security 13; scenario "An urgent hold is requested before the outside service's view and confirmed after"). Precondition 2 does not apply to an urgent request.
 
 ## Error behaviour
 
@@ -65,14 +68,14 @@ Promises Records management & retention, and the matters the Legal domain advise
 | --- | --- | --- | --- |
 | No matter has been stated | `bss.not-ready.hold-matter-not-stated` | Nothing is put to the outside service and no request is drafted | States the matter, then asks again |
 | A request is to be drafted and the outside service has not returned its view | `bss.not-ready.hold-scope-advice-not-returned` | No request is drafted on an assumed scope (guarantee 2) | Waits for the service |
-| The outside service cannot deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No request is made on the service's account | Waits; whether a request may be made without its view is open (open question 5) |
+| The outside service cannot deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No request is made on the service's account | Waits; or, where the hold is urgent, makes the request without the view and has it confirmed after (guarantee 9) |
 | A request or a request to lift is to go without a person holding the Legal hold requester role approving it | `bss.not-permitted.hold-request-without-requester-approval` | Nothing reaches Records management & retention (guarantee 1) | Puts it before the Legal hold requester |
 | The Legal hold requester does not approve the drafted request or request to lift | `bss.declined.hold-request-not-approved` | Nothing is sent; a hold already in place stays as it is | Revises the draft with the outside service, or drops it |
 | The Legal domain is asked to request a hold for Disputes & claims, Compliance or Tax & statutory filings | `bss.declined.hold-requested-directly-by-its-own-requester` | No request is made on their behalf (guarantee 4) | Disputes & claims and Compliance request directly; Tax & statutory filings through Compliance |
 | This capability is asked to preserve, keep or dispose of records itself | `bss.declined.hold-carried-out-by-record-holder` | Nothing is preserved or disposed of here (guarantee 5) | Requests a hold; the holder carries it out |
 | Lifting is to be asked for and the matter has not ended | `bss.not-ready.hold-matter-not-ended` | No request to lift is made; the hold stays in place (guarantee 6) | Asks again when the matter ends |
 | Lifting is asked for a hold that is not recorded | `bss.not-found.no-legal-hold-recorded` | Nothing is changed | Checks which hold is meant |
-| Lifting is to be asked for a hold Disputes & claims or Compliance requested | `bss.undecided.lifting-hold-placed-by-another-requester` | No request to lift is made | Stops and raises the open question (open question 2) |
+| Lifting is to be asked for a hold Disputes & claims or Compliance requested | `bss.not-permitted.lifting-hold-placed-by-another-requester` (replaces `bss.undecided.lifting-hold-placed-by-another-requester`) | No request to lift is made (guarantee 8) | Leaves the lifting to the requester that placed the hold |
 | A request is to name what it covers and what a request must contain is not recorded | `bss.undecided.legal-hold-request-content` | The request names the matter and the scope the service gave; nothing more is assumed | Stops and raises the open question where more is needed (open question 1) |
 | Where records are held must be learned from the data catalog or inventory | `bss.undecided.hold-scoping-inventory-handover` | No holder is assumed | Stops and raises the open question (open question 3) |
 | The matter identifies a person and something about it is to go to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing identifying a person goes to the service | Stops and raises the open question (open question 4) |
@@ -105,9 +108,9 @@ Not reported: `Legal hold handling requires Legal hold requests`, because a hold
 ## Open questions
 
 1. What a request must contain, and what it may record about a person (entry, open question 1). Needs a privacy requirement from Privacy & data protection.
-2. Whether the Legal domain may ask to lift a hold another requester placed, and whether only a hold's requester may (entry, open question 2).
+2. *Closed by Data Management & Security 13:* only the requester that placed a hold may ask to lift it (guarantee 8).
 3. How the requester learns where records are held: no context-map row carries the data catalog or inventory to Regulatory & compliance advisory (entry, open question 3).
 4. What may go to the outside service when a matter identifies a person, and whether it stays protected from disclosure (entry, open question 4; no source in the RAG).
-5. What happens when the outside service cannot deliver (entry, open question 5).
+5. *Partly closed by Data Management & Security 13:* an urgent hold may go without the service's view and be confirmed after (guarantee 9). What counts as urgent, and what follows a non-urgent hold the service cannot deliver a view on, stay open.
 6. Whether anything comes back to the Legal domain once a hold is placed, widened or lifted (entry, open question 7).
 7. What the law requires to be preserved, in the US (federal and the states involved) and in Canada: no source in the RAG (entry, open question 10).

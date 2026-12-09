@@ -15,6 +15,15 @@ sources:
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
   - bss:catalog/contract/contract-obligation-advice
   - pt:catalog/contract/team-vendor-management
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-086)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-091)
 ---
 
 # Renewal and exit advice
@@ -60,6 +69,11 @@ Settled by a recorded source:
 - **The team has not said which vendor relationship is up for decision or what brings it up.** Nothing is prepared; the team states both and asks again.
 - **The team decides otherwise than the advice suggests.** The decision is the team's and stands as the team decides: a team "manages its own vendors within its limits" (domain map, Procurement Advisory; rule below). The Product Team's contract for Team vendor management says the same from the other side: "Advice about a vendor never approves or refuses anything" (guarantee 4).
 - **The capability is asked to decide, to give notice, or to draft, negotiate or sign terms.** It does not. The decision is the team's; drafting and negotiation of renewal or termination terms sit in Contract support (graph; domain map, Legal); signature is under the delegated authority or the Management Team's (domain map, Contract support).
+- **The advice is not ready before the team's notice date.** The team is warned, before the date passes, that the advice is not ready; advice the Vendor relationship advisor has not approved is not released (decisions-steward-survey.md, Procurement Advisory 3). How long before the date the warning goes is not recorded.
+- **Exit and data-return terms with a vendor.** At stage 4 of `bss:journey/vendor-dependency-preparation`, securing exit and data-return terms sits here, with Legal's Contract support (Procurement Advisory 8; needs agreement from `bss-data-management-security` and `bss-legal`). This capability advises on the terms; Contract support drafts and negotiates them. Data loss recovery support no longer takes part in that stage. The stage was examined for the contract and specification in the open-register apply (bss-051): guarantee 10 and one scenario state it.
+- **The vendor failure was a security or data incident** (`bss:journey/vendor-failure-advice`, stage 4). The advice draws on a summary of the incident's outcome and the notification decision, never on the incident record (Procurement Advisory 10; needs agreement from `bss-data-management-security`).
+- **A vendor already failing.** Renewal and exit advice covers a vendor that is already failing, not only a vendor still to be bought; the team's own dependency and exit plans are drafted and approved in Team vendor exit planning (Purchasing & outside services), and Business Support hands over advice only (Product Team decisions-steward-survey.md, Finance 15; confirmed as the reading of the decision, open register bss-086).
+- **Business Support's own outside training provider.** At stage 6 of `bss:journey/external-training-programme-adoption` the provider is reviewed in People Enablement's Training provider review, held by the People-practice trainer, who decides fit and buys from the Business Support Team's agreed budget; this capability helps on request (People Enablement 8 and 9).
 - **The advice touches what the signed contract obliges** (notice, renewal or termination terms). A reading of the contract is Contract obligation advice, in Contract support, given by the third-party expert service and approved by the Contract counsel (policy `legal-advice-from-third-party-expert-service`; that capability's contract, guarantee 2). This capability gives no reading of its own.
 
 Not settled; each is an open question:
@@ -88,6 +102,7 @@ No new rule is written with this entry. No recorded source states when a team mu
 - `bss:journey/recruiting-partner-performance-cycle`, stage 3
 - `bss:journey/recruiting-partner-exit`, stage 1
 - `bss:journey/external-training-programme-adoption`, stage 6
+- `bss:journey/vendor-dependency-preparation`, stage 4 (exit and data-return terms; Procurement Advisory 8; not yet in the graph)
 
 The first was examined for this draft; the second was read for where the capability starts.
 
@@ -110,7 +125,7 @@ Nothing in the Business Support or Management RAG covers the renewal or ending o
 3. **No context-map row runs from Vendor management advice to a Product Team.** The row "sourcing and vendor advice" names Sourcing & purchasing advice only (that cross-domain contract, open question 2). Needs agreement from `pt-finance`.
 4. **No context-map row joins Vendor management advice and Contract support.** The graph relates this capability to Contract support; the row "vendor contracts" names Sourcing & purchasing advice. Whether the advice, or the team's decision, passes to Contract support directly or only through the team with its own contract request is not recorded. Needs agreement from `bss-legal`.
 5. **Security re-check before renewal.** The Vendor security liaison contributes a "Re-check of the vendor against current security requirements before renewal". Whether it must come before the advice or the renewal, or is information the team may ask for, is not decided (the same question is open as `bss.undecided.vendor-check-required`). Needs agreement from `bss-data-management-security`.
-6. **Which teams may ask.** The domain map scopes the advice to Product Teams; stage 1 of the journey also names the Management Team's Renewal and licence tracking and the Corporate buyer, and other journeys use the capability for Business Support's own vendors. Needs agreement from `mgmt-shared-operations`.
+6. **Which teams may ask.** The domain map scopes the advice to Product Teams; stage 1 of the journey also names the Management Team's Renewal and licence tracking and the Corporate buyer, and other journeys use the capability for Business Support's own vendors. Settled for Business Support's own training providers: the People-practice trainer may ask (People Enablement 8 and 9). Otherwise needs agreement from `mgmt-shared-operations`.
 7. **Stage 2 holds this capability and Contract obligation advice together.** No source says whether they run together or in an order, or whether this advice waits for the reading of the contract.
 8. **The approval.** What the Vendor relationship advisor's approval covers, and what follows a refusal beyond preparing the advice again, is not recorded.
 9. **Who decides in the team:** the Team purchasing coordinator or the team by consensus (open on `pt:catalog/contract/team-vendor-management`, open question 1). It does not change this capability: the advice goes to the team either way.

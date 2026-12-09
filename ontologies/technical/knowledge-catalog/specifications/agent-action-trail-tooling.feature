@@ -7,14 +7,15 @@
 #          for product AI agents?"),
 #          ontologies/business-support/domain-models/journey-map.md (Giving an AI agent or service an identity and access),
 #          ontologies/technical/domain-models/journey-map.md (Providing agent action trail tooling),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason; relations),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1, 6 and 8)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
 # Not covered, because undecided: how the tooling reaches a Product Team; how the retention rules for agent logs
-# reach this subdomain and what period applies; the split with agent action observability; agents in corporate
-# systems; what a complete trail contains beyond action, tool and rule. See Open questions in
+# reach this subdomain and what period applies; what Business Support decides reaches Security monitoring; agents in
+# corporate systems; what a complete trail contains beyond action, tool and rule. See Open questions in
 # capabilities/agent-action-trail-tooling.md.
 Feature: Agent action trail tooling
 
@@ -48,3 +49,27 @@ Feature: Agent action trail tooling
     When a trail shows an agent acting wrongly
     Then the tooling grants or revokes no identity or access and halts no agent
     And the Product Team reviews the trail and oversees its own agent
+
+  Scenario: The trail and its reader reach the monitoring tooling only after sandbox demonstration and release
+    Given the Agent tooling engineer has approved trail tooling and its reader
+    And they have not yet been demonstrated in a tools-development sandbox and released
+    When Reliability & observability practices asks to fit them into the monitoring tooling
+    Then they are not offered for fitting
+    And once demonstrated and released, the fitting is done by Reliability & observability practices, not here
+
+  Scenario: Agent activity reaches Security monitoring only as Business Support decides
+    Given a Product Team keeps the trail of its agent with released trail tooling
+    When agent activity is to go to Business Support's Security monitoring
+    Then what goes and how is as Business Support decides
+    And the trail tooling decides nothing about it
+
+  Scenario: A failed validation or packaging withdraws the approval
+    Given the Agent tooling engineer has approved trail tooling
+    When a later validation or packaging of it fails
+    Then the approval is withdrawn
+    And the tooling is not available as released to any team
+
+  Scenario: A released version is entered in the one register
+    Given the Agent tooling engineer has approved the release of trail tooling
+    When it is released
+    Then the version is entered in the one register of recommendations and adoptions, with the teams that adopt it

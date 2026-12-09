@@ -35,10 +35,9 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 3, 4, 6]
+    guarantees: [1, 2, 3, 4, 6, 8, 9, 10, 11, 12]
     errors:
       - "mgmt.not-permitted.matter-on-executive-decision-list"
-      - "mgmt.undecided.listed-decision-holder"
       - "mgmt.undecided.listed-decider-party-to-matter"
     permission: "mgmt:permission/executive-decision-list/check-matter"
     callers:
@@ -49,7 +48,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether the one entry belongs to the CEO, the CTO or both, and what happens when the named executive is party to the matter, are open (contract open question 2; entry open question 4)."
+    open_note: "Who decides a single-executive entry when that executive is a party to the matter is open (entry open question 4); one executive per entry and the joint complaint outcome are settled (Team Management 12). The list holds the recorded decisions only, the own-deadlock classification is kept here, and an emergency touching both domains follows guarantee 12 (open register mgmt-085, mgmt-087, mgmt-088)."
 
   - id: "mgmt:operation/executive-decision-list/read-list"
     purpose: "Read the executive decision list in force."
@@ -109,8 +108,7 @@ operations:
         personal_data: false
     preconditions: []
     guarantees: [4, 7]
-    errors:
-      - "mgmt.undecided.executive-decision-list-board-approval"
+    errors: []
     permission: "mgmt:permission/executive-decision-list/propose-list-change"
     callers:
       roles:
@@ -145,7 +143,12 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: whether the board must also approve (contract open question 1)."
+        note: "The Management Team's consensus."
+      - fact: "The board's approval of the change"
+        from: "mgmt:role/board-member"
+        personal_data: false
+        required: always
+        note: "The board approves a change to the list (Team Management 12)."
       - fact: "The approval of the updated list"
         from: "mgmt:role/corporate-secretary"
         personal_data: false
@@ -161,7 +164,6 @@ operations:
     guarantees: [4, 5, 7]
     errors:
       - "mgmt.not-ready.executive-decision-list-change-not-decided"
-      - "mgmt.undecided.executive-decision-list-board-approval"
     permission: "mgmt:permission/executive-decision-list/approve-list-change"
     callers:
       roles:
@@ -172,9 +174,9 @@ operations:
       required: true
       approver_role: "mgmt:role/corporate-secretary"
       moment: before_effect
-      what_is_approved: "That the updated list states the change as decided and comes into force."
-    open: true
-    open_note: "Whether the board must approve a change is not decided (contract open question 1)."
+      what_is_approved: "That the updated list states the change as decided by the Management Team and approved by the board, and comes into force."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/executive-decision-list/decline-list-change"
     purpose: "Set aside a drafted change that does not state the change as decided, so the list in force stands."
@@ -216,5 +218,5 @@ events: []
 
 open_questions:
   - "No event is defined: no context-map row carries the list from Governance to Consensus decisions & escalation or to Employment & separation, so no cross-domain contract exists."
-  - "No operation records the decision on a change: it is taken by the Management Team's consensus (Consensus decisions & escalation), and whether the board must also approve is open."
+  - "No operation records the decision on a change: it is taken by the Management Team's consensus (Consensus decisions & escalation) and approved by the board (Team Management 12), each where it is taken."
   - "The secondary mode is deterministic: checking a matter against the list follows the list by rule; publishing a decided change still waits on the corporate secretary's approval under the primary mode."

@@ -44,6 +44,11 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row carries it (contract open questions 4 and 5)."
+      - fact: "The notice that a vendor has failed or is failing"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When a vendor fails (Product Development 11; carried in from FINAL-SET.md, pt-088). No context-map row inside the team carries it yet."
       - fact: "What a second source or a replacement would cost"
         from: "pt:role/team-finance-steward"
         personal_data: false
@@ -53,12 +58,12 @@ operations:
         from: "bss:subdomain/vendor-management"
         personal_data: false
         required: conditional
-        note: "When the team asks for it; advice only."
+        note: "When the team asks for it; advice only, never a drafted plan (steward survey, Finance 15). For a vendor already failing, Renewal and exit advice."
       - fact: "That an AI model provider the product depends on changes a model or ends its support"
-        from: "open"
+        from: "pt:subdomain/product-engineering"
         personal_data: false
         required: conditional
-        note: "When the vendor is a model provider; no context-map row carries the notice to this subdomain (contract open question 4)."
+        note: "When the vendor is a model provider. Product engineering receives the notice from the Technical Team and passes it on inside the team (Finance other 18); no context-map row yet carries it to this subdomain (contract open question 4)."
       - fact: "That the Management Team has decided to retire, sell or spin off the product"
         from: "open"
         personal_data: false
@@ -69,7 +74,7 @@ operations:
         to: "pt:role/team-purchasing-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6, 7, 8]
     errors:
       - "pt.not-found.team-vendor-not-found"
       - "pt.not-permitted.shared-vendor-exit-planning-stays-with-procurement"
@@ -109,16 +114,15 @@ operations:
         from: "pt:role/team-purchasing-coordinator"
         personal_data: false
         required: always
-        note: "Whether the team's consensus approves instead is open (contract open question 1)."
+        note: "The accountable role approves, not the team's consensus (steward survey, Finance 15 with Finance 7)."
     outputs:
       - fact: "The vendor dependency assessment and the vendor exit plan, and that the plan was approved"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 6]
     errors:
       - "pt.not-found.vendor-exit-plan-not-found"
-      - "pt.undecided.vendor-exit-plan-approval-route"
     permission: "pt:permission/team-vendor-exit-planning/approve-vendor-exit-plan"
     callers:
       roles:
@@ -130,8 +134,8 @@ operations:
       approver_role: "pt:role/team-purchasing-coordinator"
       moment: before_effect
       what_is_approved: "The drafted dependency assessment and exit plan for the team vendor, before they stand."
-    open: true
-    open_note: "Contract open question 1: the accountable role or the team's consensus."
+    open: false
+    open_note: ""
 
   - id: "pt:operation/team-vendor-exit-planning/decline-vendor-exit-plan"
     purpose: "Decline the drafted plan so that it does not stand."
@@ -216,6 +220,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no context-map row and no cross-domain contract carries supplier risk to Enterprise risk or anything to Payables from this capability (contract open questions 2 and 4)."
+  - "No event is written: supplier risk reaches Enterprise risk only inside the team's one risk report (L3, Team risk reporting, Project management), and no cross-domain contract carries anything to Payables from this capability (contract open questions 2 and 4)."
   - "No operation carries out an exit: who gives notice, ends the contract and sees data returned is for the steward (contract open question 3)."
   - "The personal-data flags are set true wherever a vendor, its contact or the data it holds may be personal; Data Management & Security has not reviewed them."

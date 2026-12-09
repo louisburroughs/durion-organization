@@ -16,6 +16,13 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md (Generate the human and machine interfaces; Keep the MCP catalog in sync; Established. Language independence; Proposed)
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/capability/mcp-specification-tracking
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
 ---
 
 # MCP tool catalog generation
@@ -52,15 +59,17 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **determinis
 
 ## Ends when
 
-The MCP generator maintainer has approved a generator version's release and it is available to Product Teams on the "MCP generators" link; or has declined it, and it is not released. In this journey the capability's part ends when the team has a released version to run; generating, owning and exposing its catalog are the team's (stage 20).
+The generator version has passed the test of its permission mapping against the approved standard's rules, the MCP generator maintainer has approved its release, it is entered in the one register in Reusable frameworks & components, and it is available to Product Teams on the "MCP generators" link; or the test failed or the maintainer declined it, and it is not released (decisions-steward-survey, AI & Agent Engineering 1, 3 and 8). In this journey the capability's part ends when the team has a released version to run; generating, owning and exposing its catalog are the team's (stage 20).
 
 ## Exceptions
 
 Settled by a recorded decision, a domain or context map, the graph (candidate), a guideline or a catalog rule:
 
 - **The inputs are OpenAPI.yaml and permissions.yaml.** "Together, `OpenAPI.yaml` and `permissions.yaml` are the inputs for generating the tool catalog" (guide 5, Established); every API operation carries complete OpenAPI documentation and a `permissions.yaml` entry, and the MCP catalog is regenerated from them automatically (rule 8, Established).
-- **No permission is assumed.** A tool's permission comes from `permissions.yaml`; "Filtering the tool list is not a substitute for access control" and authorization is enforced at execution time (guide 5, Established). What a generator does with an operation that has no `permissions.yaml` entry (stop, or leave the operation out) is not decided (Open questions 1).
-- **A written generator is not a released one.** No version goes to teams until a role holder has approved its release (graph mode reason).
+- **No permission is assumed.** A tool's permission comes from `permissions.yaml`; "Filtering the tool list is not a substitute for access control" and authorization is enforced at execution time (guide 5, Established).
+- **An incomplete operation is left out and reported.** A generator leaves out an operation that lacks documentation or a `permissions.yaml` entry, names it and marks the catalog incomplete, without stopping the team's delivery (decisions-steward-survey, AI & Agent Engineering 4; Product Team decisions-steward-survey, Product Ontology 8; rule 8 Established, CI rejection under rule 14 stays Proposed).
+- **A written generator is not a released one.** No version goes to teams until the owning capability, here through the MCP generator maintainer, has approved its build and its release; a failed validation or packaging withdraws the approval (decisions-steward-survey, AI & Agent Engineering 8; graph mode reason). Every released version is entered in the one register in Reusable frameworks & components, with the teams that adopted it (AI & Agent Engineering 1). Only if the Technical Team agrees that a generator is a shared component products embed is it released through Component maintenance and release instead.
+- **The permission mapping is tested before release.** An approved standard sets the permission-mapping rules; each generator version is tested against them before release, and release waits on the test. A mapping that grants more than `permissions.yaml` allows is referred to Business Support's Data Management & Security (decisions-steward-survey, AI & Agent Engineering 3).
 - **Built and tested only in the Technical Team's tools-development sandboxes** ([policy](../policies/tools-development-sandboxes-are-non-production.md); `tech:journey/mcp-generator-release`, stage 4).
 - **The team runs it and owns the result.** The Technical Team runs nothing in production (Technical domain map, purpose and scope decision "Production operations"); the Product Team generates its own catalog ("Generate the product's MCP tool catalog from its contracts and permissions, using the Technical Team's generators", `pt:capability/mcp-catalog-generation`) and decides which capabilities are exposed as tools to its agent (`pt:capability/agent-tool-exposure`). The catalog is the team's (graph: "ownership of the resulting catalog").
 - **It binds no team.** A released version is offered; only standards approved by the Management Team's Standards subdomain bind (Technical domain map, "Demonstrate, don't police").
@@ -68,9 +77,8 @@ Settled by a recorded decision, a domain or context map, the graph (candidate), 
 
 Not settled; each is an open question:
 
-- The handling of an operation with no `permissions.yaml` entry (Open questions 1).
-- A check of the permission mapping against Business Support's security policy before release (Open questions 2).
-- Who releases a generator version (Open questions 3).
+- No standard setting the permission-mapping rules has been approved yet, so no version can pass the test (Open questions 2).
+- By which rows the register entry and the referral to Business Support travel (Open questions 3).
 
 ## Rules it depends on
 
@@ -99,9 +107,9 @@ None is needed. A generator reads the descriptions and permission entries of a p
 
 ## Open questions
 
-1. **An operation with no permissions entry.** Rule 8 requires an entry for every operation and guide 5 forbids treating the tool list as access control; whether the generator stops the whole run or leaves the operation out is not decided, and the specification's outcome depends on it.
-2. **Security check before release.** "No capability checks a generated catalog's permission mapping against Business Support's security policy before release" (gap, `tech:journey/mcp-generator-release`, stage 3). Needs agreement from `bss-data-management-security`.
-3. **Who releases.** "Whether generators are released as components in Reusable frameworks & components or by MCP tool generation itself is not decided" (gap, same journey, stage 5). Needs agreement from `tech-architecture-standards`.
+1. **An operation with no permissions entry.** Decided: the generator leaves it out and reports it without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4). To whom the report goes beyond the team running the generator is not recorded.
+2. **Security check before release.** Decided: MCP tool generation tests each version against the permission-mapping rules of an approved standard, and release waits on it (decisions-steward-survey, AI & Agent Engineering 3). Still open: no such standard is approved yet; drafting it is a proposal for Technical standards and Standards. The graph's stage 3 of `tech:journey/mcp-generator-release` still uses Security policy incorporation and keeps its gap. Needs agreement from `bss-data-management-security`.
+3. **Who releases.** Decided: the owning capability approves the build and the release, and every released version is entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Still open: the graph's stage 5 of `tech:journey/mcp-generator-release` still uses Component maintenance and release, and no context-map row carries the register entry (the referral to Business Support's Security operations & incident response and the hand-over of `permissions.yaml` and the access capabilities to Identity & access management are decided as rows, open-register tech-052, still to be drawn in both maps). Needs agreement from `tech-architecture-standards`.
 4. **How the team's exposure decision reaches the generator.** Agent tool exposure decides which capabilities become tools; whether that decision reaches the generator through `permissions.yaml`, another input or the generated catalog's later filtering is not recorded. Needs agreement from `pt-product-ontology`.
 5. **The MCP specification itself is not in the RAG.** What the published specification requires of a tool description is not held as evidence.
 6. **Role question, parked:** who holds the MCP generator maintainer role is a role question for the Management domain map's open questions.

@@ -11,6 +11,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - pt:catalog/contract/opportunity-assessment
   - pt:catalog/contract/proposed-ontology-drafting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 7)
 ---
 
 # New product idea referral
@@ -34,11 +36,11 @@ Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in 
 
 ## Starts when
 
-An innovation held in Local innovation points beyond the product's existing scope (graph description; `pt:journey/new-product-proposal`, trigger: "An innovation, customer need or scope review points to a product outside the existing mandate"). Innovations reach Local innovation as discoveries made while building (context map: "Product engineering | Local innovation | discoveries"). The trigger also names a customer need and a scope review; whether an idea from either passes through this capability is open (open question 1).
+An innovation held in Local innovation points beyond the product's existing scope (graph description; `pt:journey/new-product-proposal`, trigger: "An innovation, customer need or scope review points to a product outside the existing mandate"). Innovations reach Local innovation as discoveries made while building (context map: "Product engineering | Local innovation | discoveries"). The trigger also names a customer need and a scope review; an idea from either does not pass through this capability but goes straight to New product & ontology proposals (decisions from the steward survey, Product Evolution 7).
 
 ## Ends when
 
-The Innovation liaison has decided to pass the idea on and the new product idea is with New product & ontology proposals (context map: "Local innovation | New product & ontology proposals | new product ideas"), or the Innovation liaison has decided not to pass it on and nothing is referred.
+The Venture proposer has taken the referred idea up, or declined it with reasons (Product Evolution 7), after the Innovation liaison passed it on to New product & ontology proposals (context map: "Local innovation | New product & ontology proposals | new product ideas"); or the Innovation liaison has decided not to pass it on and nothing is referred. The Innovation liaison passes an idea on alone, without the team's consensus; consensus is needed to submit the proposal that may follow (Product Evolution 1).
 
 ## Exceptions
 
@@ -49,7 +51,6 @@ Settled by the domain map:
 Not settled; each is an open question:
 
 - It cannot be said whether the innovation is inside or outside the existing product's scope: where the line falls is not defined.
-- The Venture proposer does not take the referred idea up.
 - The idea is found to belong to another Product Team's product.
 - The same innovation is also to be shared with the Technical Team to generalize and reuse.
 
@@ -73,11 +74,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether an idea that comes from a customer need or a scope review, and not from an innovation, passes through this capability or reaches New product & ontology proposals another way. The journey's trigger names all three origins; the graph description and the only context-map row name innovations.
-2. Whether the referral ends when the idea is passed on, or only when the Venture proposer takes it up, and whether the Venture proposer may decline to take it up. The graph gives the Venture proposer "intake of referred ideas"; two existing contracts word their precondition differently ("referred" in Opportunity assessment, "taken up" in Proposed ontology drafting).
+1. *Settled (Product Evolution 7):* an idea from a customer need or a scope review goes straight to New product & ontology proposals, not through this capability.
+2. *Settled (Product Evolution 7):* the referral ends when the Venture proposer takes the idea up or declines it with reasons; take-up is the one end point, so Opportunity assessment's precondition now also reads "taken up".
 3. Where the line between inside and outside the existing product's scope falls, and how the scope is stated (glossary, "Existing product scope": not recorded).
 4. What a referral must contain. *Proposed:* the innovation, and why it points beyond the existing product's scope; it names no person.
 5. What happens to an innovation found to be within the existing scope, or within another team's product. No context-map row carries either.
 6. Whether an innovation referred as a new product idea is also shared with the Technical Team (domain map: Local innovation's innovations are "shared with the Technical Team to generalize and reuse"), and in which order.
-7. Whether the team must agree a referral by consensus, or only the proposal that may follow (context map: "The roadmap and proposals are collective decisions").
+7. *Settled (Product Evolution 1):* the Innovation liaison refers alone; the team's consensus is needed to submit the proposal that may follow.
 8. Whether a local trial (`pt:capability/local-innovation-trials`: "before sharing or proposing it") must come before a referral.

@@ -7,11 +7,18 @@
 #          pt:journey/existing-product-ontology-build stage 22); guidelines/product-ontology/06-quality.md;
 #          guidelines/product-ontology/08-how-to-build.md (steps 20 and 21); guidelines/product-ontology/README.md
 #          (rule 22, Proposed); tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies;
-#          Product Team glossary ("Validation tooling")
+#          Product Team glossary ("Validation tooling");
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10 and 11);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
 # Roles are candidates from the Product Team graph. The mode (deterministic, secondary AI-led and human-approved) is
 #          a candidate.
-# Not specified because undecided: how a failed check bears on the team's release decision; the schedule of the
-#          scheduled checks; whether an unanswered support question may carry a customer's details.
+# Decided 7 December 2026: a first build must pass its competency tests before the bundle becomes the working source;
+#          other failures are findings for the team's release decision, blocking only under an approved standard or a
+#          check the team adopted (Product Ontology 10); the findings go into Catalog change control's pre-release
+#          report (Product Ontology 11); quality results and method experience reach the Technical Team's practice
+#          assessment only when the team chooses to share them (Knowledge Engineering 9).
+# Not specified because undecided: the schedule of the scheduled checks; whether an unanswered support question may
+#          carry a customer's details.
 # See Open questions in capabilities/bundle-indexing-and-competency-testing.md.
 Feature: Bundle indexing and competency testing
   Generating the bundle's indexes, running its format and ontology checks on every change and on a schedule, and
@@ -47,3 +54,24 @@ Feature: Bundle indexing and competency testing
     When each approved competency question is tested against the bundle
     Then each has a recorded result
     And a question the bundle cannot answer is added to its domain's open questions as a gap
+
+  # Basis: steward survey, Product Ontology 10
+  Scenario: A first build becomes the working source only once its competency tests pass
+    Given the product's ontology bundle has been built for the first time
+    When an approved competency question cannot be answered from it
+    Then the bundle does not become the product's working source
+    And it does once every approved competency question passes
+
+  # Basis: steward survey, Product Ontology 10 and 11
+  Scenario: A failed check after the first build is a finding for the release decision
+    Given the bundle is already the product's working source
+    When a check fails or an approved competency question goes unanswered before a release
+    Then the failure is passed to Catalog change control as a finding for the pre-release report
+    And it stops the release only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking
+
+  # Basis: steward survey, Knowledge Engineering 9 (Technical Team)
+  Scenario: Quality results reach the Technical Team only when the team chooses to share them
+    Given the bundle's checks and competency tests have results
+    When the team has not chosen to share them
+    Then no result and no account of the team's experience with the methods goes to the Technical Team's practice assessment
+    And when the team chooses to share them, they go on the "ontology validation tooling" row

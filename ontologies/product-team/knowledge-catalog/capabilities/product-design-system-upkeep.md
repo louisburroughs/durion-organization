@@ -14,6 +14,7 @@ sources:
   - pt:catalog/policy/team-designs-its-own-product
   - tech:catalog/capability/design-system-maintenance
   - tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)
 ---
 
 # Product design system upkeep
@@ -46,7 +47,7 @@ The trigger of `pt:journey/design-system-upkeep`: the shared design system or ac
 
 ## Ends when
 
-Either a change the Product designer approved is current in the product's design system and available to Product engineering to implement (journey stage 5, "Rollout in the product", sits in Product engineering and DevOps, not here); or the drafted change is not approved and the product's design system stays as it was.
+Either a change the Product designer approved with the Product engineer is current in the product's design system and, once its accessibility review, usability testing and alignment with the customer experience are done, becomes planned work through Work planning in Project management for Product engineering to implement (journey stage 5, "Rollout in the product", sits in Product engineering and DevOps, not here; decided 7 December 2026, Product Development 13); or the drafted change is not approved and the product's design system stays as it was.
 
 ## Exceptions
 
@@ -55,10 +56,10 @@ Settled by a recorded decision or the graph's candidate mode:
 - **Not approved, not current.** A change the Product designer has not approved does not become part of the product's design system; AI drafts changes and finds inconsistencies and approves none (graph mode reason).
 - **Adopting a shared design system is the team's choice.** The Technical Team supplies reusable design systems; the team adopts them where they help, with no Technical Team approval asked for, and the Technical Team does not change the product's design system ([team designs its own product](../policies/team-designs-its-own-product.md); Technical and Product Team domain maps, Decisions from review, "Who covers design and user experience?").
 - **Rollout is not done here.** Implementing and deploying the change sit in Product engineering and DevOps (journey stage 5; context-map row "designs").
+- **Two approvers and three checks.** The Product designer approves with the Product engineer; the change reaches engineering after accessibility review, usability testing and alignment, as planned work through Work planning; a clash with the agreed customer experience is settled by team consensus, and with none agreed alignment is recorded as not applicable (Product Development 13; needs agreement from `pt-customer-experience` and `pt-management`).
 
 Not settled; each is an open question:
 
-- Whether anyone besides the Product designer, for example the Product engineer named in stage 2, must also approve a change (Open questions 2).
 - Which accessibility requirements a change must meet (Open questions 3).
 - Handing proven patterns back to the Technical Team and aligning with Customer success & accounts (Open questions 4 and 5).
 
@@ -92,9 +93,9 @@ None is needed. A design system holds components, patterns and styles, not recor
 ## Open questions
 
 1. **Shared release row.** The Technical Team's cross-domain contract for "design methods & systems" lists "A design system" as open; this capability takes in a released version on the strength of the context-map row and the Technical capability contract only.
-2. **Who approves.** The graph makes the Product designer accountable and says "a role approves each change"; stage 2 also names the Product engineer. Whether the Product engineer, or the team by consensus, must also approve a change that "alters the whole product's look" is not recorded. Would change the specification's outcome.
+2. **Who approves.** The graph makes the Product designer accountable and says "a role approves each change"; stage 2 also names the Product engineer. Settled on 7 December 2026 (Product Development 13): the Product designer approves with the Product engineer.
 3. **Accessibility.** Which accessibility requirements bind the product depends on where its customers are (US states, not listed; Canadian provinces if it sells there); the RAG holds no source. No conformance is claimed here (journey gap, stage 3).
 4. **Proven patterns back to the Technical Team.** `tech:journey/design-system-release-and-adoption`, stage 1, collects proven patterns with this capability; no context-map row carries patterns from Product design & UX to Design systems & UX practices (the row runs one way, into the team).
-5. **Alignment with the customer experience.** Stage 4 aligns the design system with the customer experience (Customer success & accounts, Customer Experience domain); no context-map row joins Product design & UX to that subdomain.
+5. **Alignment with the customer experience.** Stage 4 aligns the design system with the customer experience (Customer success & accounts, Customer Experience domain); no context-map row joins Product design & UX to that subdomain. The decision of 7 December 2026 (Product Development 13) makes alignment a condition before engineering, so the row is now needed.
 6. **Undoing a change.** Withdrawing a change that is already current, and what Product engineering is told, is not recorded.
 7. **Role question, parked:** who holds the Product designer role is a role question for the Management domain map's open questions.

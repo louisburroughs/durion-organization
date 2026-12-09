@@ -16,6 +16,8 @@ sources:
   - mgmt:catalog/capability/complaint-investigation
   - mgmt:catalog/capability/complainant-protection-and-support
   - mgmt:catalog/capability/board-reporting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-030)
 ---
 
 # Governance report handling
@@ -28,7 +30,7 @@ No law is stated here. The RAG holds no source on protection for a person who re
 
 ## Where it sits
 
-Employment & separation subdomain, Human Resources domain, Management Team. Domain map, Employment & separation row: "Its employee relations work includes reports about Governance". Decisions from review: "**Governance** takes complaints about Management Team members. **Human Resources** takes reports about Governance." A subdomain says where the responsibility lives; it does not act.
+Employment & separation subdomain, Human Resources domain, Management Team. Domain map, Employment & separation row: "Its employee relations work includes reports about Governance". Decisions from review: "**Governance** takes complaints about Management Team members. **Human Resources** takes reports about Governance." Later decisions (steward survey Strategy & Governance 14 and Human Resources 5; open register mgmt-030): Human Resources takes a complaint about someone working in Governance; Governance receives every other complaint about a Management Team member, through the Corporate secretary role; a mixed complaint goes wholly to the board. A subdomain says where the responsibility lives; it does not act.
 
 From the graph's `relates_to` edges:
 
@@ -70,11 +72,13 @@ Settled by a source:
 - **The findings decide nothing here.** For a Management Team member below C-level the C-level executives decide the outcome (Decisions from review, "Who decides the outcome ...?").
 - **A matter that is not a report about Governance** is not handled here: a complaint about another Management Team member is received in Governance (policy, item 1), and a complaint about someone who is not a Management Team member in complaint intake (graph description of `mgmt:capability/complaint-intake`).
 - **Nothing about the individuals leaves Human Resources** except the findings for the decision on the outcome (context map, Human Resources shared kernel; [People risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md)).
+- **A complaint about a member of Governance is a report about Governance** and is received here, not in Governance (steward survey Human Resources 5).
+- **A report about a C-level executive goes to the board** (steward survey Human Resources 5). The person reporting is protected from intake, once.
+- **Someone other than the investigator decides the outcome** (steward survey Human Resources 5).
 
 Not settled; each is an open question:
 
-- How a report about a C-level executive reaches the board without passing through Governance, which keeps the board link (journey stage 2 gap).
-- Whether a complaint about a Management Team member who acts in Governance is received in Governance or here (Open questions, 1).
+- By which route a report about a C-level executive reaches the board without passing through Governance, which keeps the board link (journey stage 2 gap). The survey option behind the decision proposed a new row; none is in the context map.
 - Who decides the outcome of a report about Governance that is not about one Management Team member below C-level (Open questions, 4).
 - Who investigates when the investigator is the subject (`mgmt:catalog/capability/complaint-investigation`, open question 1).
 
@@ -103,7 +107,7 @@ A report about Governance is personal data about at least the person reporting a
 
 ## Open questions
 
-1. **A complaint about a Management Team member whose responsibilities are in Governance**: is it received in Governance (as a complaint about a Management Team member) or here (as a report about Governance)? Already raised in `ontologies/management/domain-models/reviews/management-member-complaint.md`. It changes which intake capability the matter starts in.
+1. **Closed** (steward survey Human Resources 5): a complaint about a member of Governance is a report about Governance and starts here. Governance's own intake (`mgmt:capability/management-member-complaint-intake`) needs the same carve-out (listed for `mgmt-strategy-governance` in the knock-on notes).
 2. **How a report about a C-level executive reaches the board** without passing through Governance, which keeps the board link (journey stage 2 gap). No context-map row runs from Employment & separation to the board; the only route recorded is the board's link to Governance (context map, section 3).
 3. **How the findings reach the C-level executives.** No context-map row carries them from Employment & separation (same question as `mgmt:catalog/capability/complaint-investigation`, open question 2).
 4. **Who decides the outcome** of a report about Governance as a function (its rules, a decision it took) rather than about one Management Team member below C-level. Only the deciders for complaints about Management Team members are recorded.

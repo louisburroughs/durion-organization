@@ -25,6 +25,8 @@ sources:
   - mgmt:catalog/specification/technical-team-placement
   - mgmt:catalog/contract/technical-team-placement
   - tech:catalog/contract/new-hire-onboarding
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-049)
 ---
 
 # Talent acquisition to Onboarding & capability assessment, placed people: cross-domain contract
@@ -60,6 +62,8 @@ Source capability: `mgmt:capability/technical-team-placement`. Receiving capabil
 | --- | --- | --- | --- |
 | Nothing is recorded as flowing back on this row | The row is one-way, out to the team | no | Open: whether the Technical Team's selection of, or agreement to, the person is needed first (open question 2) |
 
+A decline of the placement by the Technical Team (admission is by the team's consensus) returns to Talent acquisition, not to Employment & separation: the placement is an uncompleted placement and the role holder decides again. The decline carries a team-level reason and no comparison of people, and no hand-over takes place on a declined placement (point 1; placement contract, guarantee 9).
+
 Advancement and transfer outcomes come back on a different row (Technical Team to Talent retention) and are not part of this contract.
 
 ## Permitted interactions
@@ -87,7 +91,8 @@ Kind of interface: an agreed message from the Management Team to the Technical T
 | --- | --- | --- |
 | The Technical Team asks about a placement and none is recorded for the person | `mgmt.not-found.no-placement-recorded` | Onboarding does not start on a placement; the Technical Team asks whether one has been decided |
 | A person was to be passed on and no role holder has decided the placement | `mgmt.not-ready.placement-not-decided` | The Technical Team waits; nothing is passed on |
-| The person arrives by placement without the Technical Team's own selection, or by the team's selection without a placement | `tech.undecided.placement-or-own-selection` (the Technical Team's code) | Either side stops and raises the open question |
+| The Technical Team declines the placement | none new: the placement stays uncompleted (`mgmt.not-ready.placement-not-decided` if a hand-over is asked for) | The role holder decides again; no applicant record, no Technical journey for the person |
+| The person arrives by placement without the Technical Team's own selection, or by the team's selection without a placement | none: settled (steward survey Human Resources 8; conflict 7). A placed person is admitted by the Technical Team's consensus, not selected; a hire the Technical Team selected itself is taken on by the Product Team's route and no placement is made | The role holder decides the placement and the Technical Team admits by consensus; a decline is given to Talent acquisition from Placed person admission (`tech:capability/placed-person-admission`, L1) and a further ask into the same team states what has changed (L2) |
 | The placement is withdrawn, or the person leaves, before or after the person is passed on | `mgmt.withdrawn.placement-withdrawn` before the hand-over; `tech.withdrawn.person-left-during-onboarding` after it | Open on both sides |
 
 ## Links
@@ -100,6 +105,6 @@ Kind of interface: an agreed message from the Management Team to the Technical T
 ## Open questions
 
 1. The Technical context map words the row "new hires placed" and leaves out developing employees; the Management context map and both domain maps include them. Both wordings are quoted; which stands is for the steward. This contract covers both kinds, as the Management row and the Technical new-hire onboarding contract do.
-2. Whether the Technical Team's own selection or agreement is needed for a placed person (placement entry, open question 1). The Technical domain map has the team selecting its own members in Membership & hiring; no row links Talent acquisition to that subdomain for a placement.
+2. Settled (steward survey Human Resources 8; conflict 7; open register mgmt-049): the Technical Team's own selection is not needed for a placed person; it admits by consensus, and a decline returns to Talent acquisition (L1, L2).
 3. Which facts about the placed person cross, given "personal data stays inside this domain" (Human Resources) and the Technical Team keeping no personnel records.
 4. Needs agreement from `tech-talent-development`: this contract states the Technical Team's side only as its context map and its new-hire onboarding contract state it.

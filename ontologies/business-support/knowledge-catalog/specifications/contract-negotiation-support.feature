@@ -5,7 +5,8 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (stance; Contract support; Scope decisions,
 #          Contract signature; Decisions from review, legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (design principles),
-#          ontologies/business-support/knowledge-graph/graph.yaml (leadership of the relationship)
+#          ontologies/business-support/knowledge-graph/graph.yaml (leadership of the relationship),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -39,3 +40,9 @@ Feature: Contract negotiation support
     When anyone relies on the agreed terms as a signed contract
     Then nobody is bound by them
     And the contract is signed only under delegated authority within the limits or by the Management Team above them
+
+  Scenario: Negotiation starts from a first draft and agreed terms go back for the final draft
+    Given a first draft has been handed to the team that asked
+    When the team and its counterparty have agreed the terms
+    Then the team brings the agreed terms back to contract drafting for the final draft
+    And no final contract goes to signature routing from negotiation alone

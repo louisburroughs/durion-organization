@@ -4,6 +4,8 @@
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
 # Scope: pt:journey/budget-tracking-and-variance, stage 2, and the capability contract only.
+# The capability leaves that stage (Product Team survey decision, Finance 10): it passes
+# nothing to the team's budget tracking, which takes issued credits and refunds from the books.
 # Kept visible: the advice is a service to the team and never an approval gate. The team's
 # request is an input fact. The approval block below is the Service credit financial
 # advisor's review AFTER the effect, of the advice only, never of the team's credit, refund
@@ -77,7 +79,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.credit-or-refund-not-stated"
       - "bss.undecided.no-product-results-baseline"
@@ -87,7 +89,6 @@ operations:
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.credit-or-refund-outside-pricing-limit"
       - "bss.undecided.credit-and-refund-effect-on-profit-participation"
-      - "bss.undecided.credit-and-refund-cost-for-budget-tracking"
     permission: "bss:permission/credit-and-refund-advice/issue-financial-effect-advice"
     callers:
       roles:
@@ -100,7 +101,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the advice given on the financial effect was sound; never the team's credit, refund or decision."
     open: true
-    open_note: "Contract open questions 1 to 3: what the capability supplies to the team's budget tracking, whether the review comes before or after the team receives the advice, and how a credit or refund enters profit participation are not decided."
+    open_note: "Contract open questions 2 and 3: whether the review comes before or after the team receives the advice, and how a credit or refund enters profit participation, are not decided. What it supplies to the team's budget tracking is decided: nothing (survey decision, Product Team Finance 10)."
 
   - id: "bss:operation/credit-and-refund-advice/read-financial-effect-advice"
     purpose: "Read the advice given on the financial effect of a service credit or refund."
@@ -182,7 +183,7 @@ events:
 
 open_questions:
   - "No operation for the team to make the request: the request and the credit or refund arrive as input facts. The context-map row is one-way and no row carries the request in (cross-domain contract, open question 1)."
-  - "No operation or event passes anything to Team budget & P&L for the team's budget tracking: no context-map row carries it (contract open question 1). This is the use the journey pt:journey/budget-tracking-and-variance makes of the capability at stage 2, so that use is not designed."
+  - "No operation or event passes anything to Team budget & P&L for the team's budget tracking, and none is needed: the capability leaves stage 2 of pt:journey/budget-tracking-and-variance, and an issued credit or refund reaches the team from the books (survey decision, Product Team Finance 10)."
   - "The mode's rule puts a review after the effect on the one command. It must not be built as a step the team waits on. Whether the advice should instead be reviewed before the team receives it is for the steward (contract open question 2)."
   - "No operation corrects advice that the review finds wrong: no source says what follows."
   - "The effect shown in product results and contributed to the profit participation calculation stays inside the Financial Advisory domain, so no event is designed; how it is passed is open (contract open question 3)."

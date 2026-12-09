@@ -6,11 +6,14 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (candidate capability, its description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/existing-product-ontology-build, stages 13 and 14);
 #          guidelines/product-ontology/03-knowledge-authority.md ("Four kinds of rule", Established);
-#          guidelines/product-ontology/08-how-to-build.md (step 16); mgmt:rag/organizational-operating-model
-# Not specified because undecided: whether the decision behind each business rule goes to Model decision record; who
-#          approves the drafts (the Catalog steward alone or the team by consensus); what follows when the documents and
-#          the code state a rule differently; where technical choices are recorded; how a rule that depends on the US
-#          state or the country involved is drafted.
+#          guidelines/product-ontology/08-how-to-build.md (step 16); mgmt:rag/organizational-operating-model;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1 and 3)
+# Decided 7 December 2026: the drafts' meaning is approved under the team's decision rights, the first model by team
+#          consensus (Product Ontology 1); each rule's decision is a Domain Decision Record in Model decision record, and
+#          technical choices go to Product engineering's ADR set, linked both ways (Product Ontology 3).
+# Not specified because undecided: what follows when the documents and the code state a rule differently; by which
+#          row technical choices reach Product engineering; how a rule that depends on the US state or the country
+#          involved is drafted.
 Feature: Rule classification and state modeling
   Classifying each rule found by its kind, separating business meaning from technical choice, and drafting the
   product's policies, invariants and state models for approval.
@@ -47,3 +50,9 @@ Feature: Rule classification and state modeling
     When its state model is drafted and the Catalog steward accepts the draft
     Then the draft state model names the states, the allowed transitions, their guards and what triggers each transition
     And it describes the business meaning, not how the software stores the state
+
+  Scenario: A rule's decision is recorded as a Domain Decision Record
+    Given a business rule has been classified and drafted
+    When the decision behind it is recorded
+    Then it is recorded in Model decision record as a Domain Decision Record
+    And a technical choice the rule was set apart from is recorded in Product engineering's ADR set, linked both ways

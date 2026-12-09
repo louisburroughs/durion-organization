@@ -43,11 +43,10 @@ operations:
         to: "mgmt:role/governance-rules-steward"
         personal_data: false
     preconditions: []
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
-      - "mgmt.undecided.conflict-of-interest-rule-decision-authority"
       - "mgmt.not-permitted.conflict-of-interest-rule-set-outside-governance"
-      - "mgmt.undecided.conflict-of-interest-case-check-not-placed"
+      - "mgmt.not-permitted.conflict-of-interest-case-check-outside-deciding-team"
     permission: "mgmt:permission/conflict-of-interest-rule-setting/propose-rule-change"
     callers:
       roles:
@@ -55,13 +54,14 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The content of the rule and who decides it are not recorded (contract open question 1)."
+    open_note: "The feedback input has no context-map row (contract open question 3); the rule's content and who decides it are settled (policy, points 4 to 8; Strategy & Governance 1 and 3)."
 
   - id: "mgmt:operation/conflict-of-interest-rule-setting/publish-rule"
     purpose: "Bring a decided conflict-of-interest rule into force and make it known to every team."
     kind: command
     when_to_use: >-
-      Use it when people have decided the conflict-of-interest rule or a change to it.
+      Use it when the Management Team has decided the conflict-of-interest rule or a change to it
+      by consensus.
     when_not_to_use: >-
       Never called by an AI agent, and never for a draft nobody has decided. It does not write
       the catalog text; that is Operating procedure documentation.
@@ -71,10 +71,10 @@ operations:
         personal_data: false
         required: always
       - fact: "The decision on the rule or the change"
-        from: "open"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: who decides (contract Inputs)."
+        note: "The Management Team's consensus (Strategy & Governance 1 and 3)."
     outputs:
       - fact: "The conflict-of-interest rule in force"
         to: "pt:subdomain/consensus-decisions-escalation"
@@ -89,10 +89,9 @@ operations:
         to: "mgmt:subdomain/governance"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 5, 7]
     errors:
       - "mgmt.not-ready.conflict-of-interest-rule-change-not-decided"
-      - "mgmt.undecided.conflict-of-interest-rule-decision-authority"
       - "mgmt.undecided.conflict-of-interest-rule-changed-mid-decision"
     permission: "mgmt:permission/conflict-of-interest-rule-setting/publish-rule"
     callers:
@@ -101,7 +100,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who decides the rule is open, and no row carries it to the Management Team's own Consensus decisions & escalation (contract open questions 1 and 3)."
+    open_note: "No row carries the rule to the Management Team's own Consensus decisions & escalation, and a change mid-decision is open (contract open question 3; entry open questions); who decides is settled (Strategy & Governance 1 and 3)."
 
   - id: "mgmt:operation/conflict-of-interest-rule-setting/read-rule"
     purpose: "Read the conflict-of-interest rule in force."
@@ -156,6 +155,6 @@ events:
     operation: "mgmt:operation/conflict-of-interest-rule-setting/publish-rule"
 
 open_questions:
-  - "No operation checks a person or a decision against the rule, though five journeys stage such a check on this capability (contract open question 2)."
-  - "No operation records the decision on the rule: who decides, and whether the board approves, is open (contract open question 1)."
+  - "No operation checks a person or a decision against the rule: the deciding team applies the check (Strategy & Governance 3); the journeys that stage a check here need re-pointing in the graph."
+  - "No operation records the decision on the rule: the Management Team's consensus is recorded where it is taken (Strategy & Governance 1 and 3)."
   - "No event carries the rule to the Management Team's own Consensus decisions & escalation: no context-map row exists."

@@ -68,12 +68,22 @@ operations:
         personal_data: false
         required: open
         note: "Through the team that received it; whether this advice waits for it is open (contract open questions 4 and 6). Its personal-data flag follows that capability's contract."
+      - fact: "The notice date, as the team states it"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: conditional
+        note: "When the relationship has a notice date; before it passes the team is warned if the advice is not approved (contract guarantee 7; steward survey, Procurement Advisory 3)."
+      - fact: "Summary of a vendor incident: the outcome and the notification decision, without the incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "In bss:journey/vendor-failure-advice, when the failure was a security or data incident (contract guarantee 8; Procurement Advisory 10). No context-map row carries it yet."
     outputs:
       - fact: "The proposed advice, awaiting approval"
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 6]
+    guarantees: [2, 4, 6, 8, 9, 10]
     errors:
       - "bss.not-ready.vendor-relationship-up-for-decision-not-stated"
       - "bss.declined.renewal-decision-stays-with-team"
@@ -175,6 +185,51 @@ operations:
     open: true
     open_note: "What happens beyond preparing the advice again is not recorded (contract open question 7)."
 
+  - id: "bss:operation/renewal-and-exit-advice/issue-advice-not-ready-warning"
+    purpose: "Warn the team, before its notice date passes, that renewal and exit advice is not ready."
+    kind: command
+    when_to_use: >-
+      Use it when the team has stated the notice date of a vendor relationship, the Vendor
+      relationship advisor has not yet approved the advice, and the notice date is near and has
+      not passed (contract guarantee 7; Procurement Advisory 3; open register bss-091).
+    when_not_to_use: >-
+      It carries no advice, prepared or unapproved, and never releases unapproved advice. It
+      does not decide, give notice or extend a notice date: whether to renew, renegotiate or
+      end, and whether to give notice, stay the team's decision. Do not use it after the notice
+      date has passed or where the team stated no notice date.
+    inputs:
+      - fact: "The notice date, as the team states it"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "How long before the date the warning goes is not recorded (contract open question 11)."
+      - fact: "That the advice has not been approved by the Vendor relationship advisor"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Advice-not-ready warning: that the renewal and exit advice is not ready, before the notice date passes; no advice is attached"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [2, 3, 7]
+    errors:
+      - "bss.not-ready.renewal-and-exit-advice-not-approved"
+    permission: "bss:permission/renewal-and-exit-advice/issue-advice-not-ready-warning"
+    callers:
+      roles:
+        - "bss:role/vendor-relationship-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/vendor-relationship-advisor"
+      moment: before_effect
+      what_is_approved: "That the warning that the advice is not ready may be sent to the team; never the advice or the team's decision."
+    open: true
+    open_note: "The approval block follows the rule for an ai-led-human-approved command. A person's approval before a deadline warning could delay the warning; whether this one operation should instead be a deterministic part with review after effect is a question for the steward (the notice date is the team's own, and the warning carries no advice). How long before the date it goes is not recorded."
+
   - id: "bss:operation/renewal-and-exit-advice/read-renewal-and-exit-advice"
     purpose: "Read the approved advice on a vendor relationship that came up for decision."
     kind: query
@@ -194,7 +249,7 @@ operations:
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 7]
     errors:
       - "bss.not-ready.renewal-and-exit-advice-not-approved"
       - "bss.not-found.no-renewal-and-exit-advice-given"
@@ -224,4 +279,5 @@ open_questions:
   - "No operation covers a customer contract: no Business Support capability advises on customer renewals (contract open question 1)."
   - "No operation records the team's decision: it is the team's, held in its own vendor record."
   - "No operation asks for or depends on a security re-check: whether one must come first is open (contract open question 5)."
+  - "The warning that the advice is not ready before the notice date is the operation issue-advice-not-ready-warning (contract guarantee 7; Procurement Advisory 3; open register bss-091). Its permission is added when the permissions are regenerated; it carries no unapproved advice."
   - "Other journeys use this capability; those uses are outside this design."

@@ -38,12 +38,17 @@ operations:
         personal_data: false
         required: always
         note: "Open: no context-map row carries it to the Management Team."
+      - fact: "A sole-held account for custody"
+        from: "mgmt:capability/joiner-and-leaver-setup"
+        personal_data: false
+        required: conditional
+        note: "On a departure the sole-held account comes into custody first, before anything is closed (Shared Operations 14)."
     outputs:
       - fact: "That emergency access is held"
         to: "open"
         personal_data: false
     preconditions: [4]
-    guarantees: [1, 5, 6, 7]
+    guarantees: [1, 5, 6, 7, 8]
     errors:
       - "mgmt.undecided.critical-account-not-defined"
       - "mgmt.undecided.security-and-access-policies-not-defined"

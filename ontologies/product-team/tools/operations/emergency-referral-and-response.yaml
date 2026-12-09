@@ -140,8 +140,11 @@ operations:
       - fact: "The binding decision, recorded as received from the Management Team"
         to: "pt:role/work-coordinator"
         personal_data: true
+      - fact: "A declared emergency's binding decision that bears on the product incident; it prevails over the coordinator's own decisions"
+        to: "pt:role/incident-coordinator"
+        personal_data: true
     preconditions: [2, 3]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 8]
     errors:
       - "pt.not-found.emergency-referral-not-found"
       - "pt.declined.binding-decision-not-the-teams-decision"

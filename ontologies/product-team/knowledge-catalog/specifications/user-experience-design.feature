@@ -5,10 +5,11 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Product design & UX; Decisions from review,
 #          "Who covers design and user experience?"), ontologies/product-team/domain-models/context-map.md
 #          (Product design & UX | Product engineering | designs), ontologies/product-team/knowledge-graph/graph.yaml
-#          (candidate mode and roles), guidelines/product-ontology/README.md (rule 3, Established)
+#          (candidate mode and roles), guidelines/product-ontology/README.md (rule 3, Established),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 # rules: pt:catalog/policy/team-designs-its-own-product
-# Not covered, because undecided: when a design must be usability-tested before build; how discovery
-# findings reach design; whether a design must use the product's own design system.
+# Not covered, because undecided: how discovery findings reach design; whether a design must use the
+# product's own design system.
 # See Open questions in capabilities/user-experience-design.md.
 Feature: User experience design
 
@@ -41,3 +42,16 @@ Feature: User experience design
     When the Product engineer gives feasibility input on it before it is built
     Then the input is kept with the draft for the Product designer to weigh
     And the choice of design remains the Product designer's
+
+  # Product Team decisions-steward-survey.md, Product Development 14.
+  Scenario: A design that changes a user workflow goes to usability testing before build
+    Given the Product designer has recorded a design that changes a user workflow
+    When it is to go to Product engineering to be built
+    Then it is usability-tested first
+    And a design that changes no user workflow is tested only if the team chooses
+
+  # Product Team decisions-steward-survey.md, Product Development 14.
+  Scenario: A design revised during build is followed by the build
+    Given a recorded design is being built
+    When the Product designer records a revised version of it
+    Then the build follows the revised version

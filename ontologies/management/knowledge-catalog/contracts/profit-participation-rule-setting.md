@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
 ---
 
 # Profit participation rule-setting: capability contract
@@ -30,14 +32,16 @@ Promises Business Support, and whoever needs to know which profits a member shar
 | The books and actuals | Closed per-team and consolidated results, as the basis for modelling a rule's effect | Accounting & financial reporting (same subdomain) | no | when the effect of a rule is modelled |
 | The board's approval | That the board, as a group, has approved a rule the Management Team is paid under | Governance (board reporting). Open: no context-map row names this approval (open question 3) | no | when the rule is one the Management Team is paid under |
 | The kind of move | That an employee moves from a team that shares in corporate profits into a Product Team, or the reverse; never who | Open: Human Resources; no context-map row carries it (open question 2) | no | in `mgmt:journey/employee-transfer-between-teams`, stage 3 |
-| Calculated allocations | Each team's share as Business Support has calculated it under the rules | Product economics & profit participation (Business Support Team) | no | comes back after the rules are applied; what is done with it here is Open (entry, open question 8) |
+| Calculated allocations | Each team's share as Business Support has calculated it under the rules, reviewed by a Business Support role | Product economics & profit participation (Business Support Team) | no | before the figures are issued, to be confirmed against the books (Financial Advisory 9) |
+| A dispute on the rules | A team's disagreement with a rule, after Product economics & profit participation has heard it (Financial Advisory 9) | Product economics & profit participation (Business Support Team) | no | when a dispute turns on the rules |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The profit participation rules in force | The rules, with the period from which each applies. Open: what the rules contain (entry, open question 4) | Product economics & profit participation (Business Support Team) | no |
-| The rule that applies to a kind of move | Which profits a member shares in after the move; or that no rule covers the case | Open: Payroll & benefits, for the eligibility set-up; no context-map row carries it (open question 2) | no |
+| The rule that applies to a kind of move | Which profits a member shares in after the move, and for the year of the move the published time-split rule (Human Resources 14); or that no rule covers the case | Payroll & benefits, for the eligibility set-up, which requires the published rule (Human Resources 14); no context-map row carries it yet (open question 2) | no |
+| The confirmation of calculated figures | That the calculated figures agree with the books, before issue (Financial Advisory 9) | Product economics & profit participation (Business Support Team) | no |
 | A proposed rule with its modelled effect | A proposal, not a rule | Financial controller | no |
 
 No fact about a person is an input or an output: the capability is asked about a kind of case, and the employee's own eligibility is set and held in Payroll & benefits.
@@ -59,12 +63,15 @@ No fact about a person is an input or an output: the capability is asked about a
 6. For a period that begins after an employee has become a member of a Product Team, the rule made known is the product's profits only ("After a move into a Product Team the employee's profit sharing is the product's").
 7. A proposed rule or a modelled effect is never made known as a rule ("A modelled effect is not a rule").
 8. Where no rule covers a case, none is supplied in its place: the case is returned as undecided (entry, Ends when; Error behaviour below).
+9. In the year of a move, the rule made known splits profit share by the time spent in each team, product-to-product moves included, once Accounting & financial reporting has published it ("In the year of a move profit share is split by the time spent in each team"; Human Resources 14).
+10. Figures that feed pay are confirmed against the books before they are issued, and a dispute on the rules is taken here after Product economics & profit participation has heard it ("Calculated figures are confirmed against the books before they are issued"; Financial Advisory 9).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The rule for the year in which an employee moves between a team that shares in corporate profits and a Product Team is asked for | `mgmt.undecided.profit-share-apportionment-in-year-of-move` | No apportionment is supplied; guarantees 4 and 6 still hold for later periods | Stops and raises the open question (entry, open question 1) |
+| The rule for the year of a move is asked for before Accounting & financial reporting has published the time-split rule | `mgmt.undecided.profit-share-apportionment-in-year-of-move` | No apportionment is supplied; guarantees 4 and 6 still hold for later periods | Stops until the rule is published (Human Resources 14 decides that it splits by time; its wording is not yet published) |
+| Calculated figures are to be issued before they are confirmed against the books | Code to be added (see the knock-on notes for this domain) | The figures are not issued (guarantee 10) | Business Support holds them until Accounting & financial reporting confirms them |
 | The rules in force are asked for and none is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | Nothing is made known as a rule | Waits for rules to be set; Open (entry, open question 4) |
 | A rule the Management Team is paid under is to be put in force without the board's approval | `mgmt.not-ready.profit-rule-not-approved-by-board` | The rule is not in force (guarantee 3) | Takes the rule to the board |
 | A rule for the Product, Business Support or Technical Team shares is to be put in force and nothing says who approves it | `mgmt.undecided.profit-rule-approval-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
@@ -86,7 +93,7 @@ Edges to other capabilities of `mgmt:journey/employee-transfer-between-teams` on
 | Pay and reward decisions (`mgmt:capability/pay-and-reward-decisions`) | precedes | Profit participation rule-setting | The role and pay are updated (stage 2) before the change of profit-share eligibility (stage 3); journey map order only |
 | Profit participation rule-setting | precedes | Payroll processing (`mgmt:capability/payroll-processing`) | The change of profit-share eligibility (stage 3) comes before the update of the record and payroll (stage 4); journey map order only |
 
-No edge is reported to HR/payroll system configuration (`mgmt:capability/hr-payroll-system-configuration`), which shares stage 3: the sources do not say whether the eligibility set-up waits for the rule (a `requires`) or runs beside it (open question 2). Outside this journey, Business Support's Profit participation calculation applies the rules made known here; that edge belongs to the journeys that use it.
+The eligibility set-up requires the published time-split rule (Human Resources 14); which Payroll & benefits capability does the set-up (HR/payroll system configuration, `mgmt:capability/hr-payroll-system-configuration`, shares stage 3) is for `mgmt-human-resources` to name, and the `requires` edge follows in the graph. Outside this journey, Business Support's Profit participation calculation applies the rules made known here; that edge belongs to the journeys that use it.
 
 ## Links
 
@@ -98,8 +105,8 @@ No edge is reported to HR/payroll system configuration (`mgmt:capability/hr-payr
 
 ## Open questions
 
-1. The year of a move (entry, open question 1): the one point the journey needs and the rules do not hold. Until it is decided, stage 3 of the journey cannot finish for the period in which the move falls.
-2. How the kind of move reaches this capability, and how the rule reaches Payroll & benefits: no context-map row links Accounting & financial reporting and Payroll & benefits on profit participation, so no cross-domain contract could be written, and whether the eligibility set-up `requires` this capability is not stated.
+1. The year of a move: *settled in principle* (Human Resources 14): profit share is split by time in each team, product-to-product moves included, under a rule Accounting & financial reporting publishes. The rule's wording (how time is measured, partial periods) is not yet published.
+2. How the kind of move reaches this capability, and how the rule reaches Payroll & benefits: no context-map row links Accounting & financial reporting and Payroll & benefits on profit participation, so no cross-domain contract could be written. The eligibility set-up requires the published rule (Human Resources 14).
 3. The board's approval of the rules the Management Team is paid under is decided, but no context-map row names it: the board's rows are "Oversight, approvals, board reporting" with Governance and the corporation's larger capital items with Team budget & profit-share allocation.
 4. Guarantee 7 and precondition 2 rest on the capability's candidate mode (AI-assisted), not on a recorded decision.
 5. Whether a rule decision is made for each move, or the rule in force is only made known (entry, open question 5). This contract is written for the second reading.

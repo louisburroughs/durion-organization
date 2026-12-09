@@ -19,6 +19,7 @@ sources:
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - bss:catalog/contract/escalation-readiness-guidance
   - tech:catalog/contract/escalation-to-management
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
 ---
 
 # Deadlock escalation
@@ -63,12 +64,13 @@ Settled by the sources:
 - **The outcome of an escalated hiring decision only returns the matter to the team.** "The escalation gives direction; the team must then reach consensus itself before anything proceeds. No vacancy is opened and nobody is handed over for employment on the outcome of an escalation alone" (Management domain map, Decisions from review, 5 December 2026).
 - **The escalation never carries the content of coaching.** The Management Team learns which earlier steps were taken from Business Support, "not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"; [coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md)). The team's own record of steps names the steps only.
 - **A draft is not an escalation.** An AI agent may assemble the record of steps already taken; the members decide to escalate and own the case (graph mode reason, a candidate).
+- **An unfulfilled commitment goes to a TMLU review or direct renegotiation first.** That step is a condition before the team escalates; Business Support's coaching stays offered and is never a condition (steward survey, Management 10, 7 December 2026).
 - **Business Support does not escalate for the team.** Its guidance on which steps remain declines to decide or to escalate (`bss:catalog/contract/escalation-readiness-guidance`, guarantee 3; code `bss.declined.escalation-decision-stays-with-team`). Asking for that guidance is not a condition of escalating.
 
 Not settled; each is an open question:
 
 - When a failed consensus counts as a persistent deadlock, and the escalation procedure (domain map, open question 2).
-- Which of the steps the graph description names (direct discussion, renegotiation, facilitation, conflict coaching) must have been taken for a matter that is not a hiring decision.
+- Which of the steps the graph description names (direct discussion, renegotiation, facilitation, conflict coaching) must have been taken for a matter that is neither a hiring decision nor an unfulfilled commitment.
 - How the members' decision to escalate is reached when the team cannot reach consensus, and whether one member may escalate.
 - What an escalation holds.
 - What the Management Team's outcome is for the team when the matter is not a hiring decision.
@@ -100,7 +102,7 @@ An unresolved issue may concern named members (a disagreement over a TMLU commit
 ## Open questions
 
 1. **Escalation procedure and persistent deadlock.** Both are still to define (domain map, open question 2; journey stage 3, gap).
-2. **Steps that must come first.** Only for a hiring decision is an order decided (consensus facilitation, then escalation). For any other matter no source says which steps are required.
+2. **Steps that must come first.** Decided for a hiring decision (consensus facilitation, then escalation) and for an unfulfilled commitment (a TMLU review or direct renegotiation; steward survey, Management 10). For any other matter no source says which steps are required.
 3. **The decision to escalate.** How members who cannot reach consensus decide to escalate, and whether one member may escalate alone.
 4. **What an escalation holds,** and how a matter resting on a member's TMLU or on candidates is put to the Management Team.
 5. **The outcome for other matters.** The decision of 5 December 2026 speaks of hiring decisions; whether the Management Team's resolution of another matter binds the team or returns it is not recorded. The journey's outcome reads "The matter is resolved, by the team or by the Management Team".

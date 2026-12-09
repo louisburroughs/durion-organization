@@ -30,9 +30,10 @@ operations:
     when_to_use: >-
       Use it when the support service is set up or reviewed, a release is to be prepared for, or an agreed customer experience design is carried into support.
       A person proposes; AI supplies analysis and drafts.
+      The proposal sets the limits within which AI answers support requests and what makes a case escalated, disputed or sensitive, designed against the promised service levels.
     when_not_to_use: >-
       It puts nothing into effect and buys nothing.
-      It assumes no promised service level, sets no limit for AI answering and assumes no self-service channel while those are open.
+      It assumes no promised service level while the read link from the contract register is not recorded.
     inputs:
       - fact: "Support performance results"
         from: "pt:subdomain/customer-support"
@@ -53,7 +54,7 @@ operations:
         from: "pt:subdomain/customer-onboarding-education"
         personal_data: false
         required: conditional
-        note: "When self-service is a channel; how it reaches customers is open (contract open question 5)."
+        note: "When self-service is a channel: published from one source to the help centre and as in-product help (steward survey, Shared Operations other 19)."
       - fact: "Incident handling"
         from: "pt:subdomain/sre"
         personal_data: false
@@ -70,21 +71,19 @@ operations:
         required: conditional
         note: "When preparing for a release."
       - fact: "Promised service levels"
-        from: "open"
+        from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
-        required: open
-        note: "No row from Sales & customer contracts (contract open question 1)."
+        required: always
+        note: "Read from the contract register (steward survey, Customer Experience 6); the read link needs agreement from pt-go-to-market and has no context-map row yet (contract open question 1)."
     outputs:
       - fact: "Proposed support service design"
         to: "open"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 5]
+    guarantees: [1, 5, 6, 7]
     errors:
       - "pt.undecided.promised-service-levels-to-customer-support-not-agreed"
-      - "pt.undecided.support-case-limits-for-ai"
       - "pt.undecided.support-escalation-alignment-with-sre-not-agreed"
-      - "pt.undecided.help-content-channel-to-customers"
       - "pt.undecided.support-service-design-content-undefined"
       - "pt.undecided.support-design-to-team-decision-handover-not-agreed"
       - "pt.declined.support-measures-are-not-a-decision"
@@ -97,7 +96,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The proposal goes to the team's consensus over no recorded row; service levels, AI limits, escalation alignment, the self-service channel and a design's content are open (contract open questions 1 to 5 and 7)."
+    open_note: "The proposal goes to the team's consensus over no recorded row; the read link for service levels, escalation alignment and the rest of a design's content are open (contract open questions 1, 3, 4 and 7). AI limits and the self-service channel are settled (steward survey, Customer Experience 6; Shared Operations other 19)."
 
   - id: "pt:operation/support-service-design/record-agreed-design"
     purpose: "Record a support service design the team has agreed by consensus as the way the product's support works."
@@ -125,7 +124,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "pt.not-ready.support-service-design-not-agreed"
       - "pt.not-found.team-decision-not-recorded"

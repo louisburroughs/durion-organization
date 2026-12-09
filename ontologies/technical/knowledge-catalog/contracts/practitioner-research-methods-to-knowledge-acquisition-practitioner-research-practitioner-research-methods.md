@@ -11,7 +11,7 @@ context_map_link:
   carries: "practitioner research methods"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/practitioner-research-methods, pt:subdomain/knowledge-acquisition-practitioner-research]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, guidelines/product-ontology/04-practitioner-research.md, tech:catalog/capability/practitioner-research-safeguards, tech:catalog/specification/practitioner-research-safeguards, tech:catalog/contract/practitioner-research-safeguards, tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention, bss:catalog/contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, guidelines/product-ontology/04-practitioner-research.md, tech:catalog/capability/practitioner-research-safeguards, tech:catalog/specification/practitioner-research-safeguards, tech:catalog/contract/practitioner-research-safeguards, tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention, bss:catalog/contract/privacy-data-protection-to-knowledge-acquisition-practitioner-research-privacy-requirements, "ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)"]
 ---
 
 # Practitioner research methods to Knowledge acquisition & practitioner research, practitioner research methods: cross-domain contract
@@ -49,7 +49,7 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Practitioner research methods | Make the methods and the set safeguards available; say which published requirements and retention rules each safeguard follows | Approve, stop or run a team's research; obtain consent; hold or dispose of research records; set a privacy requirement or retention period; offer a draft as a safeguard |
-| Knowledge acquisition & practitioner research | Take up the methods; run its own research under them; hold its research records and carry out the retention rule for them | Treat a safeguard as replacing a published privacy requirement or retention rule: those stand as Business Support publishes them. How far a safeguard binds beyond them is open (open question 2) |
+| Knowledge acquisition & practitioner research | Take up the methods; run its own research under them; hold its research records and carry out the retention rule for them | Treat a safeguard as replacing a published privacy requirement or retention rule: those stand as Business Support publishes them. Beyond them, a safeguard is offered for adoption and binds the team only where Standards approves it (Knowledge Engineering 1) |
 
 ## Shared meaning
 
@@ -79,6 +79,6 @@ Kind of interface: an **open host service** ("Knowledge Engineering → Product 
 ## Open questions
 
 1. How a team is told that a safeguard changed, and which teams use which method ("No capability covers notifying teams of a safeguard change, and there is no record of which teams use which research method", gap, `tech:journey/practitioner-safeguard-update`, stage 4).
-2. How far a safeguard binds a team beyond the published privacy requirement or retention rule it carries out (`pt:catalog/capability/research-privacy-safeguards`, open question 4). Needs agreement from `pt-product-ontology`.
+2. Settled 7 December 2026 (Knowledge Engineering 1): offered for adoption; binding only where Standards approves a safeguard or where it carries Business Support's privacy policy. The Product Team's entry (`pt:catalog/capability/research-privacy-safeguards`, open question 4) still lists it as open.
 3. The interview and observation methods carried by the same row have no contracts yet.
 4. Needs agreement from `pt-product-ontology`: the Product Team side is stated only as its context map states it.

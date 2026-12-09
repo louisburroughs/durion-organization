@@ -26,8 +26,9 @@ operations:
     when_not_to_use: >-
       Do not use it to decide the deal or its commercial terms: those are the team's and
       arrive as input facts, never as something this operation approves. Do not use it for
-      the transaction contracts of a sale or spin-off until the open question on scope is
-      settled.
+      financing documents: financing counsel drafts them, instructed by the named Finance &
+      Investor Relations subdomain (bss-119). Do not use it for the transaction contracts of
+      a sale or spin-off until the open question on scope is settled.
     inputs:
       - fact: "The contract request and the deal facts"
         from: "pt:subdomain/sales-customer-contracts"
@@ -44,15 +45,25 @@ operations:
         personal_data: false
         required: conditional
         note: "For a vendor contract."
+      - fact: "The adopted security and privacy terms"
+        from: "open"
+        personal_data: false
+        required: conditional
+        note: "The terms the team adopted from the security and privacy checks' recommended terms, brought with its request (Data Management & Security 12). From the team that asks."
+      - fact: "The party's screening result"
+        from: "mgmt:capability/sanctions-and-export-screening"
+        personal_data: true
+        required: always
+        note: "Drafting waits until it is on record (Risk & Compliance 12). Personal data where the counterparty is a person."
     outputs:
       - fact: "The drafting instruction"
         to: "external party: third-party legal expert service"
         personal_data: true
-    preconditions: [1, 2, 4]
-    guarantees: [2, 6]
+    preconditions: [1, 2, 4, 7]
+    guarantees: [2, 6, 10, 11]
     errors:
       - "bss.not-ready.contract-deal-facts-not-given"
-      - "bss.undecided.transaction-contract-support-scope"
+      - "bss.declined.financing-documents-not-drafted-in-contract-support"
       - "bss.undecided.personal-data-to-legal-expert-service"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/contract-drafting/hand-over-drafting-instruction"
@@ -67,7 +78,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the instruction, as worded, goes to the third-party expert service."
     open: true
-    open_note: "Whether the capability covers a sale's transaction contracts, whether the service is the context map's External law firms party, and what may go to the service when a draft names a person are open (contract open questions 1, 3 and 6)."
+    open_note: "Financing documents are not drafted here (bss-119, 9 December 2026). Whether the capability covers a sale's transaction contracts, whether the service is the context map's External law firms party, and what may go to the service when a draft names a person are open (contract open questions 1, 3 and 6). No error code yet for a missing screening result (precondition 7)."
 
   - id: "bss:operation/contract-drafting/record-service-draft"
     purpose: "Record the contract the third-party expert service drafted for an instruction that was handed over."
@@ -128,7 +139,7 @@ operations:
         to: "bss:role/contract-counsel"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 10]
     errors:
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/contract-drafting/propose-contract-draft"

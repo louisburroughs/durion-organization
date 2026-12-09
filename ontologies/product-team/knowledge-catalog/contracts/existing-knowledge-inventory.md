@@ -15,6 +15,10 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080)
 ---
 
 # Existing knowledge inventory: capability contract
@@ -26,7 +30,8 @@ Promises the team that every artifact its product already holds is listed with i
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The decision to build | That the team has decided by consensus to build the ontology of the product it runs | Consensus decisions & escalation (journey trigger, stage 1) | no | always |
-| The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | Product engineering. Open: no context-map row carries them here (open question 1) | open (open question 3) | always |
+| The existing artifacts | The product's documents, code, decision records, stories, contracts, tool artifacts and agent configuration, by where they are held | Product engineering. Open: no context-map row carries them here (open question 1) | some may; such an artifact is listed by kind only (Product Ontology 4) | always |
+| Technical Team drafts | Drafts produced from the product's code and stories, labelled as proposals | Technical Team (Ontology engineering methods; `tech:capability/reverse-engineer-existing-product`), at the team's request (Product Ontology 17). Open: no row lands here | no | when the team asks for them |
 | The proposed ontology, for a new venture | The proposed ontology and the proposing team's findings | New product & ontology proposals. Open: the row "proposed ontology" lands in Domain modeling & context mapping (open question 2) | no | in `pt:journey/initial-ontology-establishment` only |
 | The target of each artifact | The concept kind and folder an artifact becomes, or "asset", or "leave where it is and link" | Domain modeler (graph contributing role) | no | always |
 | Generated artifacts | Which artifacts are generated, from what source, by which generator | Product engineer (graph contributing role) | no | when an artifact is generated |
@@ -39,6 +44,9 @@ Promises the team that every artifact its product already holds is listed with i
 | --- | --- | --- | --- |
 | The inventory | Each artifact with its kind, target, confirmed authority, confirmed currency and whether it is generated (source and generator) | Knowledge acquisition & practitioner research; read by the Domain modeler and the Catalog steward | no |
 | Currency judgements | The artifacts confirmed stale or historical, to be marked as superseded or historical | Catalog stewardship & change control (graph relation; journey stage 6) | no |
+| Personal-data material, by kind | The artifacts that hold personal data, listed by kind only | Research privacy safeguards (same subdomain; Product Ontology 4) | no (kind only) |
+| Gaps for the steward | Conflicts between stories and code | Catalog steward, Catalog stewardship & change control (Product Ontology 17) | no |
+| The approved inventory, for IP recording | That the inventory is complete, so the bundle can be recorded as Durion IP by notice | Intellectual property support, Business Support (`bss:capability/ip-recording`; Product Ontology 15). Open: no row | no |
 
 ## Preconditions
 
@@ -54,6 +62,9 @@ Promises the team that every artifact its product already holds is listed with i
 4. An artifact confirmed stale or historical is passed to Catalog stewardship & change control to be marked, and is never brought in as current (scenario "What is not current is passed on to be marked, not brought in as current").
 5. The inventory approves no meaning and makes no rule: nothing in an artifact becomes approved knowledge through it (scenario "Listing an artifact as accepted meaning does not approve it into the catalog"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`).
 6. Nothing in the inventory stands before the Practitioner researcher approves it (graph mode; candidate).
+7. An artifact holding personal data is listed by kind only, its content is not copied into the inventory, and it is passed to Research privacy safeguards (scenario "An artifact holding personal data is listed by kind and passed to the safeguards"; Product Ontology 4).
+8. A Technical Team draft is taken in only as a labelled proposal the team has reviewed; screen and endpoint stories are recorded as evidence, and each conflict between a story and the code is listed as a gap for the Catalog steward (scenarios "Drafts from the Technical Team are labelled proposals the team reviews" and "Screen and endpoint stories become evidence and conflicts with code are gaps"; Product Ontology 17).
+9. Once approved, the inventory is handed on so the bundle can be recorded as Durion IP by notice, updated whenever its origin changes (scenario "The bundle's IP notice follows the inventory"; Product Ontology 15). The recording itself is Business Support's.
 
 ## Error behaviour
 
@@ -67,7 +78,7 @@ All codes are *new*, reported in the run's notes for the team's `errors.md`.
 | The inventory is to be used or handed on and has not been approved | `pt.not-ready.inventory-not-approved` | Nothing is handed on (guarantee 6) | Take it to the Practitioner researcher |
 | The Practitioner researcher declines the inventory | `pt.declined.inventory-not-accepted` | Nothing is handed on | Complete or correct it and propose it again |
 | The inventory is asked to approve an artifact's meaning into the catalog | `pt.not-permitted.inventory-approves-no-meaning` | Nothing is approved (guarantee 5) | Take the meaning to the catalog (Evidence handoff, then Meaning approval) |
-| An existing artifact holds personal data and no rule says how it is listed or where it goes | `pt.undecided.existing-artifact-with-personal-data` | It is listed by kind only; its content is not copied into the inventory | Stop and raise the open question (open question 3) |
+| A Technical Team draft is to be taken in before the team has reviewed it | `pt.not-ready.technical-draft-not-reviewed` | It stays a proposal (guarantee 8) | Review it in the team |
 | The existing artifacts are to be received from Product engineering and no context-map row carries them | `pt.undecided.existing-artifacts-source-link` | Nothing is assumed about what is handed over | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
@@ -82,7 +93,9 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 | --- | --- | --- | --- |
 | `pt:capability/ontology-bundle-setup` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5; guide 8, step 2 before step 3. Order only |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/rag-source-curation` | Both at stage 5 with no order given |
-| `pt:capability/existing-knowledge-inventory` | parallel_with | `tech:capability/reverse-engineer-existing-product` | Both at stage 5 with no order given |
+| `pt:capability/existing-knowledge-inventory` | parallel_with | `tech:capability/reverse-engineer-existing-product` | Both at stage 5 with no order given; the drafts come only at the team's request (Product Ontology 17) |
+| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | The IP notice follows the inventory (Product Ontology 15): IP recording is used at stage 6 of `pt:journey/existing-product-ontology-build`, after the inventory at stage 5 (open register pt-080). Proposed; graph change listed in the open register apply notes |
+| `pt:capability/existing-knowledge-inventory` | triggers | `pt:capability/research-privacy-safeguards` | Personal-data material is passed to the safeguards (Product Ontology 4). Proposed; graph not yet changed |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/catalog-version-history` | Both at stage 6; the graph sends currency judgements to Catalog stewardship, but no source says the history waits on them |
 | `pt:capability/existing-knowledge-inventory` | precedes | `pt:capability/strategic-domain-modeling` | Stage 6 before stage 7; guide 8, step 3: "List every existing artifact before writing anything" |
 
@@ -91,13 +104,13 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 - Capability entry: [`../capabilities/existing-knowledge-inventory.md`](../capabilities/existing-knowledge-inventory.md)
 - Specification: [`../specifications/existing-knowledge-inventory.feature`](../specifications/existing-knowledge-inventory.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)
-- Decisions: none recorded.
+- Decisions: steward survey, Product Ontology 4, 15 and 17 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none. Currency judgements pass inside the Product Ontology domain (shared kernel). No row carries the existing artifacts from Product engineering, the proposed ontology to this subdomain, or the Technical Team's ontology methods to this subdomain.
 
 ## Open questions
 
 1. No context-map row carries the existing artifacts from Product engineering (entry, open question 1).
 2. The row "proposed ontology" lands in Domain modeling & context mapping, not here (entry, open question 2).
-3. Existing artifacts holding personal data (entry, open question 3). The flag on "The existing artifacts" is open until it is answered.
+3. *Decided* (Product Ontology 4): guarantee 7.
 4. Where the inventory is kept, for how long, and whether it is redone during the build (entry, open question 4).
 5. Whether the Domain modeler's target judgement needs confirming like authority and currency (entry, open question 5).

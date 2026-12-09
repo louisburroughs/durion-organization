@@ -14,6 +14,9 @@ sources:
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Delegated limits publication
@@ -47,7 +50,7 @@ In `bss:journey/contract-request-to-signature`, stage 6, "Check against the dele
 
 ## Ends when
 
-The limits the Management Team set stand in the one service catalog, and the delegated signature limit can be read there by whoever checks the contract. Whether the contract is within the limit, and who signs it, is decided elsewhere (Signature routing; in the Product Team, Contract signature routing; above the limit, Above-limit contract signature in the Management Team).
+The limits the Management Team set stand in the one service catalog, and the delegated signature limit can be read there by whoever checks the contract. Whether the contract is within the limit, and who signs it, is decided elsewhere: the one limit check sits in Contract support's Signature routing, which the other capabilities (among them the Product Team's Contract signature routing) call, and a contract above the limit goes to Above-limit contract signature in the Management Team; the check routes, it does not approve (decisions-steward-survey.md, Service Management 7, as amended in review; same as Legal 1). The Product Team's Contract signature routing and Outside service contracting call that one check and publish none of their own; no second limit check is published here (conflict 10). The within-limit signer is a Contract support role named on Governance's list of delegated signatories; nobody signs above the limit, which goes to Governance. The same holds for every limit: each has one check, which other capabilities call and which reads the value published here, and above a limit a team may plan the item but the Management Team decides it, as for signature (product-team decisions-steward-survey.md, Finance 11). The values themselves are still not defined (open question 1).
 
 ## Exceptions
 

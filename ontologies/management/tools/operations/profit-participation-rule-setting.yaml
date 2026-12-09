@@ -60,8 +60,8 @@ operations:
       profits into a Product Team, or the reverse.
     when_not_to_use: >-
       Never hand it who the employee is: it is asked about a kind of move only. It sets nobody's
-      eligibility, which is done in Payroll & benefits. It gives no apportionment for the period
-      in which the move falls, because no rule exists.
+      eligibility, which is done in Payroll & benefits. For the year of the move it gives the
+      time-split rule only once Accounting & financial reporting has published it.
     inputs:
       - fact: "The kind of move"
         from: "open"
@@ -69,11 +69,11 @@ operations:
         required: always
         note: "Open: it comes from Human Resources, and no context-map row carries it (contract open question 2)."
     outputs:
-      - fact: "The rule that applies to a kind of move"
-        to: "open"
+      - fact: "The rule that applies to a kind of move, with the time-split rule for the year of the move"
+        to: "mgmt:subdomain/payroll-benefits"
         personal_data: false
     preconditions: [1, 4]
-    guarantees: [4, 5, 6, 8]
+    guarantees: [4, 5, 6, 8, 9]
     errors:
       - "mgmt.undecided.profit-share-apportionment-in-year-of-move"
       - "mgmt.not-ready.profit-participation-rules-not-in-force"
@@ -84,7 +84,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How the rule reaches Payroll & benefits is open: no context-map row links the two subdomains on profit participation (contract open question 2). Whether the journey means a rule decision per move is open (open question 5). The reverse move carries no guarantee (open question 6)."
+    open_note: "The eligibility set-up in Payroll & benefits requires the published time-split rule (Human Resources 14), so the rule goes there; no context-map row links the two subdomains on profit participation yet (contract open question 2). The rule's wording is not published. Whether the journey means a rule decision per move is open (open question 5). The reverse move carries no guarantee (open question 6)."
 
   - id: "mgmt:operation/profit-participation-rule-setting/propose-rule"
     purpose: "Prepare a proposed rule or change, with its modelled effect on the teams' shares."
@@ -209,8 +209,8 @@ events:
     operation: "mgmt:operation/profit-participation-rule-setting/publish-rules-in-force"
 
 open_questions:
-  - "No rule says how profit share is apportioned in the year of a move between teams; check-rule-for-move returns mgmt.undecided.profit-share-apportionment-in-year-of-move for that period."
-  - "The calculated allocations that come back from Business Support are named as an input fact of the contract; no operation receives or confirms them, because whether they are confirmed here is not stated."
+  - "In the year of a move profit share is split by time (Human Resources 14), but the rule is not yet published; until it is, check-rule-for-move returns mgmt.undecided.profit-share-apportionment-in-year-of-move for that period. No operation publishes the time-split rule apart from record-rule-in-force and publish-rules-in-force."
+  - "Calculated figures are confirmed against the books in Accounting & financial reporting before issue (Business Support Financial Advisory 9). No operation here confirms them: the confirming capability is mgmt:capability/calculated-allocation-confirmation (open register items mgmt-077 and bss-027), with its own tool design."
   - "No context-map row carries the kind of move in, or the rule out to Payroll & benefits; check-rule-for-move has open ends on both sides and no event."
   - "The board's approval is an input fact with no context-map row; no approve operation is designed for the board, and none for the other teams' rules while the approver is not stated."
   - "The configuration of the finance system to apply the rules is another capability of the same subdomain (Finance system configuration); no operation or event is defined for it."

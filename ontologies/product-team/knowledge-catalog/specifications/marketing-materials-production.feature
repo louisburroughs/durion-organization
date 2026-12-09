@@ -9,7 +9,7 @@
 #          pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning;
 #          bss:catalog/policy/marketing-and-analytics-methods-and-training-only
 # Not specified because undecided: who checks material against advertising and marketing-consent rules before
-#          release; whether material passes the disclosure gate; how far corporate brand rules bind it; how material
+#          release; whether material passes the disclosure gate; how material
 #          in circulation is found after a change of meaning; whether material may name a person.
 #          See Open questions in capabilities/marketing-materials-production.md.
 Feature: Marketing materials production

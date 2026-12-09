@@ -16,6 +16,8 @@ sources:
   - mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
   - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Reserved authority definition
@@ -60,11 +62,14 @@ Settled by a source:
 - **Reserved authority is not line management.** "The Management Team holds reserved authority; it is not a line-management layer" (Management domain map, Scope). The definition is a published constraint, never a routine approval of a team's decisions.
 - **Board and officer approvals stay.** "Corporate board and officer approvals continue to apply" (operating model, Management Team).
 
+- **Who agrees the definition.** The Management Team agrees the definition or a change by consensus, and the board then approves it: rules defining reserved authority are in the board's reserved set (steward survey decisions, Strategy & Governance 1). A change is in force only once the board has approved it.
+- **Who may change the business model.** The business model sits in Strategy and is decided by Management Team consensus, the default for corporate decisions; it is not in the board's reserved set (Strategy & Governance 1 and 2).
+- **The board's reserved set.** The board approves signatories and the bank mandate, company-level transactions, a product sale or spin-off, appointing the outside auditor, rules defining reserved authority, the risk appetite, the profit rules the Management Team is paid under, larger capital spending, the C-level roles and changes to its own membership. The set holds the board approvals recorded so far and any that a later recorded decision adds (Strategy & Governance 1).
+
 Not settled; each is an open question:
 
-- Who may change the business model.
 - A matter that neither the explicit list nor the operating model's table names, raised by a team other than a Product Team.
-- Who agrees the definition, and whether the board or the proposed constitution fixes it.
+- Whether the proposed constitution, once written, fixes the definition.
 
 ## Rules it depends on
 
@@ -94,10 +99,10 @@ Each reserved decision already written as a rule; the definition is where they a
 
 ## Open questions
 
-1. **Who agrees the definition** or a change to it: the Management Team's consensus (journey stage 4), the CEO and the CTO (graph, contributing roles), the board ("Which rules need board approval is not decided"), or the proposed constitution, which "formalizes authority" (operating model) and is not written.
+1. *Settled* (Strategy & Governance 1): the Management Team agrees the definition by consensus and the board approves it. Left open: whether the proposed constitution, which "formalizes authority" (operating model) and is not written, will fix it.
 2. **Which list is the definition.** The Product Team context map's design rule names six reserved decisions; the operating model's table adds replacing the product mandate, abandoning a product, materially changing corporate obligations, deciding matters outside the team and corporate signature authority; later decisions add more (for example declared emergencies as "a reserved authority"). No single consolidated list is recorded.
-3. **Who may change the business model** (graph description). Not recorded.
-4. **Teams other than Product Teams.** "Everything else is the team's to decide by consensus" is written for a Product Team. Whether the same residual rule holds for the Business Support and Technical Teams is not recorded.
+3. *Settled* (Strategy & Governance 1 and 2): the business model is changed in Strategy by Management Team consensus.
+4. *Settled* (Strategy & Governance other 19): inside a team other than a Product Team a role holder's approval suffices for routine internal work; what the team reports or commits outward needs the team's consensus, recorded in its decision record.
 5. **How the definition reaches the teams.** No context-map row carries it to a team's Consensus decisions & escalation; the Governance rows to the teams carry limits, the code of conduct and the conflict-of-interest rule.
 6. **The executive decision list** (Management domain map, open question 6, tabled) stands beside the definition; how a change to one is kept consistent with the other is not recorded.
 7. **Law** (Delaware, US, for the entity; then Canada): what is reserved to the board or shareholders by law or the corporate documents is not in the RAG.

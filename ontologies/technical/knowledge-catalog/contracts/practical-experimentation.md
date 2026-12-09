@@ -16,6 +16,7 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Practical experimentation: capability contract
@@ -32,6 +33,7 @@ Promises the Technical Team that an experiment runs only in a ready tools-develo
 | The vendor and licence assessment | Whether the candidate's vendor and licence fit, as approved | Component sourcing (`tech:capability/vendor-and-licence-assessment`, stage 2). Open: whether the trial waits for it, and no context-map row (entry, open questions 1 and 5) | no | Open |
 | The trial of an agent framework | What the Agent tooling engineer tried with the framework as an experiment | Agent tooling engineer (`tech:role/agent-tooling-engineer`), contributing role in the graph. Open: division with Agent framework evaluation (entry, open question 4) | no | when the item is an agent framework or automation tool |
 | Data to work on | Data the trial needs | Open: which data may enter a sandbox (entry, open question 2) | Open | Open |
+| The researcher's agreement to host a learning member | That the Technology researcher running the experiment agrees to host a member whose plan includes joining it | Technology researcher (`tech:role/technology-researcher`); steward survey decision, Talent Development 8 | no | when a learning member is to join the experiment |
 
 ## Outputs
 
@@ -56,6 +58,7 @@ Promises the Technical Team that an experiment runs only in a ready tools-develo
 2. An experiment has recorded findings only when a person holding the Technology researcher role has stated what it is to prove and confirmed what it found; work an AI agent did is not findings by itself ("A person decides what an experiment proves and confirms what it found"). Rests on the graph's candidate mode.
 3. The experiment findings say what was tried and what was learned, and the item is either put forward with its promising results for generalization and validation, or set aside with the reason ("Findings are recorded and the item is put forward or set aside").
 4. Findings are not a recommendation: nothing is recorded as recommended, nothing is bought, and no team is asked to adopt anything ("Findings are not a recommendation"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`).
+5. A learning member joins an experiment only when the Technology researcher running it has agreed to host the member ("A learning member joins an experiment only when its researcher agrees to host"; steward survey decision, Talent Development 8).
 
 Not promised, because nothing recorded supports it: that a trial waits for vendor and licence assessment or licence clearance (entry, open question 1); any reply to an origin team (entry, open question 6); that findings reach Build-or-buy evaluation (entry, open question 5); how long findings are kept (entry, open question 3).
 
@@ -70,6 +73,7 @@ Not promised, because nothing recorded supports it: that a trial waits for vendo
 | Findings are to be recorded, read as findings or passed on, and the Technology researcher has not confirmed them | `tech.not-ready.experiment-findings-not-confirmed` | The experiment has no recorded findings (guarantee 2) | The Technology researcher confirms or reworks them |
 | An experiment or its findings are asked for and none is recorded | `tech.not-found.experiment-not-found` | Nothing changes | Checks which experiment is meant |
 | The experiment is asked to run in production or to reach a production system, to record a recommendation, to buy or license something, or to offer the item to another team as tried | `tech.declined.outside-practical-experimentation` | Nothing runs in production, is recommended, bought or offered (guarantees 1 and 4) | Goes to the recommendation and adoption register for a recommendation; to Component sourcing for buying; to Generalization & validation for reuse |
+| A learning member is to join an experiment and its researcher has not agreed to host | Code to be defined (proposed in the survey knock-on notes) | The member does not join (guarantee 5) | Asks the Technology researcher to agree, or the member and mentor plan another experiment |
 | The trial needs data, and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No such data is used | Stops and raises the open question (entry, open question 2) |
 | The trial needs a trial-only licence or evaluation agreement, or is to start before the vendor and licence assessment, and no rule says who may accept it or whether the trial waits | `tech.undecided.trial-licence-terms-not-defined` | Nothing is accepted on Durion's behalf | Stops and raises the open question (entry, open question 1) |
 | Findings are to go to Build-or-buy evaluation or to Automation & agent tooling, or it is needed whether this capability or Agent framework evaluation records a framework trial | `tech.undecided.experiment-findings-handover-not-agreed` | The findings stand where they are recorded; nothing crosses on an assumed link | Stops and raises the open question (entry, open questions 4 and 5) |

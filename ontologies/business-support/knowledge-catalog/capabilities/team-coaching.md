@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/team-coaching]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)]
 ---
 
 # Team coaching
@@ -30,11 +30,11 @@ Candidate, from the graph: **AI-assisted**, **in-house**. "A person must read th
 
 A team asks for coaching. Coaching is "requested like any other service" (context map, section 1, "Service catalog & service levels | Team & individual coaching | coaching and conflict coaching services").
 
-In `bss:journey/new-member-onboarding` that is stage 2, "Introduction to the team's ways of working", where the team coached is the Business Support Team itself (the graph relates this capability to `bss:domain/team-management` as "recipient of coaching on self-management"). Whether the team asks for coaching each time a member joins is not recorded (open question 2).
+In `bss:journey/new-member-onboarding` that is stage 2, "Introduction to the team's ways of working", where the team coached is the Business Support Team itself (the graph relates this capability to `bss:domain/team-management` as "recipient of coaching on self-management"). The coaching proceeds: it is given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6). Whether the team asks for coaching each time a member joins is not recorded (open question 2).
 
 ## Ends when
 
-Open (open question 3). No source says when a coaching engagement has ended or who says so. The ways of working are the team's own: the domain map has coaching "helping them build their own sustainable solutions".
+Business Support reports to the team when its help ends, so that the record of the request closes (steward survey, Coaching & Advice 4). What else is kept is Open (open question 3). The ways of working are the team's own: the domain map has coaching "helping them build their own sustainable solutions".
 
 ## Exceptions
 
@@ -75,9 +75,9 @@ This entry, its specification and its contract were written for the first of the
 
 ## Open questions
 
-1. No context-map row links Team & individual coaching with the Business Support Team's own Team Management; "Four of the five Team Management subdomains have no recorded links yet" (context map, section 1). The graph's `relates_to` edge is the only source for the Business Support Team as recipient. With it comes a point no source covers: the coach is a member of the team coached. The like point for a hiring disagreement is parked, not decided (domain map, Decisions from review, 5 December 2026).
-2. Whether team coaching is part of every new member's introduction, or only when the team asks. The journey lists it in stage 2; the context map makes coaching a requested service. The scenarios follow the context map.
-3. When a coaching engagement ends, who says so, and what is kept of it. The context map keeps engagement and case notes inside the subdomain; it does not say what they hold or for how long (the retention schedule reaches them; no period is recorded).
+1. No context-map row links Team & individual coaching with the Business Support Team's own Team Management; "Four of the five Team Management subdomains have no recorded links yet" (context map, section 1). The graph's `relates_to` edge is the only source for the Business Support Team as recipient. That the coach is a member of the team coached is settled: a Coaching & Advice member who is not party to the matter coaches, or the team buys an outside coach within its limits (steward survey, Coaching & Advice 6).
+2. Closed (Business Support steward survey, Team Management 16): coaching is offered on request, not built into every new member's introduction. The journey's stage 2 still lists it; the scenarios follow the decision.
+3. What is kept of a coaching engagement. Business Support reports when its help ends (steward survey, Coaching & Advice 4). The context map keeps engagement and case notes inside the subdomain; it does not say what they hold or for how long (the retention schedule reaches them; no period is recorded).
 4. How a request for a confidential service is recorded at intake (`bss.undecided.confidential-request-record`), in service usage and in usage reports (existing undecided codes of Service Management).
 5. What AI may be given of what the team says. The graph has AI helping to prepare sessions and materials; no source says what it may read, and no law on the point is in the RAG (US federal and the states involved, which are not listed; Canada).
 6. Other uses: coaching before a member's removal (`pt:journey/member-removal`), in a disagreement (`pt:journey/member-disagreement-resolution`), of mentors in the Technical Team, and the kaizen and gemba walks (a separate responsibility of the same subdomain). None is covered here.

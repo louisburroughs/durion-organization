@@ -7,12 +7,14 @@
 #          "Security, identity & compliance" and "Production operations"),
 #          ontologies/technical/domain-models/journey-map.md (Advisory for a faulty shared component),
 #          ontologies/business-support/domain-models/journey-map.md (Remediating a known vulnerability, stage 3),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/security-policies-published-once-for-every-team
-# Not covered, because undecided: whether an advisory waits for the security rating; whether and by when an
-# adopting team must act; how teams not shown in the register are reached; the hand-overs with no context-map
+# Not covered, because undecided: how a correction or withdrawal for a vulnerability is joined to Vulnerability
+# tracking's single notice; whether and by when an adopting team must act; the hand-overs with no context-map
 # row; withdrawing the standard billing integration; who confirms the fault and what follows an advisory found
 # wrong. See Open questions in capabilities/component-advisory-and-withdrawal.md.
 Feature: Component advisory and withdrawal
@@ -49,3 +51,16 @@ Feature: Component advisory and withdrawal
     When the team decides how to fix its own product
     Then nothing is required of the team by the advisory itself
     And what binds the team comes only from an approved standard or a Business Support security or privacy policy
+
+  Scenario: A packaged innovation not taken into the set is not warned about here
+    Given an item is only a packaged innovation and has not been taken into the maintained reusable set
+    When it is found faulty after adoption
+    Then no advisory is drafted in Reusable frameworks & components
+    And Packaging & dissemination warns its adopters and corrects or withdraws it
+
+  Scenario: A vulnerability reaches the owning team in one notice
+    Given a vulnerability affects a shared component in the maintained reusable set
+    When the owning teams are to be told
+    Then the single notice is sent from Vulnerability tracking in Security operations & incident response, at once within severity rules, with the rating following
+    And the adopters are found from each team's shipped-component inventory
+    And no second security notice is sent from Reusable frameworks & components

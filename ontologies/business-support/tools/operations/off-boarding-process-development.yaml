@@ -52,7 +52,7 @@ operations:
         from: "bss:subdomain/records-management-retention"
         personal_data: false
         required: conditional
-        note: "Before the process says anything about data. Open: no context-map row carries them to Contract support."
+        note: "For the data steps only; the process and the rules are drafted in parallel (Data Management & Security 15). Open: no context-map row carries them to Contract support."
     outputs:
       - fact: "The drafted process"
         to: "bss:role/contract-counsel"
@@ -95,8 +95,13 @@ operations:
       - fact: "The approved data rules"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
-        required: open
-        note: "Whether the process may be published before the data rules are approved is open (contract open question 3)."
+        required: conditional
+        note: "For the data steps only; the rest of the process is published without waiting for them (Data Management & Security 15)."
+      - fact: "The privacy check"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "For the data steps; carried inside the process to Automation & agent tooling (Data Management & Security 15)."
     outputs:
       - fact: "The published off-boarding process"
         to: "pt:subdomain/customer-success-accounts"
@@ -108,7 +113,7 @@ operations:
         to: "bss:subdomain/contract-support"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 5, 6]
+    guarantees: [1, 2, 5, 6, 8, 11, 12]
     errors:
       - "bss.not-permitted.off-boarding-process-published-without-role-holder"
       - "bss.not-ready.contract-ending-terms-not-reviewed"
@@ -148,7 +153,6 @@ operations:
     guarantees: [3]
     errors:
       - "bss.undecided.contract-support-handover-message"
-      - "bss.undecided.departure-from-off-boarding-process"
     permission: "bss:permission/off-boarding-process-development/record-off-boarding-feedback"
     callers:
       roles:
@@ -156,7 +160,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries feedback back from Customer success & accounts (contract open question 1)."
+    open_note: "No context-map row carries feedback back from Customer success & accounts (contract open question 1). A team's departure from a non-binding part of the process, with its recorded reason, is feedback of this kind (Legal 13); where the reason is kept is open."
 
   - id: "bss:operation/off-boarding-process-development/read-off-boarding-process"
     purpose: "Read the current off-boarding process and the record of its publication."

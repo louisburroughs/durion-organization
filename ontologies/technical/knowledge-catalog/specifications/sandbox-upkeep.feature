@@ -6,13 +6,15 @@
 #          "Production operations"; Decisions from review, "Lab environments" and "How far do legal holds
 #          and the retention schedule reach?"), ontologies/technical/domain-models/journey-map.md (Retiring
 #          agent tooling or a generator, stage 5; Providing a tools-development sandbox, stages 5 and 6),
-#          graph mode reason of tech:capability/sandbox-upkeep (candidate)
+#          graph mode reason of tech:capability/sandbox-upkeep (candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Not covered, because undecided: where records that must still be kept go when their sandbox is retired;
-# what happens when no retention period is published for what a sandbox holds; the limits of unattended
-# upkeep; how the notice that a sandbox is no longer needed arrives; which contents of a sandbox are
-# records; whether retirement waits for migration help to end.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
+# Not covered, because undecided: what happens when no retention period is published for what a sandbox holds;
+# the limits of unattended upkeep themselves (who sets them is decided); how the notice that a sandbox is
+# no longer needed arrives; which contents of a sandbox are records; whether retirement waits for
+# migration help to end.
 # See Open questions in capabilities/sandbox-upkeep.md.
 Feature: Sandbox upkeep
 
@@ -48,3 +50,17 @@ Feature: Sandbox upkeep
     And the period has not yet passed
     When the sandbox is retired
     Then the record is not disposed of before the period has passed
+
+  Scenario: Records still to be kept move to the record store in Tools-development sandboxes when their sandbox is retired
+    Given a tools-development sandbox to be retired holds records still to be kept
+    When the sandbox is retired
+    Then the records are moved to the record store in Tools-development sandboxes, under the retention schedule of Records management & retention
+    And the records are held as a restricted store where personal data is in them
+    And the sandbox is reported as retired only once the records have moved
+
+  Scenario: Unattended upkeep stays inside the limits the Technical Team agreed
+    Given Tools-development sandboxes has proposed limits for unattended upkeep
+    And the Technical Team has not reached consensus on them
+    When upkeep is to update or retire a sandbox with no person present
+    Then nothing is updated or retired with no person present
+    And once the team has agreed the limits, unattended upkeep stays inside them and a person reviews it afterwards

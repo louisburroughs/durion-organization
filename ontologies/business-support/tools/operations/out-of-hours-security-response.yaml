@@ -40,13 +40,13 @@ operations:
         from: "pt:subdomain/sre"
         personal_data: false
         required: conditional
-        note: "When a report is made; reports from people, customers or vendors have no row (contract Inputs). Personal data is open."
+        note: "When a report is made. A customer's report out of hours comes straight here (Data Management & Security 5), but no row carries it yet; reports from people or vendors have no row (contract Inputs). Personal data is open."
     outputs:
       - fact: "The security alert"
         to: "bss:role/security-incident-responder"
         personal_data: true
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 7]
     errors:
       - "bss.undecided.security-incident-classification"
       - "bss.undecided.out-of-hours-reachability"
@@ -58,7 +58,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: not_applicable
     open: true
-    open_note: "Working hours, who is reachable and how fast are open (contract open question 1)."
+    open_note: "Decided that an on-call rotation of roles answers and that customer reports out of hours come straight here (Data Management & Security 5). Still open: working hours, which roles hold the rotation and how fast (contract open question 1)."
 
   - id: "bss:operation/out-of-hours-security-response/notify-out-of-hours-responder"
     purpose: "Bring in the reachable Security incident responder for an alert or report outside working hours."
@@ -66,8 +66,8 @@ operations:
     when_to_use: >-
       It follows the triage of every alert or report outside working hours.
     when_not_to_use: >-
-      It starts no response. While no route is recorded for an alert nobody answers, it does not
-      pass the alert anywhere else by assumption.
+      It starts no response. When no role on call answers, the alert or report escalates to the
+      Management Team's emergency route, and nowhere else.
     inputs:
       - fact: "The security alert"
         from: "bss:subdomain/security-operations-incident-response"
@@ -77,8 +77,11 @@ operations:
       - fact: "The security alert"
         to: "bss:role/security-incident-responder"
         personal_data: true
+      - fact: "An unanswered alert or report escalated"
+        to: "mgmt:subdomain/enterprise-risk"
+        personal_data: true
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "bss.undecided.out-of-hours-reachability"
     permission: "bss:permission/out-of-hours-security-response/notify-out-of-hours-responder"
@@ -88,7 +91,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: not_applicable
     open: true
-    open_note: "How the person is reached and what happens when nobody answers are open (contract open questions 1 and 2)."
+    open_note: "Decided: an on-call rotation of roles answers, and no answer escalates to the Management Team's emergency route (Data Management & Security 5). Still open: how the role on call is reached and how long to wait before escalating (contract open questions 1 and 2)."
 
   - id: "bss:operation/out-of-hours-security-response/record-out-of-hours-response-start"
     purpose: "Start the incident response outside working hours, as the reachable Security incident responder, and bring in the Product Team for an incident in its product."
@@ -145,6 +148,6 @@ events:
     operation: "bss:operation/out-of-hours-security-response/record-out-of-hours-response-start"
 
 open_questions:
-  - "Working hours, who is reachable, how and how fast, and what happens when nobody answers are not recorded (contract open questions 1 and 2); no operation assigns or escalates duty."
+  - "Working hours, which roles hold the on-call rotation, how and how fast are not recorded (contract open question 1); no operation assigns the rotation. An unanswered alert escalates to the Management Team's emergency route (Data Management & Security 5)."
   - "No row links Security operations & incident response with Workplace technology & support, so no event to it is defined (contract open question 3)."
-  - "Reports from people, customers and vendors have no agreed route into this capability; only the Product Team's SRE row is carried."
+  - "Reports from people and vendors have no agreed route into this capability; customer reports out of hours are decided to come straight here, but no row carries them yet; only the Product Team's SRE row is carried."

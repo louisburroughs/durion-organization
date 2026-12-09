@@ -12,6 +12,8 @@ sources:
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
   - mgmt:catalog/contract/defence-direction
   - mgmt:catalog/contract/above-limit-contract-signature
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
 ---
 
 # Dispute settlement and resolution
@@ -81,13 +83,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who in the Management Team decides to settle or withdraw, and at what level the board is involved; what the CEO does at stage 7. For the steward: it sets who acts at stage 7 and the outcome of the settlement scenario.
-2. Whether a settlement goes to Above-limit contract signature, which tests contracts a team brings above its delegated limit; the policy leaves open whether a settlement is such a contract and which limit applies to a matter of the corporation's own. For the steward: it would change stage 7 of the journey. Needs agreement from `mgmt-strategy-governance`.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 13):* within delegated limits a Disputes and claims lead decides to pursue, settle, withdraw or agree an agency penalty; above a limit the CEO decides, once Governance lists it; the board decides material matters. Still open: the limits, what makes a matter material, and which agreed role is the Disputes and claims lead (the graph's candidate is the Disputes and claims coordinator).
+2. *Decided above a limit (steward survey Risk & Compliance 13):* the settlement is signed in Governance (Above-limit contract signature). Still open: how a settlement within limits is signed, and whether the policy on contracts above delegated limits is reworded to cover settlements (`mgmt-strategy-governance`).
 3. No capability names paying a settlement or judgment, and no context-map row carries what the corporation owes from Disputes & claims to Payables (journey gap, stage 8). For the steward: it could add a capability to stage 8. Needs agreement from `mgmt-finance-investor-relations`.
 4. No context-map row carries the settlement or award to Accounting & financial reporting, or the outcome to Governance for board reporting.
-5. Whether the insurer must consent to a settlement, and how what the insurance covers is recovered (Enterprise risk; `mgmt:capability/insurance-programme-management`, open question 1).
+5. *Decided in principle (steward survey Risk & Compliance 14):* where a claim is insured, the settlement follows the policy's consent terms, checked through Insurance programme management. Still open: the terms themselves (no policy is recorded) and how what the insurance covers is recovered.
 6. Appeal of a judgment: whether it is part of this capability or of Defence direction, and who decides.
 7. Release of the legal hold once the dispute has ended (`mgmt:catalog/capability/lawsuit-and-claim-intake`, open question 4).
 8. What AI may do under the secondary mode: weigh options and prepare the hand-off are named; the limits are not set.
-9. A settlement that gives a customer a credit or refund (`mgmt:journey/customer-dispute-claim`, gap at stage 5); not used in this journey.
+9. A settlement that gives a customer a credit or refund (`mgmt:journey/customer-dispute-claim`, gap at stage 5). *Decided for a service credit (steward survey Risk & Compliance 13):* Customer success & accounts decides it within the team pricing limit. A refund is not covered.
 10. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

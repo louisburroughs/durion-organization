@@ -19,6 +19,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
 ---
 
 # Hiring within corporate procedures: capability contract
@@ -74,10 +76,11 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | The team has not selected a person by consensus | `tech.not-ready.member-not-selected` | No hire is handed over | Take the selection to the team's consensus decision (Member selection). A selection the team cannot reach by consensus goes to Business Support's consensus facilitation first, then to escalation to the Management Team (Governance) (decision of 5 December 2026). The outcome of that route cannot be handed over as the team's selection: it only returns the matter to the team, which must first reach consensus on a candidate itself (guarantee 4). What happens if the team still cannot reach consensus is not recorded (Consensus decision-making (common) contract, open question 12) |
 | The Membership coordinator has not approved the hand-over | `tech.not-ready.hand-over-not-approved` | No hire is handed over | Put the prepared hand-over to the Membership coordinator |
 | The role is not a published one | `mgmt.not-found.role-not-published` | No hire is handed over | Stop; whether a team may request a role is Open (Management Team) |
-| The hire does not fit corporate personnel and budget procedures | `tech.undecided.hire-outside-corporate-procedures` | Open: the procedures are not defined | Stop and raise the open question (entry, open question 2) |
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stop and raise the open question |
+| The selected hire is declined at intake on a published condition of employment | `mgmt.declined.published-condition-not-met` (the Management Team's code) | Nobody is employed from this hand-over | Return to the selection among the remaining candidates; if none is left, return to sourcing (Product Team steward survey, Management 2; the Product Team's route, which every team's hire takes, Management steward survey, Human Resources 8) |
+| The selected person withdraws | `mgmt.withdrawn.selected-person-withdrew` (the Management Team's code) | Nobody is employed from this hand-over | As for a decline at intake |
 
-Passed back from the Management Team after hand-over, defined in `mgmt:catalog/contract/new-hire-intake`: `mgmt.declined.published-condition-not-met` and `mgmt.withdrawn.selected-person-withdrew`. What this capability does when either comes back is Open.
+Corporate personnel and budget procedures bind at intake only once published as conditions of employment, so a hire that "does not fit corporate procedures" is a decline on a published condition; `tech.undecided.hire-outside-corporate-procedures` is withdrawn with the Product Team's code (Management 2).
 
 ## Rules enforced
 
@@ -110,10 +113,10 @@ Removed with the decision of 5 December 2026, because they rested on the budget 
 ## Open questions
 
 1. No context-map row links the Technical Team's Membership & hiring and Talent acquisition for hiring procedures and conditions in, the selected hire out, or the hire approval and the employee back. The inputs and outputs marked above rest on the graph and the journey maps only.
-2. Corporate personnel and budget procedures are not defined, so a hire that does not fit them has no outcome. Settled; no longer open: a hire the team's budget does not cover. The vacancy cannot be opened until the hire fits the existing budget, so no such hire reaches the hand-over (decision of 5 December 2026); what the team does after a result of "does not fit" is a question of the budget check, not of this contract.
+2. *Settled (Product Team steward survey, Management 2; Management steward survey, Human Resources 8):* corporate procedures bind at intake only once published as conditions; a decline at intake or a withdrawal returns to selection, then to sourcing if no candidate is left. Their content is still not defined. Also settled; no longer open: a hire the team's budget does not cover. The vacancy cannot be opened until the hire fits the existing budget, so no such hire reaches the hand-over (decision of 5 December 2026); what the team does after a result of "does not fit" is a question of the budget check, not of this contract.
 3. Whether the published conditions of employment and the checks apply to the Technical Team's own hires as to a Product Team's (Management domain map, open question 8, fifth item), and whether the intake specification's scenarios, worded for a Product Team, hold for this team.
 4. What the Membership coordinator's approval covers, and on what grounds it may be withheld. *Proposed:* that the hand-over reflects the team's selection and the published role; never the choice of person, and never the budget (decision of 5 December 2026: no role confirms or approves the budget for a hire). Whether the approval stays at all is not decided: the common version leaves it out (common entry, difference 3).
-5. What the team hands over beyond the selected person's identity and the published role; what it is told about the offer and its answer; what it does when a hire is declined at intake or the selected person withdraws.
+5. What the team hands over beyond the selected person's identity and the published role, and what it is told about the offer and its answer. What it does when a hire is declined at intake or the selected person withdraws is settled (Management 2; Error behaviour).
 6. Settled; no longer open: there is no Team budget steward's confirmation, as a result of Operating budget planning or as a step of this capability (decision of 5 December 2026: the budget check is the team's own, a check and not an approval). The number is kept so that references to the questions below still hold.
 7. Sourcing of candidates and the use of recruiting partners is not in this contract (entry, open question 9).
 8. Which hiring rules are law: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province.

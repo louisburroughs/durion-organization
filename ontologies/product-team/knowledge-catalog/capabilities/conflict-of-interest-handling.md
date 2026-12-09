@@ -14,13 +14,15 @@ sources:
   - mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/consensus-decision-making
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
 ---
 
 # Conflict of interest handling
 
 Recognizing when a member has a personal stake in a team decision, such as a removal, a bonus allocation or a TMLU review, and applying the conflict-of-interest rule set in Governance so the decision can still be made and stand.
 
-The team does not set the rule: Governance, in the Management Team, sets it and every team applies it. The rule's content is not in a catalog or in the RAG, so this entry says where the application sits and what the sources settle, and leaves what the rule requires open.
+The team does not set the rule: Governance, in the Management Team, sets it and every team applies it. What the rule requires of a personal stake and of a stake every decider shares was decided on 7 December 2026 (steward survey, Management other 18); the rest of its content is not in a catalog or in the RAG.
 
 ## Where it sits
 
@@ -63,11 +65,20 @@ Settled by a source:
 - **A member declares the member's own interest.** AI may check a matter against known stakes; it declares nothing for a member and does not judge whether a decision stands (graph mode reason, a candidate).
 - **Handling a stake does not turn the decision into a vote.** The decision is still reached by consensus ([consensus, never voting](../invariants/consensus-not-voting.md)).
 
+- **A member with a personal stake declares it and stands aside.** The team decides by consensus without that member (steward survey, Management other 18, 7 December 2026).
+- **A decision every decider shares in goes ahead with every stake declared,** such as a bonus allocation; nobody stands aside for a shared stake (same decision).
+
+Settled by the open register (pt-099, 9 December 2026):
+
+- **A candidate stands aside** from the decision on their own selection.
+- **The member whose removal is decided** declares the stake, stands aside and is heard first.
+- **A member's own TMLU is not a stake to stand aside from:** the member takes part as a party to it, and no member is barred from a TMLU they are party to. This part, (c), stays a *Proposal*.
+- Governance's conflict-of-interest rule is recorded (Product Team "Management other 18" and "Finance 2"; Management "Team Management 10"). The earlier statement that it is "not recorded anywhere" is out of date.
+- The wording of `pt.undecided.personal-stake-in-decision`: "A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision."
+
 Not settled; each is an open question:
 
-- What counts as a personal stake, and what the rule requires of a member who has one (declaring, standing aside, something else).
-- A bonus allocation, in which every decider shares.
-- The member whose own TMLU or removal is being decided.
+- What counts as a personal stake beyond the decisions above.
 - A stake the member does not declare, or one that comes to light after the decision.
 - A decision in which so many members have a stake that few or none remain.
 
@@ -96,9 +107,9 @@ That a named member has a personal stake in a matter, what kind of stake it is, 
 
 ## Open questions
 
-1. **The content of the conflict-of-interest rule is not recorded**: what counts as a stake, whether every stake must be declared, when a member stands aside and who says so. Needs agreement from `mgmt-strategy-governance`. The Consensus decision-making contract stops on the same point (`pt.undecided.personal-stake-in-decision`).
-2. **Decisions in which every member has a stake.** The graph names a bonus allocation, "in which the deciders share"; if a stake disqualified a decider, nobody could decide it. No source says how the rule treats it.
-3. **The member whose own matter it is** (their TMLU, their removal): whether they take part (`pt:journey/member-removal`, stage 2, gap). In `pt:journey/tmlu-agreement` the member is necessarily a party to their own TMLU; what the rule asks of the other members is not recorded.
+1. **The content of the conflict-of-interest rule.** Settled in part: a personal stake is declared and the member stands aside (steward survey, Management other 18). Still not recorded: what counts as a stake and who says a member stands aside. Governance's policy entry is `mgmt-strategy-governance`'s to update.
+2. **Decisions in which every member has a stake.** Settled: they go ahead with every stake declared (steward survey, Management other 18).
+3. **Settled (pt-099):** the member whose removal is decided declares the stake, stands aside and is heard first; a candidate stands aside from the decision on their own selection; a member's own TMLU is not a stake (the member takes part as a party; this part stays a Proposal).
 4. **Known stakes.** The mode reason speaks of checking "against known stakes"; no source says whether stakes are declared once and kept, or per matter, where they are held, or for how long. Retention follows Business Support's rules, which no context-map row carries to this subdomain.
 5. **No context-map row** from Profit participation allocation to Consensus decisions & escalation for bonus allocations to be decided.
 6. **An undeclared stake**, a stake found after the decision, and too few members remaining: what follows is not recorded, nor whether the 5 December 2026 route for a failed hiring consensus applies.

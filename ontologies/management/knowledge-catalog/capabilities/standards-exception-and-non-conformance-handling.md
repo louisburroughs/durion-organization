@@ -12,6 +12,9 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - mgmt:catalog/contract/certification-and-external-audits
   - mgmt:catalog/contract/control-remediation-follow-up
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
 ---
 
 # Standards exception and non-conformance handling
@@ -39,7 +42,7 @@ Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-
 ## Starts when
 
 - A team asks Standards for an exception to an approved standard (context map: Product Teams to Standards, "Requests for an exception to an approved standard; the decision back").
-- A report shows that a product or shared service does not meet an approved standard: from a pipeline check, an audit, a review or a team (Management journey, *Handling a shortfall against an approved standard*, trigger). In `mgmt:journey/certification-and-external-audit` this includes findings of a certification audit, which [Certification and external audits](certification-and-external-audits.md) records in Standards (stage 5).
+- A report shows that a product or shared service does not meet an approved standard: from a check, an audit, a review or a team (Management journey, *Handling a shortfall against an approved standard*, trigger). Checks are offered to teams, not forced into their pipelines (decisions-steward-survey.md, Shared Operations 3). Certification findings go to Compliance, not here (Shared Operations 3).
 
 ## Ends when
 
@@ -48,10 +51,16 @@ Candidate. Mode: AI-assisted, with a deterministic secondary mode. Provider: in-
 
 ## Exceptions
 
-None is settled by a recorded decision. Open:
+Settled by Shared Operations 3 (decisions-steward-survey.md):
 
-- The standard embeds a Business Support security policy or a legal obligation: Standards cannot except it alone and the hand-off is not modelled (Management journey, exception request, stage 3 gap).
-- A team does not correct a shortfall: what follows is not set, and it must stay a service with help, not a routine gate (Management journey, shortfall, stage 4 gap).
+- A team cannot meet an approved standard: it asks Standards for an exception, decided after the Technical Team's advice; the risk is entered in the enterprise risk register; the standard applies meanwhile. Nothing is imposed as a gate.
+- The shortfall is against a Business Support security policy: it is an exception request to Business Support's Security policy & risk, not to Standards.
+- The shortfall is against a legal obligation: no exception can be granted.
+- A certification finding: it goes to Compliance.
+- A failed packaged ontology check or a stale catalog entry is a finding the Product Team weighs, and the team sets whether it blocks its own pipeline; it is a non-conformance here only where an approved standard requires the check (Technical decisions, Knowledge Engineering 2).
+
+Open:
+
 - The request comes from the Business Support or Technical Team: the domain map says "a team"; the context map carries requests from Product Teams only.
 
 ## Rules it depends on
@@ -77,11 +86,11 @@ No catalog rule yet. Recorded, not yet as catalog entries:
 
 ## Open questions
 
-1. What follows when a team does not correct a shortfall, without making it a routine gate.
-2. How an exception to a standard that embeds a security policy or a legal obligation is decided, with Business Support's Security policy & risk and Compliance.
-3. No register of granted exceptions, and no review when they lapse (journey gap); whether an exception has conditions or an end date is not recorded.
-4. No context-map row carries the risk of an accepted exception or an open shortfall to Enterprise risk, though the graph names it as the destination.
-5. No context-map row carries shortfall reports from the Technical Team's pipeline checks or from Compliance's control testing to Standards; certification findings are already in Standards.
+1. **What follows an uncorrected shortfall.** Decided (Shared Operations 3): the team asks for an exception, the risk is entered in the enterprise risk register and the standard applies meanwhile; there is no gate and no escalation.
+2. **Exceptions to a security policy or a legal obligation.** Decided (Shared Operations 3): a security-policy shortfall is an exception request to Business Support's Security policy & risk; a legal obligation cannot be excepted. Still open: no context-map row carries such a request from Standards (or from the team) to Security policy & risk.
+3. **Register of exceptions.** Decided (9 December 2026, mgmt-068): no new capability. The exceptions register is the record kept by this capability (each decision, granted or declined, with its reasons: Shared Operations 1), and Enterprise risk's register holds only the risk entry each exception creates. Still open: whether an exception has conditions or an end date, and a review when one lapses (journey gap); not recorded.
+4. **Risk to Enterprise risk.** Decided (Shared Operations 3): the risk is entered in the enterprise risk register. Still open: no context-map row carries it from Standards to Enterprise risk.
+5. Checks are offered, not forced into pipelines (Shared Operations 3). No context-map row carries shortfall reports from the Technical Team's checks or from Compliance's control testing to Standards.
 6. Requests from the Business Support and Technical Teams have no context-map row.
-7. Whether a certification finding that is not a shortfall against an approved standard (for example against the certification's own requirement) is handled here or only in Compliance's control remediation follow-up: a certification's requirement binds no team unless approved as a standard (`mgmt:catalog/contract/certification-and-external-audits`).
+7. **Certification findings.** Decided (Shared Operations 3): they go to Compliance. The edge from Certification and external audits to this capability is no longer supported.
 8. The Technical Team's advice arrives on the row "Proposals to retire a standard, and advice on a team's request for an exception" (Management context map); the row names advice on requests, not on shortfalls, though the graph has both.

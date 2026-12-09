@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 ---
 
 # Billing service sourcing: capability contract
@@ -60,10 +61,11 @@ Promises Revenue collection & billing operations, and every team whose product w
 5. Sourcing configures nothing in the service, holds none of its data, runs no billing and collects no revenue (same scenario; `tech:catalog/policy/one-standard-billing-service-for-every-product`, point 4; Management domain map, Decisions from review, "Is the standard billing service part of the finance system?").
 6. The provider is selected and handed over for contracting in Shared vendor selection, not here ("Candidate billing services are set against the billing requirements and the result is decided by the Sourcing analyst"). *Proposed* split (entry, open question 1).
 7. The standard billing service is made known to Revenue collection & billing operations once it is sourced (context-map row, "the standard billing service back"; no scenario, because what is handed back and when is open).
+8. The billing service is sourced as a bought product; building it is not weighed. Sourcing puts no subscription in place and carries out no non-payment stop: subscriptions are put in place in Pricing & subscriptions, and a non-payment stop is carried out in the billing service by Revenue collection & billing operations ("The billing service is sourced as a bought product"; Business Support steward-survey decisions, Coaching & Advice 15).
 
 ## Error behaviour
 
-All codes but the first are new and are proposed in this run's notes. No scenario covers the `undecided` and `provider-unavailable` rows.
+All codes but the first are new and are proposed in this run's notes. No scenario covers the `undecided` and `provider-unavailable` rows. Guarantee 8 has no error row: no code is defined for a request to build the billing service.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -75,7 +77,6 @@ All codes but the first are new and are proposed in this run's notes. No scenari
 | The capability is asked to draft, sign or hold the contract, own the provider relationship, configure the service, give access to the provider's console, run billing or collect revenue | `tech.declined.sourcing-holds-no-contract-and-runs-no-billing` | None of it is done here (guarantees 4 and 5) | Procurement for the contract and relationship; Revenue collection & billing operations for configuration and collection; Workplace technology & support for console access |
 | A candidate provider's material cannot be obtained from the provider | `tech.provider-unavailable.billing-provider-material-not-obtained` | The candidate is not compared on an assumption | Asks the provider again, or compares without that candidate and says so |
 | It must be settled whether the provider is decided here or in Shared vendor selection | `tech.undecided.billing-sourcing-and-selection-split` | Nothing is decided twice or on an assumption | Stops and raises the open question (entry, open question 1) |
-| It is needed whether a third party is decided, or whether building the service is still an option | `tech.undecided.billing-third-party-not-decided` | No option is ruled in or out by assumption | Stops and raises the open question (entry, open question 2) |
 | It is needed what is handed back to Revenue collection & billing operations, or when | `tech.undecided.standard-billing-service-hand-back-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
 | A result is to stand and it is needed whose agreement, besides the Sourcing analyst's decision, it requires | `tech.undecided.billing-sourcing-agreement-not-defined` | Open | Stops and raises the open question (entry, open question 4) |
 | A comparison needs to know which states' or provinces' sales-tax handling the provider must support | `tech.undecided.billing-sales-tax-coverage-not-defined` | No candidate is treated as covering, or not covering, by assumption | Stops and raises the open question (entry, open question 5) |
@@ -110,9 +111,9 @@ No edge to Build-or-buy evaluation (same stage) is reported: whether building th
 ## Open questions
 
 1. The split with Shared vendor selection (entry, open question 1): precondition 4, guarantee 6 and the `requires` edge rest on a proposed split.
-2. Whether a third party is decided or expected (entry, open question 2).
+2. Settled: the billing service is a bought product (Coaching & Advice 15; guarantee 8). The undecided error row for it was removed.
 3. What the billing requirements hold; what "the standard billing service back" hands over and when (entry, open question 3): guarantee 7 has no scenario.
 4. Whose agreement the result needs (entry, open question 4).
 5. Which states' and provinces' sales-tax handling the provider must support (entry, open question 5).
-6. The graph relates the capability to Pricing & subscriptions (Product Team) and no context-map row runs there; vendor security requirements reach Component sourcing on no row (entry, open question 6). Nothing is promised to either under this contract.
+6. The graph relates the capability to Pricing & subscriptions (Product Team) and no context-map row runs there; vendor security requirements reach Component sourcing on no row (entry, open question 6). Nothing is promised to either under this contract; that subscriptions are put in place in Pricing & subscriptions is stated in guarantee 8.
 7. No law is stated. Card-data and sales-tax rules that bear on choosing a billing provider (US: federal and the states involved, not listed; Canada differs federally and by province) have no source in the RAG.

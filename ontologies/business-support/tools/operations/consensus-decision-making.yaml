@@ -47,7 +47,7 @@ operations:
         personal_data: false
         required: always
         note: "Comes from any Team Management subdomain. Whether it holds personal data depends on the matter."
-      - fact: "The skills and roles the team lacks, approved by the accountable role"
+      - fact: "The skills and roles the team lacks, with its wording confirmed by the accountable role (not an approval for the team)"
         from: "bss:subdomain/membership-hiring"
         personal_data: false
         required: conditional

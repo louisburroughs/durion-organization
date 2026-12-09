@@ -52,7 +52,6 @@ operations:
     errors:
       - "pt.not-found.person-not-a-team-member"
       - "pt.not-permitted.team-removal-not-a-resignation"
-      - "pt.undecided.departure-route-not-defined"
     permission: "pt:permission/member-departure-handling/record-resignation"
     callers:
       roles:
@@ -60,7 +59,53 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What a resignation holds, whether the member's reason is ever taken in, and a departure other than by resignation are open (contract open questions 3 and 4)."
+    open_note: "What a resignation holds and whether the member's reason is ever taken in are open (contract open question 3). A departure other than by resignation has its own operation (steward survey, Management 15)."
+
+  - id: "pt:operation/member-departure-handling/record-departure-notice"
+    purpose: "Take in Employment & separation's notice of a departure that is not a resignation, and tell the roles who handle the team's side."
+    kind: command
+    when_to_use: >-
+      Use it when Employment & separation tells the team that a member is leaving by termination, retirement,
+      death or another departure that is not a resignation. In a termination the notice comes when the member
+      is told, never before (steward survey, Management 15).
+    when_not_to_use: >-
+      Never on a departure the team has not been told of by Employment & separation. It passes nothing back as a
+      resignation, ends no employment, sends no leaver signal for the removal of access and recovers no device.
+      Never used with no person present.
+    inputs:
+      - fact: "That a member leaves by termination, retirement, death or any other departure; in a termination, told when the member is told"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it yet (steward survey, Management 15)."
+      - fact: "Who the members of the Product Team are"
+        from: "pt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "Where it is recorded is open (contract open question 6)."
+    outputs:
+      - fact: "That the member's responsibilities need reallocating"
+        to: "pt:role/tmlu-steward"
+        personal_data: true
+      - fact: "That a departure may affect the product's continuity"
+        to: "pt:role/continuity-steward"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [2, 3, 4, 5, 6, 7, 9, 10]
+    errors:
+      - "pt.not-found.person-not-a-team-member"
+      - "pt.not-permitted.employment-side-outside-the-team"
+      - "pt.not-permitted.access-and-devices-outside-membership-hiring"
+      - "pt.not-permitted.tmlu-content-stays-in-team"
+      - "pt.not-ready.departure-not-notified"
+    permission: "pt:permission/member-departure-handling/record-departure-notice"
+    callers:
+      roles:
+        - "pt:role/membership-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
   - id: "pt:operation/member-departure-handling/hand-over-resignation"
     purpose: "Pass a resignation received in the team to Employment & separation for the employment side, and tell the roles who handle the team's side."
@@ -89,7 +134,7 @@ operations:
         to: "pt:role/continuity-steward"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 10]
     errors:
       - "pt.not-ready.resignation-not-received"
       - "pt.not-permitted.employment-side-outside-the-team"
@@ -97,7 +142,6 @@ operations:
       - "pt.not-permitted.access-and-devices-outside-membership-hiring"
       - "pt.not-permitted.tmlu-content-stays-in-team"
       - "pt.withdrawn.resignation-withdrawn-by-member"
-      - "pt.undecided.team-leaver-signal-not-defined"
     permission: "pt:permission/member-departure-handling/hand-over-resignation"
     callers:
       roles:
@@ -105,7 +149,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Any time within which a resignation is passed on, a withdrawn resignation, the notice to Product succession & continuity (no context-map row) and any signal for the removal of access are open (contract open questions 1, 2, 3 and 5)."
+    open_note: "Any time within which a resignation is passed on, a withdrawn resignation, and the notice to Product succession & continuity (no context-map row) are open (contract open questions 1, 3 and 5). The team sends no leaver signal (steward survey, Management 15)."
 
   - id: "pt:operation/member-departure-handling/read-departure"
     purpose: "Read where a member's resignation stands in the team: received, passed on, roles told."
@@ -152,8 +196,8 @@ events:
     operation: "pt:operation/member-departure-handling/hand-over-resignation"
 
 open_questions:
-  - "No event is written for the notice to Product succession & continuity, or for any signal to Identity & access management or Workplace technology & support that a member is leaving: no context-map row and no cross-domain contract carries either (contract open questions 1 and 2). They are named as facts or left out."
-  - "No operation handles a departure other than by resignation (termination, retirement, death): how the team learns of it is open (contract open question 4)."
+  - "No event is written for the notice to Product succession & continuity: no context-map row and no cross-domain contract carries it (contract open question 1). The team sends no leaver signal (steward survey, Management 15)."
+  - "Employment & separation's notice of a departure other than a resignation is named as an input fact of record-departure-notice, not a consumed event: no context-map row or cross-domain contract carries it yet. The new error `pt.not-ready.departure-not-notified` (contract) is defined in errors.md and is listed on record-departure-notice."
   - "No operation withdraws a resignation: the handling is open (contract open question 5)."
   - "No operation records that the person is no longer a member of the team: where the team's membership is recorded, and whether this capability records it, are open (contract open question 6)."
   - "The graph's secondary mode is deterministic ('Passing the resignation on is a fixed step'); no such rule is recorded, so no command is designed to run without a person."

@@ -8,13 +8,14 @@
 #          ontologies/management/domain-models/context-map.md (Suppliers and Procurement; Human Resources,
 #          "Personal data stays inside this domain"),
 #          ontologies/management/domain-models/journey-map.md (Choosing and renewing the benefits programme,
-#          stage 4; Managing a corporate vendor from selection to exit, stage 4)
+#          stage 4; Managing a corporate vendor from selection to exit, stage 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4 and 18)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # That a person holds the relationship and the performance conversations rests on the capability's candidate
 # mode (AI-assisted; the graph: "vendor relationships and performance conversations rest on trust between
 # people; AI can monitor performance and prepare the reviews"). It is not a recorded decision.
-# Not covered, because undecided: whether a benefits provider's relationship is held here or in Organizational
-# well-being; when a relationship starts and ends; what performance is measured against; a vendor's failure to
+# Not covered, because undecided: how the day-to-day contact with a benefits provider divides between here
+# and Organizational well-being; when a relationship starts and ends; what performance is measured against; a vendor's failure to
 # perform and the point at which it becomes a claim; a matter about one person; a vendor every product depends
 # on; the return of Durion's data at exit.
 # See Open questions in capabilities/corporate-vendor-management.md.
@@ -50,3 +51,10 @@ Feature: Corporate vendor management
     When the vendor is put to Procurement to manage
     Then the vendor is not managed in Procurement
     And the Product Team manages its own vendor
+
+  Scenario: A provider Human Resources chooses is contracted and held in Procurement
+    Given Organizational well-being has chosen a benefits, well-being or outplacement provider
+    When the provider is contracted
+    Then Procurement holds the contract
+    And the provider is engaged in advance
+    And the choice of provider is not made in Procurement

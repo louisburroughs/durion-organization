@@ -4,11 +4,12 @@
 # capability: pt:capability/meaning-approval
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 16;
-#          Approving a new term or rule into the catalog, stage 4); guidelines/product-ontology/03-knowledge-authority.md
+#          Approving a new term or rule into the catalog, stage 4); guidelines/product-ontology/03-knowledge-authority.md;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: who approves (the Catalog steward alone or the team by consensus); whether the
-# team's agreement of the model is a condition of approval. No scenario names the approver.
-# See Open questions in capabilities/meaning-approval.md.
+# Decided 7 December 2026 (Product Ontology 1): decision rights are agreed once by consensus in Ontology bundle
+# setup; the first model needs team consensus; ordinary entries are approved under those rights. No scenario names a
+# role, since the rights are the team's. See Open questions in capabilities/meaning-approval.md.
 Feature: Meaning approval
 
   Scenario: A proposed entry becomes authoritative only when it is approved
@@ -40,3 +41,21 @@ Feature: Meaning approval
     When it is declined
     Then it is not part of the approved catalog
     And the meaning approved before it is unchanged
+
+  Scenario: The first model is approved only by the team's consensus
+    Given the product's first model is put for approval as first meaning
+    When the team has not reached consensus on it
+    Then it is not approved
+    And no vote or single member approves it in the team's place
+
+  Scenario: An ordinary entry is approved under the team's agreed decision rights
+    Given the team has agreed its decision rights by consensus in Ontology bundle setup
+    And a proposed entry is an ordinary entry under those rights
+    When it is approved as those rights provide
+    Then it is part of the approved catalog
+    And no separate consensus of the team is needed for it
+
+  Scenario: No ordinary entry is approved before the team has agreed its decision rights
+    Given the team has not agreed its decision rights
+    When an ordinary entry is put for approval
+    Then it is not approved

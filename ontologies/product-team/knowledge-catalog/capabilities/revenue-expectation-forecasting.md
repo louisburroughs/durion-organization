@@ -14,6 +14,7 @@ sources:
   - pt:catalog/capability/operating-budget-planning
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
 ---
 
 # Revenue expectation forecasting
@@ -63,7 +64,7 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 ## Ends when
 
 - Revenue expectations for the product, with the assumptions they rest on, have been approved by the accountable role and are available to Team budget & P&L for the budget and the forecast (graph mode reason; outcome of `pt:journey/revenue-expectation`: "Finance has the product's revenue expectations to use in the budget and forecast").
-- In "Setting the team's operating budget": the revenue expectations are at hand for Revenue and cost forecasting in the same stage and for the drafting of the operating budget at stage 4.
+- In "Setting the team's operating budget": the revenue expectations are at hand for Revenue and cost forecasting in the same stage. They reach the draft budget only through that forecast, never directly: Operating budget planning requires only the forecast (steward survey, Finance 6).
 
 ## Exceptions
 

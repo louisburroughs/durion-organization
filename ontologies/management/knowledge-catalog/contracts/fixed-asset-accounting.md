@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
 ---
 
 # Fixed-asset accounting: capability contract
@@ -97,6 +98,8 @@ Edges to other capabilities of the journey *Financial wind-down of a retired, so
 
 No edge is reported to product succession and retirement or product sale and spin-off (stage 1): no context-map row carries the decision to this capability, and what assets a product has is open.
 
+*Proposed after Finance & Investor Relations 10* (the graph is not changed here; see the knock-on notes): Fixed asset accounting `requires` Accounting policy maintenance (`mgmt:capability/accounting-policy-maintenance`), because an entry requires a policy in force (precondition 4). A material policy is in force only once agreed by Management Team consensus and passed to the outside auditor.
+
 ## Links
 
 - Capability entry: [`../capabilities/fixed-asset-accounting.md`](../capabilities/fixed-asset-accounting.md)
@@ -107,7 +110,7 @@ No edge is reported to product succession and retirement or product sale and spi
 
 ## Open questions
 
-1. The capitalisation and depreciation policy (entry, open question 1). Precondition 4 cannot be met until it is recorded; guarantee 7 holds meanwhile.
+1. The capitalisation and depreciation policy (entry, open question 1). Precondition 4 cannot be met until it is recorded; guarantee 7 holds meanwhile. Confirmed: entries require a policy in force (Finance & Investor Relations 10).
 2. A product's assets at a wind-down (entry, open question 2).
 3. The missing rows from Workplace technology & support, Procurement and Team budget & profit-share allocation (entry, open question 3).
 4. Whether the two registers must agree (entry, open question 4).

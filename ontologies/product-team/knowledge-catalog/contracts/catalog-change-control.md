@@ -17,6 +17,11 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/03-knowledge-authority.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 ---
 
 # Catalog change control: capability contract
@@ -27,10 +32,13 @@ Promises the team, and Product engineering in particular, that a change of meani
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The approved change of meaning | The catalog entries whose meaning is to change, and how, as approved | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`). Open: who approves (open question 1) | no | always, for an update |
+| The approved change of meaning | The catalog entries whose meaning is to change, and how, as approved | Catalog stewardship & change control (Meaning approval, `pt:capability/meaning-approval`), approved under the team's decision rights (Product Ontology 1) | no | always, for an update |
 | The planned work, in this journey | The work the team has planned, and the behaviour it needs | Project management (Work planning, stage 1). Open: no context-map row carries it to this subdomain (open question 4) | no | in `pt:journey/feature-delivery` |
 | The validation tooling | The checks run on the ontology | Ontology quality & validation tooling (Technical Team; row "ontology validation tooling") | no | always, for an update |
 | The approval or decline | That the Catalog steward approves or declines the prepared update | Catalog steward | no | always, before an update stands |
+| The pre-release findings | Findings of the ontology checks, documentation and permission checks, contract checks and competency tests | Bundle indexing and competency testing; MCP catalog generation; Technical Team checks run by the team (`pt:journey/pre-release-ontology-check`, stages 1 to 5). A Technical Team check the team adopted into its pipeline runs in Delivery pipeline operation (DevOps, `pt:capability/delivery-pipeline-operation`), and its ontology results are read here (Product Development 8). Open: no row carries them from DevOps | no | before a release (Product Ontology 11); the pipeline's ontology results whenever an adopted check has run |
+| Support's unanswered questions | Recurring questions the approved catalog does not answer | Customer support (Support issue pattern capture, `pt:capability/support-issue-pattern-capture`). Open: no context-map row carries them here | no | before a release; their absence is itself reported (Product Ontology 11) |
+| A rollback of behaviour | That a change of behaviour has been rolled back, and whether its meaning is withdrawn | DevOps (Release planning and rollback). Open: no row carries it here | no | when a rollback happens (Product Ontology 14) |
 
 ## Outputs
 
@@ -39,11 +47,12 @@ Promises the team, and Product engineering in particular, that a change of meani
 | The catalog update, prepared | The changed entries, not yet standing, with the result of the checks | Catalog steward | no |
 | The updated catalog | The approved change recorded in the catalog | Catalog stewardship & change control; Contracts & MCP tool catalog (row "rules to enforce"); Change impact tracing (`pt:capability/change-impact-tracing`) | no |
 | Whether the catalog is ready for the planned work | That the approved catalog describes the behaviour the planned work needs, or not | Product engineer; Contract and tool curator. Open: no row carries it to Product engineering (open question 4) | no |
+| The pre-release report | All findings in one report, with support's unanswered questions and any missing support input as gaps | Release planning and rollback (DevOps), for the team's release decision (Product Ontology 11). Open: no row carries it to DevOps | no |
 
 ## Preconditions
 
 1. Before an update is prepared: the change of meaning has been approved (scenario "The catalog is updated before the product's behaviour changes"; made true by Meaning approval; guide 3, step 2).
-2. Before an update stands: the ontology has been checked with the validation tooling and the Catalog steward has approved the update (scenarios "The updated ontology is checked with the validation tooling" and "A catalog update stands only once the Catalog steward has approved it"; graph mode reason).
+2. Before an update stands: the ontology has been checked with the validation tooling and the Catalog steward has approved the update under the team's decision rights (scenarios "The updated ontology is checked with the validation tooling" and "A catalog update stands only once the Catalog steward has approved it"; graph mode reason; Product Ontology 1).
 
 ## Guarantees
 
@@ -53,6 +62,9 @@ Promises the team, and Product engineering in particular, that a change of meani
 4. Planned work needing behaviour the approved catalog and contracts do not describe is not confirmed ready, and is not built until the catalog has been updated (scenario "Planned work is not built on behaviour the catalog does not describe").
 5. An ordinary implementation fix that changes no business meaning is not held for a catalog change (scenario "An ordinary implementation fix needs no catalog change").
 6. It changes no contract, test, code or tool metadata itself; those are updated where they are held (guide 3, step 5; graph role edges). No scenario.
+7. A fault found by the checks is put before the approver as a finding and weighed under the team's decision rights; it stops the update only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "A fault found by the checks is a finding weighed under the team's decision rights"; Product Ontology 10).
+8. Before a release, all findings are gathered into one pre-release report for Release planning and the team's release decision; a recurring unanswered support question is reported as a gap now, and missing support input as a separate gap (scenarios "The findings before a release are gathered into one report", "Support's unanswered questions are gaps in the pre-release report" and "Missing support input is a gap of its own"; Product Ontology 11).
+9. When a change of behaviour is rolled back, the catalog keeps the changed meaning unless the meaning is withdrawn (scenario "A rollback of behaviour leaves the catalog unless the meaning is withdrawn"; Product Ontology 14).
 
 ## Error behaviour
 
@@ -61,19 +73,18 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | An update is asked for a change of meaning that has not been approved | `pt.not-ready.change-of-meaning-not-approved` (*new*) | Nothing is prepared on it | Take the change to Meaning approval |
-| Who must approve the change of meaning is needed and not decided | `pt.undecided.approver-of-meaning-not-defined` (existing) | Nothing is recorded as approved on an assumed authority | Stop and raise the open question (open question 1) |
 | A prepared update is to stand and the Catalog steward has not approved it | `pt.not-ready.catalog-update-not-approved` (*new*) | The catalog is unchanged (guarantee 2) | Take the update to the Catalog steward |
 | The Catalog steward declines an update | `pt.declined.catalog-update-not-accepted` (*new*) | The update does not stand | Change it and put it again |
 | A prepared update is looked for and none exists | `pt.not-found.catalog-update-not-found` (*new*) | Nothing is changed | Check which update is meant |
 | The validation tooling cannot be run | `pt.provider-unavailable.validation-tooling-unavailable` (*new*) | No result of checks is given; the update is not put for approval as checked | Restore the tooling and check again |
-| The checks find a fault in the update | `pt.undecided.validation-fault-handling` (*new*) | The result is recorded with the update; nothing else is assumed | Stop and raise the open question (open question 2) |
+| The checks find a fault in the update and a blocking check applies | `pt.declined.blocking-check-failed` | The update does not stand (guarantee 7) | Correct the fault and check again |
 | Planned work needs behaviour the approved catalog and contracts do not describe | `pt.not-ready.behaviour-not-in-approved-catalog` (existing) | Not confirmed ready; the behaviour is not built (guarantee 4) | Take the change through Meaning approval and this capability |
 | Whether a change is a change of meaning or an ordinary fix is disputed | `pt.undecided.change-of-meaning-or-fix` (*new*) | Nothing is held or released on an assumption | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
 
 - `pt:catalog/policy/catalog-updated-before-behavior-changes`: guarantees 1, 4 and 5.
-- `pt:catalog/invariant/consensus-not-voting`: where the team itself approves a change of meaning, it does so by consensus; who approves is open (open question 1).
+- `pt:catalog/invariant/consensus-not-voting`: the decision rights a change of meaning is approved under were agreed by consensus, and substantive changes need the team's consensus (Product Ontology 1).
 - Precondition 2 and guarantee 2 rest on the graph's candidate mode, not on a catalog rule.
 
 ## Related capabilities
@@ -85,19 +96,22 @@ Edges within `pt:journey/feature-delivery` only. Proposed; not in a graph.
 | `pt:capability/work-planning` | precedes | `pt:capability/catalog-change-control` | Stage 1 before stage 2. Order only: no row carries planned work here |
 | `pt:capability/roadmap-item-handoff` | precedes | `pt:capability/catalog-change-control` | Stage 1 before stage 2. Order only |
 | `pt:capability/catalog-change-control` | precedes | `pt:capability/contract-definition` | Same stage; guide 3 orders the catalog update before the contracts. Not `requires`: a contract may enforce rules already in the catalog |
+| `pt:capability/support-issue-pattern-capture` | precedes | `pt:capability/catalog-change-control` | In `pt:journey/pre-release-ontology-check`, support's unanswered questions feed the pre-release report (Product Ontology 11). Order only: missing input is itself reported. Proposed; graph not yet changed |
+| `pt:capability/catalog-change-control` | triggers | `pt:capability/release-planning-and-rollback` | The pre-release report goes to Release planning (Product Ontology 11). Proposed; graph not yet changed |
 
 ## Links
 
 - Capability entry: [`../capabilities/catalog-change-control.md`](../capabilities/catalog-change-control.md)
 - Specification: [`../specifications/catalog-change-control.feature`](../specifications/catalog-change-control.feature)
 - Rules: [`../policies/catalog-updated-before-behavior-changes.md`](../policies/catalog-updated-before-behavior-changes.md); [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: Product Team domain map, Decisions from review, "Where does the method for checking that an ontology rule is right, not only consistent, come from?" (the method from the Technical Team, the review in this subdomain; not this capability, but the same pattern for tooling).
+- Decisions: Product Team domain map, Decisions from review, "Where does the method for checking that an ontology rule is right, not only consistent, come from?" (the method from the Technical Team, the review in this subdomain; not this capability, but the same pattern for tooling); steward survey, Product Ontology 1, 10, 11 and 14 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none written. The Technical Team's row "ontology validation tooling" has no cross-domain contract yet (the Technical Team's to write); [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md) carries what follows the catalog to Product engineering.
 
 ## Open questions
 
-1. Who approves a change of meaning (entry, open question 1).
-2. What follows a fault found by the validation tooling (entry, open question 2).
+1. *Decided* (Product Ontology 1): under the team's decision rights.
+2. *Decided* (Product Ontology 10): guarantee 7.
 3. Where the line falls between a change of meaning and an ordinary fix (entry, open question 3).
 4. No row carries planned work into this subdomain, or readiness back to Product engineering (entry, open question 4).
 5. Whether the team must use the Technical Team's validation tooling (entry, open question 5).
+6. No row carries support's unanswered questions into this subdomain, the pre-release report to Release planning, a rollback back here (Product Ontology 11 and 14), or the ontology results of adopted checks from Delivery pipeline operation (Product Development 8).

@@ -127,12 +127,17 @@ operations:
         personal_data: false
         required: conditional
         note: "When the vendor handles personal data."
+      - fact: "The data classification"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: always
+        note: "Sets which vendor security requirements apply (Data Management & Security 12)."
     outputs:
       - fact: "The proposed assessment result, awaiting approval"
         to: "bss:role/security-risk-architect"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 7]
     errors:
       - "bss.not-ready.vendor-evidence-not-provided"
       - "bss.not-found.no-vendor-security-requirement-published"
@@ -170,11 +175,14 @@ operations:
       - fact: "The approved assessment result"
         to: "open"
         personal_data: false
+      - fact: "Recommended contract terms"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
       - fact: "The record of the approval"
         to: "bss:subdomain/security-policy-risk"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 8]
     errors:
       - "bss.declined.vendor-assessment-result-not-accepted"
       - "bss.undecided.vendor-non-conformance-handling"
@@ -191,7 +199,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment result, before it is passed to the team that asked."
     open: true
-    open_note: "No context-map row carries a result to the team that asked (contract open question 2); what follows a result of not met is open (open question 3)."
+    open_note: "Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms; no context-map row carries it to the team or to Contract support yet (contract open question 2); what follows a result of not met beyond recommended terms is open (open question 3)."
 
   - id: "bss:operation/vendor-security-requirements/read-vendor-security-requirements"
     purpose: "Read the published vendor security requirements, the ones that bear on a vendor contract, or an approved assessment result."
@@ -221,13 +229,12 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [2, 5, 6]
+    guarantees: [2, 5, 6, 7]
     errors:
       - "bss.not-ready.vendor-security-requirements-not-approved"
       - "bss.not-ready.vendor-assessment-result-not-approved"
       - "bss.not-found.no-vendor-security-requirement-published"
       - "bss.undecided.vendor-security-requirements-for-non-vendor-contract"
-      - "bss.undecided.vendor-assessment-required-before-signature"
       - "bss.undecided.vendor-security-requirements-handover-message"
     permission: "bss:permission/vendor-security-requirements/read-vendor-security-requirements"
     callers:
@@ -254,7 +261,7 @@ events:
 open_questions:
   - "No context-map row and no cross-domain contract carries the requirements, a request for an assessment or a result to Contract support, the Management Team's Procurement, the Technical Team or a Product Team (contract open question 2), so no event is defined for them and the asking team is 'open'."
   - "What follows when a vendor does not meet a requirement is open (contract open question 3); no exception, decline or withdraw operation is designed."
-  - "Whether an assessment is required before a vendor contract is signed is open (contract open question 5); no check operation that a signature could depend on is designed."
+  - "Decided (Data Management & Security 12): the check comes before the team's choice and the data classification sets which requirements apply; the contract journey's stages are still to be brought in line (contract open question 5)."
   - "Whether the capability applies to a customer or partner contract is open (contract open question 1)."
   - "The vendor's evidence is marked as holding no personal data on an assumption that is to be reviewed (contract open question 4)."
   - "The design was written for the contract journey; the capability is used by fourteen other journeys whose asking roles are not listed here."

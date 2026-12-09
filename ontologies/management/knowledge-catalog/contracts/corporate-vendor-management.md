@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Corporate vendor management: capability contract
@@ -28,7 +31,7 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 | --- | --- | --- | --- | --- |
 | The chosen supplier | Which supplier was chosen for a need of the corporation | Procurement (vendor sourcing and selection; same subdomain) | no | always |
 | That a contract or an order is in place | A fact about the vendor | Procurement (corporate purchasing); for the contract, Open: no row carries a signed corporate vendor contract to Procurement | no | Open: when a relationship starts (entry, open question 3) |
-| Experience of the vendor's service | How the vendor's service runs day to day. Never a fact about an employee | Workplace technology & support (Workplace technology administrator; graph, contributing role). From another domain that uses the vendor: Open, no context-map row | no | when a performance review is prepared |
+| Experience of the vendor's service | How the vendor's service runs day to day. Never a fact about an employee | Workplace technology & support (Workplace technology administrator; graph, contributing role). From another domain that uses the vendor: Open, no context-map row. The billing provider's performance matters pass from Revenue collection & billing operations to Procurement (Shared Operations 8); no context-map row carries them yet | no | when a performance review is prepared |
 | What was agreed with the vendor | What the vendor's service is measured against | Open: nothing records where the agreed terms are read from, or what is measured (entry, open question 4) | no | Open |
 | The renewal dates | When the vendor's contract comes up for renewal | Procurement (renewal and licence tracking; same subdomain) | no | Open |
 
@@ -54,6 +57,7 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 3. Vendor management places no order and renews, renegotiates and ends no contract ("Managing a vendor places no order and decides no renewal").
 4. The vendor record holds no fact about an employee, and nothing about an employee passes through Procurement to a vendor ("A vendor engaged for Human Resources is managed without facts about any employee").
 5. A Product Team's own vendor is never managed here ("A Product Team's own vendor is not managed in Procurement").
+6. The contract with a benefits, well-being or outplacement provider that Organizational well-being has chosen is held in Procurement, and the provider is engaged in advance; the choice is not made here (Human Resources 4 and 18).
 
 ## Error behaviour
 
@@ -65,7 +69,7 @@ Promises the Management Team subdomains that use a vendor of the corporation tha
 | The vendor is a Product Team's own | `mgmt.not-permitted.product-team-own-vendor` | The vendor is not managed in Procurement (guarantee 5) | The Product Team manages its own vendor within its limits |
 | Vendor management is asked to place an order or to renew, renegotiate or end a contract | `mgmt.not-permitted.vendor-management-places-no-order` | Nothing is ordered, renewed or ended (guarantee 3) | Takes the need to corporate purchasing, or the renewal to the decision where it sits |
 | What is reported, or what is to be passed to the vendor, holds a fact about an employee | `mgmt.not-permitted.personal-data-in-vendor-management` | The fact is not recorded and not passed on (guarantee 4) | Takes the matter to the Human Resources subdomain that holds it |
-| The vendor is a benefits or other outside expert provider and it is not settled which subdomain holds the relationship | `mgmt.undecided.outside-provider-relationship-owner` | Open | Stops and raises the open question (entry, open question 1) |
+| The vendor is an outside expert provider other than a benefits, well-being or outplacement provider (those are settled by guarantee 6), or the day-to-day contact for one of those is in question, and it is not settled which subdomain holds it | `mgmt.undecided.outside-provider-relationship-owner` | Open | Stops and raises the open question (entry, open question 1) |
 | It is needed what the vendor's performance is measured against, or what a review leads to | `mgmt.undecided.vendor-performance-measures` | Open | Stops and raises the open question (entry, open question 4) |
 | The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
 | The vendor is one every product depends on and it is needed which capability handles the matter | `mgmt.undecided.shared-vendor-work-division` | Open | Stops and raises the open question (entry, open question 5) |

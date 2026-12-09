@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
 ---
 
 # Accessibility design: capability contract
@@ -30,16 +31,18 @@ Promises the team that every design reviewed here carries an accessibility revie
 | The accessibility practice | Practice the team may adopt | Design systems & UX practices, Technical Team (row "design methods & systems"; open question 4) | no | where it helps |
 | The automated check results | What automated accessibility checks found in the design or build | Product engineer (graph contributing role) | no | when checks were run |
 | The binding accessibility requirements | Which requirements the product must meet | Open: not decided; depends on where the customers are (open question 1) | no | open |
+| The team's consensus on an exception | That the team agrees to build a design with a known barrier | Consensus decisions & escalation (Product Development 14) | no | when an exception is asked for |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The accessibility review | What the checks found, the barriers judged, and whether any stands | Product design & UX; Product engineering (same domain) | no |
+| The accessibility review | What the checks found, the barriers judged, whether any stands, and any exception recorded | Product design & UX; Product engineering (same domain) | no |
 
 ## Preconditions
 
 1. A design of the product's interface has been drafted (scenario "The Product designer records an accessibility review of a design"; made by `pt:capability/user-experience-design`).
+2. For an exception to be recorded: the team agrees it by consensus, and no legal accessibility obligation applies to the barrier (scenarios "The team may record an exception by consensus where no legal obligation applies" and "No exception is recorded where a legal accessibility obligation applies"; Product Development 14). Which obligations apply is open (open question 1).
 
 ## Guarantees
 
@@ -47,8 +50,7 @@ Promises the team that every design reviewed here carries an accessibility revie
 2. A barrier found is recorded against the design, and the design is not recorded as free of barriers while it stands (scenario "A barrier found in a design is recorded against it").
 3. The review is the team's own; the Technical Team's practice is used where it helps and no Technical Team approval is asked for (scenario "The team designs accessibility into its own product"; policy).
 4. It does not state that the product conforms to any law or requirement (open question 1). No scenario.
-
-It promises nothing about whether a design with a standing barrier may be built (open question 2).
+5. A known barrier holds the design: it is not built while the barrier stands, unless an exception is recorded under precondition 2 (scenarios "A known accessibility barrier holds the design", "The team may record an exception by consensus where no legal obligation applies", "No exception is recorded where a legal accessibility obligation applies"; Product Development 14).
 
 ## Error behaviour
 
@@ -58,7 +60,8 @@ It promises nothing about whether a design with a standing barrier may be built 
 | A design is to be taken as reviewed and the Product designer has not judged it | `pt.not-ready.accessibility-review-not-judged` | The design is not recorded as reviewed (guarantee 1) | Take it to the Product designer |
 | A review is looked for and none exists | `pt.not-found.accessibility-review-not-found` | Nothing changes | Have the design reviewed |
 | It must be known which accessibility requirements bind the product | `pt.undecided.binding-accessibility-requirements` | No conformance is claimed (guarantee 4) | Stop and raise the open question (open question 1) |
-| A design with a standing barrier is to be built | `pt.undecided.design-with-standing-accessibility-barrier` | The barrier stays recorded; the design is neither held nor released on an assumption | Stop and raise the open question (open question 2) |
+| A design with a standing barrier and no recorded exception is to be built | `pt.not-ready.design-held-for-accessibility-barrier` | The design is held (guarantee 5) | Remove the barrier, or ask the team for an exception by consensus where no legal obligation applies |
+| An exception is asked for a barrier a legal accessibility obligation covers | `pt.not-permitted.accessibility-exception-under-legal-obligation` | No exception is recorded; the design stays held (guarantee 5) | Remove the barrier |
 
 ## Rules enforced
 
@@ -75,6 +78,8 @@ Edges within `pt:journey/feature-delivery`.
 | `pt:capability/accessibility-design` | precedes | `pt:capability/usability-testing` | Stage 3 before stage 4 |
 | `pt:capability/accessibility-design` | precedes | `pt:capability/feature-implementation` | Stage 3 before stage 5; the Product engineer implements accessibly (graph contributing role) |
 
+Not yet in the graph (Product Development 14): Feature implementation `requires` Accessibility design (a known barrier holds the design, guarantee 5; feature implementation precondition 6). The Technical Team's decision Architecture & Standards 6 adds Accessibility practice guidance (`tech:capability/accessibility-practice-guidance`) to stage 3 of feature delivery; that is the Technical Team's to carry.
+
 ## Links
 
 - Capability entry: [`../capabilities/accessibility-design.md`](../capabilities/accessibility-design.md)
@@ -86,7 +91,7 @@ Edges within `pt:journey/feature-delivery`.
 ## Open questions
 
 1. Which accessibility requirements bind the product (US federal and the states of its customers; Canada and its provinces if it sells there). No source is in the RAG.
-2. Whether a design with a standing barrier may be built, and who decides.
+2. Settled on 7 December 2026 (Product Development 14): a known barrier holds the design; the team may record an exception by consensus only where no legal accessibility obligation applies. Which obligations apply stays open (open question 1).
 3. Accessibility of help content is asked of this capability by `pt:journey/help-content-update`, outside its description.
 4. The row "design methods & systems" does not name accessibility practice.
 5. Whether the interface is reviewed again after release.

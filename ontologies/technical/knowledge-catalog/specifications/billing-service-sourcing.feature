@@ -8,11 +8,12 @@
 #          billing service"),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, "Is the standard billing
 #          service part of the finance system?"),
-#          ontologies/technical/domain-models/journey-map.md (Sourcing and integrating the standard billing service)
+#          ontologies/technical/domain-models/journey-map.md (Sourcing and integrating the standard billing service),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 # rules: tech:catalog/policy/one-standard-billing-service-for-every-product,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: which part of choosing the provider is decided here and which in Shared
-# vendor selection; whether a third party is decided or only expected; what the billing requirements hold and
+# vendor selection; what the billing requirements hold and
 # what is handed back to Revenue collection & billing operations, and when; whose agreement the choice needs;
 # which states' and provinces' sales-tax handling the provider must support; whether the security check comes
 # before or after selection. See Open questions in capabilities/billing-service-sourcing.md.
@@ -49,3 +50,11 @@ Feature: Billing service sourcing
     Then the contract is held and the relationship owned in Procurement
     And the configuration and data of the service sit in Revenue collection & billing operations
     And the Technical Team runs no billing and collects no revenue
+
+  Scenario: The billing service is sourced as a bought product
+    Given the Management Team's billing requirements are stated
+    When candidate billing services are compared
+    Then only bought products are compared
+    And building the billing service is not weighed in Build-or-buy evaluation
+    And subscriptions are put in place in Pricing & subscriptions
+    And a non-payment stop is carried out in the billing service by Revenue collection & billing operations

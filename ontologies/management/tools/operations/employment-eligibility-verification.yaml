@@ -92,7 +92,7 @@ operations:
     guarantees: [1, 2, 3, 4, 5]
     errors:
       - "mgmt.not-ready.offer-not-accepted"
-      - "mgmt.undecided.eligibility-unverified-after-agreement"
+      - "mgmt.declined.published-condition-not-met"
     permission: "mgmt:permission/employment-eligibility-verification/record-verification-outcome"
     callers:
       roles:
@@ -100,7 +100,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the law requires of the employer and of the person is evidenced at US federal and Canadian federal level only; the states are not listed (contract open question 2). What follows when the outcome is not met, or cannot be reached, after the agreement is signed is a recorded gap (open question 1)."
+    open_note: "What the law requires of the employer and of the person is evidenced at US federal and Canadian federal level only; the states are not listed (contract open question 2). Settled (mgmt-095): when the outcome is not met or cannot be reached, intake declines on that published condition, the conditional offer lapses, no agreement is prepared and nothing is handed to the team (contract open question 1)."
 
 open_questions:
   - "The request and the outcome pass inside Human Resources (one domain, shared model); no cross-domain contract is needed or referenced, and no event is defined."

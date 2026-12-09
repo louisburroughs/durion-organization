@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
 # Tax assessment handling: capability contract
@@ -62,6 +63,7 @@ Promises Compliance, which leads the response to a tax authority as the single p
 5. The need for a legal hold is made known to Compliance, and no legal hold is requested from Records management & retention directly ("A legal hold on the records concerned is asked for through Compliance").
 6. No fact or record is made up: what a holding subdomain has not supplied is not stated (no scenario; follows from precondition 2).
 7. Supplying changes nothing in the books or in the records supplied, records no provision and pays nothing (entry, Exceptions; no scenario).
+8. A routine question on a filed tax return is not treated as an assessment: it stays in Tax & statutory filings and does not run the inquiry journey ("A routine question on a filed return stays in Tax & statutory filings"; Risk & Compliance 10).
 
 ## Error behaviour
 
@@ -76,7 +78,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | An answer to the tax authority is asked for here | `mgmt.not-permitted.answer-to-tax-authority-outside-compliance` (*new*) | Nothing is answered from here (guarantee 3) | Takes it to Compliance, which leads the response |
 | A legal hold is to be requested from Records management & retention directly | `mgmt.not-permitted.legal-hold-request-outside-compliance` (*new*) | No hold is requested from here (guarantee 5) | Makes the need known to Compliance |
 | A supply is asked about, approved or declined and none has been assembled | `mgmt.not-found.tax-assessment-supply-not-found` (*new*) | Nothing is returned or changed | Checks whether Compliance asked and whether assembly started |
-| It cannot be told whether an exchange with a tax authority is routine or opens an assessment, enquiry or audit | `mgmt.undecided.routine-notice-or-inquiry` | Nothing is answered on an assumption | Stops and raises the open question (entry, open question 2) |
+| An exchange with a tax authority is neither a question on a filed return nor plainly an assessment, enquiry or audit | `mgmt.undecided.routine-notice-or-inquiry` | Nothing is answered on an assumption | Stops and raises the open question. A question on a filed return is routine and stays in Tax & statutory filings (guarantee 8; Risk & Compliance 10) |
 | It must be settled what passes directly between the tax authority and Tax & statutory filings | `mgmt.undecided.direct-exchange-with-tax-authority-during-assessment` (*new*) | Nothing passes directly on an assumption (guarantee 3) | Stops and raises the open question (entry, open question 1) |
 | The assessment is contested and it must be settled whether it becomes a matter for Disputes & claims | `mgmt.undecided.contested-tax-assessment-route` (*new*) | Open | Stops and raises the open question (entry, open question 3) |
 | It must be settled what personal data may be included in a supply | `mgmt.undecided.personal-data-in-tax-records-supply` (*new*) | No personal data is included on an assumption | Stops and raises the open question (entry, open question 9) |
@@ -113,7 +115,7 @@ Edges to other capabilities of the journey *Responding to a government inquiry o
 
 1. No context-map row carries anything from Compliance to Tax & statutory filings for an inquiry (that the matter is open, what is asked for), and none carries a notice that arrived in Tax & statutory filings to Compliance. The two rows that exist carry facts and records, and the need for a hold.
 2. What passes directly between a tax authority and Tax & statutory filings during an assessment (entry, open question 1).
-3. The line between a routine exchange and an assessment (entry, open question 2).
+3. The line between a routine exchange and an assessment is settled for a question on a filed return (Risk & Compliance 10; entry, open question 2). Other kinds of exchange are not named, so the undecided code stays for them.
 4. A contested assessment (entry, open question 3) and an outside tax adviser (entry, open question 4).
 5. What the need for a legal hold must state, and who asks for the hold's release (entry, open questions 5 and 8).
 6. Guarantees 6 and 7 have no scenario; guarantee 2 rests on a candidate mode.

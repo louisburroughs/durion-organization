@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/preliminary-candidate-screening]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, bss:rag/research-note-selection-and-applicant-records, mgmt:rag/research-note-background-checks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 1 and 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1 and 2), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3 and 4)]
 ---
 
 # Preliminary candidate screening
@@ -34,18 +34,22 @@ For the hand-over, also from the graph: "AI writes the reasons each candidate pa
 
 ## Starts when
 
-A team with an open role asks Business Support to screen candidates for it. Applications from candidates and shortlists from recruiting partners come into Candidate screening support (context map, section 3).
+A team with an open role asks Business Support to screen candidates for it. The request goes straight to Candidate screening support, not through Service request intake (decided 7 December 2026, steward survey People Enablement 1). Applications from candidates and shortlists from recruiting partners come into Candidate screening support (context map, section 3).
 
 ## Ends when
 
-The result of the filtering has been handed back to the requesting team: the team holds the screened candidates, each with the reasons it passed the filter. What the team then decides is outside this capability.
+The result of the filtering has been handed back to the requesting team: the team holds the screened candidates, each with the reasons it passed the filter. What the team then decides is outside this capability. After delivery, Service usage recording records the screening as usage; the service desk holds no candidate data (People Enablement 1). Candidate screening support holds the applicant record during screening and carries out Records management & retention's rules on it (People Enablement 2; [applicant record keeping](applicant-record-keeping.md)).
 
 ## Exceptions
 
 - No request from the team: no screening. Screening is a service a team asks for, not a step every hire passes through.
 - The result does not bind the team. Business Support does not select a candidate or reject one on the team's behalf.
 - Nothing from a background check is in the shortlist or its reasons: preliminary screening never includes one (decision of 4 December 2026).
-- Not decided, so not specified: a challenge to a screening result or its reasons; a change of framework or law while a screening is under way; whether any reference check is part of preliminary screening, and whether its result would be handed over (all recorded as gaps in the Business Support journeys); what the team is told about candidates who did not pass the filter, and whether it may consider them; a screening in which no candidate passed.
+- No reference check is part of preliminary screening: any reference check is part of the team's selection in Membership & hiring, and Business Support takes no part in selection (decided 7 December 2026, Product Team steward survey Management 4).
+- Screening starts only against criteria checked against the published hiring practices and US federal equal-employment rules ([screening criteria definition](screening-criteria-definition.md); Team Management 2).
+- For the Business Support Team's own roles, intake and the applicant record run from the first application; screening is added only when the team asks (Team Management 1).
+- The selected person's applicant record goes to Human Resources from Candidate screening support on the team's hand-over notice, not with the shortlist and not through the team ([applicant record keeping](applicant-record-keeping.md); Management 3).
+- Not decided, so not specified: a challenge to a screening result or its reasons; a change of framework or law while a screening is under way (recorded as gaps in the Business Support journeys); what the team is told about candidates who did not pass the filter, and whether it may consider them; a screening in which no candidate passed.
 
 ## Rules it depends on
 
@@ -85,9 +89,9 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 ## Open questions
 
 1. Is human review of each screening result required by law, and where? The graph raises it, and its mode has a role approve the result and the reasons before the team sees them; no source in the RAG states a legal requirement. It depends on US federal law and on the states where candidates and the role are located, which are not listed; Canada to be checked after.
-2. What criteria candidates are filtered against, and whether criteria are checked against equal-employment rules before screening starts, is not decided (gap in `bss:journey/candidate-screening-request`; the criteria sit in the candidate capability `bss:capability/screening-criteria-definition`).
-3. *Decided (4 December 2026):* a background check is never part of preliminary screening; it sits in the Management Team's Human Resources domain, after the team has selected ([pre-employment background check](../../../management/knowledge-catalog/capabilities/pre-employment-background-check.md)). Whether a reference check is part of screening is not decided.
-4. Privacy & data protection supplies "privacy requirements for candidate data" (graph). Those requirements are not written; they belong to the Data Management & Security domain (`bss-data-management-security`).
+2. The criteria sit in the candidate capability `bss:capability/screening-criteria-definition`. *Decided 7 December 2026 (Team Management 2):* they are checked against the published hiring practices and US federal equal-employment rules before screening starts, by the screening role in Candidate screening support, which asks Regulatory & compliance advisory only when unsure. State rules are not covered (states not listed); Canada after.
+3. *Decided (4 December 2026):* a background check is never part of preliminary screening; it sits in the Management Team's Human Resources domain, after the team has selected ([pre-employment background check](../../../management/knowledge-catalog/capabilities/pre-employment-background-check.md)). *Decided 7 December 2026 (Product Team steward survey Management 4):* a reference check is not part of screening either; any reference check is part of the team's selection.
+4. Privacy & data protection supplies "privacy requirements for candidate data" (graph). Those requirements are not written; they belong to the Data Management & Security domain (`bss-data-management-security`). *Decided 7 December 2026 (People Enablement 2):* Candidate screening support, not a restricted repository held by Records management & retention, holds the applicant record during screening.
 5. `pt:journey/member-hiring` stage 4 uses this capability but not the candidate capabilities it relies on (`screening-criteria-definition`, `application-intake`, `applicant-record-keeping`). Either the stage should use them or this capability's description should be read as covering them.
 6. Where job adverts are published, and where that sits, is not placed in any domain map.
 7. May the team consider a candidate the filter did not pass, and what is it told about such candidates? See the policy's open questions.

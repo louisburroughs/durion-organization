@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
 ---
 
 # Delivery pipeline operation: capability contract
@@ -47,6 +49,7 @@ Promises the team, and the Management Team tracking a mandatory change, that eve
 | A verified change | A change that built and passed, ready for Release deployment | DevOps (Release deployment) | no |
 | A failed change returned | A change that did not build or pass | Product engineering | no |
 | The pipeline as changed | An approved change to the pipeline, now in effect | DevOps | no |
+| Ontology check results | The results of adopted ontology checks | Catalog stewardship & change control, Product Ontology (Product Development 8; no context-map row yet) | no |
 | What the pipeline shows of the mandatory change | What the tooling lets the team show about its own product. Open: what counts as evidence, and how it reaches Shared services management (open question 2) | Open | no |
 
 ## Preconditions
@@ -63,7 +66,9 @@ Promises the team, and the Management Team tracking a mandatory change, that eve
 3. The team runs the Technical Team's tooling in its own pipeline; the Technical Team runs nothing for the team (scenario "The team runs the Technical Team's tooling in its own pipeline"; cross-domain contract, Permitted interactions).
 4. A declared mandatory change is built and checked in the team's own pipeline; nothing is run in the product by the Technical Team (scenario "A declared mandatory change is built and checked in the team's own pipeline"; Management policy, points 2 and 3).
 5. Nothing is deployed that has not been approved for deployment; production runs as before (scenario "The pipeline deploys only a release approved for deployment").
-6. It does not approve a release for deployment, track a mandatory change to its date, or decide whether the team must use the tooling (entry, Exceptions). No scenario.
+6. It does not approve a release for deployment or track a mandatory change to its date (entry, Exceptions). No scenario.
+7. A Technical Team check the team adopts into its pipeline, arriving on the row "pipeline tooling, CI checks", is one of this capability's checks: a change that fails it is returned to Product engineering and goes no further; ontology check results are readable by Catalog stewardship & change control (scenarios "A Technical Team check the team has adopted returns a change that fails it" and "Ontology check results are read by Catalog stewardship & change control"; Product Development 8).
+8. Tooling offered for a mandatory change is the team's to adopt or not; the change is still made by its fixed date (scenario "Tooling offered for a mandatory change is the team's to adopt"; Product Development 3).
 
 It promises nothing about what evidence of completion the pipeline produces or how it reaches Shared services management (open question 2).
 
@@ -79,7 +84,7 @@ It promises nothing about what evidence of completion the pipeline produces or h
 | A release is to be deployed and has not been approved for deployment | `pt.not-ready.release-not-approved-for-deployment` (existing) | Nothing is deployed (guarantee 5) | Have the release approved (Release deployment) |
 | A change is to be run as a mandatory change and none has been declared | `mgmt.not-ready.mandatory-change-not-declared` (existing) | Nothing is run as a mandatory change | It can still be run as an ordinary change |
 | The Technical Team is asked to run the team's pipeline or make the change in the product | `tech.not-permitted.mandatory-change-run-by-technical-team` (existing) | Nothing is run by the Technical Team (guarantees 3 and 4) | The team runs it; for cover, the Management Team arranges it |
-| It is needed whether the team must use the tooling for a mandatory change | `tech.undecided.mandatory-change-tooling-use-binding` (existing) | The tooling is not required on an assumed rule | Stop and raise the open question (open question 1) |
+| A change fails a Technical Team check the team has adopted | `pt.declined.change-failed-pipeline` (as above) | The change is returned to Product engineering (guarantee 7) | Fix the change in Product engineering |
 | It is needed what the pipeline must show as completion, or how it reaches Shared services management | `tech.undecided.mandatory-change-completion-evidence` (existing) | What the pipeline records stays here; nothing is sent as evidence on an assumption | Stop and raise the open question (open question 2) |
 | The tooling for the mandatory change is to reach DevOps and no agreed link carries it | `mgmt.undecided.mandatory-change-method-and-tooling-route` (existing) | Nothing is taken over an assumed link | Stop and raise the open question (open question 3) |
 | Progress of the mandatory change is to reach Project management from DevOps | `pt.undecided.mandatory-change-progress-handover` (existing) | Nothing is reported on an unrecorded link | Stop and raise the open question (open question 5) |
@@ -98,7 +103,7 @@ Edges within `tech:journey/mandatory-change-tooling-supply`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/delivery-pipeline-operation` | requires | `pt:capability/mandatory-change-planning` | Precondition 3: a mandatory change is run only once it is the team's approved planned work (its guarantee 1); stage 4 before stage 5 |
-| `tech:capability/mandatory-change-tooling` | precedes | `pt:capability/delivery-pipeline-operation` | Stage 3 before stage 5. Mere order: whether the team must use the tooling is undecided |
+| `tech:capability/mandatory-change-tooling` | precedes | `pt:capability/delivery-pipeline-operation` | Stage 3 before stage 5. Mere order: the tooling is an optional input (Product Development 3) |
 | `pt:capability/feature-implementation` | precedes | `pt:capability/delivery-pipeline-operation` | Both on stage 5; the pipeline runs on the change the team has built (row "releases"; precondition 1) |
 | `pt:capability/delivery-pipeline-operation` | precedes | `mgmt:capability/mandatory-cross-team-change-coordination` | Stage 5 before stage 7 (tracking to the fixed date). Mere order: how evidence reaches Shared services management is undecided |
 
@@ -114,7 +119,7 @@ Not reported: an edge with `tech:capability/adoption-support` or `tech:capabilit
 
 ## Open questions
 
-1. Whether the team must use the tooling for a mandatory change.
+1. Settled on 7 December 2026 (Product Development 3): the tooling is an optional input. Needs agreement from `tech-delivery-practices-tooling`.
 2. What the pipeline must show as evidence that the change is done, and how it reaches Shared services management.
 3. Whether the tooling for a mandatory change travels on the row "pipeline tooling, CI checks" or through Shared services management.
 4. Who approves a pipeline change beyond the accountable role.

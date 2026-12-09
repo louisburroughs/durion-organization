@@ -19,11 +19,18 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
 ---
 
 # Price setting: capability contract
 
-Promises the team that the product's prices are the ones it has agreed, and promises the corporation that they are within the team pricing limit. It states no law and no value of the limit. The grouping of inputs and outputs is *Proposed*.
+Promises the team that the product's prices are the ones it has agreed by consensus, and promises the corporation that they are within the team pricing limit, that a price outside it goes to Governance only as a request, and that prices which stood while the limit had no value are re-checked once it has one. It states no law and no value of the limit. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -32,49 +39,55 @@ Promises the team that the product's prices are the ones it has agreed, and prom
 | The plans to be priced | The plans and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
 | Findings for the proposal | Market, customer and usage findings | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
 | Pricing advice | Options and their financial effect, as advice | Pricing, budgeting & expense advisory (Business Support Team). Open: the context-map row lands in Team budget & P&L | no | when the team asked for it |
-| The team pricing limit | The limit as published | Service catalog & service levels (Business Support Team). Open: no row lands it in Pricing & subscriptions; its value is not defined | no | always |
-| The team's agreement | That the team has agreed the proposal by consensus | Consensus decisions & escalation (team decision record) | no | for prices to stand |
+| Team P&L explained | Financial Advisory's explanations and analyses of the team's results, as advice | Read in Team budget & P&L, where the one message "team P&L explained" lands (steward survey, Financial Advisory 3) | no | when available |
+| The team pricing limit | The limit as published, or that it has no value | Service catalog & service levels (Business Support Team). Open: no row lands it in Pricing & subscriptions; its value is not defined | no | always |
+| The team's agreement | That the team has agreed the proposal by consensus: each plan's prices and the discount range a role may grant on it (steward survey, Legal 10) | Consensus decisions & escalation (team decision record) | no | for prices to stand |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The price proposal | Proposed prices and what they rest on | The team (Consensus decision-making); Pricing steward | no |
-| The product's prices | The prices the team has agreed (Product Team glossary, "Plans and prices") | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Billing service configuration; Revenue expectation forecasting) | no |
+| The product's prices | The prices the team has agreed (Product Team glossary, "Plans and prices"), with the discount range the team agreed for each plan (Legal 10), marked for re-check where they stood while the limit had no value | Sales & customer contracts (context map: "plans & prices"); Pricing & subscriptions (Billing service configuration, which hands them over for configuration; Revenue expectation forecasting) | no |
+| The request for a price outside the limit | The price the team prefers and why | Governance (Management Team; steward survey, Go-to-Market 7). Open: no context-map row from Pricing & subscriptions | no |
 
 ## Preconditions
 
 1. The plans to be priced are defined (`pt:capability/plan-and-subscription-design`; scenario "The team sets the product's prices within the team pricing limit").
-2. The team pricing limit is published (`bss:capability/delegated-limits-publication`; same scenario). Open: the limit has no value.
+2. The team pricing limit is published (`bss:capability/delegated-limits-publication`; same scenario). While it has no value, prices stand and are marked for re-check (steward survey, Go-to-Market 7).
 
 ## Guarantees
 
-1. The product's prices are within the team pricing limit; a price outside it is not the product's price ("The team sets the product's prices within the team pricing limit"; "A price outside the team pricing limit is not set by the team").
-2. A price is the product's price only once the team has agreed it by consensus; a proposal is not ("A proposed price is not the product's price until the team has agreed it").
+1. The product's prices are within the team pricing limit; a price outside it is not the product's price, and may go to Governance as a request ("The team sets the product's prices within the team pricing limit"; "A price outside the team pricing limit goes to Governance as a request"; steward survey, Go-to-Market 7).
+2. A price is the product's price only once the team has agreed it by consensus; a proposal is not, and every new price and price change needs that consensus ("A proposed price is not the product's price until the team has agreed it"; "Every price change is agreed by the team's consensus"; Go-to-Market 6).
 3. Pricing advice remains advice; the decision is the team's ("Pricing advice remains advice").
 4. A price proposal is prepared with a person: an AI agent analyses options and checks them against the limit, and never sets a price alone (rests on the candidate mode; no scenario).
 5. Price setting changes nothing in the billing service and agrees no terms with a customer (entry, "Ends when"; no scenario).
+6. While the limit has no value, agreed prices stand and are re-checked once Governance publishes a value ("Prices stand while the limit has no value and are re-checked once it has one"; Go-to-Market 7).
+7. A revised price leaves existing customers on their terms until renewal ("A revised price leaves existing customers on their terms until renewal"; Go-to-Market 14).
+8. Each plan's prices are agreed together with the discount range a role may grant on them, both by the team's consensus; a discount range stands only once agreed, and Customer terms negotiation grants nothing outside it without consensus ("Prices and the discount range are agreed together by consensus"; steward survey, Legal 10).
+9. Governance's answer to a request for a price outside the limit approves that one price (or credit or refund) as a recorded exception and does not change the team pricing limit. A change of the limit is a separate act under reserved authority (`mgmt:capability/delegated-limit-setting`), published through `bss:capability/delegated-limits-publication`, after which prices are re-checked ("Governance's answer to a price request approves one price only"; open register pt-022). The decision is taken in `mgmt:capability/above-limit-price-decision` (Governance, proposed in the same answer).
 
 ## Error behaviour
 
-`bss.undecided.price-outside-pricing-limit`, `bss.undecided.delegated-limit-values` and `bss.not-found.limit-not-published` exist; the other codes are new with this contract.
+`bss.undecided.delegated-limit-values` and `bss.not-found.limit-not-published` exist; the other codes are new with this contract. By decision (steward survey, Go-to-Market 7) the route for a price outside the limit and the treatment of a limit with no value are no longer undecided.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A price is to be proposed and the plans to be priced are not defined | `pt.not-ready.plans-not-defined` | No proposal is recorded | Has the plans defined (Plan and subscription design) |
 | The product's prices are asked for, or are to be passed on, and the team has not agreed them | `pt.not-ready.prices-and-plans-not-agreed` | A proposal is not given as the product's prices (guarantee 2) | Takes the proposal to the team's consensus decision |
 | A price proposal or the product's prices are looked for and none is recorded | `pt.not-found.price-proposal-not-found` | Nothing is returned | Has a proposal prepared |
-| A proposed price falls outside the published team pricing limit | `pt.declined.price-outside-team-pricing-limit` | The price is not the product's price (guarantee 1) | Changes the proposal; for the route to Governance see the next row |
-| The team still prefers a price outside the limit | `bss.undecided.price-outside-pricing-limit` | Nothing is assumed about where it goes | Stops and raises the open question (entry, open question 2) |
-| No team pricing limit is published | `bss.not-found.limit-not-published` | No check result is given | Asks Service catalog & service levels |
-| The limit has no value, or nothing says what it measures | `bss.undecided.delegated-limit-values` | Nothing is assumed about the limit; no price is recorded as within it | Stops and raises the open question (entry, open question 1) |
+| A proposed price falls outside the published team pricing limit | `pt.declined.price-outside-team-pricing-limit` | The price is not the product's price (guarantee 1) | Changes the proposal, or sends the price to Governance as a request |
+| No team pricing limit is published | `bss.not-found.limit-not-published` | No check result is given; an agreed price stands and is marked for re-check (guarantee 6) | Re-checks once Service catalog & service levels publishes the limit |
+| The limit has no value, or nothing says what it measures | `bss.undecided.delegated-limit-values` | No price is recorded as within the limit; an agreed price stands and is marked for re-check (guarantee 6) | Re-checks once Governance publishes a value |
 | Pricing advice or the published limit is to arrive in Pricing & subscriptions and no context-map row carries it there | `pt.undecided.pricing-inputs-handover-not-agreed` | Nothing is assumed | Stops and raises the open question (entry, open question 4) |
-| A revised price is to apply to existing subscribers | `pt.undecided.revised-price-for-existing-subscribers` | No existing subscriber's price is changed on an assumption | Stops and raises the open question (entry, open question 5) |
+| A request for a price outside the limit is to go to Governance and no context-map row carries it | `pt.undecided.price-request-to-governance-handover-not-agreed` | The price is not the product's price | Stops and raises the open question (entry, open question 2) |
 
 ## Rules enforced
 
 - `pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit`: precondition 2, guarantees 1 and 3, the declined error.
-- `pt:catalog/invariant/consensus-not-voting`: guarantee 2 (a reading: see entry, open question 3).
+- `pt:catalog/invariant/consensus-not-voting`: guarantee 2 (steward survey, Go-to-Market 6).
+- Product Team steward-survey decisions, Go-to-Market 7 (guarantees 1 and 6) and 14 (guarantee 7). Not yet catalog rules.
 - `bss:catalog/policy/financial-advice-is-advisory`: guarantee 3.
 - Guarantee 4 rests on the graph's mode (candidate).
 
@@ -85,7 +98,7 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Price setting | requires | Plan and subscription design (`pt:capability/plan-and-subscription-design`) | Prices are proposed for defined plans (precondition 1) |
-| Price setting | requires | Delegated limits publication (`bss:capability/delegated-limits-publication`) | A price can be found within the limit only when the limit is published (precondition 2) |
+| Delegated limits publication (`bss:capability/delegated-limits-publication`) | triggers | Price setting | Prices stand while the limit has no value, and a published value starts their re-check (precondition 2; steward survey, Go-to-Market 7). Replaces the earlier `requires` from Price setting |
 | Price setting | parallel_with | Pricing advice (`bss:capability/pricing-advice`) | Both are stage 3; advice is given while the proposal is prepared and binds nothing |
 | Price setting | precedes | Consensus decision-making (`pt:capability/consensus-decision-making`) | The proposal comes before the team's agreement (stages 3 and 5) |
 
@@ -100,7 +113,7 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 ## Open questions
 
 1. The limit's value and what it measures (entry, open question 1).
-2. A preferred price outside the limit (entry, open question 2). Needs agreement from `mgmt-strategy-governance`.
-3. Whether every price needs the team's consensus (entry, open question 3).
+2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request, and Governance's answer approves that one price as a recorded exception without changing the limit (guarantee 9). Still open: the context-map row that carries the request from Pricing & subscriptions (the answer of pt-021 concerns the contract row only).
+3. Settled (steward survey, Go-to-Market 6): every new price and price change needs the team's consensus.
 4. No rows land the advice or the limit in Pricing & subscriptions (entry, open question 4). Needs agreement from `bss-financial-advisory` and `bss-service-management`.
-5. Existing subscribers and the law on price changes; no law is stated (entry, open question 5).
+5. Settled (steward survey, Go-to-Market 14): existing customers keep their terms until renewal. The law on price changes is not stated (entry, open question 5).

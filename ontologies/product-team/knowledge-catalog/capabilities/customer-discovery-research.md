@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - pt:catalog/capability/opportunity-assessment
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
 # Customer discovery research
@@ -55,13 +56,15 @@ Settled by the sources:
 - Findings are asked for as a need for the roadmap. They are not one: "feedback & needs" reach Product roadmap & improvement from this subdomain (context map), and needs are stated in Customer need synthesis.
 - Findings are treated as deciding a venture. They decide nothing: "The Management Team decides whether to authorize a new venture" (domain map, Product Evolution).
 
+- **Research into a new product idea sits here, including among non-customers.** Customer feedback & discovery applies the Research privacy safeguards (Knowledge acquisition & practitioner research), widened to cover it; Marketing studies the new market (steward survey, Product Evolution 9). The findings are the evidence of customer needs that New product & ontology proposals draws on.
+
 Not settled; each is an open question:
 
 - No customer agrees to take part, or too few to answer the research question.
 - A participant withdraws, or asks that what they said not be used.
 - What a customer says reveals a support matter, an incident or a complaint (whether and how it passes to Customer support).
-- The research would reach people who are not customers (prospects, or the customers a new product would serve who are not customers of the existing product). The context map connects Prospects to Marketing only, and Domain practitioners to Knowledge acquisition & practitioner research only.
-- The privacy safeguards for customer research: the journey map records the gap "No capability covers privacy safeguards for customer research; Research privacy safeguards covers practitioner research only."
+- How people who are not customers (prospects, or the customers a new product would serve who are not customers of the existing product) are approached: the context map connects Prospects to Marketing only, and Domain practitioners to Knowledge acquisition & practitioner research only.
+- What the widened Research privacy safeguards say for customer research: the safeguards are settled as the ones that apply (Product Evolution 9), but their content is not recorded.
 
 ## Rules it depends on
 
@@ -88,12 +91,12 @@ Jurisdiction: research with customers handles personal data of the people who ta
 
 ## Open questions
 
-1. Whether research the team starts itself sits in Customer feedback & discovery. The capability is a proposal; the domain map's wording for the subdomain covers only questions, complaints and signals that arrive. Knowledge acquisition & practitioner research holds "AI-assisted interviews and observation of practitioners, with the privacy safeguards" (domain map), and the two could be read as one kind of work in two places.
-2. Privacy safeguards for customer research: no capability covers them (journey-map gap). The context map lands "privacy requirements" from Business Support in Knowledge acquisition & practitioner research only; no row carries them to Customer feedback & discovery. Which safeguards apply (for example what a participant is told and agrees to, whether a conversation is recorded, how long what was said is kept) is not recorded, and no law is stated because the RAG holds no source.
+1. Settled for a new product idea (steward survey, Product Evolution 9): research into it, including among non-customers, sits in Customer feedback & discovery. Still open: whether other research the team starts itself sits here; the domain map's wording for the subdomain covers only questions, complaints and signals that arrive.
+2. Privacy safeguards for customer research: settled which apply (Product Evolution 9): the Research privacy safeguards, widened to cover customer and non-customer research. Still open: their content (for example what a participant is told and agrees to, whether a conversation is recorded, how long what was said is kept), and no row carries the published privacy requirements to Customer feedback & discovery. No law is stated because the RAG holds no source.
 3. No context-map row carries the findings out of the subdomain: not to Product design & UX (the graph edge exists, the row does not), not to New product & ontology proposals, not to Knowledge acquisition & practitioner research. Only "feedback & needs" to Product roadmap & improvement exists, and that is the output of Customer need synthesis.
 4. No external-party row connects Customers to Customer feedback & discovery. Customers reach Customer support ("support requests") and Customer success & accounts ("renewals, reviews"); whether research participants are approached through one of those, or a row is missing, is not recorded.
 5. Whether the findings may identify a customer or a person. *Proposed* (as in the opportunity assessment entry, open question 4): findings state problems by kind and name no person; what participants said stays where it is held.
-6. Who may be researched for a new product idea, when the customers it would serve are not customers of the existing product.
+6. Who may be researched for a new product idea, when the customers it would serve are not customers of the existing product. Settled in part (Product Evolution 9): non-customers may be, under the widened Research privacy safeguards. Still open: how they are approached.
 7. Whether findings are confirmed by anyone other than the Customer insight steward before they are used, and whether the Product designer's part in framing the question (journey stage 1) is a contribution or a shared accountability.
 8. What happens when no or too few customers take part, when a participant withdraws, and when research reveals a support matter.
 9. How long research material is kept. The retention schedule reaches "the records each team keeps itself" (domain map, Decisions from review, legal holds and retention); no period for research material is recorded.

@@ -1,0 +1,181 @@
+# Tool design for the capability "Plan service level confirmation". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/plan-service-level-confirmation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Mode, provider and roles are Proposals (the open register fixes the capability,
+# its place in SRE and its edge). Kept visible: no operation measures
+# reliability, sets a target or agrees a plan.
+
+id: "pt:tools/operations/plan-service-level-confirmation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/plan-service-level-confirmation"
+contract: "pt:catalog/contract/plan-service-level-confirmation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Component sourcing gives the proposal; none made yet."
+
+operations:
+  - id: "pt:operation/plan-service-level-confirmation/propose-plan-service-level-confirmation"
+    purpose: "Compare the service levels a drafted plan offers with measured reliability and the team's recorded targets, and draft a confirmation."
+    kind: command
+    when_to_use: >-
+      Use it when a drafted plan, or a change to a plan, offers service levels
+      and is about to go to the team for agreement. The draft is not a
+      confirmation until it is approved.
+    when_not_to_use: >-
+      It measures nothing, sets no target and does not agree the plan.
+    inputs:
+      - fact: "The drafted plan's service levels"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: always
+        note: "No context-map row carries them to SRE (contract open question 1)."
+      - fact: "Reliability measurements"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "When measured."
+      - fact: "The team's own reliability targets"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "Where there are no measurements."
+    outputs:
+      - fact: "A drafted plan service level confirmation, awaiting approval"
+        to: "pt:role/site-reliability-engineer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.reliability-targets-not-set"
+    permission: "pt:permission/plan-service-level-confirmation/propose-plan-service-level-confirmation"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted confirmation, before it counts as the plan's confirmation."
+    open: true
+    open_note: "Proposal: mode and approver role. Contract open question 1: no context-map row from Pricing & subscriptions to SRE."
+
+  - id: "pt:operation/plan-service-level-confirmation/approve-plan-service-level-confirmation"
+    purpose: "Approve a drafted confirmation so that the plan's service levels count as confirmed."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer has read the draft and accepts
+      that the service levels can be kept.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not agree the plan; the team does.
+    inputs:
+      - fact: "The approval"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A plan service level confirmation, approved"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-ready.plan-service-level-confirmation-not-approved"
+      - "pt.not-found.plan-service-level-confirmation-not-found"
+    permission: "pt:permission/plan-service-level-confirmation/approve-plan-service-level-confirmation"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted confirmation."
+    open: true
+    open_note: "Proposal: approver role."
+
+  - id: "pt:operation/plan-service-level-confirmation/decline-plan-service-level-confirmation"
+    purpose: "Decline a drafted confirmation so that the plan's service levels are not confirmed."
+    kind: command
+    when_to_use: >-
+      Use it when the Site reliability engineer does not accept that the
+      service levels can be kept.
+    when_not_to_use: >-
+      Never called by an AI agent.
+    inputs:
+      - fact: "The approval"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: always
+        note: "Here, a decline."
+    outputs:
+      - fact: "That the drafted confirmation does not stand"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.declined.plan-service-level-confirmation-not-accepted"
+      - "pt.not-found.plan-service-level-confirmation-not-found"
+    permission: "pt:permission/plan-service-level-confirmation/decline-plan-service-level-confirmation"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted confirmation is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/plan-service-level-confirmation/read-plan-service-level-confirmation"
+    purpose: "Read a plan's service level confirmation and the basis it rests on."
+    kind: query
+    when_to_use: >-
+      Use it before the team agrees a plan, to see whether its service levels
+      are confirmed.
+    when_not_to_use: >-
+      It changes nothing and confirms nothing.
+    inputs:
+      - fact: "The plan asked about"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A plan service level confirmation"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-found.plan-service-level-confirmation-not-found"
+    permission: "pt:permission/plan-service-level-confirmation/read-plan-service-level-confirmation"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row carries the confirmation from SRE to Pricing & subscriptions (option B was not chosen)."
+  - "Mode, provider and roles are Proposals."

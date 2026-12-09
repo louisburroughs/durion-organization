@@ -11,6 +11,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 ---
 
 # Obligations are published once, for every domain
@@ -23,6 +24,8 @@ The legal and regulatory obligations that bind the corporation, and the controls
 2. **One stable form.** Obligations and required controls are published once in a stable form that every domain consumes as is. Other domains do not translate them and do not keep a version of their own.[^2]
 3. **Changes are versions.** A change to what is published is a new version; changes are versioned in the knowledge catalog.[^2]
 4. **Accepted as given, with help.** Legal obligations are among the few constraints a team accepts as they are. They come with an explanation and help to meet them, which is Business Support's work, not part of the publication.[^3]
+
+5. **Mandatory changes.** Compliance declares a mandatory change that comes from a legal obligation and fixes its date; Shared services management publishes it to the teams, tracks progress and takes requests for a later date (decided 9 December 2026, conflict 13).
 
 This entry states no obligation. Which laws bind the corporation is not recorded in the repository, and nothing here is a statement of US, Canadian or any other law.
 

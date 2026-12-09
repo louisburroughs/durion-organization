@@ -7,8 +7,9 @@
 #          Keeping the product's design system and accessibility current, stages 4 and 5),
 #          pt:catalog/contract/customer-need-synthesis, pt:catalog/contract/consensus-decision-making
 # rules: pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/team-designs-its-own-product
-# Not covered, because undecided: what follows a difference between an interface change and the agreed
-# customer experience design; aligning when no design is agreed; what a design and plan contain.
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)
+# Not covered, because undecided: which side changes on a difference and whether rollout waits; what a design
+# and plan contain.
 # See Open questions in capabilities/customer-experience-design.md.
 Feature: Customer experience design
 
@@ -37,3 +38,16 @@ Feature: Customer experience design
     When the Customer success partner and the Product designer align the change with the agreed design
     Then the alignment is recorded with any differences found
     And the product's interface is not designed or changed here
+
+  Scenario: A clash with the agreed customer experience is settled by the team's consensus
+    Given the team has an agreed customer experience design
+    And the alignment of an interface change finds a difference from it
+    When the difference is to be settled
+    Then the team settles it by consensus
+    And the difference stays recorded until it does
+
+  Scenario: With no agreed customer experience design the alignment is not applicable
+    Given the team has no agreed customer experience design
+    And the product's design system or interface has been updated
+    When the change is to be aligned
+    Then the alignment is recorded as not applicable

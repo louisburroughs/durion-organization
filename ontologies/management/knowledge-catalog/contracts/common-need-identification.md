@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/policy/hiring-within-corporate-procedures
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 15)
 ---
 
 # Need identification (common): capability contract
@@ -44,6 +45,7 @@ Promises the team that a stated membership need says what the team lacks and wha
 1. A stated membership need says what the team lacks and what a new member is needed for, and goes to the check of the planned hire against the team budget ("A membership need is stated").
 2. Stating a membership need opens no vacancy and decides nothing: what to do about the need is the team's consensus decision on opening a vacancy, at stage 3, after the budget check ("Stating a membership need does not open a vacancy").
 3. A membership need names skills, roles or responsibilities, never a member or a candidate ("A membership need names no person").
+4. No role approves a stated membership need: it goes straight to the team's own budget check ("No role approves a stated membership need"; steward survey decision, Team Management 15).
 
 ## Error behaviour
 
@@ -79,6 +81,6 @@ Edges to capabilities of `mgmt:journey/common-member-hiring` only. The edge belo
 
 1. What makes a gap a membership need is not defined.
 2. How the company's workforce planning bears on the team's need; the input is marked Open.
-3. Whether the accountable role approves the drafted need before it goes to the budget check (one team's version only; entry, difference 3).
+3. *Settled (steward survey decision, Team Management 15):* no role approves the drafted need; guarantee 4.
 4. Which views the need is worked out from differs per team and is bound there (entry, difference 2).
 5. What is recorded when no need is stated, and for how long.

@@ -1,9 +1,8 @@
 # Tool design for one capability. Draft; nothing here is implemented or deployed.
-# Written from bss:catalog/contract/data-loss-recovery-support, for one journey:
-# preparing a team for the loss of a critical vendor (bss:journey/vendor-dependency-preparation, stage 4).
-#
-# Kept visible: no operation is designed for that stage, because what the capability does
-# there is not recorded. The operations below carry the capability as the sources settle it
+# Written from bss:catalog/contract/data-loss-recovery-support, first for preparing a team for
+# the loss of a critical vendor (bss:journey/vendor-dependency-preparation, stage 4). The
+# capability leaves that stage (Business Support steward survey, Procurement Advisory 8). The
+# operations below carry the capability as the sources settle it
 # (help with a non-breach customer data loss). The Product Team owns the loss, restores the
 # data and makes the report; a person takes part in every step.
 
@@ -58,7 +57,7 @@ operations:
         to: "pt:role/site-reliability-engineer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 7]
     errors:
       - "bss.not-ready.data-loss-not-reported"
       - "bss.declined.data-loss-restoration-stays-with-team"
@@ -141,8 +140,8 @@ operations:
       Use it when the Data steward, the Privacy officer or the team's SRE needs what was
       established for a loss.
     when_not_to_use: >-
-      It changes nothing. It does not answer what the capability does when vendor data-return
-      terms are prepared, which is undecided.
+      It changes nothing. It is not used for vendor data-return terms, which sit in Vendor
+      management advice with Contract support.
     inputs:
       - fact: "The report of the loss"
         from: "pt:role/site-reliability-engineer"
@@ -154,10 +153,9 @@ operations:
         to: "bss:role/data-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "bss.not-found.no-data-loss-recorded"
-      - "bss.undecided.data-loss-support-in-vendor-preparation"
     permission: "bss:permission/data-loss-recovery-support/read-loss-record"
     callers:
       roles:
@@ -172,6 +170,6 @@ operations:
 events: []
 
 open_questions:
-  - "No operation is designed for stage 4 of bss:journey/vendor-dependency-preparation ('Securing of exit and data-return terms'): what the capability does there is not recorded (contract open question 1)."
+  - "Answered (Procurement Advisory 8): the capability leaves stage 4 of bss:journey/vendor-dependency-preparation, so no operation is designed for it."
   - "No event is defined: no cross-domain contract exists for the row 'Data governance & stewardship | Help when customer data is lost or corrupted without a security breach', and none carries the account to Enterprise risk."
   - "Facts are marked as holding no personal data on the reading that losses are described by kind and owner, not by the data; to be reviewed with Privacy & data protection."

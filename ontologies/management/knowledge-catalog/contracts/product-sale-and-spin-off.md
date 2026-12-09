@@ -18,6 +18,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)
 ---
 
 # Product sale and spin-off: capability contract
@@ -30,7 +33,8 @@ Promises the Management Team that the sale or spin-off of one product is decided
 | --- | --- | --- | --- | --- |
 | The ground for the move | A buyer's approach; or a proposal from strategy or the portfolio review | External party: a buyer (Open: no context-map row names one); Strategy; Product portfolio management | no | always (one of them) |
 | The themes and goals the move must serve | Strategic themes and goals | Strategy (context-map row) | no | always |
-| The decision to sell or spin off | A decision. Open: how it is reached (entry, open question 1) | Open | no | always, before anything is recorded as decided |
+| The decision to sell or spin off | The board's resolution, on the Management Team's consensus proposal, and any required vote, certified (Strategy & Governance 1, 9) | Governance (Board reporting; Shareholder vote administration) | no | always, before anything is recorded as decided |
+| Counterparty diligence | The findings of diligence on the buyer | Due diligence support (`mgmt:capability/due-diligence-support`), led from Strategy (Strategy & Governance 9) | Open | for a sale |
 | That the IP assignment is approved | A fact about the assignment | IP ownership and assignment approval (Product portfolio management) | no | before the intellectual property passes |
 | The signed transaction contracts | That the corporation is bound. Open: who may sign (entry, open question 2) | Governance | no | before closing |
 
@@ -38,8 +42,8 @@ Promises the Management Team that the sale or spin-off of one product is decided
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The case for the move | Valuation and documents; a draft, never a decision | Open: whoever decides | no |
-| The decision to sell or spin off a product | Which product; sale or spin-off | Product portfolio management (the portfolio's record) | no |
+| The case for the move | Valuation and documents; a draft, never a decision | The Management Team's consensus; Governance, for submission to the board (Strategy & Governance 1) | no |
+| The decision to sell or spin off a product | Which product; sale or spin-off | Product portfolio management (the portfolio's record); IP ownership and assignment approval, which prepares the assignments only after it (Strategy & Governance 13) | no |
 | The signal of the change that causes departures | Which product and which decision; no named person | Employment & separation. Open: no context-map row | no |
 | That the transaction is closed | That the product, its intellectual property and contracts have passed | Capital planning (proceeds and envelope adjustment), Product succession & continuity (Product Team; transfer of the product). Open: no context-map row for either | no |
 
@@ -47,7 +51,7 @@ Promises the Management Team that the sale or spin-off of one product is decided
 
 1. A ground for the move exists: a buyer's approach, or a proposal from strategy or the portfolio review (entry, Starts when; rests on a candidate journey).
 2. The move concerns a product, not the company as a whole ("The sale of one product is handled in Product portfolio management").
-3. For the decision to be recorded: it has been taken by whoever holds the authority. Open: who (entry, open question 1).
+3. For the decision to be recorded: the board has resolved on the sale and any required vote has been certified ("A product sale goes to the board before it is signed"; Strategy & Governance 1 and 9).
 4. For the signal to be given or the closing recorded: the decision is recorded.
 5. For the closing to be recorded: the IP assignment is approved (`mgmt:capability/ip-ownership-and-assignment-approval`; "The product's intellectual property passes only on an approved assignment") and the transaction contracts are signed by someone who may bind the company (Management domain map, Governance row).
 
@@ -59,8 +63,13 @@ Promises the Management Team that the sale or spin-off of one product is decided
 4. The product's intellectual property passes only on an approved assignment ("The product's intellectual property passes only on an approved assignment").
 5. The sale itself ends nobody's employment ("The sale ends nobody's employment").
 6. The signal to Employment & separation says which product and which decision and names no person ("The signal of the sale names no person").
+7. The assignments of the product's intellectual property are put forward only after the decision to sell and with the draft IP clauses ("The IP assignments wait for the decision to sell and the draft IP clauses"; Strategy & Governance 13).
+8. Nothing about the sale is announced before signature; notices are prepared during negotiation and sent after signing ("Nothing about the sale is announced before signature"; Strategy & Governance 9).
+9. A failed vote or signature ends the sale as abandoned, with the reasons in the corporate records, and prepared items are withdrawn ("A failed vote ends the sale as abandoned"; Strategy & Governance 9).
 
 ## Error behaviour
+
+`mgmt.undecided.product-sale-decision-authority` is no longer used (Strategy & Governance 1 and 9). `mgmt.not-ready.transaction-not-signed-before-announcement` is new with the decisions of 7 December 2026.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -70,8 +79,10 @@ Promises the Management Team that the sale or spin-off of one product is decided
 | The signal or the closing is asked for and no decision is recorded | `mgmt.not-ready.product-sale-not-decided` | Nothing is shown as decided (guarantee 3) | Takes the case to the decision |
 | The closing is asked for and the IP assignment is not approved | `mgmt.not-ready.ip-assignment-not-approved` | The intellectual property does not pass (guarantee 4) | Takes the prepared assignment to approval |
 | A termination is asked of the sale itself | `mgmt.not-permitted.termination-outside-termination-decision` | Nobody's employment is ended (guarantee 5) | Takes each case to the termination decision in Employment & separation |
-| The buyer withdraws or the negotiation fails | `mgmt.withdrawn.product-sale-abandoned` | Nothing is recorded as closed. Open: what else follows | Open (entry, Exceptions) |
-| How the decision is reached, or whether the board or shareholders must approve, is asked | `mgmt.undecided.product-sale-decision-authority` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| The buyer withdraws, the negotiation fails, or the vote or signature fails | `mgmt.withdrawn.product-sale-abandoned` | Nothing is recorded as closed; the sale is recorded as abandoned with its reasons and prepared items are withdrawn (guarantee 9) | Nothing further here |
+| The decision is to be recorded and the board has not resolved on the sale | `mgmt.not-ready.board-decision-not-given` | Nothing is recorded as decided (precondition 3) | Puts the case to the board through Board reporting |
+| The decision is to be recorded and a required vote has not been certified | `mgmt.not-ready.vote-outcome-not-certified` | Nothing is recorded as decided (precondition 3) | Waits for the certified outcome |
+| A notice about the sale is to be sent before signature | `mgmt.not-ready.transaction-not-signed-before-announcement` | Nothing is sent (guarantee 8) | Holds the prepared notice until signature |
 | Nobody is named who may sign the transaction for the corporation | `mgmt.undecided.transaction-signatory-not-named` | Nothing is recorded as signed | Stops and raises the open question with Governance (entry, open question 2) |
 | A transfer of team members to the buyer or the spin-off is asked for | `mgmt.undecided.redeployment-before-separation` | No person's employment or team is decided here | Stops and raises the open question (entry, open question 3) |
 | The signal to Employment & separation is to be given and no agreed message carries it | `mgmt.undecided.departure-signal-not-agreed` | The signal names no person (guarantee 6) | Stops and raises the open question (entry, open question 4) |
@@ -106,8 +117,8 @@ Outside this journey: IP ownership and assignment approval comes before the clos
 
 ## Open questions
 
-1. Who decides, and whether the board or shareholders take part (entry, open question 1): precondition 3 leaves it open.
+1. Settled on 7 December 2026 (Strategy & Governance 1 and 9): the board resolves; which votes the law or the corporate documents require is for outside counsel.
 2. Four hand-overs cross a domain boundary with no context-map row (Links). Reported, not invented.
 3. A buyer is an external party no context map names; external parties connect through an anti-corruption layer, and none is recorded for a buyer.
 4. Guarantee 3 rests on the candidate mode only.
-5. What the capability does when a sale is abandoned (entry, Ends when).
+5. Settled on 7 December 2026 (Strategy & Governance 9): an abandoned sale is recorded with its reasons and prepared items are withdrawn (guarantee 9).

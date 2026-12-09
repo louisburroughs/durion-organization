@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/tmlu-procedure-guidance
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md]
+sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-065)]
 ---
 
 # TMLU procedure guidance: capability contract
@@ -42,9 +42,11 @@ No TMLU, no commitment and no decision about a TMLU is an output of this capabil
 1. The explanation states only what the TMLU procedures say, and the team applies the procedures itself (scenario "A team's question is answered from the TMLU procedures").
 2. Where the procedures have not been received, no explanation is given and the team is told so (scenario "No explanation is given on assumed procedures").
 3. A question the procedures do not answer is not answered by a guess: the team is told, and the question is one for Governance (scenario "A question the procedures do not answer is not answered by a guess").
-4. An unusual case gets the help of a person, the TMLU facilitator (scenario "A person helps with an unusual case").
+4. An unusual case, and a case that cannot be told to be usual, passes with no stop to a person in the TMLU facilitator role, who helps the team (scenario "A person helps with an unusual case"; steward survey, Coaching & Advice 7).
 5. No procedure is changed or waived, and no approval of a TMLU is given or needed from Business Support (scenario "Guidance changes no procedure and approves no TMLU").
 6. Business Support holds no TMLU record (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`; entry, "Exceptions"). No scenario of this specification states it; it is the scenario "Business Support holds no TMLU record" of `bss:catalog/specification/tmlu-commitment-negotiation-support`.
+7. A person in the TMLU facilitator role approves each explanation AI drafts before it reaches the team (scenario "A person approves the explanation AI drafts before it reaches the team"; steward survey, Coaching & Advice 7; Technical Team steward survey, Team Management 11). Until the graph's mode is changed from AI-autonomous to AI-led and human-approved, the tool design keeps review after the effect.
+8. The Business Support Team's own questions are answered as any team's; help with an unusual case is given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6).
 
 ## Error behaviour
 
@@ -53,14 +55,13 @@ No TMLU, no commitment and no decision about a TMLU is an output of this capabil
 | The TMLU procedures have not reached TMLU facilitation | `bss.not-ready.tmlu-procedures-not-received` (exists) | No explanation is given on assumed procedures | Takes it to Governance (Management Team) |
 | The procedures do not answer the question | `bss.not-found.tmlu-procedures-silent-on-question` | Nothing is made up | Takes the question to Governance; how is open (open question 3) |
 | The guidance is asked to change, waive or add to a procedure | `bss.declined.tmlu-procedures-stay-with-governance` | The procedures are unchanged | Takes it to Governance |
-| The guidance is asked to confirm or approve that a TMLU or a negotiation follows the procedures | `bss.declined.tmlu-procedure-guidance-is-not-approval` | Nothing is approved or refused; the team's TMLU is unaffected | The team applies the procedures itself; who agrees a TMLU is the team's question (`pt.undecided.tmlu-acceptance-procedure` for a Product Team) |
+| The guidance is asked to confirm or approve that a TMLU or a negotiation follows the procedures | `bss.declined.tmlu-procedure-guidance-is-not-approval` | Nothing is approved or refused; the team's TMLU is unaffected | The team applies the procedures itself; who agrees a TMLU is the team's question; members' TMLUs are agreed by consensus (steward survey, Coaching & Advice 13; open register bss-072) |
 | Business Support is asked to keep, hold or supply a TMLU or its content | `bss.not-permitted.tmlu-record-not-held-in-business-support` (exists) | No TMLU record is held in Business Support | Goes to the team's own TMLU records |
-| It cannot be told whether a case is unusual | `bss.undecided.tmlu-procedure-unusual-case` | The case is passed to the TMLU facilitator rather than answered | Raises the open question (open question 4) |
 | An explanation, or the question behind it, is to be kept and no rule says whether, where or for how long | `bss.undecided.tmlu-procedure-explanation-record` | Open | Raises the open question (open question 6) |
 | The procedures change while explanations given under the earlier text are in use | `bss.undecided.tmlu-procedure-change-after-explanation` | Open | Raises the open question (open question 7) |
-| The question comes from the Technical Team, for which no context-map row carries TMLU facilitation | `bss.undecided.tmlu-facilitation-for-team-without-link` (exists) | Open | Raises the open question (open question 5) |
-| The question concerns a TMLU inside the Business Support Team itself | `bss.undecided.tmlu-facilitation-of-own-team` (exists) | Open | Raises the open question (open question 5) |
-| The question comes from the Management Team about one of its own members | `mgmt.undecided.management-tmlu-not-ratified` (exists) | No guidance is given on an unratified TMLU | Raises the open question (Management domain map, open question 2) |
+| The question comes from the Technical Team, or from the Management Team about one of its own members | none: the row exists (FINAL-SET.md, bss-065); `bss.undecided.tmlu-facilitation-for-team-without-link` is retired | Served through the row TMLU facilitation to Responsibilities & TMLUs (customer-supplier, advice only, no approval). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Proceeds as for a Product Team (open question 5, closed) |
+
+A case that cannot be told to be usual is not an error: it passes to the TMLU facilitator with no stop (guarantee 4).
 
 ## Rules enforced
 
@@ -91,8 +92,8 @@ Edges to capabilities of `tech:journey/first-tmlu-agreement` only.
 1. The TMLU procedures are not recorded; precondition 1 cannot hold today, and can be checked only as "received", not for content (entry, open question 1).
 2. How a team's question arrives (entry, open question 2).
 3. How a question the procedures do not answer reaches Governance and how the answer returns; no context-map row flows that way (entry, open question 3).
-4. What makes a case unusual, and who says so (entry, open question 4).
-5. Questions from the Technical Team, the Business Support Team itself and the Management Team (entry, open question 5).
+4. What makes a case unusual (entry, open question 4). An uncertain case passes to a person with no stop (steward survey, Coaching & Advice 7).
+5. Questions from the Technical Team and the Management Team (entry, open question 5). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
 6. Whether explanations and questions are kept, where, for how long, and as personal data of whom (entry, open question 6).
 7. What happens when the procedures change (entry, open question 7).
-8. Whether an explanation may reach a team before a person has seen it (the proposed mode), and any law on AI use in employment matters (entry, open question 8).
+8. A person in the TMLU facilitator role reviews the AI's explanation (steward survey, Coaching & Advice 7); whether before or after it reaches the team follows the capability's mode, which is a candidate. Any law on AI use in employment matters is open (entry, open question 8).

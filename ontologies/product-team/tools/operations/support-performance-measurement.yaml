@@ -91,13 +91,15 @@ operations:
       - fact: "Satisfaction results"
         to: "pt:subdomain/customer-feedback-discovery"
         personal_data: true
+      - fact: "Complaint results"
+        to: "pt:subdomain/customer-feedback-discovery"
+        personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 5]
     errors:
       - "pt.not-ready.support-records-not-available"
       - "pt.undecided.support-measures-undefined"
       - "pt.undecided.customer-feedback-personal-data"
-      - "pt.undecided.complaint-not-distinguished-from-request"
       - "pt.undecided.support-data-to-business-analytics-handover-not-agreed"
     permission: "pt:permission/support-performance-measurement/record-results"
     callers:
@@ -106,7 +108,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The measures and their rules, whether complaints are measured apart and whether a satisfaction result may name a person are open (contract open questions 1 to 3)."
+    open_note: "The measures and their rules, and whether a satisfaction result may name a person, are open (contract open questions 1 and 2). Complaints are reported apart, with their remedy or referral (steward survey, Customer Experience 5)."
 
   - id: "pt:operation/support-performance-measurement/list-results"
     purpose: "List the recorded support performance and satisfaction results, by measure or period."

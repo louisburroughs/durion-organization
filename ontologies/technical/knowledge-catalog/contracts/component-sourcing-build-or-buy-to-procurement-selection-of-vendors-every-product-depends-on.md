@@ -11,7 +11,7 @@ context_map_link:
   carries: "Selection of vendors every product depends on"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/component-sourcing-build-or-buy, mgmt:subdomain/procurement]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/shared-vendor-selection, tech:catalog/specification/shared-vendor-selection, tech:catalog/contract/shared-vendor-selection, tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement, mgmt:catalog/contract/shared-vendor-contract-ownership, mgmt:catalog/policy/corporate-buying-sits-in-procurement]
+sources: [ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-060), ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/shared-vendor-selection, tech:catalog/specification/shared-vendor-selection, tech:catalog/contract/shared-vendor-selection, tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement, mgmt:catalog/contract/shared-vendor-contract-ownership, mgmt:catalog/policy/corporate-buying-sits-in-procurement]
 ---
 
 # Component sourcing (build or buy) to Procurement, selection of vendors every product depends on: cross-domain contract
@@ -37,13 +37,16 @@ Source capability: `tech:capability/shared-vendor-selection`. Receiving capabili
 | --- | --- | --- | --- |
 | The selection of the vendor | Which vendor every product is to depend on, for which component. Open: what else it holds (open question 2) | no; yes where the vendor is a sole trader or a contact person is named, held in Component sourcing and, once handed over, in Procurement | Once the Sourcing analyst has decided (selection contract, guarantees 1 and 2) |
 | A reselection | Which vendor is to replace the vendor of a shared component | as above | Once the Sourcing analyst has decided on the replacement (selection contract, guarantee 5) |
-| That a selection no longer stands | That the selected vendor withdrew or the selection was withdrawn before a contract was signed. Open: how it is told (open question 3) | no | Open |
+| That a selection no longer stands | That the selected vendor withdrew or the selection was withdrawn before a contract was signed. Told on this row (L4, 9 December 2026) | no | When it is withdrawn |
+| The outcome after a return | That Build-or-buy evaluation confirmed the same vendor once the failure was remedied, or approved a changed recommendation; it restarts the checks (L4, 9 December 2026) | no | After a return, once Build-or-buy evaluation has decided |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as flowing back on this row | The row is one-way, into the Management Team | no | Open: whether supplier risk findings, the outcome of screening or a decision to exit come back to Component sourcing as a reason to reselect (open question 4) |
+| A vendor returned for failing the checks | That the vendor failed the supplier risk assessment, the exit plan or the vendor security and privacy check, with the failed check and why. It travels on the existing row from Procurement into the Technical Team ("A vendor that fails the supplier risk assessment or exit plan, returned for a new recommendation"); a failed check is the only reason for a return (L4, 9 December 2026) | no | When Procurement's checks fail |
+| A vendor returned because terms were not agreed | That the vendor passed the checks but will not sign on acceptable terms; Procurement records "returned: terms not agreed". It travels on the same existing row as a failed check and is received by the existing re-recommendation path of Shared vendor selection; the earlier recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it (mgmt-055, mgmt-060, 9 December 2026) | no | When a vendor that passed the checks will not sign on acceptable terms |
+| Nothing else is recorded as flowing back on this row | A decision to exit | no | Open: parked as an open question in the Management domain map (open question 4) |
 
 For the standard billing service, the Management Team's billing requirements reach Component sourcing on another row ("billing requirements ⇄ standard billing service"); this contract does not carry them.
 
@@ -54,7 +57,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Component sourcing (build or buy) | Hand over a selection, or a reselection, once the Sourcing analyst has decided | Hand over an analysis as a selection; draft, sign or hold the contract; own the vendor relationship (`tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement`) |
-| Procurement (Management Team) | Take the selection into contracting; hold the signed contract and own the relationship; ask whether a vendor has been selected | Select the vendor every product depends on (`mgmt:catalog/contract/shared-vendor-contract-ownership`, guarantee 3: "Holding the contract selects no vendor") |
+| Procurement (Management Team) | Take the selection into contracting; hold the signed contract and own the relationship; ask whether a vendor has been selected; return a vendor that fails a check, with the failed check and why; suggest another vendor as a candidate for the Technical Team's evaluation | Return a vendor for any reason but a failed check; contract anything meanwhile; choose a vendor the Technical Team has not evaluated; select the vendor every product depends on (`mgmt:catalog/contract/shared-vendor-contract-ownership`, guarantee 3: "Holding the contract selects no vendor") |
 | Either side | | Treat a Product Team's own vendor as a shared vendor (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`, point 2) |
 
 ## Shared meaning
@@ -73,8 +76,8 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 | A selection is asked about and none has been made | `tech.not-found.no-shared-vendor-selected` | Asks for a selection |
 | The Technical Team is asked through this link to draft, sign or hold the contract, own the relationship or run a change | `tech.declined.selection-holds-no-contract-and-runs-no-change` | Procurement holds the contract; Contract support drafts; Shared services management tracks a mandatory change |
 | It is in doubt whether a vendor is one every product depends on | `tech.undecided.shared-vendor-not-defined` | Either side stops and raises the open question; the Management side's code is `mgmt.undecided.shared-vendor-not-defined` |
-| A selected vendor fails a check made after selection and no rule says what follows | `tech.undecided.selected-vendor-fails-later-check` | Stops and raises the open question |
-| The selection is withdrawn before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | Open; stops contracting on it and asks for a reselection |
+| A vendor fails a check made after selection and is returned | `tech.not-ready.vendor-selection-returned-checks-failed` | Waits for Build-or-buy evaluation to confirm the same vendor or approve a changed recommendation; contracts nothing meanwhile |
+| The selection is withdrawn before a contract is signed | `tech.withdrawn.vendor-selection-withdrawn` | Stops contracting on it and asks for a reselection; told on this row |
 
 ## Links
 
@@ -87,7 +90,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 1. What makes a vendor one every product depends on. Neither side's decision defines it.
 2. What a selection holds beyond the vendor chosen (requirements, alternatives considered, licence basis, exit route), and what of it Procurement needs for contracting.
-3. How Procurement learns that a selection no longer stands, and what happens to drafting already under way.
-4. Whether anything comes back on this link: supplier risk findings, the outcome of screening, or a decision to exit, as the reason for a reselection. The row is one-way.
+3. Settled (L4, 9 December 2026): Procurement learns that a selection no longer stands, and the outcome after a return, on this row. What happens to drafting already under way is not decided.
+4. Settled in part (L4): a vendor that fails the checks returns on the existing row into the Technical Team. Settled (mgmt-055, mgmt-060): a vendor that passes the checks but will not sign on acceptable terms returns on the same row as "returned: terms not agreed". Still open: a decision to exit (parked as an open question in the Management domain map).
 5. Whether the Chief technology officer's technical judgement on the vendor's fit (Management graph, contributing role of contract ownership) is given before or after the selection, and whether it can undo one.
 6. Needs agreement from `mgmt-shared-operations`: the Management side is stated only as its context map and its contract of Shared vendor contract ownership state it.

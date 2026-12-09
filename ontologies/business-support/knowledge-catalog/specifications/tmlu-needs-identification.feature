@@ -4,10 +4,10 @@
 # capability: bss:capability/tmlu-needs-identification
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for bss:journey/new-member-onboarding, stage 4, and tech:journey/first-tmlu-agreement,
-# stage 1. The sources settle the behaviour for a Product Team only. No scenario covers a
-# request from the Business Support Team itself, the Technical Team or the Management Team,
-# or whether needs are identified before or after responsibilities are allocated: all are
-# open questions in the capability entry.
+# stage 1. The order against responsibility allocation (Coaching & Advice 5) and the Business
+# Support Team's own case (Coaching & Advice 6) follow the steward survey. No scenario covers a
+# request from the Technical Team or the Management Team: both are open questions in the
+# capability entry.
 Feature: TMLU needs identification
   A team is supported, at its request, in identifying the needs its members' TMLUs
   must cover. The team identifies the needs and keeps the list.
@@ -30,6 +30,18 @@ Feature: TMLU needs identification
     Then the TMLU is in the team's own TMLU records
     And Business Support holds no TMLU record
     And what was said while the needs were identified stays behind the confidentiality wall
+
+  Scenario: Needs are identified before responsibilities are allocated
+    Given a team, a new team or a rebuilt team whose members in place are the team, has asked for support
+    When the team works towards its members' TMLUs
+    Then its needs are identified before responsibilities are allocated and commitments negotiated
+    And consensus facilitation the team asks for does not wait for the first TMLUs
+
+  Scenario: The Business Support Team's own needs identification proceeds
+    Given the Business Support Team has asked for support in identifying its needs
+    When the support is given
+    Then it is given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits
+    And the team keeps its own list of needs
 
   Scenario: A team identifies its needs without asking for support
     Given a team has not asked for support

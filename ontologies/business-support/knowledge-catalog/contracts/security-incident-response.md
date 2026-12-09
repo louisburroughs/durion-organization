@@ -20,6 +20,10 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Security incident response: capability contract
@@ -35,6 +39,7 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 | The product's incident facts | What the Product Team sees in its product: what is affected, what has been done | Product Team, SRE (`pt:role/site-reliability-engineer`) | Open | always, for a product incident |
 | The containment and recovery decision | What the Security incident responder decided to contain and recover | Security incident responder | no | before containment or recovery is recorded |
 | The published security policies | The policies operations enforce | Security policy & risk (context-map row "security policies", same domain). None is written | no | always |
+| The trigger from Incident response in SRE | A confirmed report that SRE carries into triage, which triggers Security incident response (Product Team steward survey, Product Development 2) | Product Team, SRE (Incident response) | Open, as for the report | for a product incident SRE has confirmed |
 
 ## Outputs
 
@@ -44,6 +49,10 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 | Joint containment and recovery with the team | The steps agreed with the Product Team for its product | Product Team, SRE (cross-domain contract) | no |
 | Breach notification triggers | The incident's facts and scope where personal data is, or may be, involved | Privacy & data protection, Privacy officer (context-map row, same domain) | yes where the scope names the kinds of personal data and the people affected; held in Privacy & data protection once received |
 | A request to revoke compromised access | Which access is compromised and is to be revoked | Identity & access management, Access administrator (graph contribution; same domain) | yes where it names a person's access |
+| Triage's confirmation of an incident involving an AI agent | That the halted agent's identity is to be suspended | Identity & access management (Identity lifecycle management; same domain) (Data Management & Security 3) | no |
+| Agreement to restore an AI agent | That the owning team may restore the agent | The owning team; Identity & access management | no |
+| Hardening confirmation | While the incident is open, that a hardening closes the cause before it is released (Product Team steward survey, Product Development 2) | Product Team, Product engineering | no |
+| Summary of the incident's outcome | The incident's outcome, without the incident record itself (Business Support steward survey, Procurement Advisory 10). No context-map row carries it yet | Vendor management advice (Procurement Advisory), for stages 3 to 6 of `bss:journey/vendor-failure-advice` | no |
 
 ## Preconditions
 
@@ -52,6 +61,7 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 3. To record containment or recovery: the Security incident responder has decided it (scenario "The containment and recovery decisions are the Security incident responder's").
 4. To hand on breach notification triggers: the incident involves, or may involve, personal data, and its facts and scope are known (scenario "Facts that may trigger notification duties are handed to Privacy & data protection", Given).
 5. To read an incident record: the incident is recorded (*Proposed* shape).
+6. To handle an incident (guarantees 1 to 5): triage has confirmed it (Data Management & Security 5; scenario "An alert, a customer report or an exploited vulnerability starts triage, not incident response").
 
 ## Guarantees
 
@@ -61,6 +71,10 @@ Promises the affected team, and the Product Team's SRE in particular, that a sec
 4. An incident that crosses teams or cannot wait for consensus is referred to the Management Team; Security operations & incident response does not declare or lead the emergency ("An incident that crosses teams or cannot wait for consensus is not led here"; `bss:catalog/policy/security-incidents-coordinated-below-declared-emergency`). The referral itself sits in Security incident escalation.
 5. Compromised access is revoked only in Identity & access management, under the access policy; no break-glass access is granted from here (entry, Exceptions; `bss:catalog/policy/access-follows-access-policy`, `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`). *Proposed* shape; no scenario covers it.
 6. The team's course with its vendor (remedy, claim, replacement or exit) stays the team's; this capability chooses none ("The team's course with its vendor stays the team's"; `bss:catalog/policy/procurement-advice-is-advisory`).
+7. An alert, a customer report or an exploited vulnerability starts triage; incident response starts only once triage confirms. A customer report reaches triage through the team's SRE in working hours and straight through Out-of-hours security response otherwise (the three scenarios on triage and customer reports; Data Management & Security 5).
+8. Once triage confirms an incident involving an AI agent already stopped by its owning team's halt control, Identity & access management is asked to suspend the agent's identity, and the owning team restores the agent only once the Security incident responder agrees; corporate agents are treated the same ("An AI agent involved in a confirmed incident is suspended after its team has halted it"; Data Management & Security 3).
+9. For a product incident, SRE's Incident response carries a confirmed report into triage and triggers this capability; while the incident is open, Security operations confirms to Product engineering that a hardening closes the cause before it is released ("A hardening is confirmed to close the cause before release"; Product Team steward survey, Product Development 2).
+10. A summary of the incident's outcome passes to Vendor management advice for stages 3 to 6 of vendor failure advice; the incident record itself does not ("Vendor failure advice receives a summary, not the incident record"; Business Support steward survey, Procurement Advisory 10).
 
 ## Error behaviour
 
@@ -90,6 +104,7 @@ Edges to capabilities of this journey only.
 | Security incident response | triggers | Breach notification (`bss:capability/breach-notification`) | Context-map row "Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties"; graph edge "destination of breach notification triggers". Both at stage 2 |
 | Service request intake (`bss:capability/service-request-intake`) | precedes | Security incident response | Stage 1 comes before stage 2. Mere order: no precondition here rests on intake, and no row carries the report on from it (open question 1) |
 | Security incident response | precedes | Contract obligation advice (`bss:capability/contract-obligation-advice`) | Stage 2 before stage 3. Mere order; stage 2 applies only when the failure is a security or data incident |
+| Security incident response | triggers | Identity lifecycle management (`bss:capability/identity-lifecycle-management`) | Guarantee 8: triage's confirmation of an incident involving an AI agent starts the suspension of its identity (Data Management & Security 3) |
 
 ## Links
 
@@ -103,7 +118,7 @@ Edges to capabilities of this journey only.
 
 1. How the report taken at Service request intake reaches Security operations & incident response (entry, open question 1).
 2. How the vendor's account of its incident arrives (entry, open question 2).
-3. How an event is classified as a security incident and rated for severity (entry, open question 3).
+3. How an event is classified as a security incident and rated for severity (entry, open question 3). That triage confirms before response starts is decided (Data Management & Security 5).
 4. The escalation criteria (entry, open question 4).
 5. How outside incident responders are engaged (entry, open question 5).
 6. What the incident record holds, who may read it, how long it is kept, and whether it names people (entry, open question 8).

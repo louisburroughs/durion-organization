@@ -106,7 +106,8 @@ operations:
       has made the change.
     when_not_to_use: >-
       Never called by an AI agent. Do not use it to act on a change of authority that is not
-      in Governance's list, or to release a payment run.
+      in Governance's list, or to release a payment run (a release is its own step, made by a
+      role separate from scheduling and paying).
     inputs:
       - fact: "A prepared change, for an authorised person"
         from: "mgmt:subdomain/capital-planning"
@@ -148,7 +149,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who tells the bank of a change of authority, whether a removal takes effect before approval, and how Payroll & benefits learns of the controls are open (contract open questions 3 and 4). The caller is the candidate accountable role, not a statement of who is on the list."
+    open_note: "Who tells the bank of a change of authority, and whether a removal takes effect before approval are open (contract open question 3). A payroll's funding is released like any approved run and Payables pays it (Human Resources 14), so Payroll & benefits needs no controls of its own here. The caller is the candidate accountable role, not a statement of who is on the list."
 
   - id: "mgmt:operation/treasury-controls-administration/record-capital-receipt"
     purpose: "Record that capital from a raise has been received into a bank account operated under the bank mandate."
@@ -172,6 +173,9 @@ operations:
       - fact: "The receipt of capital"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: true
+      - fact: "The receipt of capital"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
     preconditions: [1, 4]
     guarantees: [5]
     errors:
@@ -184,10 +188,52 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How receipt is confirmed, matched to an investor and made known to the books, New investor relations and Governance is open (contract open questions 5 and 6)."
+    open_note: "New investor relations is told of the receipt, and keeps an investor whose capital falls short (Finance & Investor Relations 15). How a receipt is matched to an investor and made known to Governance is open (contract open questions 5 and 6)."
+
+  - id: "mgmt:operation/treasury-controls-administration/issue-payment-run-release"
+    purpose: "Release an approved payment run under the bank mandate, by a role that neither scheduled the run nor pays from it."
+    kind: command
+    when_to_use: >-
+      Use it when payment run planning has scheduled a run and a role holder has approved it within
+      the cash plan, a payroll's approved funding included (Finance & Investor Relations 4; Human
+      Resources 14).
+    when_not_to_use: >-
+      It does not schedule or approve a run and it executes no payment: Payables pays from the
+      released run. Never used by the role that scheduled the run or pays from it.
+    inputs:
+      - fact: "The approved payment run, for release"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: always
+      - fact: "Signing authority and the bank mandate"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The released payment run"
+        to: "mgmt:subdomain/payables"
+        personal_data: true
+      - fact: "The released payment run"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: true
+    preconditions: [1, 5]
+    guarantees: [6, 7]
+    errors:
+      - "mgmt.not-ready.payment-run-not-approved"
+      - "mgmt.not-permitted.release-by-scheduler-or-payer"
+      - "mgmt.undecided.signing-authority-not-defined"
+      - "mgmt.undecided.cash-movement-authority-not-defined"
+    permission: "mgmt:permission/treasury-controls-administration/issue-payment-run-release"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 4). The releasing role has no agreed id (open register item mgmt-114, a role question, parked): the Financial controller is shown as a candidate caller because the Treasurer schedules and approves and the Payables specialist pays. Whether the mandate needs two authorizations is Governance's to record."
 
 open_questions:
   - "No event is defined: this capability receives the signing authority from Governance (the emitting side of the cross-domain contract) and passes its outputs inside Finance & Investor Relations or to an external party."
-  - "No operation releases a payment run: who may release one under the bank mandate is not recorded (mgmt.undecided.cash-movement-authority-not-defined)."
-  - "No operation serves Payroll & benefits or Compliance: no context-map row links them to Capital planning for these controls."
+  - "The release of an approved payment run sits here, by a role separate from scheduling and paying (Finance & Investor Relations 4), the release is the operation issue-payment-run-release (open register item mgmt-040), whose permission is added with scripts/generate_tools.py, and the code for a releaser who scheduled or pays the run is mgmt.not-permitted.release-by-scheduler-or-payer. Whether the mandate needs two authorizations is Governance's to record."
+  - "No operation serves Compliance: no context-map row links it to Capital planning for these controls. A payroll's funding is released through the same release operation as any approved run (Human Resources 14)."
   - "The personal-data flags follow the cross-domain contract (the authority names people); Data Management & Security has not reviewed them."

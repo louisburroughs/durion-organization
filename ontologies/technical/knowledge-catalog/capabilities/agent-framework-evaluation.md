@@ -13,11 +13,14 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
 ---
 
 # Agent framework evaluation
 
-Assesses and demonstrates agent frameworks and automation tools that teams could adopt. In the journey this entry is written for, it is the sandbox trial and the judgement of a candidate's fit for teams; it recommends nothing by itself, buys nothing and binds no team.
+Assesses agent frameworks and automation tools that teams could adopt. In the journey this entry is written for, it is the sandbox trial, the record of its findings and the decision whether to recommend the candidate (decisions-steward-survey, AI & Agent Engineering 9); it buys nothing, demonstrates nothing to teams (Adoption support does) and binds no team.
 
 The graph marks this capability `basis: proposal`: it was proposed by the domain agent and is named in no domain map; the subdomain's responsibility ("Agent frameworks, automation tools and their integration with models") covers it.
 
@@ -43,11 +46,11 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Starts when
 
-A candidate agent framework or automation tool has been brought forward by scouting, a vendor or a Product Team (`tech:journey/agent-framework-recommendation`, trigger and stage 1), and the journey reaches "Sandbox trial and evaluation" (stage 3), after "Vendor and licence assessment" (stage 2). Whether a trial may begin before the stage 2 checks are done is not recorded (Open questions 2).
+A candidate agent framework or automation tool has been brought forward by scouting, a vendor or a Product Team (`tech:journey/agent-framework-recommendation`, trigger and stage 1), and the journey reaches "Sandbox trial and evaluation" (stage 3). A sandbox trial may start before the full stage 2 checks, without customer data, only where the framework's own licence allows evaluation use without anyone signing for Durion; otherwise the trial waits for licence clearance (decisions-steward-survey, AI & Agent Engineering 9).
 
 ## Ends when
 
-The Agent tooling engineer has judged the candidate's fit for teams, favourable or not, and the judgement is recorded with its reasons as the **framework evaluation** (*Proposed* name). The journey goes on to the build-or-buy judgement (stage 4); a recommendation is entered, or the reasons for not recommending are published, only later (journey outcome; stages 5 and 6).
+The Agent tooling engineer has judged the candidate's fit for teams, favourable or not, and the findings are recorded with their reasons as the **framework evaluation** (*Proposed* name). Once the stage 2 checks are done, this capability decides whether to recommend the candidate; a recommendation requires the checks (decisions-steward-survey, AI & Agent Engineering 9). Build-or-buy (stage 4) runs only for a candidate that is to be bought or built. A recommended version is entered in the one register (stage 5; AI & Agent Engineering 1), and Adoption support demonstrates it and helps teams (stage 6).
 
 ## Exceptions
 
@@ -58,12 +61,13 @@ Settled by a recorded decision, a domain map, the graph (candidate) or a catalog
 - **An evaluation is not a recommendation and binds no team.** What the Technical Team recommends is entered in the one register in Reusable frameworks & components ([policy](../policies/one-register-of-recommendations-and-adoptions.md)); "Adoption is driven by demonstrated value. Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose).
 - **Evaluating buys nothing, selects no vendor and holds no contract.** A vendor every product depends on is selected in Component sourcing and its contract is held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)); the journey hands to the Management Team's procurement "if the framework needs a shared vendor contract".
 - **No licence, legal or security judgement is made here.** Those are the stage 2 capabilities' (Vendor and licence assessment; Business Support's Open-source licence advice and Vendor security requirements); security sits with Business Support (Technical domain map, scope decision "Security, identity & compliance").
+- **An early trial only where the licence allows it, and never with customer data.** A trial may start before the full checks only where the framework's own licence allows evaluation use without anyone signing for Durion, and then without customer data; otherwise it waits for licence clearance (decisions-steward-survey, AI & Agent Engineering 9). No sandbox holds customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12).
+- **No recommendation without the checks.** The recommendation decision, made here, requires the stage 2 checks (decisions-steward-survey, AI & Agent Engineering 9).
+- **Demonstrating and adoption help are Adoption support's**, in Packaging & dissemination (decisions-steward-survey, AI & Agent Engineering 9).
 
 Not settled; each is an open question:
 
 - What a candidate is evaluated against (Open questions 1).
-- Whether a trial waits for the stage 2 checks (Open questions 2).
-- Which data may be used in a trial (Open questions 3).
 - Where the reasons for not recommending are published (Open questions 4).
 
 ## Rules it depends on
@@ -94,10 +98,10 @@ None is needed. A candidate framework or tool and its trial results are not pers
 ## Open questions
 
 1. **What a candidate is evaluated against.** No criteria for "fit for teams" are recorded; the Agent methods engineer's view of fit with the domain agent methods is the only named input. Whether that view is needed for every candidate (an automation tool that is not an agent framework, for example) is not recorded.
-2. **Order against the stage 2 checks.** The journey puts Vendor and licence assessment, Open-source licence advice and Vendor security requirements in stage 2, before the trial. Whether a sandbox trial may start before they are done, or must wait for them, is not recorded. It decides whether stage 2 is a precondition of stage 3.
-3. **Data in a trial.** The rules for which data may enter a sandbox "belong to Business Support's security and privacy policies and are not yet stated" (Technical journey map, *Providing a tools-development sandbox*, stage 4, gap; restated in the sandbox policy).
+2. **Order against the stage 2 checks.** Decided: an early trial only where the framework's own licence allows evaluation use without anyone signing for Durion, and without customer data; otherwise the trial waits for licence clearance; the recommendation always requires the checks (decisions-steward-survey, AI & Agent Engineering 9). Stage 2 is a precondition of the recommendation, and of the trial only where the licence does not allow evaluation use. Who judges that the licence allows it is not recorded.
+3. **Data in a trial.** Decided: no customer data in a trial before the checks (AI & Agent Engineering 9), and no customer or personal data in any sandbox unless Business Support's policy allows (AI & Agent Engineering 12). What that policy allows is still not stated.
 4. **Reasons for not recommending.** The journey's outcome is that "the reasons for not recommending it are published"; where, by which capability and to whom is not recorded. Needs agreement from `tech-experimentation-innovation` (stage 6) and `tech-architecture-standards` (the register).
 5. **Links the graph and the journey have and the context maps do not:** Technology research & experiments to Automation & agent tooling (practical experiments, and candidates from scouting or from a Product Team, stage 1); Automation & agent tooling to Component sourcing (build or buy) (the evaluation, for stage 4). Both cross a domain boundary inside the Technical Team.
-6. **Demonstrating.** The graph description says the capability "demonstrates"; the journey's demonstration stage (6) uses Adoption documentation and Adoption support (Packaging & dissemination) and names the Agent tooling engineer there. Whether demonstrating to teams is done in this capability or in Adoption support is not recorded. Needs agreement from `tech-experimentation-innovation`.
+6. **Demonstrating.** Decided: Adoption support demonstrates and helps (decisions-steward-survey, AI & Agent Engineering 9). The graph description of this capability still says it "demonstrates".
 7. **Division with Practical experimentation.** Both sit in stage 3; the graph says the experiments are "behind an evaluation". Whether an evaluation always rests on a practical experiment, or the two are separate pieces of work, is not recorded.
 8. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

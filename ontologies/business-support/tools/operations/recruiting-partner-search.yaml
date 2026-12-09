@@ -41,7 +41,7 @@ operations:
         from: "bss:subdomain/sourcing-purchasing"
         personal_data: false
         required: always
-        note: ""
+        note: "Comes back to Recruiting partner sourcing, with any fitting vendor the Management Team's Procurement already holds (steward survey People Enablement 11)."
       - fact: "Partner services on offer"
         from: "external party: recruiting partner"
         personal_data: false
@@ -52,7 +52,7 @@ operations:
         to: "bss:role/recruiting-partner-liaison"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [4]
+    guarantees: [4, 5, 6]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
       - "bss.undecided.delegated-limit-values"
@@ -68,15 +68,15 @@ operations:
       moment: before_effect
       what_is_approved: "Each partner recommendation, or the notice that no partner fits, before the team is told."
     open: true
-    open_note: "What makes a partner fit a need is open (contract open question 2); whether the vendor security and privacy check comes before the team's choice is open (contract open question 3)."
+    open_note: "What makes a partner fit a need is open (contract open question 2). The vendor security and privacy checks are conditions of engaging, not of the recommendation (People Enablement 10)."
 
   - id: "bss:operation/recruiting-partner-search/approve-partner-recommendation"
     purpose: "Approve the recommendation, or the notice that no partner fits, so that the team receives it."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has reviewed the proposed
-      recommendation. On approval the team holds the fitting partners, or is told that none
-      fits and is helped to find another way.
+      recommendation. On approval the team holds the fitting partners with the sourcing
+      advice in one hand-back, or is told that none fits and is helped to find another way.
     when_not_to_use: >-
       An AI agent never calls it. It approves a recommendation, not a purchase: the choice of
       partner and the buying stay with the team.
@@ -87,14 +87,14 @@ operations:
         required: always
         note: ""
     outputs:
-      - fact: "Fitting recruiting partners"
+      - fact: "Fitting recruiting partners, with the sourcing advice"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
       - fact: "Notice that no partner fits"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
       - "bss.undecided.delegated-limit-values"
@@ -163,15 +163,20 @@ operations:
         personal_data: false
         required: always
         note: "Which request the recommendation answers."
+      - fact: "Check results for a partner who will handle personal data"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Known before the team chooses a partner who will handle personal data (guarantee 7; Data Management & Security 12). The vendor security check's holder is for Data Management & Security to name; no contract or event carries the results yet."
     outputs:
-      - fact: "Fitting recruiting partners"
+      - fact: "Fitting recruiting partners, with the sourcing advice"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
       - fact: "Notice that no partner fits"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 3]
+    guarantees: [1, 2, 3, 5, 7]
     errors:
       - "bss.not-found.no-fitting-recruiting-partner"
     permission: "bss:permission/recruiting-partner-search/read-partner-recommendation"
@@ -186,8 +191,9 @@ operations:
 
 open_questions:
   - "No context-map row links Recruiting partner sourcing to the Product Teams, so no cross-domain contract exists and no event is defined for the request in or the recommendation out (contract open question 1)."
-  - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it."
+  - "No cross-domain contract carries partner requirements to Sourcing & purchasing advice or sourcing advice back (People Enablement to Procurement Advisory); no event is defined for it. The advice comes back through Recruiting partner sourcing (People Enablement 11); the return direction needs a context-map row."
   - "The team's request is an input, not an operation: under this mode every command needs approval before effect, and an approved request would read as a gate on the team. How a request is recorded is open."
   - "hand-over-partner-requirements has no error code: the contract names no failure for it."
+  - "The checks come before the team's choice of a partner who will handle personal data (Data Management & Security 12); no context-map row, contract or event carries the check results to Recruiting partner sourcing or the team, and no error code covers a choice asked for before them."
   - "The outside-buying limit has no value, so a partner's fee cannot be tested against it (bss.undecided.delegated-limit-values)."
   - "Whether a partner must hold a licence or registration to place candidates is open; US states and Canadian provinces not listed (contract open question 4)."

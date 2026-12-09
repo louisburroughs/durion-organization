@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/06-quality.md
   - guidelines/product-ontology/README.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 9 and 12)
 ---
 
 # Ontology consistency checking: capability contract
@@ -45,7 +46,7 @@ Promises every Product Team tooling it runs itself to check its own ontology for
 | A release of the consistency checks | The checks, with what each tests, for a team to run itself | Catalog stewardship & change control, Product Team (cross-domain contract); Pipeline ontology checks, same subdomain, for pipelines | no |
 | The consistency report | The findings made by rule (broken references, schema faults) and the contradiction flags an AI agent raised, each with where it is | Catalog steward (`pt:role/catalog-steward`); held by the Product Team that ran the check | no |
 
-No output goes to the Technical Team: whether a team's results reach it is open (entry, open question 3).
+No output goes to the Technical Team unless the team chooses to share its report, on "ontology validation tooling" (Knowledge Engineering 9; guarantee 7).
 
 ## Preconditions
 
@@ -54,6 +55,7 @@ No output goes to the Technical Team: whether a team's results reach it is open 
 3. For a release to be made available: the checks test the quality criteria from Ontology engineering methods (Technical context map, section 1, "Quality checks test what the method requires"). Open: no criteria are written; until they are, a check of something no criterion covers stops on `tech.undecided.consistency-criteria-not-defined` (entry, open question 1).
 4. For a schema fault in a product graph to be found: the node and edge types of product graphs are agreed. Open (entry, open question 5).
 5. For a release to be made available: the checks have been validated on more than one ontology (`tech:journey/ontology-quality-tool-release`, stage 3, "Validation on more than one ontology", candidate; as for coverage tooling, `tech:catalog/contract/ontology-coverage-measurement`, precondition 4).
+6. For the check after a product's technology transfer: the transfer has been released (Knowledge Engineering 12).
 
 ## Guarantees
 
@@ -63,8 +65,10 @@ No output goes to the Technical Team: whether a team's results reach it is open 
 4. The report approves, stops and requires nothing of the team; what is corrected, and when, is decided in the team's own catalog change control ("A consistency report approves, stops and requires nothing of the team"; context-map design rules; Technical context map, section 2, open host service).
 5. The checks are tooling the Product Team runs on its own ontology, by its own choice; the Technical Team runs nothing in production and holds no copy of a team's ontology ("The consistency checks are tooling the Product Team runs itself"; guide 6; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 to 3; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
 6. No rule is shown as right because the report holds no finding or flag for it ("A consistent rule is not shown as a right rule"; Technical domain map, Decisions from review on the rule correctness method).
+7. A team's report reaches the Technical Team only when the team chooses to share it, on "ontology validation tooling" ("Results reach the Technical Team only when the team shares them"; Knowledge Engineering 9). A failed check is a finding the team weighs, and a non-conformance only where an approved standard requires the check (Knowledge Engineering 2).
+8. After a product's technology transfer, the check runs together with coverage measurement, once the transfer has been released ("After a transfer the check runs with coverage once the transfer is released"; Knowledge Engineering 12).
 
-Not promised, because nothing recorded supports it: that a consistent ontology after a transfer is the ontology "intact" (entry, open question 2); that any result reaches the Technical Team (open question 3); any order or severity of findings; that an AI agent flags every contradiction.
+Not promised, because nothing recorded supports it: that a consistent ontology after a transfer is the ontology "intact" (entry, open question 2); that any result reaches Technology portability & migration methods (open question 3); any order or severity of findings; that an AI agent flags every contradiction.
 
 ## Error behaviour
 
@@ -80,7 +84,8 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | A check is asked to test something no quality criterion covers, or a release to be made with no criteria set | `tech.undecided.consistency-criteria-not-defined` | Nothing is reported as a finding on an assumed criterion | Stops and raises the open question (entry, open question 1) |
 | A schema fault is to be found in a product graph and the node and edge types for product graphs are not agreed | `tech.undecided.product-graph-schema-not-agreed` | No schema fault is reported on assumed types; broken references are still reported | Stops and raises the open question (entry, open question 5) |
 | An AI agent is to flag contradictions with no person present and no limits are set, or the case lies outside them | `tech.undecided.contradiction-flagging-limits-not-set` | No flag is raised unattended outside set limits; findings by rule still stand | Stops and raises the open question (entry, open question 4); a person may run the flagging |
-| A team's report or results are to be passed to the Technical Team (for practice assessment or otherwise) | `tech.undecided.consistency-results-sharing-not-defined` | Nothing crosses on an assumption; the report stays with the team | Stops and raises the open question (entry, open question 3) |
+| A team's report or results are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-consistency-checking` | Nothing crosses; the report stays with the team (guarantee 7) | The team shares it on "ontology validation tooling" if it chooses |
+| The check after a technology transfer is to run before the transfer has been released | `tech.declined.outside-ontology-consistency-checking` | Nothing is checked as the transfer's result (precondition 6) | Waits for the transfer to be released |
 | Check results are to be passed to Technology portability & migration methods (Portability pattern capture, Technology transfer support) | `tech.undecided.migration-method-input-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 3) |
 | The report is to be read or given as showing that the ontology was preserved by a transfer | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | The report shows consistency only; nothing is shown as preserved | Stops and raises the open question (entry, open question 2) |
 
@@ -101,6 +106,7 @@ Edges to other capabilities of `tech:journey/product-technology-transfer-support
 | --- | --- | --- | --- |
 | `tech:capability/technology-transfer-support` | precedes | `tech:capability/ontology-consistency-checking` | Journey order (stage 4, then stage 5). Not `requires`: no precondition here holds because support was given, and no context-map row links Technology portability & migration methods with this subdomain |
 | `tech:capability/ontology-consistency-checking` | parallel_with | `pt:capability/change-impact-tracing` | Both used at stage 5, "Check of the product ontology after the transfer", with no order given |
+| `tech:capability/ontology-consistency-checking` | parallel_with | `tech:capability/ontology-coverage-measurement` | Both used at stage 5 once Knowledge Engineering 12 is carried into the journey (coverage with consistency after the transfer is released); proposed, not yet in the graph |
 | `tech:capability/ontology-consistency-checking` | precedes | `tech:capability/portability-pattern-capture` | Journey order (stage 5, then stage 6). Not `requires`: no context-map row carries check results to Technology portability & migration methods (entry, open question 3) |
 
 ## Links
@@ -115,7 +121,7 @@ Edges to other capabilities of `tech:journey/product-technology-transfer-support
 
 1. The quality criteria (entry, open question 1): precondition 3 cannot hold until Ontology engineering methods sets them.
 2. What "with its ontology intact" is measured against (entry, open question 2).
-3. Whether a team's results reach the Technical Team, and by which row (entry, open question 3).
+3. Whether results reach Technology portability & migration methods (entry, open question 3). Sharing for the practice assessment is settled (Knowledge Engineering 9; guarantee 7).
 4. Limits of unattended flagging (entry, open question 4).
 5. Product graph node and edge types (entry, open question 5): precondition 4.
 6. What the checks read, and whether any of it is personal data (entry, open question 6).

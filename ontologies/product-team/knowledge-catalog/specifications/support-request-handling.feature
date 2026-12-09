@@ -11,10 +11,11 @@
 #          mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages,
 #          bss:catalog/contract/breach-notification (guarantee 2)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name (points 3 and 4)
-# Not covered, because undecided: which Product Team role and route tell customers of a breach; who notifies
-# the individuals when Durion serves a business customer; who approves a breach notice outside a declared
-# emergency; the set limits for AI and what makes a case sensitive; routing of requests about an individual's
-# personal data; what is kept about a request; adapting an approved emergency message.
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 4, 5 and 6;
+#            Product Ontology 13); ontologies/business-support/domain-models/decisions-steward-survey.md
+#            (Data Management & Security 5 and 7)
+# Not covered, because undecided: the content of the limits a team's support service design sets; routing of
+# requests about an individual's personal data; what is kept about a request; adapting an approved emergency message.
 # See Open questions in capabilities/support-request-handling.md.
 Feature: Support request handling
 
@@ -35,7 +36,7 @@ Feature: Support request handling
     And the Privacy officer has recorded no decision on notification
     When Customer support handles the request
     Then it does not decide whether Durion notifies anyone of a breach
-    And it gives no breach notice to the customer
+    And it gives no breach notice to the customer, which reaches customers through Customer success & accounts
 
   Scenario: In a declared emergency the team delivers the approved outside message to its own customers
     Given the Management Team has declared an emergency
@@ -48,3 +49,39 @@ Feature: Support request handling
     Given support requests have raised questions and complaints
     When their resolutions are recorded
     Then the questions and complaints are passed to Customer feedback & discovery
+
+  Scenario: A complaint is recorded as a support request marked as a complaint
+    Given a customer expresses dissatisfaction with the product, the service or the team's handling
+    When the request is recorded in Customer support
+    Then it is recorded as a support request marked as a complaint
+    And the remedy chosen or the dispute referral is recorded with its resolution
+
+  Scenario: Request handling follows the agreed support service design
+    Given the team has agreed a support service design
+    When a support request is triaged
+    Then AI answers it on its own only within the answering limits the design sets
+    And a case the design makes escalated, disputed or sensitive is taken by the Support specialist
+
+  Scenario: Until a support service design is agreed, a person handles every request
+    Given the team has not yet agreed a support service design
+    When a support request is triaged
+    Then the Support specialist handles it
+    And no request is answered by AI alone
+
+  Scenario: Customer success & accounts raises a support case for the customer with its agreement
+    Given the customer has agreed that Customer success & accounts open a support case for it
+    When the Customer success partner opens the case
+    Then the case is recorded as a support request of the customer, marked as raised by Customer success & accounts
+    And it is handled as any other support request
+
+  Scenario: A customer's security report out of hours goes straight to Security operations & incident response
+    Given a customer reports a possible security incident
+    When the report arrives outside support hours
+    Then it goes straight to Security operations & incident response
+    And a report that arrives in hours goes to SRE as a reported incident
+
+  Scenario: Customers given a wrong answer are told from the correction notice
+    Given Catalog stewardship & change control has corrected a catalog entry
+    And it has sent the correction notice on grounded answers, naming the answers given from the entry
+    When Customer support receives the notice
+    Then the customers given those answers are told that the answer was wrong and what the corrected answer is

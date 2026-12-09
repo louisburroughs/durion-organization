@@ -10,6 +10,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - pt:catalog/capability/incident-response
   - pt:catalog/contract/incident-response
   - bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling
@@ -66,7 +67,7 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - How the lessons of a reviewed declared emergency reach the corporate continuity plan and the risk register: no context-map row carries them from SRE to Enterprise risk.
-- How lessons reach the Technical Team, whose journeys start from a Product Team's post-incident review (`tech:journey/agent-incident-learning`, `tech:journey/incident-practice-learning`): no context-map row carries them.
+- How lessons reach the Technical Team, whose journeys start from a Product Team's post-incident review (`tech:journey/agent-incident-learning`, `tech:journey/incident-practice-learning`): settled for reliability lessons (Delivery Practices & Tooling 3), which go directly to Incident practice guidance as an input; the context-map row is still to be confirmed.
 - Whether committing to fixes is a collective decision of the team (by consensus) or an agreement among the people taking part.
 - Whether every incident is reviewed, or only some.
 
@@ -102,7 +103,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 ## Open questions
 
 1. **Lessons from a declared emergency to Enterprise risk.** The journey's outcome is that "lessons reach the continuity plan and the risk register", but no capability names a corporate review and no context-map row carries the team's lessons from SRE to Enterprise risk. For the steward: would change stage 7 of `mgmt:journey/cross-team-emergency`. Needs agreement from `mgmt-risk-compliance`.
-2. **Lessons to the Technical Team.** No context-map row carries them from SRE; the Technical Team's journeys start from them.
+2. **Lessons to the Technical Team.** Settled (Delivery Practices & Tooling 3): reliability lessons go directly to Incident practice guidance; no context-map row carries them from SRE yet.
 3. **Who commits to fixes:** the people taking part, or the team by consensus. Would change the second scenario.
 4. **Which incidents are reviewed** (every incident, or by some threshold) is not recorded.
 5. **What the review record holds about people.** "Blameless" says nobody is named as to blame, but whether the record names people at all is not recorded.

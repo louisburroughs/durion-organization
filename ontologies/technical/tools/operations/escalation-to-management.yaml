@@ -46,20 +46,14 @@ operations:
         personal_data: true
         required: always
         note: ""
-      - fact: "That a mentor shortfall persists after the team's decision and hiring"
-        from: "tech:role/talent-pathway-steward"
-        personal_data: false
-        required: open
-        note: "Whether a persistent mentor shortfall is escalated here is open (contract open question 2). No context-map row carries it."
     outputs:
       - fact: "A drafted referral, kept in the team"
         to: "tech:role/consensus-facilitator"
         personal_data: true
     preconditions: [1]
-    guarantees: [5]
+    guarantees: [5, 8]
     errors:
       - "tech.not-ready.consensus-not-sought"
-      - "tech.undecided.escalation-without-failed-consensus"
     permission: "tech:permission/escalation-to-management/propose-escalation"
     callers:
       roles:
@@ -67,18 +61,19 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 6); so is the mentor-shortfall use (open question 2)."
+    open_note: "What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put, are open (contract open question 6). A persistent mentor shortfall is not escalated here (Talent Development 6)."
 
   - id: "tech:operation/escalation-to-management/hand-over-escalation"
     purpose: "Take an issue the team cannot resolve by consensus to the Management Team (Governance) for resolution."
     kind: command
     when_to_use: >-
-      Use it when the team's members have themselves judged that consensus has failed; for a hiring
-      decision, only once Business Support's consensus facilitation has been tried and consensus is still
-      not reached.
+      Use it when the team's members have themselves judged that consensus has failed, and only once
+      Business Support's consensus facilitation has been tried on the matter and consensus is still not
+      reached. This holds for every matter, an overspend the team cannot cover included.
     when_not_to_use: >-
       Never on a draft alone and never with no person present. It resolves nothing and decides nothing for
-      the team: the issue stays undecided. Do not use it for a hiring decision before consensus facilitation.
+      the team: the issue stays undecided. Never before consensus facilitation, and not for an urgent
+      cross-team issue that cannot wait: that is Emergency referral and response.
     inputs:
       - fact: "A matter the team must decide collectively and has not decided"
         from: "tech:subdomain/consensus-decisions-escalation"
@@ -98,8 +93,8 @@ operations:
       - fact: "That Business Support's consensus facilitation was tried on the matter and consensus is still not reached"
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
-        required: conditional
-        note: "When the issue is a hiring decision. Open for other matters (contract open question 4)."
+        required: always
+        note: "For every matter (Team Management 3)."
     outputs:
       - fact: "That the Technical Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
         to: "mgmt:subdomain/governance"
@@ -108,14 +103,13 @@ operations:
         to: "tech:role/consensus-facilitator"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 5, 6]
+    guarantees: [1, 2, 3, 5, 6, 7, 8, 9]
     errors:
       - "tech.not-ready.consensus-not-sought"
       - "tech.not-ready.failed-consensus-not-judged-by-members"
       - "tech.not-ready.consensus-facilitation-not-tried"
       - "mgmt.undecided.persistent-deadlock-criteria"
       - "tech.undecided.escalation-procedure-not-defined"
-      - "tech.undecided.escalation-without-failed-consensus"
     permission: "tech:permission/escalation-to-management/hand-over-escalation"
     callers:
       roles:
@@ -123,16 +117,16 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Only a hiring decision has a context-map row and a cross-domain contract; for any other matter the route, the steps that must come first and the receiving role are open (contract open questions 1, 3, 4 and 7)."
+    open_note: "The route for every matter is decided (Team Management 3), but only a hiring decision has a context-map row and a cross-domain contract; for any other matter the row, the persistent-deadlock criteria and the receiving role are open (contract open questions 1, 3 and 7)."
 
   - id: "tech:operation/escalation-to-management/record-escalation-outcome"
     purpose: "Record what the Management Team returned on an escalated issue, for the team to take up."
     kind: command
     when_to_use: >-
-      Use it when the Management Team has given its outcome on an issue the team escalated. For a hiring
-      decision the outcome is recorded as direction, and the matter goes back to the team's own consensus.
+      Use it when the Management Team has given its outcome on an issue the team escalated. For every
+      matter the outcome is recorded as direction, and the matter goes back to the team's own consensus.
     when_not_to_use: >-
-      Never to record the outcome as the team's decision on a hiring matter, to open a vacancy or to hand
+      Never to record the outcome as the team's decision on any matter, to open a vacancy or to hand
       anybody over for employment. It does not record the team's decision itself: that is Team decision
       record keeping. It does not cover the team resolving the issue itself after escalating: that
       handling is not decided.
@@ -143,7 +137,7 @@ operations:
         required: always
         note: "No context-map row carries it back (contract open question 1). Personal data depends on the matter."
     outputs:
-      - fact: "For a hiring decision, direction to the team; for any other matter, open"
+      - fact: "Direction to the team, for every matter"
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
@@ -151,7 +145,6 @@ operations:
     errors:
       - "tech.not-found.no-escalated-issue"
       - "tech.declined.escalation-outcome-not-the-teams-decision"
-      - "tech.undecided.escalation-outcome-for-other-matters"
       - "tech.withdrawn.escalated-issue-resolved-in-team"
     permission: "tech:permission/escalation-to-management/record-escalation-outcome"
     callers:
@@ -160,7 +153,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the outcome is for the team when the matter is not a hiring decision, and what follows when the team resolves the issue itself or still cannot reach consensus, are open (contract open questions 5 and 9)."
+    open_note: "What follows when the team resolves the issue itself is open (contract open question 9). If the team still cannot reach consensus after the matter is returned, there is no second escalation: the status quo stands and the matter goes to The Board with each member's position (open register tech-066; no operation records that hand-over to The Board). The outcome is direction for every matter (Team Management 3)."
 
   - id: "tech:operation/escalation-to-management/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."

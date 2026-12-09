@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/ontology-quality-validation-tooling-to-catalog-stewardship-change-control-ontology-validation-tooling
   - pt:catalog/policy/team-records-the-components-its-product-ships
   - pt:catalog/capability/shared-model-registration
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
 ---
 
 # Shared asset dependency tracking
@@ -71,12 +72,16 @@ Settled by the sources:
 - **The capability is asked to change the shared asset, the registry or the MCP catalog.** It changes none. The Technical Team supplies the assets and changes nothing in the team's ontology ([product teams stay accountable](../../../technical/knowledge-catalog/policies/product-teams-stay-accountable-for-their-ontologies.md), point 2); regenerating the MCP catalog sits in Contracts & MCP tool catalog (graph); correcting a catalog entry after a faulty model is Catalog error correction (`tech:journey/shared-model-fault-or-withdrawal`, hands to).
 - **The components the product ships.** They are not recorded here: that record is the team's under [the team records the components its product ships](../policies/team-records-the-components-its-product-ships.md), in Product engineering.
 
+Decided 7 December 2026 (steward survey, Product Ontology 16):
+
+- Every new version, fault or withdrawal of an adopted shared model is notified to the team, an ordinary new version included.
+- A faulty or withdrawn model stays findable with a warning; the team decides when to act and records the risk if it stays on it for now.
+- Recording the dependency after adoption is order only, not a gate.
+
 Not settled; each is an open question:
 
-- What registry statuses mean (faulty, superseded, withdrawn) (1).
+- What registry statuses mean (faulty, superseded, withdrawn) (1); the Technical Team's to define.
 - The versioning convention for shared models (2).
-- How an ordinary new version is announced (3).
-- Whether a withdrawn or faulty asset may still be used, and for how long (4).
 - How code-side effects reach Product engineering (5).
 
 ## Rules it depends on
@@ -116,8 +121,8 @@ Only the first journey has been taken through phases 5 to 8 for this capability.
 
 1. **Registry statuses.** Statuses for faulty, superseded or withdrawn models are not defined (gap on stage 5 of `tech:journey/shared-model-fault-or-withdrawal`).
 2. **Versions.** The versioning convention for registered models is not defined (gap on stage 2 of `tech:journey/shared-model-version-update`); none is recorded for generators or validation tooling either.
-3. **Ordinary new versions.** Only fault notification is a capability; no capability covers notice of an ordinary new version (gap on stage 3 of the same journey).
-4. **Using a withdrawn or faulty asset.** Whether the product may keep using it while it responds, and for how long, is not recorded.
+3. **Ordinary new versions.** *Decided* (Product Ontology 16): they are notified. Which Technical capability sends the notice is the Technical Team's (gap on stage 3 of the same journey).
+4. **Using a withdrawn or faulty asset.** *Decided* (Product Ontology 16): the team decides when to act and records the risk.
 5. **Code-side effects.** The Product engineer contributes "Code-side effects of a changed or withdrawn shared asset", but no context-map row carries anything from Domain modeling & context mapping to Product engineering.
 6. **Generator notices.** The row "MCP generators" goes into Contracts & MCP tool catalog; whether notices of a changed or faulty generator travel on it, and so reach this capability inside the domain, is not recorded.
 7. **Handover.** Whether RAG licences and research consents carry over to a receiving team is a gap on stage 3 of `pt:journey/ontology-handover-readiness`; what the dependency record owes a handover is not recorded.

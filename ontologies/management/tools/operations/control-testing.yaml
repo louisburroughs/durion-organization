@@ -67,9 +67,10 @@ operations:
       Use it when the outside auditor Governance has arranged has tested a required control
       and its result reaches Compliance.
     when_not_to_use: >-
-      Do not use it for the audit of the financial statements or for a certification audit:
-      where those end and control testing begins is not decided. It does not report to the
-      board; the auditor does that through Governance.
+      Do not use it for a certification audit, which stays in Standards, or for the audit of
+      the financial statements, whose line with control testing is not decided. It never
+      reworks the auditor's result, and it does not report to the board; the auditor does
+      that through Governance.
     inputs:
       - fact: "The outside auditor's test result"
         from: "external party: external auditors"
@@ -80,11 +81,11 @@ operations:
         personal_data: false
         required: always
     outputs:
-      - fact: "The drafted test result"
-        to: "mgmt:role/compliance-officer"
+      - fact: "Control status"
+        to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 2, 4]
-    guarantees: [2, 4, 6]
+    guarantees: [3, 4, 6, 7, 8]
     errors:
       - "mgmt.not-found.required-control-not-published"
       - "mgmt.provider-unavailable.auditor-test-result-not-delivered"
@@ -100,9 +101,9 @@ operations:
       required: true
       approver_role: "mgmt:role/compliance-officer"
       moment: before_effect
-      what_is_approved: "That the auditor's result, as recorded, stands as the control's status."
+      what_is_approved: "Only that the auditor's result is recorded as the auditor gave it; the result itself stands as given and is not approved or reworked here (steward survey Risk & Compliance 8)."
     open: true
-    open_note: "Whether the outside auditor's result needs the Compliance officer's approval or stands as given, and the split between the kinds of audit, are open (contract open questions 4 and 5)."
+    open_note: "Decided 7 December 2026: the outside auditor's result stands as given, and certification audits stay in Standards (steward survey Risk & Compliance 8 and 9; contract guarantees 7 and 8). Still open: the line between control testing and the audit of the financial statements (contract open question 4)."
 
   - id: "mgmt:operation/control-testing/approve-control-test-result"
     purpose: "Approve a drafted test result, so that it stands as control status and is reported back to Enterprise risk."

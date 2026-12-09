@@ -7,7 +7,8 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Consensus decisions & escalation", "Membership & hiring");
 #          ontologies/business-support/domain-models/journey-map.md ("Hiring a Business Support Team member", stages 6 and 7 and outcome);
 #          ontologies/management/domain-models/journey-map.md ("Employing a person a team has selected", stages 1 and 9);
-#          ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer, 4 December 2026)
+#          ontologies/management/domain-models/domain-map.md (Decisions from review: hire approval; who makes the offer, 4 December 2026);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
 # Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
 #          a selected person who withdraws; what the team does with
 #          its vacancy after a decline. See Open questions in capabilities/hiring-under-corporate-procedures.md.
@@ -26,6 +27,14 @@ Feature: Hiring under corporate procedures
     When the Business Support membership coordinator hands the selected hire over to the Management Team
     Then the selected hire and the published role are passed to Talent acquisition for employment
     And the choice of person remains the team's
+
+  # Steward survey, Team Management 3 (7 December 2026).
+  Scenario: Only the team hands its selected hire over
+    Given the Business Support Team asked Candidate screening support to screen its candidates
+    And the team has selected a candidate by consensus
+    When the selected hire is to be handed over to the Management Team
+    Then the team hands the selected hire over through Hiring under corporate procedures
+    And Candidate screening support hands nothing over from the applicant record
 
   Scenario: Nobody is handed over without the team's selection
     Given the Business Support Team has not reached consensus on any candidate

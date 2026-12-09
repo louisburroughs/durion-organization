@@ -13,6 +13,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 5)
 ---
 
 # Team rebuild cooperation
@@ -41,7 +42,7 @@ Who holds these Product Team roles while a new team has no members yet, or after
 
 ## How it is done
 
-Candidate, from the graph: mode **human-only**, provider **in-house**. Reason given there: "A rare, high-trust negotiation with the Management Team about who forms the team; too few cases and too sensitive for AI." The word "negotiation" is the graph's reason for the mode, not a rule: no source says the team has a say in who is chosen (Open questions, 2).
+Candidate, from the graph: mode **human-only**, provider **in-house**. Reason given there: "A rare, high-trust negotiation with the Management Team about who forms the team; too few cases and too sensitive for AI." The word "negotiation" is the graph's reason for the mode, not a rule: the team's say is consultation with objections answered on record, and Product portfolio management decides (steward survey, Management 5).
 
 ## Starts when
 
@@ -57,12 +58,12 @@ Settled by a recorded decision:
 
 - **The capability is asked to choose a member.** It does not: during a formation or a rebuild the members are chosen in Product portfolio management (Product Team and Management domain maps, Decisions from review). After membership has returned to the team, choosing a member is [Member selection and hiring](member-selection-and-hiring.md) or [Technical Team member selection](technical-team-member-selection.md).
 - **A formed member's commitments.** Not set or held here: they are negotiated in Responsibilities & TMLUs and kept in the team's own TMLU records ([the team keeps its own TMLU records](../policies/team-keeps-its-own-tmlu-records.md)).
+- **The remaining members and Product portfolio management disagree about who should join.** In a rebuild the remaining members are consulted and may object with reasons; Product portfolio management answers each objection on record and decides (steward survey, Management 5, 7 December 2026). An objection does not stop the choice, and the members do not agree each new member by consensus.
 
 Not settled; each is an open question:
 
 - No point is defined at which membership decisions pass back to the team.
 - A new team has no members, or too few to reach consensus.
-- The remaining members and Product portfolio management disagree about who should join.
 - A person chosen does not join (declines, is declined at intake, or is not selected for transfer).
 
 ## Rules it depends on
@@ -91,7 +92,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **No agreed message crosses to or from Product portfolio management for a formation or a rebuild.** The Product Team context map has no row between Membership & hiring and Product portfolio management; the nearest rows are "proposals ⇄ venture, succession & failure decisions" (New product & ontology proposals) and "Cover for a product whose team cannot run it" (Product succession & continuity). Nor does any message tell Business Support that a team is being established or rebuilt (gap on stage 1 of `bss:journey/new-team-hiring-readiness`).
-2. **Whether the team has a say in who is chosen.** The decision gives the forming and rebuilding to Product portfolio management. The graph's mode reason speaks of a "negotiation"; no source says whether the remaining members are consulted, agree by consensus or may object.
+2. Settled; no longer open: **whether the team has a say in who is chosen.** In a rebuild the remaining members are consulted and may object with reasons; Product portfolio management answers each objection on record and decides (steward survey, Management 5, 7 December 2026). Still open: how the objection and the answer cross, since no context-map row links Membership & hiring and Product portfolio management (open question 1).
 3. **Who holds the team's side** when a new team has no members yet, or after most have left (compare the gap on stage 3 of `pt:journey/product-cover-handover`).
 4. **When membership returns to the team.** Not defined (gap on stage 4 of `pt:journey/team-rebuild`; gap on stage 6 of `mgmt:journey/product-team-rebuild`: "What shows the team can hire for itself again is not defined"). No scenario states the moment.
 5. **Whether the team hires for itself during a formation or a rebuild.** `mgmt:capability/product-team-rebuilding` chooses members "until the team can select and hire for itself again"; `bss:journey/new-team-hiring-readiness` has the new or rebuilding team make "its own hiring decisions" at stage 5, and records as a gap that who makes hiring decisions before a new team has enough members to reach consensus is not decided. The two readings differ; reported as a cross-team conflict, not resolved here.

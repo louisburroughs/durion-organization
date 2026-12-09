@@ -17,6 +17,8 @@ sources:
   - tech:catalog/contract/recommendation-and-adoption-register
   - tech:catalog/contract/component-maintenance-and-release
   - tech:catalog/contract/recommended-component-watch
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3)
 ---
 
 # Component advisory and withdrawal
@@ -62,7 +64,9 @@ Every team the register shows as having adopted the component has been sent an a
 Settled by a recorded decision or a catalog rule:
 
 - **Shared components only.** It covers a shared framework or component in the maintained reusable set (graph description). A third-party or open-source component a product ships on its own is recorded by the product's own team ([policy](../../../product-team/knowledge-catalog/policies/team-records-the-components-its-product-ships.md)) and tracked in Business Support.
-- **The register gives the recipients.** Adopting teams come from the one register, which names teams, never a person, and does not stand in for a product's own record of what it ships ([policy](../policies/one-register-of-recommendations-and-adoptions.md), points 1 and 3).
+- **One owner per item.** Once an item has been taken into the maintained reusable set, this capability both warns its adopters and corrects or withdraws it. While an item is only a packaged innovation, Packaging & dissemination does both (Technical steward-survey decisions, Experimentation & Innovation 3).
+- **The register gives the recipients.** Adopting teams come from the one register, which names teams, never a person, and does not stand in for a product's own record of what it ships ([policy](../policies/one-register-of-recommendations-and-adoptions.md), points 1 and 3). The register counts adoption from each team's shipped-component records (steward survey, Architecture & Standards 9).
+- **A vulnerability reaches the owning team once.** For a vulnerability, the single notice to owning teams is sent from Vulnerability tracking in Business Support's Security operations & incident response, at once within severity rules with the rating following, and its adopters are found from each team's shipped-component inventory (Business Support steward-survey decisions, Data Management & Security 6). This capability sends no second security notice of its own; how its correction or withdrawal is joined to that notice is not stated (Open questions 1).
 - **Provided, not run.** The Technical Team fixes, deploys and runs nothing in a product; a withdrawal or a corrected release changes no product until its own team acts (Technical domain map, purpose and scope decision "Production operations"; [policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
 - **An advisory by itself binds no team.** Only standards approved in Standards bind, together with Business Support's security and privacy policies, which a team accepts as they are (Technical domain map, "Demonstrate, don't police"; [security policies](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md), point 4). What those policies require of a team that embeds a vulnerable component is not in the repository (Open questions 2).
 - **Vulnerability handling sits in Business Support.** Tracking a vulnerability to closure, rating it and responding to an incident sit in Data Management & Security (Technical domain map, scope decision "Security, identity & compliance").
@@ -70,9 +74,8 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- Whether the advisory waits for the security rating (Open questions 1).
+- How a correction or withdrawal for a vulnerability is joined to Vulnerability tracking's single notice (Open questions 1).
 - Whether, and by when, an adopting team must act (Open questions 2).
-- How teams not shown in the register are reached (Open questions 3).
 - The hand-overs with no context-map row (Open questions 4).
 - Withdrawing the standard billing integration, which every product embeds (Open questions 5).
 - What follows an advisory later found wrong (Open questions 6).
@@ -104,9 +107,9 @@ None is held here. The register names teams, never a person; a component is soft
 
 ## Open questions
 
-1. **Order within stage 3.** The BSS journey's stage 3 is "Rating and notice to owning teams". Whether an advisory waits for Security risk assessment's rating, or may go out before it, is not recorded.
+1. **Order within stage 3.** Settled in part: the owning team gets one notice for a vulnerability, sent from Vulnerability tracking at once within severity rules, with the rating following (Data Management & Security 6). How this capability's correction or withdrawal of a shared component is joined to that notice is not stated.
 2. **What an adopting team must do.** Whether a team must take a corrected release or stop embedding a withdrawn one, and by when, is not recorded. It depends on Business Support's security policies, whose content is not in the repository, or on an approved standard.
-3. **Teams not in the register.** The register shows only adoptions recorded against a recommendation, and what makes an adoption count is open (register entry, open question 2). A team that embeds a shared component without a recorded adoption would not be warned; whether the Product Teams' own records of what they ship are used to reach it, and on what row, is not recorded.
+3. **Teams not in the register.** Settled: adoption counts from each team's shipped-component records (Architecture & Standards 9), and for a vulnerability the adopters are found from each team's shipped-component inventory (Data Management & Security 6). The row on which those records are read still needs a context-map link (pass 1 notes).
 4. **Hand-overs without a row.** No context-map row carries a confirmed vulnerability from Security operations & incident response to Reusable frameworks & components, or the advisory and the teams warned back to it. Whether "frameworks, standard billing integration" carries an advisory or a withdrawal to Product engineering is not recorded.
 5. **The standard billing integration.** Every product embeds it ([one standard billing service](../policies/one-standard-billing-service-for-every-product.md)); withdrawing it would leave products without the standard integration. How an advisory and a withdrawal apply to it is not written (Standard billing integration entry, open question 6).
 6. **Who confirms the fault, and an advisory found wrong.** Whether a fault is confirmed by Vulnerability tracking (Business Support), by the Component maintainer, or both (`tech:journey/component-fault-advisory`, stage 1, names both), and what follows an advisory later found wrong, are not recorded.

@@ -6,7 +6,9 @@
 #          from review, who owns trade compliance; legal advice by a third-party expert service),
 #          ontologies/business-support/domain-models/context-map.md (design principles; section 1, "regulatory
 #          terms"), ontologies/business-support/domain-models/journey-map.md,
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidate roles from the graph; none is agreed.
 # No scenario states a law: the RAG holds no source on sanctions or export controls (US, Canada or elsewhere).
@@ -30,10 +32,16 @@ Feature: Trade compliance advice
     Then no advice has been passed on
 
   Scenario: The Product Team classifies its own product
-    Given a Product Team has asked how to classify its product
+    Given a member of a Product Team has asked how to classify its product
     When the Regulatory advisor has approved the advice
-    Then the Product Team has advice on how to classify the product
-    And the classification is the Product Team's own
+    Then the Product Team has advice on how to classify the product, naming the product and the programme version it was given against
+    And the classification is the Product Team's own, and Compliance records it as given
+
+  Scenario: Trade advice on a contract is given only where Contract support sees a trade question
+    Given a contract is being prepared for signature
+    When Contract support sees no trade question in it
+    Then no trade advice is asked for that contract
+    And sanctions screening, where the contract needs it, follows Compliance's programme
 
   Scenario: The programme and the screening stay with Compliance
     Given a Product Team has asked what the constraints mean for a customer or a deal

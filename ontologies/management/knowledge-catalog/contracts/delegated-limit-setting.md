@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
 ---
 
 # Delegated limit setting: capability contract
@@ -28,21 +31,23 @@ Promises every team that a delegated limit in force is one the Management Team d
 | --- | --- | --- | --- | --- |
 | A ground for setting or revising a limit | That limits are first needed, are due for review, or that a team or Finance shows a limit no longer fits | Governance (journey trigger; candidate); a team, as a request. Open: no context-map row carries a team's request | no | when a limit is set or revised |
 | Evidence on the current limits | Spend against budgets, and what teams were advised on pricing and buying; in aggregate, never about a person | Payables; Business Support's Pricing, budgeting & expense advisory (journey stage 1; candidates). Open: no context-map row carries either to Governance | no | Open: whether a limit may be drafted without it |
-| Risk and capital input | The risk a candidate limit carries and what the capital position allows | Enterprise risk (context-map row "Risk appetite reporting"); Capital planning. Open: no row from Capital planning to Governance | no | Open: as above |
+| The board-approved risk appetite | That the board has approved the risk appetite, and what it is | Governance (Risk appetite setting, `mgmt:capability/risk-appetite-setting`, which drafts it from Enterprise risk's input and submits it for the board's approval; open register item mgmt-066) | no | always, before drafting (Strategy & Governance 5) |
+| Capital input | What the capital position allows | Capital planning. Open: no row from Capital planning to Governance | no | Open: whether a limit may be drafted without it |
 | A drafted limit | A draft; never the limit | Governance rules steward (graph; candidate) | no | always |
-| The decision on the drafted limit | That the Management Team has decided it. Open: whether the board must approve (entry, open question 2) | The Management Team's consensus decision (journey stage 4; candidate) | no | before a limit is in force |
+| The decision on the drafted limit | That the Management Team has decided it by consensus; the board does not approve it (Strategy & Governance 1) | The Management Team's consensus decision (journey stage 4) | no | before a limit is in force |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The delegated limits in force | The limits for outside buying, delegated contract signature and team pricing, as set | Service catalog & service levels, Business Support (context-map row; [cross-domain contract](governance-to-service-catalog-service-levels-delegated-limits.md)). Open: Product Teams directly (entry, open question 4) | no |
+| The delegated limits in force | The limits for outside buying, delegated contract signature and team pricing (with credits and refunds under pricing), as set, with the one limit-check rule each team's routing applies | Service catalog & service levels, Business Support, the only publication (context-map row; [cross-domain contract](governance-to-service-catalog-service-levels-delegated-limits.md); Strategy & Governance 5) | no |
 | The decided limits, for documentation | The text to document as an operating rule | Operating procedure documentation (Governance; journey stage 6) | no |
 
 ## Preconditions
 
-1. For a limit to be in force: the Management Team has decided it ("A decided limit is in force and is passed on for publication as it was set"). Open: by whom exactly, and whether the board must approve.
+1. For a limit to be in force: the Management Team has decided it by consensus ("A decided limit is in force and is passed on for publication as it was set").
 2. For a limit to be read: one is in force ("A drafted limit that is not decided is not a limit"). Open: none has a value yet.
+3. For a limit to be drafted: the board has approved the risk appetite ("Drafting waits for the board-approved risk appetite").
 
 ## Guarantees
 
@@ -51,19 +56,22 @@ Promises every team that a delegated limit in force is one the Management Team d
 3. A draft is never given as the limit, and nothing undecided is passed on for publication ("A drafted limit that is not decided is not a limit").
 4. No separate limit is set for service credits and refunds; they fall under the team pricing limit ("No separate limit is set for service credits and refunds").
 5. Setting a limit approves no price, purchase or contract: what a team decides within a limit is the team's own decision ("Setting a limit decides nothing a team decides within it").
-6. Setting a limit publishes nothing: publication sits in Business Support's service catalog (Business Support policy, point 2). No scenario.
+6. Setting a limit publishes nothing: publication sits in Business Support's service catalog, once (Business Support policy, point 2; Strategy & Governance 5). No scenario.
+7. Only three limits are set: outside buying, delegated contract signature and team pricing ("Only three delegated limits exist").
+8. No limit is drafted before the board has approved the risk appetite ("Drafting waits for the board-approved risk appetite").
+9. Where the published limit differs from Governance's record, Governance's record governs ("Governance's record governs the published limits").
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md); all are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md); all were new with this contract except `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` and `mgmt.declined.delegated-limit-not-one-of-three`, new with the decisions of 7 December 2026. `mgmt.undecided.delegated-limit-decision-authority` and `mgmt.undecided.delegated-limit-kind-not-named` are no longer used (Strategy & Governance 1 and 5).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A drafted limit is to be put in force or passed on and the Management Team has not decided it | `mgmt.not-ready.delegated-limit-not-decided` | The limits in force stand; nothing is passed on (guarantee 3) | Takes the draft to the decision |
 | A limit is asked for and none is in force | `mgmt.not-found.delegated-limit-not-set` | No draft and no assumed value is given in its place | Stops; no limit is assumed. The values are not yet defined (entry, open question 1) |
 | A separate limit for service credits and refunds is asked for | `mgmt.declined.no-separate-limit-for-credits-and-refunds` | None is set (guarantee 4) | Uses the team pricing limit |
-| No rule says who decides a limit, or whether the board must approve it | `mgmt.undecided.delegated-limit-decision-authority` | No limit comes into force on an assumed authority | Stops and raises the open question (entry, open question 2) |
-| A limit of a kind the domain map does not name is asked for (for example a "spending" limit) | `mgmt.undecided.delegated-limit-kind-not-named` | Nothing is set | Stops and raises the open question (entry, open question 3) |
+| A limit is to be drafted and the board has not approved the risk appetite | `mgmt.not-ready.delegated-limit-risk-appetite-not-approved` | Nothing is drafted; the limits in force stand (guarantee 8) | Waits for the board's approval of the risk appetite |
+| A limit other than the three is asked for (for example a "spending" limit) | `mgmt.declined.delegated-limit-not-one-of-three` | Nothing is set (guarantee 7) | Uses the three limits |
 | A limit is changed and a commitment made under the earlier limit is still running | `mgmt.undecided.delegated-limit-change-effect` | Open | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
@@ -79,7 +87,8 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3; no source makes the input a precondition |
+| Risk appetite setting (`mgmt:capability/risk-appetite-setting`) | precedes (Delegated limit setting `requires` it) | Delegated limit setting | The board-approved risk appetite is a precondition (precondition 3; Strategy & Governance 5); Risk appetite setting in Governance supplies it (open register item mgmt-066) |
+| Risk assessment and treatment (`mgmt:capability/risk-assessment-and-treatment`) | precedes | Delegated limit setting | Stage 2 comes before stage 3. It gives Enterprise risk's input to the appetite; the appetite itself comes from Risk appetite setting |
 | Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Delegated limit setting | The same |
 | Delegated limit setting | parallel_with | Reserved authority definition (`mgmt:capability/reserved-authority-definition`) | Both are in stage 3, "Drafting of the limits"; no source gives an order |
 | Delegated limit setting | precedes | Consensus decision-making (`mgmt:capability/consensus-decision-making`) | The limit is drafted (stage 3) before the decision (stage 4) |
@@ -96,8 +105,9 @@ Edges inside `mgmt:journey/delegated-limit-setting`.
 
 ## Open questions
 
-1. Who decides a limit and whether the board must approve (entry, open question 2). Precondition 1 cannot be tested until then.
+1. Settled on 7 December 2026: the Management Team decides by consensus; the board does not approve the limits (Strategy & Governance 1).
 2. No limit has a value, so precondition 2 cannot yet be met.
-3. Whether the limits also go to Product Teams directly, and whether a "spending" limit exists (entry, open questions 3 and 4). No cross-domain contract was written for the Product Teams row for that reason.
-4. The evidence inputs have no context-map rows, apart from Enterprise risk's "Risk appetite reporting".
+3. Settled on 7 December 2026: the limits are not sent to Product Teams directly, and no "spending" limit exists (Strategy & Governance 5). The Management context map's row to Product Teams still says otherwise.
+4. The evidence inputs other than the risk appetite have no context-map rows.
 5. Guarantee 6 has no scenario.
+6. What the one limit-check rule says is not recorded; only that each team's routing applies it (Strategy & Governance 5).

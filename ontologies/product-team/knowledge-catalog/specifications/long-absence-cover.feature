@@ -7,10 +7,13 @@
 #          long absence sit?"; Management domain, "Responsibilities & TMLUs");
 #          ontologies/product-team/domain-models/journey-map.md ("Covering a member's long absence");
 #          ontologies/management/domain-models/journey-map.md ("Supporting an employee through a long absence", stage 3);
-#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason of the capability; candidates)
+#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason of the capability; candidates);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16: the hand-back on return
+#          sits here; on non-return the cover stands until the team reallocates by consensus)
 # Not specified because undecided: how the team learns of the absence and what it is told, what length makes an
 #          absence long, whether cover needs the team's consensus beyond the colleague's agreement, whether cover
-#          changes a TMLU, how the hand-back on return is agreed, what passes to Product succession & continuity.
+#          changes a TMLU, how a partial or contested hand-back is agreed, what passes to Product succession &
+#          continuity.
 Feature: Long-absence cover
   Reallocating an absent member's responsibilities and planning cover when a
   member is away for a long period.
@@ -48,3 +51,11 @@ Feature: Long-absence cover
     When the member returns from the long absence
     Then the responsibilities are handed back to the member
     And the cover ends
+
+  # Steward survey, Management 16 (7 December 2026).
+  Scenario: The cover stands when the member does not return
+    Given the absent member's responsibilities are covered by colleagues
+    And the team learns that the member will not return
+    When the team has not yet decided by consensus how the responsibilities are reallocated
+    Then the cover stands
+    And the cover ends only when the team has reallocated the responsibilities by consensus

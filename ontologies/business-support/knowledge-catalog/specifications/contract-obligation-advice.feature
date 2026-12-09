@@ -6,14 +6,17 @@
 #          bss:journey/contract-obligation-question and bss:journey/contract-ending-on-product-retirement-or-sale),
 #          ontologies/business-support/domain-models/domain-map.md (Legal, Contract support; Decisions from review:
 #          legal advice by a third-party expert service; advice on credits and refunds in two places; which
-#          subdomain decides a service credit or refund; no separate limit for credits and refunds)
+#          subdomain decides a service credit or refund; no separate limit for credits and refunds),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: a contract that cannot be found; a contract silent on the point asked; the
-# outside service cannot deliver; a question that turns into a dispute; which of this capability and contract
-# ending and transfer support analyses the terms when a product ends; a team that acts before or against the advice.
+# outside service cannot deliver; which of this capability and contract ending and transfer support analyses the
+# terms when a product ends; a team that acts before or against the advice.
 # See Open questions in capabilities/contract-obligation-advice.md.
 Feature: Contract obligation advice
   A team is advised on what a signed contract obliges Durion and the other party to do, including notice,
@@ -48,3 +51,24 @@ Feature: Contract obligation advice
     Then no notice, termination or assignment has been prepared by the advice
     And no contract has ended or passed to anyone else
     And nothing has been signed
+
+  Scenario: Advice is given only on request and is never a fixed step
+    Given the Management Team has decided to retire, sell or spin off a product
+    And no team and no Contract support preparation has asked for advice on the affected contracts
+    When the ending goes ahead
+    Then no advice on what the contracts oblige is prepared
+    And what the contracts oblige still binds Durion and the other parties
+
+  Scenario: A question that becomes a dispute passes whole to Disputes & claims
+    Given advice on what a signed contract obliges is being prepared for a team
+    When the question becomes a dispute with the other party
+    Then the matter passes whole to the Management Team's Disputes & claims
+    And no further advice on it is given here
+    And Contract support's further work on it is dispute case support for Disputes & claims
+
+  Scenario: A team receives advice on a customer contract's renewal
+    Given a Product Team considers the renewal of a signed customer contract
+    And it has asked what the contract obliges on renewal
+    When the Contract counsel has approved the advice
+    Then the team has written advice on the renewal terms and makes its own decision with it
+    And the advice is not given by Vendor management advice, which advises on vendor renewals only

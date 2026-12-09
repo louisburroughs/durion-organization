@@ -8,13 +8,20 @@
 #          investigates a complaint about themselves; who decides the outcome; the code of conduct),
 #          ontologies/management/domain-models/context-map.md (Governance to Employment & separation),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/management-member-complaint stages
-#          3 to 5; mgmt:journey/conduct-complaint stage 4)
+#          3 to 5; mgmt:journey/conduct-complaint stage 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 11)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
 # Not covered, because undecided: who steps in when the investigator is the subject; how findings reach the
 # C-level executives; how employment rules reach the investigation from Compliance; a payroll administrator's
 # own work in question; what the people concerned are told; what an investigation must contain and how long
 # it takes. See Open questions in capabilities/complaint-investigation.md.
 Feature: Complaint investigation
+
+  Scenario: The Management Team is told only that cover is needed
+    Given a complaint about a Management Team member is being investigated in Employment & separation
+    When the Management Team is to reallocate responsibilities or plan work
+    Then it is told only that the member's responsibilities need cover for a time
+    And it is told nothing of the complaint
 
   Scenario: A complaint about a Management Team member below C-level is investigated in Employment & separation
     Given a complaint about a Management Team member below C-level has been received in Governance

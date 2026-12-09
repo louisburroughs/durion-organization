@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
 ---
 
 # Technical Team member selection: capability contract
@@ -53,6 +54,7 @@ No vacancy, published role, budget result or approval is a precondition here: no
 4. A member made available stays in the Technical Team unless a team selects them; availability alone decides nothing (scenario "A member made available stays in the Technical Team until a team selects them").
 5. Selection is not the transfer: the hand-over is handled in the Technical Team, with the member, and the person is brought into the team through New member onboarding (scenario "Selection is not the transfer itself"). The capability promises nothing about the member's role, pay or employment record.
 6. The selection is made by the members; a summary of skills and needs, whoever or whatever prepared it, never decides (capability entry, How it is done; no scenario).
+7. The selected member moves only with the member's own agreement, and may withdraw before the move takes effect; the agreed move is reported to Advancement outcome intake in Talent retention, which records the role after the move (Management steward survey, Human Resources 10). This capability does not report it itself: the Technical Team reports "advancement & transfer outcomes" to Talent retention (open question 2). No scenario.
 
 ## Error behaviour
 
@@ -62,7 +64,7 @@ No vacancy, published role, budget result or approval is a precondition here: no
 | The team wants a person the Technical Team has not made available | `pt.not-permitted.person-not-made-available-for-transfer` | That person is not selected here (guarantee 2) | Take it up with the Technical Team (Advancement & transfer pathways); what follows is not recorded |
 | The team does not reach consensus on any of the people available | `pt.declined.consensus-not-reached` | Nobody is selected and nobody moves (guarantee 3) | Keep working on it, ask Business Support for coaching and advice, or escalate an unresolved issue to the Management Team (`pt:catalog/invariant/consensus-not-voting`, point 3). Whether the order set on 5 December 2026 for hiring decisions applies is Open (open question 4) |
 | The Technical Team is to be told of a selection and the team has not selected a person by consensus | `pt.not-ready.transfer-member-not-selected` | The Technical Team is told of no selection; nobody moves (guarantees 3 and 4) | Take the selection to the team's consensus decision |
-| The selection depends on a point the transfer procedure would settle (the member's own agreement, a vacancy or published role, the team's budget, a member selected by two teams or withdrawn) | `pt.undecided.transfer-selection-procedure` | Open: how a team selects a member from the Technical Team is not defined | Stop and raise the open question (Product Team domain map, open question 3) |
+| The selection depends on a point the transfer procedure would settle (a vacancy or published role, the team's budget, a member selected by two teams or withdrawn) | `pt.undecided.transfer-selection-procedure` | Open: how a team selects a member from the Technical Team is not defined | Stop and raise the open question (Product Team domain map, open question 3) |
 
 ## Rules enforced
 
@@ -94,7 +96,7 @@ Not reported: an edge to `pt:capability/member-selection-and-hiring`. The two sh
 
 ## Open questions
 
-1. How a team selects a member from the Technical Team is not defined (Product Team domain map, open question 3): whether a stated need, a vacancy, a published role or the team's own budget check is a condition; whether the member selected must agree; what happens when two teams select the same member or availability is withdrawn.
+1. How a team selects a member from the Technical Team is not defined (Product Team domain map, open question 3): whether a stated need, a vacancy, a published role or the team's own budget check is a condition; what happens when two teams select the same member or availability is withdrawn.
 2. No context-map row carries the team's selection back to the Technical Team: "members available for selection" runs into the Product Team only. Nor does one carry the agreed move to the Management Team from the Product Team (the Technical Team reports "advancement & transfer outcomes" to Talent retention).
 3. What the team is told about each person made available, what it may keep and for how long. No source is in the RAG for the handling of an employee's development information in an internal transfer (US federal law first, then the states involved, not listed; Canada differs by province).
 4. Whether a failed consensus on a transfer selection follows the order decided on 5 December 2026 for hiring decisions (Business Support's consensus facilitation first, then escalation; the outcome only returns the matter to the team). The decision names hiring decisions.

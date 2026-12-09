@@ -11,6 +11,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:rag/research-note-employment-eligibility
   - mgmt:rag/research-note-background-checks
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
 ---
 
 # Conditions of employment publication
@@ -89,10 +91,10 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 1. The list of conditions is not defined, and this entry does not define it. Each condition needs its source and, where the source is a law, the jurisdiction (US federal and the states involved first, then Canada). No outside evidence is in the RAG.
 2. Whether the conditions are one published list or a part of the hiring procedures, and where they are published (the company intranet is recorded for roles and pay only).
-3. Whether a condition a law requires is published here, in the obligations register that Compliance publishes, or in both with one pointing to the other. Needs agreement from `mgmt-risk-compliance`.
+3. **Closed** (open register mgmt-089): Compliance's obligations register is the single source for any condition required by law; this capability publishes the condition citing its register entry, without restating the legal text, with the graph edge `relates_to` `mgmt:capability/obligations-register-publication`, role "source of a legally required condition". A condition Durion sets itself is published here alone.
 4. *Decided (4 December 2026):* an insurer's requirement reaches this capability through Enterprise risk, on the link "Conditions insurers and the risk position require" from Enterprise risk to Talent acquisition (Management context map and domain map, Decisions from review).
 5. Whether the hiring procedures, the team budget or the published rate count as conditions (open question 1 of new-hire intake).
-6. Whether the conditions are the same for every team's hires and for a transfer or member exchange.
+6. **Closed** (open register mgmt-093): every journey that reaches new-hire intake for a person new to Durion as an employee (any team's hire, a new venture's first members, a team rebuild, a placed new hire) uses the published conditions; a transfer or member exchange involves no new employment and uses none of them (Advancement outcome intake).
 7. Whether teams know the conditions before they select or only meet them at intake (open in the policy; the context map sends them out with the procedures).
 8. What a condition may ask of a person is limited by privacy and equal-employment law that is not in the RAG; needs agreement from `bss-data-management-security` and `mgmt-risk-compliance`.
 9. Which role approves a condition is a candidate only.

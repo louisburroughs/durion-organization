@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/hiring-procedures
   - bss:catalog/contract/hiring-under-corporate-procedures
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Vacancy definition
@@ -34,11 +35,11 @@ Candidates from the graph; none is agreed.
 - **Contributing:** the graph lists the Business Support budget steward (`bss:role/bss-budget-steward`): "Confirmation of the budget for the vacancy". By the decision of 5 December 2026 no role confirms or approves the budget for a hire, so that contribution no longer holds as worded; the graph edge is to be brought into line.
 - **From the Management Team, in the journey:** People and pay framework steward (`mgmt:role/people-and-pay-framework-steward`), for the hiring procedures and the role and pay frameworks the vacancy follows.
 
-The coordinator is accountable for the vacancy being defined. Whether to open the vacancy, and later who the team chooses, are the team's decisions by consensus.
+The coordinator is accountable for the vacancy being defined: the role drafts the role description and confirms that the record matches what the team agreed. Whether to open the vacancy, the role description itself, and later who the team chooses, are the team's decisions by consensus (steward survey, Team Management 4, 7 December 2026).
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened."
+Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened." "The team approves" means the team's consensus: the role description binds the team (steward survey, Team Management 4).
 
 ## Starts when
 
@@ -57,7 +58,7 @@ Settled by the sources:
 - **The role is not in the published role and pay frameworks.** No vacancy is opened for it: a vacancy is for a published role ([Published roles and base pay](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md); Hiring procedures contract, guarantee 1). The Management graph holds a candidate journey for it, `mgmt:journey/new-role-request`, "Adding a role a team needs", whose first stage uses this capability; whether a team may request a new role at all is not decided (that journey's gap).
 - **No consensus to open a vacancy.** No vacancy is defined or put forward (domain map, Consensus decisions & escalation). A consensus to open that the team cannot reach goes to Business Support's consensus facilitation first, then by escalation to the Management Team; the outcome only returns the matter to the team, and no vacancy is opened on the outcome of an escalation alone (decisions of 5 December 2026, Management domain map, Decisions from review; [Consensus decision-making](consensus-decision-making.md), Exceptions).
 - **The planned hire does not fit the team's budget.** No vacancy is opened while the result of the team's own budget check is "does not fit": the vacancy cannot be opened until the hire fits the existing budget. It is a condition on the result of the team's own check; no role and no other team confirms or approves the budget for the hire (decisions of 5 December 2026). What the team does next is open ([Operating budget management](operating-budget-management.md), open question 3).
-- **The role description is not approved.** It is not put forward (graph, mode reason; candidate).
+- **The role description is not agreed by the team's consensus.** It is not put forward; the membership coordinator's confirmation alone does not make it stand (graph, mode reason; steward survey, Team Management 4).
 
 Not settled; each is an open question:
 
@@ -100,7 +101,7 @@ None. A vacancy describes a role, not a person. Nothing about a candidate or a m
 2. **No context-map row carries a Business Support vacancy** to or from Talent acquisition: both context maps carry Membership & hiring to the Management Team for a resignation only, and the Management Team's cross-domain contract for hiring procedures and hires covers Product Teams only.
 3. Settled; no longer open: no budget confirmation is a condition of opening the vacancy, because there is none (decision of 5 December 2026, Management domain map, Decisions from review). By the later decision of the same day the vacancy does depend on the result of the team's own budget check: it cannot be opened until the hire fits the existing budget. The number is kept so that references to the questions below still hold. Still open: how the result reaches this capability (where it is held, and whether a result of "fits" must still stand when the vacancy is opened), and whether the condition also holds where this capability is used outside the hiring journey (`bss:journey/capacity-shortfall-response`, `mgmt:journey/new-role-request`).
 4. **Corporate personnel and budget procedures are not defined** (operating model, "To define"), so what a vacancy must contain to follow them is not known.
-5. **What a role description holds** beyond the published role, and who in the team approves it. The graph's reason says "the team approves"; the accountable candidate role is the membership coordinator.
+5. **What a role description holds** beyond the published role. Settled: the team agrees the role description by consensus, and the membership coordinator drafts it and confirms the record's wording (steward survey, Team Management 4, 7 December 2026). Whether that consensus is the same one as the consensus to open the vacancy (the only consensus before selection, decision of 5 December 2026) or a second one is not recorded.
 6. **Passing the role's requirements to Candidate screening support.** The context map's row for screened candidates is with Product Teams; none carries the Business Support Team's own request.
 7. **Where and to whom a vacancy is made known** (inside Durion, including transfer from the Technical Team; outside) is not recorded. What a vacancy notice may lawfully say, including any duty to state pay, is not covered by the RAG: US federal law first, then the states involved, which are not listed; Canada differs by province.
 8. **Withdrawing or changing a vacancy**, and a framework that changes while a vacancy is open, have no rule.

@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/offboarding
   - mgmt:catalog/contract/offboarding
   - mgmt:catalog/specification/offboarding
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
 ---
 
 # Member resignation intake
@@ -42,7 +43,7 @@ Candidate, from the graph. Mode: human-only, with deterministic as a secondary m
 
 ## Starts when
 
-A Management Team member tells the team that the member is resigning (`mgmt:journey/voluntary-separation`, trigger: "A member tells their team they are resigning or retiring"; `mgmt:journey/mgmt-member-departure-handover`, stage 1). Whether a retirement is received here in the same way is open (open question 2).
+A Management Team member tells the team that the member is resigning (`mgmt:journey/voluntary-separation`, trigger: "A member tells their team they are resigning or retiring"; `mgmt:journey/mgmt-member-departure-handover`, stage 1). A retirement follows the resignation route and is received here in the same way (steward survey decision, Human Resources 2).
 
 ## Ends when
 
@@ -56,13 +57,14 @@ Settled by the sources:
 
 - **A resignation is the member's own act** ([only the Management Team ends employment](../invariants/only-management-ends-employment.md)). A team's removal of a member is not a resignation and does not end employment; nothing is passed on as a resignation on a removal.
 - **The intake ends nothing.** The employment side sits in Employment & separation; the intake ends, settles and changes nothing of the member's employment.
-- **A departure other than a resignation does not start here.** The team learns of it from Employment & separation, "and that notice has no capability in this domain" (`mgmt:journey/mgmt-member-departure-handover`, stage 1, gap).
+- **A departure other than a resignation does not start here.** The team learns of it from Employment & separation, "and that notice has no capability in this domain" (`mgmt:journey/mgmt-member-departure-handover`, stage 1, gap). A retirement is not such a departure: it follows the resignation route (steward survey decision, Human Resources 2).
+- **A C-suite member's resignation starts here too.** Every resignation, a C-suite member's included, starts in the member's own team in Membership & hiring (cover and reallocation) and passes to Employment & separation. For the CEO and CTO founder roles, Governance also takes it to the board, which sets the C-level roles (steward survey decision, Human Resources 2, as amended in review). Taking it to the board is Governance's, not this capability's.
 
 Not settled; each is an open question:
 
 - The member withdraws the resignation, before or after it has been passed on.
 - The resigning member holds the role that takes resignations.
-- The resigning member is a C-level executive.
+- How a founder-role resignation reaches Governance (from the team or from Employment & separation) is not stated in the decision.
 - The member says they will resign and gives no date, or asks that the team is not yet told.
 
 ## Rules it depends on
@@ -91,11 +93,11 @@ That a member has resigned, and anything the member says with it, are personal d
 ## Open questions
 
 1. **What a resignation holds** when it is passed on: beyond the fact that the member has resigned, whether an intended last day or the member's reasons are taken in or passed on is not recorded (the offboarding contract has the same gap: "Open: which further facts").
-2. **Retirement.** `mgmt:journey/voluntary-separation` is triggered by a member "resigning or retiring" and names this capability at stage 1; the graph description names a resignation only, and the offboarding contract records as open from whom a retirement reaches offboarding.
+2. *Settled (steward survey decision, Human Resources 2):* a retirement follows the resignation route and is received here. The graph description still names a resignation only.
 3. **A withdrawn resignation**, before or after it has been passed on. The Technical Team's contract records the same gap.
 4. **Any time within which a resignation is passed on.** None is recorded.
 5. **Who takes the resignation** (parked role question, Management domain map, open question 7), and who takes it when the resigning member holds that role.
-6. **A C-level executive's resignation.** No source says whether it is received in the team in the same way or reaches the board; the domain map records board involvement for a complaint about a C-level executive only.
+6. *Settled (steward survey decision, Human Resources 2, as amended in review):* a C-suite member's resignation is received in the team in the same way and passes to Employment & separation; for the CEO and CTO founder roles, Governance also takes it to the board. Open: how it reaches Governance.
 7. **What Employment & separation tells the team afterwards** (for instance when the employment ends). No row carries anything back.
 8. **When the rest of the team is told**, and by whom: the member, or the role that took the resignation. Not recorded.
 9. **Whether the resignation decision should be a catalog policy of its own.** Four teams' capabilities rest on the same Decisions from review row; no policy states it. Not written here: where one rule for four teams would be stated is for the steward.

@@ -44,7 +44,7 @@ operations:
         to: "tech:role/innovation-disseminator"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 8]
     errors:
       - "tech.not-ready.innovation-not-validated"
       - "tech.undecided.package-contents-not-defined"
@@ -75,6 +75,7 @@ operations:
     when_not_to_use: >-
       Never called by an AI agent. Approving takes nothing into the maintained component set, records
       nothing in the register and puts nothing before the Product Teams until its documentation is approved.
+      It proposes no standard: a package goes towards one only through the pattern catalog once proven in use.
     inputs:
       - fact: "The assembled package, awaiting approval"
         from: "tech:subdomain/packaging-dissemination"
@@ -89,12 +90,13 @@ operations:
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-ready.package-not-assembled"
       - "tech.not-ready.innovation-not-validated"
       - "tech.undecided.package-contents-not-defined"
       - "tech.undecided.what-counts-as-a-recommendation"
+      - "tech.declined.packaging-drafts-no-standard-proposal"
     permission: "tech:permission/innovation-packaging/approve-package"
     callers:
       roles:
@@ -151,6 +153,93 @@ operations:
     open: false
     open_note: ""
 
+  - id: "tech:operation/innovation-packaging/propose-package-correction"
+    purpose: "Put a correction of a packaged innovation outside the maintained reusable set to the Innovation disseminator for approval."
+    kind: command
+    when_to_use: >-
+      Use it when adopters have been told of a fault in a packaged innovation that is not in the
+      maintained reusable set, and a corrected version is to be released. The correction takes effect
+      only once approved (open register, tech-046).
+    when_not_to_use: >-
+      Never for a packaged innovation in the maintained reusable set: that goes through Component
+      advisory and withdrawal. It records nothing in the register and obliges no team to adopt.
+    inputs:
+      - fact: "The packaged innovation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "Notice of a fault reported to adopters"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: always
+        note: "From tech:capability/adopter-fault-notification, which precedes this operation (open register, tech-046)."
+    outputs:
+      - fact: "The corrected package, awaiting approval"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4, 5, 9, 10]
+    errors:
+      - "tech.not-found.packaged-innovation-not-found"
+      - "tech.declined.packaged-innovation-in-maintained-set"
+      - "tech.declined.package-change-not-accepted"
+    permission: "tech:permission/innovation-packaging/propose-package-correction"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+        - "tech:role/innovation-generalizer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the correction is released as the packaged innovation."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/innovation-packaging/withdraw-package"
+    purpose: "Withdraw a packaged innovation outside the maintained reusable set, once the Innovation disseminator approves."
+    kind: command
+    when_to_use: >-
+      Use it when a packaged innovation that is not in the maintained reusable set is to be withdrawn.
+      It takes effect only once a person holding the Innovation disseminator role has approved (open register, tech-046).
+    when_not_to_use: >-
+      Never for a packaged innovation in the maintained reusable set (Component advisory and withdrawal).
+      Never called by an AI agent without the approval; it changes no adopting team's product.
+    inputs:
+      - fact: "The packaged innovation"
+        from: "tech:subdomain/packaging-dissemination"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "tech:role/innovation-disseminator"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the packaged innovation is withdrawn"
+        to: "tech:role/innovation-disseminator"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [4, 5, 9, 10]
+    errors:
+      - "tech.not-found.packaged-innovation-not-found"
+      - "tech.declined.packaged-innovation-in-maintained-set"
+      - "tech.declined.package-change-not-accepted"
+    permission: "tech:permission/innovation-packaging/withdraw-package"
+    callers:
+      roles:
+        - "tech:role/innovation-disseminator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/innovation-disseminator"
+      moment: before_effect
+      what_is_approved: "That the packaged innovation is withdrawn."
+    open: false
+    open_note: ""
+
   - id: "tech:operation/innovation-packaging/read-package"
     purpose: "Find the packaged innovation approved for an item."
     kind: query
@@ -197,5 +286,5 @@ events:
 open_questions:
   - "Whether the hand-over to Reusable frameworks & components is for Component intake, for the register, or both is open (cross-domain contract, open questions 1 and 2)."
   - "No operation announces a release to the teams: no capability names how a release is announced (contract open question 6)."
-  - "No operation revises or withdraws a packaged innovation; nothing recorded covers it."
+  - "A packaged innovation outside the maintained reusable set is corrected and withdrawn by two operations (open register, tech-046); one inside the set is handled by Component advisory and withdrawal."
   - "No review of the personal-data flags by Data Management & Security has been done."

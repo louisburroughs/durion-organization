@@ -1,0 +1,149 @@
+# Tool design for the capability "Placed person admission" (Technical Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/placed-person-admission, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the mode is human-only. No AI agent may call any operation here.
+# The consensus is reached by the members themselves; the operations only record its outcome
+# and pass it on. No operation compares people or keeps a count or profile.
+
+id: "tech:tools/operations/placed-person-admission"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/placed-person-admission"
+contract: "tech:catalog/contract/placed-person-admission"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: build
+realization_note: "Build, in the team register Durion builds, in the same application as the other Membership & hiring capabilities (open register tech-070, confirmed 9 December 2026; Component sourcing and Team Management agree). A proposal until the realization is decided."
+
+operations:
+  - id: "tech:operation/placed-person-admission/record-admission"
+    purpose: "Record that the Technical Team has decided by consensus to admit a placed person, and hand the person on."
+    kind: command
+    when_to_use: >-
+      Use it when Talent acquisition has placed a person with the team and the team has decided
+      by consensus to admit the person.
+    when_not_to_use: >-
+      Never before the team has decided, and never by or for an AI agent. It compares no people
+      and starts no development plan itself.
+    inputs:
+      - fact: "That Talent acquisition has placed a person with the Technical Team"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the team has decided by consensus to admit the person"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the person is admitted to the Technical Team"
+        to: "tech:subdomain/onboarding-capability-assessment"
+        personal_data: true
+      - fact: "That the person is admitted to the Technical Team"
+        to: "tech:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 5]
+    errors:
+      - "tech.not-ready.placement-not-received"
+      - "tech.not-ready.admission-consensus-not-reached"
+    permission: "tech:permission/placed-person-admission/record-admission"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/placed-person-admission/record-decline"
+    purpose: "Record that the Technical Team has decided by consensus to decline a placed person, and give the decline to Technical team placement."
+    kind: command
+    when_to_use: >-
+      Use it when the team has decided by consensus to decline a placed person, with a team-level reason,
+      whether it would consider another ask and what would have to change.
+    when_not_to_use: >-
+      Never before the team has decided, never with a comparison of people, and never by or for an AI agent.
+      It starts no onboarding and no development plan, marks the person unfit, and keeps no count of declines.
+    inputs:
+      - fact: "That Talent acquisition has placed a person with the Technical Team"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "That the team has decided by consensus to decline the person"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: true
+        required: always
+        note: ""
+      - fact: "The team-level reason, whether another ask would be considered, and what would have to change"
+        from: "tech:role/membership-coordinator"
+        personal_data: true
+        required: always
+        note: "The reason compares no people. How long the record is kept is open (contract open question 1)."
+    outputs:
+      - fact: "That the team declines the placed person, with the team-level reason and its statement on a further ask"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 7]
+    errors:
+      - "tech.not-ready.placement-not-received"
+      - "tech.not-ready.admission-consensus-not-reached"
+      - "tech.not-ready.decline-reason-not-team-level"
+    permission: "tech:permission/placed-person-admission/record-decline"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "How long a decline record is kept, and where it is kept, are open (contract open questions 1 and 4)."
+
+  - id: "tech:operation/placed-person-admission/read-admission-status"
+    purpose: "Read whether a placed person's admission is awaiting a decision, admitted or declined."
+    kind: query
+    when_to_use: >-
+      Use it to see where a placement stands in the team before onboarding or a first TMLU is started.
+    when_not_to_use: >-
+      It gives the status only, never the team's discussion. It shows no count of declines and no profile of the person.
+    inputs:
+      - fact: "That Talent acquisition has placed a person with the Technical Team"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "Whether the admission is awaiting a decision, admitted or declined"
+        to: "tech:role/membership-coordinator"
+        personal_data: true
+      - fact: "Whether the admission is awaiting a decision, admitted or declined"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [3, 4]
+    errors:
+      - "tech.not-ready.placement-not-received"
+    permission: "tech:permission/placed-person-admission/read-admission-status"
+    callers:
+      roles:
+        - "tech:role/membership-coordinator"
+        - "tech:role/talent-pathway-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written for the decline's crossing to Talent acquisition: the context-map row exists, no cross-domain contract is written (contract open question 2)."
+  - "How long a decline record is kept, and where it is kept, are open (contract open questions 1 and 4)."
+  - "Placements and declines are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

@@ -8,9 +8,10 @@
 #          ontologies/product-team/domain-models/journey-map.md (Answering a customer whose service is stopped for non-payment),
 #          ontologies/management/domain-models/journey-map.md (Stopping and resuming service for non-payment, stage 4 and outcome)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-# Not covered, because undecided: the steps a customer takes to pay; where a disputed stop or charge goes
-# after a person takes it; whether customer success acts on a stopped account; when a stopped subscription
-# passes to off-boarding; whether a credit or refund may be considered for a stopped account.
+# decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
+# Not covered, because undecided: the steps a customer takes to pay; whether customer success acts on a
+# stopped account; the set period after which a stopped subscription ends; whether a credit or refund may be
+# considered for a stopped account.
 # See Open questions in capabilities/stopped-service-customer-handling.md.
 Feature: Stopped-service customer handling
 
@@ -27,11 +28,12 @@ Feature: Stopped-service customer handling
     Then the team neither resumes service nor waives the stop
     And no customer credit is given, and the customer is pointed to card on file or prepayment
 
-  Scenario: A disputed stop is taken by a person
+  Scenario: A disputed stop is taken by a person and sent to Revenue collection
     Given a customer's service is stopped for non-payment
     When the customer disputes the stop or the charge
     Then the Support specialist takes the case
     And it is not answered by AI alone
+    And a dispute of the stop is sent to Revenue collection & billing operations, which decides it
 
   Scenario: Customer success learns that an account's service has stopped
     Given central billing has stopped a customer's service for non-payment
@@ -44,3 +46,16 @@ Feature: Stopped-service customer handling
     When the customer asks whether the service is back
     Then the customer is told, from the stopped-service status, that the service has resumed
     And the team itself has resumed nothing
+
+  Scenario: A paid customer whose service is not yet resumed is told that resumption is pending
+    Given a customer has paid after a stop for non-payment
+    And the stopped-service status shows "paid, resumption pending"
+    When the customer asks whether the service is back
+    Then the customer is told, from the status and without a person approving it first, that payment is received and resumption is pending
+    And the team itself resumes nothing
+
+  Scenario: A customer is told what happens to a long-stopped subscription
+    Given a customer's service is stopped for non-payment
+    When the customer asks whether the subscription will end because of the stop
+    Then the customer is told that a subscription stopped past a set period is ended by Revenue collection & billing operations and then off-boarded
+    And no end date is stated while the period is not set

@@ -4,7 +4,8 @@
 # capability: pt:capability/customer-analysis
 # sources: ontologies/product-team/domain-models/domain-map.md (Business analytics),
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
-#          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stage 1)
+#          ontologies/product-team/domain-models/journey-map.md (Introducing or changing prices and plans, stage 1),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8 and 9)
 # Not covered, because undecided: what customer data may be used and whether a finding may name a person;
 # delivery of findings and a shared record of analyses; findings found wrong after use; findings passed to
 # other domains. See Open questions in capabilities/customer-analysis.md.
@@ -32,3 +33,14 @@ Feature: Customer analysis
     When a price, a plan or a marketing choice is to be decided
     Then the findings are evidence for the decision
     And the decision remains with the role or the team that makes it
+
+  Scenario: Findings record the method and version used
+    Given data about the customer base has been prepared for analysis
+    When customer findings are recorded
+    Then each finding states the analytics method and the version used
+
+  Scenario: Findings that inform a decision are approved before use
+    Given customer findings are to inform a decision on a price or a plan
+    And the Business analyst role has not approved them
+    When they are offered as the basis of that decision
+    Then they are not used for it until the Business analyst role approves them

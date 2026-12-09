@@ -16,6 +16,10 @@ sources:
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/policy/compliance-leads-every-government-inquiry
   - bss:catalog/capability/security-incident-response
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-082)
 ---
 
 # Breach notification
@@ -54,7 +58,7 @@ Which outside service this is, and how it is engaged, is not recorded: the conte
 ## Ends when
 
 - "Every notification duty is assessed and met, or the decision not to notify is recorded with its reasons" (outcome of `bss:journey/personal-data-breach-notification`, candidate).
-- In this journey, as far as the sources settle it: the Privacy officer's decision, with its reasons, is recorded, and where notices are needed they are prepared. How they are approved and delivered is open (open questions 4 and 5).
+- In this journey: the Privacy officer's decision, with its reasons, is recorded; where notices are needed they are approved in Privacy & data protection and delivered, to authorities on the Data protection authorities row; and the decision has reached the affected team's Customer success & accounts, which tells its customers (Data Management & Security 7).
 
 ## Exceptions
 
@@ -63,14 +67,19 @@ Settled by a recorded source:
 - **The decision is the Privacy officer's.** The outside expertise assesses whether notice duties apply; a Durion role "carries the decision" (graph mode reason, candidate).
 - **It starts from the incident's facts.** It does not investigate or contain the incident; Security incident response hands on the triggers (context-map row; graph).
 - **A decision not to notify is recorded with its reasons** (journey outcome, candidate).
-- **In a declared emergency**, what Durion says outside is coordinated and approved in the Management Team's Brand & corporate communications, for every outside audience ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), point 3; graph edge).
+- **Decisions and notices sit in Privacy & data protection** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 7). The decision is taken on the scope known at the time and revisited as the scope fills; it does not wait for a complete inventory.
+- **Notices to authorities go on the Data protection authorities row** (context-map external-party row "Data protection authorities | Privacy & data protection | notifications, inquiries"), from Privacy & data protection (Data Management & Security 7).
+- **Later inquiries from an authority are led from Compliance** (Management Team), with Privacy & data protection supplying the facts (Data Management & Security 7; [Management policy](../../../management/knowledge-catalog/policies/compliance-leads-every-government-inquiry.md)).
+- **In a declared emergency, Brand & corporate communications approves only public messages** (Data Management & Security 7). Notices to authorities and to affected people stay with Privacy & data protection. This narrows, for a breach, the reading of the [Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), point 3, "every outside audience".
+- **Customers are told by their team.** A new context-map row carries the decision to the affected Product Team's Customer success & accounts, which tells its customers (Data Management & Security 7). **Decided 9 December 2026 (open register pt-056):** the receiving Product Team capability is the new candidate `pt:capability/customer-breach-notice-delivery` in Customer success & accounts (AI-led and human-approved), which delivers the approved notice only through the Customer success partner and Customer support, adds no wording of its own and `requires` the new row from Privacy & data protection; service credits after a breach are decided in `pt:capability/service-credit-and-refund-decisions` within the team pricing limit.
+- **For a breach at a team's vendor**, the team that holds the vendor contract supplies the facts (Procurement Advisory 9, answered with Data Management & Security 7).
+- **Vendor failure advice gets a summary only** (Procurement Advisory 10): a summary of the notification decision passes to stages 3 to 6 of vendor failure advice, without the incident record. **Decided 9 December 2026 (open register pt-082):** the summary of an incident's outcome and the notification decision, without the incident record, is a conditional input to `pt:capability/team-vendor-management`, never a precondition; a context-map row runs from Security operations & incident response and Privacy & data protection to Purchasing & outside services (the Product Team), drawn by the cartographer.
 
 Not settled; each is an open question:
 
 - Which jurisdictions' duties apply: the US states (and possibly Canadian provinces) whose residents' data Durion holds are not recorded (gap in `bss:journey/personal-data-breach-notification`, stage 2).
 - Who notifies when Durion holds data for a business customer, or when the breach is at Durion's vendor: the contracts decide, and no standard term is recorded (same journey, stage 3 gap).
-- Who approves an outside notice outside a declared emergency (same journey, stage 4 gap).
-- Whether notices to an authority go from Privacy & data protection (context-map external-party row) or through the Management Team's Compliance and its disclosure gate (see Open questions).
+- Whether a breach notice passes the Management Team's disclosure gate.
 
 ## Rules it depends on
 
@@ -102,8 +111,9 @@ Nothing in the Business Support or Management RAG covers breach notification dut
 1. **Which jurisdictions apply.** The US states (and Canadian provinces) of the people whose data is involved are not recorded, so the duties that apply cannot be listed.
 2. **The outside expertise.** The graph makes the capability third-party, but no context-map row links an outside expert to Privacy & data protection. Whether it is the Legal domain's third-party expert service reached through Regulatory & compliance advisory (row "legal requirements"; graph "advice on legal duties"), or a separate engagement, is not recorded.
 3. **Who notifies for a breach at a vendor.** The vendor, Durion, or Durion's business customer, depending on the contracts; no standard term is recorded. In this journey the team holds the vendor contract.
-4. **Who approves a notice outside a declared emergency.**
-5. **Who delivers notices to authorities.** The Business Support context map has "Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way"; the Management Team has Compliance lead every government inquiry as single point of contact, a disclosure gate in Governance and Compliance for anything leaving the company, and Regulator relationship management at the delivery stage of the breach journey. Which holds for a breach notice is not recorded (reported as a cross-team conflict).
+4. **Who approves a notice outside a declared emergency.** Decided (Data Management & Security 7): notices sit in Privacy & data protection; the Privacy officer is the accountable candidate role.
+5. **Who delivers notices to authorities.** Decided (Data Management & Security 7): notices go from Privacy & data protection on the Data protection authorities row; later inquiries are led from Compliance with Privacy & data protection supplying facts. Still open: whether the Management Team's disclosure gate applies to a breach notice, and Regulator relationship management's part at the delivery stage of the breach journey (needs agreement from `mgmt-risk-compliance`).
 6. **What reaches the outside expertise about people.** The assessment may need the kinds and numbers of people affected and where they live; whether any person's identity may go to the outside service is not decided (same point as `bss.undecided.personal-data-to-legal-expert-service`).
 7. **What the record of the decision holds**, who may read it and how long it is kept.
-8. **How privacy obligations pass to Compliance** (context-map row "privacy obligations", two-way; graph "destination of privacy obligations"): whether a breach decision is reported to Compliance is not recorded.
+8. **How privacy obligations pass to Compliance** (context-map row "privacy obligations", two-way; graph "destination of privacy obligations"): later inquiries are led from Compliance (Data Management & Security 7), but whether every breach decision is reported to Compliance when made is not recorded.
+9. **The row to the Product Team's Customer success & accounts** is decided (Data Management & Security 7) but not yet in either team's context map, and how the team tells its customers is the team's.

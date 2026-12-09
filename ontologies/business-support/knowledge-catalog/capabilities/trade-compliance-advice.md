@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/trade-compliance-advice]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, ontologies/product-team/domain-models/context-map.md, ontologies/product-team/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)"]
 ---
 
 # Trade compliance advice
@@ -89,6 +89,7 @@ The RAG holds no source on sanctions or export-control law: none for the US (fed
 5. A trade question may name a customer or counterparty who is a person. Which subdomain holds that fact, and what may go to the outside service, is not recorded.
 6. Whether the advice is kept, where and for how long, and whether it is evidence the compliance programme relies on.
 7. Whether the third-party expert service is the context map's "External law firms" party, and whether sanctions and export-control advice needs a specialist firm through Outside counsel engagement.
-8. In `bss:journey/contract-request-to-signature` nothing says who asks: whether every contract passes through this capability at stage 3, or only one where the team or the Contract counsel sees a trade question.
+8. *Closed by Legal 2 (7 December 2026):* trade advice is used in `bss:journey/contract-request-to-signature` only where Contract support sees a trade question; not every contract passes through it. Sanctions screening follows Compliance's programme.
+11. *Decided by Legal 15:* any team member's classification question enters advice at stage 1 of `bss:journey/trade-compliance-advice`, and Compliance records a Product Team's classification as given, naming the product and the programme version. What the advice hands back to the team should therefore name the product and the programme version it was given against; who in the team asks is a role question.
 9. What happens when the service cannot deliver or the advice is not accepted, and whether any time limit applies. A deal may be waiting.
 10. Which countries Durion's customers and vendors are in, beyond "US to start, possibly Canada next", is not recorded; the advice depends on it.

@@ -37,7 +37,12 @@ operations:
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: conditional
-        note: "When the question arises from a changed obligation. Open: no agreed message carries it."
+        note: "When the question arises from a changed obligation: the asking team names it from Compliance's published register, which it reads itself (People Enablement 3)."
+      - fact: "A method's advertising and consent constraints"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When a method steward asks for new or changed constraints to be confirmed; from Business analytics methods & training for an analytics method (Marketing & Analytics Enablement 2)."
       - fact: "The jurisdictions involved"
         from: "bss:subdomain/people-practice-training-materials"
         personal_data: false
@@ -48,7 +53,7 @@ operations:
         to: "external party: third-party legal expert service"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3]
+    guarantees: [3, 6]
     errors:
       - "bss.not-ready.legal-question-not-stated"
       - "bss.undecided.obligation-change-message"
@@ -163,11 +168,14 @@ operations:
       - fact: "The offer of compliant-path design"
         to: "bss:subdomain/people-practice-training-materials"
         personal_data: false
+      - fact: "The confirmation of a method's constraints"
+        to: "bss:subdomain/marketing-methods-training"
+        personal_data: false
       - fact: "The record of the approval"
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.declined.legal-explanation-not-accepted"
       - "bss.declined.legal-explanation-is-not-approval"
@@ -214,6 +222,8 @@ operations:
         - "bss:role/regulatory-advisor"
         - "bss:role/people-practice-trainer"
         - "bss:role/candidate-screener"
+        - "bss:role/marketing-methods-steward"
+        - "bss:role/analytics-methods-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true

@@ -1,0 +1,149 @@
+# Tool design for the capability "Calculated allocation confirmation" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/calculated-allocation-confirmation, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: nothing is issued until a person confirms; the figures are never changed here.
+
+id: "mgmt:tools/operations/calculated-allocation-confirmation"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/calculated-allocation-confirmation"
+contract: "mgmt:catalog/contract/calculated-allocation-confirmation"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: buy
+realization_note: "Not proposed by the Technical Team: this design follows the finance system and team budget application of its neighbours; to be confirmed by Component sourcing."
+
+operations:
+  - id: "mgmt:operation/calculated-allocation-confirmation/check-allocation-against-books"
+    purpose: "Compare a returned calculated allocation with the books and show where they differ, for the person who confirms."
+    kind: query
+    when_to_use: >-
+      Use it after Business Support has returned a calculated allocation and before the person
+      decides to confirm or decline it.
+    when_not_to_use: >-
+      It confirms nothing and changes neither the figures nor the books.
+    inputs:
+      - fact: "The calculated allocation, as returned"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+      - fact: "The books"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Where the figures differ from the books"
+        to: "mgmt:role/financial-controller"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-ready.calculated-allocation-not-returned"
+    permission: "mgmt:permission/calculated-allocation-confirmation/check-allocation-against-books"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "What the comparison tests is open (contract open question 1). Added from open register items mgmt-077 and bss-027."
+
+  - id: "mgmt:operation/calculated-allocation-confirmation/approve-calculated-allocation"
+    purpose: "Confirm a calculated allocation against the books, so that Business Support may issue the figures to the team."
+    kind: command
+    when_to_use: >-
+      Use it when a person in Accounting & financial reporting has read the returned allocation
+      against the books and accepts it.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not calculate, change or issue figures: Business
+      Support issues them after the confirmation.
+    inputs:
+      - fact: "The calculated allocation, as returned"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+      - fact: "The decision to confirm"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The confirmation of the calculated allocation"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "mgmt.not-ready.calculated-allocation-not-returned"
+    permission: "mgmt:permission/calculated-allocation-confirmation/approve-calculated-allocation"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the calculated allocation is confirmed against the books and may be issued."
+    open: true
+    open_note: "Added from open register items mgmt-077 and bss-027. The role that confirms is a candidate (the Financial controller)."
+
+  - id: "mgmt:operation/calculated-allocation-confirmation/decline-calculated-allocation"
+    purpose: "Decline to confirm a calculated allocation, so that nothing is issued and the calculation is made again."
+    kind: command
+    when_to_use: >-
+      Use it when the person finds that the returned allocation does not agree with the books.
+    when_not_to_use: >-
+      Never called by an AI agent. It does not correct the figures and does not handle a team's
+      dispute of an issued figure.
+    inputs:
+      - fact: "The calculated allocation, as returned"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+      - fact: "The decision to decline"
+        from: "mgmt:role/financial-controller"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the calculated allocation is not confirmed"
+        to: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.declined.calculated-allocation-not-confirmed"
+      - "mgmt.not-ready.calculated-allocation-not-returned"
+    permission: "mgmt:permission/calculated-allocation-confirmation/decline-calculated-allocation"
+    callers:
+      roles:
+        - "mgmt:role/financial-controller"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/financial-controller"
+      moment: before_effect
+      what_is_approved: "That the allocation is not confirmed, nothing is issued and the calculation is made again."
+    open: true
+    open_note: "Added from open register items mgmt-077 and bss-027. Whether a reason accompanies a decline is open (contract open question 2)."
+
+events:
+  - id: "mgmt:event/calculated-allocation-confirmation/calculated-allocation-confirmed"
+    direction: emits
+    fact: "That Accounting & financial reporting has confirmed the calculated allocation against the books, or has not confirmed it"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "mgmt:operation/calculated-allocation-confirmation/approve-calculated-allocation"
+
+open_questions:
+  - "The event id is the one Business Support's tool design for profit participation calculation already consumes. It carries both outcomes (confirmed or not confirmed); the event names only the approve operation, and whether the decline operation needs its own event id is left to the steward."
+  - "No operation recalculates a figure or takes a team's dispute of an issued figure: the first is Business Support's and the second goes first to Product economics & profit participation (Financial Advisory 9)."
+  - "The permissions are not yet in permissions.yaml: they are added with scripts/generate_tools.py."

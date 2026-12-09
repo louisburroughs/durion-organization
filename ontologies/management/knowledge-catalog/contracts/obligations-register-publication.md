@@ -16,6 +16,11 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
 ---
 
 # Obligations register publication: capability contract
@@ -26,7 +31,7 @@ Promises every domain that the legal and regulatory obligations binding the corp
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A new or changed law, regulation or binding obligation | That something may bind the corporation, and where it comes from | Compliance (regulators' notices; Regulator relationship management); Regulatory & compliance advisory (Business Support, "Legal obligations", two-way); Privacy & data protection (Business Support, "Privacy obligations", two-way) | no | always |
+| A new or changed law, regulation or binding obligation | That something may bind the corporation, and where it comes from | Compliance (regulators' notices; Regulator relationship management); Regulatory & compliance advisory (Business Support, "Legal obligations"), which watches the law and passes each change to Compliance (steward survey, Business Support, Legal 14). Privacy & data protection reads the register and is not a source of changes in the law (same decision) | no | always |
 | An obligation or control a risk treatment creates | A requirement and the risk it answers | Enterprise risk ("Obligations; control status", both ways) | no | when a risk treatment creates one |
 | Sanctions and export-control obligations | Obligations of the trade-compliance programme | Compliance (Trade compliance officer, contributing role) | no | when the programme has one for the register |
 | Outside counsel's identification | Which obligations bind the corporation (regulatory advice) | External legal counsel (external party; through Compliance's anti-corruption layer) | no | always (graph mode reason, candidate) |
@@ -47,8 +52,11 @@ No fact about a person is an input. Human Resources sends Risk & Compliance aggr
 | Tax rules | The part filings follow | Tax & statutory filings | no |
 | Health and safety obligations | The part Organizational well-being runs day to day | Organizational well-being | no |
 | Obligations | Obligations as they bear on the risk picture | Enterprise risk | no |
-| Legal obligations | The published version, exchanged with Business Support | Regulatory & compliance advisory (Business Support) | no |
-| Privacy obligations | The part that concerns privacy, exchanged with Business Support | Privacy & data protection (Business Support) | no |
+| Legal obligations | The published version, which Regulatory & compliance advisory explains and never keeps a version of | Regulatory & compliance advisory (Business Support) | no |
+| Privacy obligations | The part that concerns privacy, read directly from the register (steward survey, Business Support, Legal 14) | Privacy & data protection (Business Support) | no |
+| Employment obligations | The part that bears on hiring and onboarding materials, read directly from the register; explanation is asked of Regulatory & compliance advisory only when needed (steward survey, Business Support, People Enablement 3) | People-practice training & materials (Business Support; `bss:capability/hiring-and-interviewing-training`, `bss:capability/onboarding-and-feedback-materials`) | no |
+| Declaration of a mandatory change | A change that comes from a legal obligation, declared mandatory with its date | Shared services management (publishes it to the teams, tracks progress, takes requests for a later date; conflict 13) | no |
+| A legally required condition of employment | The register entry of a condition of employment the law requires, which Talent acquisition cites when it publishes the condition (open register, mgmt-089) | Talent acquisition (`mgmt:capability/conditions-of-employment-publication`) | no |
 
 The named parts follow the context-map rows and the graph's `relates_to` edges; they are parts of one version, not separate publications (guarantee 2).
 
@@ -66,6 +74,11 @@ The named parts follow the context-map rows and the graph's `relates_to` edges; 
 4. Nothing is published until the accountable role has approved the version; until then the last published version stands ("Nothing is published without approval"; graph mode, candidate).
 5. The publication never advises a team on how to meet an obligation and never approves or stops a team's work: explanation and help sit in Business Support (entry; policy, point 4; graph edge to Regulatory & compliance advisory, "advice to Product Teams on them").
 6. A published version holds no personal data (Inputs; context map, section 2, "HR sends aggregates only").
+7. Translation of an obligation into working standards starts only after the obligation is published: Standards takes the published version, never a draft ("Translation into standards starts only after publication"; steward survey Risk & Compliance 12). In `mgmt:journey/obligation-adoption`, publication (stage 5) comes before translation (stage 4 today).
+8. The published register is the single source of the obligations that bind the corporation: no Business Support view stands beside it, Regulatory & compliance advisory's obligation tracking only feeds it, and Privacy & data protection and People-practice training & materials read it directly ("The register is the single source and is read directly"; steward survey, Business Support, Legal 14 and People Enablement 3).
+9. Compliance declares a mandatory change that comes from a legal obligation and fixes its date; it does not publish to the teams or track delivery, which Shared services management does, with requests for a later date ("Compliance declares a legal change and Shared services management carries it to the teams"; conflicts outcome, conflict 13).
+
+10. The register is the single source of any condition of employment that the law requires; the legal text is held only in the register entry, and the published condition cites that entry without restating it. A condition Durion sets itself is not in the register ("A condition of employment required by law is held once, in the register"; open register, mgmt-089).
 
 ## Error behaviour
 
@@ -77,9 +90,8 @@ The named parts follow the context-map rows and the graph's `relates_to` edges; 
 | Outside counsel does not deliver its identification, or cannot say whether the obligation binds | `mgmt.provider-unavailable.counsel-identification-not-delivered` | Nothing rests on a missing identification; no version is drafted from it. Open: what domains do meanwhile | Ask counsel again; the handling beyond that is open |
 | A domain asks for the obligations on a subject and place and none is published | `mgmt.not-found.obligation-not-in-register` | Nothing is returned, and the absence is not a statement that no obligation exists | Ask Compliance to have the subject identified |
 | An obligation depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stop and raise the open question (entry, open question 4) |
-| An obligation has changed and no agreed message tells a domain that relies on it (People Enablement in `bss:journey/framework-or-law-change-realignment`) | `mgmt.undecided.obligation-change-notice` | The new version is published; nothing is guaranteed about who has been told beyond the context-map links | Stop and raise the open question (entry, open question 1) |
+| An obligation has changed and no agreed message tells a domain that relies on it, other than the readers named in guarantee 8 | `mgmt.undecided.obligation-change-notice` | The new version is published; nothing is guaranteed about who has been told beyond the context-map links and the direct readers | Stop and raise the open question (entry, open question 1) |
 | The form an obligation is to be published in is needed and not defined | `mgmt.undecided.published-form-of-obligations` | Open | Stop and raise the open question (entry, open question 2) |
-| The register and Business Support's view of the obligations differ | `mgmt.undecided.register-and-advisory-view-differ` | The published version stands until a new one is approved (guarantee 4). Open: which side is the source | Stop and raise the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -92,6 +104,8 @@ Only capabilities of `bss:journey/framework-or-law-change-realignment`, and only
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Obligations register publication | precedes | Legal constraint explanation (`bss:capability/legal-constraint-explanation`) | Stage 1 then stage 2 of the journey: the changed obligation is published before Business Support explains what it means for the materials. Whether the explanation *requires* a published version is for Business Support's contract to say |
+| Obligations register publication | triggers | Hiring and interviewing training (`bss:capability/hiring-and-interviewing-training`) | A published change to an employment obligation starts the revision, read directly from the register; revision does not wait for an explanation (guarantee 8; steward survey, Business Support, People Enablement 3). Proposed; the graph edge is listed in the knock-on notes |
+| Obligations register publication | triggers | Onboarding and feedback materials (`bss:capability/onboarding-and-feedback-materials`) | As above (People Enablement 3). Proposed |
 
 No edge is reported to Hiring procedures or Role and pay frameworks: in this journey the three are alternative triggers of stage 1, not steps in an order. (In `mgmt:journey/hiring-procedure-maintenance` the register comes before the procedures; that is another journey.)
 
@@ -105,9 +119,10 @@ No edge is reported to Hiring procedures or Role and pay frameworks: in this jou
 
 ## Open questions
 
-1. How a changed employment obligation reaches People Enablement: no context-map row carries it (entry, open question 1). For the steward: it decides whether stage 1 of the journey can be met.
+1. *Decided 7 December 2026 (steward survey, Business Support, People Enablement 3):* People-practice training & materials reads the published register directly (guarantee 8). The context-map row for that reading is not yet added. How a changed role and pay framework or hiring procedure reaches People Enablement is not this capability's question.
+7. *Decided 7 December 2026 (steward survey, Business Support, Legal 14):* the register is the single source (guarantee 8); `mgmt.undecided.register-and-advisory-view-differ` is no longer raised here.
 2. Precondition 2 and guarantee 4 (counsel's identification; a role holder's approval) rest on the graph's candidate mode and provider, not on a decision.
 3. What the approval covers (entry, open question 9), and who defines the required controls (entry, open question 7).
 4. Outputs to Organizational well-being and Enterprise risk have a context-map row and no `relates_to` edge from this capability in the graph; the outputs follow the context map.
 5. The existing code `mgmt.not-ready.payroll-rules-not-published-for-work-location` (payroll tax withholding) is the payroll-side view of `mgmt.not-found.obligation-not-in-register`; they are not merged here.
-6. Runs into parked point (Management domain map, open question 8, first item): the register and the published conditions of employment.
+6. *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source of a legally required condition of employment (guarantee 10). Closed.

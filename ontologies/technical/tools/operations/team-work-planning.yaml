@@ -71,8 +71,9 @@ operations:
       Use it when a mandatory change has been declared with a fixed date, and whenever the plan changes,
       to see whether the team's method and tooling work is still planned in time.
     when_not_to_use: >-
-      It changes nothing and reports nothing to the Management Team: tracking the change sits in Shared
-      services management. It does not check any other team's progress on the change.
+      It changes nothing and reports nothing itself: tracking the change sits in Shared services
+      management. When the work cannot be ready in time, Shared services management is told at once and
+      decides what gives way (Team Management 14). It does not check any other team's progress on the change.
     inputs:
       - fact: "That Shared services management has declared a cross-team change mandatory, and the date"
         from: "mgmt:subdomain/shared-services-management"
@@ -89,7 +90,7 @@ operations:
         to: "tech:role/work-coordinator"
         personal_data: false
     preconditions: [2]
-    guarantees: [4]
+    guarantees: [4, 8]
     errors:
       - "tech.not-found.no-work-plan-yet"
       - "tech.not-ready.mandatory-change-not-declared"
@@ -100,8 +101,8 @@ operations:
         - "tech:role/work-coordinator"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 2: what follows when the work cannot be ready in time is not decided."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/team-work-planning/propose-work-plan-draft"
     purpose: "Draft a work plan, or a change to it, from the priorities and from what has changed, for the Work coordinator."
@@ -176,7 +177,27 @@ operations:
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
         required: conditional
-        note: "When a membership change starts the replanning."
+        note: "When a membership change starts the replanning; replanning requires the reallocation (Team Management 6)."
+      - fact: "Priorities the affected members agreed when two domains' work clashed"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When a clash was settled; taken in directly (Team Management 1)."
+      - fact: "Planned work that no member's commitment covers"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: conditional
+        note: "When Commitment matching returns unmatched work (Team Management 5)."
+      - fact: "That the whole team has agreed the cycle's plan"
+        from: "tech:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "For the cycle's plan (Team Management 1). A replanning within the cycle needs only the agreement of the members whose commitments change, and whole-team consensus only for a dispute (open register tech-065)."
+      - fact: "The share of capacity the agreed research agenda reserves for scouted work"
+        from: "tech:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "Kept in the plan for the researcher to use alone; when consensus on a new agenda fails, the previous agenda stands (Experimentation & Innovation 12). Its size is policy content, not recorded."
     outputs:
       - fact: "The team's own work across experiments, methods and tooling, chosen and ordered"
         to: "tech:subdomain/project-management"
@@ -187,14 +208,16 @@ operations:
       - fact: "What the planned work asks of the team"
         to: "tech:role/membership-coordinator"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+      - fact: "Work the plan counts on that cannot be met in time even after replanning"
+        to: "tech:subdomain/project-management"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors:
       - "tech.not-ready.nothing-to-plan-from"
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.not-ready.work-plan-draft-not-taken-up"
-      - "tech.undecided.work-plan-agreement-not-defined"
       - "tech.undecided.fixed-date-cannot-be-met"
     permission: "tech:permission/team-work-planning/record-work-plan"
     callers:
@@ -203,11 +226,11 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: whether a plan or a change to it needs the team's consensus before it stands. No approval block is written until that is decided."
+    open_note: "Contract open questions 5 and 6 (what the plan names, where it is recorded). Contract open question 1 is closed (open register tech-065): the cycle's plan needs whole-team consensus; a replanning within the cycle needs the agreement of the members whose commitments change. The consensus is taken in Consensus decision-making, so no approval block is written here."
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract carries the priorities, the declared mandatory change and its date, or the method and tooling work into Project management (contract open question 4); the hand-offs to Commitment matching and Staffing needs planning stay inside the Team Management domain."
-  - "No operation takes the plan to the team's consensus decision: whether one is needed is open (contract open question 1). The caller gets tech.undecided.work-plan-agreement-not-defined."
-  - "No operation reports to Shared services management that the fixed date cannot be met: what follows is open (contract open question 2), and tracking the change is not the Technical Team's."
-  - "No operation replans mentor capacity: stage 5 of the membership-adjustment journey names it and uses no capability for it (contract open question 3)."
+  - "No operation takes the plan to the team's consensus decision: the cycle's plan needs it (Team Management 1) and it is taken in Consensus decision-making, in the same domain; a replanning within the cycle needs only the agreement of the members whose commitments change (open register tech-065)."
+  - "No operation tells Shared services management at once that the method or tooling for a mandatory change cannot be ready in time (Team Management 14): the context-map row is decided but not yet added and no cross-domain contract or event exists. An operation and an event wait on them."
+  - "No operation replans mentor capacity: stage 5 of the membership-adjustment journey adds Mentor capacity monitoring (Team Management 6), which has its own tool design."
   - "Personal-data flags on the plan, the planned work and the workload view are set to false as a proposal; whether they name members is open (contract open question 5)."

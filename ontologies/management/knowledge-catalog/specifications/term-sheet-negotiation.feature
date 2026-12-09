@@ -6,13 +6,41 @@
 #          ontologies/management/domain-models/context-map.md (Capital planning to New investor relations;
 #          Prospective investors), ontologies/management/domain-models/journey-map.md (Raising capital
 #          from new investors, stages 5 to 7), ontologies/management/knowledge-graph/graph.yaml
-#          (candidate mode and role contributions)
+#          (candidate mode and role contributions),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2,
+#          14, 15)
 # rules: mgmt:catalog/policy/signing-authority-kept-in-governance
 # Not covered, because undecided: who may agree or sign a term sheet when the list names nobody for
-# financing documents; approval of the terms by the board or by consensus; terms that do not fit the
-# capital plan; legal support of the financing documents; a withdrawal. See Open questions in
-# capabilities/term-sheet-negotiation.md.
+# financing documents; terms that do not fit the capital plan; what follows a board refusal; a
+# withdrawal. See Open questions in capabilities/term-sheet-negotiation.md.
 Feature: Term sheet negotiation
+
+  Scenario: The terms of a raise are agreed by the Management Team and approved by the board
+    Given the terms have been negotiated with a prospective investor
+    And the Treasurer's assessment of the terms against the capital plan is to hand
+    When the Management Team has agreed the terms by consensus
+    And the board has approved them through Board reporting
+    Then the term sheet may be agreed for the company
+
+  Scenario: Terms the board has not approved are not agreed
+    Given the terms have been negotiated with a prospective investor
+    When the Management Team has not agreed them by consensus or the board has not approved them
+    Then no term sheet stands as agreed
+
+  Scenario: Outside legal counsel supports the financing documents
+    Given a term sheet and financing documents are being prepared
+    When legal support is needed
+    Then outside legal counsel supports the documents
+
+  Scenario: The term sheet passes the compliance gate before it goes to the investor
+    Given a term sheet is ready to go to a prospective investor
+    When it has not cleared the compliance gate
+    Then it does not leave the company
+
+  Scenario: An investor counts as committed once the financing documents are signed
+    Given a term sheet has been agreed
+    When the financing documents are signed by a signatory on Governance's list
+    Then the investor counts as committed
 
   Scenario: Terms on offer are assessed against the capital plan before they are agreed
     Given a prospective investor has put terms forward
@@ -27,6 +55,7 @@ Feature: Term sheet negotiation
 
   Scenario: A term sheet is agreed for the company by a person who may bind it
     Given the terms have been negotiated with a prospective investor
+    And the Management Team has agreed them by consensus and the board has approved them
     And the signing authority register shows that the person agreeing may bind the company in this matter
     When that person agrees the term sheet
     Then the term sheet stands as agreed with the prospective investor

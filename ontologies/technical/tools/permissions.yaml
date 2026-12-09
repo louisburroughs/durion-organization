@@ -406,6 +406,26 @@ permissions:
   ai_agent: none
   description: Approve built trail tooling as complete so that Product Teams may rely on it; held by a person, never an AI agent.
   described: true
+- id: tech:permission/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring
+  capability: tech:capability/agent-action-trail-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Offer the trail tooling and its reader, once demonstrated in a sandbox and released, to Reliability & observability practices to fit into the monitoring tooling.
+  described: true
+- id: tech:permission/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
+  capability: tech:capability/agent-action-trail-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Withdraw the approval of trail tooling whose later validation or packaging failed, so that it is not available as released.
+  described: true
 - id: tech:permission/agent-action-trail-tooling/decline-agent-action-trail-tooling
   capability: tech:capability/agent-action-trail-tooling
   kind: command
@@ -526,6 +546,16 @@ permissions:
   ai_agent: none
   description: Approve built evaluation tooling so that Product Teams can rely on it; a person only.
   described: true
+- id: tech:permission/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval
+  capability: tech:capability/agent-evaluation-tooling
+  kind: command
+  operations:
+  - tech:operation/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Withdraw the approval of evaluation tooling whose later validation or packaging failed, so that it is not available as released.
+  described: true
 - id: tech:permission/agent-evaluation-tooling/decline-agent-evaluation-tooling
   capability: tech:capability/agent-evaluation-tooling
   kind: command
@@ -565,6 +595,16 @@ permissions:
   approval: false
   ai_agent: none
   description: Record a person's judgement of whether a candidate agent framework or automation tool fits teams, with the reasons; this recommends and buys nothing.
+  described: true
+- id: tech:permission/agent-framework-evaluation/record-framework-recommendation
+  capability: tech:capability/agent-framework-evaluation
+  kind: command
+  operations:
+  - tech:operation/agent-framework-evaluation/record-framework-recommendation
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Record the decision to recommend a candidate agent framework or automation tool, once the stage 2 checks are done, for its register entry and adoption help.
   described: true
 - id: tech:permission/agent-framework-evaluation/read-framework-evaluation
   capability: tech:capability/agent-framework-evaluation
@@ -746,6 +786,16 @@ permissions:
   ai_agent: none
   description: Decline built tooling that departs from its method, so that it does not stand; a person only.
   described: true
+- id: tech:permission/agent-tooling-from-methods/withdraw-method-tooling-approval
+  capability: tech:capability/agent-tooling-from-methods
+  kind: command
+  operations:
+  - tech:operation/agent-tooling-from-methods/withdraw-method-tooling-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Withdraw the approval of method tooling whose validation beyond its origin team or packaging failed, and return it for change.
+  described: true
 - id: tech:permission/agent-tooling-from-methods/read-method-tooling
   capability: tech:capability/agent-tooling-from-methods
   kind: query
@@ -826,6 +876,46 @@ permissions:
   ai_agent: with_person
   description: Read the AI-assisted interview method that has been set, with the safeguards it carries; changes nothing and shows no draft.
   described: true
+- id: tech:permission/ambiguity-criteria-writing/propose-ambiguity-criteria
+  capability: tech:capability/ambiguity-criteria-writing
+  kind: command
+  operations:
+  - tech:operation/ambiguity-criteria-writing/propose-ambiguity-criteria
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/ambiguity-criteria-writing/approve-ambiguity-criteria
+  capability: tech:capability/ambiguity-criteria-writing
+  kind: command
+  operations:
+  - tech:operation/ambiguity-criteria-writing/approve-ambiguity-criteria
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ambiguity-criteria-writing/decline-ambiguity-criteria
+  capability: tech:capability/ambiguity-criteria-writing
+  kind: command
+  operations:
+  - tech:operation/ambiguity-criteria-writing/decline-ambiguity-criteria
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: tech:permission/ambiguity-criteria-writing/read-ambiguity-criteria
+  capability: tech:capability/ambiguity-criteria-writing
+  kind: query
+  operations:
+  - tech:operation/ambiguity-criteria-writing/read-ambiguity-criteria
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/ambiguity-detection/propose-ambiguity-detection-method
   capability: tech:capability/ambiguity-detection
   kind: command
@@ -966,6 +1056,16 @@ permissions:
   ai_agent: with_person
   description: Draft a backup and recovery practice and its tooling for Product Teams, with AI help, for the Reliability practice engineer to accept or decline. Touches no product.
   described: true
+- id: tech:permission/backup-and-recovery-practice/propose-backup-recovery-requirements
+  capability: tech:capability/backup-and-recovery-practice
+  kind: command
+  operations:
+  - tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/backup-and-recovery-practice/record-recovery-demonstration
   capability: tech:capability/backup-and-recovery-practice
   kind: command
@@ -1492,7 +1592,7 @@ permissions:
   operations:
   - tech:operation/component-inventory-tooling/publish-inventory-tooling
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Make a new release of the component inventory tooling available for Product Teams to take into their own pipelines; it runs nothing for a team and holds no product's records.
   described: true
@@ -1612,7 +1712,7 @@ permissions:
   operations:
   - tech:operation/contract-compatibility-checking/publish-compatibility-check
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Make a tested release of the contract compatibility check available for pipeline tooling, saying what it compares and which changes it reports as incompatible.
   described: true
@@ -1766,6 +1866,16 @@ permissions:
   ai_agent: none
   description: Lets a person decline built off-boarding tools so that the build reaches no team; no AI agent may hold it.
   described: true
+- id: tech:permission/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval
+  capability: tech:capability/customer-off-boarding-automation-tooling
+  kind: command
+  operations:
+  - tech:operation/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Withdraw the approval of off-boarding tools whose validation or packaging failed, and return them for change.
+  described: true
 - id: tech:permission/customer-off-boarding-automation-tooling/read-approved-off-boarding-tools
   capability: tech:capability/customer-off-boarding-automation-tooling
   kind: query
@@ -1812,7 +1922,7 @@ permissions:
   operations:
   - tech:operation/dependency-watch-tooling/publish-watch-tooling
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Make a release of the dependency watch tooling available for Product Teams to run in their own pipelines; it runs nothing for a team and requires nothing of one.
   described: true
@@ -1982,7 +2092,7 @@ permissions:
   operations:
   - tech:operation/documentation-and-permissions-checks/publish-checks
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Make a release of the documentation and permissions checks available for Product Teams to take into their own pipelines; it runs nothing for a team and imposes nothing.
   described: true
@@ -2566,6 +2676,26 @@ permissions:
   ai_agent: none
   description: Decline an assembled package, so that it is not released.
   described: true
+- id: tech:permission/innovation-packaging/propose-package-correction
+  capability: tech:capability/innovation-packaging
+  kind: command
+  operations:
+  - tech:operation/innovation-packaging/propose-package-correction
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: tech:permission/innovation-packaging/withdraw-package
+  capability: tech:capability/innovation-packaging
+  kind: command
+  operations:
+  - tech:operation/innovation-packaging/withdraw-package
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/innovation-packaging/read-package
   capability: tech:capability/innovation-packaging
   kind: query
@@ -2666,6 +2796,16 @@ permissions:
   ai_agent: with_person
   description: See a member's progress finding and any approved change to how the member is learning.
   described: true
+- id: tech:permission/learning-effectiveness-review/record-member-feedback
+  capability: tech:capability/learning-effectiveness-review
+  kind: command
+  operations:
+  - tech:operation/learning-effectiveness-review/record-member-feedback
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/licence-clearance-record-keeping/record-licence-clearance
   capability: tech:capability/licence-clearance-record-keeping
   kind: command
@@ -2746,6 +2886,26 @@ permissions:
   ai_agent: with_person
   description: Make approved tooling for a declared mandatory change available to the Product Teams and to Shared services management.
   described: true
+- id: tech:permission/mandatory-change-tooling/issue-late-tooling-notice
+  capability: tech:capability/mandatory-change-tooling
+  kind: command
+  operations:
+  - tech:operation/mandatory-change-tooling/issue-late-tooling-notice
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: tech:permission/mandatory-change-tooling/read-tooling-check-result
+  capability: tech:capability/mandatory-change-tooling
+  kind: query
+  operations:
+  - tech:operation/mandatory-change-tooling/read-tooling-check-result
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: tech:permission/mandatory-change-tooling/read-change-tooling
   capability: tech:capability/mandatory-change-tooling
   kind: query
@@ -2762,7 +2922,7 @@ permissions:
   operations:
   - tech:operation/mcp-catalog-refresh/publish-refresh-step
   personal_data: false
-  approval: false
+  approval: true
   ai_agent: with_person
   description: Offer a catalog refresh step, as made available by MCP tool generation, to the Product Teams as pipeline tooling they may take into their own pipelines.
   described: true
@@ -2855,6 +3015,26 @@ permissions:
   approval: true
   ai_agent: none
   description: Approve the release of a tested MCP generator version to Product Teams; held by a person, never an AI agent.
+  described: true
+- id: tech:permission/mcp-tool-catalog-generation/check-generator-permission-mapping
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: query
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/check-generator-permission-mapping
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: Test a generator version's permission mapping against the permission-mapping rules of the approved standard before release.
+  described: true
+- id: tech:permission/mcp-tool-catalog-generation/withdraw-generator-approval
+  capability: tech:capability/mcp-tool-catalog-generation
+  kind: command
+  operations:
+  - tech:operation/mcp-tool-catalog-generation/withdraw-generator-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Withdraw the approval of a generator version whose later validation or packaging failed, so that it is not offered as released.
   described: true
 - id: tech:permission/mcp-tool-catalog-generation/decline-generator-release
   capability: tech:capability/mcp-tool-catalog-generation
@@ -3116,6 +3296,16 @@ permissions:
   ai_agent: none
   description: Approve a drafted model integration so that it is available for release and registration.
   described: true
+- id: tech:permission/model-integration/withdraw-model-integration-approval
+  capability: tech:capability/model-integration
+  kind: command
+  operations:
+  - tech:operation/model-integration/withdraw-model-integration-approval
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: Withdraw the approval of an integration whose later validation or packaging failed, so that it is not available as released.
+  described: true
 - id: tech:permission/model-integration/decline-model-integration
   capability: tech:capability/model-integration
   kind: command
@@ -3246,6 +3436,16 @@ permissions:
   ai_agent: none
   description: Decline a built version of the monitoring tooling so that no team is offered it; held only by a person, never an AI agent.
   described: true
+- id: tech:permission/monitoring-tooling-provision/issue-fault-warning
+  capability: tech:capability/monitoring-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/monitoring-tooling-provision/issue-fault-warning
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/monitoring-tooling-provision/list-monitoring-tooling
   capability: tech:capability/monitoring-tooling-provision
   kind: query
@@ -3926,6 +4126,16 @@ permissions:
   ai_agent: with_person
   description: Make an approved release of pipeline tooling available for Product Teams to take into their own pipelines; it binds no team.
   described: true
+- id: tech:permission/pipeline-tooling-provision/issue-fault-warning
+  capability: tech:capability/pipeline-tooling-provision
+  kind: command
+  operations:
+  - tech:operation/pipeline-tooling-provision/issue-fault-warning
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/pipeline-tooling-provision/read-release
   capability: tech:capability/pipeline-tooling-provision
   kind: query
@@ -3935,6 +4145,36 @@ permissions:
   approval: false
   ai_agent: with_person
   description: See the available releases of pipeline tooling and the practice each carries out; drafts are not shown.
+  described: true
+- id: tech:permission/placed-person-admission/record-admission
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/record-admission
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that the team has decided by consensus to admit a placed person, and hand the person on to onboarding and first TMLU agreement. Never with no person present.
+  described: true
+- id: tech:permission/placed-person-admission/record-decline
+  capability: tech:capability/placed-person-admission
+  kind: command
+  operations:
+  - tech:operation/placed-person-admission/record-decline
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: Record that the team has decided by consensus to decline a placed person, with a team-level reason that compares no people, and give the decline to Talent acquisition as an uncompleted placement.
+  described: true
+- id: tech:permission/placed-person-admission/read-admission-status
+  capability: tech:capability/placed-person-admission
+  kind: query
+  operations:
+  - tech:operation/placed-person-admission/read-admission-status
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: See whether a placed person's admission is awaiting the team's decision, admitted or declined. No count of declines and no profile of the person.
   described: true
 - id: tech:permission/portability-pattern-capture/propose-portability-pattern
   capability: tech:capability/portability-pattern-capture
@@ -4166,6 +4406,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record a first judgement of how far a received innovation could be made general; it generalizes nothing and offers nothing to other teams.
   described: true
+- id: tech:permission/product-team-innovation-intake/hand-over-outcome-and-credit
+  capability: tech:capability/product-team-innovation-intake
+  kind: command
+  operations:
+  - tech:operation/product-team-innovation-intake/hand-over-outcome-and-credit
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/product-team-innovation-intake/read-received-innovation
   capability: tech:capability/product-team-innovation-intake
   kind: query
@@ -4626,6 +4876,16 @@ permissions:
   ai_agent: with_person
   description: See whether a designed interview or observation method exists and its safeguards are set, so that a pilot with practitioners may be planned.
   described: true
+- id: tech:permission/research-method-piloting/request-pilot-host
+  capability: tech:capability/research-method-piloting
+  kind: command
+  operations:
+  - tech:operation/research-method-piloting/request-pilot-host
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/research-method-piloting/record-pilot-observations
   capability: tech:capability/research-method-piloting
   kind: command
@@ -5225,16 +5485,6 @@ permissions:
   approval: true
   ai_agent: unattended
   description: Draft a change to the standard billing integration, for the Component maintainer to approve.
-  described: true
-- id: tech:permission/standard-billing-integration/approve-integration-change
-  capability: tech:capability/standard-billing-integration
-  kind: command
-  operations:
-  - tech:operation/standard-billing-integration/approve-integration-change
-  personal_data: false
-  approval: true
-  ai_agent: none
-  description: Approve a drafted change so that it may be in a release every product can embed; held by a person, never an AI agent.
   described: true
 - id: tech:permission/standard-billing-integration/decline-integration-change
   capability: tech:capability/standard-billing-integration

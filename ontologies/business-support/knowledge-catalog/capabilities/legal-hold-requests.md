@@ -13,6 +13,8 @@ sources:
   - bss:catalog/policy/legal-advice-from-third-party-expert-service
   - bss:catalog/capability/legal-hold-handling
   - bss:catalog/contract/legal-hold-handling
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-048)
 ---
 
 # Legal hold requests
@@ -66,13 +68,13 @@ Settled by a recorded source:
 - **The judgement is the outside service's.** What a hold must cover is said by the third-party expert service; a Business Support role approves (graph mode reason; [policy](../policies/legal-advice-from-third-party-expert-service.md)).
 - **A request preserves nothing.** The hold is placed in Records management & retention and carried out by whoever holds the records ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **A request reaches anything Durion holds**: company records, customer data inside a product, workplace mail and chat, AI agent logs and the records each team keeps itself (same policy).
+- **Lifting only its own holds.** Only the requester that placed a hold may ask for it to be lifted; the Legal domain asks only for the lifting of its own holds (Data Management & Security 13).
 
 Not settled; each is an open question below:
 
 - What a request must contain; whether a request may name people.
-- Whether the Legal domain may ask to lift a hold that Disputes & claims or Compliance requested.
 - How the requester learns which holders exist for a kind of record.
-- What happens when the outside service cannot deliver.
+- What counts as urgent, where a hold may go before the outside service's view (Data Management & Security 13), and what follows when the service cannot deliver for a hold that is not urgent.
 - What the law requires to be preserved, and from when.
 
 ## Rules it depends on
@@ -103,10 +105,10 @@ The RAG holds no source on when a duty to preserve records arises, what it cover
 ## Open questions
 
 1. **What a request must contain** (the matter, the kinds of record, the systems, the people concerned) is not recorded ([policy](../policies/who-may-request-a-legal-hold.md), open question 3). A request that names people carries personal data; what may be recorded, who may read it, and whether the person is told need a requirement from Privacy & data protection.
-2. **Lifting a hold another requester placed.** Whether the Legal domain may ask to lift a hold Disputes & claims or Compliance requested, and whether only a hold's requester may ask for its lifting, is not recorded (policy, open question 1).
+2. *Closed by Data Management & Security 13 (7 December 2026):* only the requester that placed a hold may ask to lift it; the Legal domain asks, through this capability, only for the lifting of its own holds. Needs agreement from `bss-legal` (given here) and `mgmt-risk-compliance`. *Decided 9 December 2026 (open register bss-048):* the one existing edge `bss:capability/legal-hold-requests` `triggers` `bss:capability/legal-hold-handling` covers placing and lifting a hold, and no second edge is drawn; a lift asked by Disputes & claims or Compliance goes from their own Management capabilities to `legal-hold-handling`, with no Business Support edge.
 3. **How the requester knows where records are held.** The capability works out "which records, systems and people a hold must cover across everything Durion holds". The data inventory and data catalog sit in Data governance & stewardship and Privacy & data protection (journey stage 2), and no context-map row carries them to Regulatory & compliance advisory.
 4. **What may go to the outside service** when a matter identifies a person, and whether what passes is protected from disclosure: not recorded, and no source in the RAG (US federal and the states involved, then Canada).
-5. **When the outside service cannot deliver**, whether a request may be made without its view, and on whose judgement (policy, open question 3).
+5. *Partly closed by Data Management & Security 13:* an urgent hold may be requested without the outside legal service's view and confirmed after. What counts as urgent, and who in the Legal domain judges it, stay open (policy, open question 3).
 6. **Whether Contract support or Intellectual property support may also request directly.** The decision names the Legal domain; the context-map row names Regulatory & compliance advisory; the graph has the Contract counsel contributing (policy, open question 2).
 7. **Whether the Legal domain learns that a hold was placed, changed or lifted.** Nothing comes back on the context-map row.
 8. **Upkeep while a matter runs.** Whether the Legal domain asks for a hold to be widened when new records or holders appear is not described (`bss:journey/legal-hold`, stage 5 gap).

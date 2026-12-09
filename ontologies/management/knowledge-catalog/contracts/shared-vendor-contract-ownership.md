@@ -16,6 +16,20 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -29,7 +43,8 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | The selection of the vendor | Which vendor every product is to depend on | Component sourcing (build or buy), Technical Team (context map, "Selection of vendors every product depends on") | no | always |
 | The signed contract | The contract with the vendor, signed by whoever holds the authority to sign it | Open: signature sits in Business Support's Contract support within the delegated limits and in Governance above them (*Contract from request to signature*, stage 7); no context-map row carries the signed copy to Procurement (open question 1) | Open: yes where a named signatory is a person (entry, open question 9) | always |
 | The technical judgement on the vendor's fit | A judgement on the vendor's fit for every product | Chief technology officer (graph, contributing role) | no | Open: when it is asked for is not recorded |
-| Experience of the vendor's service | How the vendor's service runs day to day | For the billing provider, Revenue collection & billing operations; inside a product, the Product Team's DevOps (graph edges) | no | Open: no context-map row carries it |
+| Experience of the vendor's service | How the vendor's service runs day to day | For the billing provider, Revenue collection & billing operations, whose performance matters pass to Procurement (Shared Operations 8); inside a product, the Product Team's DevOps (graph edges) | no | for the billing provider, when a performance matter arises. Open: no context-map row carries it yet |
+| The vendor checks | That the security, privacy, supplier-risk and sanctions checks were made while vendors were assessed, and passed; the result only, not the underlying personal data | Supplier risk and exit planning (same subdomain); Business Support's vendor security and Compliance's sanctions screening | no | always, before signature (Shared Operations 6) |
 
 ## Outputs
 
@@ -39,20 +54,31 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | The contract with a vendor every product depends on | Context-map wording. Open: what of the contract the teams receive (entry, open question 5) | Product Teams, Purchasing & outside services (context map, "Contracts with vendors every product depends on", out to the team) | no |
 | The contract facts for a claim | The facts of the contract a claim against the vendor rests on | Disputes & claims (graph edge). Open: no context-map row carries it | Open, as for the signed contract |
 | That the contract is not held here | That the contract put to Procurement is a team's own, or is not signed | Whoever put it to Procurement | no |
+| The list of shared vendors | Which vendors are shared, for teams to consider first; not binding on them (Finance 13) | Product Teams (published). Open: where it is published and by which row | no |
+| An account under a shared AI model provider contract | That a team has its own account under the shared contract (AI & Agent Engineering 7) | The team that uses the provider, the Technical Team included for its sandboxes. Open: no context-map row carries it | no |
 
 ## Preconditions
 
-1. The vendor is one every product depends on and was selected in the Technical Team's Component sourcing (Management domain map, Decisions from review; "A signed contract with a vendor every product depends on is held in Procurement"). Open: what makes a vendor one every product depends on (entry, open question 2).
+1. The vendor is one every product depends on, was recommended by the Technical Team's Component sourcing, whose choice binds on technical fit; Procurement confirms that the vendor checks are met, holds the contract and signs, and Legal drafts (conflict 22; open point 4; the supplier risk assessment and exit plan stay conditions of signing; "A signed contract with a vendor every product depends on is held in Procurement"). Open: what makes a vendor one every product depends on (entry, open question 2).
 2. The contract has been signed by whoever holds the authority to sign it ("A signed contract with a vendor every product depends on is held in Procurement"; "A contract that is not signed is not held as a signed contract"; outcome of *Contract from request to signature*).
+3. The vendor's security, privacy, supplier-risk and sanctions checks passed before signature (Shared Operations 6; "A vendor whose checks failed is not contracted").
 
 ## Guarantees
 
 1. A signed contract with a vendor every product depends on is held in Procurement, and the relationship with the vendor is owned there ("A signed contract with a vendor every product depends on is held in Procurement").
 2. A contract that is not signed by whoever holds the authority is never held as a signed contract ("A contract that is not signed is not held as a signed contract").
-3. Holding the contract selects no vendor, drafts no contract and signs nothing: selection stays in the Technical Team's Component sourcing and drafting in Business Support's Contract support ("Holding the contract selects no vendor and drafts no contract").
+3. Holding the contract selects no vendor, drafts no contract and signs nothing: the recommendation and technical evaluation stay in the Technical Team's Component sourcing, Procurement's confirmation of the vendor checks, which is not a confirmation of the Technical Team's choice, is made in vendor sourcing and selection (conflict 22; open point 4), and drafting is in Business Support's Contract support ("Holding the contract selects no vendor and drafts no contract").
 4. For the billing provider, the configuration and data of the standard billing service stay in Revenue collection & billing operations and staff accounts and access to the provider's console stay in Workplace technology & support; only the vendor relationship and the contract are here ("The billing provider's contract is held apart from the running of the billing service").
 5. A Product Team's own vendor contract is never held here ("A Product Team's own vendor contract is not held in Procurement").
 6. The contract is made known to the Product Teams on the row "Contracts with vendors every product depends on" (context map; no scenario, because what they receive is open).
+7. A vendor whose checks failed, or whose contract is unsigned, is not held as contracted; the matter returns to the Technical Team, with the failed check and why, nothing being contracted meanwhile (leftover L4; "A vendor whose checks failed is not contracted"; Shared Operations 6).
+8. The contract stays held until the Management Team has decided an exit by consensus, after Enterprise risk has checked the continuity plan ("The contract stays held until an exit is decided"; Shared Operations 5).
+9. The contract for anything used across teams is bought and held in Procurement; a provider account or vendor one Product Team uses alone stays that team's own (Procurement Advisory 4; Shared Operations 7).
+10. For an AI model provider used across teams, one shared contract is held here and each team has its own account under it; the Technical Team selects the provider, and which products depend on which model is recorded in the Technical Team's recommendation and adoption register, not here (AI & Agent Engineering 7; Coaching & Advice 19; "An AI model provider is held under one shared contract with an account per team").
+11. Procurement publishes which vendors are shared; a team considers them first but is not bound to them; a product's end leaves a shared vendor's contract untouched (Finance 13; "A product's end leaves a shared vendor's contract untouched").
+12. When a shared vendor is replaced, the new contract is signed before any switch-over, and the old contract ends only when every product has switched or has an agreed fallback (Architecture & Standards 15; "The old contract ends only when every product has switched").
+13. A vendor that passes the checks but will not sign on acceptable terms is not a failed check: Procurement records "returned: terms not agreed", nothing is contracted meanwhile, the return goes to the Technical Team on the same existing row as a failed check, and the recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it (mgmt-055; "A vendor that will not sign on acceptable terms is returned to the Technical Team").
+14. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement; a team's purchase from another vendor, or of what the shared contract does not cover, stays its own within its limits; ordering under the shared contract adds no approval gate on the team's purchase; a team's own purchase of a recommended component is recorded as an adoption in the Technical Team's register (pt-085; "A team orders under the shared contract").
 
 ## Error behaviour
 
@@ -68,7 +94,9 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 | It is needed who signs a contract Procurement holds, or whether the delegated limits apply | `mgmt.undecided.purchase-contract-and-signature` | Open | Stops and raises the open question |
 | It is needed what of the contract the Product Teams receive | `mgmt.undecided.shared-vendor-contract-content-for-teams` | Open | Stops and raises the open question (entry, open question 5) |
 | The vendor fails to perform, or a matter may have become a claim, and no rule says when it is handed to Disputes & claims or how | `mgmt.undecided.vendor-issue-to-claim-handover` | Open | Stops and raises the open question (gap, *Resolving a vendor performance issue*, stage 4) |
-| The vendor is to be exited and it is needed who decides, or how Durion's data comes back | `mgmt.undecided.shared-vendor-exit-decision` | The contract stays held until a decision is recorded | Stops and raises the open question (gap, *Exiting or replacing a critical vendor*, stage 4) |
+| The vendor is to be exited and the Management Team has not decided the exit | `mgmt.not-ready.vendor-exit-not-decided` | The contract stays held (guarantee 8) | Takes the exit to the Management Team's consensus, after Enterprise risk checks the continuity plan |
+| The vendor is to be exited and it is needed how Durion's data comes back | `mgmt.undecided.vendor-exit-data-return` (existing) | The contract stays held | Stops and raises the open question |
+| A contract is to be held for a vendor whose checks failed or were not made | `mgmt.not-ready.vendor-checks-not-passed` | Nothing is held as contracted (guarantee 7) | Returns the vendor to the Technical Team, naming the failed check and why |
 
 ## Rules enforced
 
@@ -103,4 +131,5 @@ Both edges start at the other capability; they are reported in this run's notes 
 3. Guarantee 6 says only that the contract is made known: what the Product Teams receive is open, and so is whether the receiving subdomain is Purchasing & outside services (Product Team context map) or DevOps (graph edge).
 4. Which register holds the signed copy, and how this capability relates to Corporate records keeping in the same stage (entry, open question 3).
 5. How the work on one shared vendor is divided between this capability, corporate vendor management and supplier risk and exit planning (entry, open question 8).
-6. The contract covers the filing and the standing ownership only. Escalation with the vendor and contract termination, which two Management journeys place here, have no rule to write from.
+6. The contract covers the filing and the standing ownership only. Escalation with the vendor has no rule to write from. For termination, only the order on a replacement is decided (guarantee 12); no error code yet names an old contract ended while a product has neither switched nor an agreed fallback.
+7. Where the list of shared vendors is published, and which context-map rows carry it and the per-team AI model provider accounts (guarantees 10 and 11), are not recorded.

@@ -5,7 +5,10 @@
 #
 # The mode is AI-assisted: a person leads the relationship with practitioners;
 # AI helps run, transcribe and analyse sessions. No command is unattended.
-# Nothing here obtains or records consent, which is not defined.
+# Decided 7 December 2026 (steward survey, Product Ontology 4 to 6): consent is
+# recorded in Research privacy safeguards before the method choice; recruitment
+# sits here; a person is always present in an AI-run session; only piloted
+# method versions are used.
 
 id: "pt:tools/operations/practitioner-interviews-and-observation"
 status: draft
@@ -58,7 +61,43 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Consent, recruitment and the jurisdictions in scope are open (contract open questions 1 to 3)."
+    open_note: "Where consent is recorded and where recruitment sits are decided (Product Ontology 5). Still open: the form of consent, the rules for an incentive and the jurisdictions in scope (contract open questions 1 to 3)."
+
+  - id: "pt:operation/practitioner-interviews-and-observation/record-practitioner-recruitment"
+    purpose: "Record that a practitioner has been recruited for a round of research, and any incentive offered."
+    kind: command
+    when_to_use: >-
+      Use it when the Practitioner researcher has recruited a practitioner, after the safeguards are recorded
+      (recruitment and any incentive sit here, Product Ontology 5).
+    when_not_to_use: >-
+      It records no accounts and no consent (consent is recorded in Research privacy safeguards). No rule for an
+      incentive is set here: that is policy content (open register pt-103).
+    inputs:
+      - fact: "The practitioner recruited"
+        from: "external party: domain practitioners"
+        personal_data: true
+        required: always
+      - fact: "The safeguards applied to the research"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The research records"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [6]
+    errors:
+      - "pt.not-ready.research-safeguards-not-applied"
+      - "pt.undecided.practitioner-recruitment"
+    permission: "pt:permission/practitioner-interviews-and-observation/record-practitioner-recruitment"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Added 9 December 2026 (open register pt-102). Open: any rule for incentives (pt-103, policy content) and the personal-data flag review."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-session"
     purpose: "Record what was said and observed in an interview or observation session, as a research record held in Knowledge acquisition & practitioner research."
@@ -66,30 +105,30 @@ operations:
     when_to_use: >-
       Use it after a session the Practitioner researcher led, with AI help to transcribe it.
     when_not_to_use: >-
-      Never by an AI agent alone, and never before the safeguards are recorded or while how consent is
-      recorded is undefined. The record stays in this subdomain and is not evidence until findings are drawn.
+      Never by an AI agent alone or for a session held with no person from the team present, and never
+      before the safeguards and the practitioner's consent are recorded. The record stays in this subdomain
+      and is not evidence until findings are drawn.
     inputs:
       - fact: "The practitioners' accounts and observed work"
         from: "external party: domain practitioners"
         personal_data: true
         required: always
-      - fact: "The practitioner's consent"
-        from: "open"
+      - fact: "The practitioner's consent record"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
-        required: open
-        note: "How consent is obtained and recorded is not defined (contract open question 1)."
+        required: always
+        note: "Recorded in Research privacy safeguards (Product Ontology 5); the form in which consent is obtained is open (contract open question 1)."
     outputs:
       - fact: "The research records"
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [4, 5]
+    preconditions: [1, 2, 3, 4]
+    guarantees: [4, 5, 8, 9]
     errors:
       - "pt.not-ready.practitioner-research-question-not-framed"
       - "pt.not-ready.research-safeguards-not-applied"
       - "pt.undecided.practitioner-consent-recording"
       - "pt.undecided.practitioner-participation-shortfall-or-withdrawal"
-      - "pt.undecided.technical-research-safeguards-binding"
     permission: "pt:permission/practitioner-interviews-and-observation/record-session"
     callers:
       roles:
@@ -97,7 +136,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Consent and what follows a withdrawal are open (contract open questions 1 and 4)."
+    open_note: "Where consent is recorded, a person present and piloted versions are decided (Product Ontology 5 and 6). Still open: the form of consent and what follows a withdrawal (contract open questions 1 and 4). The error codes for a missing consent record (`pt.not-ready.practitioner-consent-not-recorded`), a session with no person present (`pt.not-permitted.ai-session-without-person`) and an unpiloted version (`pt.not-ready.research-method-version-not-piloted`) are defined in errors.md."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-findings"
     purpose: "Record the findings drawn from research records (goal, value, decisions, inputs, outcomes, exceptions, constraints, and differences between what is said and done), with provenance and no practitioner's personal details."
@@ -127,7 +166,7 @@ operations:
         to: "pt:role/domain-modeler"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6]
     errors:
       - "pt.not-found.research-records-not-found"
       - "pt.not-permitted.research-finding-is-not-a-rule"
@@ -138,8 +177,8 @@ operations:
         - "pt:role/practitioner-researcher"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What attributed evidence names is open (contract open question 5)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 4): findings are attributed to a pseudonymous research record."
 
   - id: "pt:operation/practitioner-interviews-and-observation/list-findings"
     purpose: "List the findings of a round of practitioner research, with their provenance and whether their interpretations have been validated."
@@ -175,5 +214,5 @@ operations:
 
 open_questions:
   - "No event: findings pass to Catalog stewardship & change control inside the Product Ontology domain, and the Technical Team's method rows have no cross-domain contract."
-  - "No operation recruits practitioners or obtains consent: neither is defined (contract open questions 1 and 2)."
+  - "No operation recruits practitioners yet, though recruitment now sits here (Product Ontology 5); consent is recorded in Research privacy safeguards, whose form is not defined (contract open questions 1 and 2)."
   - "The personal-data flags on research records and practitioners' accounts have not been reviewed by Data Management & Security."

@@ -4,7 +4,8 @@
 # capability: pt:capability/new-account-handover
 # sources: ontologies/product-team/domain-models/context-map.md (section 1: "new accounts"),
 #          ontologies/product-team/domain-models/journey-map.md (Winning a customer, stages 6 to 8),
-#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason)
+#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
 # rules: pt:catalog/policy/team-keeps-its-customer-contract-register
 # Not covered, because undecided: what makes a customer won and starts the handover; a handover to
 # Customer onboarding & education; a self-service customer; a handover found wrong on review.
@@ -28,3 +29,10 @@ Feature: New account handover
     When the Customer success partner reviews the handover
     Then the review comes after the handover
     And the handover did not wait for it
+
+  Scenario: A failed activation does not stop the handover
+    Given a customer has been won and its signed contract is confirmed in the register
+    And its subscription is taken and not active because activation failed
+    When the new account is handed over
+    Then the customer is handed over as won
+    And Customer success & accounts knows the subscription is not active

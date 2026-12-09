@@ -1,0 +1,175 @@
+# Tool design for the capability "Ambiguity criteria writing". Draft. Proposal of 9 December 2026 (FINAL-SET.md tech-040).
+# Specification-first: nothing here is implemented or deployed.
+# Written from tech:catalog/contract/ambiguity-criteria-writing, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Scope: tech:journey/domain-agent-method-release, stage 2 (graph change of 9 December 2026), and the capability contract only.
+# Kept visible: an AI agent drafts; the criteria stand only once the Ontology methodologist approves them.
+# No operation resolves an ambiguity, changes a team's ontology or tests a method. No personal data.
+
+id: "tech:tools/operations/ambiguity-criteria-writing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "tech:capability/ambiguity-criteria-writing"
+contract: "tech:catalog/contract/ambiguity-criteria-writing"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: build
+realization_note: "Proposed by the Technical Team, not decided and not reviewed by Component sourcing: kept with the methods the Technical Team publishes."
+
+operations:
+  - id: "tech:operation/ambiguity-criteria-writing/propose-ambiguity-criteria"
+    purpose: "Draft criteria for ambiguous or conflicting terms and rules from the ontology engineering methods, and put them to the Ontology methodologist."
+    kind: command
+    when_to_use: >-
+      Use it when a new or revised domain agent method needs ambiguity criteria. An AI agent may draft;
+      the draft stands only once the Ontology methodologist has approved it.
+    when_not_to_use: >-
+      Never to resolve an ambiguity, pick a meaning or change a team's ontology, and never to make a test
+      for a method other than ambiguity detection.
+    inputs:
+      - fact: "The ontology engineering methods"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A drafted version of the criteria"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1, 2, 4, 6]
+    errors:
+      - "tech.declined.outside-ambiguity-criteria-writing"
+    permission: "tech:permission/ambiguity-criteria-writing/propose-ambiguity-criteria"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted criteria go forward to be approved as the criteria."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/ambiguity-criteria-writing/approve-ambiguity-criteria"
+    purpose: "Approve a drafted version of the criteria so that the ambiguity-detection method can be tested against it."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role has checked the criteria against the
+      ontology engineering methods.
+    when_not_to_use: >-
+      Never called by an AI agent. Approving binds no team and decides no meaning.
+    inputs:
+      - fact: "A drafted version of the criteria"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved ambiguity criteria"
+        to: "tech:subdomain/domain-agent-methods"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 3]
+    errors:
+      - "tech.not-found.ambiguity-criteria-not-found"
+      - "tech.not-ready.ambiguity-criteria-not-approved"
+    permission: "tech:permission/ambiguity-criteria-writing/approve-ambiguity-criteria"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That this version of the criteria is available to Domain agent methods."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/ambiguity-criteria-writing/decline-ambiguity-criteria"
+    purpose: "Decline a drafted version of the criteria, so that it goes nowhere."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the Ontology methodologist role finds the drafted criteria unsound or incomplete.
+    when_not_to_use: >-
+      Never called by an AI agent. It withdraws no earlier approved criteria.
+    inputs:
+      - fact: "A drafted version of the criteria"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+      - fact: "The Ontology methodologist's approval or decline"
+        from: "tech:role/ontology-methodologist"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That the drafted criteria do not stand"
+        to: "tech:role/ontology-methodologist"
+        personal_data: false
+    preconditions: [2]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.ambiguity-criteria-not-found"
+      - "tech.declined.ambiguity-criteria-draft-not-accepted"
+    permission: "tech:permission/ambiguity-criteria-writing/decline-ambiguity-criteria"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/ontology-methodologist"
+      moment: before_effect
+      what_is_approved: "That the drafted criteria do not stand."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/ambiguity-criteria-writing/read-ambiguity-criteria"
+    purpose: "Read the approved version of the ambiguity criteria."
+    kind: query
+    when_to_use: >-
+      Use it when the ambiguity-detection method is designed or tested.
+    when_not_to_use: >-
+      It never returns a drafted version as the criteria.
+    inputs:
+      - fact: "The approved ambiguity criteria"
+        from: "tech:subdomain/ontology-engineering-methods"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The approved ambiguity criteria"
+        to: "open"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [1]
+    errors:
+      - "tech.not-found.ambiguity-criteria-not-found"
+      - "tech.not-ready.ambiguity-criteria-not-approved"
+    permission: "tech:permission/ambiguity-criteria-writing/read-ambiguity-criteria"
+    callers:
+      roles:
+        - "tech:role/ontology-methodologist"
+        - "tech:role/agent-methods-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "Kinds of ambiguity beyond the three named are not recorded (contract open question 1)."
+  - "Whether a revision re-checks questions raised under an earlier version is not recorded (contract open question 2)."
+  - "The permissions and error codes are new: the steward adds them with generate_tools.py and errors.md (notes of 9 December 2026)."

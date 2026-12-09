@@ -14,6 +14,9 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/roadmap-prioritization
   - pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Scope change initiation
@@ -54,6 +57,7 @@ Candidate, from the graph:
 
 - A roadmap item or customer need is found to change what the product covers (trigger of `pt:journey/product-scope-change`).
 - In particular: an improvement known to go beyond the product's existing scope is put forward for the roadmap's order and is declined there (`pt:catalog/contract/roadmap-prioritization`, error `pt.declined.improvement-outside-existing-scope`, "Take it up as a scope change"); or a stated need reaches the roadmap over the row "feedback & needs" (`pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs`).
+- Catalog stewardship & change control finds, in a catalog correction or a rule correctness review, that a business rule needs remodeling: the rule goes in here as a scope change (decisions from the steward survey, Product Ontology 13).
 
 ## Ends when
 
@@ -97,7 +101,7 @@ This draft was written for the first row; the second was read for its trigger an
 ## Open questions
 
 1. **Where the existing product scope ends, and how it is stated.** Not recorded (glossary, "Existing product scope" and "Improvement"). Without it, a flag cannot be checked. Parked in the Product Team domain map.
-2. **Whether the Roadmap steward's confirmation is enough to start a scope change, or the team's consensus is needed first.** The mode reason names "a role holder"; the context map says "The roadmap and proposals are collective decisions"; the journey takes the team's decision only at stage 5, after modelling. For the steward: the answer changes the specification's outcome and possibly the journey's stages.
+2. *Settled (decisions from the steward survey, Product Evolution 1):* the Roadmap steward's confirmation is enough to start a scope change; the team's consensus is needed to agree it, at stage 5 of the journey. A confirmed scope change may be traced for its impact to inform that decision; its version of meaning is recorded at approval and is in force from release (Product Evolution 16).
 3. **No context-map row carries the domain model, or the Domain modeler's input, from Domain modeling & context mapping to Product roadmap & improvement**, though the comparison needs it. Needs agreement from `pt-product-ontology`.
 4. **What becomes of a candidate improvement whose flag is declined**: whether it returns to Roadmap prioritization as an improvement. Not recorded.
 5. **Whether a scope change can be withdrawn once handed to modelling**, and by whom. Not recorded.

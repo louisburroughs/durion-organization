@@ -9,7 +9,10 @@
 #          notification triggers; incident handling with Product Teams; emergency referrals),
 #          ontologies/business-support/domain-models/journey-map.md (Advising a team when a vendor fails
 #          to deliver, stage 2), graph node bss:capability/security-incident-response (description, mode
-#          reason, relates_to edges and contributing roles, candidate)
+#          reason, relates_to edges and contributing roles, candidate);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
+#          Security 3, 5; Procurement Advisory 10);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency,
 #        bss:catalog/policy/access-follows-access-policy,
 #        bss:catalog/policy/procurement-advice-is-advisory
@@ -49,3 +52,41 @@ Feature: Security incident response
     When the team considers remedy, claim, replacement or exit
     Then the course is the team's to choose, with advice from other Business Support domains
     And Security incident response has chosen no course with the vendor
+
+  Scenario: An alert, a customer report or an exploited vulnerability starts triage, not incident response
+    Given a security alert has been raised, a customer has reported a suspected incident, or a vulnerability has been found exploited
+    When it reaches Security operations & incident response
+    Then triage starts
+    And incident response starts only once triage confirms a security incident
+
+  Scenario: A customer report in working hours comes through the team's SRE
+    Given a customer reports a suspected security incident in a product during working hours
+    When the report is passed on
+    Then it reaches triage through the Product Team's SRE
+
+  Scenario: A customer report out of working hours goes straight to out-of-hours response
+    Given a customer reports a suspected security incident outside working hours
+    When the report is passed on
+    Then it goes straight to Out-of-hours security response for triage
+
+  Scenario: An AI agent involved in a confirmed incident is suspended after its team has halted it
+    Given the owning team's halt control has stopped an AI agent
+    When triage confirms a security incident involving the agent
+    Then Identity & access management is asked to suspend the agent's identity
+    And the owning team restores the agent only once the Security incident responder agrees
+    And a corporate agent is handled the same way as a Product Team agent
+
+  # Product Team steward survey, Product Development 2.
+  Scenario: A hardening is confirmed to close the cause before release
+    Given SRE's Incident response has carried a confirmed report into triage and triggered incident response
+    And the incident is still open
+    When Product engineering has built a hardening for the cause
+    Then Security operations confirms to Product engineering whether the hardening closes the cause
+    And the hardening is released only once that is confirmed
+
+  # Business Support steward survey, Procurement Advisory 10.
+  Scenario: Vendor failure advice receives a summary, not the incident record
+    Given a security incident at a team's vendor has been handled
+    When vendor failure advice reaches its stages 3 to 6
+    Then Vendor management advice receives a summary of the incident's outcome
+    And the incident record itself is not passed on

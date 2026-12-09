@@ -15,6 +15,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
 ---
 
 # Customer analysis: capability contract
@@ -27,7 +29,8 @@ Promises the roles that use them that findings on the customer base are produced
 | --- | --- | --- | --- | --- |
 | Prepared data about the customer base | Data made ready for analysis | Business analytics (Analytics data preparation) | Open: yes where a customer is a person; what may be used is open (entry, open question 2) | always |
 | What is to be analysed | The question, or the recurring analysis | Business analyst; Pricing steward, Product marketer or another using role | no | always |
-| The analytics method | How the analysis is done | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
+| The analytics method | How the analysis is done, with the method's version | Business analytics methods & training (Business Support Team), as adopted by the team | no | when the team has adopted one |
+| A notice that a method is retired | Which method and version is retired | Business analytics methods & training (Business Support Team) | no | when one is sent |
 
 ## Outputs
 
@@ -46,10 +49,12 @@ Promises the roles that use them that findings on the customer base are produced
 2. No findings are produced from data that has not been prepared ("No findings are produced from data that has not been prepared").
 3. The Business analyst reviews the findings after they are recorded; the findings do not wait for the review ("The Business analyst reviews the findings afterwards"; rests on the candidate mode).
 4. Findings are evidence: they set no price, plan, target or roadmap, and the decision stays with the role or the team that makes it ("Findings decide nothing").
+5. Every finding records the analytics method and the version used; a retired method does not stop work in progress, which is marked as done with a retired method ("Findings record the method and version used"; steward survey, Go-to-Market 8).
+6. Findings that inform a decision on positioning, a price or a plan, or an opportunity assessment are approved by the Business analyst role before they are used for it; routine findings are reviewed afterwards as in guarantee 3 ("Findings that inform a decision are approved before use"; Go-to-Market 9).
 
 ## Error behaviour
 
-All codes are new with this contract; the first, third and fourth are shared with the Usage analysis contract.
+The first five codes are new with this contract; the first, third and fourth are shared with the Usage analysis contract. `pt.not-ready.analysis-method-not-recorded` and `pt.not-ready.analysis-not-approved-for-decision` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -58,6 +63,8 @@ All codes are new with this contract; the first, third and fourth are shared wit
 | It must be known what customer data may be used, or whether a finding may name a person | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is recorded as a finding | Stops and raises the open question (entry, open question 2) |
 | Findings are to pass to a subdomain outside Go-to-Market and no context-map row carries them | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 3) |
 | Findings are asked for as a decision on a price, a plan, a target or the roadmap | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 4) | Takes the findings to the role or the team that decides |
+| Findings are to be recorded with no method and version stated | `pt.not-ready.analysis-method-not-recorded` | Nothing is recorded as a finding (guarantee 5) | States the method and version used |
+| Findings are to be used for a decision on positioning, a price, a plan or an opportunity and the Business analyst role has not approved them | `pt.not-ready.analysis-not-approved-for-decision` | They are not given as the basis of that decision (guarantee 6) | Has the Business analyst role approve them |
 
 ## Rules enforced
 

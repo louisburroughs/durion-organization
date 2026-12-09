@@ -11,6 +11,11 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - mgmt:rag/research-note-background-checks
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-090)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-091)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-092)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
 ---
 
 # Pre-employment background check
@@ -21,7 +26,7 @@ Has a background check carried out on a person a team has selected, where a publ
 
 ## Where it sits
 
-Proposed: Employment & separation subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The alternative is Talent acquisition, beside intake; see Open questions. The approval itself stays in Talent acquisition, as the recorded decision says.
+Employment & separation subdomain, Human Resources domain, Management Team (decided, open register mgmt-092: both checks stay in Employment & separation; new-hire intake in Talent acquisition receives the result, met or not met, and does not run them). (A subdomain says where the responsibility lives; it does not act.) The approval itself stays in Talent acquisition, as the recorded decision says. The employee record holds only employment facts (the outcome: verified, when, and whether each published condition was met); the check reports are not copied into it and stay in a restricted store inside Human Resources, held by Employment & separation, under the retention schedule of Records management & retention (mgmt-090).
 
 It is not part of Business Support's preliminary candidate screening, which is advisory and happens before the team selects ([screening is advisory](../../../business-support/knowledge-catalog/policies/screening-is-advisory.md)). By decision, screening never includes a background check; see Open questions.
 
@@ -61,7 +66,7 @@ Not settled; each is an open question:
 - [Hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md) (Management Team, draft).
 - [Conditions of employment publication](conditions-of-employment-publication.md) (proposed capability): the condition this check tests, and what it may cover.
 - "Personal data stays inside this domain" (Management domain map, Human Resources). Check results are personal data and are never stored in this repository.
-- External parties always connect through an anti-corruption layer (context-map design rules): a screening provider would be a new external party.
+- External parties always connect through an anti-corruption layer (context-map design rules): a screening provider is an external party on the Management context map, connected through an anti-corruption layer from Employment & separation (this capability), bought by Procurement as a corporate purchase, and subject to the vendor security and privacy checks and the sanctions check as conditions of signature (open register mgmt-091).
 - The retention schedule and legal holds reach everything Durion holds; whoever holds the record carries out the rule (Management and Business Support domain maps, Decisions from review).
 
 ## Used by
@@ -93,9 +98,9 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 2. A background check is not yet a published condition: the decision gives it as an example only. What a check covers, and for which roles, belongs to the condition and is not defined here.
 3. Whether an insurer requires a check, and for which roles: insurers connect to Enterprise risk; needs agreement from `mgmt-risk-compliance`.
 4. *Decided (4 December 2026):* a background check sits only here, after selection; Business Support's preliminary screening never includes it (Business Support and Management domain maps, Decisions from review). Whether screening includes a reference check is still open.
-5. Where the capability sits: Employment & separation (proposed) or Talent acquisition (beside intake).
-6. Order. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified. In `mgmt:journey/new-hire-employment` the background check and approval are stage 3, the agreement stage 4 and eligibility verification stage 5 (the offer is a candidate stage 2). *Decided (4 December 2026):* the Management Team, in Talent acquisition, makes the offer on the team's selection (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). Whether the check comes before or after the offer is still open: that decision leaves the order to the journey. *Proposed:* the check starts after the selected person accepts a conditional offer, which would make the offer stage 2 and the check and approval stage 3 ([Offer of employment](offer-of-employment.md), "Proposed order", with the evidence that bears on it: `mgmt:rag/research-note-background-checks`, findings 2, 4, 6, 12 and 15; US federal only, no state surveyed).
-7. The screening provider: who buys it (Procurement buys for the corporation), the vendor security and privacy requirements it must meet, and the new external-party link in the context map. Needs agreement from `mgmt-shared-operations` and `bss-data-management-security`.
+5. **Closed** (open register mgmt-092): Employment & separation.
+6. Order. **Decided** (open register mgmt-094): conditional offer first; the check starts after the offer is accepted, runs together with eligibility verification, and the hire approval on the published conditions only follows it, then the employment agreement and the hand-over on the first day. The check runs only where a published condition calls for it, and for a person new to Durion as an employee in any journey that reaches intake (mgmt-093). Evidence that bears on the order: `mgmt:rag/research-note-background-checks`, findings 2, 4, 6, 12 and 15 (US federal only, no state surveyed).
+7. **Closed** (open register mgmt-091): the screening provider is an external party on the Management context map through an anti-corruption layer from Employment & separation, bought by Procurement, subject to the vendor security and privacy checks and the sanctions check as conditions of signature. The row is for the cartographer to draw (mgmt-096).
 8. "Personal data stays inside this domain" as written does not allow for a provider holding the result outside Human Resources; how far the statement reaches is already open (new-hire intake, open question 5).
 9. What the team is told when a hire is declined on this condition, given that the result is personal data.
 10. Where the result is kept, for how long and who may see it: needs agreement from `bss-data-management-security`.

@@ -48,7 +48,7 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 7]
     errors:
       - "bss.not-found.no-data-use-guidance-published"
       - "bss.not-found.no-privacy-requirement-published"
@@ -65,7 +65,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Which customer data may be used depends on each customer's US state or Canadian province and contract, which are not recorded (contract open question 1); whether the row 'analytics methods, training' carries this guidance to teams (open question 4)."
+    open_note: "The default is decided: de-identified data, and identifiable customer data only where the contract and the applicable state or provincial law allow (Marketing & Analytics Enablement 11). Which states or provinces apply is not recorded (contract open question 1); whether the row 'analytics methods, training' carries this guidance to teams is open (open question 4)."
 
   - id: "bss:operation/analytics-data-use-guidance/propose-data-use-guidance"
     purpose: "Draft new, revised or privacy-sensitive data-use guidance, or the data-use check of a draft analytics method, for approval."
@@ -77,8 +77,8 @@ operations:
       Nothing is issued until a person approves it.
     when_not_to_use: >-
       It never sets, changes or waives a requirement: a matter no published requirement
-      covers is raised with Data Management & Security. It does not decide whether a method
-      must pass the check before it is published; that is open.
+      covers is raised with Data Management & Security. A draft method's check is a
+      condition of its publication, so the check is never skipped.
     inputs:
       - fact: "Question on data use"
         from: "pt:subdomain/business-analytics"
@@ -94,7 +94,7 @@ operations:
         from: "bss:role/analytics-methods-steward"
         personal_data: false
         required: conditional
-        note: "From the Analytics method library, same subdomain; whether the check binds publication is open (contract open question 3)."
+        note: "From the Analytics method library, same subdomain; the method is published only after this check passes (Marketing & Analytics Enablement 1)."
       - fact: "Feedback from training"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
@@ -105,11 +105,10 @@ operations:
         to: "bss:role/analytics-methods-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6, 7]
     errors:
       - "bss.not-found.no-privacy-requirement-published"
       - "bss.undecided.privacy-jurisdictions-in-scope"
-      - "bss.undecided.method-check-before-publication"
       - "bss.undecided.data-use-guidance-after-requirement-change"
     permission: "bss:permission/analytics-data-use-guidance/propose-data-use-guidance"
     callers:
@@ -123,7 +122,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new, revised or privacy-sensitive data-use guidance, before any team receives it."
     open: true
-    open_note: "Whether the method check is a condition of publication (contract open question 3) and what holds between a requirement change and the revised guidance (open question 5) are open."
+    open_note: "What holds between a requirement change and the revised guidance is open (contract open question 5). The method check as a condition of publication is decided (Marketing & Analytics Enablement 1)."
 
   - id: "bss:operation/analytics-data-use-guidance/approve-data-use-guidance"
     purpose: "Approve drafted data-use guidance so that it is issued to teams."
@@ -145,8 +144,11 @@ operations:
       - fact: "Data-use guidance"
         to: "pt:subdomain/business-analytics"
         personal_data: false
+      - fact: "Result of the data-use check"
+        to: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
     preconditions: [3]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "bss.not-ready.data-use-guidance-not-approved"
       - "bss.declined.data-use-guidance-draft-not-accepted"
@@ -165,6 +167,5 @@ operations:
     open_note: "No cross-domain contract carries the guidance to Product Teams' Business analytics (contract open question 4), so no event is written."
 
 open_questions:
-  - "Which customer data a team may use depends on each customer's US state or Canadian province and contract; neither the states nor the provinces are recorded (contract open question 1)."
+  - "Identifiable customer data may be used only where the customer contract and the applicable US state or Canadian province law allow (Marketing & Analytics Enablement 11); neither the states nor the provinces are recorded (contract open question 1)."
   - "No event is emitted: the row 'analytics methods, training' to Product Teams has no cross-domain contract, and whether it carries data-use guidance is open (contract open question 4)."
-  - "Whether the data-use check of a draft method binds its publication (contract open question 3)."

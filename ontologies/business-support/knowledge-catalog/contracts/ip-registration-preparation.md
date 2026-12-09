@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/ip-registration-preparation
 graph_nodes: [bss:capability/ip-registration-preparation]
-sources: [bss:catalog/capability/ip-registration-preparation, bss:catalog/specification/ip-registration-preparation, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/contract/ip-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/ip-registration-preparation, bss:catalog/specification/ip-registration-preparation, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, bss:catalog/contract/ip-recording, mgmt:catalog/contract/ip-ownership-and-assignment-approval, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 16)"]
 ---
 
 # IP registration preparation: capability contract
@@ -19,9 +19,10 @@ Promises the Management Team that a registration of Durion's intellectual proper
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The proposal to register | Which recorded IP asset is to be registered, as what kind of right (patent, trademark or similar), and where | Open: in `bss:journey/ip-registration` the IP recorder or the Brand and communications steward (Management Team); no context-map row carries a proposal from another domain (entry, open question 8). Which IP is registered and where is not decided (entry, open question 2) | no | always |
-| The IP record entry for the asset | The asset and its origin | Intellectual property support (`bss:capability/ip-recording`). Open: where the record is kept (`mgmt.undecided.ip-record-holder`) | Open: yes if the origin names a person (`bss:catalog/contract/ip-recording`) | always |
+| The IP record entry for the asset | The asset and its origin | Intellectual property support (`bss:capability/ip-recording`), where Durion's one IP record is kept for Product portfolio management (Legal 16) | Open: yes if the origin names a person (`bss:catalog/contract/ip-recording`) | always |
 | The outside service's prepared application | The application as prepared, in the service's own terms | External party: the third-party expert service | Open (entry, open question 9) | always |
-| The Management Team's decision on the application | Approved or declined | Product portfolio management. Open: no context-map row carries it, and whether registrations are approved there is open (entry, open question 1) | no | before filing |
+| The Management Team's decision on the application | Approved, or declined with the decline recorded; approval ends at "approved" | Product portfolio management, which approves registrations on Legal's advice (Strategy & Governance 13). Open: no context-map row carries it (entry, open question 1) | no | before filing |
+| The executed assignment | That any assignment needed to make the asset Durion's has been executed (approved, then signed by a listed signatory) | Product portfolio management and Governance (Management Team; Strategy & Governance 13) | Open: yes where an assignor is a person | before filing, where an assignment is needed |
 | The offices' outcome | Granted or refused, and any objection or request on the way | External party: Patent & trademark offices (context map, section 3) | Open | after filing |
 
 ## Outputs
@@ -38,7 +39,8 @@ Promises the Management Team that a registration of Durion's intellectual proper
 1. A recorded IP asset has been proposed for registration (entry, "Starts when"; scenario "A prepared application is put forward for Management Team approval"). The asset is in the IP record because `bss:capability/ip-recording` recorded it (`bss:journey/ip-registration`, trigger).
 2. The third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place (entry, open question 4).
 3. Before the application is put forward: the IP recorder has checked and approved it (scenario "Nothing is put forward before the IP recorder has approved it").
-4. Before filing: the Management Team has approved the application (scenario "Nothing is filed without Management Team approval"; Business Support domain map). Open: where and by what route (entry, open question 1).
+4. Before filing: the Management Team has approved the application, in Product portfolio management (scenario "Nothing is filed without Management Team approval"; Business Support domain map; Strategy & Governance 13). Open: by what route (entry, open question 1).
+5. Before filing, where an assignment is needed to make the asset Durion's: the assignment has been executed (Strategy & Governance 13; scenario "A filing waits for an executed assignment").
 
 ## Guarantees
 
@@ -48,6 +50,8 @@ Promises the Management Team that a registration of Durion's intellectual proper
 4. Preparing a registration assigns nothing and decides no ownership; ownership is held in Product portfolio management (scenario "Preparing a registration assigns nothing and decides no ownership"; Management policy, points 1, 3 and 4).
 5. A licence of Durion's intellectual property to others is never prepared here (entry, Exceptions; Management policy, point 5; no scenario).
 6. It promises nothing about whether a registration will be granted or about any requirement of law: that judgement is the outside service's, and no source is in the RAG (entry, Evidence; no scenario).
+7. Nothing is filed while an assignment the asset needs has not been executed (Strategy & Governance 13; scenario "A filing waits for an executed assignment").
+8. A decline by Product portfolio management is recorded, and the application is not filed (Strategy & Governance 13; no scenario of its own).
 
 ## Error behaviour
 
@@ -61,13 +65,12 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is put forward or filed, and nothing is prepared in its place. Open: what happens next | Open (policy, open question 3) |
 | The IP recorder does not accept the prepared application | `bss.declined.ip-registration-application-not-accepted` (*new*) | It is not put forward. Open: what happens next | The IP recorder has it prepared again or goes back to the service |
 | The prepared application is asked for and the IP recorder has approved none | `bss.not-ready.ip-registration-application-not-approved` (*new*) | Nothing has been put forward (guarantee 1) | Waits; asks the IP recorder |
-| The application is to be put forward for approval, or the decision is to come back | `mgmt.undecided.ip-registration-approval` | Open: no row carries it and whether registrations are approved in Product portfolio management is open | Stops and raises the open question (entry, open question 1) |
+| The application is to be put forward for approval, or the decision is to come back | `mgmt.undecided.ip-registration-approval` | Open: no row carries it. Where it is approved is decided: Product portfolio management (Strategy & Governance 13) | Stops and raises the open question on the route (entry, open question 1) |
 | A filing is asked for and the Management Team has not approved the application | `bss.not-ready.ip-registration-not-approved-by-management` (*new*) | Nothing is filed (guarantee 2) | Takes the application to approval |
-| The asset is not yet Durion's and an assignment may be needed first | `bss.undecided.ip-registration-before-assignment` (*new*) | Nothing is filed on an assumption | Stops and raises the open question (entry, open question 3) |
+| The asset is not yet Durion's and the assignment it needs has not been executed | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *not-ready* class; replaces `bss.undecided.ip-registration-before-assignment`) | Nothing is filed (guarantee 7) | Has the assignment prepared, approved and signed, then asks again |
 | The offices object to or ask for changes to the application | `bss.undecided.ip-registration-office-action-handling` (*new*) | Open | Stops and raises the open question (entry, open question 6) |
 | Office fees are to be paid and no agreed message carries them to Payables | `bss.undecided.ip-registration-fee-payment-route` (*new*) | Open | Stops and raises the open question (entry, open question 7) |
 | The instruction or the application would identify a person | `bss.undecided.personal-data-to-legal-expert-service` | Nothing that identifies a person goes out on an assumption | Stops and raises the open question with Privacy & data protection (entry, open question 9) |
-| The record of the asset is needed and no source says where it is kept | `mgmt.undecided.ip-record-holder` | Open | Stops and raises the open question |
 | This capability is asked to assign intellectual property | `mgmt.not-permitted.ip-assignment-outside-management-team` | Nothing is assigned (guarantee 4) | Takes the need to `bss:capability/ip-assignment-preparation` |
 | A licence of Durion's IP to others is asked for | `mgmt.not-permitted.ip-licensing-out-of-scope` | Nothing is prepared (guarantee 5) | None here: out of scope for now |
 
@@ -84,7 +87,7 @@ Only edges to capabilities of `mgmt:journey/ip-assignment-approval`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/ip-registration-preparation` | requires | `bss:capability/ip-recording` | Precondition 1: the asset proposed is in the IP record only because IP recording recorded it (`bss:journey/ip-registration`, trigger "A recorded asset is proposed for registration"). Stage 1 before stage 4 |
-| `mgmt:capability/ip-ownership-and-assignment-approval` | precedes | `bss:capability/ip-registration-preparation` | Stage 2 before stage 4. Order only: no source makes an approved assignment a condition of registering (entry, open question 3), and whether registrations are approved there is open (open question 1) |
+| `mgmt:capability/ip-ownership-and-assignment-approval` | precedes | `bss:capability/ip-registration-preparation` | Stage 2 before stage 4. A filing waits for an executed assignment and registrations are approved there (Strategy & Governance 13), so this is `requires` where an assignment is needed; the change is listed for the graph in the survey knock-on notes for `bss-legal` |
 | `mgmt:capability/above-limit-contract-signature` | precedes | `bss:capability/ip-registration-preparation` | Stage 3 before stage 4. Order only: no source says an assignment is signed in that capability |
 
 No edge is reported to `bss:capability/ip-assignment-preparation` (stage 1) beyond the order the journey gives, nor to `mgmt:capability/signing-authority-register` (stage 3): no source ties either to this capability's preconditions.
@@ -99,9 +102,9 @@ No edge is reported to `bss:capability/ip-assignment-preparation` (stage 1) beyo
 
 ## Open questions
 
-1. Whether registrations go to Management Team approval, where, and by which message (entry, open question 1).
+1. *Partly closed by Strategy & Governance 13:* registrations are approved in Product portfolio management, on Legal's advice, with a decline recorded. By which message is still open (entry, open question 1).
 2. Which IP Durion registers, where, and who chooses (entry, open question 2).
-3. Whether filing waits for an executed assignment (entry, open question 3).
+3. *Closed by Strategy & Governance 13:* a filing waits for an executed assignment (guarantee 7).
 4. Who files, and how prosecution and office fees are handled (entry, open questions 5 to 7).
 5. Personal data in an instruction or application (entry, open question 9).
 6. What follows a decline, by the IP recorder or by the Management Team.

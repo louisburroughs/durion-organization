@@ -13,6 +13,9 @@ sources:
   - mgmt:rag/organizational-operating-model
   - pt:catalog/invariant/consensus-not-voting
   - tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
 ---
 
 # Architecture and framework selection
@@ -62,7 +65,7 @@ Drawn from the triggers of the journeys that use the capability (candidates):
 
 ## Ends when
 
-- The choice is recorded and the team builds to it (outcome of `pt:journey/architecture-decision`). The operating model asks that technical architecture decisions be kept "in ADRs, with links to the business decisions they implement" (`mgmt:rag/organizational-operating-model`, section on the knowledge catalog); it is evidence, not policy. Where the record is kept is open (open question 4).
+- The choice is recorded and the team builds to it (outcome of `pt:journey/architecture-decision`). The operating model asks that technical architecture decisions be kept "in ADRs, with links to the business decisions they implement" (`mgmt:rag/organizational-operating-model`, section on the knowledge catalog); it is evidence, not policy. Architecture decision records stay in Product engineering's own ADR set and link both ways to Domain Decision Records (Product Ontology 3); sharing them with the Technical Team is voluntary and feeds Decision input to standards (Architecture & Standards 2). Where the team's consensus records are kept is open (open question 4).
 - Or a request for an exception has gone to Standards, and Standards' decision has been applied: "The exception is granted and recorded, or refused and the product built to the standard" (outcome of `pt:journey/standards-exception`, candidate).
 
 ## Exceptions
@@ -73,12 +76,11 @@ Settled by a recorded decision or the context map:
 - **The team does not decide an exception.** "A team asks **Standards** for an exception, and Standards decides after the Technical Team's advice" (Product Team domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?").
 - **Collective decisions are by consensus, never by vote** ([consensus, never voting](../invariants/consensus-not-voting.md)), where a choice is the team's collective one.
 - **Nothing is bought here.** Hosting and providers are bought and contracted in Purchasing & outside services (domain map, Finance); this capability chooses and records.
+- **Who agrees a choice, and the linked record.** Hosting and providers are an architecture choice made here, then bought through Purchasing & outside services; engineers decide choices inside the product; choices that change cost, vendors or the whole product need team consensus, and that consensus record is the linked business decision (decided 7 December 2026, Product Development 16; needs agreement from `tech-architecture-standards` and `pt-finance`).
 
 Not settled; each is an open question:
 
-- Which choices need the whole team's consensus and which the engineers make (gap on stage 3 of `pt:journey/architecture-decision`).
 - Whether the team may build to a departure while its request is with Standards.
-- Whether the choice of hosting and providers is an architecture choice recorded here (open question 1).
 
 ## Rules it depends on
 
@@ -122,10 +124,10 @@ Other teams' journeys (from their graphs; not examined for this draft):
 
 ## Open questions
 
-1. **Is the choice of hosting and providers an architecture choice?** Stage 1 of this journey, "Choice of hosting and providers", uses this capability with the team's purchasing capabilities. Whether the hosting choice is made and recorded here, or is only a purchase, is not recorded. For the steward: it decides whether this capability belongs in stage 1.
+1. **Is the choice of hosting and providers an architecture choice?** Stage 1 of this journey, "Choice of hosting and providers", uses this capability with the team's purchasing capabilities. Whether the hosting choice is made and recorded here, or is only a purchase, is not recorded. Settled on 7 December 2026 (Product Development 16): it is an architecture choice made here, then bought through Purchasing & outside services, so the capability belongs in stage 1.
 2. **The accountable role is not on stage 1.** The stage names the Delivery engineer and the Team purchasing coordinator; the Product engineer owns the capability.
 3. **No approved standard is written.** Without one, what a choice must stay within cannot be checked (Management Team, Standards; needs agreement from `mgmt-shared-operations`).
 4. **Where the architecture decision is recorded**: in the team's decision record (`pt:capability/team-decision-record`), in a separate architecture decision record kept with the Technical Team's ADR practice, or both. The Technical glossary defines "Architecture decision record" as "kept with the method of Architecture decision practice (ADRs)".
-5. **Which choices need consensus** and which the engineers make (journey gap). Until it is decided no scenario says who agrees a choice.
+5. **Which choices need consensus.** Settled on 7 December 2026 (Product Development 16): engineers decide choices inside the product; choices that change cost, vendors or the whole product need team consensus, whose record is the linked business decision. Where that record is kept stays with open question 4.
 6. **Building while an exception is pending**, and what a refused exception means for work already built.
 7. **No cross-domain contract** for the row carrying exception requests and decisions; the meaning of an exception is Standards', so it is the Management Team's to write.

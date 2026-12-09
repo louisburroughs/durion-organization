@@ -17,6 +17,10 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 1)
 ---
 
 # Practitioner interviews and observation
@@ -61,18 +65,22 @@ Settled by a catalog rule or an *Established* guideline:
 - A person leads the relationship with practitioners; AI helps run, transcribe and analyse sessions (graph mode reason).
 - Personal details are kept out of the catalog and the graph (guide 4, Safeguards, *Proposed*; [practitioner research safeguards](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md), point 5, Technical Team, draft).
 
+Decided 7 December 2026 (steward survey):
+
+- "Attributed" evidence names a pseudonymous research record in the RAG; names stay in the restricted research store (Product Ontology 4).
+- Research privacy safeguards, including recording each practitioner's consent, come before the research method is chosen; recruitment, and any incentive, sit in this capability (Product Ontology 5).
+- A person is always present in an AI-run session; a method version is piloted before it is offered; a round finishes on its chosen version unless the safeguards change, and the team is told (Product Ontology 6). Pilot records are for the Technical Team (`tech-knowledge-engineering`, Knowledge Engineering 7).
+
 Not settled (open questions):
 
-- How a practitioner's consent is obtained and recorded.
-- How practitioners are found and recruited, and whether any incentive is offered (gap on stage 4 of `pt:journey/practitioner-research-round`: no capability).
+- In what form a practitioner's consent is obtained, and the rules for any incentive.
 - Which jurisdictions' law applies to interviewing and recording practitioners.
 - What follows when too few practitioners take part or one withdraws.
-- What "attributed" evidence names, given that personal details stay out of the catalog.
 
 ## Rules it depends on
 
 - [Evidence becomes approved knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md) (Product Team, draft).
-- [Practitioner research safeguards: consent, minimal data, restricted access, defined retention](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md) (Technical Team, draft; the safeguards themselves are *Proposed*, and whether they bind the team is open).
+- [Practitioner research safeguards: consent, minimal data, restricted access, defined retention](../../../technical/knowledge-catalog/policies/practitioner-research-safeguards-consent-minimal-data-access-retention.md) (Technical Team, draft; the safeguards themselves are *Proposed*; they are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy, Knowledge Engineering 1).
 - [Privacy requirements are published once, for every team](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md) and [the retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support Team, draft), applied through [Research privacy safeguards](research-privacy-safeguards.md).
 
 ## Used by
@@ -90,10 +98,10 @@ Not settled (open questions):
 
 ## Open questions
 
-1. How a practitioner's consent is obtained and recorded (gap on stage 3 of `pt:journey/practitioner-research-round`; `pt.undecided.practitioner-consent-recording`). Until it is answered, no practitioner can be recorded.
-2. How practitioners are found and recruited, and any incentive (gap on stage 4 of the same journey: no capability covers it).
+1. Consent is recorded in Research privacy safeguards, before the method choice (Product Ontology 5). In what form it is obtained is still open (`pt.undecided.practitioner-consent-recording`); until it is answered, no practitioner can be recorded.
+2. *Decided (Product Ontology 5):* recruitment and any incentive sit here (stage 4 of `pt:journey/practitioner-research-round` gains this capability). The rules for an incentive are not recorded.
 3. Which jurisdictions' law applies to interviewing, observing and recording practitioners: the US states where practitioners are, and whether Canadian federal or provincial law applies, are not recorded. The RAG holds no source on consent to record or on research participants' privacy, for the US or Canada.
 4. What follows when too few practitioners take part, or one withdraws or asks about the data held about them (`pt:journey/research-participant-data-request`, not examined).
-5. What "attributed evidence" (guide 4, *Established*) names, given guide 4's proposed safeguard that personal details stay out of the catalog and the graph. Strategic domain modeling takes findings "never who said what" (`pt:catalog/contract/strategic-domain-modeling`, Inputs).
+5. *Decided (Product Ontology 4):* a pseudonymous research record in the RAG.
 6. Whether a practitioner may be a customer's staff, a Durion member or anyone else (Product Team glossary, "Practitioner").
-7. Whether the Technical Team's safeguards bind the team or are offered for adoption (`pt.undecided.technical-research-safeguards-binding`).
+7. Settled (Knowledge Engineering 1): the Technical Team's safeguards are offered for adoption and bind the team only where Standards approves them or where they carry Business Support's privacy policy.

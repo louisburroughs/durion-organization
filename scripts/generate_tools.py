@@ -84,8 +84,11 @@ for team, prefix in sorted(prefixes.items()):
         left = [op["permission"] for op in f.get("operations") or [] if op.get("permission") and op["permission"] not in covered]
         if left:
             bundles.append({"id": f"{prefix}:access/{cap.split('/')[-1]}", "label": "TODO", "description": "TODO",
-                            "described": False, "permissions": left, "basis": "owned_by",
-                            "roles": [owner[cap]] if cap in owner else []})
+                            "described": False, "permissions": left,
+                            **({"basis": "owned_by", "roles": [owner[cap]]} if cap in owner else
+                               # no accountable role yet (a parked role question): the operations' calling roles
+                               {"basis": "callers", "roles": sorted({r for op in f.get("operations") or []
+                                                                     for r in (op.get("callers") or {}).get("roles") or []})})})
     bundles.sort(key=lambda b: b["id"])
     write(tools / "access-capabilities.yaml", dump(
         NOTE.format(what="Job-shaped bundles of permissions, each described as work a role does.",

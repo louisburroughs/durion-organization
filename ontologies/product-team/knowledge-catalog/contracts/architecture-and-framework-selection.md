@@ -19,6 +19,9 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
 ---
 
 # Architecture and framework selection: capability contract
@@ -33,9 +36,10 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 | Approved standards | The standards in force that bind the product | Standards, Management Team (context map, "approved standards") | no | always |
 | Reference architectures, technical standards proposed, frameworks | What the Technical Team offers, as advice | Reference architectures & patterns, Technical standards, Reusable frameworks & components, Technical Team (context-map rows) | no | when they exist |
 | Deployment, operability, reliability and observability considerations | What the choice means for running the product | Delivery engineer; Site reliability engineer (graph edges) | no | Open: whether they are a condition of recording |
-| The team's agreement | That the choice, or the request for an exception, is agreed | The team; Consensus facilitator (journey stages). Open: which choices need consensus (open question 2) | no | always, before a choice is recorded or a request passed on |
+| The engineers' agreement | That a choice inside the product is agreed | Product engineer, with the Delivery engineer and Site reliability engineer where it touches running the product (Product Development 16) | no | for a choice that changes neither cost, vendors nor the whole product |
+| The team's consensus record | That a choice that changes cost, vendors or the whole product, or a request for an exception, is agreed by the team; this record is the business decision the choice implements | Consensus decisions & escalation (Product Development 16) | no | for a choice that changes cost, vendors or the whole product, and before a request is passed on |
 | Standards' decision on an exception | Granted or refused, after the Technical Team's advice | Standards, Management Team (context map, "the decision back") | no | when an exception was asked for |
-| The business decision the choice implements | Which decision of the team the choice carries out | Product engineering; the team's decision record | no | Open: where it is held (open question 3) |
+| The business decision the choice implements | Which decision of the team the choice carries out: for a consensus choice, the team's consensus record | Consensus decisions & escalation (Product Development 16) | no | always; where the record is held is open (open question 3) |
 
 ## Outputs
 
@@ -43,10 +47,12 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 | --- | --- | --- | --- |
 | The recorded architecture decision | The choice, its reason, the business decision it implements, and any exception granted it rests on | Product engineering and the team; DevOps and SRE build and run to it (same domain) | no |
 | A request for an exception to an approved standard | Which standard, the need and its reason | Standards, Management Team (context map, "Requests for an exception to an approved standard") | no |
+| The hosting or provider chosen, to buy | The architecture choice of hosting or a provider, to be bought | Purchasing & outside services (Product Development 16; no context-map row yet from Product engineering) | no |
+| The shared architecture decision records | The team's architecture decision records, when it chooses to share them | Decision input to standards, Technical Team (Architecture & Standards 2; sharing is voluntary; the context-map row is still to be added) | no |
 
 ## Preconditions
 
-1. Before a choice is recorded: the team has agreed it (scenario "A choice within the approved standards is recorded with the business decision it implements"; `pt:catalog/invariant/consensus-not-voting` where the choice is collective). Open: which choices need the whole team (open question 2).
+1. Before a choice is recorded: a choice inside the product is agreed by the engineers; a choice that changes cost, vendors or the whole product, hosting and providers among them, is agreed by team consensus, and that consensus record is the linked business decision (scenarios "A choice within the approved standards is recorded with the business decision it implements", "Engineers decide a choice inside the product", "A choice that changes cost, vendors or the whole product needs team consensus"; `pt:catalog/invariant/consensus-not-voting`; Product Development 16).
 2. Before a choice is recorded as within the standards: the approved standards that apply are known (scenario "A choice within the approved standards is recorded..."; made true by Standards in the Management Team, through the row "approved standards"). No approved standard is written yet (open question 1).
 3. Before a request for an exception is passed to Standards: the team has agreed to ask (scenario "A choice that departs from an approved standard goes to Standards as a request for an exception"; stage 3 of `pt:journey/standards-exception`, candidate).
 4. Before a departure is recorded as the product's choice: Standards has granted the exception (scenario "Standards' decision on an exception is applied in the product"; Decisions from review).
@@ -58,9 +64,12 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 3. A departure from an approved standard leaves this capability only as a request for an exception to Standards; the team never decides an exception, and the departure is not recorded as the choice while undecided (scenario "A choice that departs from an approved standard goes to Standards...").
 4. Standards' decision is applied: a granted exception is recorded with the choice; on a refusal the product is built to the standard (scenario "Standards' decision on an exception is applied in the product").
 5. No AI agent records a choice by itself; it researches and drafts (scenario "An AI agent's draft is not the product's choice"; graph mode).
-6. It buys nothing, signs nothing and contracts no provider; hosting and providers are bought in Purchasing & outside services (capability entry, Exceptions; no scenario).
+6. It buys nothing, signs nothing and contracts no provider: hosting and providers are chosen here as an architecture choice, and then bought in Purchasing & outside services (scenario "Hosting is chosen here and bought through Purchasing"; Product Development 16).
+7. A choice that changes cost, vendors or the whole product is recorded only with the team's consensus record linked as its business decision (scenario "A choice that changes cost, vendors or the whole product needs team consensus"; Product Development 16).
+8. Architecture decision records stay in Product engineering's own ADR set, not in the Model decision record, and link both ways to the Domain Decision Records of the business rules they rest on (scenario "Architecture decision records stay in Product engineering's ADR set and link to Domain Decision Records both ways"; Product Ontology 3).
+9. Sharing the team's architecture decision records with the Technical Team is voluntary; records shared feed Decision input to standards (scenario "Sharing architecture decision records with the Technical Team is voluntary"; Architecture & Standards 2).
 
-It promises nothing about who must agree a choice, where the record is kept, whether the team may build while a request is pending, or how long Standards takes.
+It promises nothing about where the record is kept, whether the team may build while a request is pending, or how long Standards takes.
 
 ## Error behaviour
 
@@ -75,7 +84,7 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | Standards refuses the exception | `pt.declined.standards-exception-refused` | The product is built to the standard (guarantee 4) | Choose within the standard |
 | The team is asked to decide an exception to an approved standard itself | `pt.not-permitted.matter-reserved-outside-team` (existing) | No exception is decided here (guarantee 3) | Ask Standards (Management Team) |
 | A recorded architecture decision is looked for and none exists | `pt.not-found.architecture-decision-not-found` | Nothing is changed | Have the choice made and recorded |
-| It must be said whether a choice needs the whole team's consensus or the engineers make it | `pt.undecided.architecture-choice-decision-scope` | Open | Stop and raise the open question (open question 2) |
+| A choice that changes cost, vendors or the whole product is to be recorded without the team's consensus record | `pt.not-ready.architecture-choice-not-agreed` | Nothing is recorded (guarantee 7) | Take it to the team for consensus |
 | A choice must be checked against an approved standard and none is written | `pt.undecided.approved-standards-not-written` | Open | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
@@ -92,7 +101,7 @@ Edges within `pt:journey/production-environment-establishment` only.
 | --- | --- | --- | --- |
 | `pt:capability/architecture-and-framework-selection` | precedes | `pt:capability/production-infrastructure-operation` | Stage 1 before stage 2. Mere order: no precondition of Production infrastructure operation names a recorded choice (`pt:catalog/contract/production-infrastructure-operation`) |
 
-Not reported: an edge to `pt:capability/product-purchasing` or `pt:capability/outside-service-contracting` (same stage). Whether a choice comes before a purchase is open (capability entry, open question 1).
+Not yet in the graph (Product Development 16): Architecture and framework selection `precedes` Product purchasing (`pt:capability/product-purchasing`) and Outside service contracting (`pt:capability/outside-service-contracting`) for hosting and providers: the choice is made here, then bought. Needs agreement from `pt-finance`.
 
 ## Links
 
@@ -107,8 +116,8 @@ Not reported: an edge to `pt:capability/product-purchasing` or `pt:capability/ou
 Question 4 is for the steward with the entry's open question 1; the rest are parked.
 
 1. **No approved standard is written**, so precondition 2 cannot yet be checked.
-2. **Which choices need the whole team's consensus** and which the engineers make (gap on stage 3 of `pt:journey/architecture-decision`).
-3. **Where the decision is recorded**, and how the link to the business decision is kept.
-4. **Whether the choice of hosting and providers is made here** (entry open question 1), and whether building may go ahead while a request for an exception is with Standards.
+2. Settled on 7 December 2026 (Product Development 16): engineers decide choices inside the product; choices that change cost, vendors or the whole product need team consensus. Needs agreement from `tech-architecture-standards` and `pt-finance`.
+3. **Where the decision is recorded.** The link is settled (Product Development 16: the consensus record is the linked business decision), and the architecture decision records stay in Product engineering's ADR set, linked both ways to Domain Decision Records (Product Ontology 3); where the team's consensus records are kept is not.
+4. Hosting and providers: settled on 7 December 2026 (Product Development 16), an architecture choice made here, then bought through Purchasing & outside services. Still open: whether building may go ahead while a request for an exception is with Standards.
 5. **No cross-domain contract for the exception row**; it is the Management Team's to write (`mgmt-shared-operations`).
 6. **Guarantee 6 has no scenario.**

@@ -20,6 +20,7 @@ sources:
   - mgmt:catalog/capability/corporate-brand-stewardship
   - mgmt:catalog/contract/media-relations
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
 ---
 
 # Product brand management
@@ -57,13 +58,14 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 ## Ends when
 
-- The team has reached consensus on the product brand and it stands as the team's product brand (journey outcome; stage 5).
+- The team has reached consensus on the product brand, the consensus is recorded in the Team decision record, and it stands as the team's product brand (journey outcome; stage 5; steward survey, Go-to-Market 12).
 - Or the team has not reached consensus and the draft stays a draft; any product brand agreed earlier stays as it was.
 
 ## Exceptions
 
 Settled by a recorded decision, the catalog or the graph:
 
+- **The corporate brand's rules do not bind a product brand**, and a product brand stands as the team's once its consensus is recorded in the Team decision record (steward survey, Go-to-Market 12).
 - **A draft is not the brand.** Options AI produces, and a draft, are not the team's product brand until the team has agreed it by consensus (graph mode reason; journey outcome; [Consensus, never voting](../invariants/consensus-not-voting.md)). No vote or tie-breaker settles it.
 - **The corporate brand is not changed here.** The corporate brand and its rules sit in Brand & corporate communications. A team that needs a change or a new element in the corporate brand asks for it there (`mgmt:journey/corporate-brand-change`, trigger, "a team asks for a change or new element in the corporate brand").
 - **The product brand is not changed there.** A change to a product brand brought to Brand & corporate communications is not made there; the product brand stays with its team (`mgmt.not-permitted.product-brand-change`; policy, point 2).
@@ -72,7 +74,7 @@ Settled by a recorded decision, the catalog or the graph:
 
 Not settled; each is an open question:
 
-- How far the corporate brand's usage rules bind a product brand shaped beside it (`pt.undecided.corporate-brand-rules-for-product-marketing`; see Cross-team note under open question 1).
+- Which brand's rules govern material that names both the corporation and the product (`mgmt.undecided.corporate-and-product-brand-boundary`; open question 1).
 - Whether a new product brand must be notified to Intellectual property support for recording (gap on `bss:journey/ip-recording`, stage 1).
 - Whether material that carries the product brand passes Governance's disclosure gate when it leaves the company.
 - Where in the team a referred press enquiry about the product brand is answered.
@@ -105,7 +107,7 @@ This draft was written for the first row; the others were read for triggers only
 
 ## Open questions
 
-1. **How far the corporate brand's usage rules bind a product brand.** The Product Team's contracts treat it as undecided (`pt.undecided.corporate-brand-rules-for-product-marketing`); the Management Team's draft contract for Brand usage rules says no corporate rule is applied to material under a product brand (`mgmt.not-permitted.usage-rules-applied-to-product-brand`), while leaving open material that names both (`mgmt.undecided.corporate-and-product-brand-boundary`). No context-map row links Brand & corporate communications with Marketing. For the steward: it changes the specification's outcome at stage 4. Needs agreement from `mgmt-strategy-governance`.
+1. **Material that names both brands.** Settled (Go-to-Market 12): the corporate brand's rules do not bind a product brand, as the Management Team's draft contract for Brand usage rules already says (`mgmt.not-permitted.usage-rules-applied-to-product-brand`). Still open: material that names both (`mgmt.undecided.corporate-and-product-brand-boundary`), and the context-map row linking Brand & corporate communications with Marketing. Needs agreement from `mgmt-strategy-governance`.
 2. **Notice of a new product brand for IP recording.** `bss:journey/ip-recording` stage 1 names this capability, with the gap "No capability obliges teams to notify Legal of new IP; trigger route not decided". No context-map row carries it. Needs agreement from `bss-legal`.
 3. **Disclosure gate.** Whether material carrying the product brand passes Governance's disclosure gate when it leaves the company (`pt.undecided.product-marketing-disclosure-gate`).
 4. **What a product brand consists of**, and how it relates to the product's own design system, which sits in Product design & UX (domain map). Needs agreement from `pt-product-development`.

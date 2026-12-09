@@ -10,7 +10,8 @@
 # - No AI agent may call any operation here (mode human-only).
 # - Who is allocated what is personal data, held in the team's own records. No amount
 #   for a person appears in this file.
-# - No operation passes the allocation to payroll: no context-map row carries it.
+# - No operation passes the allocation to payroll: the one route to Bonus payout is decided,
+#   but no context-map row carries it yet.
 
 id: "bss:tools/operations/profit-share-allocation"
 status: draft
@@ -42,6 +43,11 @@ operations:
         personal_data: false
         required: always
         note: "No context-map row carries it to this subdomain (contract open question 2)."
+      - fact: "The effect on the team's profit participation of a change to the profit rules, explained before the change's effective date on a modelled figure that states the date"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: conditional
+        note: "When a profit-rule change is to apply (steward survey, Financial Advisory 11). No context-map row (contract open question 2)."
       - fact: "Who is a member of the team and so shares in the allocation"
         from: "bss:subdomain/membership-hiring"
         personal_data: true
@@ -57,7 +63,7 @@ operations:
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 4, 6]
+    guarantees: [2, 3, 4, 6, 11]
     errors:
       - "bss.not-ready.own-profit-participation-not-calculated"
       - "bss.not-permitted.own-profit-share-allocation-by-ai-agent"
@@ -100,13 +106,12 @@ operations:
         to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     errors:
       - "bss.not-ready.own-profit-share-allocation-not-agreed"
       - "bss.declined.own-consensus-not-reached"
       - "bss.declined.own-vote-or-tie-breaker"
       - "bss.not-permitted.own-profit-share-allocation-by-ai-agent"
-      - "bss.undecided.own-profit-share-allocation-handover-to-payroll"
     permission: "bss:permission/profit-share-allocation/record-agreed-allocation"
     callers:
       roles:
@@ -114,7 +119,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: how the agreed allocation reaches Payroll & benefits is not recorded. Open question 6: what follows a failed consensus. Open question 9: what the Team decision log holds of the allocation."
+    open_note: "Settled by the steward survey: the agreed allocation reaches Bonus payout by the one route every team's allocation takes, with the recorded decision (Management, Human Resources 13), and a failed consensus follows the common route (Technical, Team Management 2). Still open: no context-map row carries the allocation to Payroll & benefits, so no hand-over operation or event is written (contract open question 1); what the Team decision log holds of the allocation (open question 9)."
 
   - id: "bss:operation/profit-share-allocation/read-agreed-allocation"
     purpose: "Read the allocation of the team's profit share that the team agreed for a period."
@@ -149,7 +154,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event and no hand-over operation is written for the payout: no context-map row and no cross-domain contract carries the Business Support Team's agreed allocation to Payroll & benefits (contract open question 1). The code bss.undecided.own-profit-share-allocation-handover-to-payroll marks it."
-  - "The calculated participation is named as an input fact; no context-map row carries it from Product economics & profit participation to this subdomain (contract open question 2)."
+  - "No event and no hand-over operation is written for the payout: the route is decided (one route to Bonus payout, Management steward survey, Human Resources 13), but no context-map row and no cross-domain contract carries the Business Support Team's agreed allocation to Payroll & benefits yet (contract open question 1)."
+  - "The calculated participation, and the explained effect of a profit-rule change (contract guarantee 11; steward survey, Financial Advisory 11), are input facts; no context-map row carries either from Product economics & profit participation to this subdomain (contract open question 2)."
   - "The graph gives deterministic as a secondary mode for the arithmetic after the decision. Mode human-only closes every operation here to AI agents; no separate operation is written for the arithmetic, which is not described anywhere."
   - "A member's own position on the allocation is given in Consensus decision-making, not here."

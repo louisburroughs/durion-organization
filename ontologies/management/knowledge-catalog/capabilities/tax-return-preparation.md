@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/capability/tax-assessment-handling
   - mgmt:catalog/capability/statutory-financial-filing
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
 # Tax return preparation
@@ -62,7 +63,7 @@ Settled by a map, a decision or a catalog entry:
 Not settled; each is an open question:
 
 - Which tax returns the corporation must file, with which authorities and by when.
-- Whether an outside tax firm is used, and how it is engaged.
+- How the outside tax firm is engaged (that one firm is used is settled: Finance & Investor Relations 11).
 - The outside tax firm does not hand back a prepared return, or a date is at risk.
 - Who signs a return for the corporation (gap in `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4).
 - A return is late, or the tax authority rejects it or asks a question about it.
@@ -102,7 +103,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. Which tax returns the corporation must file, with which authorities and by when (US federal, Delaware, the states involved; then Canada). No source in the RAG; the states are not listed (CLAUDE.md, known gaps).
-2. Whether an outside tax firm prepares the returns, and how it is engaged. The graph records `provider: third-party`; `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4, records that the use of an outside tax preparer is not decided; no context-map row links such a firm to Tax & statutory filings.
+2. **Settled (Finance & Investor Relations 11, 7 December 2026):** one outside tax firm prepares the returns and advises on planning; Durion supplies the records and a Finance role approves; the graph's `provider: third-party` stands and the gap at `mgmt:journey/tax-and-statutory-filing-cycle`, stage 4, is closed. Still open: how the firm is engaged (Procurement holds the contract for an outside service the corporation uses, per Shared Operations 7; the billing and tax hand-over is Shared Operations 16), and no context-map row links the firm to Tax & statutory filings.
 3. Who signs a return for the corporation, and whether anyone beyond the Financial controller approves it (the CEO is named at the sign-off stage). The graph says a role holder "may have to sign by law (jurisdiction to check)".
 4. Whether a return that draws on the year's results waits for the audit report and the board's approval of the statements (gap in `mgmt:journey/annual-financial-statements-and-audit`, stage 4).
 5. What follows a late, rejected or questioned return, and where the line lies between a routine question on a return and an enquiry that Compliance leads ([Tax assessment handling](tax-assessment-handling.md), open question 2).

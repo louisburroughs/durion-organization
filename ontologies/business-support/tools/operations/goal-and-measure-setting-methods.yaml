@@ -130,7 +130,6 @@ operations:
     errors:
       - "bss.not-found.no-goal-and-measure-method-published"
       - "bss.not-ready.goal-and-measure-method-not-approved"
-      - "bss.undecided.management-subdomain-using-analytics-methods"
     permission: "bss:permission/goal-and-measure-setting-methods/read-method"
     callers:
       roles:
@@ -144,7 +143,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Which Management subdomain and which Product Team subdomains the method reaches are open (contract open questions 1 and 6)."
+    open_note: "Management's use sits in Strategy (decided, open register mgmt-086). Which Product Team subdomains the method reaches is open (contract open question 6)."
 
 events:
   - id: "bss:event/goal-and-measure-setting-methods/goal-and-measure-method-approved"

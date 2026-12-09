@@ -6,11 +6,15 @@
 #          pt:journey/agent-tool-exposure-request trigger, outcome, stages and gaps); ontologies/product-team/domain-models/
 #          domain-map.md (Decisions from review: the product's AI agent; exceptions to an approved standard);
 #          pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent; pt:catalog/contract/contract-definition (guarantee 2);
-#          guidelines/product-ontology/README.md (rules 5 and 9); guidelines/product-ontology/05-contracts-and-tools.md
+#          guidelines/product-ontology/README.md (rules 5 and 9); guidelines/product-ontology/05-contracts-and-tools.md;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1, 7 and 9)
 # Roles are candidates from the graphs. The mode (AI-assisted) is a candidate.
-# Not specified because undecided: whether a tool may be exposed before any AI agent standard is approved; whether the
-#          Contract and tool curator or the team by consensus decides an exposure (the scenarios say "people decide");
-#          which tool actions need human confirmation.
+# Decided 7 December 2026: an exposure needs the team's consensus (Product Ontology 1); permissions come first and
+#          exposure selects a subset of the documented operations (Product Ontology 7); before any AI agent standard is
+#          approved, an exposure may be made provisionally after a check against Business Support's security and privacy
+#          policies, and is rechecked once a standard is approved; the standards cover the production agent only
+#          (Product Ontology 9).
+# Not specified because undecided: which tool actions need human confirmation.
 # See Open questions in capabilities/agent-tool-exposure.md.
 Feature: Agent tool exposure
   Deciding which contract capabilities are exposed as MCP tools to the product's AI agent and which permissions each
@@ -54,3 +58,39 @@ Feature: Agent tool exposure
     Given a capability is exposed as a tool with the permissions it requires
     Then each call of the tool is authorized when it runs, against those permissions, in Product engineering
     And a tool's absence from the agent's list is never relied on to keep the agent from acting
+
+  # Basis: steward survey, Product Ontology 1
+  Scenario: An exposure is decided by the team's consensus
+    Given a capability has been checked for exposure to the product's AI agent
+    When the team has not reached consensus on exposing it
+    Then the capability is not exposed
+    And no single member or vote exposes it in the team's place
+
+  # Basis: steward survey, Product Ontology 7
+  Scenario: An exposure selects from operations whose permissions are already defined
+    Given a capability's operations are documented
+    And the permissions of an operation have not been defined
+    When its exposure to the product's AI agent is asked for
+    Then that operation is not exposed
+    And the exposure is made only from operations whose permissions are defined
+
+  # Basis: steward survey, Product Ontology 9
+  Scenario: Before any AI agent standard is approved, an exposure is provisional
+    Given no AI agent standard has been approved
+    And the exposure has been checked against Business Support's security and privacy policies and meets them
+    When the team decides by consensus to expose the capability
+    Then the capability is exposed and recorded as provisional
+
+  # Basis: steward survey, Product Ontology 9
+  Scenario: A provisional exposure that does not meet the security and privacy policies is not made
+    Given no AI agent standard has been approved
+    And the exposure does not meet Business Support's security and privacy policies
+    When its exposure is asked for
+    Then the capability is not exposed
+
+  # Basis: steward survey, Product Ontology 9
+  Scenario: A provisional exposure is rechecked once a standard is approved
+    Given a capability is exposed provisionally
+    When an AI agent standard is approved
+    Then the exposure is rechecked against that standard
+    And it stays exposed only if it falls within the standard or Standards grants an exception

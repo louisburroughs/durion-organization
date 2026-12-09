@@ -13,6 +13,9 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/contract/consensus-decision-making
   - mgmt:catalog/contract/strategy-to-product-roadmap-improvement-strategic-themes
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # Roadmap prioritization
@@ -69,7 +72,7 @@ Drawn from the triggers and stages of the journeys that use the capability (cand
 
 - The team has an agreed, ordered roadmap within the product's existing scope (outcome of `pt:journey/roadmap-cycle`), kept in Product roadmap & improvement. Its items go on to planning through a separate capability (`pt:capability/roadmap-item-handoff`).
 - Or the team has not reached consensus on the proposed order: the proposal is not the roadmap, and the matter stays undecided ([Consensus, never voting](../invariants/consensus-not-voting.md), point 3).
-- In "Setting the team's operating budget": Open. What the roadmap supplies to the gathering of planned spend is not recorded (open question 1).
+- In "Setting the team's operating budget": the agreed roadmap has gone to Revenue and cost forecasting, through which it reaches the draft budget (Finance 6).
 
 ## Exceptions
 
@@ -77,7 +80,8 @@ Drawn from the triggers and stages of the journeys that use the capability (cand
 - **An improvement goes beyond the product's existing scope.** It is not ordered here as an improvement: recognising and starting a scope change is a separate capability in the same subdomain (`pt:capability/scope-change-initiation`). Where the line falls is not defined (open question 3).
 - **No strategic themes have been set.** The team carries on with its own roadmap; nothing waits on that link (Management Team's cross-domain contract, error row for `mgmt.not-found.themes-and-goals-not-set`).
 - **Themes change while the roadmap rests on them.** Open in the Management Team's contract (`mgmt.undecided.themes-changed-while-relied-on`); the roadmap stays the team's.
-- **A change the team did not choose, or a blocking constraint.** The journeys "Taking an imposed change into the roadmap" and "Finding a compliant path for a blocked roadmap item" re-open the prioritization; they are not examined in this draft.
+- **A change the team did not choose (a mandatory cross-team change, a retired standard, an ending AI model).** Product engineering assesses it, and its report is a required input here; nothing is ordered for the change without it. A declared mandatory change then goes to Mandatory change planning, and any other to Roadmap item handoff with any binding date; an exception is sought only for an approved standard (decisions from the steward survey, Product Evolution 3). Which Product engineering capability makes the assessment is not named.
+- **A blocking constraint.** The journey "Finding a compliant path for a blocked roadmap item" re-opens the prioritization; it is not examined in this draft.
 
 ## Rules it depends on
 
@@ -122,12 +126,12 @@ This draft was written for the first row. The others were read for triggers and 
 
 ## Open questions
 
-1. **What the roadmap supplies to the operating budget, and over which link.** The budget journey lists "Product Evolution: roadmap prioritization" under "Comes from" and uses this capability at stage 1, but no context-map row runs from Product roadmap & improvement to Team budget & P&L, the graph gives the capability no edge to that subdomain, and nothing says whether the budget reads the agreed roadmap, a costed roadmap, or a fresh prioritization. Costing the roadmap's items is not in the capability's description. Needs agreement from `pt-finance`. For the steward.
+1. **What the roadmap supplies to the operating budget, and over which link.** *Partly settled (Finance 6):* the agreed roadmap reaches the draft budget through Revenue and cost forecasting, and Operating budget planning requires only the forecast; the context-map row is still to be added, and whether the forecast reads the agreed roadmap or a costed one is not stated. Earlier text: the budget journey lists "Product Evolution: roadmap prioritization" under "Comes from" and uses this capability at stage 1, but no context-map row runs from Product roadmap & improvement to Team budget & P&L, the graph gives the capability no edge to that subdomain, and nothing says whether the budget reads the agreed roadmap, a costed roadmap, or a fresh prioritization. Costing the roadmap's items is not in the capability's description. Needs agreement from `pt-finance`. For the steward.
 2. **What a roadmap must contain and the period it covers**, and how that relates to the budget period (not recorded either: `operating-budget-planning`, open question 7).
 3. **Where an improvement stops being within the existing scope.** How the scope is stated is not recorded (glossary, "Existing product scope"); the journey "Changing the product's scope" uses this capability for the "Check against the product mandate" and records the gap that the line between an improvement and a replacement of the product mandate is not defined.
 4. **Which inputs must be present before an order is proposed.** The description says "informed by strategy, feedback and analysis"; no rule makes any of them a condition, and the themes are explicitly not waited for.
 5. **Whether a strategic theme binds the roadmap** (Management Team's cross-domain contract, open question 3). That contract's open question 1 asks which Product Team capability receives the themes; from this side the graph names this capability ("source of strategic themes"). Needs agreement from `mgmt-strategy-governance`.
 6. **How portfolio decisions, funding and capacity reach the prioritization.** The context map has the row "Product roadmap & improvement | product results ⇄ portfolio decisions, funding, capacity | Two-way" with the Management Team; the graph does not relate this capability to it (Product results reporting carries it). Whether they bind the order is not recorded.
-7. **What becomes of the earlier agreed roadmap when a new order is agreed**, and how a recorded roadmap decision is revisited (`pt.undecided.decision-revisiting` in the team decision record's contract). No retention period is recorded for a roadmap.
+7. **What becomes of the earlier agreed roadmap when a new order is agreed.** *Partly settled (Management 7):* a recorded roadmap decision is reopened only by a new consensus decision. No retention period is recorded for a roadmap.
 8. **Whether a stated need or usage insight can identify a customer or a person.** Not recorded; this entry assumes needs and insights are stated by kind (*Proposed*), which Data Management & Security has not reviewed.
 9. **The role "Roadmap steward" is a candidate.** Who holds it is a role question, parked in the Management domain map's open questions.

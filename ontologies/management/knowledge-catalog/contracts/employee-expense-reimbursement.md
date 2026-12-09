@@ -19,6 +19,9 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Employee expense reimbursement: capability contract
@@ -31,10 +34,11 @@ Promises an employee that a claim within the expense rules is reimbursed, promis
 | --- | --- | --- | --- | --- |
 | The expense claim | What an employee spent and claims back, with its evidence, and the team it belongs to. Open: how it reaches Payables (entry, open question 3) | The employee; held in Payables. Open: no role or row (entry, open questions 3 and 5) | yes | always |
 | The expense rules | What may be claimed. Open: not recorded anywhere (entry, open question 1) | Open | no | always, for the check |
-| The team's confirmation of the claim | Open: whether one is needed (entry, open question 2) | Open (the team's own budget subdomain) | no | Open |
+| The team's confirmation of the claim | That the team has confirmed the claim against its operating budget. Settled for the Business Support Team, which confirms its own claims as a Product Team does (Business Support decision Team Management 12); open for the other teams (entry, open question 2) | The team's own budget subdomain (Business Support: Team budget & profit-share allocation) | no | for a Business Support Team member's claim; Open for the others |
 | The role holder's decision on an exception | Whether a claim outside the rules is reimbursed | Payables specialist (candidate; entry, open question 7) | yes (it is about an employee's claim) | when a claim is outside the rules |
 | The approved payment run | A payment run to execute (payment run planning contract, guarantee 1) | Capital planning (same domain) | as the payments due | when the reimbursement is paid in a payment run |
 | The team's accounts in the books | That the team has its own accounts | Accounting & financial reporting (same domain) | no | always |
+| A fraud control's hold, and its release | That the claim is held by a financial fraud control, and its release by a role other than the claimant (Finance & Investor Relations 9) | Accounting & financial reporting (financial fraud controls; same domain) | yes | when a control holds |
 
 ## Outputs
 
@@ -51,7 +55,8 @@ Promises an employee that a claim within the expense rules is reimbursed, promis
 1. An employee has made an expense claim that names the team it belongs to ("A claim within the expense rules is reimbursed and charged to the team it belongs to", first Given).
 2. The expense rules exist to check the claim against (same scenario, second Given). Open: nothing recorded makes this true (entry, open question 1).
 3. The team has its accounts in the books (domain map, Accounting & financial reporting; made true by `mgmt:capability/team-and-consolidated-bookkeeping`).
-4. For paying in a payment run: a payment run that includes the reimbursement has been approved (`mgmt:capability/payment-run-planning`, guarantees 1 and 2).
+4. For paying in a payment run: a payment run that includes the reimbursement has been approved (`mgmt:capability/payment-run-planning`, guarantees 1 and 2) and released by Treasury controls administration (Finance & Investor Relations 4).
+5. For a claim a fraud control has held: a role other than the claimant has released it (Finance & Investor Relations 9).
 
 ## Guarantees
 
@@ -60,6 +65,8 @@ Promises an employee that a claim within the expense rules is reimbursed, promis
 3. A claim outside the expense rules is never reimbursed by the check: it is held for a role holder, and is reimbursed only on that role holder's decision ("A claim outside the expense rules goes to a role holder and is not paid by the check"; rests on the capability's candidate mode).
 4. A reimbursed expense is passed on for recording and is in the books of the team it belongs to ("A reimbursed expense is recorded in the books of the team it belongs to").
 5. Nothing here changes a team's budget (books policy, point 5; no scenario).
+6. A claim a financial fraud control holds is neither reimbursed nor rejected until a role other than the employee who claimed it releases it ("A claim held by a fraud control waits for release by another role"; Finance & Investor Relations 9).
+7. The reimbursement is paid only in a payment run released by a role separate from scheduling and paying (Finance & Investor Relations 4).
 
 ## Error behaviour
 
@@ -69,7 +76,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | --- | --- | --- | --- |
 | A claim is to be checked and no expense rules are recorded | `mgmt.undecided.expense-rules-not-defined` (*new*) | Nothing is treated as within or outside the rules by assumption; nothing is paid without a person | Stops and raises the open question (entry, open question 1) |
 | A claim names no team, or a team it cannot be shown to belong to | `mgmt.not-ready.expense-claim-team-not-stated` (*new*) | The claim is not charged to a guessed team (guarantee 2) | The employee states the team; Open: who confirms it |
-| It must be settled whether the team confirms the claim before it is paid | `mgmt.undecided.team-confirmation-of-expense-claim` (*new*) | Nothing is assumed either way | Stops and raises the open question (entry, open question 2) |
+| It must be settled whether the team confirms the claim before it is paid (settled for the Business Support Team, which confirms its own: Team Management 12) | `mgmt.undecided.team-confirmation-of-expense-claim` (*new*) | Nothing is assumed either way | Stops and raises the open question (entry, open question 2) |
+| A claim held by a fraud control is to be reimbursed, or released by the claimant | Code to be added (see the knock-on notes for this domain) | The claim stays held; it is not rejected (guarantee 6) | Waits for release by another role |
 | A claim outside the rules is to be paid and no role holder has decided it | `mgmt.not-ready.expense-exception-not-decided` (*new*) | The claim is not reimbursed (guarantee 3) | Takes the claim to the role holder |
 | The role holder declines a claim held as an exception | `mgmt.declined.expense-claim-outside-rules` (*new*) | The claim is not reimbursed and nothing is charged to the team | The employee is told. Open: whether the employee may ask again |
 | A claim is asked for and none is recorded | `mgmt.not-found.expense-claim-not-found` (*new*) | Nothing is returned as a claim | Checks which claim is meant |
@@ -110,7 +118,7 @@ The edge with Team purchase payment (`parallel_with`) is in that capability's co
 ## Open questions
 
 1. Precondition 2 has no source: the expense rules are named in the graph only (entry, open question 1). Every scenario assumes they exist.
-2. Whether the team confirms a claim (entry, open question 2). The answer would add a precondition and change the first scenario.
+2. Whether the team confirms a claim (entry, open question 2). Settled for the Business Support Team, which confirms its own claims against its operating budget, as a Product Team does, and Payables pays (Team Management 12); the decision implies the same for a Product Team, but no Product Team decision records it, so no precondition is added yet.
 3. How a claim arrives and who may make one (entry, open questions 3 and 5).
 4. Payment with payroll (entry, open question 4).
 5. The limits AI works within and the review afterwards (entry, open question 6).

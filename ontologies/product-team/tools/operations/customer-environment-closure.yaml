@@ -69,7 +69,6 @@ operations:
       - "pt.withdrawn.closure-call-withdrawn"
       - "pt.undecided.off-boarding-handover-not-agreed"
       - "pt.undecided.customer-data-return-terms"
-      - "pt.undecided.retirement-step-ownership"
     permission: "pt:permission/customer-environment-closure/propose-environment-closure"
     callers:
       roles:
@@ -83,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared closure, before anything is closed, returned or deleted."
     open: true
-    open_note: "Contract open questions 1, 2 and 4: no agreed message reaches DevOps, who calls for closure in a retirement, and what is returned, in what form and by when."
+    open_note: "Contract open questions 1 and 4: no agreed message reaches DevOps, and what is returned, in what form and by when. Question 2 is settled (Customer Experience 9): in a retirement each closure is called for from one off-boarding case per customer and approved per customer."
 
   - id: "pt:operation/customer-environment-closure/approve-environment-closure"
     purpose: "Approve a prepared closure, so that the customer's data is returned, kept or deleted as the data rules say and its environment and access are closed."

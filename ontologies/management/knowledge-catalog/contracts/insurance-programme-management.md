@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
 ---
 
 # Insurance programme management: capability contract
@@ -27,6 +29,8 @@ Promises Disputes & claims and the corporation that a claim made against the cor
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Notice of the claim to Enterprise risk | That a claim exists and what is at stake | Disputes & claims (`mgmt:capability/lawsuit-and-claim-intake`, Outputs); same domain | no: the exposure, not the person | to notify an insurer of a claim |
+| Notice of a loss that may be insured | That a loss has occurred, from any incident or team, that may be covered by insurance (first-party losses and losses from incidents below emergency level included) | Any domain or team; a declared emergency (`mgmt:capability/emergency-declaration-and-coordination`, guarantee 4). Steward survey Risk & Compliance 3; no context-map row yet from the other teams | no: the loss, not the person | to notify an insurer of a loss |
+| The policy's consent terms | What the policy requires before counsel is instructed or a settlement agreed on an insured claim | Enterprise risk (the policy as arranged with insurers); the terms themselves are not recorded | no | when a claim is insured |
 | The coverage in force | Which cover the corporation holds, with which insurers, for which kinds of loss | Enterprise risk (this capability; arranged with insurers, external party). Open: who may bind cover | no | always |
 | The decision that the insurer is notified | That the accountable role holder has decided the notification is made | Enterprise risk officer | no | before a notification |
 | The insurer's answer | What the insurer says on the claim: whether it accepts it, what it covers, what it asks for | Insurers (external party, through Enterprise risk's anti-corruption layer). Open: whether through a broker | Open | after a notification |
@@ -40,10 +44,12 @@ Promises Disputes & claims and the corporation that a claim made against the cor
 | The record of the insurance claim | That the insurer was notified and when, what it answered, and where the insurance claim stands | Held in Enterprise risk | no |
 | The insurer's position, for the defence | Whether the insurer accepts the claim and what it covers or asks for | Disputes and claims coordinator (Disputes & claims; same domain) | no |
 | The coverage in force | As the input | Enterprise risk (`mgmt:capability/enterprise-risk-register`, `mgmt:capability/risk-assessment-and-treatment`) | no |
+| The consent check for an insured claim | What the policy's consent terms require of counsel and of a settlement on this claim | Disputes and claims coordinator (Disputes & claims; same domain), for `mgmt:capability/outside-counsel-instruction` and `mgmt:capability/dispute-settlement-and-resolution` | no |
+| The conditions insurers require of hires | Insurers' conditions for conditions of employment | Talent acquisition (context-map row "Enterprise risk to Talent acquisition"; `enterprise-risk-to-talent-acquisition-conditions-required`), with the conditions the risk position requires supplied by `mgmt:capability/risk-assessment-and-treatment` | no |
 
 ## Preconditions
 
-1. A claim against the corporation is recorded in Disputes & claims, and Enterprise risk has been told of it (`mgmt:catalog/contract/lawsuit-and-claim-intake`, guarantee 6; scenario "The insurer is notified of a claim made against the corporation").
+1. A claim against the corporation is recorded in Disputes & claims, and Enterprise risk has been told of it (`mgmt:catalog/contract/lawsuit-and-claim-intake`, guarantee 6; scenario "The insurer is notified of a claim made against the corporation"); or a loss that may be insured has been made known to Enterprise risk from any incident or team (steward survey Risk & Compliance 3; scenario "A loss that may be insured is taken in from any team or incident").
 2. For the insurer's answer: the insurer has been notified of the claim (scenario "What the insurer answers is recorded and made known to Disputes & claims", Given).
 
 ## Guarantees
@@ -53,6 +59,9 @@ Promises Disputes & claims and the corporation that a claim made against the cor
 3. The insurance claim is handled in Enterprise risk; the defence is not directed, and nothing is settled, from here ("The insurance claim runs alongside the defence, which stays directed in Disputes & claims"; policy, point 1).
 4. A notification that could not be handed over is not recorded as made ("A notification is not recorded as made when it could not be handed over").
 5. No statement is made here that a claim is or is not covered except as the insurer's answer records it. No scenario; it follows from the provider being outside (graph).
+6. This capability is the corporation's single insurer-facing capability: every notice of a loss that may be insured, from any incident or team and not only from a declared emergency or a claim, is taken in here, and nothing else in the corporation notifies an insurer ("A loss that may be insured is taken in from any team or incident"; steward survey Risk & Compliance 3).
+7. Insurers' conditions for hires are passed to Talent acquisition from here, together with the conditions the risk position requires as supplied by Risk assessment and treatment ("Insurers' conditions for hires reach Talent acquisition from Insurance programme management"; steward survey Risk & Compliance 3).
+8. Where a claim is insured, the policy's consent terms on counsel and settlement are checked here and made known to the Disputes and claims coordinator before counsel is instructed or a settlement agreed; the defence is still directed in Disputes & claims ("Counsel and settlement on an insured claim are checked against the policy's consent terms"; steward survey Risk & Compliance 14).
 
 ## Error behaviour
 
@@ -66,7 +75,7 @@ All codes are *new* unless marked, proposed in this run's notes and not yet in t
 | No cover is recorded for the kind of loss | `mgmt.not-found.insurance-cover-not-recorded` | The absence is not a statement that the loss is uninsured | Asks the Enterprise risk officer |
 | The notification cannot be handed over, or the insurer or broker does not answer | `mgmt.provider-unavailable.insurer-or-broker-not-reached` | The notification is not recorded as made (guarantee 4) | Tries again; tells Disputes & claims that no answer has come |
 | The defence is to be directed, or a settlement agreed, from here | `mgmt.not-permitted.defence-not-directed-from-enterprise-risk` | Nothing is directed or agreed (guarantee 3) | Takes it to Disputes & claims |
-| It must be known how much control the insurer takes over the defence, the choice of counsel or a settlement | `mgmt.undecided.insurer-control-of-defence` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
+| The policy's consent terms on counsel or settlement for an insured claim are not recorded, so they cannot be checked (guarantee 8) | `mgmt.undecided.insurer-control-of-defence` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | It must be known when the insurer must be notified, or what follows a late notification | `mgmt.undecided.insurer-notification-timing` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | The insurer declines the claim, reserves its position, or the claim is not covered | `mgmt.undecided.claim-not-covered-or-declined` | The answer is recorded and made known (guarantee 2); nothing else follows | Stops and raises the open question (entry, open question 4) |
 | Cover is to be bound, changed or renewed | `mgmt.undecided.insurance-cover-binding-authority` | No cover is bound here | Stops and raises the open question (entry, open question 2) |
@@ -101,7 +110,8 @@ Edges inside `mgmt:journey/lawsuit-defence`, and only what the sources show.
 
 ## Open questions
 
-1. The insurer's control over the defence, counsel and settlement (entry, open question 1).
+1. *Decided in principle (steward survey Risk & Compliance 14):* counsel and settlement on an insured claim follow the policy's consent terms, checked here (guarantee 8). The terms themselves depend on policy wording, which is not recorded (entry, open question 1).
+8. The notice of a loss from another team (steward survey Risk & Compliance 3) crosses no context-map row yet, and no operation in the tool design takes it in or passes insurers' conditions to Talent acquisition (steward-survey knock-on notes).
 2. Who may bind cover (entry, open question 2). No operation binds, changes or renews cover; the coverage in force is recorded as arranged.
 3. When and how an insurer must be notified (entry, open question 3).
 4. A claim that is not covered or is declined (entry, open question 4).

@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
 ---
 
 # Member selection: capability contract
@@ -30,7 +32,7 @@ Promises the Business Support Team that the choice of its new member is its own,
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The vacancy and its published role | A vacancy opened within corporate hiring procedures, for a published role | Membership & hiring (Vacancy definition); opened within the procedures kept in Talent acquisition, Management Team | no | always |
-| Candidates | Who the candidates are and what the team learned of them | Candidates, an external party; how they reach the team is Open (no context-map row for the team's own hiring). Held in Membership & hiring, the team's own records | yes | always |
+| Candidates | Who the candidates are and what the team learned of them | Candidates, an external party, through application intake in Candidate screening support (People Enablement, same team), with the applicant record kept from the first application for every open role (steward survey, Team Management 1). Held in Membership & hiring, the team's own records, once taken up | yes | always |
 | Screened candidates | The result of preliminary screening; never a background check | Candidate screening support (People Enablement, same team) | yes; held in Candidate screening support, and by the team once handed back | when the team asked for screening |
 | Hiring and interviewing training and materials | How to hire and interview | People-practice training & materials (People Enablement, same team) | no | when the team asked for it |
 | The team's consensus decision on the candidates | The selected person's identity, or that the matter is undecided | Consensus decisions & escalation | yes; held in Membership & hiring | always |
@@ -46,7 +48,7 @@ Promises the Business Support Team that the choice of its new member is its own,
 ## Preconditions
 
 1. A vacancy of the team has been opened within corporate hiring procedures, for a published role (specification, Background; made true by `bss:capability/vacancy-definition` and `mgmt:capability/hiring-procedures`).
-2. The team has candidates for the vacancy and has considered them (specification, Background and scenarios 1 and 3). Open: whether considering means interviewing.
+2. The team has candidates for the vacancy and has interviewed them (specification, Background and "The team selects its new member"; steward survey, Team Management 3).
 3. Preliminary screening is not a precondition: it happens only at the team's request (`bss:catalog/policy/screening-is-advisory`; domain map, Candidate screening support).
 
 ## Guarantees
@@ -56,6 +58,8 @@ Promises the Business Support Team that the choice of its new member is its own,
 3. Without consensus no candidate is selected and no selection passes on ("Nobody is selected without consensus"). Where the failed consensus then goes is promised by Consensus decision-making, guarantee 8, not here ("A selection the team cannot reach by consensus goes to consensus facilitation first, then to the Management Team"). The outcome of that route is not the team's selection: it only returns the matter to the team as direction, and nothing passes to Hiring under corporate procedures until the team itself reaches consensus on a candidate ("The outcome of an escalation is not the team's selection"; decision of 5 December 2026, Management domain map, Decisions from review).
 4. Selection never offers and never employs: the offer of employment and the hire approval are the Management Team's ("Selection by the team does not offer or employ").
 5. No AI agent selects, ranks or rejects a candidate (entry, How it is done: mode human-only, a graph candidate; no scenario).
+6. A member who screened the candidates takes part in the interviews and the selection as an ordinary member; the screening that member did does not decide the selection ("The member who screened takes part as an ordinary member"; steward survey, Team Management 3).
+7. Only the team hands its selected hire over: the recorded selection passes to Hiring under corporate procedures, and nothing passes from the applicant record in Candidate screening support (steward survey, Team Management 3).
 
 ## Error behaviour
 
@@ -66,7 +70,6 @@ Promises the Business Support Team that the choice of its new member is its own,
 | The team does not reach consensus on any candidate | `bss.declined.own-consensus-not-reached` | No candidate is selected; nothing passes to Hiring under corporate procedures (guarantee 3) | Decided 5 December 2026 (Management domain map, Decisions from review): the matter goes first to Business Support's consensus facilitation, then, if still unresolved, by escalation to the Management Team. The outcome only returns the matter to the team: it is direction, not the team's selection, and the team must then reach consensus on a candidate itself before anything passes to the hand-over. See the Consensus decision-making contract, guarantee 8. How facilitation and escalation work, what happens if the team still cannot reach consensus, and whether the team may keep looking instead, are not recorded (open questions 4 and 9). Parked: Business Support facilitating its own disagreement (open question 8) |
 | A selection is offered for recording that the team did not reach by consensus (one member's choice, a screening result, a vote or an AI agent's output) | `bss.declined.own-selection-not-by-consensus` | Nothing is recorded as the team's selection (guarantees 2, 3 and 5) | Take the candidates to the team's consensus decision |
 | A member has a personal stake in a candidate | `bss.undecided.own-personal-stake-in-decision` | Open: no source says how this changes the selection | Stops and raises the open question |
-| The candidates were screened by a member of the team who would also take part in the selection | `bss.undecided.own-candidates-screened-by-team-member` | Open: no source says whether or how that member takes part | Stops and raises the open question (entry, open question 2) |
 
 A hire declined at intake on a published condition, or a selected person's withdrawal, comes back to Hiring under corporate procedures, not here. Whether the team then selects again from the same candidates is Open.
 
@@ -101,9 +104,9 @@ Edges to capabilities of `bss:journey/member-hiring`.
 
 ## Open questions
 
-1. No context-map row carries screened candidates, training or candidates' applications into the Business Support Team's own Membership & hiring. No cross-domain contract was written and the tool design has no event.
-2. Whether a member who screened the team's own candidates takes part in the selection.
-3. Whether the team interviews; precondition 2 says only "considered".
+1. No context-map row carries screened candidates, training or candidates' applications into the Business Support Team's own Membership & hiring. No cross-domain contract was written and the tool design has no event. (Both sides are in the same team, so a link inside Business Support between People Enablement and Team Management is needed; steward survey, Team Management 1 settles that intake runs for every open role.)
+2. Settled; no longer open: the member who screened takes part as an ordinary member (guarantee 6; steward survey, Team Management 3).
+3. Settled; no longer open: the team interviews (precondition 2; steward survey, Team Management 3).
 4. Settled; no longer open: where a failed consensus on a candidate goes. Business Support's consensus facilitation first, then escalation to the Management Team (decision of 5 December 2026, Management domain map, Decisions from review; Consensus decision-making contract, guarantee 8). The number is kept so that references to the questions still hold. Still open here: whether the team may keep looking or give up the vacancy instead, and whether it selects again after a decline or a withdrawal.
 5. Which selection criteria are lawful and what AI may do: no rule is in a catalog (US federal first, then the states involved, not listed; Canada differs by province). Guarantee 5 rests on the graph's candidate mode only.
 6. Who tells the candidates not selected, what record of the selection the team keeps, and for how long.

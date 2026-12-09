@@ -1,0 +1,21 @@
+---
+id: mgmt:domain-model/review/open-register/round-1/bss-team-management
+status: draft
+owner: Business Support Team
+---
+
+# Round 1: answers of bss-team-management
+
+Items answered: 5 (rows of kind T naming `bss-team-management`: bss-049, bss-055, bss-073, bss-083, bss-118). Rows of kinds W and S naming this agent (bss-050, bss-072, bss-092, bss-094, bss-114, bss-117) are not mine to answer here.
+
+| Id | Response | The answer, the decision, or the kind | Reason and sources |
+| --- | --- | --- | --- |
+| bss-049 | Answer | Change no stage's capability, order or number. In `bss:journey/service-performance-review`, reword the stage "Sharing through kaizen and gemba walks", and in `bss:journey/kaizen-gemba-walk` the stage that shows a team's process, so each states: "A walk shows only the process: no coaching content and nothing that identifies a member, unless that member agrees." Put it in the stage description or `gap` text, not in a new stage. | Business Support decisions 'Team Management 14' (`business-support/domain-models/decisions-steward-survey.md`, line 176): a walk shows only the process. It is a limit on what a stage shows, so no stage is added or removed. Both stages already use `bss:capability/kaizen-and-gemba-walk-organization`. |
+| bss-055 | Answer | No link exists and none is drawn: the team pricing limit is not tied to the operating budget (`bss:subdomain/team-budget-profit-share-allocation`) or to the profit share. The limit is set by Governance and published in Service catalog & service levels. The FA 11 row (Product economics & profit participation to Team budget & profit-share allocation) carries only the explained effect of a change, not a limit. | Decisions 'Financial Advisory 11' (line 71) and 'Team Management 11' (line 173: profit share stays outside the operating budget, in its own allocation). Domain map: credits and refunds fall under the pricing limit Governance sets and Business Support publishes. Nothing recorded links the limit to either budget. Needs agreement from `bss-financial-advisory`. |
+| bss-073 | Answer | Define no new error codes for the outcomes of Team Management 14, 6 and 9 now. TM 6 is a state (the transfer stands, TMLU marked pending), TM 9 is a consensus choice between a staffing need and outside help, and TM 14 is a limit on content. A code is added only when a contract raises a refusal. If the walk contract later refuses a walk showing a member's work, name that code then. | Decisions 'Team Management 6, 9, 14' (lines 168, 171, 176). The row itself says no contract cites a placeholder, and the error scheme gives a code only to a condition a contract raises. Not a request for a name, since no outcome needs one. |
+| bss-083 | Answer | Confirm. The basis of the edge in the Business Support Team's own hiring is `bss:capability/team-capacity-planning`, which is `part_of` `bss:subdomain/project-management`. It stays an `add-capability` in the stage "need" of `bss:journey/member-hiring`, and the edge runs from it to `bss:capability/staffing-needs-identification` in Membership & hiring. | The graph already has the capability in Project management and used in the need stage as a deliberate team addition (5 December 2026). `demand-and-capacity-planning` in Service usage & demand reporting is the service-demand view, not the team's own capacity, so it is not the basis. |
+| bss-118 | Answer | Yes. A renegotiation after a held TMLU review needs the consensus of the member and the team, as the first TMLU does, and is recorded in Responsibilities & TMLUs. If they cannot agree, the route is the TM 6 route: mediation by a Coaching & Advice member who steps outside the debate, then Governance, then back to the team. | Decision 'Team Management 7' (line 169) puts a held review before renegotiation and is silent on consensus. 'Team Management 5' (line 167) has the TMLU negotiated and agreed by consensus, and 'Team Management 4' says what binds the team is agreed by consensus. Same pattern as `pt-073` and the Technical Team's TM 3 (`tech-066`). Needs agreement from `bss-coaching-advice`. |
+
+## Cross-team conflicts
+
+None seen. Not checked against the Product Team's and Technical Team's recorded answers on the post-escalation route (`tech-066`, `pt-073`), which bss-118 relies on by analogy.

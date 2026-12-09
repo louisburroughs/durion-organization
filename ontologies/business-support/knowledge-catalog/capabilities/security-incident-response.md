@@ -15,6 +15,10 @@ sources:
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/policy/emergency-access-not-held-in-identity-access-management
   - bss:catalog/policy/procurement-advice-is-advisory
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Security incident response
@@ -46,7 +50,7 @@ Candidate, from the graph. Mode: AI-assisted. Provider: in-house. Reason: "Conta
 
 ## Starts when
 
-- In general: "A security alert is raised by monitoring, or a person, team, customer or vendor reports a suspected security incident" (trigger of `bss:journey/security-incident-response`, candidate).
+- In general: "A security alert is raised by monitoring, or a person, team, customer or vendor reports a suspected security incident" (trigger of `bss:journey/security-incident-response`, candidate). Decided 7 December 2026 (Data Management & Security 5): any alert, customer report or vulnerability found exploited starts **triage** in Security operations & incident response; incident response itself starts only once triage confirms an incident. A customer report comes through the team's SRE in working hours, and straight to Out-of-hours security response otherwise.
 - In this journey: a team has reported that its vendor has failed (stage 1), and the failure is, or may be, a security or data incident at the vendor that affects the product (journey trigger: "suffered an incident affecting the product"; stage 2 gap).
 
 ## Ends when
@@ -64,6 +68,10 @@ Settled by a recorded source:
 - **Compromised access is revoked in Identity & access management** under the access policy ([policy](../policies/access-follows-access-policy.md); graph contribution of the Access administrator). Emergency (break-glass) access is not held there ([policy](../policies/emergency-access-not-held-in-identity-access-management.md)).
 - **The team's course with its vendor stays the team's.** The team manages its own vendors ([policy](../policies/procurement-advice-is-advisory.md)); contract advice, remedies and any claim are stages 3 to 6 of the journey, not this capability.
 - **The containment and recovery decisions are a person's**: the Security incident responder's, with AI helping to investigate and document (graph mode reason, candidate).
+- **Triage comes first** (Data Management & Security 5): an alert, a customer report or an exploited vulnerability is triaged; a suspected incident is not handled as an incident until triage confirms it.
+- **An AI agent in an incident** (Data Management & Security 3): the owning team's halt control stops the agent first; once triage confirms an incident involving it, Identity & access management suspends its identity; the owning team restores the agent once the Security incident responder agrees. Corporate agents are treated the same.
+- **SRE hands over a confirmed report** (Product Team steward survey, Product Development 2): Incident response in SRE carries a confirmed report into triage and triggers this capability; while the incident is open, Security operations confirms to Product engineering that a hardening closes the cause before it is released.
+- **Vendor failure advice gets a summary only** (Business Support steward survey, Procurement Advisory 10): a summary of the incident's outcome passes to stages 3 to 6 of vendor failure advice, without the incident record itself. No context-map row carries it yet.
 
 Not settled; each is an open question:
 
@@ -97,7 +105,7 @@ Not settled; each is an open question:
 
 1. **How the report reaches Security operations & incident response in this journey.** Stage 1 takes the report through Service request intake (Service Management); no context-map row carries it from there to Security operations & incident response. The row with Product Teams ("incident handling", two-way) names the SRE subdomain, not the Team purchasing coordinator's Purchasing & outside services.
 2. **How the vendor's account of its incident arrives.** The failing vendor is the team's vendor; it is not the "Security vendors & incident responders" external party, and no row links it to this subdomain. As far as the sources show, its account comes through the team.
-3. **How an event is classified as a security incident and rated** (gap in `bss:journey/security-incident-response`, stage 2). Until it is, whether a vendor's failure is a security incident cannot be decided by a rule.
+3. **How an event is classified as a security incident and rated** (gap in `bss:journey/security-incident-response`, stage 2). That triage confirms an incident before response starts is decided (Data Management & Security 5); the criteria triage applies are not. Until they are, whether a vendor's failure is a security incident cannot be decided by a rule.
 4. **The escalation criteria** for an incident that crosses teams or cannot wait for consensus are not set (same journey, stage 4).
 5. **Outside incident responders**: an external-party row exists ("Security vendors & incident responders", "monitoring, incident response", two-way), but "no engagement route exists" (same journey, stage 6 gap), nor a buying route within Business Support's limits.
 6. **Evidence preservation** and its link to a legal hold are not described (same journey, stage 6 gap).

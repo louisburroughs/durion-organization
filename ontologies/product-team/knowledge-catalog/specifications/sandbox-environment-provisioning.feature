@@ -5,9 +5,10 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (SRE), ontologies/product-team/domain-models/context-map.md
 #          (SRE | Product engineering | fixes, sandbox environments), ontologies/product-team/domain-models/journey-map.md
 #          (Providing a development sandbox), ontologies/product-team/knowledge-graph/graph.yaml (candidate mode and its reason),
-#          ontologies/technical/domain-models/domain-map.md (Decisions from review, "Lab environments")
+#          ontologies/technical/domain-models/domain-map.md (Decisions from review, "Lab environments"),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
 # rules: pt:catalog/policy/team-keeps-its-own-product-development-sandboxes
-# Not covered, because undecided: which data may enter a sandbox; retiring sandboxes nobody asks to remove,
+# Not covered, because undecided: what counts as masked data; retiring sandboxes nobody asks to remove,
 # and their cost; use of a team's sandbox from outside the team; what the template and limits hold.
 # See Open questions in capabilities/sandbox-environment-provisioning.md.
 Feature: Sandbox environment provisioning
@@ -40,3 +41,16 @@ Feature: Sandbox environment provisioning
     Given the Technical Team keeps its own tools-development sandboxes
     When the team develops or tests its product
     Then it does so in the team's own sandboxes, provided in SRE
+
+  # Product Team decisions-steward-survey.md, Product Development 15.
+  Scenario: A sandbox receives only synthetic or masked data
+    Given a sandbox needs data for development or testing
+    When data is placed in it
+    Then the data is synthetic or masked
+    And no customer or production personal data and no usability session material is placed there
+
+  # Product Team decisions-steward-survey.md, Product Development 15.
+  Scenario: Other data enters a sandbox only with an exception
+    Given data that is neither synthetic nor masked is to be placed in a sandbox
+    When Security policy & risk has not granted an exception for it
+    Then it is not placed in the sandbox

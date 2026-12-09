@@ -6,12 +6,17 @@
 #          from review, independent audit), ontologies/management/domain-models/context-map.md
 #          (Accounting & financial reporting to Existing investor relations and to Tax & statutory
 #          filings; External auditors), ontologies/management/knowledge-graph/graph.yaml (candidate mode)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)
 # rules: mgmt:catalog/policy/books-kept-per-team-and-consolidated, mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: which standards and which statements; when statements are due; any
-# approval beyond the accountable role holder; audited statements for a raise; a finding that calls for a
-# change; an approved statement found to be wrong. See Open questions in
-# capabilities/financial-statement-preparation.md.
+# Not covered, because undecided: which standards and which statements; when statements are due; audited
+# statements for a raise; a finding that calls for a change; an approved statement found to be wrong. See
+# Open questions in capabilities/financial-statement-preparation.md.
 Feature: Financial statement preparation
+
+  Scenario: Board-approved statements reach Tax & statutory filings
+    Given the board has approved the financial statements for a period
+    When a statutory financial filing that needs final figures falls due
+    Then the board-approved statements are passed to Tax & statutory filings
 
   Scenario: The company's financial statements are produced from the closed books
     Given the books of a period are closed

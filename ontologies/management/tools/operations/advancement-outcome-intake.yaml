@@ -15,36 +15,43 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "mgmt:operation/advancement-outcome-intake/record-outcome"
-    purpose: "Record that an advancement or transfer outcome reported by the Technical Team has been received."
+    purpose: "Record that an agreed move between teams has been received, with the role the employee holds after it."
     kind: command
     when_to_use: >-
-      Use it when the Technical Team reports that an employee has advanced, or has transferred
-      to a team that selected them. It records the outcome as it was reported.
+      Use it when any agreed move between teams is reported: a Technical Team advancement or
+      transfer, a member exchange, a move during a team's rebuild, or a move to the Management
+      Team (steward survey Human Resources 10). It records the move as it was agreed.
     when_not_to_use: >-
-      Do not use it for a member exchange or another move between teams that is not a Technical
-      Team outcome. It never decides or reopens the advancement or transfer, and it changes
-      nobody's pay.
+      Do not use it for a move the member has not agreed to, or for an aggregate report. It never
+      decides or reopens the move, and it changes nobody's pay unless the role changes.
     inputs:
-      - fact: "An advancement or transfer outcome"
+      - fact: "An agreed move between teams"
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: always
-        note: "Open: whether it says which published role the employee holds after it, and whether it is about one employee or an aggregate (contract Inputs)."
-      - fact: "For a transfer: the team the employee has moved to"
+        note: "Moves other than the Technical Team's come from the teams' Membership & hiring; no context-map row carries them yet."
+      - fact: "The published role the employee holds after the move"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: false
+        required: always
+      - fact: "The team the employee has moved to"
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: false
         required: conditional
-        note: "When the outcome is a transfer. Open: whether it is part of the outcome."
+        note: "When the move changes team."
+      - fact: "That the member agrees to the move"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "Required (steward survey Human Resources 10); the source is not named."
     outputs:
       - fact: "The outcome, received at intake"
         to: "mgmt:subdomain/talent-retention"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [2, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [2, 4, 5, 6]
     errors:
-      - "mgmt.undecided.move-between-teams-not-a-technical-team-outcome"
       - "mgmt.undecided.outcome-effect-on-role-and-pay"
-      - "mgmt.undecided.individual-or-aggregate-outcome"
     permission: "mgmt:permission/advancement-outcome-intake/record-outcome"
     callers:
       roles:
@@ -53,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What an outcome holds, and whether a move that is not a Technical Team outcome is received here, are open (contract open questions 1 to 3). No cross-domain contract exists for the context-map row the outcome crosses on."
+    open_note: "Every agreed move is received here (steward survey Human Resources 10). Where the member's agreement comes from, and how a skills level maps to a published role, are open (contract Inputs; open question 2). No cross-domain contract or context-map row exists for moves other than the Technical Team's."
 
   - id: "mgmt:operation/advancement-outcome-intake/hand-over-outcome"
     purpose: "Pass a received outcome into pay and reward decisions, as it was reported."
@@ -72,8 +79,8 @@ operations:
       - fact: "The outcome, passed on"
         to: "mgmt:subdomain/talent-retention"
         personal_data: true
-    preconditions: [1]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 3]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "mgmt.not-ready.advancement-or-transfer-outcome-not-reported"
       - "mgmt.undecided.outcome-effect-on-role-and-pay"
@@ -111,7 +118,6 @@ operations:
     guarantees: [2, 4]
     errors:
       - "mgmt.not-ready.advancement-or-transfer-outcome-not-reported"
-      - "mgmt.undecided.individual-or-aggregate-outcome"
     permission: "mgmt:permission/advancement-outcome-intake/read-outcome"
     callers:
       roles:
@@ -122,8 +128,39 @@ operations:
     open: true
     open_note: "What placement and workforce planning uses, and whether about one employee or in aggregate, is open (contract open question 5)."
 
+  - id: "mgmt:operation/advancement-outcome-intake/withdraw-move"
+    purpose: "Withdraw a received move that is withdrawn before it takes effect, so that nothing is passed on for it."
+    kind: command
+    when_to_use: >-
+      Use it when a move received at intake is withdrawn before it takes effect (steward survey
+      Human Resources 10).
+    when_not_to_use: >-
+      Do not use it for a move that has already taken effect; what happens then is not decided.
+    inputs:
+      - fact: "That a move is withdrawn before it takes effect"
+        from: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
+        required: always
+        note: "Withdrawals of moves other than the Technical Team's come from the teams' Membership & hiring; no context-map row carries them yet."
+    outputs:
+      - fact: "The outcome, passed on"
+        to: "mgmt:subdomain/talent-retention"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-ready.advancement-or-transfer-outcome-not-reported"
+    permission: "mgmt:permission/advancement-outcome-intake/withdraw-move"
+    callers:
+      roles:
+        - "mgmt:role/reward-and-retention-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "No error code covers a withdrawn move; one is needed (knock-on notes). The source of a withdrawal other than the Technical Team's has no context-map row."
+
 open_questions:
   - "The outcome crosses from the Technical Team on a context-map row that has no cross-domain contract yet (the Technical Team owns what is exposed), so no event is defined."
   - "The hand-over to Pay and reward decisions stays inside Talent retention (one subdomain); no event is needed."
-  - "Whether this capability receives a member exchange or another move between teams is open; no operation is designed for it."
+  - "This capability receives every agreed move between teams (steward survey Human Resources 10); record-outcome takes them all, but only the Technical Team's moves have a context-map row."
   - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

@@ -28,9 +28,9 @@ operations:
     purpose: "Draft a report that sets out the options in a trade-off and their consequences in scope, time and capacity."
     kind: command
     when_to_use: >-
-      Use it when a trade-off is before the team: in a budget revision, when a need the agreed budget does
-      not cover has been stated and the team must decide what to reprioritize. The draft is not the report
-      until it is approved.
+      Use it when a trade-off in scope, time or capacity is before the team and the team must decide what to
+      reprioritize. Not for a budget revision: a shortfall is made known in Budget tracking and a revised draft
+      budget goes to the team's consensus (steward survey, Finance 9). The draft is not the report until it is approved.
     when_not_to_use: >-
       Never to choose an option or to change planned work, the roadmap or the budget. Do not state a
       budget effect the Team finance steward has not supplied, and do not copy anything from a member's
@@ -40,7 +40,7 @@ operations:
         from: "pt:subdomain/project-management"
         personal_data: false
         required: always
-        note: "In a budget revision: the unplanned need and what it would displace."
+        note: "For example an unplanned need and what it would displace."
       - fact: "How far planned work has come"
         from: "pt:subdomain/project-management"
         personal_data: false

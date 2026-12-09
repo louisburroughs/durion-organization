@@ -16,6 +16,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
 ---
 
 # Business data ownership assignment: capability contract
@@ -53,6 +54,7 @@ No data asset, owner's identity or personal data is written into this ontology r
 3. Asked for the ownership of assets involved in a loss, the recorded owner and steward of each are given; where none is recorded, or the asset is not in the catalog, that is said and no owner is named on an assumption ("The recorded ownership of lost data is given ..."; "No ownership is guessed when none is recorded").
 4. Giving or recording ownership moves neither the loss, the restoration nor the report of actions taken away from the Product Team ("The recorded ownership of lost data is given and the loss stays with the Product Team"; Business Support and Product Team domain maps, Decisions from review).
 5. Naming an owner takes over no product ontology; it stays with its Product Team ("Naming an owner takes over no product ontology"; `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`).
+6. Customer data inside a product is recorded as owned by the Product Team whose product holds it ("Customer data inside a product is recorded as the Product Team's"; Data Management & Security 16).
 
 ## Error behaviour
 
@@ -63,7 +65,7 @@ No data asset, owner's identity or personal data is written into this ontology r
 | An owner is to be recorded and the people concerned have not agreed it | `bss.declined.data-ownership-not-agreed` (*new*) | No owner is recorded; the suggestion is not relied on (guarantee 2) | Suggest another owner, or raise open question 4 where nobody accepts |
 | The assignment is asked to take over or hold a product's ontology | `bss.declined.product-ontology-stays-with-team` (existing) | Nothing of the ontology is taken over (guarantee 5) | Leaves the ontology with its Product Team |
 | The capability is asked to take over the loss, the restoration or the report from the Product Team | `bss.declined.data-loss-restoration-stays-with-team` (existing) | Nothing is taken over (guarantee 4) | The team's SRE keeps the loss and restores the data |
-| Ownership is to be named for customer data inside a product and whether such data is a business data asset owned here is not decided | `bss.undecided.customer-data-ownership-meaning` (*new*) | Nothing is assigned on an assumed reading | Stops and raises the open question (open question 1); Data loss recovery support establishes whose the data is with the team |
+| Customer data inside a product is to be recorded as owned by anyone other than the Product Team whose product holds it | `bss.declined.customer-data-owned-by-product-team` (*new*) | Nothing else is recorded (guarantee 6) | Records the Product Team as the owner |
 | An owner or steward is to be recorded and what an owner or a steward is (team, subdomain or role) is not decided | `bss.undecided.data-owner-and-steward-kind` (*new*) | Nothing is recorded in an assumed form | Stops and raises the open question (open question 2) |
 
 ## Rules enforced
@@ -88,12 +90,12 @@ Not reported, because the sources do not show it: any edge with the Product Team
 - Capability entry: [`../capabilities/business-data-ownership-assignment.md`](../capabilities/business-data-ownership-assignment.md)
 - Specification: [`../specifications/business-data-ownership-assignment.feature`](../specifications/business-data-ownership-assignment.feature)
 - Rules: [`../policies/data-catalog-leaves-product-ontologies-with-their-teams.md`](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md)
-- Decisions: Business Support domain map, Data governance & stewardship row ("Business data ownership"); Decisions from review, the two rows on customer data lost or corrupted without a security breach.
+- Decisions: Business Support domain map, Data governance & stewardship row ("Business data ownership"); Decisions from review, the two rows on customer data lost or corrupted without a security breach; Business Support decisions from the steward survey, Data Management & Security 16 (7 December 2026).
 - Cross-domain contracts it relies on: none. In this journey the ownership goes only to Data loss recovery support, in the same subdomain. The row "Data governance & stewardship | Help when customer data is lost or corrupted without a security breach | Out to the team" carries Data loss recovery support's help, not this capability's output; it still has no cross-domain contract.
 
 ## Open questions
 
-1. Whether customer data inside a product is a business data asset owned here, and what "whose it is" means in this journey (entry, open question 1).
+1. Decided (Data Management & Security 16): customer data inside a product is recorded as the Product Team's (entry, open question 1).
 2. What an owner and a steward are, whether the steward is the Data steward role, who agrees an owner's accountability, and whether a person is ever named (entry, open question 2).
 3. What starts an assignment and how it is kept current (entry, open question 3).
 4. Who settles it when nobody accepts accountability for an asset (entry, open question 4).

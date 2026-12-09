@@ -5,10 +5,13 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for mgmt:journey/escalated-deadlock-resolution, stage 2. The capability is a
 # proposal (label: Conflict coaching suitability check; the id keeps the earlier name).
-# No scenario covers a matter that holds both a disagreement and a complaint, what Business
-# Support must do when the person does not report, whether "conflict coaching was not the
-# applicable step" is recorded for the process history, or what is kept of a check: all are
-# open questions in the capability entry. No scenario states any law.
+# No scenario covers a matter that holds both a disagreement and a complaint, or what Business
+# Support must do when the person does not report: both are open questions in the capability
+# entry. What is kept of a check (team, date, result, no person or content; shown on
+# escalation only) follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md
+# (conflict 3, answer A), which replaces the reading of Coaching & Advice 2. The wording of
+# the result for a complaint follows ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-006).
+# No scenario states any law.
 Feature: Conflict coaching suitability check
   Before and during conflict coaching the Conflict coach checks whether the matter is
   a disagreement that coaching and advice can help with, or a conduct or wage complaint.
@@ -43,3 +46,24 @@ Feature: Conflict coaching suitability check
     Given the Conflict coach has judged a matter raised in conflict coaching
     When somebody outside the engagement asks what was said or whether a complaint was raised
     Then nothing that was said is passed on
+
+  Scenario: Only the fact of the check is kept, with no person or content
+    Given the Conflict coach has made a check
+    When Coaching & Advice keeps the check for the process history
+    Then it keeps that a check was made, on which team and date, and its result
+    And the result may be that conflict coaching was not the applicable step
+    And no person, no content and no reasons are kept
+    And the team and the Management Team keep nothing of it
+
+  Scenario: The result for a complaint names no kind of complaint
+    Given the Conflict coach has judged the matter to be a conduct or wage complaint
+    When Coaching & Advice keeps the check for the process history
+    Then the result reads only "not the applicable step: referred to the complaint route"
+    And it gives the team and the date
+    And it does not mention the complaint's kind, person, content or reasons
+
+  Scenario: The fact of a check is shown on escalation only
+    Given Coaching & Advice has kept the fact of a check
+    When the matter escalates to the Management Team and the Management Team asks which steps have been taken
+    Then the fact is shown in the list of steps
+    And without an escalation it is shown to nobody

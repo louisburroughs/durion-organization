@@ -11,6 +11,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, basis "proposal"; roles and journeys; none agreed)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/vendor-sourcing-and-selection
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Sourcing strategy and spend overview
@@ -54,6 +55,8 @@ Settled by a recorded decision:
 
 - A category approach is taken to bind a Product Team's own buying. It does not: Product Teams place their own orders and manage their own vendors within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2), and the only constraints a team must accept as they are, are Management-approved standards, Business Support's security and privacy policies, and legal and financial obligations (context-map design rules). The journey map records the same as a gap: any approach that would bind Product Teams' own buying needs a recorded decision.
 - The capability is asked to choose a supplier, place an order or pay. None is done here: those are vendor sourcing and selection, corporate purchasing and Payables (same policy, points 1 and 3).
+- A Product Team is asked to report its purchases for the overview. It is not: the overview shows team purchases from Payables' records, with no new duty on teams (decisions-steward-survey.md, Shared Operations 8; needs agreement from `pt-finance`).
+- A risk is seen with a vendor a Product Team uses. It goes to Enterprise risk, and nothing about the team's vendor is decided here (Shared Operations 8).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -62,8 +65,8 @@ Following from the capability's candidate mode (not a decision):
 Not settled; each is an open question:
 
 - What the buying categories are.
-- How what was paid, and what the teams bought themselves, reaches Procurement: no context-map row carries either.
-- Whether the overview may show a Product Team's own purchases at all, and to whom.
+- How Payables' records, which hold what was paid and what the teams bought themselves, reach Procurement, and how a team vendor's risk reaches Enterprise risk: no context-map row carries either.
+- To whom the overview may show a Product Team's own purchases.
 - Whether sourcing for a need must follow the approved category approach.
 - Whether a payee can be a person, so that the overview would carry personal data.
 
@@ -90,7 +93,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. No context-map row carries what was paid to each supplier from Payables to Procurement; the only row between them runs from Procurement to Payables ("Purchases for payment"). The graph has the source as an edge.
-2. No context-map row carries a Product Team's own purchases and vendors to Procurement, and whether a team must supply them is not decided. An obligation to report would be a new constraint on Product Teams, which needs a recorded decision. Needs agreement from `pt-finance`.
+2. Decided (Shared Operations 8): a Product Team's own purchases are shown from Payables' records, with no new duty on teams. Needs agreement from `pt-finance`. No context-map row yet carries Payables' records to Procurement.
 3. No context-map row carries the overview or the category approach from Procurement to Business Support's Sourcing & purchasing. Needs agreement from `bss-procurement-advisory`.
 4. What the buying categories are, and whether the Workplace technology planner's categories are the only ones named: nothing is recorded.
 5. Whether vendor sourcing and selection must follow the approved category approach, or only has it to hand. Stage 1 of *Managing a corporate vendor from selection to exit* names both capabilities with no order.

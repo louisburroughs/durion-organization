@@ -50,11 +50,12 @@ operations:
       - fact: "Placement options"
         to: "mgmt:role/people-and-pay-framework-steward"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [3]
+    preconditions: [1, 2, 3]
+    guarantees: [3, 10]
     errors:
       - "mgmt.not-ready.person-to-place-not-employed"
       - "mgmt.undecided.developing-employee-proposal-and-consent"
+      - "mgmt.not-ready.repeat-ask-without-stated-change"
     permission: "mgmt:permission/technical-team-placement/propose-placement-options"
     callers:
       roles:
@@ -87,11 +88,6 @@ operations:
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: always
-      - fact: "The Technical Team's selection of, or agreement to, the person"
-        from: "open"
-        personal_data: true
-        required: open
-        note: "No rule says whether it is needed, and no context-map row carries it."
     outputs:
       - fact: "The placement"
         to: "mgmt:subdomain/talent-acquisition"
@@ -99,13 +95,13 @@ operations:
       - fact: "The placement, for the record update"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5, 6, 7, 10]
     errors:
       - "mgmt.not-ready.person-to-place-not-employed"
-      - "tech.undecided.placement-or-own-selection"
       - "mgmt.undecided.developing-employee-proposal-and-consent"
       - "mgmt.undecided.placement-effect-on-record-and-pay"
+      - "mgmt.not-ready.repeat-ask-without-stated-change"
     permission: "mgmt:permission/technical-team-placement/record-placement"
     callers:
       roles:
@@ -113,7 +109,50 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether the Technical Team's own selection or agreement is needed (contract open question 1), and what the placement changes in the employment record, the agreement and pay (entry, open questions 4 and 5), are open."
+    open_note: "No further selection by the Technical Team is needed (steward survey Human Resources 8); the Technical Team admits the placed person by consensus, with no comparison (conflict 7); a declined placement returns here for a new decision (point 1; record-placement-decline). What the placement changes in the employment record, the agreement and pay (entry, open questions 4 and 5), are open."
+
+  - id: "mgmt:operation/technical-team-placement/record-placement-decline"
+    purpose: "Record that the Technical Team declined a placement, so that the placement returns to the role holder as an uncompleted placement."
+    kind: command
+    when_to_use: >-
+      Use it when the Technical Team has declined to admit a placed person, for the People and pay
+      framework steward to decide again: another placement, or the person stays where they are.
+    when_not_to_use: >-
+      It starts no selection, vacancy, applicant record or screening, and puts the person on no
+      Technical Team journey. It changes no employment fact and ends no employment. It records no
+      reason about the person and no comparison of people; only a team-level reason may be given.
+      It is not an appeal: a further placement into the same team is a new admission consensus.
+    inputs:
+      - fact: "The placement"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        required: always
+      - fact: "That the Technical Team declined the placement, with a team-level reason if one is given"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "Given by tech:capability/placed-person-admission (L1, confirmed by The Board, 9 December 2026), which records the decline with a team-level reason and no comparison of people; the context-map link points to Talent acquisition (point 1)."
+      - fact: "The Technical Team's record of whether it would consider another ask and what would have to change"
+        from: "tech:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: "L2. A team-level record, not a profile of the person; how long it is kept is open (Records management & retention)."
+    outputs:
+      - fact: "The uncompleted placement"
+        to: "mgmt:role/people-and-pay-framework-steward"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [3, 7, 9]
+    errors:
+      - "mgmt.not-ready.placement-not-decided"
+    permission: "mgmt:permission/technical-team-placement/record-placement-decline"
+    callers:
+      roles:
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "A limit on declines or a waiting period is the Technical Team's policy content and not set; no count of declines is kept (L2). How long decline records are kept is open (Records management & retention)."
 
   - id: "mgmt:operation/technical-team-placement/hand-over-placed-person"
     purpose: "Pass a placed person to the Technical Team for onboarding, with whether the person is a new hire or a developing employee."
@@ -137,11 +176,10 @@ operations:
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
     preconditions: [1]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 7]
     errors:
       - "mgmt.not-ready.placement-not-decided"
       - "mgmt.withdrawn.placement-withdrawn"
-      - "tech.undecided.placement-or-own-selection"
     permission: "mgmt:permission/technical-team-placement/hand-over-placed-person"
     callers:
       roles:
@@ -197,7 +235,8 @@ events:
     operation: "mgmt:operation/technical-team-placement/hand-over-placed-person"
 
 open_questions:
-  - "Whether the Technical Team's own selection or agreement is needed for a placed person is not decided; no operation asks for it or records it, and tech.undecided.placement-or-own-selection is listed where it can surface."
+  - "A placed person needs no further selection by the Technical Team, and a self-selected Technical Team hire skips placement (steward survey Human Resources 8). No operation receives a role-changing assessment outcome (contract guarantee 8); no context-map row carries it."
+  - "A declined placement returns to this capability (point 1, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md); no event is defined for the decline."
   - "The hand-over of the placement to Employment & separation, and any pay change to Talent retention, stay inside Human Resources; no event is defined for them."
   - "No operation records a withdrawal of a placement or its end; the handling is open (mgmt.withdrawn.placement-withdrawn)."
   - "The Technical Team's Membership coordinator and Talent pathway steward appear in the candidate journeys but no context-map row links Talent acquisition to their subdomains for a placement, so neither is a caller."

@@ -7,7 +7,8 @@
 #          Turning customer feedback into roadmap needs, stage 4),
 #          pt:catalog/contract/roadmap-prioritization (guarantees 1 and 2)
 # rules: pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: how customers are reached outside the account relationship; what a
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7; Product Evolution 19)
+# Not covered, because undecided: how customers are split between the two subdomains that reach them; what a
 # customer is told about feedback the round did not consider, or about timing; customers who have left
 # or asked not to be contacted.
 # See Open questions in capabilities/feedback-loop-closure.md.
@@ -35,7 +36,19 @@ Feature: Feedback loop closure
     When it is given
     Then it reaches the customer through the Customer success partner
 
+  Scenario: Customers hear the outcome through Customer success & accounts and Customer support
+    Given a reply has been approved
+    When it is given
+    Then it reaches customers through Customer success & accounts and Customer support
+    And it does not go directly from Customer feedback & discovery
+
   Scenario: A declined reply is not given
     Given a reply has been drafted from the agreed roadmap
     When the Customer insight steward declines it
     Then it is not given to the customer
+
+  Scenario: Feedback not yet in the body of feedback is added before a reply
+    Given a customer gave feedback that is not yet in the body of feedback
+    When a reply to the customer about that feedback is to be drafted
+    Then the feedback is first added to the body of feedback through Feedback collection and consolidation
+    And no reply about it is given before it is there

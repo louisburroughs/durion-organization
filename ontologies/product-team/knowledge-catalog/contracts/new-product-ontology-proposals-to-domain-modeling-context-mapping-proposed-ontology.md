@@ -11,7 +11,7 @@ context_map_link:
   carries: proposed ontology
   maps: [ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/new-product-ontology-proposals, pt:subdomain/domain-modeling-context-mapping]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/capability/proposed-ontology-drafting, pt:catalog/specification/proposed-ontology-drafting, pt:catalog/contract/proposed-ontology-drafting]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/capability/proposed-ontology-drafting, pt:catalog/specification/proposed-ontology-drafting, pt:catalog/contract/proposed-ontology-drafting, "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)"]
 ---
 
 # New product & ontology proposals to Domain modeling & context mapping, proposed ontology: cross-domain contract
@@ -72,7 +72,7 @@ An **agreed message** between two domains of one team.
 
 ## Open questions
 
-1. Which Domain modeling & context mapping is meant, and when: the proposing team's, while the proposal is prepared (`pt:journey/new-product-proposal`, stage 3), the new team's, after authorization (`pt:journey/initial-ontology-establishment`, stage 1), or both. If the new team's, the same proposed ontology also travels by Authorized venture handover, and the two must not become two versions.
+1. *Settled (Product Evolution 2):* the proposing team's, where the draft is kept as `status: draft` in its product ontology repository; it moves to the new product's own repository once the venture is authorized, so there is one version that travels.
 2. Whether anything flows back. The graph has the Domain modeler contribute modelling to the drafting; the context map shows one direction only.
-3. Which capability in Domain modeling & context mapping receives the proposed ontology is not named by the map; Strategic domain modeling is used at the same stage of `pt:journey/new-product-proposal`.
+3. *Settled (Product Evolution 2):* Strategic domain modeling drafts and holds the outline; Scope change modeling stays for changes to an existing product. The map still names no capability.
 4. The Technical Team's journey `tech:journey/new-product-ontology-start` takes the proposed ontology in at stage 1. No context-map row carries a proposed ontology to the Technical Team; this contract does not cover it.

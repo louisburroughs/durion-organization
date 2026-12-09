@@ -9,6 +9,8 @@ rule_kind: application-policy
 sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-080)
 ---
 
 # People risk is reported in aggregate only
@@ -18,6 +20,11 @@ Draft. Not agreed until the steward approves it.
 1. **Aggregates only.** People-risk signals reach Enterprise risk from Organizational well-being in aggregate, never as individual data.[^1]
 2. **Personal data stays inside Human Resources.** What the aggregate is made from stays in the Human Resources subdomain that holds it.[^2]
 3. **In Human Resources' own terms.** People risk is reported in Human Resources' own terms (the context map's example is "an attrition trend"); Risk & Compliance translates it into its risk taxonomy, and Human Resources never has to adopt that taxonomy.[^3]
+4. **Anonymised patterns too.** An anonymised pattern shared from a team's work (for example a coaching pattern) is bound by this rule as well as by Business Support's one rule on what may be shown at a walk or shared as a pattern: it crosses in aggregate only, never about one person.[^4]
+
+## Owner
+
+*Decided 9 December 2026 (open register, mgmt-080):* this policy is owned by `mgmt:subdomain/enterprise-risk`. Organizational well-being, Compliance (`mgmt:capability/government-inquiry-response`) and Business Support's anonymised pattern sharing are bound by it, not owners. The owner does not change who is bound.
 
 ## Classification
 
@@ -33,3 +40,4 @@ Draft. Not agreed until the steward approves it.
 [^1]: `ontologies/management/domain-models/domain-map.md`, Human Resources, Organizational well-being row ("aggregate people-risk signals for enterprise risk (never individual data)"); `ontologies/management/domain-models/context-map.md`, section 1, row "Organizational well-being | Enterprise risk | Aggregate people risk (no individual data)".
 [^2]: `ontologies/management/domain-models/domain-map.md`, Human Resources ("Personal data stays inside this domain"); `ontologies/management/domain-models/context-map.md`, section 2, Human Resources ("Personal data stays inside this domain").
 [^3]: `ontologies/management/domain-models/context-map.md`, section 2, "All domains → Risk & Compliance" ("Each domain reports in its own terms ... HR sends aggregates only").
+[^4]: `ontologies/business-support/domain-models/decisions-steward-survey.md`, Coaching & Advice 11 ("anonymised pattern sharing is also bound by the Management Team's aggregate-only policy").

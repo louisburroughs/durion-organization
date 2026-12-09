@@ -19,6 +19,10 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
+  - tech:catalog/contract/membership-change-handling
 ---
 
 # Member transfer handover: capability contract
@@ -41,7 +45,8 @@ Promises the team that selected a Technical Team member that it is handed, with 
 | --- | --- | --- | --- |
 | The hand-over to the receiving team | What the receiving team needs to know about the member's skills and remaining development needs | Membership & hiring of the receiving team: a Product Team (Membership coordinator, `pt:role/membership-coordinator`) or the Business Support Team (Business Support membership coordinator, `bss:role/bss-membership-coordinator`). No context-map row carries it (open question 2) | yes; held in Advancement & transfer pathways, and by the receiving team once handed over |
 | That the hand-over has been made | That the member's skills and remaining development needs have been handed over, without their content | Membership & hiring (Technical Team; graph: "adjustment of the Technical Team's membership after the move"); Advancement and transfer reporting (`tech:capability/advancement-and-transfer-reporting`), same subdomain | yes |
-| Notice of the agreed move to the Management Team | Open: whether this capability gives it, and what it holds (open question 1) | Open: Human Resources (Management Team); no capability receives it (`mgmt:journey/employee-transfer-between-teams`, stage 1, gap) | yes |
+
+No output goes to the Management Team: the named transfer outcome is reported in Advancement and transfer reporting (Talent Development 5). No TMLU record is handed over (Talent Development 4).
 
 ## Preconditions
 
@@ -57,6 +62,7 @@ No move date, vacancy, published role, budget result or approval is a preconditi
 2. Nothing about a member is handed over unless a receiving team has selected the member, and it is handed to that team ("Nothing is handed over about a member no receiving team has selected"; entry, Personal data).
 3. Nothing is handed over without the member taking part. A drafted summary, whoever or whatever drafted it, is not the hand-over and stays in the Technical Team ("A drafted summary is not the hand-over").
 4. The hand-over decides no transfer, ends and changes no employment, and adjusts no membership, role, pay, employment record or access: those sit in the receiving team's selection, in Membership change handling and in the Management Team ("The hand-over leaves the member's employment and membership as they are").
+5. No TMLU record goes with the hand-over: the Technical Team TMLU ends and its record stays closed in Responsibilities & TMLUs, and the receiving team negotiates its own; the hand-over tells the Management Team nothing, the transfer outcome being reported in Advancement and transfer reporting ("No TMLU and no notice to the Management Team go with the hand-over"; Talent Development 4 and 5).
 
 ## Error behaviour
 
@@ -67,7 +73,7 @@ No move date, vacancy, published role, budget result or approval is a preconditi
 | The member concerned has not taken part | `tech.not-ready.member-not-taking-part-in-hand-over` | Nothing is handed over; a draft stays in the Technical Team (guarantee 3) | Arranges the hand-over with the member |
 | The capability is asked to decide a transfer, adjust membership, or change the member's role, pay, employment record or access | `tech.declined.outside-member-transfer-handover` | Nothing changes (guarantee 4) | Goes to the receiving team's selection, to Membership change handling, or to the Management Team |
 | The member does not agree with what is to be handed over, or does not agree to the move | `tech.undecided.member-does-not-agree-to-hand-over` | Nothing is handed over | Stops and raises the open question (open question 3) |
-| The hand-over is asked to tell the Management Team of the agreed move | `tech.undecided.move-notice-to-management-not-defined` | The Management Team is told nothing by this capability | Stops and raises the open question (open question 1). The transfer outcome is reported in Advancement and transfer reporting |
+| The hand-over is asked to tell the Management Team of the agreed move, or to pass the member's TMLU record to the receiving team | `tech.declined.outside-member-transfer-handover` | The Management Team is told nothing by this capability and the TMLU record stays closed in the Technical Team (guarantee 5) | The transfer outcome is reported in Advancement and transfer reporting; the receiving team negotiates its own TMLU |
 | The move is not a selection by a Product Team or the Business Support Team: a member exchange, a team rebuilt by Product portfolio management, a move to the Management Team | `tech.undecided.hand-over-outside-receiving-teams` | Nothing is handed over | Stops and raises the open question (open question 5) |
 | More than skills and remaining development needs is asked for, or a role other than the receiving team's asks to see what was handed over | `tech.undecided.hand-over-content-not-defined` | Nothing more is handed over or shown | Stops and raises the open question (open question 4) |
 | The selection is withdrawn, or the member leaves, before the hand-over. Open: the handling (open question 6) | `tech.withdrawn.selection-withdrawn-before-hand-over` | Nothing is handed over | Open |
@@ -77,15 +83,16 @@ No move date, vacancy, published role, budget result or approval is a preconditi
 - `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`: precondition 1, guarantee 2 and the error `tech.not-ready.member-not-selected-by-receiving-team`.
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 4 (a hand-over ends nobody's employment).
 - `pt:catalog/policy/team-selects-members-from-the-technical-team`: the selection behind precondition 1 is the receiving Product Team's own; this contract takes it as a fact and approves nothing.
+- Technical steward survey decisions of 7 December 2026, Talent Development 4 and 5: guarantee 5.
 
 ## Related capabilities
 
-Edges to other capabilities of `mgmt:journey/employee-transfer-between-teams` only. Report only; proposed.
+Edges to other capabilities of `mgmt:journey/employee-transfer-between-teams`, and the edge from Membership change handling decided in Team Management 6. Report only; proposed.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/technical-team-member-selection` | precedes | `tech:capability/member-transfer-handover` | Already in the Product Team graph (from that capability's contract, guarantee 5). Precondition 1 here rests on it for a Product Team; left as `precedes` because a selection by the Business Support Team is another source of the same fact |
-| `tech:capability/member-transfer-handover` | parallel_with | `tech:capability/membership-change-handling` | Both in stage 1 of this journey and in stage 2 of `tech:journey/membership-adjustment-after-transfer`, "Agreement of the move date and handover"; neither produces a precondition of the other. `tech:journey/transfer-to-product-team` puts them in stages 4 and 5 (open question 7) |
+| `tech:capability/membership-change-handling` | requires | `tech:capability/member-transfer-handover` | The membership adjustment requires the hand-over: a membership change for a transfer is recorded only once the hand-over has been made (Technical steward survey, Team Management 6; `tech:catalog/contract/membership-change-handling`, precondition 4). Replaces the earlier `parallel_with` and `precedes` |
 | `tech:capability/member-transfer-handover` | precedes | `mgmt:capability/advancement-outcome-intake` | Stage 1 before stage 2 of this journey; `tech:journey/transfer-to-product-team`, stage 4 before stage 7. Mere order: the outcome reaches that capability from Advancement and transfer reporting, not from the hand-over |
 
 Not reported: an edge to `pt:capability/member-exchange`. The two share stage 1; no source says a hand-over is made in an exchange (open question 5). No edge to the capabilities of stages 3 to 5: no source shows the hand-over giving them anything.
@@ -100,12 +107,12 @@ Not reported: an edge to `pt:capability/member-exchange`. The two share stage 1;
 
 ## Open questions
 
-1. Whether this capability tells the Management Team of the agreed move, and what it would carry: the journey's stage 1 records that no Human Resources capability receives a transfer explicitly (entry, open question 1). Until decided, the capability stops on `tech.undecided.move-notice-to-management-not-defined`.
+1. *Closed (Talent Development 5):* this capability tells the Management Team nothing; Advancement and transfer reporting reports the named transfer outcome, after the TMLU is closed (Talent Development 4). `tech.undecided.move-notice-to-management-not-defined` is no longer raised here.
 2. No context-map row carries the hand-over to the receiving team, the receiving team's selection back to Advancement & transfer pathways, or anything between Advancement & transfer pathways and the Technical Team's own Membership & hiring (entry, open question 2). No cross-domain contract and no event could be written.
 3. Whether the member may object to what is handed over, or decline the move after being selected, and what follows (entry, open question 3).
 4. What the receiving team "needs to know", what is held back, who may see it and for how long (entry, open question 6). No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
 5. Whether a hand-over is made for a member exchange, for a team rebuilt by Product portfolio management or for a move to the Management Team, and to whom (entry, open question 5).
 6. A selection withdrawn, or a member who leaves, before the hand-over (entry, open question 7); `tech.withdrawn.selection-withdrawn-before-hand-over` is named with no rule behind it.
-7. Whether the hand-over comes before, with or after the adjustment of the Technical Team's membership and the agreement of the move date (entry, open question 8).
+7. *Partly closed (Team Management 6):* the adjustment of the Technical Team's membership requires the hand-over, so the hand-over comes first. Where the agreement of the move date falls is still open (entry, open question 8).
 8. Which role is accountable: the Mentor (graph) or the Talent pathway steward (the journeys' stage roles) (entry, open question 4).
 9. The Business Support side: its member selection does not mention Technical Team members and its context map does not mirror the availability row (entry, open question 9).

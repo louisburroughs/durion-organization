@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-083)
 ---
 
 # Sourcing strategy and spend overview: capability contract
@@ -27,7 +29,7 @@ Promises the Management Team a company-wide view of what is spent with which ven
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | What was paid to each supplier | Amounts paid, by supplier, for the corporation's purchases | Payables (graph edge). Open: no context-map row carries it | Open: a payee may be a person (entry, open question 8) | always |
-| The teams' own purchases and vendors | What a Product Team bought for itself and from which vendors | Purchasing & outside services, Product Team (graph edge; *Reviewing company-wide vendor spend*, stage 1). Open: no context-map row carries it, and whether a team supplies it is not decided | Open | Open (entry, open question 2) |
+| The teams' own purchases and vendors | What a Product Team bought for itself and from which vendors | Payables' records (Shared Operations 8: no new duty on teams). Open: no context-map row carries it | Open: a payee may be a person (entry, open question 8) | always |
 | The corporation's purchases and vendors | What Procurement ordered and which vendors it manages | Procurement (corporate purchasing; corporate vendor management) | no | always |
 | The workplace technology buying categories | The categories the workplace technology plan calls for | Workplace technology planner (graph, contributing role; Workplace technology & support, same domain) | no | when a category approach covers workplace technology |
 | The review point | That a review is due in the Management Team's own planning | Open (trigger of *Reviewing company-wide vendor spend*) | no | Open |
@@ -40,6 +42,7 @@ Promises the Management Team a company-wide view of what is spent with which ven
 | The approved category approach | How the corporation approaches a buying category | Procurement (vendor sourcing and selection); Workplace technology & support | no |
 | The overview and approach, for advice | The same facts, for use when advising Product Teams | Sourcing & purchasing, Business Support Team (graph edge; *Reviewing company-wide vendor spend*, stage 4). Open: no context-map row carries it | Open |
 | The declined category approach | That the Corporate buyer declined a drafted approach | Procurement | no |
+| A team vendor's risk | A risk seen in the overview with a vendor a Product Team uses | Enterprise risk (Shared Operations 8). Open: no context-map row carries it | no |
 
 ## Preconditions
 
@@ -54,6 +57,8 @@ Promises the Management Team a company-wide view of what is spent with which ven
 3. No category approach stands before the Corporate buyer has approved it, and a declined one does not stand ("No category approach stands before the Corporate buyer has approved it").
 4. Neither the overview nor a category approach is a condition of a Product Team's own buying, and no Product Team's purchase is approved or declined here ("A category approach does not bind a Product Team's own buying").
 5. Compiling the overview or approving an approach places no order, chooses no supplier and pays nothing (first scenario; `mgmt:catalog/policy/corporate-buying-sits-in-procurement`, points 1 and 3).
+6. The overview shows the teams' own purchases from Payables' records, and no Product Team is asked to supply anything for it (Shared Operations 8; "Team purchases are shown from Payables' records").
+7. A risk seen with a vendor a Product Team uses is passed to Enterprise risk; nothing is decided about the team's vendor here (Shared Operations 8; "A team vendor's risk goes to Enterprise risk").
 
 ## Error behaviour
 
@@ -69,7 +74,6 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | A category approach is applied as a condition of a Product Team's own purchase | `mgmt.not-permitted.category-approach-binds-no-product-team` | The Product Team's purchase is not approved or declined here (guarantee 4) | The Product Team buys within its limits; a binding approach needs a recorded decision |
 | The capability is asked to choose a supplier or place an order | `mgmt.not-permitted.spend-overview-places-no-order` | Nothing is chosen or ordered (guarantee 5) | Takes the need to vendor sourcing and selection or corporate purchasing |
 | Payments, or a team's own purchases, are to reach Procurement and no agreed message carries them | `mgmt.undecided.spend-overview-sources-not-agreed` | Nothing is taken over an assumed link | Stops and raises the open question (entry, open questions 1 and 2) |
-| It is needed whether a Product Team's own purchases, or another team's, are in the overview | `mgmt.undecided.team-purchases-in-spend-overview` | Open | Stops and raises the open question (entry, open questions 2 and 7) |
 | It is needed what the buying categories are | `mgmt.undecided.buying-categories-not-defined` | Open | Stops and raises the open question (entry, open question 4) |
 | It is needed for what period the overview is compiled or who may read it | `mgmt.undecided.spend-overview-period-and-readers` | Open | Stops and raises the open question (entry, open question 6) |
 | The overview or an approach is to be passed to Business Support's procurement advice | `mgmt.undecided.spend-overview-sharing-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 3) |
@@ -98,7 +102,7 @@ None reported. Vendor sourcing and selection (`mgmt:capability/vendor-sourcing-a
 ## Open questions
 
 1. The three hand-overs this capability rests on (from Payables, from Product Teams, to Business Support's Sourcing & purchasing) have no context-map row (entry, open questions 1 to 3).
-2. Whether a Product Team's own purchases are in the overview, and whether a team must supply them (entry, open question 2). Needs agreement from `pt-finance`.
+2. Decided (Shared Operations 8): the teams' own purchases are shown from Payables' records, with no new duty on teams, and a team vendor's risk goes to Enterprise risk. Agreement from `pt-finance` given on 9 December 2026 (pt-083): the overview is built from Payables' records of team purchases, adds no reporting duty to the team, and guarantee 10 of the Product Team's `product-purchasing` stands. The rows from Payables and to Enterprise risk are still missing.
 3. Guarantees 2 and 3 rest on a candidate mode; who approves a category approach is open (entry, open question 9).
 4. Whether a later declined draft leaves an earlier approved approach standing: not recorded.
 5. Whether the overview carries personal data (entry, open question 8).

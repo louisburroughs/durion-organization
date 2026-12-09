@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
 ---
 
 # Shared model fault notification: capability contract
@@ -28,7 +29,7 @@ Promises a team that governs a registered model, once it has found the model fau
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The raised fault or withdrawal | That the governing team has found a registered model faulty or has withdrawn it, naming the model | The governing team: Domain modeling & context mapping of the Product Team that built the model (Domain modeler, Catalog steward; `tech:journey/shared-model-fault-or-withdrawal`, stage 1). An input fact, not a request to approve | no | always |
+| The raised fault, withdrawal or new version | That the governing team has found a registered model faulty, has withdrawn it, or has released a new version of it (Product Ontology 16), naming the model | The governing team: Domain modeling & context mapping of the Product Team that built the model (Domain modeler, Catalog steward; `tech:journey/shared-model-fault-or-withdrawal`, stage 1). An input fact, not a request to approve | no | always |
 | The registry entry | The registered model with its governing team | Shared semantic model registry (Semantic model registration) | no | always |
 | The recorded adopters | Every team recorded as having adopted the model, with the version adopted | Shared semantic model registry (Model adoption record; `tech:journey/shared-model-fault-or-withdrawal`, stage 2) | no | always |
 
@@ -53,8 +54,10 @@ Promises a team that governs a registered model, once it has found the model fau
 3. The warning asks no approval and gives none, changes nothing in an adopting team's product ontology, and leaves the team's response to the team ("The warning asks no approval and changes nothing in an adopting team's ontology"; context-map design rules; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2).
 4. The capability never changes the model or its governance, and does not change the model's registry entry ("The warning changes neither the model nor its governing"; policy point 1; the registry entry is updated at a later stage, `tech:journey/shared-model-fault-or-withdrawal`, stage 5).
 5. Where no team is recorded as having adopted the model, no warning is sent and that is recorded for the governing team to see ("A model no team is recorded as having adopted"). *Proposed:* the record of it.
+6. Every new version of an adopted model is notified to the recorded adopting teams, as faults and withdrawals are ("Every recorded adopting team is told of a new version"; decided 7 December 2026, Product Ontology 16).
+7. The warning states no duty or deadline to act: the adopting team decides when to act and records the risk ("The adopting team decides when to act"; decided 7 December 2026, Product Ontology 16).
 
-Not promised, because nothing recorded supports it: any duty, or time limit, for an adopting team to act (entry, open question 1); a warning about a superseded model or a new version (entry, open questions 2 and 3); a warning to a team that uses the model without a recorded adoption (entry, open question 6); a description of the fault or correction guidance in the warning (entry, open question 8).
+Not promised, because nothing recorded supports it: a warning about a superseded model (entry, open question 2); a warning to a team that uses the model without a recorded adoption (entry, open question 6); a description of the fault or correction guidance in the warning (entry, open question 8).
 
 ## Error behaviour
 
@@ -67,7 +70,6 @@ Not promised, because nothing recorded supports it: any duty, or time limit, for
 | The teams recorded as having adopted the model cannot be read from Model adoption record | `tech.not-ready.model-adopters-not-readable` | No warning is sent; the raising stands | Tries again once the adoption record can be read |
 | The governing team raises that the model is superseded, or the warning must state a registry status, and no registry status says what follows | `tech.undecided.registered-model-status-not-defined` (existing) | No warning is sent on an assumed status | Stops and raises the open question (entry, open question 2) |
 | The capability is asked to judge the fault, change or withdraw the model, change its registry entry, approve or require a team's response, or change a team's ontology | `tech.declined.outside-shared-model-fault-notification` | Nothing is judged, changed, approved or required (guarantees 3 and 4) | The governing team changes its model; Semantic model registration updates the entry; each adopting team decides its own response |
-| It must be said whether, or by when, a warned team must act, or whether it may keep using the model meanwhile | `tech.undecided.shared-model-warning-action-not-defined` | The warning states no duty to act | Stops and raises the open question (entry, open question 1) |
 | A recorded adopting team cannot be reached (its product handed over, retired or sold, or the team rebuilt) and no rule says who receives the warning | `tech.undecided.shared-model-warning-recipient-not-defined` | The warnings to the other adopting teams stand; this one is recorded as not sent | Stops and raises the open question (entry, open question 4) |
 | A warning or the record of warnings is asked for and none is recorded | `tech.not-found.shared-model-warning-not-found` | Nothing changes | Checks which model and team are meant |
 
@@ -97,9 +99,9 @@ Outside this journey and not reported as an edge here: precondition 3 holds only
 
 ## Open questions
 
-1. Whether a warned team must act, by when, and whether it may keep using the model meanwhile (entry, open question 1).
-2. Registry statuses, and whether a superseded model is warned about (entry, open question 2).
-3. Notices of a new version or other change are carried by no capability of stage 1 (entry, open question 3).
+1. Settled 7 December 2026 (Product Ontology 16): the team decides when to act and records the risk (guarantee 7).
+2. The names of registry statuses, and whether a superseded model is warned about (entry, open question 2); faulty and withdrawn models stay findable with a warning.
+3. Settled 7 December 2026 (Product Ontology 16): new versions are notified (guarantee 6). The graph description still names only faults and withdrawals (entry, open question 3).
 4. Who receives a warning for an adopting team that can no longer be reached (entry, open question 4).
 5. The cross-domain contract does not list the raising or the warning (entry, open question 5).
 6. Guarantees 1 and 5 rest on candidate journeys, the candidate mode and the draft context maps, not on a recorded decision.

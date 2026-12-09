@@ -4,11 +4,14 @@
 # capability: pt:capability/permissions-catalog-maintenance
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 19);
-#          guidelines/product-ontology/05-contracts-and-tools.md (Established); guidelines rules 8 and 9 (Established)
+#          guidelines/product-ontology/05-contracts-and-tools.md (Established); guidelines rules 8 and 9 (Established);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7 and 10)
 # rules: pt:catalog/policy/catalog-updated-before-behavior-changes, bss:catalog/policy/access-follows-access-policy
-# Not covered, because undecided: access capabilities and the lexicon; whether the record travels to Product
-# engineering on the contracts row; how it meets Business Support's access policy and agent identities; CI
-# controls (rule 14, Proposed). See Open questions in capabilities/permissions-catalog-maintenance.md.
+# Decided 7 December 2026: permissions come first and access capabilities sit here; the lexicon sits in MCP catalog
+# generation (Product Ontology 7); a missing or stale entry is a finding for the team's release decision, blocking only
+# under an approved standard or a check the team adopted (Product Ontology 10).
+# Not covered, because undecided: whether the record travels to Product engineering on the contracts row; how it
+# meets Business Support's access policy and agent identities. See Open questions in capabilities/permissions-catalog-maintenance.md.
 Feature: Permissions catalog maintenance
 
   Scenario: The permissions each operation requires are recorded once approved
@@ -39,3 +42,21 @@ Feature: Permissions catalog maintenance
     When an operation that requires it is called
     Then the caller's authorization is enforced when the operation runs
     And neither the record nor a filtered list of tools is taken as granting access
+
+  Scenario: Permissions are recorded before any exposure to the product's AI agent
+    Given an operation has no approved entry in permissions.yaml
+    When its exposure to the product's AI agent is considered
+    Then the operation is not available for exposure until its entry is approved
+
+  Scenario: Access capabilities bundle recorded permissions
+    Given permissions are recorded in permissions.yaml
+    When a job-shaped bundle of permissions is defined as an access capability
+    Then the access capability is kept with the permissions record
+    And it names only permissions the record holds
+    And it stands only once the Contract and tool curator approves it
+
+  Scenario: A missing entry is a finding for the team's release decision
+    Given an operation has no entry in permissions.yaml
+    When the pipeline checks the record
+    Then the missing entry is reported to the team's release decision
+    And the release is stopped by it only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking

@@ -32,8 +32,9 @@ operations:
       funding and capacity in a roadmap round.
     when_not_to_use: >-
       A proposal is not the R&D fund. Do not use it to split the profit share,
-      to order the roadmap or to change the operating budget. Whether a trial
-      is funded from the R&D share is not decided.
+      to order the roadmap or to change the operating budget. Before a profit
+      share exists, a trial is funded from the operating budget, not here
+      (Product Evolution 6).
     inputs:
       - fact: "The R&D portion: the part of the period's profit participation the team agreed for R&D"
         from: "pt:subdomain/profit-participation-allocation"
@@ -55,12 +56,12 @@ operations:
         to: "pt:role/profit-participation-steward"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [2, 3, 6]
+    guarantees: [2, 3, 6, 7]
     errors:
       - "pt.not-ready.profit-share-split-not-agreed"
       - "pt.not-ready.r-d-work-not-named"
+      - "pt.not-found.r-d-fund-not-found"
       - "pt.undecided.r-d-commitment-beyond-r-d-portion"
-      - "pt.undecided.innovation-trial-funding-source"
       - "pt.undecided.profit-share-split-without-distributable-profit"
     permission: "pt:permission/r-d-fund-allocation/propose-r-d-commitment"
     callers:
@@ -70,14 +71,15 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3, 4 and 5: the funding source of an innovation trial, a commitment larger than the R&D portion, and what named R&D work is."
+    open_note: "Contract open questions 4 and 5: a commitment larger than the R&D portion, and what named R&D work is. The funding source of a trial is settled (Product Evolution 6)."
 
   - id: "pt:operation/r-d-fund-allocation/record-r-d-commitment"
     purpose: "Record the commitment of the R&D fund to named R&D work that the team has agreed, and make it available to Product roadmap & improvement."
     kind: command
     when_to_use: >-
-      Use it once the Product Team has agreed the proposed commitment by
-      consensus.
+      Use it once the Product Team has agreed by consensus the split that
+      holds the proposed commitment; that consensus commits the fund
+      (Product Evolution 6).
     when_not_to_use: >-
       Never on a vote, a tie-breaker, a modelled option or a decision from
       outside the team. It orders no roadmap item, changes no operating budget
@@ -88,17 +90,17 @@ operations:
         personal_data: false
         required: always
         note: ""
-      - fact: "That the Product Team has agreed the commitment by consensus"
+      - fact: "That the Product Team has agreed by consensus the split that holds the commitment"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "No context-map row carries it (contract open question 9); whether a consensus of its own is needed is contract open question 1."
+        note: "No consensus of its own (Product Evolution 6). No context-map row carries it (contract open question 9)."
     outputs:
       - fact: "The committed R&D fund: what the team committed from its R&D portion, and to which named R&D work"
         to: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4, 6]
+    guarantees: [1, 3, 4, 6, 8]
     errors:
       - "pt.not-ready.profit-share-split-not-agreed"
       - "pt.not-ready.r-d-work-not-named"
@@ -107,7 +109,6 @@ operations:
       - "pt.declined.vote-or-tie-breaker"
       - "pt.not-permitted.r-d-fund-committed-outside-the-team"
       - "pt.undecided.r-d-fund-carry-over"
-      - "pt.undecided.decision-revisiting"
     permission: "pt:permission/r-d-fund-allocation/record-r-d-commitment"
     callers:
       roles:
@@ -115,7 +116,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 6: whether the commitment needs its own consensus, carry-over, and changing a commitment once made."
+    open_note: "Contract open question 2: carry-over. Settled: the split's consensus commits the fund (Product Evolution 6); a commitment is reopened only by consensus on a changed split (Management 7)."
 
   - id: "pt:operation/r-d-fund-allocation/read-r-d-fund"
     purpose: "Read the R&D fund the team has committed for a period, and the work it is committed to, or learn that none has been committed."
@@ -164,6 +165,6 @@ events:
     operation: "pt:operation/r-d-fund-allocation/record-r-d-commitment"
 
 open_questions:
-  - "Whether committing the R&D fund needs a consensus decision of its own, or is settled with the split (contract open question 1); a builder cannot fix the record operation's precondition until it is answered."
+  - "Settled (Product Evolution 6): the split's consensus commits the R&D fund; trials come from the operating budget until a profit share exists."
   - "The named R&D work is an input with no recorded source (contract open question 5)."
   - "No context-map row carries the proposed or the agreed commitment between Profit participation allocation and Consensus decisions & escalation (contract open question 9)."

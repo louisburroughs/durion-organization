@@ -7,11 +7,13 @@
 #          ontologies/management/domain-models/context-map.md (section 3, Insurers and Enterprise risk),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stage 4;
 #          mgmt:journey/insurance-claim),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
-# Written for one journey (defending a lawsuit or claim). Not covered, because undecided: how much control the
-# insurer takes over the defence; who may bind cover; when an insurer must be notified; a claim that is not
-# covered; placing and renewing cover; risk surveys.
+# Written for one journey (defending a lawsuit or claim), with the steward survey's decisions on losses from any
+# team and insurers' conditions. Not covered, because undecided: what the policy's consent terms say; who may bind
+# cover; when an insurer must be notified; a claim that is not covered; placing and renewing cover; risk surveys.
 # See Open questions in capabilities/insurance-programme-management.md.
 Feature: Insurance programme management
 
@@ -39,3 +41,24 @@ Feature: Insurance programme management
     And the notification could not be handed over for the insurer
     When the notification is asked for as made
     Then it is not recorded as made
+
+  Scenario: A loss that may be insured is taken in from any team or incident
+    Given a team or domain has a loss that may be covered by insurance
+    And the loss comes from an incident below the level of a declared emergency, or is a first-party loss
+    When the team or domain gives notice of the loss to Enterprise risk
+    Then the notice is taken in by Insurance programme management
+    And the Enterprise risk officer decides whether the insurer is notified
+    And no other capability notifies the insurer
+
+  Scenario: Insurers' conditions for hires reach Talent acquisition from Insurance programme management
+    Given an insurer requires conditions of the people the corporation hires
+    When the conditions are passed on for the conditions of employment
+    Then they reach Talent acquisition from Insurance programme management
+    And the conditions the risk position requires are supplied by Risk assessment and treatment and passed with them
+
+  Scenario: Counsel and settlement on an insured claim are checked against the policy's consent terms
+    Given a claim against the corporation is insured
+    When outside counsel is to be instructed, or a settlement agreed, in Disputes & claims
+    Then the policy's consent terms are checked in Insurance programme management
+    And the Disputes and claims coordinator is told what they require before counsel is instructed or the settlement agreed
+    And the defence stays directed in Disputes & claims

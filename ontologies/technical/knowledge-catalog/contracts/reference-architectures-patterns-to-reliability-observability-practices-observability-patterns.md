@@ -23,6 +23,7 @@ sources:
   - tech:catalog/specification/observability-pattern-design
   - tech:catalog/contract/observability-pattern-design
   - tech:catalog/contract/observability-pattern-adoption
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-077)
 ---
 
 # Observability patterns: cross-domain contract
@@ -51,7 +52,7 @@ A drafted or declined pattern is not exposed (capability contract, guarantee 2).
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing from Reliability & observability practices to make a pattern available | The pattern is described from the reference architecture | no | Open: whether the Observability tooling engineer's view is asked before approval (capability entry, open question 3) |
+| Consultation on a pattern by the Observability tooling engineer role | A view on the pattern, given to Reference architectures & patterns before the pattern is approved (the return flow that makes this row two-way; decided in the open register, tech-077) | no | Before the Reference architect approves the pattern |
 
 ## Permitted interactions
 
@@ -60,7 +61,7 @@ This is an agreed message between two Technical Team domains, supplier to custom
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Reference architectures & patterns | Make approved patterns available; say what a pattern is for | Make a drafted or declined pattern available; make a pattern binding on any team; install, operate or monitor anything in a product |
-| Reliability & observability practices | Read approved patterns and draft practices and tooling from them (Observability pattern adoption) | Treat a drafted pattern as approved; treat a pattern or a practice as binding on a team |
+| Reliability & observability practices | Read approved patterns and draft practices and tooling from them (Observability pattern adoption); be consulted on a pattern, through the Observability tooling engineer role, before it is approved | Treat a drafted pattern as approved; treat a pattern or a practice as binding on a team |
 
 ## Shared meaning
 
@@ -88,6 +89,6 @@ This is an agreed message between two Technical Team domains, supplier to custom
 ## Open questions
 
 1. What a pattern contains (capability entry, open question 1): the Exposed row cannot say more until it is defined.
-2. Whether the Observability tooling engineer's view is asked before approval (capability entry, open question 3), which would add a Required row.
+2. Closed (open register, tech-077): the Observability tooling engineer role is consulted on a pattern before it is approved, which makes the row two-way; the Required row records it. How the consultation is asked and recorded is not stated in the decision.
 3. Whether anything comes back: a team's monitoring need reported to Reliability & observability practices (`tech:journey/monitoring-tooling-lifecycle`, trigger) has no row back to Reference architectures & patterns.
 4. Personal data a pattern may tell a team to capture, and which Business Support policy applies (capability entry, open question 5).

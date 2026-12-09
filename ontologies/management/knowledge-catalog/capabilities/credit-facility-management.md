@@ -10,11 +10,17 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/cash-flow-and-treasury-management
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-059)
 ---
 
 # Credit facility management
 
-Arranges and maintains credit facilities with banks and lenders, including covenant reporting. In the journey *Allocating capital and funding envelopes across the product portfolio* it supplies one thing: the credit facilities in place and the borrowing capacity available under them, as a funding source for the forecast (stage 2). This entry also records what the maps settle about arranging a facility and reporting on its covenants; approval to borrow is not settled.
+Arranges and maintains credit facilities with banks and lenders, including covenant reporting. In the journey *Allocating capital and funding envelopes across the product portfolio* it supplies one thing: the credit facilities in place and the borrowing capacity available under them, as a funding source for the forecast (stage 2). This entry also records what the maps settle about arranging a facility and reporting on its covenants. Borrowing is agreed by the Management Team's consensus and then approved by the board through Board reporting; a signatory on Governance's list signs and outside legal counsel supports the documents (Finance & Investor Relations 2, 7 December 2026).
 
 ## Where it sits
 
@@ -26,7 +32,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Treasurer (`mgmt:role/treasurer`).
 - Contributing: Financial controller (`mgmt:role/financial-controller`): financial figures for covenant reporting.
-- In the journey *Arranging and maintaining a credit facility* the journey map also names the Corporate secretary (signing authority register) and Business Support's Contract counsel at the arrangement stage; neither is a contributor to this capability in the graph.
+- In the journey *Arranging and maintaining a credit facility* the journey map also names the Corporate secretary (signing authority register) at the arrangement stage, who is not a contributor to this capability in the graph. The arrangement stage uses the Treasurer, the Corporate buyer and Business Support's Regulatory advisor, and no longer Contract counsel (open register item mgmt-059).
 
 ## How it is done
 
@@ -49,10 +55,11 @@ Settled by a recorded decision or a map:
 - A covenant report has been drafted and no role holder has approved it: it does not go to the lender (graph, mode reason; a candidate).
 - A covenant report is to leave the company: it passes the disclosure gate in Governance and Compliance like anything else that leaves (Management context map, section 3). How that gate works for a lender is not recorded; see Open questions.
 - There is no facility in place: the borrowing capacity available is none, and that is the answer the forecast gets.
+- Borrowing the Management Team has not agreed by consensus, or the board has not approved through Board reporting: the facility is not recorded as in place (Finance & Investor Relations 2).
 
 Not settled; each is an open question:
 
-- Borrowing is to be approved. Who may approve borrowing is not recorded (gap in `mgmt:journey/credit-facility-lifecycle`, stage 2).
+- The board refuses borrowing: what follows is not recorded.
 - A covenant is at risk or is not met.
 - The financial figures for a covenant report are from a period that is not closed.
 - A facility's covenants limit what the capital allocation may do (capital allocation entry, open question 9).
@@ -88,11 +95,11 @@ No outside evidence is in the RAG for this capability, and no facility agreement
 
 ## Open questions
 
-1. **Who may approve borrowing.** The journey map leaves it open between Management Team consensus, the CEO and the board (gap in `mgmt:journey/credit-facility-lifecycle`, stage 2). No scenario arranges a facility; the specification says only what makes a facility count as in place.
+1. **Who may approve borrowing: settled.** Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). Stage 2 of `mgmt:journey/credit-facility-lifecycle` still needs the consensus and board stages.
 2. How the borrowing capacity of a facility enters the forecast of available cash and funding sources (cash flow and treasury management entry, open question 3).
 3. How the disclosure gate in Governance and Compliance applies to a covenant report: who passes it, and whether each report is passed or a standing arrangement covers reports a facility agreement requires. No context-map row runs from Capital planning to Governance or Compliance for it.
 4. What happens when a covenant is at risk or is not met, and whether that is reported to Enterprise risk as financial exposure.
 5. Whether covenant figures may come from a period that is not closed.
 6. Who approves a covenant report: the graph names only the accountable role. A role question (Management domain map, open questions).
-7. How Business Support's legal support for the facility agreement is asked for: the journey map names Contract counsel at the arrangement stage; this entry rests on no context-map row for it.
+7. **Legal support: settled.** Outside legal counsel supports the facility documents, not Business Support's Contract counsel (Finance & Investor Relations 2). The journey map's arrangement stage still names Contract counsel; how counsel is instructed is settled by conflict 26 (confirmed 9 December 2026): through Corporate purchasing (Procurement), instructed by Capital planning for a credit facility with no investor audience (point 5, confirmed 9 December 2026: one instructing subdomain is named and recorded for each engagement, Finance & Investor Relations decides which applies, and Legal advises and does not instruct), with checks in proportion and urgent engagements not gated; Risk & Compliance's route for disputes and inquiries is unchanged. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from Capital planning to External legal counsel (instruction from the named instructing subdomain; advice, drafts and filings back); the engagement stays on Procurement's Suppliers row. **Decided (open register items mgmt-056 and mgmt-059, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; Capital planning instructs through the new capability `mgmt:capability/financing-counsel-instruction`; and the journey's stage "Arrangement with the lender" uses the Treasurer, the Corporate buyer and Business Support's Regulatory advisor (advising on request) in place of Contract counsel. Which role instructs stays a parked role question (open register item mgmt-111).
 8. Outside evidence is missing (US first, Delaware for the entity, federal law and the states involved; then Canada): whether the corporation's governing documents or Delaware corporate law reserve approval of borrowing to the board; what lending, security-interest or disclosure law requires of a borrower and its covenant reports; what an investor agreement says about taking on debt. None is in the RAG, and nothing here states it.

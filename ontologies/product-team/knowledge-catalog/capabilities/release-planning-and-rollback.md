@@ -13,6 +13,10 @@ sources:
   - pt:catalog/contract/incident-response
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - tech:catalog/contract/incident-practice-guidance
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # Release planning and rollback
@@ -63,10 +67,12 @@ Settled by a recorded decision or a catalog source:
 - **Deployment is not done here.** An approved release is deployed in Release deployment, which does not roll a failed release back (`pt:catalog/contract/release-deployment`, guarantee 5, and its error `pt.undecided.failed-deployment-state`: "roll-back is Release planning and rollback's").
 - **The team handles its own incident.** Below the level of a declared emergency, the product incident is handled in the team, coordinated by the Incident coordinator; a person commands a serious incident and decides its trade-offs (`pt:catalog/contract/incident-response`, guarantees 1 and 5; Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"). A roll-back during an incident is part of that handling; referral to the Management Team is not done here.
 - **Practices are offers.** The Technical Team's release and roll-back practices are adopted by the team on demonstrated value; the Technical Team runs nothing in production (Product Team context map, design principle 2; `tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`, Permitted interactions; `tech:catalog/contract/incident-practice-guidance`).
+- **A roll-back during a product incident** is decided by the Incident coordinator and carried out by the Delivery engineer (decided 7 December 2026, Product Development 1).
+- **The pre-release report is weighed, not blocking.** Catalog stewardship & change control gathers its findings into one report for the release; the team weighs it, and only an approved standard can make a check blocking (Product Ontology 10 and 11).
+- **A roll-back is reported to Catalog stewardship & change control.** Help content reverts with the release, and the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
 
 Not settled; each is an open question:
 
-- Who decides a roll-back during a product incident: the Incident coordinator, who commands the incident, or the Delivery engineer, who owns this capability.
 - How the team agrees a release carrying higher risk, consensus or a delegated call (gap, `pt:journey/production-release`, stage 1).
 - Notice of a release to customers themselves (gap, `pt:journey/production-release`, stage 3); only notice to Customer support has a source.
 - What state production is in after a failed deployment, before a roll-back (`pt.undecided.failed-deployment-state`).
@@ -100,7 +106,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `tech:jo
 
 ## Open questions
 
-1. **Who decides a roll-back during a product incident.** The Incident coordinator commands a serious incident and decides its trade-offs (`pt:catalog/contract/incident-response`, guarantee 5); the Delivery engineer owns this capability and accepts the deployment risk. Which of them approves the roll-back is not recorded. For the steward.
+1. **Who decides a roll-back during a product incident.** The Incident coordinator commands a serious incident and decides its trade-offs (`pt:catalog/contract/incident-response`, guarantee 5); the Delivery engineer owns this capability and accepts the deployment risk. Settled on 7 December 2026 (Product Development 1): the Incident coordinator decides the roll-back and the Delivery engineer carries it out.
 2. **Who approves a release and how a higher-risk release is agreed** (gap, `pt:journey/production-release`, stage 1; `pt:catalog/contract/release-deployment`, open question 1). Whether accepting the deployment risk here is the approval for deployment Release deployment needs is not recorded.
 3. **Notice to customers themselves** of what a release changes: no capability covers it (gap, `pt:journey/production-release`, stage 3).
 4. **No context-map row** carries notice of a release from DevOps to Customer support, or planned work from Project management to DevOps; the graph shows both.

@@ -7,11 +7,18 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Team budget & profit-share allocation", "Consensus decisions & escalation");
 #          ontologies/business-support/domain-models/journey-map.md ("Allocating the team's profit share", stages 1, 3 and 4);
 #          ontologies/management/domain-models/journey-map.md ("Paying the bonuses a team allocates", stages 1 and 2);
-#          ontologies/business-support/knowledge-graph/graph.yaml (roles of the budget steward and the consensus steward)
+#          ontologies/business-support/knowledge-graph/graph.yaml (roles of the budget steward and the consensus steward);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11, Financial Advisory 11,
+#          Coaching & Advice 1); ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 # Scope: mgmt:journey/profit-share-bonus-payout, stage 2, for the Business Support Team's own share.
+# Decided 7 December 2026 (steward survey): every team's allocation reaches Bonus payout by one route, with the team's
+#          recorded decision, and nothing is paid while consensus fails (Management, Human Resources 13); a failed consensus
+#          follows the common route (Technical, Team Management 2; Coaching & Advice 1); the effect of a profit-rule change is
+#          explained before its effective date (Financial Advisory 11).
 # Not specified because undecided: uses of the share other than payments to members; a person who joined or left during
-#          the period; a member's personal stake; what follows a failed consensus; an allocation that does not add up to the
-#          share; how the agreed allocation reaches Payroll & benefits. See Open questions in capabilities/profit-share-allocation.md.
+#          the period; a member's personal stake; an allocation that does not add up to the share; the context-map row that
+#          carries the agreed allocation to Payroll & benefits. See Open questions in capabilities/profit-share-allocation.md.
 Feature: Profit-share allocation
   Allocating among members the Business Support Team's agreed percentage of total company profits.
 
@@ -42,3 +49,30 @@ Feature: Profit-share allocation
   Scenario: An allocation leaves base pay unchanged
     When the team reaches consensus on the allocation
     Then each member's base pay stays the published rate for the member's role
+
+  # Steward survey, Team Management 11 (7 December 2026).
+  Scenario: The profit share stays outside the operating budget
+    When the team reaches consensus on the allocation
+    Then the allocated share is not added to the team's operating budget
+    And it is not drawn from the team's operating budget
+
+  # Management steward survey, Human Resources 13 (7 December 2026).
+  Scenario: The agreed allocation goes to Bonus payout with the team's recorded decision
+    When the team reaches consensus on the allocation and the decision is recorded
+    Then the agreed allocation is passed to Bonus payout in Payroll & benefits by the route every team's allocation takes
+    And the team's recorded decision goes with it
+    And the allocation stays in the team's own records
+
+  # Technical steward survey, Team Management 2; Coaching & Advice 1 (7 December 2026).
+  Scenario: A failed consensus on the allocation follows the common route
+    When the team cannot reach consensus on the allocation
+    Then nothing is passed on for payout and nothing is paid
+    And the matter goes to consensus facilitation, then to escalation to Governance
+    And the outcome returns the matter to the team, which must reach consensus itself
+
+  # Steward survey, Financial Advisory 11 (7 December 2026).
+  Scenario: A profit-rule change is explained before it applies
+    Given the Management Team changes the profit rules with an effective date
+    When the team is told of the change
+    Then it is told the effect on its profit participation before the effective date, on a modelled figure that states the date
+    And the team changes no rule

@@ -4,11 +4,15 @@
 # capability: pt:capability/api-documentation
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          guidelines/product-ontology/05-contracts-and-tools.md (Document at the point of implementation; Generate the
-#          human and machine interfaces; both Established); guidelines rule 8 (Established)
+#          human and machine interfaces; both Established); guidelines rule 8 (Established);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8 and 10)
 # rules: none in a catalog; guidelines rules 7 and 8 (Established)
-# Not covered, because undecided: whether missing or stale documentation is rejected in the pipeline (rule 14,
-# Proposed); which source wins when the implementation metadata and the contract differ; the limits on
-# AI-written text. See Open questions in capabilities/api-documentation.md.
+# Decided 7 December 2026: documentation goes on to guide 5 when no Technical standard is maintained; "stale" means out
+# of step with the capability contract or the OpenAPI document (Product Ontology 8); missing or stale documentation is a
+# finding for the team's release decision, blocking only under an approved standard or a check the team adopted
+# (Product Ontology 10).
+# Not covered, because undecided: which source wins when the implementation metadata and the contract differ; the
+# limits on AI-written text. See Open questions in capabilities/api-documentation.md.
 Feature: API documentation
 
   Scenario: Every API operation is documented completely
@@ -32,3 +36,15 @@ Feature: API documentation
     Given explanatory text for an operation has been written by AI within set limits
     When the documentation is published
     Then the Contract and tool curator reviews the text afterwards
+
+  Scenario: Documentation goes on to guide 5 when no Technical standard is maintained
+    Given the Technical Team maintains no documentation standard the team has adopted
+    When the API documentation is generated
+    Then it is written to guide 5
+    And it is not held back for want of a standard
+
+  Scenario: Stale documentation is a finding for the team's release decision
+    Given an operation's documentation is out of step with its capability contract or with the OpenAPI document
+    When the documentation is checked in the pipeline
+    Then it is reported as stale to the team's release decision
+    And the release is stopped by it only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking

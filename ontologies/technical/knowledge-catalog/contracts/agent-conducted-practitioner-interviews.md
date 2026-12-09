@@ -26,6 +26,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 8)
 ---
 
 # Agent-conducted practitioner interviews: capability contract
@@ -56,6 +57,7 @@ Promises every Product Team that runs practitioner research an agent-conducted i
 2. To draft or complete a version: the practitioner research safeguards have been set (scenario "No version is adapted before the safeguards are set"; `tech:catalog/contract/practitioner-research-safeguards`, guarantees 1 and 2).
 3. To complete a version: a drafted version exists and a person holding the Agent methods engineer role completes it (scenario "A version drafted with AI help is not offered until the Agent methods engineer completes it"; graph mode reason).
 4. For a team to read or choose the method: a version has been published to Product Teams (scenario "A Product Team chooses the method and runs its research itself", second Given).
+5. To offer a new version: it has been piloted inside a willing Product Team's research, judged against success criteria written before the pilot started, and the judgement is recorded in Practitioner research methods (scenario "A new version is piloted before it is offered"; decisions-steward-survey, Knowledge Engineering 8).
 
 ## Guarantees
 
@@ -65,8 +67,9 @@ Promises every Product Team that runs practitioner research an agent-conducted i
 4. The method binds no team: choosing it needs no approval from the Technical Team; the team runs its own sessions, oversees its own agent and holds its research records; the Technical Team runs no session, recruits no practitioner and obtains no consent (scenario "A Product Team chooses the method and runs its research itself"; Technical context map, design principles 1 and 2; guide 4; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, statement 1; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`).
 5. Under the method, the relationship with practitioners stays with the team's Practitioner researcher (same scenario, last Then; `pt:catalog/contract/practitioner-interviews-and-observation`, guarantee 4).
 6. The method holds no personal data and names no AI model or provider (entry, Personal data; Technical context map, section 3, anti-corruption layer).
+7. A new version is not offered to teams until its pilot has been judged against criteria written beforehand and the judgement is recorded in Practitioner research methods; this capability runs no pilot and holds no pilot records (scenario "A new version is piloted before it is offered"; decisions-steward-survey, Knowledge Engineering 8 and 7).
 
-Not promised, because nothing recorded supports it: that an agent may conduct a session with no person present (entry, open question 1); that a version has been piloted before teams may choose it (open question 2); how consent is obtained or recorded (open question 3); that the method meets any law (open question 4).
+Not promised, because nothing recorded supports it: that an agent may conduct a session with no person present (entry, open question 1); how consent is obtained or recorded (open question 3); that the method meets any law (open question 4).
 
 ## Error behaviour
 
@@ -81,7 +84,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A team asks for the method and no version has been published to Product Teams | `tech.not-ready.domain-agent-method-not-published` (existing) | Nothing is given in its place (precondition 4) | Waits for, or asks for, a published version |
 | The capability is asked to run a session for a team, recruit practitioners, obtain consent, hold or dispose of research records, approve or stop a team's research, or require a team to use the method | `tech.declined.outside-agent-conducted-practitioner-interviews` | None of it is done here (guarantee 4) | The team runs its research and holds its records (Practitioner interviews and observation, Research privacy safeguards); Standards for anything binding |
 | The method is to let an agent conduct a session with no person present | `tech.undecided.unattended-agent-session-not-decided` | No version says so; the relationship stays with the Practitioner researcher (guarantee 5) | Stops and raises the open question (entry, open question 1) |
-| A version is to be offered for teams to choose before it has been piloted, and whether a pilot must come first is not decided | `tech.undecided.agent-interview-method-pilot-before-offer-not-decided` | Nothing is described as piloted that was not | Stops and raises the open question (entry, open question 2) |
+| A new version is to be offered for teams to choose before its pilot has been judged and the judgement recorded | `tech.not-ready.agent-interview-method-not-piloted` (new, proposed) | It is not offered; a version offered earlier stands (guarantee 7) | Has the pilot run in a willing team's research and judged against criteria written beforehand (Research method piloting) |
 | The method is to say how or when an agent obtains a practitioner's consent | `tech.undecided.consent-recording-not-defined` (existing) | The method carries the safeguard's ask for consent and says no more | Stops and raises the open question (entry, open question 3) |
 | The method depends on a US state or Canadian province that is not recorded | `bss.undecided.privacy-jurisdictions-in-scope` (existing, Business Support) | No jurisdiction is chosen (guarantee 1) | Stops and raises the open question (entry, open question 4) |
 
@@ -115,7 +118,7 @@ Edges to other capabilities of `pt:journey/practitioner-research-round` only. Re
 ## Open questions
 
 1. Whether an agent may conduct a session with no person present (entry, open question 1).
-2. Whether a version must be piloted before teams may choose it (entry, open question 2).
+2. Decided: a new version is piloted before it is offered (decisions-steward-survey, Knowledge Engineering 8). Open: what counts as a new version against a revised one, and the journey's stage 2 names no pilot (entry, open question 2).
 3. How consent is obtained and recorded (entry, open question 3).
 4. Which jurisdictions' law applies; no source in the RAG (entry, open question 4).
 5. The order of safeguards and choice of method in this journey (entry, open question 5).

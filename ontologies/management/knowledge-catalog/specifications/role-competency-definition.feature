@@ -4,13 +4,13 @@
 # capability: mgmt:capability/role-competency-definition
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode and relations),
 #          ontologies/management/domain-models/journey-map.md (Defining and publishing roles and base pay;
-#          Adding a role a team needs)
+#          Adding a role a team needs),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay, pt:catalog/policy/team-selects-its-own-members
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved).
-# Not covered, because undecided: a team's request for a role that is not published and the matching of its
-# need against existing roles; whether a role may be published before its competencies are approved; whether
-# a role description or screening criteria must stay within the competencies; how the competencies and the
-# Technical Team's technical skills framework are kept in line; a change of competencies while a vacancy is open.
+# Not covered, because undecided: how fast a team's request is answered and how its need is matched against
+# existing roles; whether a role description or screening criteria must stay within the competencies; a
+# change of competencies while a vacancy is open.
 # See Open questions in capabilities/role-competency-definition.md.
 Feature: Role competency definition
 
@@ -39,3 +39,20 @@ Feature: Role competency definition
     And its competencies have been approved
     When a team reads the role frameworks to hire for that role
     Then the team can see the competencies the role requires
+
+  Scenario: Competencies are published with the role
+    Given a role's competencies have not been approved
+    When the role is to be published
+    Then the role is not published without its competencies
+
+  Scenario: The skills framework must fit the competencies
+    Given the Technical Team maintains a technical skills framework
+    When competencies are defined for a role
+    Then the skills framework is read
+    And the skills framework must fit the competencies
+
+  Scenario: A team's request for a role is decided by the Management Team
+    Given a team needs a role that is not in the published frameworks
+    When the team requests the role
+    Then the request is put to the Management Team
+    And no role is defined on the request alone

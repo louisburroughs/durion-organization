@@ -57,8 +57,6 @@ operations:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-permitted.mandatory-change-run-by-technical-team"
       - "tech.undecided.mandatory-change-tooling-route"
-      - "tech.undecided.mandatory-change-completion-evidence"
-      - "tech.undecided.fixed-date-cannot-be-met"
     permission: "tech:permission/mandatory-change-tooling/propose-change-tooling"
     callers:
       roles:
@@ -69,19 +67,20 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "The drafted tooling, before any team or Shared services management receives it."
+      what_is_approved: "The drafted tooling, before any team or Shared services management receives it, by a Pipeline tooling engineer other than its builder."
     open: true
-    open_note: "How the declaration and the method arrive, and what evidence the tooling produces, are open (contract open questions 1 and 4)."
+    open_note: "How the declaration and the method arrive is open (contract open question 4). The tooling includes a check whose result is accepted evidence (decision, Delivery Practices & Tooling 6)."
 
   - id: "tech:operation/mandatory-change-tooling/approve-change-tooling"
     purpose: "Approve drafted tooling, so that it may be made available for the declared change."
     kind: command
     when_to_use: >-
-      Use it when a person holding the Pipeline tooling engineer role has examined the drafted tooling
-      and agrees teams may use it for the declared change.
+      Use it when a person holding the Pipeline tooling engineer role, who did not build the tooling,
+      has examined the drafted tooling and agrees teams may use it for the declared change.
     when_not_to_use: >-
-      Never called by an AI agent. It approves nothing in any product, binds no team to use the
-      tooling and does not make the tooling available by itself.
+      Never called by an AI agent, and never by the engineer who built the tooling. It approves
+      nothing in any product, binds no team to use the tooling and does not make the tooling
+      available by itself.
     inputs:
       - fact: "The drafted tooling, awaiting approval"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
@@ -96,10 +95,9 @@ operations:
         to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
     preconditions: [2]
-    guarantees: [2]
+    guarantees: [2, 7]
     errors:
       - "tech.not-found.mandatory-change-tooling-not-found"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
     permission: "tech:permission/mandatory-change-tooling/approve-change-tooling"
     callers:
       roles:
@@ -110,9 +108,9 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "That the drafted tooling may be made available for the declared change."
-    open: true
-    open_note: "Which role approves is not named in the graph; the accountable role is assumed (contract open question 3)."
+      what_is_approved: "That the drafted tooling may be made available for the declared change; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/mandatory-change-tooling/decline-change-tooling"
     purpose: "Decline drafted tooling, so that no team receives it."
@@ -164,7 +162,7 @@ operations:
       pipeline it runs itself and Shared services management receives it for tracking the change.
     when_not_to_use: >-
       It makes the change in no product, runs nothing in production and tracks no team. It does not
-      tell any team that it must use the tooling, which is open.
+      tell any team that it must use the tooling, which is optional.
     inputs:
       - fact: "The drafted tooling, awaiting approval"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
@@ -183,13 +181,11 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 7]
     errors:
       - "tech.not-ready.mandatory-change-tooling-not-approved"
       - "tech.not-ready.mandatory-change-not-declared"
-      - "tech.undecided.mandatory-change-tooling-route"
       - "tech.undecided.mandatory-change-tooling-recipients"
-      - "tech.undecided.mandatory-change-tooling-use-binding"
     permission: "tech:permission/mandatory-change-tooling/publish-change-tooling"
     callers:
       roles:
@@ -200,9 +196,79 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "The tooling being made available, before any team receives it."
+      what_is_approved: "The tooling, with its Semantic Versioning version number, being made available directly to the Product Teams on the row 'pipeline tooling, CI checks' and to Shared services management, by a Pipeline tooling engineer other than its builder."
     open: true
-    open_note: "Whether teams receive the tooling directly or through Shared services management, whether every team or every Product Team receives it, and whether use binds a team are open (contract open questions 2, 4 and 5)."
+    open_note: "Whether every team or every Product Team receives it is open (contract open question 5). Use is optional (decision, Delivery Practices & Tooling 6)."
+  - id: "tech:operation/mandatory-change-tooling/issue-late-tooling-notice"
+    purpose: "Tell Shared services management that the tooling for a declared mandatory change cannot be ready by the fixed date, on the same row as for a late method."
+    kind: command
+    when_to_use: >-
+      Use it when the tooling for a declared change cannot be ready by its fixed date. An AI agent may
+      prepare the notice; a Pipeline tooling engineer approves it before it is sent.
+    when_not_to_use: >-
+      It makes available no unapproved tooling to save time, decides nothing about what gives way (that is
+      Shared services management's) and binds no team to the tooling.
+    inputs:
+      - fact: "The declared mandatory change and its fixed date"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Notice that the tooling cannot be ready by the fixed date"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 9]
+    errors:
+      - "tech.not-ready.mandatory-change-not-declared"
+      - "tech.not-ready.mandatory-change-tooling-late"
+    permission: "tech:permission/mandatory-change-tooling/issue-late-tooling-notice"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That Shared services management is told the tooling cannot be ready by the fixed date (open register tech-078)."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/mandatory-change-tooling/read-tooling-check-result"
+    purpose: "Read the result of the tooling's check on a team's own product, which is accepted evidence that a declared mandatory change is made."
+    kind: query
+    when_to_use: >-
+      Use it in a Product Team's own pipeline after the team has made the declared change with the tooling,
+      to read the check result the team passes to Shared services management (decision, Delivery Practices & Tooling 6; open register tech-031).
+    when_not_to_use: >-
+      The Technical Team never runs it for a team and reads no team's result; the result stays with the team,
+      which passes it on. It does not say that any team must use the tooling.
+    inputs:
+      - fact: "The tooling for the mandatory change"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The tooling's check result"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [7, 8]
+    errors:
+      - "tech.not-found.mandatory-change-tooling-not-found"
+      - "tech.declined.mandatory-change-tooling-is-optional"
+    permission: "tech:permission/mandatory-change-tooling/read-tooling-check-result"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: "Whether Shared services management accepts the result as decided needs agreement from mgmt-shared-operations."
 
   - id: "tech:operation/mandatory-change-tooling/read-change-tooling"
     purpose: "Read the approved tooling for a declared mandatory change, and which change it is for."
@@ -252,7 +318,8 @@ events:
     operation: "tech:operation/mandatory-change-tooling/publish-change-tooling"
 
 open_questions:
-  - "No operation records or passes on completion evidence: what counts as evidence and how it reaches Shared services management are open (contract open question 1)."
+  - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). The query of the check result is query-tooling-check-result (open register tech-031); its permission and the permission of issue-late-tooling-notice are to be assembled by scripts/generate_tools.py."
+  - "Whether Shared services management accepts the evidence as decided needs agreement from mgmt-shared-operations."
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
   - "No operation takes in the declared change or the method by an agreed link: no context-map row carries either (contract open question 4)."
-  - "No cross-domain contract covers the row \"pipeline tooling, CI checks\" into the Product Teams' DevOps, so no event to DevOps is listed."
+  - "No event to DevOps is listed yet; the row \"pipeline tooling, CI checks\" carries the release (decision, Delivery Practices & Tooling 4) and its cross-domain contract defines no event for this tooling."

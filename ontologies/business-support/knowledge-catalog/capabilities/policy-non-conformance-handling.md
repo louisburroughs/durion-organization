@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/policy-non-conformance-handling]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/capability/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/security-policies-published-once-for-every-team, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/capability/security-risk-assessment, bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk, bss:catalog/contract/security-policy-risk-to-product-engineering-security-policies, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11)", "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)"]
 ---
 
 # Policy non-conformance handling
@@ -54,14 +54,15 @@ Settled by a recorded source:
 - **The team carries out the path; Business Support helps and does not gate.** The graph gives the Product Development domain "carrying out of the agreed path"; the context map's Conformist row says Business Support "explains them and helps teams meet them"; the operating model says enablers "do not acquire routine veto authority by providing expertise" (quoted in the security policy rule, footnote 5).
 - **A shortfall against a privacy requirement is assessed with the Privacy officer** (graph, Privacy & data protection and the Privacy officer's link).
 - **The open risk reaches Enterprise risk only as an approved assessment.** The one row that carries security risk out passes a rating only once the Security risk architect has approved the assessment it comes from ([cross-domain contract](../contracts/security-policy-risk-to-enterprise-risk-security-risk.md)); the rating itself sits in Security risk assessment.
+- **Accepting a risk instead of fixing it** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 11): the owning team accepts a security risk only within the risk appetite and where the policy allows, in writing and time-limited; the acceptance is recorded in Security policy & risk, where exceptions sit; nobody accepts a risk above the appetite.
+- **A security-policy shortfall reaches this subdomain as an exception request** (Management decisions, Shared Operations 3, decided 7 December 2026): a team that cannot meet a security policy asks Security policy & risk for an exception, and the published policy applies meanwhile. A legal obligation cannot be excepted here. Exceptions to approved technical standards go to Standards, and certification findings go to Compliance; neither is handled here.
+- **An agreed path that is not followed** goes to consensus facilitation (Business Support's Consensus facilitation & escalation support), then to Governance (Management Team); the policy keeps binding throughout (Data Management & Security 11). Escalation gives direction; it does not decide for the team.
 
 Not settled; each is an open question:
 
-- Whether an interim exception can be granted, and by whom (gap, `bss:journey/policy-non-conformance`, stage 3; open question 2).
-- What happens if the agreed path is not followed (gap, same journey, stage 5; open question 5).
+- What the risk appetite is, and which policies allow an exception.
 - What follows when a vendor does not conform (gap, `bss:journey/vendor-security-check`, stage 4; open question 3).
-- Who accepts a security risk left untreated (gap, `bss:journey/security-risk-assessment-cycle`, stage 5).
-- The rating scale (gap, same journey, stage 3).
+- The rating scale (gap, `bss:journey/security-risk-assessment-cycle`, stage 3).
 
 ## Rules it depends on
 
@@ -89,10 +90,10 @@ Nothing in the Business Support or Management RAG covers how a shortfall against
 ## Open questions
 
 1. **No context-map row carries a team's report of a shortfall into Security policy & risk**, or the agreed path back to the team. The rows to Product Teams and the Technical Team carry "security policies" out only; the cross-domain contract for Product engineering lists "report a shortfall (Policy non-conformance handling)" among what the team may do, but the row runs one way. The Management Team, which also works within security policies, has no row at all.
-2. **Whether an interim exception can be granted, and by whom.** The journey records it as a gap: "the enabling stance rules out a routine veto, but security and privacy policies are constraints teams must accept." Also open question 1 of both policy rules.
+2. **Whether an interim exception can be granted, and by whom.** Decided (Data Management & Security 11): the owning team accepts, within the risk appetite and where the policy allows, in writing and time-limited, recorded in Security policy & risk. Still open: the appetite and which policies allow it; the privacy side (open question 1 of the privacy policy rule) is not covered by the decision, which speaks of security risk.
 3. **What follows a vendor's non-conformance** (exception, compensating control or not buying), gap in `bss:journey/vendor-security-check`, stage 4. The vendor and the buying decision belong to the team (`bss:catalog/policy/procurement-advice-is-advisory`).
 4. **Which rated risks are non-conformances.** In the risk-assessment cycle, stage 4 uses both Security risk assessment (recommended treatment) and this capability; no source says when a rated risk becomes a recorded shortfall.
-5. **What happens if the agreed path is not followed** (gap, `bss:journey/policy-non-conformance`, stage 5). It must stay help, not a routine gate.
+5. **What happens if the agreed path is not followed.** Decided (Data Management & Security 11): consensus facilitation, then Governance, and the policy keeps binding. Still open: the context-map row from Security policy & risk to Consensus facilitation & escalation support for this hand-over.
 6. **Which team role reports a shortfall and agrees the path.** The journeys name only Business Support and Technical Team roles at stage 3; the graph points to the Product Development domain. A role question; parked.
 7. **When an approved technical standard is also involved**, the journey leads to the Management Team's Standards exception and non-conformance handling, and stage 3 uses the Technical Team's Standards exception advice. No context-map row links Security policy & risk to Standards or to Technical standards for this; how the two handlings meet is not recorded.
 8. **Whether a report of a shortfall holds personal data.** Assumed not (a shortfall is about a team, product or system); to be reviewed where a shortfall concerns a named person's access.

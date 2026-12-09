@@ -47,10 +47,15 @@ operations:
         required: always
         note: "Changes in the role frameworks or reporting come from the Management Team; no context-map row carries them into this subdomain (entry, open question 2)."
       - fact: "What selecting teams look for"
-        from: "open"
+        from: "pt:subdomain/membership-hiring"
         personal_data: false
-        required: open
-        note: "No capability or context-map row carries consultation with Product Teams and Business Support (entry, open question 4)."
+        required: conditional
+        note: "Views invited inside this capability before the team's agreement (Talent Development 1); when given. No context-map row carries them yet."
+      - fact: "What selecting teams look for"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: conditional
+        note: "As for Product Teams (Talent Development 1)."
     outputs:
       - fact: "Drafted criteria and paths"
         to: "tech:role/talent-pathway-steward"
@@ -68,7 +73,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Consultation with selecting teams has no carrier (contract open question 3); what the criteria hold is not recorded (entry, open question 7)."
+    open_note: "What the criteria hold is not recorded (entry, open question 7); the invitation of views has no context-map row yet (contract open question 3)."
 
   - id: "tech:operation/advancement-criteria-definition/check-criteria-consistency"
     purpose: "Show where drafted criteria depart from the approved technical skills framework."
@@ -78,7 +83,7 @@ operations:
       approved skills and levels. An AI agent may prepare the check.
     when_not_to_use: >-
       It changes nothing and approves nothing; a draft that passes the check is still not the criteria.
-      It is not the check against the Management Team's pay and reward frameworks, which is undefined.
+      It is not the check against the Management Team's pay and reward frameworks; a mismatch found there stops publication (tech-059).
     inputs:
       - fact: "Drafted criteria and paths"
         from: "tech:role/talent-pathway-steward"
@@ -113,11 +118,13 @@ operations:
     purpose: "Publish the criteria and paths the Technical Team has agreed, so that they are the criteria readiness is judged against."
     kind: command
     when_to_use: >-
-      Use it once the team has agreed the drafted criteria by consensus and the agreement is recorded.
-      The published criteria replace the earlier ones as the criteria a readiness review is judged against.
+      Use it once the selecting teams' views were invited, the team has agreed the drafted criteria by
+      consensus, the agreement is recorded and the published role and pay framework has been read. The
+      published criteria replace the earlier ones as the criteria a readiness review is judged against.
     when_not_to_use: >-
-      Never for a draft the team has not agreed, and never by an AI agent. It decides no advancement
-      or transfer, binds no team to select anybody, and sets no role or base pay.
+      Never for a draft the team has not agreed, and never by an AI agent. No Management Team approval
+      is sought. It decides no advancement or transfer, binds no team to select anybody, and sets no
+      role or base pay.
     inputs:
       - fact: "Drafted criteria and paths"
         from: "tech:role/talent-pathway-steward"
@@ -127,6 +134,11 @@ operations:
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
+      - fact: "The published role and pay framework"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: "Read as a check, not an approval (Talent Development 2). No context-map row carries it yet."
     outputs:
       - fact: "The published criteria and paths"
         to: "tech:subdomain/advancement-transfer-pathways"
@@ -134,15 +146,14 @@ operations:
       - fact: "The published criteria and paths"
         to: "open"
         personal_data: false
-    preconditions: [2, 3]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [2, 3, 5, 6, 7]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.advancement-criteria-not-drafted"
       - "tech.not-ready.advancement-criteria-not-agreed"
       - "tech.declined.advancement-criteria-set-role-or-pay"
-      - "tech.undecided.advancement-criteria-approval-not-defined"
       - "tech.undecided.advancement-criteria-publication-not-defined"
-      - "tech.undecided.advancement-criteria-pay-check-not-defined"
+      - "tech.declined.advancement-criteria-do-not-match-role-and-pay-framework"
     permission: "tech:permission/advancement-criteria-definition/publish-criteria"
     callers:
       roles:
@@ -150,7 +161,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 to 3: whether the Management Team must approve, where the criteria are published and who may read them (Product Teams and Business Support have no context-map row), and what the check against pay and reward frameworks is."
+    open_note: "Contract open questions 2 and 3: where the criteria are published and who may read them (Product Teams and Business Support have no context-map row). What follows a mismatch with the published role and pay framework is decided (tech-059, FINAL-SET.md). Codes still to add for preconditions 5 and 6 (survey knock-on notes)."
 
   - id: "tech:operation/advancement-criteria-definition/read-criteria"
     purpose: "Read the published advancement and transfer criteria and paths."
@@ -188,6 +199,6 @@ events: []
 
 open_questions:
   - "No event is defined: no cross-domain contract and no context-map row carries the published criteria to Product Teams, Business Support or the Management Team (contract open question 2)."
-  - "Consultation with selecting teams (stage 2) and the check against pay and reward frameworks (stage 3) have no carrier, so no operation takes their input or result (contract open question 3)."
+  - "The invitation of views (Talent Development 1) and the read of the role and pay framework (Talent Development 2) are decided; neither has a context-map row or an event yet, and no operation sends the invitation (contract open question 3)."
   - "The hand-overs to Readiness review and Transfer candidate availability stay inside Advancement & transfer pathways; the skills framework comes from Onboarding & capability assessment, in the same domain; no cross-domain contract is needed for them."
   - "Earlier versions of the criteria are not kept or retired by any operation: what happens to findings resting on them is open (contract open question 5)."

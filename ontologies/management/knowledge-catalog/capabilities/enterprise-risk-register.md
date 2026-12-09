@@ -5,6 +5,11 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/enterprise-risk-register]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being; Decisions from review, customer data loss report and AI agents' risk)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
@@ -12,6 +17,13 @@ sources:
   - mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure
   - mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk
   - mgmt:catalog/contract/team-failure-determination
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-061)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 ---
 
 # Enterprise risk register
@@ -50,10 +62,14 @@ Settled by a recorded statement or decision:
 - A Product Team's report of its own AI agents' risk is recorded as its other product risk is (Decisions from review, "Who watches the risk from AI agents...").
 - A Product Team's report after customer data is lost or corrupted without a security breach is received here (Decisions from review, "Which Management subdomain receives the report...").
 
+- The risk of an exception to an approved standard that Standards accepts, or of a shortfall against one that stays open, is entered here when Standards reports it (steward survey Shared Operations 3). No context-map row carries it yet. *Decided 9 December 2026 (open register, mgmt-068):* there is no register of exceptions here: the exceptions register is the record kept by `mgmt:capability/standards-exception-and-non-conformance-handling`, and this register holds only the risk entry each exception creates.
+- *Decided 9 December 2026 (open register, pt-029):* a Product Team's delivery risk and AI-agent risk join its one approved report (`pt:capability/team-risk-reporting`) as periodic inputs, from DevOps through the existing row and from `pt:capability/production-ai-agent-oversight` in SRE sent through Project management. An event (an AI-agent incident, customer data loss, an emergency) keeps its own route. What the periodic report holds is Enterprise risk's policy content (mgmt-103) and is not fixed as a list.
+- *Decided 9 December 2026 (open register, tech-068):* the Technical Team agrees its risk report by consensus before sending it, one approved report per cycle (the agreed report says so where there is no risk); "the team's own rules" is read as the Technical Team's consensus.
+
 Not settled; each is an open question:
 
 - The enterprise risk taxonomy is not defined (context map, next steps; gap, `mgmt:journey/enterprise-risk-reporting-cycle`, stage 2).
-- A report arrives over a link no context map records (for example a Product Team's financial risk report: gap, `pt:journey/financial-risk-reporting`, stage 4).
+- A report arrives over a link no context map records (for example supplier risk, fraud risk or continuity risk). A Product Team's periodic financial risk and its own vendor's risk no longer arrive on their own: they are inputs to the team's one approved report (`pt:capability/team-risk-reporting`, decided 9 December 2026, leftovers L3).
 - The Technical Team sees a risk in a product's decisions that the Product Team has not reported (gap, `tech:journey/technical-risk-reporting`, stage 2).
 - What the review afterwards tests, and what happens to an entry the review finds wrong.
 
@@ -68,6 +84,7 @@ No catalog rule governs this capability yet. It rests on:
 
 - `mgmt:journey/portfolio-review-cycle`, stage 2, "Collection of risk signals".
 - `mgmt:journey/enterprise-risk-reporting-cycle`, stages 1 and 2; `mgmt:journey/risk-treatment`, stage 1.
+- A Product Team's own vendor contract, within the team's limits, needs no Procurement supplier risk result; that vendor's risk reaches the register inside the team's one approved risk report per cycle, assembled by Team risk reporting (`pt:capability/team-risk-reporting`, in Project management; its inputs are `pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning` and `pt:capability/financial-risk-reporting`, with delivery risk and AI-agent risk as periodic inputs, open register pt-029; at stage 1 of `mgmt:journey/enterprise-risk-reporting-cycle` the Product Team's use is `team-risk-reporting` only, and `financial-risk-reporting` stays an input to the team report, open register mgmt-061), with no second route from Purchasing & outside services (decided 9 December 2026, leftovers L3). Event-driven reports (customer data loss, an emergency referral) keep their own routes to Enterprise risk; only the periodic financial risk moves into the team report. The report's cycle and content stay Enterprise risk's policy content. Enterprise risk produces no per-vendor result and, if Procurement records one for a team vendor on request, takes it only as an input to the aggregate view (decided 9 December 2026, open point 2). A Compliance screening of a team vendor on request (Risk & Compliance 12) is separate from supplier risk.
 - Also, per the journey maps, wherever a domain or team reports a risk: people risk, fraud risk, supplier and continuity risk, insurance, declared emergencies, the customer data loss report and the AI agent risk report (Management); security risk and team risk (Business Support); technical risk and team risk (Technical Team); financial risk, delivery risk and product risk (Product Team).
 
 ## Specification
@@ -82,9 +99,9 @@ No catalog rule governs this capability yet. It rests on:
 
 1. The enterprise risk taxonomy: its categories and where it is published. Until it exists no report can be translated.
 2. Risk signals for the portfolio review and for a team failure determination come from the register in the journeys, but no context-map row runs from Enterprise risk to Product portfolio management (team failure determination contract, open question 4). Needs agreement from `mgmt-strategy-governance`.
-3. What a risk report must contain, how often each domain or team reports, and which role in a Product Team reports.
+3. What a risk report must contain beyond what was decided, and which role in a Product Team reports. *Decided 7 December 2026 (steward survey Risk & Compliance 5):* each team pushes one approved report per cycle from its Team Management, saying "no risk" when there is none, carrying its residual key-person dependency and continuity input; consensus follows the team's own rules. What follows a report that does not come is not decided. *Decided (steward survey Risk & Compliance 4):* a Product Team sends a first report of customer data loss as soon as it is known and a final report at the end; a security cause found later passes the case to the security incident journey and Enterprise risk is still told.
 4. What the Enterprise risk officer's review afterwards tests, the limits the AI works within, and what happens to an entry found wrong.
-5. Which reports have an agreed link: the context maps carry delivery risk, AI agent risk and the data loss report (Product Teams), security risk (Business Support), technical risk (Technical Team), aggregate people risk, product and delivery risk and financial exposure. Supplier risk from Procurement, fraud risk from Finance, continuity risk and a Product Team's financial risk are graph or journey links only.
-6. The level of aggregation that keeps a person unidentifiable in people risk.
+5. Which reports have an agreed link: the context maps carry delivery risk, AI agent risk and the data loss report (Product Teams), security risk (Business Support), technical risk (Technical Team), aggregate people risk, product and delivery risk and financial exposure. Supplier risk from Procurement, fraud risk from Finance and continuity risk are graph or journey links only. A Product Team's financial risk and its own vendor's risk travel inside its approved team report (leftovers L3). Decided (steward survey Risk & Compliance 5): a row from each team's Team Management, and from the Technical Team's technical risk reporting, carries the team's approved report; the rows are not yet in the context maps.
+6. The level of aggregation that keeps a person unidentifiable in people risk. *Decided in part (steward survey Risk & Compliance 7):* contributing subdomains send trends already aggregated; a group too small to hide a person is merged into a larger one, or withheld with the reason given to Enterprise risk; people risk enters only through the approved report; named health and safety and control-test evidence that law requires stays inside Human Resources. The size below which a group is too small is not set.
 7. Whether a named customer or supplier may appear in a risk entry, and who may read the register.
 8. Whether this capability, not risk appetite reporting, is the Enterprise risk end of the financial exposure and product and delivery risk contracts (those contracts leave it to `mgmt-risk-compliance`; this entry proposes that it is).

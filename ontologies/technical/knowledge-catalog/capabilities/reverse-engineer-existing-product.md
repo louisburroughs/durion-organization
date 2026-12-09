@@ -16,6 +16,7 @@ sources:
   - guidelines/product-ontology/appendix-durion-reference-map.md (what reverse engineering the Positivity workspace found)
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
 ---
 
 # Reverse engineer existing product
@@ -57,10 +58,9 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **The Product Team runs it and stays accountable.** "Product Teams use it when they inventory and model an existing product" (decision); [policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 and 2. The tooling changes nothing in the product's ontology or code. The Technical Team runs nothing in production (Technical domain map, purpose); it develops the tooling in its own sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md)).
 - **Architecture decisions stay ADRs.** "Keep architecture decisions in ADRs, linked to the business decisions they implement" (guidelines rule 10, Established); guide 8, step 16: "Separate business meaning from technical choice." A technical choice found in the artifacts is drafted as a link to its ADR, not as a catalog rule.
 - **The method stands only when approved.** An AI-drafted revision is not used until the Ontology methodologist has approved it (graph mode reason; guidelines rule 5).
+- **At the team's request, the Technical Team may draft.** At the Product Team's request, the Technical Team may produce drafts from a running product's code and stories, as labelled proposals the team reviews; screen and endpoint stories become evidence, and conflicts between stories and code are listed as gaps for the steward (decided 7 December 2026, Product Team survey decisions, Product Ontology 17). Without a request, the Technical Team reads no product's artifacts.
 
 Not settled; each is an open question:
-
-- Whether the Technical Team reads a product's artifacts itself at the team's request (open question 1).
 - How personal data in the artifacts is kept out of the drafts (open question 2).
 - Which Product Team subdomains the method reaches (open question 3).
 - Whether a decision record drafted at stage 13 holds the decision behind each business rule (open question 4).
@@ -91,7 +91,7 @@ None intended in the method or the drafts. The artifacts the tooling reads (code
 
 ## Open questions
 
-1. **Who reads the artifacts.** The decision says Product Teams use the method; stage 5 names the Ontology methodologist among the roles. Whether the Technical Team may read a product's code and documents itself, at the team's request, or only coaches while the team runs the tooling, is not recorded (`tech.undecided.reverse-engineering-run-by-technical-team-not-agreed`). It would change the stage's outcome and the specification.
+1. **Who reads the artifacts.** Decided 7 December 2026 (Product Ontology 17): at the team's request, the Technical Team may produce drafts from a running product's code and stories, as labelled proposals the team reviews (Exceptions). `tech.undecided.reverse-engineering-run-by-technical-team-not-agreed` is no longer needed for code and stories; whether the same holds for decision records and business-rule documents, which the decision does not name, is still open.
 2. **Personal data in artifacts.** What the tooling may read and how personal data is kept out of drafts is not set (`tech.undecided.artifact-personal-data-handling-not-defined`). Needs Business Support's Data Management & Security.
 3. **Receiving subdomains.** The decision routes the method "through the existing ontology-methods link", which lands in Domain modeling & context mapping; the graph relates the capability also to Knowledge acquisition & practitioner research and Product engineering. Reported as hand-overs without a context-map row. Needs agreement from `pt-product-ontology`.
 4. **Decision records at stage 13.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, stage 13). The method cannot say where a recovered rule's decision is drafted until it is.

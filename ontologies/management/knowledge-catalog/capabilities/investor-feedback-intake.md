@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/capability/disclosure-policy
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Investor feedback intake
@@ -49,11 +50,12 @@ Settled by the maps:
 - Existing investors and shareholders are an external party connected to Existing investor relations; their feedback reaches Strategy from there, not from the investors directly (context map, External parties).
 - What may be said to investors is controlled by the disclosure policy, and only information approved under it leaves the company; internal plans and the portfolio model are never exposed directly. Taking feedback in gives no exception.
 - Investor feedback informs strategy and does not set it: the choice of themes and goals remains the Management Team's ([Strategic theme setting](strategic-theme-setting.md) contract, guarantee 4).
+- **Only through Existing investor relations.** Investor input reaches Strategy only through the domain that owns the relationship; feedback given to a person in Strategy directly is passed to Existing investor relations, not taken in here (steward survey decisions, Strategy & Governance 2).
+- **Binding force.** An investor's expectation binds only through an agreement, a board seat or a vote; otherwise it is evidence (Strategy & Governance 2).
 
 Not settled; each is an open question:
 
-- An investor's expectation that an investor agreement, a board seat or a shareholder vote gives force to.
-- An investor speaks to a person in Strategy directly, or as a board member, and not through Existing investor relations.
+- An investor who is also a board member speaks as a director: whether that is board oversight or investor feedback.
 - The feedback names an investor or a person.
 - What, if anything, goes back to the investors about what was done with their feedback.
 
@@ -78,9 +80,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. What "without letting them bypass the disclosure policy" covers. This entry reads it from the maps: nothing is said back to investors except as the policy allows, and internal plans are not exposed in the exchange. Whether it also means feedback must come through Existing investor relations only is not recorded.
-2. Whether an investor's expectation can bind the strategy (through an investor agreement, a board seat or a vote) and not only inform it. The corporate documents and investor agreements are not in the RAG. For the steward: it changes the specification's outcome.
-3. Feedback given directly to a person in Strategy, or by an investor acting as a board member: where it is recorded and whether it counts as investor feedback or as board oversight.
+1. What "without letting them bypass the disclosure policy" covers. This entry reads it from the maps: nothing is said back to investors except as the policy allows, and internal plans are not exposed in the exchange. Feedback comes through Existing investor relations only (Strategy & Governance 2).
+2. *Settled* (Strategy & Governance 2): an expectation binds only through an agreement, a board seat or a vote. Which agreements exist is not in the RAG.
+3. *Partly settled* (Strategy & Governance 2): feedback given directly is passed to Existing investor relations. Whether a board member's view counts as investor feedback or board oversight is still open.
 4. Whether the feedback can name an investor or a person, and where that record is held ("one investor record" sits in Finance & Investor Relations).
 5. No context-map row carries anything from Strategy back to Existing investor relations (that the feedback was taken in, or a reply). Reported as a hand-over with no row.
 6. Where this capability ends and Investor feedback handling (Existing investor relations) begins; that capability is being written by `mgmt-finance-investor-relations`.

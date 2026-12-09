@@ -4,14 +4,14 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/legal-obligation-tracking]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/privacy-requirements-published-once-for-every-team, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations, mgmt:catalog/capability/obligations-register-publication, bss:catalog/contract/privacy-requirements-publication]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, ontologies/management/knowledge-graph/graph.yaml, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/privacy-requirements-published-once-for-every-team, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations, mgmt:catalog/capability/obligations-register-publication, bss:catalog/contract/privacy-requirements-publication, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)"]
 ---
 
 # Legal obligation tracking
 
-Keeps a current view of the legal obligations that bind Durion and exchanges it with the Management Team's compliance owner.
+Watches the law for changes that bind Durion and passes them to the Management Team's Compliance, whose obligations register is the single source.
 
-The capability is a proposal of the domain agent (graph, `basis: proposal`); the domain map does not name it. The Management Team's Compliance holds the obligations register and publishes it once for every domain ([Management policy](../../../management/knowledge-catalog/policies/obligations-published-once-for-every-domain.md)); how this view stands beside that register is not settled (open question 1).
+The capability is a proposal of the domain agent (graph, `basis: proposal`); the domain map does not name it. The steward survey decided on 7 December 2026 (Legal 14) that Compliance's obligations register is the single source: Regulatory & compliance advisory watches the law and passes changes to Compliance, which updates the register and declares any mandatory change; Privacy & data protection reads the register. This capability keeps no view or register of its own. (The graph's description, "Keeps a current view ... and exchanges it", now states an old position.)
 
 ## Where it sits
 
@@ -39,7 +39,7 @@ It also starts when Compliance makes a new published version of the obligations 
 
 ## Ends when
 
-"Durion's obligations view is current, Compliance has it" (`bss:journey/legal-obligation-tracking`, outcome, first part): the change to the view has been approved by the Regulatory advisor and what Business Support has come to know has been passed to Compliance. That "templates, privacy rules and team advice reflect it" (same outcome) is reached in other capabilities.
+The Regulatory advisor has approved the assessment of a change in the law and it has been passed to Compliance, which updates the register and declares any mandatory change (Legal 14). That "templates, privacy rules and team advice reflect it" (`bss:journey/legal-obligation-tracking`, outcome) is reached in other capabilities: Privacy & data protection reads the register, and a template carrying regulatory terms is held in contract template maintenance until the change behind it is assessed here (Legal 4).
 
 ## Exceptions
 
@@ -51,12 +51,13 @@ Settled by a recorded source:
 - **Tracking changes nothing but the view.** Templates are revised in contract template maintenance, standards in the Management Team's Standards, the retention schedule in Records management & retention (`bss:journey/legal-obligation-tracking`, stages 3 and 4; `bss:journey/retention-and-disposal-cycle`, stage 1).
 - **A tracked obligation is not a gate on a team.** The Regulatory advisor's responsibility is held "without holding a veto" (graph, role description); legal obligations reach teams as published constraints with an explanation and help to meet them (context map, design principle 2).
 
+- **The register is the single source** (Legal 14). There is no separate view to differ from it; Compliance declares a mandatory change that comes from a legal obligation, and Shared services management publishes it (conflict 13).
+- **Advice on an obligation is on request** (Legal 6). The obligation binds whether or not advice was asked.
+
 Not settled; each is an open question:
 
-- The view and the published obligations register differ (`mgmt.undecided.register-and-advisory-view-differ`).
 - The outside service cannot deliver, or the Regulatory advisor does not accept its assessment.
 - A change applies in a US state where it is not recorded whether Durion has people or customers.
-- How a legal change becomes a mandatory change for teams (gap in `bss:journey/legal-obligation-tracking`, stage 5).
 
 ## Rules it depends on
 
@@ -84,11 +85,11 @@ The repository does not record which laws bind Durion. The RAG's research notes 
 
 ## Open questions
 
-1. What the "current view" is beside the obligations register. The Management policy says other domains "do not keep a version of their own", and the Management cross-domain contract says Regulatory & compliance advisory may not "publish, change or keep its own version of the register". Whether the view is a working record of changes not yet in the register, a reading of the published register, or something else is not recorded; nor is which side is the source when they differ.
-2. How a change in the law comes to be known (who watches which sources, and how often), and whether the third-party expert service does the watching or only the assessment.
+1. *Closed by Legal 14:* there is no view beside the register. Regulatory & compliance advisory watches the law and passes changes to Compliance; the register is the single source.
+2. Watching the law sits here (Legal 14). Which sources are watched and how often, and whether the third-party expert service does the watching or only the assessment, stay open.
 3. Which US states' law the view must cover: the states where Durion's people and customers are located are not listed. For Canada, which provinces.
 4. No context-map row carries the view, or a changed obligation, from Regulatory & compliance advisory to Security policy & risk, to Marketing methods & training or to the Management Team's Standards; the rows that exist are to Contract support ("regulatory terms", inside Legal), Privacy & data protection ("legal requirements"), Records management & retention ("Legal hold requests" only) and Compliance ("obligations", two-way).
 5. Whether "Obligations arising from signed contracts" (the Contract counsel's contribution) belong in the same view as obligations from law, and whether the register holds them.
 6. What the Regulatory advisor's approval of a change covers, what happens when the service cannot deliver, and whether any time limit applies.
 7. How this capability relates to the Management Team's `mgmt:capability/obligations-register-publication`, which "identifies" obligations: two capabilities claim identification (raised by `mgmt-risk-compliance`; see the review notes of `bss:journey/framework-or-law-change-realignment`).
-8. Whether the view is kept, where, and in what form (the form of the published language for an obligation is itself open in the Management context map).
+8. *Closed by Legal 14:* no view is kept here. What record of the assessments passed to Compliance is kept stays open.

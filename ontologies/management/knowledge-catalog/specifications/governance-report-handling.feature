@@ -6,13 +6,13 @@
 #          ontologies/management/domain-models/domain-map.md (Employment & separation; Governance; Decisions
 #          from review: who handles a complaint about a Management Team member; who decides the outcome;
 #          nobody investigates a complaint about themselves),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/governance-report-handling)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/governance-report-handling),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 # rules: mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance,
 #        mgmt:catalog/policy/people-risk-reported-in-aggregate-only
-# Not covered, because undecided: how a report about a C-level executive reaches the board; how findings
-# reach the C-level executives; who decides a report about Governance as a function; whether a complaint
-# about a Management Team member acting in Governance is a report about Governance; a report about the code
-# of conduct itself. See Open questions in capabilities/governance-report-handling.md.
+# Not covered, because undecided: by which route a report about a C-level executive reaches the board; how
+# findings reach the C-level executives; who decides a report about Governance as a function; a report about
+# the code of conduct itself. See Open questions in capabilities/governance-report-handling.md.
 Feature: Governance report handling
 
   Scenario: A report about Governance is received in Human Resources, not in Governance
@@ -20,6 +20,17 @@ Feature: Governance report handling
     When the report is received
     Then it is received in Employment & separation
     And it is not received, investigated or decided in Governance
+
+  Scenario: A complaint about a member of Governance is received here as a report about Governance
+    Given someone raises a complaint about a member of Governance
+    When it is received
+    Then it is received in Employment & separation as a report about Governance
+    And the person reporting is handed over for protection in Organizational well-being at intake
+
+  Scenario: The outcome is decided by someone other than the investigator
+    Given a report about Governance not concerning a C-level executive has been investigated
+    When the outcome is decided
+    Then the person who decides it is not the person who investigated it
 
   Scenario: A report about a C-level executive is left to the board
     Given a report about Governance concerns a C-level executive

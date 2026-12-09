@@ -13,6 +13,13 @@ sources:
   - mgmt:catalog/policy/published-roles-and-base-pay
   - ontologies/management/domain-models/domain-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-059)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-067)
 ---
 
 # Role and pay frameworks: capability contract
@@ -24,7 +31,12 @@ Promises every team that each role it may hire into is published with a known ba
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A reason to set or revise roles or rates | A workforce plan, a new country or region, or a market review | Talent acquisition (people strategy and workforce planning) | no | when roles or rates are set or revised |
-| The yearly inflation adjustment | The decided adjustment to the published rates | Talent retention | no | yearly |
+| The yearly inflation adjustment | The costed change to the published rates, agreed by Management Team consensus (steward survey Human Resources 11) | Consensus decisions & escalation (Team Management); the planned adjustment is costed in Pricing, budgeting & expense advisory (Business Support), not in cost allocation (Financial Advisory 1) | no | yearly |
+| A team's request for a role that is not published | The role a team needs (steward survey Human Resources 12) | The requesting team's Membership & hiring | no | when a team requests a role |
+| The role competencies | The competencies of each role, published with it | Role competency definition (Talent acquisition) | no | always (steward survey Human Resources 12) |
+| The Technical Team's skills framework | The skills framework, read to check it fits the competencies | Technical Team (no context-map row names it) | no | when the frameworks are set or revised (steward survey Human Resources 12) |
+| The Technical Team's advancement and transfer report | The report that tells of the criteria the Technical Team has agreed, with no member names, also sent to this capability (open register tech-063, condition of `mgmt-human-resources`) | Advancement & transfer pathways (Technical Team), through `tech:capability/advancement-and-transfer-reporting` | no | each report |
+| A request for a role the published framework lacks, from the Technical Team | The Technical Team's criteria do not match the published role and pay framework: the criteria are not published and no advancement is decided on them; a request for a missing role goes to Talent acquisition and the Management Team decides, not only through the Technical report (open register tech-059, condition of `mgmt-human-resources`); the framework stays as published until the Management Team changes it | Technical Team (Advancement & transfer pathways) | no | when criteria do not match |
 | The pay benchmark | The market the rate is based on: South Carolina for the US; the corporate headquarters' market in each other country or region | Talent acquisition. Open: the pay data sources (entry, open question 2) | no | always |
 | The role a team wants to hire for | Which published role the vacancy is for | Membership & hiring (Product Team) | no | when the frameworks are read for a vacancy |
 
@@ -34,6 +46,9 @@ Promises every team that each role it may hire into is published with a known ba
 | --- | --- | --- | --- |
 | The published roles and their base pay rates | Published role; published pay rate (Management glossary) | Every team, on the company intranet | no |
 | The same frameworks, for training and materials | Role and pay frameworks | People-practice training & materials (Business Support) | no |
+| The answer to a team's request for a role | Whether the Management Team publishes the role | The requesting team's Membership & hiring | no |
+| That the frameworks are published, for announcement | A fact that names nobody | Internal corporate announcements (Brand & corporate communications) | no |
+| The published role and pay framework, read for advancement criteria | Published roles and rates, as published; the Technical Team's criteria are not published before it (Talent Development 2) | Advancement criteria definition (Technical Team, Advancement & transfer pathways) | no |
 
 No output states the pay of a named person: the rate belongs to the role.
 
@@ -49,12 +64,17 @@ No output states the pay of a named person: the rate belongs to the role.
 3. A rate in another country or region is based on the corporate headquarters' market there; the South Carolina rates do not carry over ("A role in another country is benchmarked to the corporate headquarters' market there").
 4. Base pay stays the published rate; extra earnings are profit sharing, never a change to base pay ("Base pay stays the published rate and extra earnings come from profit sharing").
 5. After the yearly adjustment every role still has a known, published rate, and teams hire within the adjusted rates from then on ("The published rates carry the yearly inflation adjustment").
+6. Each role has one published rate. The yearly adjustment changes the frameworks only once it is costed and agreed by Management Team consensus ("The yearly adjustment is agreed by consensus once costed"; steward survey Human Resources 11).
+7. Each role is published with its competencies, and the Technical Team's skills framework is read to check that it fits them ("Competencies are published with each role"; steward survey Human Resources 12).
+8. A team's request for a role that is not published is decided by the Management Team ("A team may request a role that is not published"; steward survey Human Resources 12).
+9. An announcement of the frameworks comes only after publication and names nobody ("Announcements follow publication and name nobody"; steward survey Human Resources 12).
+10. A loaded pay rate takes effect only after the configuration change that carries it has been tested; the testing sits in `mgmt:capability/hr-payroll-system-configuration` (precondition 4 there), the load stays here (open register mgmt-067).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The role a team wants to hire for is not in the published frameworks | `mgmt.not-found.role-not-published` | No rate exists for the vacancy to carry. Open: whether a team may request a new role, and what it does while it waits (entry, open question 4) | Stops. The Management journey map proposes "Adding a role a team needs"; not decided |
+| The role a team wants to hire for is not in the published frameworks | `mgmt.not-found.role-not-published` | No rate exists for the vacancy to carry. Open: what the team does while it waits (entry, open question 4) | Requests the role; the Management Team decides (guarantee 8) |
 | The person will work in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate is still the South Carolina benchmark | Uses the published rate; the question is parked (Management domain map, open question 4) |
 
 ## Rules enforced
@@ -70,6 +90,9 @@ No output states the pay of a named person: the rate belongs to the role.
 | New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Role and pay frameworks | The employee holds the published role at its published rate (intake specification, "The new employee's role and base pay are the published ones") |
 | Employment agreements (`mgmt:capability/employment-agreements`) | requires | Role and pay frameworks | The agreement carries the published role and rate (agreements specification, first scenario) |
 | Role and pay frameworks | parallel_with | Hiring procedures (`mgmt:capability/hiring-procedures`) | Both are published for stage 3; neither is produced from the other |
+| Advancement criteria definition (`tech:capability/advancement-criteria-definition`) | requires | Role and pay frameworks | Criteria are published only after the role and pay framework is published, and read it (Talent Development 2; edge proposed in the Technical notes) |
+
+The frameworks and the Technical Team's skills framework are drafted in parallel; neither waits for the other (Talent Development 2). Only publication is ordered: the frameworks are published before the advancement criteria.
 
 ## Links
 
@@ -81,6 +104,7 @@ No output states the pay of a named person: the rate belongs to the role.
 
 ## Open questions
 
-1. Whether a published rate is a single figure or a range (entry, open question 5). Guarantee 1 assumes neither.
+1. Settled (guarantee 6; steward survey Human Resources 11): one published rate per role. Whether it is a yearly or an hourly figure is open (entry, open question 5).
+4. No error code covers a yearly adjustment put forward before it is costed, or a skills framework that does not fit the competencies; neither is in this contract.
 2. Who may see the published rates beyond the intranet, which may depend on US state pay-transparency rules; the states are not listed (entry, open question 6). US federal and state first, then Canada; no evidence is in the RAG.
 3. No context-map row to the Product Teams names the role and pay frameworks; the domain map says only that they are published on the company intranet.

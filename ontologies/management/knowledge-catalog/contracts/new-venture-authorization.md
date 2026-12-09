@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)
 ---
 
 # New venture authorization: capability contract
@@ -60,8 +61,14 @@ The graph also relates this capability to Talent acquisition ("destination of te
 4. An evaluation decides nothing: while the Management Team has not decided, the proposal is neither authorized nor declined and nothing is returned as a decision ("An evaluation does not decide"; graph, mode reason).
 5. Without consensus the proposal stays undecided; no vote or tie-breaker settles it ("Without consensus the proposal stays undecided"; common consensus contract, guarantees 2 and 3).
 6. It sets no funding envelope and allocates no capital, and it selects no person: funding sits in Capital planning and the forming of first members in Venture establishment (Management domain map; entry, Exceptions; no scenario).
+7. Venture authorization requires an approved investment case; a funding envelope requires the authorization, and the authorization lapses without a funding envelope (Strategy & Governance 12).
+8. A declined proposal ends "declined" (Strategy & Governance 12).
+9. A proposal from any team carries all three parts, a proposed ontology included (Strategy & Governance 12).
+10. The decision is the Management Team's consensus (Strategy & Governance 1, Strategy & Governance 12).
 
 ## Error behaviour
+
+Strategy & Governance 1 and 12 settled whose decision it is and which team's proposal is accepted, so `mgmt.undecided.venture-decision-authority` and `mgmt.undecided.venture-proposal-from-other-team` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -72,8 +79,6 @@ The graph also relates this capability to Talent acquisition ("destination of te
 | Something that needs an authorized venture (its funding, its establishment, its hand-over) is asked for a proposal that was declined | `mgmt.declined.venture-not-authorized` | No venture exists for that proposal (guarantee 2) | Read the reasons. Open: whether the proposal may be submitted again (entry, open question 8) |
 | A team, or anyone outside the Management Team's decision, treats a proposal as authorized | `mgmt.not-permitted.venture-authorization-outside-management-team` | The proposal is not a venture (guarantee 3) | Submit the proposal for the Management Team's decision |
 | What a proposal is judged on is needed and no criteria exist | `mgmt.undecided.venture-authorization-criteria` | Open | Stops and raises the open question (entry, open question 2) |
-| Whether the decision belongs to the team's consensus, to the CEO or the CTO, or needs the board is disputed | `mgmt.undecided.venture-decision-authority` | Open: nothing is recorded as a decision | Stops and raises the open question with Governance (entry, open question 1) |
-| The proposal comes from the Technical Team or the Management Team | `mgmt.undecided.venture-proposal-from-other-team` | Open: no context-map row carries it | Stops and raises the open question (entry, open question 4) |
 | The proposal is to be authorized in part, with conditions, or sent back for more work | `mgmt.undecided.venture-decision-other-than-authorized-or-declined` | Open | Stops and raises the open question (entry, open question 6) |
 | A member of the Management Team has a personal stake in the proposal | `mgmt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stops and raises the open question with Governance, which sets the conflict-of-interest rule |
 
@@ -108,8 +113,8 @@ Not reported: an edge to the other three Product Team capabilities of stage 1 (t
 
 ## Open questions
 
-1. Whose decision the authorization is (entry, open question 1). Precondition 3, guarantee 5 and three scenarios rest on the answer.
-2. Whether an approved investment case is a precondition, and whether the decision waits on a funding envelope (entry, open question 3).
+1. Settled (Strategy & Governance 1, 12): the authorization is the Management Team's consensus decision.
+2. Settled (Strategy & Governance 12): an approved investment case is required, a funding envelope requires the authorization, and the authorization lapses without one.
 3. Whether the authorization hands team capacity needs to Talent acquisition (entry, open question 5). The row exists in the context map; no cross-domain contract is written for it here.
 4. `mgmt:journey/venture-financial-setup` starts from "Receipt of the authorized venture" in Finance & Investor Relations. No context-map row carries a venture decision from Product portfolio management to Capital planning or Accounting & financial reporting; the rows carry investment cases and funding envelopes only.
 5. `tech:journey/new-product-ontology-start` uses this capability at its stage 1. No context-map row carries a venture decision to the Technical Team.

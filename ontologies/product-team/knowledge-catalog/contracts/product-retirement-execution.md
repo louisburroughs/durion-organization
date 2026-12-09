@@ -23,6 +23,11 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
 ---
 
 # Product retirement execution: capability contract
@@ -35,8 +40,9 @@ Promises the Management Team that a retirement it has decided is carried out by 
 | --- | --- | --- | --- | --- |
 | The Management Team's decision to retire the product | Which product is to be retired | Product portfolio management, Management Team (`mgmt:catalog/contract/product-succession-and-retirement`, output "The succession decision"). The context-map row that carries succession decisions ends in New product & ontology proposals (open question 1) | no | always |
 | The customer contracts to be ended | Which signed customer contracts the product has, and what each promises | Sales & customer contracts (Customer contract register; graph edge). No context-map row carries it (open question 1) | Open: a register entry may name a person at the customer | always |
-| The prepared notices and terminations | The documents prepared for each affected contract, approved by the Contract counsel and signed where a signature is needed | Contract support, Business Support Team (`bss:catalog/contract/contract-ending-and-transfer-support`); signature by delegated authority or the Management Team. No context-map row carries them here (open question 1) | Open | when a contract needs a prepared document |
-| The data rules | What customer data is returned, kept or deleted, and whether a legal hold covers any of it | Records management & retention, Business Support Team (graph edge). The context-map row that carries the data rules ends in Customer success & accounts (open question 1) | no | before any data is returned or deleted |
+| The prepared notices and terminations | The documents prepared for each affected contract, approved by the Contract counsel and signed where a signature is needed | Contract support, Business Support Team (`bss:catalog/contract/contract-ending-and-transfer-support`); signature by delegated authority or the Management Team. No context-map row carries them here (open question 1) | Open | always, before a contract is ended (Product Evolution 12); not before any other step |
+| The data rules | The approved rules on what customer data is returned, kept or deleted, and whether a legal hold covers any of it | Records management & retention, Business Support Team (graph edge). The context-map row that carries the data rules ends in Customer success & accounts (open question 1) | no | approved, before any data is returned or deleted (Product Evolution 12); not before any other step |
+| That the harvest is done | That the product's innovations and reusable knowledge have been gathered and handed to the Technical Team, or that there is nothing to harvest | Local innovation (same domain; Innovation capture and Innovation sharing) | no | before records are disposed of or the switch-off is ordered (Product Evolution 10) |
 | That a step has been done where it sits | That customers were off-boarded, data returned or deleted, subscriptions ended, vendor arrangements ended, the product switched off | Customer success & accounts; DevOps; Pricing & subscriptions; Team purchasing coordinator; Site reliability engineer (graph edges and contributing roles). Which steps are done here is Open (open question 2) | no | to record the retirement as complete |
 | The Retirement coordinator's confirmation | That the accountable role confirms the plan, a notice, or completion | Retirement coordinator | no | for a notice to be given and for completion to be recorded |
 
@@ -44,17 +50,22 @@ Promises the Management Team that a retirement it has decided is carried out by 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The retirement plan | The steps of the retirement, the contracts to be ended and the data to be returned, kept or deleted | Retirement coordinator; Work coordinator, Project management (`pt:journey/product-retirement`, stage 2) | no |
+| The retirement plan | The steps of the retirement, the contracts to be ended and the data to be returned, kept or deleted; held here (Product Evolution 13) | Retirement coordinator; Work coordinator, Project management, who schedules its steps only (`pt:journey/product-retirement`, stage 2; Product Evolution 13) | no |
 | Notice of the retirement | That the product is being retired, to each customer. Content and timing are Open (open question 3) | Customers, through the account relationship in Customer success & accounts (graph edge) | yes; the customer's contact; held in Customer success & accounts |
-| That the product is switched off | A fact about the product | Product succession & continuity; DevOps | no |
+| An off-boarding case per customer | That a customer is to be off-boarded because the product is retired; one case per customer, each environment closure then called for and approved per customer (Customer Experience 9) | Customer off-boarding, Customer success & accounts. No context-map row inside the team carries it (open question 1) | Open: the case names the customer, which may name a person |
+| The final invoices of the ended vendors | That a team vendor has been ended at the product's end, with its final invoice (Finance & Investor Relations 8) | Payables, Management Team. No context-map row carries it (open question 1) | no |
+| The paying company cards | The company cards that paid the ended vendors, each with the vendors it pays (Finance & Investor Relations 8) | Company card administration, Payables, Management Team. No context-map row carries it (open question 1) | Open: a card may be held by a named person |
+| The order to switch off | That the product is to be switched off, given once the harvest is done | Production infrastructure operation, DevOps, which carries the switch-off out (Product Evolution 13). No context-map row inside the team carries it (open question 1) | no |
+| That the product is switched off | A fact about the product, reported back by DevOps | Product succession & continuity | no |
 | That the retirement is complete | A fact about the product | Portfolio steward, Product portfolio management (`mgmt:catalog/contract/product-succession-and-retirement`, Inputs). No context-map row carries it (open question 1) | no |
 
 ## Preconditions
 
 1. The Management Team has decided to retire the product (specification, all four scenarios; capability entry, Starts when).
-2. To give notice or end a contract: the customer contracts to be ended are listed in the customer contract register, and an accountable person gives the notice or ends the contract (scenario "A retirement the Management Team has decided is carried out").
-3. To return or delete customer data: the data rules are available, and no legal hold or retention rule keeps the data that is to be deleted (scenarios "A retirement the Management Team has decided is carried out" and "Customer data under a legal hold is not deleted").
+2. To give notice or end a contract: the customer contracts to be ended are listed in the customer contract register, and an accountable person gives the notice or ends the contract; to end a contract, its notice has also been prepared, approved and signed where a signature is needed (scenarios "A retirement the Management Team has decided is carried out" and "A contract is not ended without its signed notice"; Product Evolution 12).
+3. To return or delete customer data: the data rules are approved, and no legal hold or retention rule keeps the data that is to be deleted (scenarios "A retirement the Management Team has decided is carried out", "Data waits for approved data rules and nothing else waits for them" and "Customer data under a legal hold is not deleted"; Product Evolution 12).
 4. To record the retirement as complete: customers have been given notice, their data has been returned or deleted under the data rules, the contracts are ended and the product is switched off (scenario "A retirement the Management Team has decided is carried out"). Who confirms it is Open (open question 5).
+5. To order the switch-off: the harvest of innovations and reusable knowledge is done (scenario "The harvest comes before records are disposed of and the product is switched off"; Product Evolution 10).
 
 ## Guarantees
 
@@ -64,6 +75,11 @@ Promises the Management Team that a retirement it has decided is carried out by 
 4. The retirement is recorded as complete only when precondition 4 holds (scenario "A retirement the Management Team has decided is carried out").
 5. It signs nothing above the delegated limit, assigns no intellectual property, moves no member and ends nobody's employment (scenario "The retirement signs nothing above the delegated limit and ends nobody's employment").
 6. It decides no retirement, sale, spin-off or transfer, and hands the product to nobody (capability entry, Exceptions; no scenario).
+7. Only ending a contract waits for the signed notice, and only returning or deleting data waits for the approved data rules; the other steps go ahead without waiting for either (scenarios "A contract is not ended without its signed notice" and "Data waits for approved data rules and nothing else waits for them"; Product Evolution 12).
+8. The retirement plan is held here and the switch-off is ordered here; Production infrastructure operation carries the switch-off out and Work planning schedules steps only (scenario "The retirement plan is held here and Work planning only schedules it"; Product Evolution 13).
+9. No switch-off is ordered, and no record disposal is asked for, before the harvest is done (precondition 5; Product Evolution 10).
+10. Each customer is off-boarded through one case per customer opened in Customer success & accounts, and each customer's environment closure is called for and approved per customer (scenario "One off-boarding case is opened per customer"; Customer Experience 9).
+11. The team's vendors are ended here at the product's end; their final invoices go to Payables and the paying company cards to Company card administration, each card with the vendors it pays (scenario "Vendors are ended and their final invoices and cards handed to Payables"; Finance & Investor Relations 8).
 
 ## Error behaviour
 
@@ -75,7 +91,9 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | The capability is asked to decide the retirement, a sale, a spin-off or a transfer | `pt.not-permitted.matter-reserved-outside-team` (existing) | Nothing is decided here (guarantee 6) | Take it to Product portfolio management (Management Team) |
 | Notice is to be given or a contract ended and the customer contracts to be ended are not listed | `pt.not-ready.contracts-to-end-not-listed` | No notice is given and no contract is ended (precondition 2) | Have the register brought up to date in Sales & customer contracts, then ask again |
 | Notice is to be given or a contract ended and no accountable person has confirmed it | `pt.not-ready.retirement-notice-not-confirmed` | No notice is given and no contract is ended (guarantee 2) | Have the Retirement coordinator confirm it |
-| Customer data is to be returned or deleted and the data rules are not available | `pt.not-ready.retirement-data-rules-not-available` | No data is returned or deleted (precondition 3) | Ask Records management & retention (Business Support Team) for the data rules |
+| Customer data is to be returned or deleted and the data rules are not available or not approved | `pt.not-ready.retirement-data-rules-not-available` | No data is returned or deleted; the other steps go ahead (precondition 3; guarantee 7) | Ask Records management & retention (Business Support Team) for the approved data rules |
+| A contract is to be ended and its notice has not been prepared, approved and signed | `pt.not-ready.contract-ending-notice-not-signed` | The contract is not ended; the other steps go ahead (precondition 2; guarantee 7) | Have Contract support prepare the notice, the Contract counsel approve it and the signer sign it, then ask again |
+| The switch-off is to be ordered, or record disposal asked for, before the harvest is done | `pt.not-ready.retirement-harvest-not-done` | Nothing is switched off and no disposal is asked for (precondition 5; guarantee 9) | Have the harvest done in Local innovation, then ask again |
 | Customer data is to be deleted and a legal hold or a retention rule keeps it | `pt.declined.customer-data-under-legal-hold` | The data is kept (guarantee 3) | Wait for Records management & retention to lift the hold or for the retention period to pass |
 | The retirement is to be recorded as complete and a part of it is not done | `pt.not-ready.retirement-steps-not-complete` | The retirement is not recorded as complete (guarantee 4) | Have the remaining step done where it sits, then ask again |
 | A signature above the delegated limit, an assignment of intellectual property, a member's move or an ending of employment is asked of the retirement | `pt.not-permitted.not-part-of-product-retirement` | None of it is done here (guarantee 5) | Take it to the Management Team (Governance; Employment & separation) or to Membership & hiring, where each sits |
@@ -101,10 +119,14 @@ Report only; proposed, not in a graph. Edges to capabilities of `bss:journey/con
 | --- | --- | --- | --- |
 | `pt:capability/product-retirement-execution` | requires | `mgmt:capability/product-succession-and-retirement` | Precondition 1 holds only because that capability produced the retirement decision (journey stage 1; its contract, guarantee 4) |
 | `pt:capability/product-retirement-execution` | requires | `pt:capability/customer-contract-register` | Precondition 2: the contracts to be ended are read from the register (graph edge "source of the signed contracts to be ended"; journey stage 2) |
-| `bss:capability/contract-ending-and-transfer-support` | precedes | `pt:capability/product-retirement-execution` | Stages 3 and 4 before stage 6; the journey's outcome is documents "ready for the Product Team or Management Team to carry out". Not `requires`: no source says every contract needs a prepared document |
+| `pt:capability/product-retirement-execution` | requires | `bss:capability/contract-ending-and-transfer-support` | Precondition 2: a contract is ended only on the notice prepared there, approved and signed (Product Evolution 12). Replaces the earlier `precedes` from that capability; to be applied in the graphs |
+| `pt:capability/product-retirement-execution` | triggers | `pt:capability/production-infrastructure-operation` | The order to switch off is what DevOps carries out (Product Evolution 13); to be applied in the graph |
+| `pt:capability/innovation-sharing` | precedes | `pt:capability/production-infrastructure-operation` and `bss:capability/records-disposal` | The harvest comes before switch-off and record disposal (Product Evolution 10); replaces this capability's `precedes` to Innovation sharing; to be applied in the graphs |
 | `bss:capability/signature-routing` | precedes | `pt:capability/product-retirement-execution` | Stage 5 before stage 6. Mere order |
 | `mgmt:capability/above-limit-contract-signature` | precedes | `pt:capability/product-retirement-execution` | Stage 5 before stage 6; guarantee 5 leaves that signature to the Management Team. Mere order |
 | `pt:capability/team-vendor-management` | precedes | `pt:capability/product-retirement-execution` | Stage 2 before stage 6; the vendor arrangements to be ended at switch-off are inventoried there. Mere order |
+| `pt:capability/product-retirement-execution` | triggers | `pt:capability/customer-off-boarding` | One off-boarding case per customer is opened from the retirement (guarantee 10; Customer Experience 9); to be applied in the graph |
+| `pt:capability/product-retirement-execution` | precedes | `mgmt:capability/company-card-administration` | The paying cards are handed over once the vendors are ended (guarantee 11; Finance & Investor Relations 8); to be applied in the graphs |
 
 Not reported: an edge with `pt:capability/product-handover`. Both are at stage 6, but as alternatives (a retirement, or a sale, spin-off or transfer), not in parallel.
 
@@ -119,7 +141,7 @@ Not reported: an edge with `pt:capability/product-handover`. Both are at stage 6
 ## Open questions
 
 1. No context-map row carries the retirement decision to Product succession & continuity, the prepared notices and terminations from Contract support, the data rules from Records management & retention, the end of billing to Revenue collection & billing operations, or completion to Product portfolio management; and no row inside the team links Product succession & continuity with Customer success & accounts, Sales & customer contracts, Pricing & subscriptions or DevOps.
-2. Whether this capability does the steps of a retirement or plans them, has them done where the off-boarding decision puts them, and records them.
+2. Whether this capability does the steps of a retirement or plans them, has them done where the off-boarding decision puts them, and records them. *Partly settled:* it holds the plan and orders the switch-off (Product Evolution 13); the rest is Business Support's decision Legal 12, carried by its own agent.
 3. What a customer notice holds, when and how it is given. No legal point is stated; US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it and no source is in the RAG.
 4. What is returned, kept or deleted, in what form and with what evidence; the data rules are not in the repository. No legal point is stated.
 5. What shows the retirement is complete, who confirms it, and whether the team agrees it by consensus.

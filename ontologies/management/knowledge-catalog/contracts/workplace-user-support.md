@@ -15,6 +15,10 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-082)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Workplace user support: capability contract
@@ -27,7 +31,7 @@ Promises a person who uses the corporation's devices, software and services, her
 | --- | --- | --- | --- | --- |
 | The support request | That a person reports a fault, or asks for help or a change, with a workplace device, company software or a service, and what it concerns | The person who uses the workplace technology (here the new employee); the person holds no role in this capability | yes; held in Workplace technology & support. Open: what is kept and for how long (entry, open question 6) | always |
 | The security and access policies | Published policies | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries them to the Management Team | no | always |
-| The limits set for AI | Which requests may be resolved without a person | Open: not set, and who sets them is not recorded (entry, open question 1) | no | always |
+| The limits set for AI | Which requests may be resolved without a person | The capability's approved offering (Shared Operations 15): the support offering approved in Workplace service management (`mgmt:capability/workplace-service-management`, same subdomain). Open: what limits it states (entry, open question 1) | no | always |
 | The person's confirmation | That the person agrees the problem is resolved or the request fulfilled | The person who made the request | yes | before the request is closed. Open: what happens without it |
 
 ## Outputs
@@ -44,7 +48,7 @@ Promises a person who uses the corporation's devices, software and services, her
 
 1. A person has made a support request about the corporation's workplace technology ("A new employee's problem on the first day is resolved"; trigger of *Resolving a workplace support request*).
 2. Business Support's security and access policies for workplace technology are published (`mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`; same scenario). Open: their content is not in the repository.
-3. The limits within which AI resolves a request are set ("A person takes a request that is outside the limits set for AI"; graph mode reason, a candidate). Open: they are not set.
+3. The limits within which AI resolves a request are set in the approved support offering ("A person takes a request that is outside the limits set for AI"; Shared Operations 15). Open: the offering does not yet state them.
 
 ## Guarantees
 
@@ -55,13 +59,15 @@ Promises a person who uses the corporation's devices, software and services, her
 5. The outcomes of requests resolved without a person are reviewed afterwards (same scenario; graph mode reason, a candidate).
 6. Support grants no access: a request for access goes to Identity & access management ("Support grants no access").
 7. Support does not investigate or contain a suspected security incident: the matter is handed to Business Support's Security incident response ("A suspected security incident is not handled in support").
+8. When AI works on a request with no person present, a person confirms each effect that cannot be undone or that reaches outside the corporation (for example wiping a device or ordering a replacement) before it takes effect; anything else the AI does stays within the limits of the approved support offering (Shared Operations 15; "An effect that cannot be undone waits for a person"). "Outside the corporation" means an effect Durion starts on its own authority; a charge the paying customer starts and confirms, within the approved offering, is not one (conflict 15). No separate cap is required on a first fee within the approved offering, which the approved offering bounds; an optional cap, if the owner of billing sets one, is a value in `mgmt:capability/billing-service-configuration`, where a person confirms any charge above it, and this capability owns none (open point 3). Needs agreement from `mgmt-finance-investor-relations` and `bss-coaching-advice`. The confirmation is shown as the capability's AI-led and human-approved secondary mode, by the operation `approve-irreversible-or-outward-effect` before the effect; an AI-autonomous capability still allows only review after effect for reversible, inward effects (mgmt-082, 9 December 2026).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A resolution, a hand-over or a check is asked for a support request that does not exist | `mgmt.not-found.support-request-not-found` | Nothing is changed | Checks what was asked; has the person make the request |
-| The limits set for AI are needed and are not set | `mgmt.undecided.support-limits-not-set` | Open; a person takes the request meanwhile (guarantee 4) | Stops and raises the open question (entry, open question 1) |
+| An AI resolution would have an effect that cannot be undone or that reaches outside, and no person has confirmed it | `mgmt.not-ready.person-confirmation-needed` | Nothing takes effect (guarantee 8) | Puts the effect to the Workplace support agent |
+| The limits set for AI are needed and the approved support offering does not state them | `mgmt.undecided.support-limits-not-set` | Open; a person takes the request meanwhile (guarantee 4) | Stops and raises the open question (entry, open question 1) |
 | The request cannot be resolved without administrative access | `mgmt.not-ready.administrative-access-needed` | The request is passed to the Workplace technology administrator and stays open (guarantee 3) | Waits for the Workplace technology administrator |
 | The person asks support to grant, change or remove access | `mgmt.not-permitted.access-granted-in-identity-access-management` | No access is changed (guarantee 6) | Asks Identity & access management (Business Support Team). Open: how the request reaches it from support |
 | A security incident is suspected and how it is handed to Business Support is needed | `mgmt.undecided.suspected-security-incident-handover` | Support does nothing to investigate or contain it (guarantee 7) | Stops and raises the open question; brings the matter to Business Support's Security incident responder |

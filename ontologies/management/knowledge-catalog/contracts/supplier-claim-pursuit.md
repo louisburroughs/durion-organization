@@ -20,11 +20,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Claim pursuit: capability contract
 
-Promises the corporation that a claim it has against a supplier or any other party is pursued from Disputes & claims, only on a person's decision, with the legal judgement left to outside counsel, with Business Support supporting and not directing, and with nothing agreed with the other party here: the claim's end is passed to dispute settlement and resolution. Who decides to pursue and when counsel is needed are open. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the corporation that a claim it has against a supplier or any other party is pursued from Disputes & claims, only on a person's decision, with the legal judgement left to outside counsel, with Business Support supporting and not directing, and with nothing agreed with the other party here: the claim's end is passed to dispute settlement and resolution. Who decides to pursue was decided on 7 December 2026 (steward survey Risk & Compliance 13); when counsel is needed is open. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -33,10 +35,10 @@ Promises the corporation that a claim it has against a supplier or any other par
 | The claim record | Who claims what against whom, how it arrived and where its handling stands | Disputes & claims (`mgmt:capability/lawsuit-and-claim-intake`) | yes where the other party is a person; held in Disputes & claims | always |
 | The vendor relationship and performance record, for a claim | The record a claim against a vendor of the corporation rests on | Procurement (`mgmt:capability/corporate-vendor-management`, Outputs; graph edge). Open: no context-map row carries it | Open (that contract) | for a claim against a corporate vendor |
 | A team's report of a supplier failure | That a supplier a Product Team bought from has failed it | A Product Team's Purchasing & outside services (graph edge). Open: no context-map row carries it | Open | for such a claim. Open: whether the team pursues it itself (entry, open question 5) |
-| A fraud finding that caused a loss | That a party owes the corporation for a loss found in an investigation | Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`; journey stage 1). Open: no context-map row carries it | Open | for such a claim |
+| A fraud finding that caused a loss | That a party owes the corporation for a loss found in an investigation | Accounting & financial reporting (`mgmt:capability/financial-fraud-investigation`; journey stage 1), straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet | Open | for such a claim |
 | Legal advice and case support | The supplier contract and its history, legal analysis and earlier advice the claim needs | Business Support Team (context-map row "Legal advice and case support on disputes and litigation"; `bss:capability/dispute-case-support`; graph edge to Contract support) | Open | when supplied |
 | The assessment of the claim | What the claim rests on and what it may recover, prepared with AI help; never a decision | Disputes & claims (this capability) | as the claim record | before a decision |
-| The decision to pursue | Whether a person has decided to pursue the claim, and how hard | Open: who decides (entry, open question 1). The graph's owner is the Disputes and claims coordinator (candidate) | no | before any pursuit |
+| The decision to pursue | Whether a person has decided to pursue the claim, and how hard | Within delegated limits, a Disputes and claims lead in Disputes & claims (the graph's candidate owner is the Disputes and claims coordinator); above a limit, the CEO once Governance lists it; a material matter, the board (steward survey Risk & Compliance 13) | no | before any pursuit |
 | That outside counsel is instructed | Which counsel acts for the corporation in the claim | Disputes & claims (`mgmt:capability/outside-counsel-instruction`) | no: the firm, not a person | for a hand-over to counsel. Open: when counsel is needed (entry, open question 2) |
 | Counsel's advice and report | Counsel's assessment, the representation given, and what has happened in the pursuit | External legal counsel (external party, through Disputes & claims' anti-corruption layer; context map, section 3) | Open: depends on the claim | as the pursuit runs |
 
@@ -44,7 +46,7 @@ Promises the corporation that a claim it has against a supplier or any other par
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The assessment, for a decision | The prepared assessment of the claim | The person who decides (Open: who) | as the claim record |
+| The assessment, for a decision | The prepared assessment of the claim | The person who decides: in Disputes & claims within limits; above a limit, to Governance for the CEO; a material matter, for the board (steward survey Risk & Compliance 13). No context-map row to Governance yet | as the claim record |
 | The pursuit decision | Whether the claim is pursued and how hard, and who decided | Held in Disputes & claims, with the claim record | no |
 | The direction to counsel | How the corporation wants the claim pursued | External legal counsel (external party, through the anti-corruption layer) | Open: depends on the claim |
 | The record of the pursuit | The decision, the directions given, counsel's advice and reports, and where the pursuit stands | Held in Disputes & claims, with the claim record | yes where the other party is a person |
@@ -53,7 +55,7 @@ Promises the corporation that a claim it has against a supplier or any other par
 ## Preconditions
 
 1. A claim by the corporation against a supplier or another party is recorded in Disputes & claims (`mgmt:catalog/contract/lawsuit-and-claim-intake`, guarantees 1 and 4; scenarios "A claim is pursued only on a person's decision" and "A claim against a party other than a supplier is pursued in the same way", Given).
-2. For any pursuit: a person has decided to pursue the claim ("A claim is pursued only on a person's decision"). Who that person is, is open.
+2. For any pursuit: a person has decided to pursue the claim ("A claim is pursued only on a person's decision"): within delegated limits in Disputes & claims, above a limit the CEO, for a material matter the board (steward survey Risk & Compliance 13).
 3. For a hand-over to counsel: outside counsel has been instructed for the claim (`mgmt:capability/outside-counsel-instruction`, guarantee 1; scenario "The legal judgement in pursuing the claim comes from outside counsel", second Given).
 
 ## Guarantees
@@ -63,6 +65,7 @@ Promises the corporation that a claim it has against a supplier or any other par
 3. The legal judgement in the pursuit is outside counsel's: direction reaches counsel only from Disputes & claims, counsel's advice and reports are recorded with the claim, and no legal judgement is given here ("The legal judgement in pursuing the claim comes from outside counsel"; policy, point 6).
 4. What Business Support supplies supports the pursuit and directs nothing; whether and how the claim is pursued is decided in Disputes & claims ("Business Support's Legal domain supports the pursuit and does not direct it"; policy, point 2).
 5. Nothing is agreed with the other party here: recovery, a settlement or a decision to abandon is passed to dispute settlement and resolution ("Bringing the claim to its end is passed to dispute settlement and resolution"; `mgmt:catalog/contract/dispute-settlement-and-resolution`, Inputs).
+6. A decision to pursue is taken in Disputes & claims only within delegated limits; above a limit it goes to the CEO once Governance has listed it, and a material matter to the board ("A pursuit above a delegated limit is decided by the CEO"; steward survey Risk & Compliance 13).
 
 ## Error behaviour
 
@@ -76,7 +79,7 @@ Codes are *new* unless marked; new ones are proposed in this run's notes and are
 | Direction is to be handed to counsel and no outside counsel is instructed for the claim | `mgmt.not-ready.outside-counsel-not-instructed` (existing) | Nothing is handed over (precondition 3) | Has counsel instructed (Outside counsel instruction) |
 | Something is to be agreed with the other party as part of pursuing the claim | `mgmt.declined.settlement-not-agreed-in-claim-pursuit` | Nothing is agreed (guarantee 5) | Takes it to dispute settlement and resolution |
 | Outside counsel does not act or does not report | `mgmt.provider-unavailable.outside-counsel-not-delivering` (existing) | The record shows what was handed over and that nothing has come back | Open: takes it up under the engagement (Outside counsel instruction) |
-| It must be known who decides whether a claim is worth pursuing, and how hard | `mgmt.undecided.claim-pursuit-decision-authority` | Nothing is pursued on an assumption | Stops and raises the open question (entry, open question 1) |
+| The delegated limit a pursuit is measured against is needed and not set, or the CEO's decision on it is not yet on Governance's list | `mgmt.undecided.claim-pursuit-decision-authority` | Nothing is pursued on an assumption (guarantee 6) | Stops and raises the open question (entry, open question 1) |
 | It must be known whether outside counsel is needed for this pursuit | `mgmt.undecided.counsel-need-for-claim-pursuit` | Nothing is assumed about counsel | Stops and raises the open question (entry, open question 2) |
 | A supplier failure is brought and it is not defined whether it has become a claim | `mgmt.undecided.vendor-issue-to-claim-handover` (existing) | It is not pursued on an assumption | Stops and raises the open question (entry, open question 3) |
 | What must be done by when depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` (existing) | No state or province is assumed | Stops and raises the open question |
@@ -110,9 +113,9 @@ No edge to the stage 1 capabilities (Corporate vendor management, Team vendor ma
 
 ## Open questions
 
-1. Who decides whether a claim is worth pursuing, and how hard (entry, open question 1).
+1. *Decided (steward survey Risk & Compliance 13):* by delegated limits (guarantee 6). The limits and what makes a matter material are not set (entry, open question 1).
 2. When outside counsel is needed (entry, open question 2).
-3. No context-map rows for the reports that start a claim (entry, open question 3).
+3. No context-map rows for the reports that start a claim (entry, open question 3). Steward survey Risk & Compliance 15 decides a row from Accounting & financial reporting straight to Disputes & claims; it is not yet in the context map.
 4. The Business Support row is one-way, and which Legal subdomain supplies the supplier contract is not recorded (entry, open question 4).
 5. Whether a team's own supplier claim is pursued here (entry, open question 5).
 6. No context-map row carries the outcome to Procurement for supplier risk (entry, open question 6).

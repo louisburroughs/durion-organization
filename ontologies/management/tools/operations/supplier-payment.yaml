@@ -3,8 +3,8 @@
 # Written from mgmt:catalog/contract/supplier-payment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: no supplier is paid outside an approved payment run, and no cash is
-# released on an assumed authority.
+# Kept visible: no supplier is paid outside an approved and released payment run, or for a
+# purchase that has not cleared its checks, and no cash is released here.
 
 id: "mgmt:tools/operations/supplier-payment"
 status: draft
@@ -50,7 +50,6 @@ operations:
       - "mgmt.not-found.purchase-not-passed-for-payment"
       - "mgmt.not-ready.supplier-invoice-not-matched"
       - "mgmt.declined.purchase-not-the-corporations"
-      - "mgmt.undecided.receipt-confirmation-before-payment"
     permission: "mgmt:permission/supplier-payment/record-payment-due"
     callers:
       roles:
@@ -58,22 +57,39 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether this capability or supplier invoice processing supplies the payments due, and whether receipt is confirmed first, are open (contract open questions 2 and 3)."
+    open_note: "Whether this capability or supplier invoice processing supplies the payments due is open (contract open question 2). Receipt is confirmed by the requester before payment, and invoice matching stays in Payables (Shared Operations 9); the confirmation is checked at payment."
 
   - id: "mgmt:operation/supplier-payment/issue-supplier-payment"
     purpose: "Pay the supplier for a purchase of the corporation in an approved payment run."
     kind: command
     when_to_use: >-
-      Use it when an approved payment run includes the matched invoice.
+      Use it when an approved payment run that Treasury controls administration has released
+      includes the matched invoice, and the purchase has cleared its checks.
     when_not_to_use: >-
-      Do not use it outside an approved payment run, or to pay more or other than the matched
-      invoice. It does not release cash on an assumed authority: who releases a run under the
-      bank mandate is not recorded.
+      Do not use it outside an approved and released payment run, for a purchase that has not
+      cleared its security, privacy and sanctions checks, or to pay more or other than the
+      matched invoice. It releases no cash, and the role that pays neither schedules nor
+      releases the run.
     inputs:
       - fact: "The approved payment run"
         from: "mgmt:subdomain/capital-planning"
         personal_data: true
         required: always
+      - fact: "The released payment run"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: true
+        required: always
+        note: "Released in Treasury controls administration (Finance & Investor Relations 4)."
+      - fact: "That the purchase has cleared its checks"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+        note: "Security, privacy and sanctions checks (Finance & Investor Relations other 18)."
+      - fact: "The requester's confirmation of receipt"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the subdomain that asked for the purchase (Shared Operations 9); no context-map row carries it yet."
       - fact: "The matched invoice"
         from: "mgmt:subdomain/payables"
         personal_data: true
@@ -82,22 +98,20 @@ operations:
       - fact: "The payment"
         to: "external party: suppliers"
         personal_data: true
-    preconditions: [1, 2, 3]
-    guarantees: [2, 3, 6]
+    preconditions: [1, 2, 3, 4, 5, 6]
+    guarantees: [2, 3, 6, 7, 8]
     errors:
       - "mgmt.not-ready.payment-run-not-approved"
       - "mgmt.not-ready.supplier-invoice-not-matched"
-      - "mgmt.undecided.cash-movement-authority-not-defined"
       - "mgmt.provider-unavailable.bank-payment-not-confirmed"
     permission: "mgmt:permission/supplier-payment/issue-supplier-payment"
     callers:
       roles:
         - "mgmt:role/payables-specialist"
-        - "mgmt:role/treasurer"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who may release the payment under the bank mandate is open (contract open question 1). The design keeps a person in the session although the mode is deterministic."
+    open_note: "Release and the checks are settled (Finance & Investor Relations 4 and 18); the Treasurer, who schedules runs, is no longer a caller. Receipt confirmed by the requester is settled too (Shared Operations 9). Error codes for an unreleased run, for a purchase whose checks are not cleared and for a receipt not confirmed are still to be added. The design keeps a person in the session although the mode is deterministic."
 
   - id: "mgmt:operation/supplier-payment/record-payment-made"
     purpose: "Record that the bank has carried out a payment to a supplier, and pass the payment on for recording in the books."
@@ -165,5 +179,5 @@ operations:
 
 open_questions:
   - "No event is defined: on the row Procurement to Payables, Procurement is the emitting side; the payment due and the payment for recording stay inside Finance & Investor Relations."
-  - "No operation releases a payment at the bank: the bank controls are operated in Capital planning (treasury controls administration), and who may release is not recorded."
+  - "No operation releases a payment at the bank: the release sits in Treasury controls administration, by a role separate from scheduling and paying (Finance & Investor Relations 4)."
   - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."

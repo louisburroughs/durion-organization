@@ -30,7 +30,9 @@ operations:
       Use it when the team has tried to decide a matter of its own by consensus and cannot.
     when_not_to_use: >-
       Do not use it for a matter the team has not yet tried to decide, or for a deadlock another team escalated,
-      which is resolved in Governance. It settles nothing and is never a vote or a tie-breaker.
+      which is resolved in Governance by the Management Team's consensus; use it only when the Management Team
+      cannot agree on that matter (steward survey decision, Strategy & Governance 6). It settles nothing and is
+      never a vote or a tie-breaker.
     inputs:
       - fact: "The matter without consensus"
         from: "mgmt:subdomain/consensus-decisions-escalation"
@@ -132,7 +134,10 @@ operations:
       Use it only after the matter has been coached by Business Support and the coaching has not resolved it.
     when_not_to_use: >-
       Never before coaching. Never with any content of the coaching.
-      It does not choose between the CEO and the CTO: nothing sets which decides a matter.
+      The matter goes to the CEO on strategy and product direction, to the CTO on technical matters, and to both on a
+      reserved matter; on people and hiring, finance and sales the answer will be direction only. Do not use it while it
+      is not set which subject the matter falls under. On another team's escalated matter, a CEO or CTO who is party
+      to it steps aside and the matter goes to the other (steward survey decision, Strategy & Governance 6).
     inputs:
       - fact: "The matter without consensus"
         from: "mgmt:subdomain/consensus-decisions-escalation"
@@ -153,7 +158,7 @@ operations:
         to: "open"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [4, 5, 8]
+    guarantees: [4, 5, 8, 12, 13, 14]
     errors:
       - "mgmt.not-ready.deadlock-not-yet-coached"
       - "mgmt.not-ready.coaching-outcome-not-known"
@@ -167,31 +172,34 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: which matters go to the CEO and which to the CTO, and which are weighty enough, is not set."
+    open_note: "Contract open question 1: which matters are weighty enough is not set. Which matter falls under which subject is settled (open register mgmt-085, 9 December 2026; contract guarantees 13 and 14; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md), as is what the answer does by subject (Decisions from review, 7 December 2026; steward survey Team Management 2)."
 
   - id: "mgmt:operation/own-deadlock-handling/record-executive-decision"
-    purpose: "Record what the CEO or the CTO decided on a referred deadlock; for a hiring decision, record it as direction to the team."
+    purpose: "Record what the CEO or the CTO answered on a referred deadlock: as settling the matter on strategy and product direction (CEO) or technical matters (CTO), as needing both on a reserved matter, and as direction to the team on people and hiring, finance and sales."
     kind: command
     when_to_use: >-
-      Use it when the CEO or the CTO has decided a matter referred after coaching.
+      Use it when the CEO or the CTO has answered a matter referred after coaching.
     when_not_to_use: >-
-      Never use it to open a vacancy or to select a candidate: on a hiring decision the outcome is direction,
-      and the team must still reach consensus itself. It is not the team's decision record.
+      Never use it to open a vacancy or to select a candidate, or to settle any matter of people and hiring, finance
+      or sales: there the outcome is direction, and the team must still reach consensus itself.
+      Never record a reserved matter as settled on the answer of only one of the CEO and the CTO.
+      It is not the team's decision record.
     inputs:
       - fact: "The CEO's or the CTO's decision"
         from: "open"
         personal_data: true
         required: always
-        note: "From the Chief executive officer or the Chief technology officer; which is open. Personal data depends on the matter."
+        note: "From the Chief executive officer, the Chief technology officer or both, by the matter's subject (Decisions from review, 7 December 2026). Which subject a matter falls under is open. Personal data depends on the matter."
     outputs:
       - fact: "The outcome of the deadlock"
         to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 3]
-    guarantees: [4, 6, 8]
+    guarantees: [4, 6, 8, 9, 10, 11, 12, 13, 14, 15]
     errors:
       - "mgmt.not-ready.deadlock-not-yet-coached"
       - "mgmt.undecided.deadlock-decider-not-set"
+      - "mgmt.undecided.reserved-matter-executives-disagree"
       - "mgmt.undecided.deadlock-decider-party-to-matter"
       - "mgmt.undecided.no-consensus-after-direction"
     permission: "mgmt:permission/own-deadlock-handling/record-executive-decision"
@@ -202,12 +210,12 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 3: who decides, and whether outside hiring the decision stands without the team's consensus."
+    open_note: "Contract open questions 1 and 6: which matters are weighty enough, and a team that still cannot reach consensus after direction. The subject classification is settled (mgmt-085) and a reserved matter on which the CEO and the CTO do not agree raises mgmt.undecided.reserved-matter-executives-disagree (mgmt-037). Whether the answer settles a matter is settled by subject (Decisions from review, 7 December 2026)."
 
 events: []
 
 open_questions:
   - "No event is written: the one context-map row that crosses a boundary (coaching, with Business Support) has no cross-domain contract, and Business Support is the side that exposes the coaching."
-  - "The referral's destination is open: no source sets which of the CEO or the CTO decides, and no context-map row carries the referral."
+  - "The referral's destination follows the matter's subject (Decisions from review, 7 December 2026; classification: open register mgmt-085), but no context-map row carries the referral; the output stays open."
   - "How a CEO or CTO outcome reaches the team's decision record is open in Team decision recording (mgmt.undecided.executive-outcome-recording)."
   - "Members' positions on a deadlocked matter are personal data; who beyond the consensus facilitator may read the record is not set."

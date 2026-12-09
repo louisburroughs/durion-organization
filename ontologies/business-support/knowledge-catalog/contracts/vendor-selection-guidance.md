@@ -18,6 +18,9 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
 ---
 
 # Vendor selection guidance: capability contract
@@ -33,6 +36,7 @@ Promises a team that asks for it guidance on the criteria and steps for choosing
 | The vendors under consideration | Which vendors the team is considering | The team; or Sourcing & purchasing advice, through the Sourcing advisor's contribution ("Hand-over of the shortlisted vendors and compared quotes"; context-map row "vendors chosen", Open question 3) | no. Whether a vendor can be one person is not recorded (Open question 8) | always |
 | Compared quotes | The vendors' quotes on a like-for-like basis | Sourcing & purchasing advice (`bss:capability/quote-comparison`, no catalog entry yet) | no | when quotes were compared |
 | The published vendor security requirements | The security requirements vendors must meet, as published | Security policy & risk, over the row "vendor security requirements" (cross-domain contract exists) | no | when the guidance states security criteria |
+| The data classification | The classification of the data the vendor will handle, which sets which vendor security requirements apply (Data Management & Security 12) | Data governance & stewardship (`bss:capability/data-classification`) | no | when the guidance states security criteria or places the checks |
 | The standing selection guidance | The criteria, steps and vendor selection checklist the guidance is tailored from (graph, mode reason; Procurement guidance curator's contribution) | Vendor management advice. None is in the repository (Open question 1) | no | always |
 
 ## Outputs
@@ -56,6 +60,7 @@ Promises a team that asks for it guidance on the criteria and steps for choosing
 3. It chooses no vendor, signs no contract, places no order, pays nothing and charges the team nothing for the guidance. Same scenario; domain map, scope decisions "Procurement" and "Funding".
 4. Where the team uses criteria of its own or chooses a vendor the guidance did not point to, the vendor is the one the team chose. Scenario: "The team sets the guidance aside and its own choice stands".
 5. Security criteria in the guidance are the published vendor security requirements as published; the guidance never sets, changes or waives one. Scenario: "Security criteria in the guidance are the published vendor security requirements, unchanged".
+6. Where the data classification makes vendor security requirements apply, the guidance places the vendor security and privacy checks before the team's choice; the choice stays the team's. Scenario: "The guidance places the security and privacy checks before the team's choice". Data Management & Security 12; for a recruiting partner who handles personal data the checks are conditions of engaging the partner (People Enablement 10); for the Management Team's own purchases they are conditions of signature and a failed check returns the purchase to selection (Shared Operations 6).
 
 ## Error behaviour
 
@@ -67,7 +72,6 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The capability is asked to choose the vendor, or to approve or refuse the team's choice | `bss.declined.vendor-choice-stays-with-team` | No vendor is chosen, approved or refused (guarantees 2 and 3) | The team chooses its own vendor, within its limits |
 | The guidance is to state security criteria and no vendor security requirement is published for the matter (precondition 3) | `bss.not-found.no-vendor-security-requirement-published` (existing) | No security criterion is written in place of a published requirement (guarantee 5) | Raises the need with the Security risk architect; the rest of the guidance is still given |
 | No standing selection guidance or checklist is published to tailor from (precondition 4) | `bss.not-found.no-vendor-selection-checklist-published` | No criterion is presented as Durion's standing guidance | Raises the need with the Vendor relationship advisor (Open question 1) |
-| It must be known whether a security or privacy check has to come before the team's choice | `bss.undecided.vendor-check-before-choice` | No check is made a condition of the choice by an unrecorded rule | Open: Open question 4 |
 | It must be known how the team's vendor reaches sanctions and export screening | `bss.undecided.vendor-sanctions-screening-route` | No screening is carried out, assumed or waived here; the screening is Compliance's | Open: Open question 5 |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: Open question 6 |
 | The review afterwards finds guidance already handed over to be wrong | `bss.undecided.vendor-selection-guidance-found-wrong-at-review` | Open; the team's choice stays its own | Open: Open question 7 |
@@ -88,7 +92,7 @@ In `pt:journey/outside-service-contracting`:
 | `mgmt:capability/corporate-vendor-management` | precedes | `bss:capability/vendor-selection-guidance` | Stage 1 before stage 2 |
 | `tech:capability/shared-vendor-selection` | precedes | `bss:capability/vendor-selection-guidance` | Stage 1 before stage 2 |
 | `bss:capability/vendor-selection-guidance` | requires | `bss:capability/vendor-security-requirements` | Precondition 3 holds only because that capability published the requirements. Conditional: only where the guidance states security criteria |
-| `bss:capability/vendor-selection-guidance` | parallel_with | `bss:capability/security-risk-assessment` | Same stage 2; no source orders them (Open question 4) |
+| `bss:capability/vendor-selection-guidance` | parallel_with | `bss:capability/security-risk-assessment` | Same stage 2. The checks come before the team's choice (Data Management & Security 12), not before this guidance, so the edge stays; the journey's stage order is for the graph (Open question 4) |
 | `bss:capability/vendor-selection-guidance` | precedes | `pt:capability/outside-service-contracting` | Stage 2 before stage 3. Not `requires`: the team may choose and contract without the guidance |
 
 In `bss:journey/recruiting-partner-engagement`:
@@ -96,7 +100,7 @@ In `bss:journey/recruiting-partner-engagement`:
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/vendor-selection-guidance` | Stage 2 before stage 4. The fitting partners are the vendors under consideration, but the team may state them itself, so not `requires` |
-| `bss:capability/vendor-security-requirements-guidance` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4; whether the check must come first is Open question 4 |
+| `bss:capability/vendor-security-requirements-guidance` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4; the check comes before the team's choice (Data Management & Security 12; People Enablement 10) |
 | `bss:capability/data-protection-impact-checks` | precedes | `bss:capability/vendor-selection-guidance` | Stage 3 before stage 4 |
 | `bss:capability/vendor-selection-guidance` | parallel_with | `pt:capability/team-vendor-management` | Same stage 4, "Choice of partner by the team" |
 | `bss:capability/vendor-selection-guidance` | precedes | `bss:capability/recruiting-partner-engagement-support` | Stage 4 before stage 5. That capability's precondition is the team's choice, which the team makes, not this guidance |
@@ -111,12 +115,12 @@ In `bss:journey/recruiting-partner-engagement`:
 
 ## Open questions
 
-Questions 1, 4, 5 and 6 are for the steward (the answer would change a stage or a specification outcome); the rest are parked.
+Questions 1, 5 and 6 are for the steward (the answer would change a stage or a specification outcome); question 4 was settled by the steward survey; the rest are parked.
 
 1. The content of the standing guidance: no criteria, steps or checklist are written (entry, open question 1). Until they are, guarantee 1 has nothing agreed to tailor from.
 2. No context-map row runs from Vendor management advice to a Product Team; the guidance travels on the row "sourcing and vendor advice", which names another subdomain, and the team's request travels against a one-way row (entry, open question 2).
 3. "Vendors chosen" (context-map row) or "vendors under consideration" (graph) (entry, open question 3).
-4. Whether a vendor security check or a privacy impact check must come before the team's choice (entry, open question 4). Would order stage 2 of `pt:journey/outside-service-contracting` and add a scenario.
+4. Settled: the vendor security and privacy checks come before the team's choice (guarantee 6; Data Management & Security 12). Stage 2 of `pt:journey/outside-service-contracting` still holds the guidance, the requirements and the security risk assessment together; ordering it is a graph change.
 5. How a team's vendor reaches the Management Team's sanctions and export screening (entry, open question 5). Would add a stage to both journeys, or a scenario here.
 6. Which teams may ask (entry, open question 6).
 7. The review afterwards and what follows when it finds guidance wrong (entry, open question 7).

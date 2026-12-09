@@ -31,16 +31,15 @@ operations:
       - fact: "Decision rights and approvals"
         from: "mgmt:subdomain/governance"
         personal_data: false
-        required: open
-        note: "Open: the content of the decision rights Governance grants for strategy."
+        required: always
+        note: "Management Team consensus, with the themes and goals (Strategy & Governance 1 and 2)."
     outputs:
       - fact: "A proposed vision or mission, or a change"
-        to: "mgmt:role/chief-executive-officer"
+        to: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: []
     guarantees: [1, 2]
-    errors:
-      - "mgmt.undecided.vision-and-mission-decision-authority"
+    errors: []
     permission: "mgmt:permission/vision-and-mission-stewardship/propose-vision-and-mission"
     callers:
       roles:
@@ -50,7 +49,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who decides the vision and mission is open (entry, open question 2), so the proposal's destination is the graph's accountable role, a candidate."
+    open_note: "The vision and mission fold into Strategic theme setting (Strategy & Governance 2); this operation stands until the graph folds the capability, when it becomes part of proposing the themes and goals."
 
   - id: "mgmt:operation/vision-and-mission-stewardship/record-vision-and-mission-decision"
     purpose: "Record that the people accountable have decided the vision and mission, so that they stand."
@@ -63,10 +62,10 @@ operations:
       the company.
     inputs:
       - fact: "The decision on the vision and mission"
-        from: open
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: who decides, and whether the board approves or only oversees."
+        note: "The Management Team's consensus, with the themes and goals; the board oversees and does not approve (Strategy & Governance 1 and 2)."
     outputs:
       - fact: "The vision and mission that stand"
         to: "mgmt:subdomain/strategy"
@@ -82,8 +81,6 @@ operations:
     errors:
       - "mgmt.not-ready.vision-and-mission-not-decided"
       - "mgmt.not-permitted.vision-and-mission-communicated-outside-communications"
-      - "mgmt.undecided.vision-and-mission-decision-authority"
-      - "mgmt.undecided.vision-and-mission-board-approval"
       - "mgmt.undecided.vision-and-mission-changed-while-relied-on"
     permission: "mgmt:permission/vision-and-mission-stewardship/record-vision-and-mission-decision"
     callers:
@@ -93,7 +90,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who decides, and whether the board approves or only oversees, are open (entry, open question 2)."
+    open_note: "A change while themes or communications rest on the vision and mission is open; who decides is settled (Strategy & Governance 1 and 2)."
 
   - id: "mgmt:operation/vision-and-mission-stewardship/check-themes-alignment"
     purpose: "Check drafted themes and goals against the vision and mission and report where they align and where they do not."
@@ -161,4 +158,4 @@ events: []
 
 open_questions:
   - "No event is defined: every hand-over stays inside the Strategy & Governance domain, and no row carries the vision and mission to other teams or to Capital planning."
-  - "The capability rests on a graph proposal no domain map names (entry, open question 1); a builder should wait for the steward's answer."
+  - "The vision and mission fold into Strategic theme setting (Strategy & Governance 2); a builder should build them into that capability's tool design once the graph folds this one."

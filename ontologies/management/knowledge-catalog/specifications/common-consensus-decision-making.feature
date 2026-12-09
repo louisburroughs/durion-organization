@@ -8,8 +8,11 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 and 5 December 2026);
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
-# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock,
-#          a member's personal stake. See the entry's Differences and Open questions.
+# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock.
+#          See the entry's Differences and Open questions.
+# Decided 7 December 2026 (steward survey: Management other 18 and Finance 2, Product Team; Team Management 10,
+#          Management Team): a member with a personal stake declares it and stands aside; a decision every decider
+#          shares in goes ahead with every stake declared.
 # Decided 5 December 2026: the need is not a consensus decision of its own; the only consensus before selection
 #          is the consensus to open the vacancy, after the budget check.
 # Decided 5 December 2026: the consensus to open a vacancy can only be taken on a result of "fits" from the team's own
@@ -111,3 +114,18 @@ Feature: Consensus decision-making (common)
     When the team reaches consensus on one candidate
     Then that candidate is the team's selection
     And no candidate is selected while consensus is not reached
+
+  # Steward survey decisions of 7 December 2026: Management other 18 (Product Team); Team Management 10 (Management Team).
+  Scenario: A member with a personal stake declares it and stands aside
+    Given a member has a stake in the matter that is particular to that member
+    When the team takes up the matter
+    Then the member declares the stake
+    And the member stands aside from the decision
+    And the other members decide the matter by consensus
+
+  # Steward survey decisions of 7 December 2026: Management other 18 and Finance 2 (Product Team).
+  Scenario: A decision every member shares in goes ahead with every stake declared
+    Given every member deciding the matter has the same stake in it
+    When the team takes up the matter
+    Then every member declares the stake
+    And the team decides the matter by consensus

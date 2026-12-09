@@ -15,19 +15,30 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - tech:catalog/policy/one-standard-billing-service-for-every-product
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Recommendation and adoption register: capability contract
 
-Promises the Technical Team, and whoever must reach the teams that adopted something it recommended, that one register shows what the Technical Team has recommended and which teams adopted each item; and promises that the register is not a product's record of what it ships, holds no shared semantic model, and asks nothing of any team. Written for `tech:journey/billing-service-sourcing-and-integration`, stage 7. The grouping of inputs and outputs is *Proposed*.
+Promises the Technical Team, and whoever must reach the teams that adopted something it recommended, that one register shows what the Technical Team has recommended and which teams adopted each item, counted from each product's shipped-component record; and promises that the register is not a product's record of what it ships, holds no shared semantic model and no product's AI model dependencies, marks the standard billing integration "required by policy", and asks nothing of any team. Written for `tech:journey/billing-service-sourcing-and-integration`, stage 7. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A recommendation | That the Technical Team recommends a component, a framework or a packaged innovation, and which one | Component sourcing (build or buy), Sourcing analyst (graph: "Sourcing recommendations for entry in the register"); Packaging & dissemination, for packaged innovations; Reusable frameworks & components itself | no | always, to enter an item |
-| A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
-| An adoption | That a team has adopted a recommended item, and which team | Open: the graph names Product engineering's "confirmation of what it adopted" and, for packaged innovations, Packaging & dissemination; no context-map row carries either (entry, open questions 2 and 5) | no | always, to record an adoption |
+| A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome); or, for a vendor every product depends on, that it stands as "returned: checks failed" with the failed check named, until Build-or-buy evaluation confirms the same vendor or approves a changed recommendation (L4, 9 December 2026) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
+| A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`); no context-map row carries it in yet (entry, open question 5) | no | always, to record an adoption |
+| A released version | A version of an item released through Component maintenance and release, or by the domain that builds it (steward survey, Architecture & Standards 10) | Reusable frameworks & components; the releasing domain | no | when a version is released |
 | The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |
 
 ## Outputs
@@ -44,7 +55,7 @@ The register names teams, never a person.
 
 1. To enter a recommendation: the Technical Team recommends the item, and it is a component, a framework or a packaged innovation (specification, first scenario, Given; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
 2. To record an adoption: the register shows the recommended item (second scenario, Given).
-3. To record an adoption: a team has adopted the item (second scenario, Given). Open: what shows it (entry, open question 2).
+3. To record an adoption: the product's shipped-component record shows that it embeds the item (second scenario, Given; steward survey, Architecture & Standards 9).
 4. To dispose of an entry: the retention schedule allows it and no legal hold covers the entry (fifth scenario; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, point 2). Open: no period is set.
 
 ## Guarantees
@@ -57,8 +68,15 @@ The register names teams, never a person.
 6. An entry under a legal hold is not disposed of ("An entry under a legal hold is not disposed of").
 7. Recording a recommendation or an adoption requires nothing of any team and approves nothing in any product (entry, Exceptions, "A recommendation is not a requirement"; Technical domain map, "Demonstrate, don't police"). No scenario states it.
 8. The register names no person (entry, Personal data; graph description, "which teams adopted each one"). No scenario states it.
+9. An adoption is recorded from the product's shipped-component record, and no team is asked to report it ("A team's adoption is recorded from its product's shipped-component record"; steward survey, Architecture & Standards 9).
+10. The standard billing integration is shown marked "required by policy", and guarantee 7's non-binding rule is not shown as applying to it ("The standard billing integration is entered marked \"required by policy\""; same decision; `tech:catalog/policy/one-standard-billing-service-for-every-product`).
+11. A product's AI model dependencies are never entered; Model provider watch reads them from the shipped-component records ("A product's AI model dependencies are not kept in the register"; same decision).
+12. Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with the teams that adopted it ("Every released version of an AI & Agent Engineering item is entered"; steward survey, Architecture & Standards 10, citing AI & Agent Engineering 1).
+13. Ontology quality tooling is entered as a component, and its adoption is shown by the adopting team's own dependency record, with no report asked of the team ("Ontology quality tooling is entered as a component"; Technical steward-survey decisions, Knowledge Engineering 4).
+15. A team's own purchase of a component Durion has recommended is recorded in the register as an adoption, as for any adopter; ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase ("A team's own purchase of a recommended component is recorded as an adoption"; pt-085, 9 December 2026).
+14. The register owns only what the Technical Team recommended and who adopted it. It refers to, and does not own, a product's shipped-component record, a shared semantic model or a data asset; for a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Business Support steward-survey decisions, Data Management & Security 6 and 17). No scenario states it.
 
-It promises nothing about whether the register is complete: what makes an adoption count, and when the register is reconciled with what products ship, are open (open questions 2 and 3).
+It promises nothing about whether the register is complete: when the register is reconciled with what products ship is open (open question 3).
 
 ## Error behaviour
 
@@ -76,7 +94,8 @@ All codes are new and are proposed in this run's notes. No scenario covers the `
 | An entry is to be disposed of and a legal hold covers it | `tech.declined.register-entry-under-legal-hold` | The entry is kept (guarantee 6) | Waits until the hold is lifted |
 | An entry is to be disposed of and it is needed how long the register's entries are kept | `tech.undecided.register-retention-period` | Nothing is disposed of on an assumption | Stops and raises the open question (entry, open question 6) |
 | It is needed whether something is a recommendation the register holds (a release of a component, a reference architecture, a design system, the Technical Team's own tooling) | `tech.undecided.what-counts-as-a-recommendation` | Nothing is entered on an assumption | Stops and raises the open question (entry, open question 1) |
-| It is needed what makes an adoption count, or whether a team must report one | `tech.undecided.adoption-confirmation-source` | No adoption is recorded on an assumption | Stops and raises the open question (entry, open question 2) |
+| An adoption is to be recorded and no shipped-component record shows it | `tech.not-ready.adoption-report-incomplete` | Nothing is recorded (precondition 3; guarantee 9) | Waits for the product's shipped-component record to show the item |
+| A product's AI model dependencies are put forward for the register | `tech.declined.register-is-not-the-shipped-component-record` | They are not entered (guarantee 11) | Model provider watch reads them from the shipped-component record |
 | It is needed when, or against what, the register is reconciled with what products ship | `tech.undecided.register-reconciliation` | The register is not treated as complete | Stops and raises the open question (entry, open question 3) |
 | A reading is asked from outside the Technical Team and it is needed whether that team may read the register | `tech.undecided.register-access-from-other-teams` | Nothing is given on an assumption | Stops and raises the open question (entry, open question 4) |
 
@@ -92,7 +111,8 @@ Edges to other capabilities of `tech:journey/billing-service-sourcing-and-integr
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Recommendation and adoption register | parallel_with | Billing integration operation (`pt:capability/billing-integration-operation`) | Same stage (7); no source says the embedding is reported to the register or that either waits for the other (entry, open question 2) |
+| Shipped-component inventory (`pt:capability/shipped-component-inventory`) | precedes | Recommendation and adoption register | Adoption counts from the product's shipped-component record (steward survey, Architecture & Standards 9). Stage 7 of this journey would use it beside Billing integration operation |
+| Recommendation and adoption register | parallel_with | Billing integration operation (`pt:capability/billing-integration-operation`) | Same stage (7); the embedding reaches the register through the shipped-component record, not by a report |
 | Standard billing integration (`tech:capability/standard-billing-integration`) | precedes | Recommendation and adoption register | Order only: stage 5 before stage 7 |
 
 The order-only edge from Component maintenance and release is reported in that contract. No `requires` edge is reported: no precondition here is shown by a source to hold only because another capability of this journey produced it.
@@ -102,13 +122,13 @@ The order-only edge from Component maintenance and release is reported in that c
 - Capability entry: [`../capabilities/recommendation-and-adoption-register.md`](../capabilities/recommendation-and-adoption-register.md)
 - Specification: [`../specifications/recommendation-and-adoption-register.feature`](../specifications/recommendation-and-adoption-register.feature)
 - Rules: [`../policies/one-register-of-recommendations-and-adoptions.md`](../policies/one-register-of-recommendations-and-adoptions.md); [retention schedule and legal holds](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md) (Business Support)
-- Decisions: Technical domain map, Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?", "Who records the third-party and open-source components products ship?", "How far do legal holds and the retention schedule reach?"
+- Decisions: Technical domain map, Decisions from review, "How many registers does the Technical Team keep of what it has recommended and who adopted it?", "Who records the third-party and open-source components products ship?", "How far do legal holds and the retention schedule reach?"; steward survey, Architecture & Standards 9 and 10.
 - Cross-domain contracts it relies on: none. No context-map row carries an adoption into the register, the register out to another team, or the retention rules to it.
 
 ## Open questions
 
 1. What counts as a recommendation (entry, open question 1).
-2. What makes an adoption count, and whether a team is asked to report (entry, open question 2). Until it is answered, precondition 3 cannot be checked by rule, although the candidate mode is deterministic.
+2. Decided: adoption counts from shipped-component records, and no team is asked to report (Architecture & Standards 9). Precondition 3 can be checked by rule once a context-map row carries the records in (entry, open question 5).
 3. When and against what the register is reconciled (entry, open question 3).
 4. Who outside the Technical Team may read the register (entry, open question 4).
 5. The hand-overs with no context-map row (entry, open question 5).

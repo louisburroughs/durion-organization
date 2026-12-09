@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
 ---
 
 # Break-glass access custody: capability contract
@@ -32,6 +34,7 @@ Promises a team whose member holds a critical account alone that emergency acces
 | The request to use emergency access, and its authorisation | That the use of emergency access for an account is asked for and authorised | Open: who may ask and who authorises is not set (Management journey map, stage 3 gap) | Open | before emergency access is used |
 | The authorised holder | Who is to hold the recovered account from now on | Open: who names them (entry, open question 5) | yes | before the hand-over |
 | The access policy | Published policy | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries it to the Management Team | no | always |
+| A sole-held account for custody | An account only a departing person held, to be taken into custody before anything is closed (Shared Operations 14; for a departing Management Team member, the access its handover names as held by nobody else, Team Management 5) | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`, same subdomain) | no | on a departure |
 
 ## Outputs
 
@@ -57,6 +60,7 @@ Promises a team whose member holds a critical account alone that emergency acces
 5. Emergency access is held and used within the access policy ("Emergency access works within the access policy").
 6. Emergency access is used by a person holding the accountable role, never by an AI agent ("Only a person uses emergency access"; graph mode, a candidate).
 7. The custody decides no reallocation of responsibilities and arranges no cover: both stay in the member's own team (Management domain map, Decisions from review, key-person dependency; `tech:catalog/contract/responsibility-cover-planning`, guarantee 6).
+8. On a departure, an account only the leaver held is taken into custody first, before any account is closed, licence released or device wiped, and while the leaver's access is revoked at once (Shared Operations 14; "A departing person's sole-held account goes into custody first").
 
 ## Error behaviour
 
@@ -65,7 +69,7 @@ Promises a team whose member holds a critical account alone that emergency acces
 | Emergency access is asked about, or to be used, for an account that is not registered | `mgmt.not-found.critical-account-not-registered` | Nothing is recovered; no emergency access is held for the account | Has the account registered by the team that depends on it. What happens when the holder is already gone is Open |
 | Whether an account counts as critical is needed and no rule states it | `mgmt.undecided.critical-account-not-defined` | Open | Stops and raises the open question (entry, open question 3) |
 | Emergency access is to be used and no rule says who may ask or who authorises | `mgmt.undecided.emergency-access-request-and-authorisation` | Nothing is recovered | Stops and raises the open question (entry, open question 1) |
-| Emergency access is asked for an account whose holder has resigned and is still available | `mgmt.undecided.emergency-access-for-a-departing-holder` | Open | Stops and raises the open question (entry, open question 2) |
+| Emergency access is to be used for an account whose holder has resigned and is still at work, before the departure | `mgmt.undecided.emergency-access-for-a-departing-holder` | The account is taken into custody on the departure (guarantee 8); its use before then is Open | Stops and raises the open question (entry, open question 2) |
 | An account is recovered and nobody is named to hold it | `mgmt.not-ready.authorised-holder-not-named` | The account is not handed over; the use is recorded (guarantee 3) | Has the authorised holder named. Open: by whom |
 | An AI agent, or a person who does not hold the accountable role, tries to use or record a use of emergency access | `mgmt.not-permitted.emergency-access-only-by-accountable-person` | Nothing is recovered (guarantee 6) | Brings the matter to a person holding the Workplace technology administrator role |
 | The access policy is not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question |
@@ -81,7 +85,7 @@ Promises a team whose member holds a critical account alone that emergency acces
 | --- | --- | --- | --- |
 | Responsibility cover planning (`tech:capability/responsibility-cover-planning`) | precedes | Break-glass access custody (`mgmt:capability/break-glass-access-custody`) | Order of the journey: cover is planned at stage 3 and the access hand-over is at stage 4, where both are listed. The cover-planning contract names "Critical accounts with a single holder" as a fact for Workplace technology & support with what is passed left Open, so no `requires` or `triggers` is reported |
 
-Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) is in the same stage; no source relates closing the leaver's accounts to the custody of emergency access, and the two journeys order them differently (entry, open question 6), so no edge is reported. Responsibility allocation (stage 3) decides who takes the member's responsibilities; no source says that names the authorised holder, so no edge is reported.
+Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) is in the same stage. Shared Operations 14 now orders them: a sole-held account goes into custody before any account is closed, so *Proposed:* Joiner and leaver setup `triggers` Break-glass access custody (reported in the knock-on notes; the graph is not changed here). Responsibility allocation (stage 3) decides who takes the member's responsibilities; no source says that names the authorised holder, so no edge is reported.
 
 ## Links
 
@@ -94,7 +98,7 @@ Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) is in the sa
 ## Open questions
 
 1. Who may ask for emergency access and who authorises its use (entry, open question 1). Until it is set, no use can be carried out under this contract.
-2. What the custody does in a resignation, where the holder is still available (entry, open question 2).
+2. What the custody does in a resignation, where the holder is still available (entry, open question 2). On the departure itself the account goes into custody first (Shared Operations 14).
 3. What makes an account critical, and who registers a Technical Team account with what (entry, open questions 3 and 4).
 4. Who the authorised holder is and who names them (entry, open question 5).
 5. The hand-overs across a team boundary have no context-map row (see Links).

@@ -14,13 +14,15 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and mode; none agreed)
   - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
   - mgmt:catalog/capability/standards-publication-and-versioning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
 ---
 
 # AI agent standards approval
 
 Reviews and approves the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within.
 
-It approves or returns a proposal; it does not draft the requirements, publish them or oversee any agent. The requirements are drafted and proposed in the Technical Team (`tech:capability/ai-agent-standards-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team owns and oversees its own agent within them (`pt:capability/production-ai-agent-oversight`).
+It is a review step: it reviews the proposal and passes the review to Technical standards approval (`mgmt:capability/technical-standards-approval`), where every standard, these requirements included, is decided by Management Team consensus with the CTO's agreement and recorded with its reasons (decisions-steward-survey.md, Shared Operations 1). It does not approve or return a proposal itself, draft the requirements, publish them or oversee any agent. The requirements are drafted and proposed in the Technical Team (`tech:capability/ai-agent-standards-proposal`); approved requirements are published in Standards publication and versioning (`mgmt:capability/standards-publication-and-versioning`); each Product Team owns and oversees its own agent within them (`pt:capability/production-ai-agent-oversight`).
 
 ## Where it sits
 
@@ -40,7 +42,7 @@ Candidates from the graph; none is agreed.
 
 Candidate. Mode: AI-assisted, with AI-led and human-approved as a secondary mode. Provider: in-house. Reason given in the graph: setting how much autonomy product agents have is an accountability judgement a person must make; AI only supports the review.
 
-So AI may prepare the review of a proposal (for example against the agent methods it builds on), and the decision to approve or return it is a person's.
+So AI may prepare the review of a proposal (for example against the agent methods it builds on), and the decision to approve or return it is the Management Team's, in Technical standards approval. The review includes the check against Business Support's security policies and Compliance's obligations and the Product Teams' comments the Technical Team's proposal records; Standards runs no consultation of its own (Shared Operations 2).
 
 ## Starts when
 
@@ -48,7 +50,7 @@ The Technical Team puts forward proposed AI agent requirements, new or revised, 
 
 ## Ends when
 
-One of two outcomes (`mgmt:journey/technical-standard-approval`, outcome):
+The review is passed to Technical standards approval for the decision (Shared Operations 1). The decision there has one of two outcomes (`mgmt:journey/technical-standard-approval`, outcome):
 
 - the requirements are approved and pass to Standards publication and versioning, to bind every Product Team's agent; or
 - the proposal is returned to the Technical Team with reasons.
@@ -60,11 +62,11 @@ Settled by the sources:
 - A proposal that is not approved binds no team; a Product Team's agent is not held to it (domain map, Standards row, "Only approved standards bind teams").
 - Approving the requirements does not move the oversight of any agent to Standards: each Product Team owns and oversees its own agent (decision on AI governance; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 1).
 
+- Nothing is approved or returned here; the decision is taken in Technical standards approval by Management Team consensus with the CTO's agreement, so without the CTO's agreement nothing is approved (Shared Operations 1).
+- The review is not complete without the check against Business Support's security policies and Compliance's obligations (Shared Operations 2).
+
 Not settled; each is an open question:
 
-- How Standards reviews a proposal: who is consulted, and whether Product Teams comment before approval.
-- Whether the check against Business Support's security policies and Compliance's obligations is a step of the approval.
-- The Chief technology officer's technical judgement and the Standards steward's view differ.
 - A returned proposal is put forward again.
 
 ## Rules it depends on
@@ -94,10 +96,10 @@ Laws: none is stated here. Whether any US federal or state law, or Canadian law,
 
 ## Open questions
 
-1. **This capability and Technical standards approval.** In `mgmt:journey/technical-standard-approval` it is used at stage 2 (receipt and review) while the approval decision (stage 4) uses only `mgmt:capability/technical-standards-approval`; in the Technical Team's journeys it is itself the approval decision. Whether AI agent requirements are decided here or reviewed here and decided in Technical standards approval changes the journey's stages.
-2. **How a proposal is reviewed** (journey gap, stage 2): who is consulted, and whether Product Teams comment before approval.
-3. **Security and obligations check** (journey gap, stage 3): whether a check against Business Support's security policies and Compliance's obligations is a step of approval.
-4. **Who decides.** Whether approving a standard is a Management Team consensus decision or on the CEO/CTO list (domain map, open question 6; journey gap, stage 4); whether approval needs the CTO's agreement.
+1. **This capability and Technical standards approval.** Decided (Shared Operations 1): reviewed here, decided in Technical standards approval. Still open: the Technical Team's journeys use this capability as the approval decision (`tech:journey/ai-agent-requirements-proposal`, stage 3; `tech:journey/agent-requirements-proposal`, stage 6), and the label "approval" now names a review step; both are for the graphs.
+2. **How a proposal is reviewed.** Decided (Shared Operations 2): no consultation of Standards' own; Product Teams' comments come in the Technical Team's proposal.
+3. **Security and obligations check.** Decided (Shared Operations 2): required before the decision; made in this review.
+4. **Who decides.** Decided (Shared Operations 1): Management Team consensus with the CTO's agreement, in Technical standards approval. By when Standards decides is parked as policy content (survey, #1327).
 5. **The decision back.** No context-map row carries Standards' decision on these requirements back to the Technical Team; the row is one-way, into the Management Team.
 6. **After a return.** Whether a returned proposal may be revised and put forward again.
 7. **What the requirements hold.** None is proposed or approved; what "behaviour, autonomy and checks" must cover is not written.

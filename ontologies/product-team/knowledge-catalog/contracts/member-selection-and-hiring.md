@@ -16,6 +16,12 @@ sources:
   - ontologies/product-team/domain-models/domain-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-078)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-124)
 ---
 
 # Member selection and hiring: capability contract
@@ -31,6 +37,7 @@ Promises the team that the choice of its new member is its own, made by consensu
 | Candidates | Applications and what interviews show | Candidates, an external party, through an anti-corruption layer (context map, "applications, interviews") | yes; held in Membership & hiring, the team's own records | always |
 | Screened candidates | The result of preliminary screening | Candidate screening support, Business Support Team (context map, "screened candidates") | yes; held in Candidate screening support, and by the team once handed back | when the team asked for screening |
 | Hiring and interviewing training and materials | How to hire and interview | People Enablement, Business Support Team (context map, "people-practice training") | no | when the team asked for it |
+| A decline at intake or a withdrawal | That the selected hire was declined at intake on a published condition of employment, or that the selected person withdrew | Talent acquisition, Management Team (context map, "hiring procedures & conditions ⇄ hires") | yes; held in Membership & hiring | when it happens (steward survey, Management 2) |
 
 The earlier input "The agreed need for a new member" was removed by the decision of 5 December 2026 (Management domain map, Decisions from review): the need is not agreed by a consensus decision of its own. No budget result and no budget confirmation is an input: the budget check is the team's own check at stage 2, before the vacancy is opened (same day's decision).
 
@@ -40,6 +47,9 @@ The earlier input "The agreed need for a new member" was removed by the decision
 | --- | --- | --- | --- |
 | The selected hire, handed over for employment | The selected person's identity and the vacancy (published role) the person was selected for. What else is handed over is Open | Talent acquisition, Management Team (New-hire intake) | yes; held in Membership & hiring until hand-over, then in Human Resources |
 | No selection | That nobody was selected | The team | no |
+| Notice of the hand-over | That the selected person has been handed over, which triggers the direct transfer of that person's applicant record to Human Resources | Candidate screening support, Business Support Team (a new context-map link, steward survey, Management 3) | yes (the person's identity only; the applicant record itself never passes through the team) |
+
+The hand-over carries no applicant record (steward survey, Management 3, 7 December 2026). Nothing is sent to Talent acquisition when the vacancy opens.
 
 ## Preconditions
 
@@ -57,6 +67,10 @@ There is no budget condition on the selection or on the hand-over: the budget ch
 3. Without consensus no candidate is selected and no hire is handed over (scenario "Nobody is selected without consensus"). Where the failed consensus then goes is promised by Consensus decision-making, guarantee 8, not here: Business Support's consensus facilitation first, then escalation to the Management Team (scenario "A selection the team cannot reach by consensus goes to consensus facilitation first, then to the Management Team"). The outcome of that route is not the team's selection: it only returns the matter to the team as direction, and nobody is handed over for employment until the team itself reaches consensus on a candidate (scenario "The outcome of an escalation is not the team's selection"; decisions of 5 December 2026, Management domain map, Decisions from review).
 4. Selection never employs the person: the employment agreement is handled in the Management Team, and the person is a member of the team once employed by Durion (scenario "Selection by the team does not itself employ the person").
 5. After hand-over, the Management Team approves the hire against specific published conditions of employment only and does not otherwise substitute its judgment for the team's (domain map, Decisions from review; policy `team-selects-its-own-members`, point 4). This is promised to the team by intake, not by this capability; the scenarios are in the Management Team's New-hire intake specification.
+6. The selection is always the team's collective decision and is never delegated to one member (scenario "The selection is never delegated to one member"; steward survey, Management 1).
+7. Any reference check is part of the team's selection; no Business Support role takes part in the selection (scenario "A reference check is part of the team's selection"; steward survey, Management 4).
+8. A hire declined at intake on a published condition, or a selected person's withdrawal, returns the hiring to the selection among the remaining candidates, and to sourcing if none is left (scenario "A hire declined at intake or withdrawn returns to the selection"; steward survey, Management 2).
+9. The hand-over carries no applicant record; it triggers the direct transfer of the selected person's applicant record from Candidate screening support to Human Resources, received by Talent acquisition (`mgmt:subdomain/talent-acquisition`, through `mgmt:capability/new-hire-intake`; open register, mgmt-078) (scenario "The hand-over triggers the transfer of the applicant record"; steward survey, Management 3).
 
 ## Error behaviour
 
@@ -65,18 +79,18 @@ There is no budget condition on the selection or on the hand-over: the budget ch
 | No vacancy has been opened within corporate hiring procedures | `pt.not-ready.vacancy-not-opened` | No selection is made and nobody is handed over | Have the vacancy agreed, defined and opened (stage 3 of the journey: the team's consensus to open, on a budget result of "fits"; `pt:capability/vacancy-definition`; Hiring procedures, Management Team) |
 | The team does not reach consensus on any candidate | `pt.declined.consensus-not-reached` | No candidate is selected; no hire is handed over (guarantee 3) | Decided 5 December 2026 (Management domain map, Decisions from review): the matter goes first to Business Support's consensus facilitation, then, if still unresolved, by escalation to the Management Team. The outcome only returns the matter to the team: it is direction, not the team's selection, and the team must then reach consensus on a candidate itself before anyone is handed over. See the Consensus decision-making contract, guarantee 8. How facilitation and escalation work, what happens if the team still cannot reach consensus, and whether the team may keep looking instead, are not recorded (open questions 8 and 9) |
 | A hand-over is asked for and the team has not selected a candidate by consensus (including on the outcome of consensus facilitation or of an escalation alone) | `pt.not-ready.member-not-selected` | Nobody is handed over (guarantee 3) | Take the selection to the team's consensus decision; an escalation's outcome is direction to the team, not a selection (decision of 5 December 2026) |
-| The hire does not fit corporate personnel and budget procedures | `pt.undecided.hire-outside-corporate-procedures` | Open: the procedures are not defined | Stop and raise the open question (domain map, open question 3) |
+| The selected hire is declined at intake on a published condition of employment | `mgmt.declined.published-condition-not-met` (the Management Team's code) | Nobody is employed from this hand-over (guarantee 8) | Return to the selection among the remaining candidates; if none is left, return to sourcing (steward survey, Management 2) |
+| The selected person withdraws | `mgmt.withdrawn.selected-person-withdrew` (the Management Team's code) | Nobody is employed from this hand-over (guarantee 8) | As for a decline at intake |
 
-The earlier first row (the team has not agreed by consensus that it needs a new member) was removed by the decision of 5 December 2026, and its error code is withdrawn from the error vocabulary.
-
-A hire declined at intake on a published condition is the Management Team's error to define (`mgmt:catalog/contract/new-hire-intake`). What this capability does when it comes back is Open.
+The earlier first row (the team has not agreed by consensus that it needs a new member) was removed by the decision of 5 December 2026, and its error code is withdrawn from the error vocabulary. The earlier row "the hire does not fit corporate personnel and budget procedures" (`pt.undecided.hire-outside-corporate-procedures`) was removed by the steward survey decision Management 2 (7 December 2026): corporate procedures bind at intake only once published as conditions, so such a hire is declined at intake on a published condition (row above).
 
 ## Rules enforced
 
 - `pt:catalog/policy/team-selects-its-own-members`: guarantees 1, 2, 4 and 5.
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 3 and the second and third error rows.
 - Guarantee 3 (where a failed consensus goes, and what the outcome yields), precondition 2 (the consensus to open) and the absence of a budget condition rest on the decisions of 5 December 2026 (Management domain map, Decisions from review); no policy or invariant in a catalog states them yet.
-- `mgmt:catalog/policy/hiring-within-corporate-procedures` and `mgmt:catalog/policy/published-roles-and-base-pay`: precondition 2 and the last error row.
+- `mgmt:catalog/policy/hiring-within-corporate-procedures` and `mgmt:catalog/policy/published-roles-and-base-pay`: precondition 2.
+- Guarantees 6 to 9 rest on the steward survey decisions Management 1 to 4 (7 December 2026); no policy states them yet.
 - `mgmt:catalog/policy/hire-approval-on-published-conditions`: guarantee 5.
 - `bss:catalog/policy/screening-is-advisory`: precondition 4 and guarantee 2.
 - `mgmt:catalog/invariant/only-management-ends-employment`: the limit of the delegation; guarantee 4.
@@ -91,6 +105,7 @@ A hire declined at intake on a published condition is the Management Team's erro
 | `bss:capability/preliminary-candidate-screening` | precedes | `pt:capability/member-selection-and-hiring` | Stage 5 before stage 6; not required (precondition 4) |
 | `bss:capability/hiring-and-interviewing-training` | precedes | `pt:capability/member-selection-and-hiring` | Delivered when the team is about to interview (its specification, scenario 1); offered, not a condition |
 | `mgmt:capability/new-hire-intake` | requires | `pt:capability/member-selection-and-hiring` | Intake starts when the team passes on the person it has selected |
+| `pt:capability/member-selection-and-hiring` | triggers | `bss:capability/applicant-record-keeping` | Guarantee 9: the hand-over triggers the direct transfer of the selected person's applicant record to Human Resources (steward survey, Management 3). Not in the graph yet |
 | `pt:capability/member-selection-and-hiring` | precedes | `bss:capability/non-hire-record-disposal` | Stage 8 follows; disposal starts when the team's hiring has ended |
 
 ## Links
@@ -106,8 +121,8 @@ A hire declined at intake on a published condition is the Management Team's erro
 
 1. What the team hands over at intake beyond the selected person's identity and the vacancy: no agreed message exists (New-hire intake entry, open question 4). To be checked against `mgmt:catalog/contract/new-hire-intake`.
 2. Whether "hiring" here covers more than the selection and the hand-over. *Decided (4 December 2026):* the Management Team makes the offer, in Talent acquisition, on the team's selection (Product Team domain map, Decisions from review; `mgmt:capability/offer-of-employment`, candidate).
-3. What the team does when a hire is declined at intake on a published condition, or when the selected person withdraws: neither is recorded.
-4. Corporate personnel and budget procedures are not defined, so a hire that does not fit them has no outcome (domain map, open question 3).
+3. Settled; no longer open: a hire declined at intake on a published condition, or a selected person who withdraws, returns the hiring to the selection, then to sourcing if no candidate is left (guarantee 8; steward survey, Management 2).
+4. Settled for this contract: corporate personnel and budget procedures bind at intake only once published as conditions (steward survey, Management 2). Their content is still not defined (domain map, open question 3).
 5. Who interviews, what record of interviews the team keeps and for how long; and who tells unsuccessful candidates the outcome.
 6. What AI may do in comparing candidates, and which selection criteria are lawful: no rule is in a catalog. US federal law first, then the states involved, which are not yet listed; Canada differs by province.
 7. Whether the team's own records of candidates it did not hire are handed to Business Support or disposed of by the team (the disposal specification covers both holders; which records sit where is not recorded).

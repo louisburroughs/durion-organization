@@ -142,7 +142,6 @@ operations:
       Use it when a choice has been recorded and the person is to join the team.
     when_not_to_use: >-
       Do not use it to approve, offer or employ: that is new-hire intake and the offer of employment.
-      Do not use it while no agreed message carries a named person across the boundary.
     inputs:
       - fact: "The member chosen for the team"
         from: "mgmt:subdomain/product-portfolio-management"
@@ -158,7 +157,6 @@ operations:
     preconditions: [1, 2]
     guarantees: [4]
     errors:
-      - "mgmt.undecided.chosen-person-handover-not-agreed"
       - "mgmt.withdrawn.chosen-person-declined"
     permission: "mgmt:permission/product-team-rebuilding/hand-over-chosen-member"
     callers:
@@ -167,7 +165,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries a named person from Product portfolio management to Talent acquisition or to the team (contract open question 1). Whether the hire approval, the offer and the checks apply is open (open question 4)."
+    open_note: "The hand-over is named and goes to Talent acquisition (Strategy & Governance 12); the context-map row is not yet written (contract open question 1). Whether the hire approval, the offer and the checks apply is open (open question 4)."
 
   - id: "mgmt:operation/product-team-rebuilding/record-return-of-hiring"
     purpose: "Record that the team has enough members to run its product and has resumed its own selection and hiring."
@@ -181,15 +179,14 @@ operations:
         from: open
         personal_data: false
         required: always
-        note: "Open: what shows it, and who says so."
+        note: "The team can reach consensus (Strategy & Governance 12); the TMLUs are agreed first (Strategy & Governance 4)."
     outputs:
       - fact: "That the team has resumed its own selection and hiring"
         to: "pt:subdomain/membership-hiring"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 3]
-    errors:
-      - "mgmt.undecided.team-able-to-hire-again-not-defined"
+    guarantees: [2, 3, 6, 7]
+    errors: []
     permission: "mgmt:permission/product-team-rebuilding/record-return-of-hiring"
     callers:
       roles:
@@ -197,7 +194,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What shows that the team can hire for itself again is not defined (contract open question 2; gaps in mgmt:journey/product-team-rebuild stage 6 and pt:journey/team-rebuild stage 4)."
+    open_note: "Whether a decision to rebuild is taken as such is open (contract open question 2)."
 
 open_questions:
   - "No event is defined: no cross-domain contract and no context-map row carries a person chosen, the return of hiring to the team, or a notice to Business Support that a team is being rebuilt."

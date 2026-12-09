@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/privacy-requirements-publication
 graph_nodes: [bss:capability/privacy-requirements-publication]
-sources: [bss:catalog/capability/privacy-requirements-publication, bss:catalog/specification/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md]
+sources: [bss:catalog/capability/privacy-requirements-publication, bss:catalog/specification/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)"]
 ---
 
 # Privacy requirements publication: capability contract
@@ -18,7 +18,7 @@ Promises every team that the privacy requirements it must meet are published onc
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The legal requirements | What privacy law requires of Durion, and the jurisdiction of each requirement | Regulatory & compliance advisory (context map, section 1, "legal requirements"). Open: which capability hands them over (entry, open question 4) | no | when requirements are drafted or changed |
+| The legal requirements | What privacy law requires of Durion, and the jurisdiction of each requirement, as read from Compliance's obligations register | Compliance (Management Team), obligations register, which Privacy & data protection reads; Regulatory & compliance advisory passes changes in the law to Compliance, not here (Business Support steward survey, Legal 14). The context-map row "legal requirements" from Regulatory & compliance advisory states an old position | no | when requirements are drafted or changed |
 | Privacy obligations | The privacy obligations exchanged with the Management Team | Compliance (Management Team); both context maps, "privacy obligations", two-way. Open: which side publishes what (entry, open question 4) | no | Open |
 | The data inventory | Which kinds of data Durion holds | Data governance & stewardship (context map, section 1, "data inventory"; same domain, shared model) | no | Open: whether publication waits on it (entry, open question 9) |
 | The jurisdictions in scope | Which US states, and whether Canada and which provinces, the requirements must cover | Open: not recorded anywhere | no | when known; where it is not, see guarantee 3 |
@@ -37,7 +37,7 @@ The requirements are rules, not records about people: no input or output of this
 
 ## Preconditions
 
-1. For drafting or changing requirements: the legal requirements have reached Privacy & data protection from Regulatory & compliance advisory (scenario "Privacy requirements are published for every team once the Privacy officer has approved them"; policy, point 6).
+1. For drafting or changing requirements: the obligation is in Compliance's obligations register, which Privacy & data protection reads (scenario "Privacy requirements are published for every team once the Privacy officer has approved them"; policy, point 6; Business Support steward survey, Legal 14).
 2. For an explanation or help: a team or role has asked about a published requirement and has said what its question concerns (scenario "A requirement comes with an explanation and help to meet it"). The request is the team's; it is an input fact, never something this capability approves.
 3. For an explanation or help: a requirement that covers the matter has been approved and published (scenarios "A draft that is not approved is not a privacy requirement" and "People-practice materials are revised against the published privacy requirements").
 
@@ -49,6 +49,8 @@ The requirements are rules, not records about people: no input or output of this
 4. A team that asks is told why a requirement applies and is offered help to meet it; the requirement stands as published (scenario "A requirement comes with an explanation and help to meet it").
 5. Publication and explanation never approve or refuse a team's plan or materials (same scenario; entry, Exceptions).
 6. It changes only what is published: people-practice materials, screening guides, methods, the retention schedule and contracts are changed where they sit (scenario "People-practice materials are revised against the published privacy requirements").
+7. The people-practice trainer checks a release of the materials against the published requirements at approval, and may ask the Privacy officer when unsure; revision goes ahead while no requirement is published, and the Privacy officer gives no result on the materials ("People-practice materials are revised against the published privacy requirements"; "Revision does not wait for a requirement to be published"; Business Support steward survey, People Enablement 4).
+8. When a marketing or analytics method, template or data-use guidance is new or changed, Privacy & data protection confirms the privacy constraints built into it; reuse of constraints already confirmed needs no second confirmation; the method steward approves the method ("Privacy constraints in a new or changed method are confirmed once"; Business Support steward survey, Marketing & Analytics Enablement 2).
 
 ## Error behaviour
 
@@ -65,7 +67,7 @@ All codes below but one are new and proposed in this run; `bss.undecided.candida
 | A requirement cannot be completed because the US states or Canadian provinces in scope are not recorded | `bss.undecided.privacy-jurisdictions-in-scope` | The requirement names the open point; no state or province is chosen (guarantee 3) | Stops and raises the open question (entry, open question 5) |
 | The requirements or an explanation are to pass to a subdomain or team that no context-map row carries them to | `bss.undecided.privacy-requirements-handover-message` | Open | Stops and raises the open question (open question 2) |
 | A team asks for an exception to a published requirement, or disagrees with it | `bss.undecided.privacy-requirement-exception` | The requirement stands as published (guarantee 4). Open: whether any exception route exists | Stops and raises the open question (entry, open question 8) |
-| The Privacy officer is asked to check revised people-practice materials and give a result | `bss.undecided.privacy-check-of-materials` | Open: no capability covers such a check and no rule says what a result does | Stops and raises the open question (open question 1) |
+| The Privacy officer is asked to check revised people-practice materials and give a result | `bss.declined.privacy-publication-is-not-a-check` | No result is given; the trainer checks the release against the published requirements at approval, with the Privacy officer's help on request (guarantee 7; People Enablement 4) | The trainer checks the release and asks the Privacy officer about any point that is unclear |
 
 ## Rules enforced
 
@@ -98,10 +100,10 @@ Only edges to capabilities of `bss:journey/people-practice-materials-upkeep`.
 
 ## Open questions
 
-1. What the privacy step of the materials-upkeep journey is: use of the published requirements with explanation and help (what this contract promises), or a check of the materials by the Privacy officer, which no capability covers (entry, open question 1). The stage also precedes the revision it is said to check.
+1. Decided (People Enablement 4): the privacy step of the materials-upkeep journey is use of the published requirements with help on request, and the trainer's check of a release at approval (guarantee 7). The stage still precedes the revision it is named after; that is a journey question.
 2. No context-map row carries the requirements or an explanation to People-practice training & materials, Candidate screening support, the Technical Team, or any Product Team subdomain other than Knowledge acquisition & practitioner research (entry, open question 2). No cross-domain contract was written for those.
 3. No privacy requirement is written yet, so precondition 3 cannot hold today for any matter (entry, open question 3).
-4. How this publication fits with the Management Team's obligations register, and which capability hands over the legal requirements (entry, open question 4).
+4. Decided (Legal 14): the obligations register is the single source and Privacy & data protection reads it (Inputs). The context-map row "legal requirements" now states an old position (entry, open question 4).
 5. What the Privacy officer's approval covers and whether anything more is needed before a requirement binds every team (entry, open question 6).
 6. Whether a team may ask for an exception and what happens when it disagrees (entry, open question 8).
 7. Where the requirements are published, how a change is versioned and how teams are told (entry, open question 7).

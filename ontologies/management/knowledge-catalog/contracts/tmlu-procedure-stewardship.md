@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4)
 ---
 
 # TMLU procedure stewardship: capability contract
@@ -30,7 +32,7 @@ Promises every team, and Business Support's TMLU facilitation, one set of TMLU p
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A proposed change to the TMLU procedures | A draft; never the procedures | Governance (Governance rules steward; candidate) | no | when the procedures are set or changed |
-| The approval of the change | A role holder's decision. Open: who decides (entry, open question 3) | Governance rules steward (graph; candidate) | no | before a change is in force |
+| The approval of the change | The Management Team's agreement, followed by publication through Operating procedure documentation (Strategy & Governance 3) | Consensus decisions & escalation (Management Team); Operating procedure documentation (Governance) | no | before a change is in force |
 | That a case that may lead to termination is open, and which member it concerns | A fact about the case; never its grounds | Employment & separation (`mgmt:capability/termination-decision`); held there | yes | when an original is taken into custody or supplied |
 | The original TMLU of the member concerned | The member's original Team Member Letter of Understanding | The member's own team, Responsibilities & TMLUs (TMLU record keeping). Open: no context-map row; when and how custody passes is not decided | yes; held in Governance once in custody, outside this repository | when an original is taken into custody |
 
@@ -44,29 +46,29 @@ Promises every team, and Business Support's TMLU facilitation, one set of TMLU p
 
 ## Preconditions
 
-1. For a change to be in force: a role holder has approved it ("A drafted change to the TMLU procedures is not in force until it is approved").
-2. For the procedures to be given: TMLU procedures are in force ("Business Support's TMLU facilitation receives the TMLU procedures in force"). Open: none is recorded yet.
+1. For a change to be in force: the Management Team has agreed it and Operating procedure documentation has published it ("A drafted change to the TMLU procedures is not in force until it is agreed and published"; Strategy & Governance 3).
+2. For the procedures to be given: TMLU procedures are in force, the interim procedures until the full ones are published ("Business Support's TMLU facilitation receives the TMLU procedures in force"; "Interim TMLU procedures are in force until the full procedures are published"; Strategy & Governance 4).
 3. For an original to be taken into custody or supplied: Employment & separation has opened a case that may lead to termination and it concerns that member ("The original TMLU is held in Governance for a case that leads to termination").
 4. For an original to be supplied: Governance holds it ("The original TMLU is held in Governance for a case that leads to termination").
 
 ## Guarantees
 
 1. There is one set of TMLU procedures in force, kept in Governance, and it is what is given to whoever asks ("Business Support's TMLU facilitation receives the TMLU procedures in force"; policy, points 1 to 3).
-2. A drafted change is never given as the procedures ("A drafted change to the TMLU procedures is not in force until it is approved"; rests on the candidate mode).
+2. A drafted change is never given as the procedures ("A drafted change to the TMLU procedures is not in force until it is agreed and published").
 3. Governance holds no original and no copy of a TMLU that is in no case that leads to termination; a newly agreed TMLU stays in the team's own TMLU records ("A newly agreed TMLU stays in the team's own TMLU records"; policy, point 4; `pt:catalog/policy/team-keeps-its-own-tmlu-records`).
 4. For a case that leads to termination, the original TMLU is held in Governance ("The original TMLU is held in Governance for a case that leads to termination"; policy, point 4).
 5. An original is supplied to Employment & separation for the termination case, and nothing of it to anyone else ("An original TMLU is supplied to the termination case only"; policy, point 5).
 6. Stewardship negotiates, agrees and changes no TMLU and decides nothing about a case: the TMLU is the member's and the team's, the decision Employment & separation's. No scenario.
+7. Interim TMLU procedures are in force until the full procedures are published; they say that a negotiated TMLU is agreed by the member and the colleagues affected and confirmed by the team's consensus, that a facilitation without agreement ends as one with conflict coaching next, and that in a rebuild the formed members hold the team's side and TMLUs are agreed before hiring returns to the team. Negotiation and facilitation are not held back meanwhile ("Interim TMLU procedures are in force until the full procedures are published"; "The interim procedures say how a negotiated TMLU becomes agreed"; "In a rebuild, TMLUs are agreed before hiring returns to the team"; Strategy & Governance 4).
 
 ## Error behaviour
 
-Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); `mgmt.undecided.management-tmlu-not-ratified` exists, the others are new with this contract.
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); `mgmt.undecided.management-tmlu-not-ratified` exists, the others are new with this contract. `mgmt.undecided.tmlu-procedure-change-authority` is no longer used (Strategy & Governance 3).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The procedures are asked for and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` | No draft is given in their place (guarantee 2) | Stops; what a team does meanwhile is open (entry, open question 2) |
-| A drafted change is to be put in force and no role holder has approved it | `mgmt.not-ready.tmlu-procedure-change-not-approved` | The procedures in force stand | Takes the draft to approval |
-| No rule says who decides a change to the TMLU procedures | `mgmt.undecided.tmlu-procedure-change-authority` | No change comes into force | Stops and raises the open question (entry, open question 3) |
+| The procedures are asked for and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` | No draft is given in their place (guarantee 2) | Governance issues the interim procedures (guarantee 7); negotiation and facilitation are not held back |
+| A drafted change is to be put in force and the Management Team has not agreed it, or it has not been published | `mgmt.not-ready.tmlu-procedure-change-not-approved` | The procedures in force stand | Takes the draft to the Management Team, then to Operating procedure documentation |
 | The procedures change while a negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` | Open | Stops and raises the open question |
 | A TMLU, or a copy of one, is offered to or asked of Governance and no case that may lead to termination is open for the member | `mgmt.declined.original-tmlu-for-termination-cases-only` | Governance holds nothing of it (guarantee 3) | The team keeps the TMLU in its own records |
 | An original is asked for and Governance holds none for the member | `mgmt.not-found.original-tmlu-not-held` | Nothing is supplied | Open: how the original reaches Governance from the team |
@@ -107,6 +109,6 @@ No edge to TMLU record keeping (`tech:capability/tmlu-record-keeping`), which sh
 
 1. What stage 4 of `tech:journey/first-tmlu-agreement` asks of this capability beyond guarantee 3 (entry, open question 1). The contract promises only that the procedures in force can be read and that nothing passes to Governance.
 2. No context-map row carries the procedures to the Technical, Product or Management Teams' Responsibilities & TMLUs, or an original from a team to Governance (entry, open question 5).
-3. Guarantee 6 has no scenario; guarantee 2 rests on a candidate mode.
-4. The content of the procedures, who decides a change, custody and retention of originals (entry, open questions 2, 3, 4 and 7).
+3. Guarantee 6 has no scenario.
+4. The content of the full procedures, custody and retention of originals (entry, open questions 2, 4 and 7). Who decides a change is settled (Strategy & Governance 3).
 5. The capability joins two different things, a published rule and the custody of personal records; the graph gives it a secondary deterministic mode for the custody. Whether they are one capability is not questioned by any source; noted for the steward only if the custody journey is written.

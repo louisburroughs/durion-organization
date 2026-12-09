@@ -5,6 +5,9 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/control-testing]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, independent audit; outside auditor as a role)
   - ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations; control status"; External auditors and Compliance, "Control testing"; Risk & Compliance shared kernel; Risk & Compliance to all domains)
   - ontologies/management/domain-models/journey-map.md
@@ -85,8 +88,8 @@ No catalog rule says how a control is tested.
 2. Who defines a required control and which domain operates it (Management glossary, "Required control": not decided). Until then it is not known whom a test draws evidence from.
 3. How evidence of a control's working reaches Compliance from the domain that operates it. No context-map row carries it (the treasury controls contract raises the same point for its controls).
 4. No context-map row carries audit and control findings from Compliance to Governance; the graph edge is the only source. Needs agreement from `mgmt-strategy-governance`.
-5. The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance), and what the outside auditor's testing hands to Compliance as distinct from what it reports to the board.
-6. What the Compliance officer's approval tests, and whether a result the outside auditor gives needs that approval at all or stands as the auditor gave it.
+5. The split between the outside financial audit (Governance) and control testing (Compliance), and what the outside auditor's testing hands to Compliance as distinct from what it reports to the board. *Decided for certification (steward survey Risk & Compliance 9, 7 December 2026):* certification stays in its own journey in Standards, which deals with the certification body; its findings, a refusal or a loss reach Compliance as shortfalls that start remediation and a retest; Compliance's control status carries them to the register and the board; which certifications to pursue is decided by the Management Team on Standards' proposal.
+6. What the Compliance officer's approval tests. *Decided (steward survey Risk & Compliance 8):* an outside auditor's result stands as given and needs no approval here. Also decided (steward survey Risk & Compliance 7): named control-test evidence that law requires is kept and inspected inside Human Resources, not here.
 7. What happens when the outside auditor's testing is late or not delivered.
 8. Whether control status is needed for every enterprise risk report (the risk appetite reporting and risk assessment contracts both leave "whether always" open).
 9. Jurisdiction: whether any law (US federal, Delaware, a US state, or Canada) requires particular control testing or attestation of Durion is not in the RAG; listed as evidence needed, no law is stated here.

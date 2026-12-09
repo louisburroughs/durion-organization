@@ -14,6 +14,11 @@ sources:
   - tech:catalog/contract/technical-skills-framework
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:catalog/invariant/only-management-ends-employment
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-061)
 ---
 
 # Capability assessment
@@ -43,9 +48,18 @@ Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: jud
 
 ## Ends when
 
-The person has an assessment, measured against the approved technical skills framework, of what the person can already do and where the person needs to grow (graph description; journey outcome "an assessed capability profile"), and it passes on to Development planning (journey stage 5).
+The person has an assessment, measured against the approved technical skills framework, of what the person can already do and where the person needs to grow (graph description; journey outcome "an assessed capability profile"), and it passes on to Mentor matching, which matches a mentor from it, and to Development planning, where the person and the matched mentor agree the plan (Talent Development 8). The assessment is kept in the Technical Team's own record (Talent Development 5).
 
 ## Exceptions
+
+Settled by a recorded decision (Technical steward survey, 7 December 2026):
+
+- The assessment stays in the Technical Team's own record; nothing from it is reported to the Management Team except as part of a named advancement or transfer outcome, from Advancement and transfer reporting (Talent Development 5). Needs agreement from `mgmt-human-resources` and `bss-data-management-security`.
+- The person assessed has already been admitted to the Technical Team by consensus before onboarding (Talent Development 7).
+
+Settled by a recorded decision (Business Support steward survey, 7 December 2026, Data Management & Security 18):
+
+- The Technical Team records the person's consent before the assessment is recorded, and keeps the assessment's personal data in its own restricted store under the retention schedule, with sensitivity set by Business Support's data classification. A privacy referral to Privacy & data protection runs alongside the assessment and does not stop it. Where the restricted store sits is decided (bss-061, Board choice, Option C for the Technical Team): assessments are held in Onboarding & capability assessment, development plans in Mentoring & skill growth and readiness findings in Advancement & transfer pathways; one context-map row for the privacy referral runs from Onboarding & capability assessment. Condition for all: every restricted store has a named holder under the retention schedule (the holder is not named here).
 
 Settled by the catalog:
 
@@ -89,15 +103,15 @@ Only the first has been taken through phases 5 to 8.
 
 ## Personal data
 
-An assessment, the evidence behind it and a Mentor's observations are facts about an identifiable employee. They are held where the work sits, in Onboarding & capability assessment, and never in this repository.
+An assessment, the evidence behind it and a Mentor's observations are facts about an identifiable employee. They are held where the work sits, in Onboarding & capability assessment, in the Technical Team's own restricted store under the retention schedule, with the person's consent recorded (Data Management & Security 18), and never in this repository.
 
 ## Open questions
 
 1. What an assessment consists of: what is assessed, by which exercises or evidence, in what form the result is stated, and how long it takes. Nothing is recorded; the journey map's outcome calls it "an assessed capability profile".
-2. How far "Personal data stays inside this domain" (Human Resources) reaches: whether the Technical Team may hold an assessment of a placed person, where, who may read it (the person, the Mentor, a receiving team, the Management Team), and for how long. The retention schedule reaches the records each team keeps itself (Technical domain map, Decisions from review); what it sets here is not recorded.
+2. Partly settled (Talent Development 5): the Technical Team keeps the assessment in its own record and does not report it to the Management Team. Who else may read it (the person, the Mentor, a receiving team), and for how long, stays open. The retention schedule reaches the records each team keeps itself (Technical domain map, Decisions from review); what it sets here is not recorded.
 3. What happens when the person disagrees with the assessment. No source says.
-4. Whether anything from the assessment is reported to the Management Team, which placed the person (`mgmt:journey/technical-team-placement`, stage 4, uses this capability; the context maps carry only "new hires placed" in and "advancement & transfer outcomes" out).
-5. What follows when an assessment finds that the person does not fit the Technical Team. Linked to the open question whether a placed person also needs the team's own selection (`tech:catalog/capability/new-hire-onboarding`, open question 1).
+4. *Closed (Talent Development 5):* nothing from the assessment is reported to the Management Team; only named advancement and transfer outcomes go there, from Advancement and transfer reporting.
+5. What follows when an assessment finds that the person does not fit the Technical Team. Partly narrowed (Talent Development 7): the team has already admitted the person by consensus before onboarding; what follows a poor fit afterwards is not recorded.
 6. When a periodic assessment is due, and how a Mentor's observations enter it. The graph gives the Mentor that contribution; no interval or trigger is recorded.
 7. Whether the initial assessment must be complete before the first responsibilities and TMLU (journey stage 7), and whether Team Management reads it. No context-map row links the two domains.
 8. Role question, parked: no role exists in any graph for the person in development, so the person's part cannot be named as a role.

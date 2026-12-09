@@ -25,6 +25,9 @@ sources:
   - tech:catalog/contract/mandatory-change-tooling
   - mgmt:catalog/contract/mandatory-cross-team-change-coordination
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
+  - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)"
+  - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)"
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
 ---
 
 # The tooling for a mandatory change: cross-domain contract
@@ -48,7 +51,8 @@ Source capability: `tech:capability/mandatory-change-tooling`. Receiving capabil
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The tooling for the mandatory change | Approved pipeline tooling with which a team makes the declared change in its own product and shows that it is done | no | Once a person has approved it (capability contract, guarantees 2 and 3) |
+| The tooling for the mandatory change | Approved pipeline tooling with which a team may make the declared change in its own product and show that it is done; its use is optional (decision, Delivery Practices & Tooling 6) | no | Once a Pipeline tooling engineer other than its builder has approved it (capability contract, guarantees 2, 3 and 7; decision, Delivery Practices & Tooling 4) |
+| What counts as evidence | That the tooling's check result is accepted evidence that a team has made the change, and that a team which does not use the tooling declares the change with its own proof; either reaches Shared services management from the team (decision, Delivery Practices & Tooling 6; needs agreement from `mgmt-shared-operations`) | no | With the tooling |
 
 Drafted tooling that has not been approved is never exposed (capability contract, guarantee 2).
 
@@ -65,7 +69,7 @@ This is a **service** from the Technical Team to the Management Team, not an app
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | CI/CD practices & pipeline tooling | Make approved tooling for a declared change available; say which change it is for | Make the change in any product; run anything in production; track any team to the date; expose unapproved tooling |
-| Shared services management | Receive the tooling and use it in tracking the change to the date | Approve or decline the tooling on the Technical Team's behalf. Open: whether it passes the tooling on to the Product Teams (open question 3) |
+| Shared services management | Receive the tooling and use it in tracking the change to the date; accept a team's check result or its own declared proof as evidence (decision, Delivery Practices & Tooling 6) | Approve or decline the tooling on the Technical Team's behalf; require a team to use the tooling (decision, Delivery Practices & Tooling 6) |
 
 ## Shared meaning
 
@@ -74,7 +78,7 @@ This is a **service** from the Technical Team to the Management Team, not an app
 | Mandatory cross-team change | Technical (draft) | The Technical glossary says the meaning is the Management Team's to define. "Every team" (the row) against "every Product Team" (Management decision) is open (open question 4) |
 | Fixed date (of a mandatory change) | Technical (draft) | |
 | Mandatory change tooling | none | Proposed in this run's notes |
-| Completion evidence (of a mandatory change) | none | Proposed in this run's notes; what it consists of is open (open question 1) |
+| Completion evidence (of a mandatory change) | none | The tooling's check result, or the team's own declared proof (decision, Delivery Practices & Tooling 6); the term is not yet in a glossary |
 
 ## Error behaviour
 
@@ -83,8 +87,8 @@ This is a **service** from the Technical Team to the Management Team, not an app
 | Tooling is asked for a change that has not been declared mandatory | `tech.not-ready.mandatory-change-not-declared` | Declares the change first, or does not treat it as mandatory |
 | Tooling is asked before it has been approved | `tech.not-ready.mandatory-change-tooling-not-approved` | Waits for the approved tooling |
 | Tooling is asked for a change for which none is recorded | `tech.not-found.mandatory-change-tooling-not-found` | Checks which change is meant |
+| The tooling cannot be ready by the fixed date | `tech.not-ready.mandatory-change-tooling-late` | Has been told on this row, as for a late method (open register, tech-078; needs agreement from `mgmt-shared-operations`); decides what gives way |
 | The Technical Team is asked to make the change in a product or to cover a team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Arranges cover in the Management Team; the Product Team makes the change |
-| It is needed what evidence a team gives that it is done, and how it arrives | `tech.undecided.mandatory-change-completion-evidence` | Tracks from what teams report under its own contract; what counts as evidence is open |
 
 ## Links
 
@@ -95,7 +99,7 @@ This is a **service** from the Technical Team to the Management Team, not an app
 
 ## Open questions
 
-1. What counts as evidence that a team is done, and how it reaches Shared services management: with the tooling over this link, from each team's own pipeline, or with the team's progress over the Project management link (gap, *Supplying tooling for a mandatory cross-team change*, stage 3).
+1. *Closed* (Delivery Practices & Tooling 6): the tooling's check result is accepted evidence, or the team declares the change with its own proof; either goes from the team to Shared services management, not over this link. Needs agreement from `mgmt-shared-operations`. The existing row "Mandatory cross-team changes and their dates out; progress back" (Product Team Project management to Shared services management) is the nearest carrier; whether its "progress" includes the evidence is for its owners to word.
 2. How the declared change and its fixed date reach CI/CD practices & pipeline tooling: this row is one-way into the Management Team and no row runs back.
-3. Whether the Product Teams receive the tooling from Shared services management or directly from the Technical Team (row "pipeline tooling, CI checks" into DevOps). Needs agreement from `mgmt-shared-operations`.
+3. *Closed* (Delivery Practices & Tooling 4): the Product Teams receive the tooling directly on the row "pipeline tooling, CI checks" into DevOps.
 4. Whether the tooling serves every team or every Product Team only.

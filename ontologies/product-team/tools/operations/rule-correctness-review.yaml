@@ -52,7 +52,6 @@ operations:
     errors:
       - "pt.not-permitted.correctness-review-only-of-approved-rules"
       - "pt.not-ready.rule-review-reason-not-stated"
-      - "pt.undecided.rule-review-selection-not-defined"
       - "pt.undecided.support-patterns-to-catalog-handover-not-agreed"
     permission: "pt:permission/rule-correctness-review/request-rule-review"
     callers:
@@ -61,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What selects a rule for a due review, and how a suspected error reaches the review from Customer support, are not decided (contract open questions 2 and 4)."
+    open_note: "Decided 7 December 2026 (Product Ontology 12): rules due for review are picked by the method's criteria. Still open: how a suspected error reaches the review from Customer support (contract open question 4)."
 
   - id: "pt:operation/rule-correctness-review/check-rule-against-evidence"
     purpose: "Gather the practitioner evidence and real cases and compare them with the rule, using the Technical Team's method, for the person judging."
@@ -85,8 +84,8 @@ operations:
       - fact: "The method for checking that a rule is right"
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false
-        required: always
-        note: "Which Technical Team method applies at stage 2 of Correcting a wrong catalog entry is open (contract open question 1)."
+        required: conditional
+        note: "The rule correctness review method governs; the team may review without it and records that it did (Product Ontology 12)."
       - fact: "Consistency checks"
         from: "tech:subdomain/ontology-quality-validation-tooling"
         personal_data: false
@@ -101,11 +100,10 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: true
     preconditions: [1, 3, 4]
-    guarantees: [2, 3, 6]
+    guarantees: [2, 3, 6, 7]
     errors:
       - "pt.not-ready.rule-review-evidence-not-held"
       - "pt.provider-unavailable.rule-correctness-method-unavailable"
-      - "pt.undecided.rule-correctness-method-for-correction-not-defined"
       - "pt.undecided.personal-data-in-rule-review-evidence"
       - "pt.not-found.rule-review-not-found"
     permission: "pt:permission/rule-correctness-review/check-rule-against-evidence"
@@ -117,7 +115,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which method applies, and whether the evidence may hold personal data, are open (contract open questions 1 and 5)."
+    open_note: "Decided 7 December 2026 (Product Ontology 12): the rule correctness review method applies, or the review is recorded as done without it. Still open: whether the evidence may hold personal data (contract open question 5)."
 
   - id: "pt:operation/rule-correctness-review/record-review-outcome"
     purpose: "Record the Catalog steward's judgement on a reviewed rule: confirmed, found wrong, or to be remodeled."
@@ -144,7 +142,7 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: [1, 3, 4]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7]
     errors:
       - "pt.not-permitted.consistency-is-not-correctness"
       - "pt.not-ready.rule-review-outcome-not-judged"
@@ -184,10 +182,10 @@ operations:
         to: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: true
       - fact: "The rule to be remodeled, with the evidence"
-        to: "pt:subdomain/domain-modeling-context-mapping"
+        to: "pt:subdomain/product-roadmap-improvement"
         personal_data: true
     preconditions: [1, 3]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 8]
     errors:
       - "pt.not-ready.rule-review-outcome-not-judged"
       - "pt.not-permitted.rule-review-changes-no-meaning"
@@ -200,7 +198,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How a rule passed to remodeling enters the remodeling journey, and whether the finding goes to Product engineering in a defect, are open (contract open questions 4 and 6)."
+    open_note: "Decided 7 December 2026 (Product Ontology 13): a rule to be remodeled goes as a scope change to Product roadmap & improvement; no context-map row carries it there yet. Still open: whether the finding goes to Product engineering in a defect (contract open question 4)."
 
   - id: "pt:operation/rule-correctness-review/read-review-outcome"
     purpose: "Read the outcome of a rule's review and the evidence behind it."

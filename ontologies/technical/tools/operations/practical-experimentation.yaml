@@ -56,12 +56,17 @@ operations:
         personal_data: false
         required: open
         note: "Open: which data may enter a sandbox (contract open question 2)."
+      - fact: "The researcher's agreement to host a learning member"
+        from: "tech:role/technology-researcher"
+        personal_data: false
+        required: conditional
+        note: "When a learning member is to join the experiment (Talent Development 8)."
     outputs:
       - fact: "The experiment findings"
         to: "tech:role/technology-researcher"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 5]
     errors:
       - "tech.not-ready.experiment-sandbox-not-ready"
       - "tech.not-ready.experiment-purpose-not-stated"

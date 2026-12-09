@@ -8,6 +8,7 @@ contract_kind: capability
 capability: mgmt:capability/financial-fraud-investigation
 graph_nodes: [mgmt:capability/financial-fraud-investigation]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
   - mgmt:catalog/capability/financial-fraud-investigation
   - mgmt:catalog/specification/financial-fraud-investigation
   - mgmt:catalog/contract/financial-fraud-controls
@@ -17,11 +18,13 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
 ---
 
 # Financial fraud investigation: capability contract
 
-Promises the corporation that suspected financial fraud is investigated with a person leading, that the facts and the loss are established by the investigation and not taken from an alert, and that the findings are reported without the investigation deciding an employee's conduct, pursuing a claim, changing the controls or booking the loss. Written for `mgmt:journey/supplier-or-third-party-claim`, stage 1 ("Report of the failure"). Where the findings go once they leave Accounting & financial reporting has no context-map row, so the contract promises findings ready to report, not their delivery to another domain.
+Promises the corporation that suspected financial fraud is investigated with a person leading, that the facts and the loss are established by the investigation and not taken from an alert, and that the findings are reported without the investigation deciding an employee's conduct, pursuing a claim, changing the controls or booking the loss. Written for `mgmt:journey/supplier-or-third-party-claim`, stage 1 ("Report of the failure"). A row runs from Accounting & financial reporting straight to Disputes & claims (Risk & Compliance 15), so a fraud loss that becomes a claim is delivered there; for Employment & separation and Enterprise risk no row exists, so the contract promises findings ready to report, not their delivery.
 
 ## Inputs
 
@@ -38,8 +41,9 @@ Promises the corporation that suspected financial fraud is investigated with a p
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The investigation record | That a suspicion was taken up, from which alert or report, in which area, and where the investigation stands | Accounting & financial reporting; Financial controller | yes, flagged |
-| The findings | The facts established and the loss, with which of the destinations the graph names the case concerns: Compliance, Employment & separation, Disputes & claims, Enterprise risk | Financial controller. Open: delivery to the other domains has no context-map row (entry, open question 3) | yes, flagged: findings may concern a person |
-| A report of a failure by a supplier or another party | That the findings show a supplier or another party failed to meet what it owes the corporation, and the loss | Open: Disputes & claims, per `mgmt:journey/supplier-or-third-party-claim` stage 1 and the graph edge; no context-map row | yes, flagged where the other party is a person |
+| The findings | The facts established and the loss, with which of the destinations the graph names the case concerns: Compliance, Employment & separation, Disputes & claims, Enterprise risk | Financial controller. To Compliance without names (Finance & Investor Relations 9); a loss for a claim to Disputes & claims (Risk & Compliance 15). Open: delivery to Employment & separation and Enterprise risk has no context-map row (entry, open question 3) | yes, flagged: findings may concern a person; none named to Compliance |
+| A suspicion implicating someone in Accounting & financial reporting | Named hand-over, for an outside investigator (Finance & Investor Relations 9) | Compliance (Risk & Compliance) | yes |
+| A report of a failure by a supplier or another party | That the findings show a supplier or another party failed to meet what it owes the corporation, and the loss | Disputes & claims (Risk & Compliance), straight from Accounting & financial reporting (Risk & Compliance 15; `mgmt:journey/supplier-or-third-party-claim` stage 1). The row is decided; it is not yet drawn in the context map | yes, flagged where the other party is a person |
 
 ## Preconditions
 
@@ -57,6 +61,7 @@ Promises the corporation that suspected financial fraud is investigated with a p
 5. No outcome about an employee's conduct is decided in the investigation ("An employee's conduct is left to Employment & separation"; graph edge to Employment & separation).
 6. The investigation leaves the fraud-prevention strategy and the fraud controls unchanged, and books nothing ("The investigation neither changes the controls nor books the loss"; policy `fraud-controls-operated-in-finance-under-compliance-strategy`, point 2; `mgmt:journey/suspected-financial-fraud`, stage 6).
 7. No hand-over to another domain is made over an assumed link: where no agreed link carries the findings, they stay with the Financial controller and the open question is raised (entry, open question 3; no scenario).
+8. Findings reach Compliance without names, except a finding that implicates someone in Accounting & financial reporting, which passes to Compliance by named hand-over and is not investigated here: Compliance has it investigated by an outside investigator ("A suspicion that implicates someone in Accounting & financial reporting is handed to Compliance"; Finance & Investor Relations 9).
 
 ## Error behaviour
 
@@ -66,10 +71,10 @@ All codes are *new*, proposed in this run's notes, except `mgmt.undecided.vendor
 | --- | --- | --- | --- |
 | An investigation is to be opened with no fraud alert and no report of suspected fraud | `mgmt.not-ready.fraud-suspicion-not-recorded` | No investigation is opened | Brings the alert or the report |
 | The suspicion concerns an area the capability does not cover (payroll, for example) | `mgmt.undecided.fraud-investigation-outside-named-areas` | Nothing is assumed about the area | Stops and raises the open question (entry, open question 10) |
-| The suspicion concerns the Financial controller or someone who works on the investigation | `mgmt.undecided.fraud-investigation-about-investigator` | The investigation is not led by the person it concerns by assumption | Stops and raises the open question (entry, open question 1) |
+| The suspicion implicates the Financial controller or anyone else in Accounting & financial reporting | `mgmt.not-permitted.controller-fraud-investigated-in-finance` | It is not investigated here (guarantee 8) | Hands it to Compliance by name; Compliance has an outside investigator investigate |
 | The investigation involves an employee, and how it joins HR's investigation is not stated | `mgmt.undecided.fraud-investigation-employee-joining-hr` | No facts about the employee are passed to HR over an assumed route | Stops and raises the open question (entry, open question 2) |
 | Records are to be preserved and Accounting & financial reporting may not request a legal hold | `mgmt.undecided.fraud-records-preservation-route` | No hold is requested over an assumed route | Stops and raises the open question (entry, open question 4) |
-| Findings are to reach Compliance, Employment & separation, Disputes & claims or Enterprise risk and no agreed link carries them | `mgmt.undecided.fraud-findings-handover-not-agreed` | The findings stay with the Financial controller (guarantee 7) | Stops and raises the open question (entry, open question 3) |
+| Findings are to reach Employment & separation or Enterprise risk and no agreed link carries them (Compliance and Disputes & claims have one: Finance & Investor Relations 9; Risk & Compliance 15) | `mgmt.undecided.fraud-findings-handover-not-agreed` | The findings stay with the Financial controller (guarantee 7) | Stops and raises the open question (entry, open question 3) |
 | A finding shows a supplier or another party owes the corporation and it is not defined when it becomes a claim | `mgmt.undecided.vendor-issue-to-claim-handover` | It is not handed to Disputes & claims on an assumption | Stops and raises the open question (entry, open question 5) |
 | It is asked whether the facts are reported to law enforcement or another authority | `mgmt.undecided.fraud-report-to-authorities` | Nothing is reported by this capability | Stops and raises the open question (entry, open question 6) |
 | An outcome about an employee's conduct is asked of the investigation | `mgmt.not-permitted.conduct-outcome-by-fraud-investigation` | No outcome is decided (guarantee 5) | Takes the findings to Employment & separation once a route is agreed |
@@ -101,8 +106,8 @@ Edges to other capabilities of the journey *Pursuing a claim against a supplier 
 
 ## Open questions
 
-1. Delivery of the findings to the four destinations the graph names (entry, open question 3): guarantee 7 holds them until a link is agreed.
-2. Investigating when the suspicion concerns the investigator (entry, open question 1).
+1. Delivery of the findings to the four destinations the graph names (entry, open question 3): Compliance (Finance & Investor Relations 9) and Disputes & claims (Risk & Compliance 15) are settled; guarantee 7 holds findings for Employment & separation and Enterprise risk until a link is agreed. The decided row to Disputes & claims still has to be drawn in the context map, and a cross-domain contract written for it.
+2. Settled: a suspicion that implicates someone in Accounting & financial reporting, the investigator included, goes to Compliance by named hand-over and an outside investigator (Finance & Investor Relations 9; guarantee 8). The context-map row and how the outside investigator is engaged are not recorded.
 3. Joining HR's investigation where an employee is involved (entry, open question 2).
 4. Preserving records (entry, open question 4).
 5. When a finding becomes a claim (entry, open question 5).

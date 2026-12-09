@@ -4,11 +4,14 @@
 # capability: mgmt:capability/conflict-of-interest-rule-setting
 # sources: ontologies/management/domain-models/domain-map.md (Decisions from review, code of conduct and
 #          conflict-of-interest rule), ontologies/management/domain-models/context-map.md (Governance and the
-#          other teams), ontologies/management/domain-models/journey-map.md (Revising an operating rule)
+#          other teams), ontologies/management/domain-models/journey-map.md (Revising an operating rule),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1 and 3;
+#          Team Management 9 and 10), ontologies/product-team/domain-models/decisions-steward-survey.md
+#          (Management other 18; Finance 2)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
-# Not covered, because undecided: what the rule says; who decides it; whether it reaches decisions that are
-# not consensus decisions; whether checking a person or a decision against the rule belongs here; a change
-# while a decision is under way. See Open questions in capabilities/conflict-of-interest-rule-setting.md.
+# Not covered, because undecided: what standing aside covers in detail; whether the rule reaches a board
+# nominee; a change while a decision is under way.
+# See Open questions in capabilities/conflict-of-interest-rule-setting.md.
 Feature: Conflict-of-interest rule setting
 
   Scenario: Every team receives the conflict-of-interest rule in force
@@ -34,3 +37,21 @@ Feature: Conflict-of-interest rule setting
     When a member of a team has a personal stake in a matter the team is deciding
     Then the stake is handled in that team under the rule
     And nothing about the member or the stake passes to Governance through the rule
+
+  Scenario: The rule says declare and stand aside, and a shared stake goes ahead
+    Given a conflict-of-interest rule is in force
+    When the rule is read
+    Then it says that a member with a stake particular to that member declares it and stands aside
+    And it says that a decision every decider shares in goes ahead with every stake declared
+    And it says that anyone may raise a stake and the handling is recorded only if the stake is disputed
+
+  Scenario: A change to the rule is decided by the Management Team's consensus
+    Given the Governance rules steward has drafted a change to the conflict-of-interest rule
+    When the Management Team decides the change by consensus
+    Then the change may be brought into force without the board's approval
+
+  Scenario: Applying the rule to a case is the deciding team's
+    Given a team is about to take a deadlock decision or open an investigation
+    When it is asked whether a person has a conflict of interest in the matter
+    Then the deciding team applies the check under the rule
+    And this capability makes no finding about the person

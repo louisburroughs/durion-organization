@@ -3,9 +3,11 @@
 # steward: TBD
 # capability: bss:capability/team-coaching
 # Roles named here are candidate roles from the graph; none is agreed.
-# Written for bss:journey/new-member-onboarding, stage 2. No scenario covers when a coaching
-# engagement ends, a coach who is a member of the team coached, or what AI may be given of
-# what the team says: all are open questions in the capability entry.
+# Written for bss:journey/new-member-onboarding, stage 2. The Business Support Team's own
+# coaching and what crosses the wall follow the steward survey, Coaching & Advice 2, 4 and 6;
+# coaching on request and not built into every introduction, Team Management 16.
+# No scenario covers what else is kept of an engagement, or what AI may be given of what the
+# team says: both are open questions in the capability entry.
 Feature: Team coaching
   A whole team is coached on working without managers, at its request,
   and builds its own sustainable ways of working.
@@ -20,7 +22,19 @@ Feature: Team coaching
     Given a team is being coached
     When somebody outside the coaching asks what was said
     Then nothing that was said is passed on
-    And only anonymised patterns, agreed outcomes and, on escalation, the list of steps already taken cross the confidentiality wall
+    And only anonymised patterns and, on escalation, the list of steps already taken cross the confidentiality wall
+
+  Scenario: The Business Support Team is coached by a member who is not party to the matter
+    Given the Business Support Team has asked for team coaching
+    When the coaching is given
+    Then it is given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits
+    And the coaching is not stopped because the team coached is Business Support's own
+
+  Scenario: Business Support reports when its help ends
+    Given a team has been coached at its request
+    When the coaching ends
+    Then Business Support reports to the team that its help has ended, so that the record of the request closes
+    And nothing said is recorded as an outcome
 
   Scenario: A new member is introduced to the team's ways of working without coaching being a condition
     Given a new member is being introduced to the team's ways of working
@@ -28,6 +42,7 @@ Feature: Team coaching
     When the introduction goes on
     Then nothing waits for coaching
     And no approval from Team & individual coaching is needed
+    And coaching is not built into the introduction; it is offered on request
 
   Scenario: A person coaches and AI only helps to prepare
     Given a team has asked for team coaching

@@ -36,17 +36,22 @@ operations:
         from: "pt:subdomain/local-innovation"
         personal_data: false
         required: always
-        note: "Open: how an idea from another origin arrives (contract open question 1)."
+        note: "Referred from Local innovation, or brought straight from a customer need or a scope review (Product Evolution 7)."
       - fact: "The scope of the existing product"
         from: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
         required: always
         note: ""
-      - fact: "Evidence of customer needs beyond the existing product's scope, by kind"
-        from: "pt:role/customer-insight-steward"
+      - fact: "Evidence of customer needs beyond the existing product's scope, by kind, with its basis stated"
+        from: "pt:subdomain/customer-feedback-discovery"
         personal_data: false
         required: always
-        note: "Open: whether the evidence may identify a customer or a person; no context-map row carries it (contract open question 3)."
+        note: "From discovery research or feedback already held (Product Evolution 8 and 9). Open: whether the evidence may identify a customer or a person; no context-map row carries it (contract open question 3)."
+      - fact: "The market study"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: conditional
+        note: "Used where one exists; not a condition (Product Evolution 8 and 9)."
       - fact: "Customer and usage analysis for the opportunity case"
         from: "pt:role/business-analyst"
         personal_data: false
@@ -59,7 +64,7 @@ operations:
     preconditions: [1]
     guarantees: [2, 3, 4]
     errors:
-      - "pt.not-ready.new-product-idea-not-referred"
+      - "pt.not-ready.new-product-idea-not-taken-up"
       - "pt.declined.idea-within-existing-product-scope"
       - "pt.undecided.incubation-criteria-undefined"
     permission: "pt:permission/opportunity-assessment/propose-opportunity-assessment"
@@ -76,7 +81,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assembled case and its claims about who the product would serve, before it supports a proposal."
     open: true
-    open_note: "Contract open questions 1 to 3: other origins of an idea, what an assessment must contain, and whether customer evidence may identify anyone."
+    open_note: "Contract open questions 2 and 3: what an assessment must contain beyond evidence of customer needs (incubation criteria), and whether customer evidence may identify anyone. Other origins are settled (Product Evolution 7)."
 
   - id: "pt:operation/opportunity-assessment/approve-opportunity-assessment"
     purpose: "Approve the assembled case so that it can support a venture proposal."
@@ -101,8 +106,8 @@ operations:
       - fact: "The opportunity assessment: who the product serves and why it falls outside the existing product's scope"
         to: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "pt.declined.opportunity-assessment-not-accepted"
       - "pt.declined.idea-within-existing-product-scope"
@@ -116,9 +121,9 @@ operations:
       required: true
       approver_role: "pt:role/venture-proposer"
       moment: before_effect
-      what_is_approved: "The assembled case and its claims about who the product would serve, before it supports a proposal."
-    open: true
-    open_note: "Contract open question 5: whether the team agrees the assessment by consensus, or only the proposal."
+      what_is_approved: "The assembled case, its evidence of customer needs with its basis and its claims about who the product would serve, before it supports a proposal."
+    open: false
+    open_note: "Settled: the Venture proposer approves alone, consensus is for the proposal (Product Evolution 1); evidence of customer needs is a condition (Product Evolution 8). The code for missing evidence, `pt.not-ready.opportunity-customer-evidence-missing`, is defined in errors.md."
 
   - id: "pt:operation/opportunity-assessment/read-opportunity-assessment"
     purpose: "Read the opportunity assessment for a new product idea and whether it is approved."

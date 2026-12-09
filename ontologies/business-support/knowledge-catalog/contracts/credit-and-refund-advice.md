@@ -21,11 +21,12 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
 ---
 
 # Credit and refund advice: capability contract
 
-Promises a Product Team that asks for it a view of what a service credit or refund it is considering or has promised does financially, handed back as advice. It never promises, and never returns, a decision, an approval, a refusal, a credit, a refund or an entry in the books, and it says nothing on what the contract obliges. Written for `pt:journey/budget-tracking-and-variance`, stage 2; what the capability supplies to the team's budget tracking in that stage is Open (open question 1). The grouping of inputs and outputs is *Proposed*.
+Promises a Product Team that asks for it a view of what a service credit or refund it is considering or has promised does financially, handed back as advice. It never promises, and never returns, a decision, an approval, a refusal, a credit, a refund or an entry in the books, and it says nothing on what the contract obliges. Written for `pt:journey/budget-tracking-and-variance`, stage 2. It was decided on 7 December 2026 (Product Team, Finance 10) that the capability leaves that stage: it supplies nothing to the team's budget tracking, where an issued credit or refund arrives from the books as a cost that reduces net subscription profit (open question 1). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -36,7 +37,6 @@ Promises a Product Team that asks for it a view of what a service credit or refu
 | Product results | The product's actual figures (glossary, "Product results") | Product economics & profit participation (Business Support; same domain; context-map row "product results") | no | always; when none exist, see Error behaviour |
 | The team pricing limit | The published limit credits and refunds fall under (glossary, "Team pricing limit") | Service catalog & service levels (Business Support). Its value is not defined | no | Open (entry, open question 5) |
 | The team's budget | Open: the graph has the Pricing and budget advisor contribute the fit "within the team pricing limit and budget"; no row for this advice carries a budget (entry, open question 7) | Open | no | Open |
-| Credits and refunds already decided or issued | Open: stage 2 of the tracking journey includes their cost; no source says this capability receives them (open question 1) | Open | Open | Open |
 
 ## Outputs
 
@@ -45,7 +45,6 @@ Promises a Product Team that asks for it a view of what a service credit or refu
 | Advice on the financial effect | What the service credit or refund does to the team's revenue and product P&L (`bss:journey/credit-refund-financial-effect`, description). What each is measured in is Open | Customer success & accounts (Product Team), over the [cross-domain contract](pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect.md) | Open, as the request |
 | Advice on the effect on profit participation | Open: the journey names it; no rule says how a credit or refund enters the amount (open question 3) | Customer success & accounts (Product Team) | no |
 | The effect, for product results and profit participation | Open: the graph has the effect shown in product results and contributed to the participation calculation (same domain); how is not recorded (open question 3) | Product economics & profit participation (Business Support; same domain) | no |
-| The effect, for the team's budget tracking | Open: no context-map row carries anything from this capability to Team budget & P&L (open question 1) | Open | Open |
 | Record of the advice | Open (entry, open question 9) | Open | Open |
 
 ## Preconditions
@@ -62,8 +61,9 @@ Promises a Product Team that asks for it a view of what a service credit or refu
 4. The advice covers the financial effect only; it says nothing on what the contract obliges, which is advised in Contract support. Scenario: "The advice covers the financial effect and not what the contract obliges".
 5. It issues no service credit or refund, records nothing in the books, and the team is not charged for the advice. Scenario: "Advice issues nothing and records nothing in the books".
 6. The only limit it refers to is the team pricing limit published in the service catalog; no separate limit for service credits and refunds is applied, and the advice never goes beyond the Management Team's limits. Scenario: "No limit of its own applies to a service credit or refund"; policy `financial-advice-is-advisory`, "What it does not change".
+7. It supplies nothing to the team's budget tracking: the cost of an issued credit or refund reaches the team from the books, as a cost that reduces net subscription profit. Scenario: "An issued credit or refund reaches the team's budget tracking from the books" (Product Team decisions, Finance 10).
 
-It promises nothing about whether a credit or refund is within the team pricing limit (the limit has no value), about the effect on profit participation, or about the cost of credits and refunds in the team's budget tracking being complete (open questions 1, 3 and 5).
+It promises nothing about whether a credit or refund is within the team pricing limit (the limit has no value) or about the effect on profit participation (open questions 3 and 5).
 
 ## Error behaviour
 
@@ -79,7 +79,6 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | Whether the credit or refund is within the team pricing limit is asked, and the limit has no value | `bss.undecided.delegated-limit-values` (existing) | The credit or refund is not presented as within or outside the limit | Open: the limits have no values yet |
 | The credit or refund would fall outside the team pricing limit | `bss.undecided.credit-or-refund-outside-pricing-limit` | No advice is given as if it were within the limit; nothing is assumed about where it goes | Stops and raises the open question (entry, open question 5) |
 | The effect on the team's profit participation is asked for | `bss.undecided.credit-and-refund-effect-on-profit-participation` | No participation figure is given on an assumed rule | Stops and raises the open question (open question 3) |
-| The effect, or the cost of credits and refunds decided or issued, is to pass to Team budget & P&L for budget tracking | `bss.undecided.credit-and-refund-cost-for-budget-tracking` | Nothing is passed on an unrecorded link | Stops and raises the open question (open question 1) |
 | The review afterwards finds advice already given to be wrong | `bss.undecided.financial-effect-advice-found-wrong-at-review` | Open; the team's decision stays its own | Stops and raises the open question (entry, open question 4) |
 | Advice is looked for and none has been given | `bss.not-found.no-financial-effect-advice-given` | Nothing is returned as advice | Asks for the advice |
 
@@ -92,13 +91,13 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 
 ## Related capabilities
 
-Edges within `pt:journey/budget-tracking-and-variance` only.
+Edges within `pt:journey/budget-tracking-and-variance` only. The capability leaves that journey's stage 2 (Product Team decisions, Finance 10), so every edge below goes with it once the graph is changed; they are kept here until then.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/credit-and-refund-advice` | parallel_with | `pt:capability/service-credit-and-refund-decisions` | Same stage 2, "Inclusion of service credit and refund costs"; this journey gives no order between them. Not `requires` either way: the decision does not wait on the advice (guarantee 3), and the advice is on a credit or refund still considered or only promised |
 | `bss:capability/credit-and-refund-advice` | parallel_with | `mgmt:capability/refund-and-credit-issuance` | Same stage 2; neither is named as the other's input |
-| `bss:capability/credit-and-refund-advice` | precedes | `pt:capability/budget-tracking-and-variance` | Stage 2 comes before stage 3. Not `requires`: no context-map row carries anything from this capability to the comparison (open question 1; that contract's question 3) |
+| `bss:capability/credit-and-refund-advice` | precedes | `pt:capability/budget-tracking-and-variance` | Stage 2 comes before stage 3. To be removed: the comparison takes the cost of credits and refunds from the books, not from this capability (Finance 10) |
 | `pt:capability/commercial-results-reporting` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 comes before stage 2; no output of it is named as a precondition |
 | `mgmt:capability/budget-spend-tracking` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
 | `mgmt:capability/company-card-administration` | precedes | `bss:capability/credit-and-refund-advice` | Stage 1 before stage 2; order only |
@@ -113,14 +112,14 @@ Not reported: `requires` on `bss:capability/product-p-l-reporting` (it makes pre
 - Specification: [`../specifications/credit-and-refund-advice.feature`](../specifications/credit-and-refund-advice.feature)
 - Rules: [`../policies/financial-advice-is-advisory.md`](../policies/financial-advice-is-advisory.md); [`../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md`](../policies/delegated-limits-set-by-the-management-team-published-in-the-service-catalog.md)
 - Decisions: Business Support domain map, Decisions from review, "Where does Business Support's advice on service credits and refunds sit?"; "Which Product Team subdomain decides a service credit or refund for a customer?"; "Is there a separate delegated limit for service credits and refunds?"; "Who handles finance transactions?"; scope decision "Funding" (no charges to teams)
-- Cross-domain contracts it relies on: [`pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect.md`](pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect.md), over the row "Advice on the financial effect of a service credit or refund" (written in this run). Product results come over a link inside the Financial Advisory domain, so no cross-domain contract. For the journey this run serves, no context-map row carries anything from this capability to Team budget & P&L, so none could be written.
+- Cross-domain contracts it relies on: [`pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect.md`](pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect.md), over the row "Advice on the financial effect of a service credit or refund" (written in this run). Product results come over a link inside the Financial Advisory domain, so no cross-domain contract. No context-map row carries anything from this capability to Team budget & P&L, and none is needed: the capability leaves the budget-tracking stage (Finance 10).
 - Neighbouring contracts: [`contract-obligation-advice.md`](contract-obligation-advice.md) (what the contract obliges); [`refund-and-credit-issuance`](../../../management/knowledge-catalog/contracts/refund-and-credit-issuance.md) (Management Team; issue through central billing); [`budget-tracking-and-variance`](../../../product-team/knowledge-catalog/contracts/budget-tracking-and-variance.md) (Product Team; the comparison at stage 3)
 
 ## Open questions
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. What this capability does at stage 2 of `pt:journey/budget-tracking-and-variance` (entry, open question 1). If it supplies or explains the cost of credits and refunds for the comparison, a context-map row to Team budget & P&L is missing and the edge to Budget tracking and variance becomes `requires`; if it does not, the capability does not belong in the stage.
+1. *Decided 7 December 2026 (Product Team, Finance 10):* the capability does not belong in stage 2 of `pt:journey/budget-tracking-and-variance`; an issued credit or refund reaches the team from the books (guarantee 7). The graph's stage and edges are still to change.
 2. Whether the advice reaches a team before or after a role has reviewed it, and what follows when the review finds it wrong (entry, open question 4). Would add a scenario and change the operations.
 3. How a credit or refund enters profit participation, so that its effect can be advised (entry, open question 3). Would add a scenario.
 

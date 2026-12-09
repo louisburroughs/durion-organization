@@ -18,6 +18,9 @@ sources:
   - mgmt:catalog/policy/employment-and-payroll-records-kept
   - mgmt:catalog/policy/benefits-notices-to-a-new-employee
   - mgmt:rag/research-note-employee-records-and-benefits
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079)
 ---
 
 # Leave administration
@@ -62,6 +65,12 @@ Settled by recorded decisions:
 
 - A long absence is split: administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities and planning cover sit in the member's own team, in Responsibilities & TMLUs (Management domain map, Decisions from review, "Where does a team member's long absence sit?"; the same row is in the other three teams' domain maps).
 - Where a person works is read from the work-location record in Employment & separation; South Carolina is the pay benchmark and does not say where people work (Decisions from review).
+- Payroll & benefits tells the member's team, as a fact only and never the reason, at the start of a long absence, at the return and when the member does not return (steward survey Human Resources 16; open register mgmt-079, which sends the non-return notice from here and leaves Employment & separation to record the non-return only).
+- An enquiry about health or leave goes to a person first, not to an automated answer (steward survey Human Resources 16).
+- Facts about an incident that go to Compliance are de-identified (steward survey Human Resources 16).
+- A workplace accommodation on return sits in Organizational well-being, not here (steward survey Human Resources 16).
+- A person who does not return from a long absence: Employment & separation records the non-return (steward survey Human Resources 16).
+- Final pay after a departure is handed over by Offboarding for every leaver; termination execution hands over no final pay (steward survey Human Resources 2).
 
 Not settled; each is an open question:
 
@@ -69,9 +78,8 @@ Not settled; each is an open question:
 - A request for leave the person is not entitled to.
 - "Whether the team or anyone else agrees the timing of leave is not decided; Product Teams have no managers" (gap, `mgmt:journey/leave-request`, stage 1).
 - "Leave and disability rights depend on the state where the person works, which is not listed" (gap, `mgmt:journey/long-absence`, stage 2).
-- How a member's team is told of an absence without learning private reasons (gaps in the Product Team, Business Support and Technical Team journey maps).
 - What length makes an absence long.
-- The person does not return from a long absence (`mgmt:journey/long-absence` leads to voluntary separation "if the person does not return").
+- What follows the record of a non-return (`mgmt:journey/long-absence` leads to voluntary separation "if the person does not return").
 
 ## Rules it depends on
 
@@ -109,13 +117,13 @@ Still missing: any US state or Canadian provincial leave law, and anything on un
 ## Open questions
 
 1. What happens to a remaining leave balance when employment ends (paid, carried or lost) and by when. It depends on the leave benefits Durion designs, which are not recorded, and on the law where the person works, which is not in the RAG. This entry only states the balance for settlement. For the steward.
-2. Which capability settles final pay after a resignation or retirement. The journey lists Termination execution at stage 4 although nothing was decided (termination execution entry, open question 1), and Offboarding passes the ending of pay and benefits to Payroll & benefits; from which of them the departure reaches leave administration is not recorded.
+2. **Closed** (steward survey Human Resources 2): Offboarding hands over final pay for every leaver, so the departure reaches leave administration from Offboarding. The journey still lists Termination execution at stage 4 (graph change needed).
 3. Which leave Durion offers: the graph has Organizational well-being as the source of "the design of the leave benefits that are administered", and no leave benefit is recorded. Whether leave is part of [Benefits programme design](benefits-programme-design.md) is not stated.
 4. No leave rules are published for any place where a person works; the US states where people work are not listed. Whether the context-map row "Payroll tax and employment rules" (Compliance to Payroll & benefits) is the row that carries leave rules is not stated.
 5. Whether anyone agrees the timing of leave (journey gap), and what happens to a request outside the entitlement.
-6. What a member's team is told of leave or a long absence, by which message, and that it never carries the reason. Four hand-overs to the teams' Responsibilities & TMLUs, and the notice for planning in `mgmt:journey/leave-request`, stage 3, have no context-map row. Needs agreement from `pt-management`, `bss-team-management`, `tech-team-management` and `mgmt-team-management`.
+6. Partly closed (steward survey Human Resources 16; open register mgmt-079): Payroll & benefits tells the team, fact only, at the start of a long absence, at return and when the member does not return; Employment & separation only records the non-return. What the team is told of ordinary leave, and by which message, is open. Four hand-overs to the teams' Responsibilities & TMLUs, and the notice for planning in `mgmt:journey/leave-request`, stage 3, have no context-map row. Needs agreement from `pt-management`, `bss-team-management`, `tech-team-management` and `mgmt-team-management`.
 7. What counts as a long absence: no source gives a length (the same gap as in the Technical Team's glossary).
 8. Whether time recording and leave administration share one record, and how leave reaches payroll processing: the entries for [Payroll processing](payroll-processing.md) cover only the set-up of a new employee, not the pay run or final pay.
 9. Whether leave records hold medical facts, and where those are kept apart. Needs agreement from `bss-data-management-security`.
-10. A workers' compensation claim (`mgmt:journey/health-and-safety-report`, stage 2) and a workplace accommodation on return (`mgmt:journey/long-absence`, stage 6) are recorded as gaps with no capability; whether any part of them is leave administration is open.
+10. A workplace accommodation on return sits in Organizational well-being (steward survey Human Resources 16); no capability there names it yet. A workers' compensation claim (`mgmt:journey/health-and-safety-report`, stage 2) is a gap with no capability; whether any part of it is leave administration is open.
 11. No state model is written: the states of a leave (requested, taken) are not defined beyond the graph's three words.

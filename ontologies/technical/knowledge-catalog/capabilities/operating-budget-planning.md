@@ -13,6 +13,9 @@ sources:
   - mgmt:catalog/capability/common-operating-budget-planning
   - mgmt:catalog/specification/common-operating-budget-planning
   - mgmt:catalog/contract/common-operating-budget-planning
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
 ---
 
 # Operating budget planning
@@ -58,6 +61,8 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
   - stage 1 (`need`), before it: Staffing needs planning (`tech:capability/staffing-needs-planning`), which fills Need identification (common), with the team's own additions Mentor capacity monitoring and Responsibility cover planning;
   - stage 2 (`budget`), with it: `bss:capability/budget-planning-advice`;
   - stage 3 (`open`), after it: [Consensus decision-making](consensus-decision-making.md) and Vacancy definition (`tech:capability/vacancy-definition`), which fills Vacancy definition (common). The slot's rule that the vacancy can be opened only on a result of "fits" binds these fillers as it is written there.
+- **The agreed budget in the Management Team's books.** Each team's agreed budget is written to the books the Management Team keeps, so spend is reported against it; the Technical Team still owns its budget and changes it by consensus (Technical decisions from the steward survey, Talent Development other 16 and Team Management other 17). Where it is written in the books sits with the Management Team (`mgmt-finance-investor-relations`); no context-map row from this subdomain carries the agreed budget there yet.
+- **A change to a profit rule or the team pricing limit.** Business Support's Financial Advisory tells every affected team the effect before the effective date, on a modelled figure that states the date (Business Support decisions from the steward survey, Financial Advisory 11). The team weighs it in its own budget; nothing in it changes the team's budget without the team's consensus.
 
 ## Recorded differences
 

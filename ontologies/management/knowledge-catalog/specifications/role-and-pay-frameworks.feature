@@ -3,10 +3,12 @@
 # steward: TBD
 # capability: mgmt:capability/role-and-pay-frameworks
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources hiring and pay model;
-#          Decisions from review: roles and base pay, earning more than base pay, other countries, South Carolina rates)
+#          Decisions from review: roles and base pay, earning more than base pay, other countries, South Carolina rates),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11, Human Resources 12)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: adjustment bands for high-wage US areas, the inflation measure,
-# the pay data sources, a request for an unpublished role, and whether a rate is a figure or a range.
+# the pay data sources, what a team does while a requested role is decided, and whether a rate is
+# yearly or hourly.
 # See Open questions in capabilities/role-and-pay-frameworks.md.
 Feature: Role and pay frameworks
 
@@ -36,7 +38,31 @@ Feature: Role and pay frameworks
     And the extra earnings are profit sharing, not a change to base pay
 
   Scenario: The published rates carry the yearly inflation adjustment
-    Given the yearly inflation adjustment has been decided in Talent retention
+    Given the yearly inflation adjustment has been agreed as a change to the frameworks
     When the adjusted rates are published on the company intranet
     Then every role still has a known, published base pay rate
     And teams hire within the adjusted rates from then on
+
+  Scenario: The yearly adjustment is agreed by consensus once costed
+    Given the yearly inflation adjustment of the published rates is prepared
+    And its cost has not been worked out
+    When the adjustment is put to the Management Team
+    Then the frameworks are not changed
+    And they are changed only once the costed adjustment is agreed by Management Team consensus
+
+  Scenario: Competencies are published with each role
+    Given the Management Team publishes a role
+    When the role is published on the company intranet
+    Then the role's competencies are published with it
+    And the Technical Team's skills framework is read to check that it fits them
+
+  Scenario: A team may request a role that is not published
+    Given the role a team needs is not in the published frameworks
+    When the team requests the role
+    Then the Management Team decides whether to publish it
+
+  Scenario: Announcements follow publication and name nobody
+    Given the frameworks have been changed
+    When the change is announced
+    Then the announcement comes after the frameworks are published
+    And it names no person

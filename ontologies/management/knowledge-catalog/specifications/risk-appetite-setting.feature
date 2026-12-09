@@ -1,0 +1,39 @@
+# id: mgmt:catalog/specification/risk-appetite-setting
+# status: draft
+# steward: TBD
+# capability: mgmt:capability/risk-appetite-setting
+# sources: ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071)
+# Not covered, because undecided: what the appetite states; its review interval; who accepts a residual
+# risk above it.
+# See Open questions in capabilities/risk-appetite-setting.md.
+Feature: Risk appetite setting
+
+  Scenario: Governance drafts the risk appetite from Enterprise risk's input and submits it to the board
+    Given Enterprise risk has given its input on the risk position
+    When Governance drafts the risk appetite
+    Then the draft is submitted for the board's approval
+    And the draft is not the risk appetite in force
+
+  Scenario: A risk that cannot be brought within the appetite leads to a new draft
+    Given a risk cannot be brought within the risk appetite in force
+    When Enterprise risk reports it
+    Then Governance drafts the risk appetite again and submits it for the board's approval
+    And the appetite in force stands until the board approves the new one
+
+  Scenario: Only the board's approval makes a risk appetite the one in force
+    Given a risk appetite has been drafted
+    And the board has not approved it
+    When the risk appetite in force is asked for
+    Then the draft is not given as the risk appetite
+
+  Scenario: Enterprise risk does not originate the risk appetite
+    Given the board has approved a risk appetite
+    When Enterprise risk applies it in an assessment
+    Then it applies the appetite Governance set and the board approved
+    And Enterprise risk has not set or changed it
+
+  Scenario: Delegated limits wait for the approved appetite
+    Given the board has not approved the risk appetite
+    When a delegated limit is to be drafted
+    Then no limit is drafted

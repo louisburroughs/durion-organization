@@ -10,10 +10,23 @@
 #          ontologies/management/knowledge-catalog/policies/disclosure-gate-for-what-leaves-the-company.md,
 #          ontologies/management/domain-models/journey-map.md (Reporting to investors and shareholders, stage 5),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode, provider and roles)
-# Not covered, because undecided: whether any periodic disclosure is due, which and when; who submits and
-# who answers the regulator; who signs; what follows a regulator's question or refusal. See Open questions
-# in capabilities/periodic-regulatory-disclosure.md.
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+# Not covered, because undecided: whether any periodic disclosure is due, which and when (parked as policy
+# content); who signs. See Open questions in capabilities/periodic-regulatory-disclosure.md.
 Feature: Periodic regulatory disclosure
+
+  Scenario: Existing investor relations submits once outside counsel has prepared and the gate has cleared
+    Given outside counsel has prepared a periodic disclosure
+    And the compliance gate has cleared it
+    And the Investor relations officer has approved it
+    When it is submitted
+    Then Existing investor relations submits it to the securities regulators
+
+  Scenario: A regulator inquiry about a disclosure goes to Compliance
+    Given a securities regulator questions a periodic disclosure
+    When the inquiry reaches Existing investor relations
+    Then it is not answered here
+    And Compliance takes it over
 
   Scenario: A periodic disclosure is submitted to the securities regulators once the Investor relations officer has approved it
     Given a periodic disclosure to the securities regulators is due

@@ -12,6 +12,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - mgmt:catalog/capability/common-need-identification
   - mgmt:catalog/contract/common-need-identification
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-067)
 ---
 
 # Responsibility cover planning
@@ -46,7 +49,7 @@ The member who would cover is a Technical Team member; no role in the graph stan
 
 Candidate, from the graph: mode **AI-led and human-approved**, with an **AI-assisted** secondary mode; provider **in-house**. Reason given there: "AI can find single-holder responsibilities and access and propose cover; members must agree to take on each cover arrangement."
 
-Two things follow from the mode and its reason and are kept apart here. The member who would cover agrees to take the cover on (the reason's own words). A role holder approves before anything takes effect (the mode's rule); *Proposed:* the TMLU steward, as the accountable role. No source says what that approval covers beyond the member's agreement (Open questions 3).
+The covering member's agreement to take the cover on (with the absent or single-holder member's, where that member is party to it) is the approval of a cover arrangement; no role holder approves it as well (Technical decisions from the steward survey, Team Management 4). The arrangement is recorded in the team's own record, a disagreement goes to the team, and a cover gap is recorded once, in one act, and passed to Membership & hiring. Which role records it stays parked (Management open question 7).
 
 ## Starts when
 
@@ -67,14 +70,16 @@ Stating the staffing need from a cover gap, the budget check, the decision to op
 
 Settled by a source:
 
-- **No present member can cover.** The gap is recorded and passed to Membership & hiring as a cover gap that needs a new member (graph relation; `tech:journey/single-holder-cover-review`, stage 4). Passing it opens no vacancy and decides nothing: the need goes to the team's own budget check and then to the consensus on opening a vacancy (Management domain map, Decisions from review, 5 December 2026).
+- **No present member can cover.** The gap is recorded and passed to Membership & hiring as a cover gap that needs a new member (graph relation; `tech:journey/single-holder-cover-review`, stage 4), in one act, with no separate approval or confirmation before it arrives (Management steward survey, Team Management 7). Passing it opens no vacancy and decides nothing: the need goes to the team's own budget check and then to the consensus on opening a vacancy (Management domain map, Decisions from review, 5 December 2026).
 - **The leave itself.** Not this capability: administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities and planning cover sit in the member's own team, in Responsibilities & TMLUs (Technical and Management domain maps, Decisions from review, "Where does a team member's long absence sit?").
 - **Critical accounts held by one person.** Emergency access to them is held in Workplace technology & support (graph relation; `mgmt:capability/break-glass-access-custody`), not here.
 - **A company-wide view of key-person dependency.** There is none: each team manages its own (Technical and Management domain maps, Decisions from review).
 
+- **A member disagrees with a proposed cover arrangement.** The disagreement goes to the team (Team Management 4).
+
 Not settled; each is an open question:
 
-- The member asked to cover does not agree, and no other member can cover.
+- The member asked to cover does not agree, the team does not settle it, and no other member can cover: whether that is by itself a cover gap that needs a new member.
 - What counts as a "long" absence.
 - How notice of a leave reaches the team without passing personal or medical detail (`tech:journey/long-absence-cover`, stage 1, gap).
 - The knowledge handover when a member leaves (`tech:journey/member-resignation`, stage 4, gap: no Technical Team capability names it).
@@ -110,10 +115,10 @@ Which member holds which responsibility, and which member agrees to cover, are f
 
 1. **No context-map row carries what crosses the team boundary.** Notice of a member's long absence in from Payroll & benefits, and break-glass access for critical accounts with Workplace technology & support, rest on the graph's relations and the journeys only. No cross-domain contract was written.
 2. **Where the view of tool and sandbox access held by one member comes from** is not recorded: no graph relation names Tools-development sandboxes or any other source, and nothing says who gives the covering member the access.
-3. **What the TMLU steward's approval covers**, beyond the covering member's own agreement, and whether it is wanted at all. It rests on the graph's candidate mode only.
+3. *Closed (Team Management 4, 7 December 2026):* the covering member's agreement is the approval; no role holder approves as well. Where the decision's wording leaves it unclear whether a cover arrangement is recorded in Responsibilities & TMLUs or in Project management, this entry keeps the team's own record in Responsibilities & TMLUs, as before. *Confirmed (open register tech-067, 9 December 2026):* a cover arrangement is "the team's own record"; no subdomain holds a separate record, and this capability keeps its home in Responsibilities & TMLUs (cover in a long absence).
 4. **What counts as a long absence**: no source gives a length.
 5. **How notice of a leave reaches the team** without personal or medical detail (journey gap).
-6. **What happens when the member asked does not agree** and nobody else can cover: whether that is by itself a cover gap that needs a new member is not recorded.
+6. **What happens when the member asked does not agree** and nobody else can cover: the disagreement goes to the team (Team Management 4); whether an unsettled refusal is by itself a cover gap that needs a new member is not recorded.
 7. **What makes a cover gap one that "needs a new member"**, rather than one closed by reallocating: no measure. The slot has the same open question for a membership need (common entry, open question 1).
 8. **The journey's stage 1 does not list the TMLU steward** among its roles, though the stage uses this capability, which that role is accountable for.
 9. **Whether the key-person and long-absence decisions become catalog policies**, and in which team's catalog (they are recorded for every team).

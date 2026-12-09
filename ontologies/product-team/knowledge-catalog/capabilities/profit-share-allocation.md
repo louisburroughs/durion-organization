@@ -17,6 +17,13 @@ sources:
   - mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
   - mgmt:catalog/policy/profit-sharing-follows-team-membership
   - bss:catalog/policy/financial-advice-is-advisory
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 ---
 
 # Profit share allocation
@@ -31,7 +38,7 @@ Subdomain **Profit participation allocation**, in the Product Team's **Finance**
 
 The graph relates the capability to two other subdomains:
 
-- **Product economics & profit participation** (Business Support Team): calculation of the profit participation under Management's rules. The context map carries it as "Profit participation allocation | team P&L explained, profit participation | Into the Product Team".
+- **Product economics & profit participation** (Business Support Team): calculation of the profit participation under Management's rules. It arrives as the message "team P&L explained", which lands in Team budget & P&L and is read there by this subdomain (Financial Advisory 3); the context map still ends the row "team P&L explained, profit participation" here until it is moved.
 - **Consensus decisions & escalation** (Product Team, Management domain): the team's agreement of the allocation by consensus. No context-map row carries the proposed split there or the agreed split back (open question 5).
 
 ## Roles
@@ -58,7 +65,7 @@ Candidate, from the graph:
 
 ## Ends when
 
-- The team has agreed, by consensus, a split of the calculated profit participation between marketing, bonuses and R&D, and the agreed split is recorded (outcome of "Allocating the team's profit share").
+- The team has agreed, by consensus, a split of the calculated profit participation between marketing, bonuses and R&D, and the agreed split is recorded (outcome of "Allocating the team's profit share"). The split is agreed by consensus each period (steward survey, Finance 1); the team decision record holds the split and the bonus structure, never a member's allocation (Finance 4).
 - The bonus portion is then available to [Bonus structure design](bonus-structure-design.md), whose contract needs it before allocations are calculated; the marketing and R&D portions are available to be committed in Marketing fund allocation and R&D fund allocation.
 
 Agreeing the split pays nobody and commits no fund to a use.
@@ -66,11 +73,12 @@ Agreeing the split pays nobody and commits no fund to a use.
 ## Exceptions
 
 - **No calculated profit participation.** There is nothing to split.
-- **The team does not reach consensus.** No split stands; the route is that of Consensus decision-making (`pt.declined.consensus-not-reached`).
+- **The team does not reach consensus.** No split stands and nothing goes toward Bonus payout while consensus fails (Human Resources 13); the route is the common one of Consensus decision-making: Business Support's consensus facilitation, then escalation to Governance, which returns the matter to the team (`pt.declined.consensus-not-reached`; Team Management 2, Technical Team).
 - **A vote is proposed.** It settles nothing ([`consensus-not-voting`](../invariants/consensus-not-voting.md)).
 - **Someone outside the team would allocate the share.** The allocation is the team's own ([`team-allocates-its-own-profit-participation`](../policies/team-allocates-its-own-profit-participation.md)).
-- **A member has a personal stake.** Every member has one: the split affects members' own pay (graph mode reason). How a personal stake changes a consensus decision is not recorded (`pt.undecided.personal-stake-in-decision`; open question 3).
-- **The calculated share is nil or a loss.** Not recorded (domain map, open question 4).
+- **A member has a personal stake.** Every member has one: the split affects members' own pay (graph mode reason). A stake every member shares is declared but does not stop the decision; only a stake particular to one member counts under Governance's conflict-of-interest rule (Finance 2), and that member declares it and stands aside (Management other 18).
+- **The calculated share is nil or a loss.** Not recorded (domain map, open question 4). When no bonus allocation results, "nothing allocated" is reported and the share is held (Finance 4; Bonus structure design).
+- **A correction to sent bonus allocations would change the split.** It comes back here for the team's consensus before it is sent (Finance 4).
 
 ## Rules it depends on
 
@@ -105,9 +113,9 @@ The journeys "Setting the bonus structure and sending bonuses for payout" and "C
 
 1. **Whether marketing, bonuses and R&D are the only uses**, and whether the whole share must be split in the period (carry-over of unallocated or unspent funds is not decided).
 2. **A nil share or a loss**: what, if anything, is allocated (domain map, open question 4).
-3. **Personal stake.** Every member has a stake in the bonus portion. Governance's conflict-of-interest rule reaches the team (context-map row "Code of conduct and conflict-of-interest rule") and its content is not recorded.
-4. **Whether an agreed split can be changed** once bonus allocations have been sent or funds committed.
-5. **No context-map row** carries the proposed split to Consensus decisions & escalation or the agreed split back; the graph shows the relation. Whether the agreed split is kept here, in the team decision record, or both is not recorded.
+3. Settled (Finance 2): a stake every member shares is declared but does not stop the split; only a stake particular to one member counts, and that member declares it and stands aside (Management other 18).
+4. **Whether an agreed split can be changed** once funds have been committed. A correction to bonus allocations before payment that changes the split comes back to the team's consensus (Finance 4); after payment, or after marketing or R&D funds are committed, is not recorded.
+5. **No context-map row** carries the proposed split to Consensus decisions & escalation or the agreed split back; the graph shows the relation. The team decision record holds the split (Finance 4), so a message carrying it there is needed between the two domains.
 6. **How the calculated profit participation arrives.** The row "team P&L explained, profit participation" has no cross-domain contract yet; it is Business Support's to write. Whether a team can question a calculation before it allocates is open in the Management Team's policy.
 7. **Whether the Management Team learns of the split.** Only "bonus allocations" cross to the Management Team (to Payroll & benefits); no row carries the split itself.
 8. **Personal data.** The split is a set of portions and names nobody. If a proposal were to show what a portion means for a named member, it would be personal data; not recorded.

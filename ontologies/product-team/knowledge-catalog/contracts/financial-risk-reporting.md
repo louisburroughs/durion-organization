@@ -20,6 +20,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-032)
 ---
 
 # Financial risk reporting: capability contract
@@ -32,10 +36,10 @@ Promises a Product Team, and whoever reads its report, that a financial risk rep
 | --- | --- | --- | --- | --- |
 | The agreed operating budget and the comparison with actuals | The team's budget and its variances (`pt:catalog/contract/budget-tracking-and-variance`) | Team budget & P&L (same subdomain) | Open: the comparison is flagged until it is decided whether the spend report shows spend by person | at least one of the three sources |
 | The forecast | The product's projected revenue and costs, with its assumptions (`pt:catalog/contract/revenue-and-cost-forecasting`) | Team budget & P&L (same subdomain) | no | at least one of the three sources |
-| The product P&L | The product's results for a period, as reported and explained | Business Support reports it. Open: the row "team P&L explained, profit participation" goes to Profit participation allocation, not to this subdomain (question 6) | no | at least one of the three sources |
+| The product P&L | The product's results for a period, as reported and explained | Business Support reports and explains it; it arrives as the one message "team P&L explained", which lands in Team budget & P&L (Financial Advisory 3). Open: the context-map row still ends in Profit participation allocation until it is moved (question 6) | no | at least one of the three sources |
 | Financial exposure from vendor commitments | What the team is committed to pay its vendors | Purchasing & outside services (same domain); Team purchasing coordinator (graph, contributing role) | no | when the team has vendor commitments |
+| The team's own vendor risk result | The supplier risk result the team made and keeps for its own vendor, with any dependency and second-source view (L3). Nobody outside the team approves it; any vendor risk is stated in the financial part of the report | Purchasing & outside services (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`; same domain) | no | when the team has a vendor risk result |
 | Advice on the risk | Business Support's advice on the budget and forecast the risks are read from | Pricing, budgeting & expense advisory (Business Support Team), row "pricing, expense, budget and funding advice" | no | when the team asks for it |
-| The team's agreement | What the team agrees it reports and how it responds | Consensus decisions & escalation (graph edge). Open: whether a report needs it to stand (question 1) | no | Open |
 | The approval of the report | That the accountable role approves or declines the drafted report | Team finance steward | no | always, before a draft is the report |
 
 ## Outputs
@@ -43,7 +47,7 @@ Promises a Product Team, and whoever reads its report, that a financial risk rep
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The financial risk report | The financial risks identified in the product's budget, forecast and P&L, and what each was read from. Open: whether it also carries the team's response (question 5) | Team budget & P&L; Team finance steward | no. Open: a risk read from people costs could show a member's own pay (question 7) |
-| The report, for the enterprise risk register | The same fact | Enterprise risk (Management Team); graph edge. **Open: no context-map row carries it** (question 2) | as above |
+| The report, as an input to the team's risk report | The same fact, with any vendor risk stated in it (L3) | Team risk reporting (`pt:capability/team-risk-reporting`, Project management; Product Team Management domain), which sends the team's one approved risk report per cycle to `mgmt:capability/enterprise-risk-register`. This capability sends nothing to Enterprise risk on its own | as above |
 | The report, for the portfolio review | The same fact, collected at stage 1 of the review | Open: no row carries it to Product portfolio management; the review may read it from the enterprise risk register instead (question 3) | as above |
 
 ## Preconditions
@@ -57,9 +61,9 @@ Promises a Product Team, and whoever reads its report, that a financial risk rep
 2. A draft is never given as the team's report before the Team finance steward has approved it, and a declined draft does not stand; an earlier approved report is unchanged by a declined draft (scenarios "A drafted report is not the team's report until it is approved" and "A draft the Team finance steward declines does not stand").
 3. Reporting a risk decides nothing: it changes neither the operating budget, which only the team's consensus agrees, nor the forecast (scenario "Reporting a risk changes neither the budget nor the forecast"; `pt:catalog/invariant/consensus-not-voting`).
 4. Advice on a risk never approves or refuses the report (scenario "Advice on a risk leaves the report with the team"; `bss:catalog/policy/financial-advice-is-advisory`).
-5. Nothing is passed to Enterprise risk or to the portfolio review on a link no context map records (entry, Exceptions; no scenario).
+5. Nothing is passed to Enterprise risk from this capability: the financial risk reaches it only inside the team's one risk report, assembled by Team risk reporting (L3). Nothing is passed to the portfolio review on a link no context map records (entry, Exceptions; scenario "The financial risk reaches Enterprise risk only through the team's risk report").
 
-It promises nothing about what counts as a financial risk, when a report is due, or how Enterprise risk assesses and treats what it receives (questions 2 and 4).
+It promises nothing about what counts as a financial risk, when a report is due, the cycle or content of the team's risk report (Enterprise risk's policy content), or how Enterprise risk assesses and treats what it receives (questions 3 and 4).
 
 ## Error behaviour
 
@@ -71,8 +75,7 @@ Codes marked *new* are proposed in this run's notes for the team's `contracts/er
 | The report is asked for and only a draft exists that the Team finance steward has not approved (precondition 2) | `pt.not-ready.financial-risk-report-not-approved` (*new*) | The draft is not given as the report (guarantee 2) | Take the draft to the Team finance steward |
 | The Team finance steward declines the drafted report | `pt.declined.financial-risk-report-not-accepted` (*new*) | The draft does not stand; an earlier approved report is unchanged (guarantee 2) | Change the draft and propose it again |
 | A report is looked for and none exists for the product | `pt.not-found.financial-risk-report-not-found` (*new*) | Nothing is returned as a report | Have one prepared |
-| The report is to pass to Enterprise risk or to the portfolio review | `pt.undecided.financial-risk-report-handover-not-agreed` (*new*) | Nothing is passed on an unrecorded link (guarantee 5) | Stop and raise the open question (questions 2 and 3) |
-| It must be known whether the report needs the team's consensus to stand | `pt.undecided.financial-risk-report-agreement-route` (*new*) | Nothing is treated as agreed by assumption | Stop and raise the open question (question 1) |
+| The report is to pass to the portfolio review | `pt.undecided.financial-risk-report-handover-not-agreed` (*new*) | Nothing is passed on an unrecorded link (guarantee 5) | Stop and raise the open question (question 3). The route to Enterprise risk is decided (L3) and raises no such error |
 | It must be known whether something counts as a financial risk, or whether a reporting point has come round | `pt.undecided.financial-risk-criteria-undefined` (*new*) | Nothing is ranked or left out against an assumed threshold | Stop and raise the open question (question 4) |
 
 Failures of the advice are defined by Business Support's contracts; failures of the register by the Management Team's.
@@ -92,7 +95,7 @@ Edges within `mgmt:journey/portfolio-review-cycle` only.
 | `pt:capability/financial-risk-reporting` | parallel_with | `pt:capability/product-results-reporting` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/financial-risk-reporting` | parallel_with | `pt:capability/product-health-assessment` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/financial-risk-reporting` | parallel_with | `bss:capability/product-p-l-reporting` | Both in stage 1. Not `requires`: the P&L is one of three sources, and a report can be read from the budget or the forecast alone (precondition 1) |
-| `pt:capability/financial-risk-reporting` | precedes | `mgmt:capability/enterprise-risk-register` | Stage 1 before stage 2. Not `triggers` or `requires`: the graph names the register as the destination, but no context-map row carries the report (question 2) |
+| `pt:capability/financial-risk-reporting` | precedes | `pt:capability/team-risk-reporting` | L3: the financial risk report is an input to the team's one risk report. Since pt-032 (9 December 2026) this is its only edge towards Enterprise risk's side: the direct `precedes` edge to `mgmt:capability/enterprise-risk-register` and the `relates_to` edge to `mgmt:subdomain/enterprise-risk` are removed |
 
 Not reported: edges to `mgmt:capability/revenue-concentration-monitoring` and `tech:capability/technical-risk-reporting` (stage 2; no source relates them to this capability beyond stage order through the register).
 
@@ -108,13 +111,13 @@ Not reported: edges to `mgmt:capability/revenue-concentration-monitoring` and `t
 
 For the steward:
 
-1. **Whether a report stands on the Team finance steward's approval alone, or only once the team has agreed by consensus** what it reports and how it responds. The graph gives approval to a role holder and also relates the capability to Consensus decisions & escalation; the Product Team journey puts consensus at stage 3. The answer would change precondition 2, guarantee 2 and the scenarios on approval.
-2. **No context-map row carries financial risk from Team budget & P&L to Enterprise risk.** Until one is agreed, the report's main output cannot be handed over and no cross-domain contract can be written. Needs agreement from `mgmt-risk-compliance`.
+1. Settled (pt-028, 9 December 2026): a report stands on the approval of the Team finance steward alone, with no separate consensus on the input; the team's consensus approves the whole risk report in Team risk reporting. Precondition 2 and guarantee 2 stand as written.
+2. Settled (L3): financial risk reaches Enterprise risk only inside the team's one risk report (`pt:capability/team-risk-reporting`); the report is an input there, so no row from Team budget & P&L to Enterprise risk is needed. Which Product Team role sends the team's report stays parked as a role question (Management domain map).
 3. **Where the portfolio review collects the report from**: the team at stage 1, or the enterprise risk register at stage 2. The answer would change the journey's stages. Needs agreement from `mgmt-strategy-governance`.
 
 Parked:
 
 4. **What counts as a financial risk, and when a reporting point comes round.**
 5. **Whether the report carries the team's response** as well as the risk.
-6. **The P&L as an input**: no row brings it to Team budget & P&L. Needs agreement from `bss-financial-advisory`.
+6. **The P&L as an input**: settled in part (Financial Advisory 3): "team P&L explained" lands in Team budget & P&L, and Profit participation allocation and Pricing & subscriptions read it there. The Product Team context-map row still ends in Profit participation allocation and is to be moved by the context-map cartographer.
 7. **Personal data** where a risk is read from people costs; Data Management & Security has not reviewed the flags.

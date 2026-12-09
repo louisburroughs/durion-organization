@@ -41,19 +41,18 @@ operations:
         to: "bss:subdomain/team-individual-coaching"
         personal_data: true
     preconditions: [1]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 7]
     errors:
       - "bss.declined.outside-mediator-not-arranged"
-      - "bss.undecided.outside-coaching-for-capacity-shortfall"
-      - "bss.undecided.outside-coaching-confidentiality-terms"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
     permission: "bss:permission/external-coach-engagement/record-need-scope"
     callers:
       roles:
         - "bss:role/self-management-coach"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Whether a capacity shortfall alone is a need that exceeds in-house coaching, and what of the need may leave the engagement, are open (contract open questions 1 and 3)."
+    open: false
+    open_note: "Settled by the steward survey, Service Management 1 to 3: capacity as well as expertise; only the need the coached person has agreed goes to the provider; the Self-management coach starts the engagement."
 
   - id: "bss:operation/external-coach-engagement/hand-over-coaching-need"
     purpose: "Hand the scoped coaching need to the outside coaching provider under contract."
@@ -71,21 +70,21 @@ operations:
         required: always
         note: ""
       - fact: "That a provider is under contract"
-        from: "open"
+        from: "bss:capability/signature-routing"
         personal_data: false
         required: always
-        note: "The buyer is not decided (contract open question 2)."
+        note: "Bought by Business Support from its own team budget, within its limits, under a contract routed through signature routing (steward survey, Service Management 1)."
     outputs:
       - fact: "The scoped need"
         to: "external party: outside coaching provider"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 3, 6]
+    guarantees: [1, 3, 6, 7]
     errors:
       - "bss.not-ready.coaching-need-not-scoped"
       - "bss.not-ready.no-outside-coaching-provider-contracted"
       - "bss.not-permitted.signing-outside-signature-authority"
-      - "bss.undecided.outside-coaching-buyer-and-budget"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.outside-coaching-confidentiality-terms"
       - "bss.provider-unavailable.outside-coaching-provider-not-delivered"
@@ -96,7 +95,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who buys and whose budget pays, and what the provider may be told, are open (contract open questions 2 and 3)."
+    open_note: "The buyer, budget and what may be handed over are settled (steward survey, Service Management 1 and 3). The confidentiality terms in the provider's contract and the limit values are still open (contract open question 3)."
 
   - id: "bss:operation/external-coach-engagement/record-translated-terms"
     purpose: "Record the provider's terms as translated into Business Support's own terms at the edge."
@@ -132,10 +131,12 @@ operations:
     open_note: ""
 
   - id: "bss:operation/external-coach-engagement/record-outside-coaching-given"
-    purpose: "Record what comes back from the provider: that outside coaching was given, and nothing of its content."
+    purpose: "Record what comes back from the provider: process history only (sessions held, finished or not), and nothing of its content; or that the provider did not deliver."
     kind: command
     when_to_use: >-
-      Use it when the provider has coached on the need that was handed over.
+      Use it when the provider has coached on the need that was handed over, or has not
+      delivered. A provider that does not deliver returns the matter to the Business Support
+      Team's choice of remedy (stage 3 of the shortfall journey).
     when_not_to_use: >-
       Do not use it to record anything that was said or an outcome of the coaching. Do not
       use it to say that the need is met or the engagement closed: who says so is open.
@@ -144,13 +145,16 @@ operations:
         from: "external party: outside coaching provider"
         personal_data: true
         required: always
-        note: "Only that coaching was given; anything more is open (contract open question 3)."
+        note: "Process history only: sessions held, finished or not (steward survey, Service Management 3)."
     outputs:
       - fact: "That outside coaching was given"
         to: "bss:subdomain/team-individual-coaching"
         personal_data: true
+      - fact: "That the provider did not deliver"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 6]
+    guarantees: [1, 6, 8]
     errors:
       - "bss.provider-unavailable.outside-coaching-provider-not-delivered"
       - "bss.undecided.outside-coaching-confidentiality-terms"
@@ -162,7 +166,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What the provider may report back and when the engagement ends are open (contract open questions 3 and 6)."
+    open_note: "What the provider reports back is settled (process history only; steward survey, Service Management 3). When the engagement ends is open (contract open question 6)."
 
   - id: "bss:operation/external-coach-engagement/read-engagement-status"
     purpose: "See where an outside coaching engagement stands: scoped, handed over, or coaching given."
@@ -203,8 +207,7 @@ events: []
 
 open_questions:
   - "The link to Training & coaching providers is an external-party row; no contract covers it, so no event is defined for the hand-over or the hand-back (contract open question 7)."
-  - "Who buys the outside coaching and whose budget pays is not decided; no operation buys or signs (contract open question 2)."
-  - "Confidentiality terms with the provider are not defined; no operation passes or stores anything said in coaching (contract open question 3)."
-  - "Whether the capability covers a capacity shortfall rather than a lack of expertise is not decided (contract open question 1)."
+  - "Business Support buys the outside coaching from its own team budget, within its limits; no operation here buys or signs (steward survey, Service Management 1)."
+  - "Confidentiality terms in the provider's contract are not written; no operation passes or stores anything said in coaching (contract open question 3)."
   - "When the engagement ends is open; no operation closes it (contract open question 6)."
   - "Facts about the need are marked personal data because they concern a named team or colleague; to be reviewed by Data Management & Security."

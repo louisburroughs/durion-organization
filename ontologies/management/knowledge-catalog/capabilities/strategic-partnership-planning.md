@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/strategic-partnership-planning]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, Strategy & Governance 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 11)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Strategy; Decisions from review, "Who owns licensing Durion's intellectual property to others, and running a strategic partner once a partnership is agreed?", "How do the executives fit a Management Team that decides by consensus?", "Who owns trade compliance ...?"; open question 6)
   - ontologies/management/domain-models/context-map.md (section 3, External parties: strategic partners; "Anything leaving the company passes the disclosure gate in Governance and Compliance")
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/strategic-partnership-planning)
@@ -87,9 +89,9 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Where the decision to pursue or decline a partnership sits: the Management Team's consensus (the rule), or the CEO, who is the accountable role in the graph. The list of decisions that belong to the CEO or the CTO names only the outcome of a complaint (Management domain map, open question 6, tabled). For the steward: it changes the specification's outcome.
-2. Whether a research partnership with a university or the research community counts as a strategic partnership needing the Management Team's agreement (gap, `tech:journey/research-partnership` stage 2; raised by the Technical Team's Experimentation & Innovation agent). For the steward: it changes that journey's stages.
-3. No context-map row carries a potential partner from a Product Team, the Business Support or Technical Team, or Existing investor relations into Strategy, or a partner from Strategy to Compliance (screening), Enterprise risk or Business Support's Contract support. Reported as hand-overs with no row.
+1. Settled (Strategy & Governance 1): the decision to pursue or decline a partnership is the Management Team's consensus; the graph's accountable role is still a candidate.
+2. Settled in part (Talent Development 11): a research partnership needs the Management Team's agreement and a research agreement before anything is shared. Whether it counts as a strategic partnership is not stated.
+3. Settled in part (Strategy & Governance 2): a partner reaches Strategy only through the domain that owns the relationship (an investor through Existing investor relations, a key account through its Product Team); the context-map rows are not yet written. No context-map row carries a potential partner from a Product Team, the Business Support or Technical Team, or Existing investor relations into Strategy, or a partner from Strategy to Compliance (screening), Enterprise risk or Business Support's Contract support. Reported as hand-overs with no row.
 4. What "blocked" in screening means for the plan, and whether negotiation may start while a match awaits Compliance's decision (also open in the screening entry).
 5. Whether a partnership agreement is a contract "above a team's delegated limit" (no team limit applies to a corporate contract; open in the above-limit signature entry, question 5), and whether the board approves a partnership.
 6. What a partnership plan holds, and whether "alliances and joint plans" with partners feed Strategic theme setting as an input (the theme-setting contract takes them from the external party, "when there is any").

@@ -13,6 +13,9 @@ rule_kind: application-policy
 sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)
 ---
 
 # Marketing and analytics: methods and training only
@@ -32,7 +35,9 @@ This is a draft. It restates recorded text and is not agreed until the steward a
 ## What it does not change
 
 - The non-negotiable legal, security, privacy and financial constraints still apply to a team's marketing and analysis, with an explanation and help to meet them (context map, design principle 2). This rule does not state them.
-- The corporate brand and corporate communications sit with the Management Team; product brands stay with Product Teams (Management domain map). This rule moves neither.
+- The corporate brand and corporate communications sit with the Management Team; product brands stay with Product Teams (Management domain map). This rule moves neither. The corporate brand rules are advice for a team's product marketing and for Business Support's methods unless approved as a standard, and product marketing passes no disclosure gate (Business Support steward-survey decision, Marketing & Analytics Enablement 9; needs agreement from `mgmt-strategy-governance`).
+- Checking a Product Team's own marketing material sits with the team, in a Product Team capability in Go-to-Market that uses Business Support's guidance; the Product marketer approves campaigns within an approach the team agreed by consensus (Marketing & Analytics Enablement 8; needs agreement from `pt-go-to-market`).
+- Reporting standards are shared definitions teams adopt by choice; only those needed for company-wide reporting go to the Management Team's Standards for approval and then bind, as Management-approved standards (Marketing & Analytics Enablement 10; needs agreement from `mgmt-shared-operations`).
 
 ## Classification
 

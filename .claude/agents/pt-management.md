@@ -17,9 +17,9 @@ How a team without managers governs itself. This is the team's own self-manageme
 | Subdomain | Responsibility |
 | --- | --- |
 | Consensus decisions & escalation | Making collective decisions by consensus. When consensus fails, Business Support can coach the team through it and advise it; unresolved issues go to the Management Team. |
-| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of a member's resignation, before it passes to Employment & separation. |
-| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence. |
-| Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. The team manages its own projects; there is no project manager role above it. |
+| Membership & hiring | Selecting and hiring members within corporate personnel and budget procedures, selecting members from the Technical Team, arranging exchanges, and removing a member from the team (which does not end their employment). Also the team's side of every member's departure, before it passes to Employment & separation. |
+| Responsibilities & TMLUs | Allocating responsibilities and negotiating, recording and reviewing each member's TMLU. The team keeps its own TMLU records. Also reallocating responsibilities and planning cover in a member's long absence, handing responsibilities back on return, and covering a non-return. |
+| Project management | Planning and coordinating the team's own work: turning roadmap items into planned work, matching it to members' commitments, and tracking progress and trade-offs for the team's decisions. It also assembles the team's one risk report for each cycle, agreed by the team's consensus and sent to Enterprise risk in the Management Team (leftover decision L3, 9 December 2026). The team manages its own projects; there is no project manager role above it. |
 
 ## Read before answering
 

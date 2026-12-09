@@ -17,6 +17,17 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-061)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-068)
 ---
 
 # Enterprise risk register: capability contract
@@ -28,7 +39,9 @@ Promises every domain and team that a risk it reports in its own terms is record
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A risk report | A risk in the reporter's own terms: delivery, financial, technical, security or aggregate people risk; a Product Team's AI agent risk; supplier, continuity or fraud risk | The reporting domain or team (context-map rows into Enterprise risk; graph edges). Open: which links are agreed (entry, open question 5) | no; people risk in aggregate only | always |
-| The report after customer data loss without a security breach | The event and the actions the Product Team has taken | SRE (Product Team) (context map; decision) | Open: flagged yes until it is decided whether the report may identify a customer | when such a loss has happened |
+| The report after customer data loss without a security breach | A first report as soon as the loss is known, and a final report at the end with the actions the Product Team has taken (steward survey Risk & Compliance 4) | SRE (Product Team) (context map; decision) | Open: flagged yes until it is decided whether the report may identify a customer | when such a loss has happened |
+| A team's approved risk report for the cycle | The team's own risk for the cycle, or "no risk" when there is none, with its residual key-person dependency and its continuity input (responsibilities only), approved under the team's own rules and pushed on approval | Each team's Team Management, and the Technical Team's technical risk reporting (steward survey Risk & Compliance 5). For the Product Team the report is assembled by Team risk reporting (`pt:capability/team-risk-reporting`, Project management), with the team's own vendor risk and its periodic financial risk as inputs (leftovers L3), and delivery risk and AI-agent risk as periodic inputs (from DevOps, and from `pt:capability/production-ai-agent-oversight` in SRE through Project management; an event such as an AI-agent incident, customer data loss or an emergency keeps its own route; open register, pt-029). The Technical Team agrees its report by consensus before sending it, one approved report per cycle, saying so where there is no risk (open register, tech-068). The rows are not yet in the context maps | no; people risk only in this report and in aggregate | once per cycle |
+| The risk of an accepted exception or an open shortfall | That an exception to an approved standard, or a shortfall against one, carries a risk (steward survey Shared Operations 3) | Standards (`mgmt:capability/standards-exception-and-non-conformance-handling`). Open: no context-map row yet | no | when Standards accepts an exception or records a shortfall |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning (cross-domain contract) | no | when reported |
 | Product and delivery risk | The risk that comes with a determination that a team is failing | Product portfolio management (cross-domain contract) | no | when reported |
 | Revenue concentration exposure | The exposure from dependence on large clients and key accounts | Enterprise risk (`mgmt:capability/revenue-concentration-monitoring`) | Open, as that contract | when measured |
@@ -57,7 +70,11 @@ Promises every domain and team that a risk it reports in its own terms is record
 5. A Product Team's report of its own AI agents' risk is recorded as its other product risk is, and stays the team's to report ("A Product Team's report of its own AI agents' risk is recorded as its other product risk is").
 6. A Product Team's report after customer data is lost or corrupted without a security breach is recorded with the actions taken ("A Product Team's report after customer data loss without a security breach is recorded").
 7. Recording a risk decides nothing about it: it is not an assessment, a treatment or an approval of anything the reporter does (entry, "Where it sits"; the cross-domain contracts into Enterprise risk).
-
+8. A Product Team's first report of a customer data loss without a security breach is recorded as soon as it arrives, before the cause is confirmed, and its final report is recorded against the same entry; if a security cause is found later, the entry stays and Enterprise risk is still told while the case passes to the security incident journey ("A first report of customer data loss is recorded before the cause is confirmed and the final report joins it"; steward survey Risk & Compliance 4).
+9. Each team's approved report for the cycle is recorded once, and a report that says "no risk" is recorded as such, so the register tells a team with no risk from a team that has not reported; the team's residual key-person dependency and continuity input are recorded from that report only ("A team's approved report for the cycle is recorded, including one that says no risk"; steward survey Risk & Compliance 5).
+10. People risk enters the register only through a team's approved report or Aggregate people-risk reporting, in aggregate; a group too small to hide a person arrives merged into a larger one, or withheld with the reason, and the reason is recorded; named health and safety evidence and named control-test evidence are never recorded here, since they are kept inside Human Resources ("A group too small to hide a person is recorded only as merged or withheld with its reason"; steward survey Risk & Compliance 7).
+11. Every risk to be assessed, a candidate limit or a revenue concentration included, is entered here first (steward survey Risk & Compliance 6; `mgmt:catalog/contract/risk-assessment-and-treatment`).
+12. The risk of an exception to an approved standard that Standards has accepted, or of a shortfall against one that stays open, is entered here when Standards reports it ("The risk of an accepted exception is entered in the register"; steward survey Shared Operations 3). The register of the exceptions themselves is the record kept by `mgmt:capability/standards-exception-and-non-conformance-handling` in Standards; this register holds only the risk entry each exception creates (open register, mgmt-068).
 ## Error behaviour
 
 All codes are new in this run and are reported for `errors.md`, except where marked.
@@ -67,7 +84,7 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | The enterprise risk taxonomy is needed and not defined | `mgmt.undecided.risk-taxonomy-not-defined` | The report is kept as given; nothing is recorded in an assumed taxonomy | Stops and raises the open question (entry, open question 1) |
 | A report does not say which domain, team or product it comes from | `mgmt.not-ready.risk-report-source-not-stated` | Nothing is recorded. *Proposed shape:* no scenario covers it | States the source and reports again |
 | A report holds a fact about one person | `mgmt.not-permitted.individual-data-in-risk-reporting` (new in this agent's run for `mgmt:journey/cash-and-payment-run-cycle`) | Nothing about the person is recorded (guarantee 4) | Reports the aggregate |
-| A report arrives over a link no context map records | `mgmt.undecided.risk-report-link-not-agreed` | Open | Stops and raises the open question (entry, open question 5) |
+| A report arrives over a link no context map records (a team's approved report from its Team Management is decided, steward survey Risk & Compliance 5, but its rows are not yet in the context maps) | `mgmt.undecided.risk-report-link-not-agreed` | Open | Stops and raises the open question (entry, open question 5) |
 | A risk is asked for and the register does not hold it | `mgmt.not-found.risk-not-in-register` (new in this agent's run for `mgmt:journey/delegated-limit-setting`) | The absence is not a finding that there is no risk | Asks the domain or team whether it has reported |
 | Risk signals are asked for by the portfolio review or a team failure determination | `mgmt.undecided.risk-signals-to-portfolio-not-agreed` | Nothing is passed on an assumed link | Stops and raises the open question (entry, open question 2) |
 | It must be known what the review afterwards tests, or what happens to an entry found wrong | `mgmt.undecided.risk-register-review-not-defined` | The entry stands as recorded and shows as not reviewed | Stops and raises the open question (entry, open question 4) |
@@ -88,7 +105,7 @@ Only edges to capabilities of `mgmt:journey/portfolio-review-cycle`.
 | --- | --- | --- | --- |
 | Revenue concentration monitoring (`mgmt:capability/revenue-concentration-monitoring`) | triggers | Enterprise risk register | The monitoring "feeds it into the enterprise risk picture" (graph description); both are used at stage 2 |
 | Technical risk reporting (`tech:capability/technical-risk-reporting`) | triggers | Enterprise risk register | A technical risk report is taken into the register (context map, Technical Team to Enterprise risk, "Technical risk"; `tech:journey/technical-risk-reporting`, stage 2); both are used at stage 2 |
-| Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Enterprise risk register | Stage 1 before stage 2. Not `triggers`: no agreed link carries a Product Team's financial risk report (gap, `pt:journey/financial-risk-reporting`, stage 4) |
+| Team risk reporting, Product Team (`pt:capability/team-risk-reporting`) | precedes | Enterprise risk register | The team's one approved report per cycle is what the register takes in (as `bss:capability/team-risk-reporting`). Not `triggers`: no agreed link carries it yet. Financial risk reporting (`pt:capability/financial-risk-reporting`) no longer precedes the register on its own: it is an input to this report (leftovers L3). At stage 1 of `mgmt:journey/enterprise-risk-reporting-cycle` the Product Team's use is Team risk reporting only; Financial risk reporting leaves the stage (open register, mgmt-061) |
 | Enterprise risk register | precedes | Investment case management (`mgmt:capability/investment-case-management`) | Stage 2 ("Collection of risk signals") before stage 3 ("Update of investment cases"). Not `requires`: no row carries risk signals to Product portfolio management |
 
 An edge from team failure determination (stage 5) to this capability, for the risk signals it rests on, is that contract's to report.
@@ -107,5 +124,6 @@ An edge from team failure determination (stage 5) to this capability, for the ri
 2. Risk signals out to Product portfolio management have no context-map row (entry, open question 2). Its answer decides whether investment case management and team failure determination `require` this capability.
 3. What a report must contain and how often it is made (entry, open question 3).
 4. The review afterwards (entry, open question 4).
-5. The links that are graph or journey links only (entry, open question 5).
-6. Whether a risk entry may name a customer or a supplier, and who may read the register (entry, open question 7).
+5. The links that are graph or journey links only (entry, open question 5). Decided for the teams' own reports (steward survey Risk & Compliance 5): a row from each team's Team Management, and from the Technical Team's technical risk reporting, to Enterprise risk; the rows are to be added to the context maps.
+6. Whether a risk entry may name a customer or a supplier, and who may read the register (entry, open question 7). Nothing identifying a person reaches the register by default (guarantee 10).
+7. A team's report missing at the end of a cycle: the decision gives "no risk" as an explicit report, but does not say what follows a report that does not come. No error code is defined for a missing report, for a second report of the same cycle, or for a group too small to hide a person (steward-survey knock-on notes).

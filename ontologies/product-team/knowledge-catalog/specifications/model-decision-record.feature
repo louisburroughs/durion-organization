@@ -5,10 +5,12 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, relations);
 #          ontologies/product-team/domain-models/context-map.md ('agreed model');
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stages 7, 8 and 13);
-#          guidelines/product-ontology/03-knowledge-authority.md (Decision records; DDR parts are Proposed)
+#          guidelines/product-ontology/03-knowledge-authority.md (Decision records; DDR parts are Proposed);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
 # rules: pt:catalog/invariant/consensus-not-voting, pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: whether business-rule decisions and architecture decisions are recorded here;
-# how a record is revisited or superseded; who confirms a record once its authors have left; how long records
+# Decided 7 December 2026 (Product Ontology 3): each business rule's decision is recorded here as a Domain Decision
+# Record; ADRs stay in Product engineering's ADR set and link to the records both ways.
+# Not covered, because undecided: how a record is revisited or superseded; who confirms a record once its authors have left; how long records
 # are kept. See Open questions in capabilities/model-decision-record.md.
 Feature: Model decision record
 
@@ -30,3 +32,15 @@ Feature: Model decision record
     When the record is filed with the agreed model
     Then the modeling choice is the one the team made, unchanged by the record
     And no meaning is approved into the catalog by the record
+
+  Scenario: A business rule's decision is recorded as a Domain Decision Record
+    Given a decision behind a business rule has been made
+    When its reasons are recorded
+    Then they are recorded here as a Domain Decision Record
+    And the record stands once the people who made the decision confirm it
+
+  Scenario: An architecture decision is linked, not recorded here
+    Given an architecture decision implements a modeling choice or a business rule's decision
+    When the decision is to be recorded
+    Then it is recorded in Product engineering's ADR set, not here
+    And the model decision record and the ADR each link to the other

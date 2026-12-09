@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/06-quality.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 4 and 9)
 ---
 
 # Ontology freshness measurement: capability contract
@@ -59,8 +60,10 @@ Promises the Technical Team, and the Product Teams that take up the tooling, tha
 3. An entry with no review date is reported as having none; no review date is set or suggested for it ("No review date is invented for an entry that has none"; guide 8, "don't invent one", Proposed).
 4. The Technical Team's own measurements run only in a tools-development sandbox; nothing is run in production ("The Technical Team measures freshness only in its tools-development sandboxes").
 5. Freshness tooling is offered only once validated, for each Product Team to run on its own ontology by its own choice; the offer is not an approval gate ("Freshness tooling is offered for Product Teams to run themselves"; Technical context map, domain coupling, "Open host service").
+6. A stale entry at release is a finding the Product Team weighs; the team sets whether it blocks its own pipeline, and it is a non-conformance only where an approved standard requires the check ("A stale entry at release is a finding the team weighs"; Knowledge Engineering 2).
+7. A Product Team's results reach the Technical Team only when the team chooses to share them, on "ontology validation tooling" ("Results reach the Technical Team only when the team shares them"; Knowledge Engineering 9).
 
-Not promised, because nothing recorded supports it: what follows when an accepted entry is past its review date at release (entry, open question 2); a review period (entry, open question 3); that a source whose date cannot be read is fresh (entry, open question 4); that a Product Team's results reach the Technical Team (entry, open question 5); that the tool catalog is checked against the deployed API version (entry, open question 6).
+Not promised, because nothing recorded supports it: a review period (entry, open question 3); that a source whose date cannot be read is fresh (entry, open question 4); that the tool catalog is checked against the deployed API version (entry, open question 6).
 
 ## Error behaviour
 
@@ -74,11 +77,10 @@ Codes marked (existing) are in the Technical `errors.md`; the others are new and
 | A source's date or version cannot be read | `tech.provider-unavailable.freshness-source-not-readable` | The entries resting on it are not shown as fresh | Restores access to the source, or raises the open question (entry, open question 4) |
 | The Technical Team is to measure and no tools-development sandbox is ready | `tech.not-ready.measurement-sandbox-not-available` (existing) | Nothing is measured anywhere else (guarantee 4) | Asks the Sandbox steward for a sandbox |
 | A product's ontology or data is to enter a Technical Team sandbox for measurement | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No product data enters the sandbox | Stops and raises the open question |
-| A stale finding is to be treated as stopping, or not stopping, a team's release | `tech.undecided.stale-entry-release-effect-not-decided` | The finding stands as a finding; the Technical Team approves or holds nothing | Stops and raises the open question; the team decides its own release meanwhile (entry, open question 2) |
 | The tool catalog is to be checked against the deployed API version as a freshness measure | `tech.undecided.tool-catalog-freshness-placement-not-agreed` | Nothing is reported on it here | Stops and raises the open question (entry, open question 6) |
 | Tooling is to be offered and the version has not been validated on more than one ontology | `tech.not-ready.freshness-tooling-not-validated` | Nothing is offered (guarantee 5) | Asks Cross-context validation to validate it |
 | A team asks which freshness tooling is offered and none has been | `tech.not-found.ontology-validation-tooling-not-offered` (existing) | Nothing changes | Waits for, or asks for, a version |
-| A Product Team's results are to be passed to the Technical Team | `tech.undecided.freshness-results-sharing-not-defined` | Nothing is passed | Stops and raises the open question (entry, open question 5) |
+| A Product Team's results are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-ontology-freshness-measurement` | Nothing is passed (guarantee 7) | The results stay with the team; the team shares them on "ontology validation tooling" if it chooses |
 | The measurement is asked to change or retire an entry, mark it wrong, set or suggest a review date, approve or hold a team's release, require anything of a team, or run in production | `tech.declined.outside-ontology-freshness-measurement` | Nothing of it is done (guarantees 2, 3 and 4) | The Product Team's Catalog stewardship & change control acts on its own entries and sets its own review dates |
 
 ## Rules enforced
@@ -108,10 +110,10 @@ Edges to other capabilities of `tech:journey/ontology-quality-tool-release` only
 ## Open questions
 
 1. The freshness criteria (entry, open question 1): precondition 2 cannot be traced to a capability with a contract that produces them.
-2. What follows a stale entry at release (entry, open question 2): the Product Team's decision.
+2. Settled 7 December 2026: a stale entry at release is a finding the team weighs (Knowledge Engineering 2; guarantee 6).
 3. The review period (entry, open question 3).
 4. What a report says when a source's date cannot be read (entry, open question 4).
-5. Whether a Product Team's results are shared back (entry, open question 5).
+5. Settled 7 December 2026: results are shared back only by the team's choice (Knowledge Engineering 9; guarantee 7).
 6. Where checking the tool catalog against the deployed API version sits (entry, open question 6; needs agreement from `tech-delivery-practices-tooling`).
 7. How the tooling reaches Cross-context validation (entry, open question 7).
 8. Guarantee 1 rests on the graph's candidate mode; guarantees 2 and 3 on guide 8 (Proposed) and a draft policy; guarantees 4 and 5 on recorded decisions and draft policies; precondition 4 on a candidate journey.

@@ -31,7 +31,7 @@ operations:
         from: "pt:subdomain/marketing"
         personal_data: false
         required: conditional
-        note: "Also from Business analytics (Product Team). From the Management Team's Strategy: open, no context-map row (contract open question 1)."
+        note: "Also from Business analytics (Product Team) and from the Management Team's Strategy (Marketing & Analytics Enablement 12); the row to Strategy is not yet in the context maps (contract open question 1)."
       - fact: "Analysis methods for what the research produces"
         from: "bss:role/analytics-methods-steward"
         personal_data: false
@@ -83,8 +83,11 @@ operations:
       - fact: "Market and competitor research methods"
         to: "pt:subdomain/business-analytics"
         personal_data: false
+      - fact: "Market and competitor research methods"
+        to: "mgmt:subdomain/strategy"
+        personal_data: false
     preconditions: [2]
-    guarantees: [1, 3]
+    guarantees: [1, 3, 4]
     errors:
       - "bss.declined.research-method-draft-not-accepted"
       - "bss.undecided.legal-limits-of-competitor-research"
@@ -126,14 +129,13 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
       - fact: "Market and competitor research methods"
-        to: "open"
+        to: "mgmt:subdomain/strategy"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 3]
+    guarantees: [1, 3, 4]
     errors:
       - "bss.not-found.no-research-method-published"
       - "bss.not-ready.research-method-not-approved"
-      - "bss.undecided.research-methods-for-corporate-market-intelligence"
     permission: "bss:permission/market-and-competitor-research-methods/read-methods"
     callers:
       roles:
@@ -146,13 +148,13 @@ operations:
         - "bss:role/analytics-methods-steward"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "The Management Team's roles are listed because the Management journey map names them at stage 1 of the strategy cycle; whether the capability serves corporate market intelligence, and the row to Strategy, are open (contract open question 1). The output marked open is that use."
+    open: false
+    open_note: "Settled: the methods serve the Management Team's corporate market intelligence in Strategy (Marketing & Analytics Enablement 12)."
 
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract exists for the rows 'marketing methods, training' (Product Teams; Brand & corporate communications), and no context-map row carries the methods to Strategy (contract open question 1)."
+  - "No event is written: no cross-domain contract exists for the rows 'marketing methods, training' (Product Teams; Brand & corporate communications), and the decided row to Strategy (Marketing & Analytics Enablement 12) is not yet in the context maps (contract open question 1)."
   - "Whether this capability or the Marketing method library publishes the approved methods is open (contract open question 2)."
   - "No operation revises or retires a method (contract open question 3)."
   - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 5)."

@@ -17,6 +17,10 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 19)
 ---
 
 # Model provider watch: capability contract
@@ -28,7 +32,7 @@ Promises a Product Team known to depend on an AI model that it is told when the 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The provider announcement | That an AI model provider changes a model, deprecates it or ends its support, and what the provider says about it | External party: AI model providers (Technical context map, section 3, "models, APIs"). Open: through whom it is received (entry, open question 7) | no | always |
-| The teams known to depend on the model | Which teams use the affected model | Open. Known only from the register of adopted integrations (Reusable frameworks & components; Agent tooling engineer's contribution in the graph); no record of models used outside an integration (entry, open question 1) | no | to tell a team |
+| The teams known to depend on the model | Which teams use the affected model, read from each product's shipped-component record, where each Product Team records the AI models it depends on with the components it ships; model dependencies are not kept in the register (decisions-steward-survey, Architecture & Standards 9; Product Team, Finance other 18) | Shipped component inventory (Product engineering, Product Team). Open: no context-map row carries the record to the watch (entry, open question 1) | no | to tell a team |
 | The limits of unattended notice | Which providers and models are watched and when a person is asked first | Open: not recorded (entry, open question 3) | no | Open |
 | The review afterwards | That the Model provider watcher has looked at what was detected and what was told | Model provider watcher (`tech:role/model-provider-watcher`) | no | after the effect; it holds nothing up |
 
@@ -36,7 +40,7 @@ Promises a Product Team known to depend on an AI model that it is told when the 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The model change notice | Which model is affected and what the provider announced | Product engineering (Product Team), by the context-map row "Notice when an AI model provider changes a model or ends support". Open: Purchasing & outside services and SRE for a vendor exit; no row (entry, open question 2) | no |
+| The model change notice | Which model is affected and what the provider announced | Product engineering (Product Team), by the context-map row "Notice when an AI model provider changes a model or ends support"; Product engineering passes it to Purchasing & outside services and SRE inside the team (Product Team, Finance other 18) | no |
 | The record of announcements and notices | What was detected and which teams were told | Model provider watcher, for the review afterwards | no |
 | That no team is known to depend on the model | That nobody was told, and why | Model provider watcher | no |
 | Migration guidance | Open: whether it is part of the notice (entry, open question 4) | Open | no |
@@ -44,7 +48,7 @@ Promises a Product Team known to depend on an AI model that it is told when the 
 ## Preconditions
 
 1. An AI model provider has announced a change to a model, its deprecation or its end of support (specification, first scenario, Given; `tech:journey/model-change-notice`, trigger).
-2. To tell a team: the team is known to depend on the affected model (same scenario, Given). Open: how that is known (entry, open question 1).
+2. To tell a team: the team is known to depend on the affected model, from its product's shipped-component record (same scenario, Given; "The teams to tell are read from the products' shipped-component records"; Architecture & Standards 9; Finance other 18).
 
 ## Guarantees
 
@@ -52,7 +56,9 @@ Promises a Product Team known to depend on an AI model that it is told when the 
 2. Notice is given without waiting for a person's approval, and what was detected and told is kept so that the Model provider watcher can review it afterwards ("Notice is given without waiting for a person, and the Model provider watcher reviews afterwards"; rests on the candidate mode).
 3. A notice changes nothing in any product and decides nothing for a team: whether to adapt the product, replace the model or exit the provider is the Product Team's ("A notice changes nothing in a product and decides nothing for the team").
 4. The watch reports no Product Team's agent risk and replaces no team's own report to Enterprise risk ("A notice does not replace the Product Team's own report of its agents' risk").
-5. A notice says only what the provider announced; nothing is told on a dependency that is assumed and not known (specification, first scenario; entry, open question 1; no scenario of its own).
+5. A notice says only what the provider announced; nothing is told on a dependency that is assumed and not known (specification, first scenario; no scenario of its own).
+6. The teams to tell are read from the products' shipped-component records, not from the one register of recommendations and adoptions ("The teams to tell are read from the products' shipped-component records"; Architecture & Standards 9; Finance other 18).
+7. The notice goes to Product engineering; passing it to Purchasing & outside services and SRE is the Product Team's own, inside the team ("The notice goes to Product engineering, which passes it on inside the team"; Finance other 18).
 
 ## Error behaviour
 
@@ -61,10 +67,9 @@ All codes are new with this contract and are proposed in the notes. No scenario 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A notice is to be given, or is asked about, and no provider announcement has been detected for the model | `tech.not-found.no-provider-announcement` | No notice is given | Checks which model and provider are meant |
-| A provider announcement is detected and no team is known to depend on the model | `tech.not-found.no-team-known-to-depend-on-model` | Nobody is told; the announcement stays in the record for review (guarantee 5) | Nothing; the Model provider watcher sees it at the review |
-| It must be said which teams depend on a model, and the model is used outside an adopted integration or no record says | `tech.undecided.model-dependency-record` | No dependency is assumed (guarantee 5) | Stops and raises the open question (entry, open question 1) |
+| A provider announcement is detected and no product's shipped-component record names the model | `tech.not-found.no-team-known-to-depend-on-model` | Nobody is told; no dependency is assumed; the announcement stays in the record for review (guarantees 5 and 6) | Nothing; the Model provider watcher sees it at the review |
 | Notice is to be given unattended and it is needed whether the case is within the set limits | `tech.undecided.model-watch-limits-not-set` | Open | Stops and raises the open question (entry, open question 3) |
-| The notice is to go to a subdomain no context-map row links for it (Purchasing & outside services, SRE, Shared services management, Enterprise risk, the Technical Team's Experimentation & Innovation subdomains) | `tech.undecided.model-notice-handover-not-agreed` | The notice still reaches Product engineering by the recorded row; nothing crosses on an unrecorded link | Stops and raises the open question (entry, open questions 2 and 6) |
+| The notice is to go to a subdomain no context-map row links for it (Shared services management, Enterprise risk, the Technical Team's Experimentation & Innovation subdomains) | `tech.undecided.model-notice-handover-not-agreed` | The notice still reaches Product engineering by the recorded row; nothing crosses on an unrecorded link; Purchasing & outside services and SRE get it from Product engineering inside the team (guarantee 7) | Stops and raises the open question (entry, open question 6) |
 | It must be said how soon a team is told, or whether migration guidance goes with the notice | `tech.undecided.model-notice-timing-and-guidance` | The notice is not held back for it | Stops and raises the open question (entry, open question 4) |
 | The review afterwards finds an announcement that was missed or a notice that was false, and no rule says what follows | `tech.undecided.model-notice-found-wrong-at-review` | Open | Stops and raises the open question (entry, open question 5) |
 | The watch is asked to change a product, choose a replacement model for a team, report a team's agent risk, run or track a mandatory change, or watch a vendor that is not an AI model provider | `tech.declined.outside-model-provider-watch` | None of it is done here (guarantees 3 and 4) | The Product Team for its product and its risk report; Shared services management (Management Team) for a mandatory change; the team's own vendor monitoring for other vendors |
@@ -98,11 +103,11 @@ No edge to the capabilities of stages 3 to 6 is reported: no source shows the no
 
 ## Open questions
 
-1. Where the record of which products depend on which model sits; guarantee 1 reaches only the teams "known" to depend, and the second input is open (entry, open question 1).
-2. Whether the notice also goes to Purchasing & outside services (and SRE) for a vendor exit; the first output is open there (entry, open question 2).
+1. Decided: each Product Team records the AI models it depends on with the components it ships, and the watch reads those records; the register does not keep them (Architecture & Standards 9; Finance other 18). Open: the context-map row that carries the records to the watch (entry, open question 1).
+2. Decided: the notice goes to Product engineering, which passes it to Purchasing & outside services and SRE inside the team (Finance other 18; entry, open question 2).
 3. The limits of unattended notice; the third input is open (entry, open question 3).
 4. How soon a team is told and whether migration guidance is part of the notice; the fourth output is open (entry, open question 4).
 5. What the review afterwards covers and what follows a missed or false alert (entry, open question 5).
 6. Receivers in the Management Team and in Experimentation & Innovation have no context-map row (entry, open question 6).
-7. Through whom a provider's announcements are received, and what happens when they cannot be read (entry, open question 7).
+7. Through whom a provider's announcements are received, and what happens when they cannot be read (entry, open question 7). The provider contract is decided: the Management Team's Procurement holds a shared contract and each team has its own account under it (AI & Agent Engineering 7; Coaching & Advice 19).
 8. Guarantee 5 has no scenario of its own.

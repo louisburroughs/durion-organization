@@ -14,6 +14,7 @@ sources:
   - pt:catalog/contract/subscription-order-handling
   - pt:catalog/policy/team-keeps-its-customer-contract-register
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
 ---
 
 # Renewal management
@@ -56,6 +57,7 @@ Settled by a recorded rule or decision:
 - The subscription is renewed in [Subscription order handling](subscription-order-handling.md), as the plan's rules say, not here (*Renewing a customer*, stage 4).
 - The current terms and promised service levels are read from the customer contract register; this capability keeps no record of its own of what was promised ([register rule](../policies/team-keeps-its-customer-contract-register.md)).
 - No customer credit is offered at renewal: subscription fees are paid by card on file or prepayment ([payment rule](../policies/subscription-fees-by-card-on-file-or-prepayment.md)).
+- **When the team changes a price, a plan or a sales channel,** existing customers keep their terms until renewal. Customer success & accounts tells them of the change and moves them to the new terms at renewal; Pricing & subscriptions makes the subscription change (steward survey, Go-to-Market 14).
 
 Not settled; each is an open question:
 

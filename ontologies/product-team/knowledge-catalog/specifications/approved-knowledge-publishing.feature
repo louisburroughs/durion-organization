@@ -9,7 +9,10 @@
 #          "approved knowledge"; Published language);
 #          ontologies/product-team/domain-models/journey-map.md (pt:journey/meaning-approval, stages 5 and 6;
 #          pt:journey/catalog-first-behavior-change, stage 8);
-#          guidelines/product-ontology/README.md and 03-knowledge-authority.md
+#          guidelines/product-ontology/README.md and 03-knowledge-authority.md;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+# Decided 7 December 2026 (Product Evolution 16): a change of meaning's version is recorded at approval, before
+#          publishing, in every journey, and it is in force from release.
 # Not specified because undecided: what the capability does in a product transfer (pt:journey/product-transfer, stage 2);
 #          who decides to publish catalog content outside the team; what becomes of material already written from an
 #          entry that is later corrected or retired; who approves meaning.
@@ -42,3 +45,10 @@ Feature: Approved knowledge publishing
     When the approved catalog is published
     Then the published language states the changed meaning
     And Customer support, Marketing and Customer onboarding & education can tell that the published language has changed
+
+  # Basis: steward survey, Product Evolution 16
+  Scenario: Published meaning is in force from release
+    Given a change of meaning has been approved and its version recorded at approval
+    When the approved catalog is published before the release that carries the change
+    Then the published language shows the version recorded at approval
+    And the changed meaning is in force only from the release

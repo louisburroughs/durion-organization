@@ -6,21 +6,42 @@
 #          review, "Who keeps TMLU records?", "How far do legal holds and the retention schedule reach?"),
 #          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 4;
 #          team-records-retention-and-hold), ontologies/business-support/knowledge-graph/graph.yaml
-#          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation
+#          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation;
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Team Management 8,
+#          Coaching & Advice 12)
 # rules: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
-# Not covered, because undecided: whether the team agrees a TMLU by consensus before it is recorded; the
-# retention period; who in the team may see a record; what closing a record does; custody of the original
+# Decided 7 December 2026 (steward survey, Team Management 5 and 8): a TMLU is agreed by consensus before it is
+#          recorded; matching receives commitment facts only; evidence of delivered work goes to the record keeper.
+# Decided 7 December 2026 (steward survey, Coaching & Advice 12): a legal hold needs no approval of the team's
+#          TMLU steward or record keeper; Records management & retention sets the hold and the holder carries it out.
+# Not covered, because undecided: the retention period; who in the team may see a record; what closing a record does; custody of the original
 # in a termination case; producing records for a case. See capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 
   Scenario: A new member's negotiated first TMLU is recorded in the team's own TMLU records
     Given a new member of the Business Support Team and the rest of the team have negotiated the member's commitments
+    And the member and the colleagues the TMLU affects have agreed the TMLU
     And the negotiated commitments have been passed on to be recorded
     When the Business Support TMLU record keeper has them recorded
     Then the commitments are held as the member's current TMLU in the team's own TMLU records
     And TMLU facilitation holds no record of them
+
+  # Steward survey, Team Management 5 (7 December 2026); conflict 20 (9 December 2026): agreement of those affected, whole-team consensus only for a dispute.
+  Scenario: A TMLU those affected have not agreed is not recorded
+    Given a member's commitments have been negotiated
+    And the member and the colleagues the TMLU affects have not agreed the TMLU
+    When the TMLU is to be recorded
+    Then nothing is recorded as the member's TMLU
+    And any current TMLU stands
+
+  # Steward survey, Team Management 8 (7 December 2026).
+  Scenario: Matching receives commitment facts only
+    Given a member has a current TMLU in the team's own TMLU records
+    When work-to-commitment matching asks for the member's commitments
+    Then it receives only facts about them, such as capacity and availability
+    And it receives nothing of the content of the TMLU
 
   Scenario: The content of a TMLU stays in the team's own TMLU records
     Given a member has a current TMLU in the team's own TMLU records
@@ -30,10 +51,16 @@ Feature: TMLU record keeping
 
   Scenario: A legal hold suspends the disposal of TMLU records
     Given a legal hold placed in Records management & retention covers TMLU records the team keeps
-    And the Business Support TMLU record keeper has approved applying it to those records
     When disposal of one of those records is asked for
     Then the record is kept
     And it stays kept until the hold is lifted
+
+  # Steward survey, Coaching & Advice 12 (7 December 2026).
+  Scenario: A legal hold needs no approval in the team
+    Given Records management & retention tells the team that a legal hold covers TMLU records it keeps
+    When the Business Support TMLU record keeper records the hold
+    Then the hold is recorded as applied to those records
+    And no approval of the team or of a role in it is asked for
 
   Scenario: A TMLU record is not disposed of before the retention schedule allows it
     Given the retention schedule sets no period for TMLU records, or the period has not passed

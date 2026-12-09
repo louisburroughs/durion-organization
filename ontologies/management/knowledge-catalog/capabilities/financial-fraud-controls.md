@@ -9,6 +9,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, Compliance to Accounting & financial reporting)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/period-close; mgmt:journey/suspected-financial-fraud; mgmt:journey/finance-system-change; mgmt:journey/control-testing-cycle; mgmt:journey/fraud-prevention-strategy-cycle; mgmt:journey/supplier-invoice-to-payment; mgmt:journey/employee-expense-reimbursement; mgmt:journey/company-card-lifecycle)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 
 # Financial fraud controls
@@ -89,10 +90,10 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 1. What the fraud-prevention strategy contains. It sits in Compliance; no catalog entry holds it, so nothing here names a control.
 2. What the controls are, per area, and what each requires. The entries for supplier payment, company card administration, finance system configuration and treasury controls administration each record that what the fraud controls require of them is not stated.
-3. What happens to a transaction a control blocks or holds: who may release it, within what the control allows, and what a team whose purchase or claim is held is told. A hold on a team's purchase must not become a routine approval gate on the team.
-4. What the controls do at the review and lock of a period (stage 5): whether the period can be locked while alerts are unreviewed.
-5. The limits the AI works within: what it may block by itself and what it may only flag. The mode's reason says a role holder reviews "afterwards"; no limit is set.
-6. Who reviews an alert that concerns the accountable role holder or someone who applies the controls. The decision "nobody investigates a complaint about themselves" is recorded for complaints about Management Team members; whether it reaches alerts is not said.
+3. **Settled (Finance & Investor Relations 9, 7 December 2026):** a control may hold a payment or claim but never reject it, and a role other than the requester releases it. Still open: what a team whose purchase or claim is held is told. A hold on a team's purchase must not become a routine approval gate on the team.
+4. **Settled (Finance & Investor Relations 9):** a period locks only when every alert is cleared or carried forward with a reason.
+5. The limits the AI works within beyond holding: what it may only flag. The mode's reason says a role holder reviews "afterwards"; no further limit is set.
+6. **Settled (Finance & Investor Relations 9, amended in review):** findings reach Compliance without names, except a finding that implicates someone in Accounting & financial reporting, which passes to Compliance by named hand-over; Compliance has it investigated by an outside investigator. The context-map row for findings to Compliance does not exist yet.
 7. Who may change a control and whether Compliance agrees the change (journey *Investigating suspected financial fraud*, stage 6, names both the Financial controller and the Compliance officer). Segregating who may change the finance system's configuration from who posts entries has no capability (gap in `mgmt:journey/finance-system-change`, stage 4).
 8. Whether payroll is covered. Payroll sits in Human Resources and is not in the description.
 9. How the control status reaches Compliance for control testing, and how fraud risk reaches Enterprise risk: neither has a context-map row (the enterprise risk register entry, open question 5, says the same of fraud risk).

@@ -43,7 +43,12 @@ operations:
         from: "bss:subdomain/business-analytics-methods-training"
         personal_data: false
         required: conditional
-        note: "When the team has adopted one."
+        note: "When the team has adopted one; its version is recorded with every insight (steward survey, Go-to-Market 8)."
+      - fact: "A notice that a method is retired"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: conditional
+        note: "Work in progress may finish, marked as done with a retired method."
     outputs:
       - fact: "Marketing effectiveness insights"
         to: "pt:subdomain/business-analytics"
@@ -52,8 +57,9 @@ operations:
         to: "pt:subdomain/marketing"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
+      - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.analytics-data-not-prepared"
       - "pt.not-ready.marketing-measures-not-agreed"
       - "pt.undecided.customer-data-use-in-analysis"
@@ -69,7 +75,7 @@ operations:
       moment: after_effect
       what_is_approved: "The insights recorded, reviewed when Marketing acts on them."
     open: true
-    open_note: "What the agreed measures are, and whether campaign data about a person may be used, are open (contract open questions 1 and 2)."
+    open_note: "Settled: method and version recorded, baselines as starting values before measures are agreed (steward survey, Go-to-Market 8). Still open: what the agreed measures are, and whether campaign data about a person may be used, are open (contract open questions 1 and 2)."
 
   - id: "pt:operation/marketing-effectiveness-analysis/read-effectiveness-insights"
     purpose: "Read recorded insights on which positioning, materials and campaigns worked."

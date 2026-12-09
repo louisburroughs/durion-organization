@@ -5,20 +5,39 @@
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Responsibilities confirmed in
 #          review; Decisions from review, "Is there a separate delegated limit for service credits and
 #          refunds?"), ontologies/management/domain-models/context-map.md (Business Support Team and
-#          Governance, delegated limits), mgmt:rag/organizational-operating-model (decision rights)
+#          Governance, delegated limits), mgmt:rag/organizational-operating-model (decision rights),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 5)
 # rules: bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Not covered, because undecided: the values of the limits; who decides a limit and whether the board
-# must approve it; a "spending" limit; when a changed limit takes effect; whether a limit differs by team.
+# Not covered, because undecided: the values of the limits; when a changed limit takes effect; whether a
+# limit differs by team.
 # See Open questions in capabilities/delegated-limit-setting.md.
 Feature: Delegated limit setting
 
   Scenario: A decided limit is in force and is passed on for publication as it was set
     Given a limit for outside buying, delegated contract signature or team pricing has been drafted
-    And the Management Team has decided the limit
+    And the Management Team has decided the limit by consensus
     When the Governance rules steward records the decided limit
     Then the decided limit is the delegated limit in force
     And it is passed to Business Support's Service catalog & service levels as it was set
+
+  Scenario: Drafting waits for the board-approved risk appetite
+    Given the board has not approved the risk appetite
+    When a delegated limit is to be drafted
+    Then no limit is drafted
+    And the limits in force stand
+
+  Scenario: Only three delegated limits exist
+    Given the delegated limits are being drafted
+    When a limit other than outside buying, delegated contract signature or team pricing is asked for, such as a spending limit
+    Then no such limit is set
+
+  Scenario: Governance's record governs the published limits
+    Given a delegated limit is in force
+    And the limit published in Business Support's service catalog differs from Governance's record
+    When a team asks which limit applies
+    Then the limit in Governance's record applies
+    And the difference is passed to Business Support's Service catalog & service levels for correction
 
   Scenario: A drafted limit that is not decided is not a limit
     Given a limit has been drafted

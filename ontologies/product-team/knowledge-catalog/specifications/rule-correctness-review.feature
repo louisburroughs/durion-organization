@@ -7,15 +7,18 @@
 #          ontologies/product-team/domain-models/journey-map.md (Correcting a wrong catalog entry, stage 2;
 #          Reviewing that approved rules are right in practice, outcome); pt:catalog/contract/catalog-error-correction (precondition 2)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog; pt:catalog/policy/domain-agents-propose-stewards-decide
-# Not covered, because undecided: which Technical Team method applies at stage 2 of Correcting a wrong catalog entry;
-# what selects a rule for review; where a confirmation is recorded; whether the evidence may hold personal data.
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12 and 13)
+# Decided 7 December 2026: the rule correctness review method from Ontology quality & validation tooling governs, the
+# rule correction method is optional coaching, rules are picked by the method's criteria, and the team may review
+# without the method, recording that it did (Product Ontology 12); a rule needing remodeling goes in as a scope change
+# through Product roadmap & improvement (Product Ontology 13).
+# Not covered, because undecided: where a confirmation is recorded; whether the evidence may hold personal data.
 # See Open questions in capabilities/rule-correctness-review.md.
 Feature: Rule correctness review
 
   Background:
     Given an approved rule of the product's catalog is under review
     And practitioner evidence and real cases are held to review it against
-    And the Technical Team's method for checking that a rule is right is in use
 
   Scenario: A rule found right in practice is confirmed
     When the Catalog steward judges that the rule is right in practice
@@ -29,7 +32,7 @@ Feature: Rule correctness review
 
   Scenario: A rule that cannot be put right without remodeling is passed to remodeling
     When the Catalog steward judges that the rule cannot be put right without remodeling the domain
-    Then the rule is passed to remodeling of the domain with the evidence
+    Then the rule is passed with the evidence to Product roadmap & improvement as a scope change, for remodeling of the domain
     And the review itself changes nothing in the domain model or the approved catalog
 
   Scenario: Consistency with the rest of the catalog is not enough to confirm a rule
@@ -42,3 +45,14 @@ Feature: Rule correctness review
     When the Catalog steward has not judged the rule
     Then no outcome stands
     And the evidence and the comparison are not treated as a rule of the product
+
+  Scenario: A rule due for review is picked by the method's criteria
+    Given no suspected error, flag or defect has raised the rule
+    When rules are picked for a due review
+    Then they are picked by the criteria of the Technical Team's rule correctness review method
+
+  Scenario: A review without the Technical method is recorded as such
+    Given the team reviews the rule without the Technical Team's rule correctness review method
+    When the Catalog steward judges the rule
+    Then the outcome stands as judged
+    And the record of the review says it was done without the method

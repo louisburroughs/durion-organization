@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - mgmt:rag/research-note-background-checks
   - mgmt:rag/research-note-employment-eligibility
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
 ---
 
 # Offer of employment: capability contract
@@ -54,7 +56,7 @@ Promises the person a team has selected one offer from the corporation as employ
 3. The choice of person remains the team's; no offer is made to another candidate in the selected person's place ("The offer does not reopen the team's choice").
 4. No offer is made to a person no team has selected and handed over ("No offer is made without a team's selection").
 5. When the person accepts, intake is told, and employment eligibility may be verified from then on ("The acceptance of the offer is reported to intake"; decision "When is employment eligibility verified ...?").
-6. *Proposed order:* an accepted offer does not replace the approval or the agreement. Where a published condition is then not met, the hire is declined on that condition and the offer does not lead to an employment agreement ("The offer is conditional on the published conditions of employment"; "An accepted offer does not replace the approval or the agreement").
+6. *Order decided (open register mgmt-094; conditional offer first, then eligibility verification and the background check, hire approval, the employment agreement, hand-over on the first day). If eligibility is not verified, the conditional offer lapses by its own condition, no agreement is prepared and nothing is handed to the team (mgmt-095):* an accepted offer does not replace the approval or the agreement. Where a published condition is then not met, the hire is declined on that condition and the offer does not lead to an employment agreement ("The offer is conditional on the published conditions of employment"; "An accepted offer does not replace the approval or the agreement").
 7. An offer and its answer are never recorded in this repository (entry, "Rules it depends on").
 
 ## Error behaviour
@@ -85,7 +87,7 @@ All codes are in [`errors.md`](errors.md); those first proposed for this contrac
 | --- | --- | --- | --- |
 | Offer of employment | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | The offer carries the published role and rate (decision) |
 | Offer of employment | requires | Conditions of employment publication (`mgmt:capability/conditions-of-employment-publication`) | The offer carries the published conditions (decision) |
-| Offer of employment | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The offer is made before the agreement in either order considered; the agreement still requires the approval |
+| Offer of employment | precedes | Employment agreements (`mgmt:capability/employment-agreements`) | The offer is made before the agreement (conditional offer first, mgmt-094); the agreement still requires the approval |
 
 New-hire intake `triggers` this capability (receipt of the selected hire starts the offer); that edge is in the intake contract. Employment eligibility verification `requires` this capability (it starts only after the offer is accepted, by decision); that edge is in its contract.
 
@@ -99,7 +101,7 @@ New-hire intake `triggers` this capability (receipt of the selected hire starts 
 
 ## Open questions
 
-1. Where the offer falls in the order of checks, approval and agreement is to be decided: the steward left it open on 4 December 2026 (entry, "Proposed order" and open question 1), so no edge to the background check is reported or held in the graph. Guarantee 6 and the `precedes` edge to the background check hold only in the proposed order.
+1. Settled (open register mgmt-094): the offer is conditional and comes first (entry, "Order"). The edges `offer-of-employment` `precedes` `mgmt:capability/pre-employment-background-check` and `employment-eligibility-verification` `requires` the offer hold (graph change listed in the apply notes of 9 December 2026).
 2. Whether an accepted conditional offer is, in law, an agreement that would have to be undone when a condition is not met (entry, open question 2). Depends on the US state or Canadian province; not in the RAG. A point for the steward.
 3. Which role may make an offer that binds the corporation is a role question (Management domain map, open question 7; Governance keeps the list of who may bind the corporation).
 4. What the offer states beyond the published role, base pay and conditions, and how long it stays open (entry, open question 5).

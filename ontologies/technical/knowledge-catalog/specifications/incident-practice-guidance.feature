@@ -7,12 +7,14 @@
 #          reliability" and "Production operations"; Decisions from review "Who approves technical standards?"),
 #          ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"),
 #          ontologies/product-team/domain-models/journey-map.md (Handling a product incident, stage 4),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
 # Not covered, because undecided: what the capability does during one team's live incident; incident
-# classification; the route that carries practices to SRE; lessons coming back from a team's review; how far
-# practices reach into security incidents and customer data loss; the line with Reliability practice guidance.
+# classification; how far practices reach into security incidents and customer data loss.
 # See Open questions in capabilities/incident-practice-guidance.md.
 Feature: Incident practice guidance
 
@@ -20,6 +22,20 @@ Feature: Incident practice guidance
     Given an incident handling or post-incident review practice has been drafted with the help of AI
     When the Reliability practice engineer accepts the practice
     Then the practice is offered to every Product Team
+    And it reaches the team's SRE and DevOps on the row "reliability and observability practices & tooling"
+
+  Scenario: A lesson from a team's post-incident review comes in directly
+    Given a Product Team's post-incident review points to a gap in shared practice or tooling
+    When the team shares the lesson with the Technical Team
+    Then Incident practice guidance takes the lesson in as an input
+    And the lesson does not pass through Product Team innovation intake
+    And a lesson about a reliability practice or runbooks is passed to Reliability practice guidance
+
+  Scenario: Runbook practice is pointed to, not offered here
+    Given a Product Team looks for a practice on writing or keeping up runbooks
+    When it reads the offered incident practices
+    Then they point to the runbook practice in Reliability practice guidance
+    And no separate runbook practice is offered by Incident practice guidance
 
   Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
     Given an incident practice has been drafted
@@ -43,3 +59,11 @@ Feature: Incident practice guidance
     Given an incident practice is offered
     When a product incident involves security
     Then the incident is still handled jointly with Business Support's Security operations & incident response
+
+  # Open register tech-076: a published constraint and a practice; no run-time forwarding by Technical tooling.
+  Scenario: An offered practice names where a security cause passes to Security operations
+    Given an incident practice is offered
+    When a cause found in a product incident may be a security matter
+    Then the practice names where it passes to Security operations & incident response, in the security-event format Business Support publishes
+    And the Technical Team does not decide whether the cause is a security incident
+    And Technical tooling forwards no security event at run time

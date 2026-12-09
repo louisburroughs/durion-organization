@@ -17,6 +17,13 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
 ---
 
 # Offboarding: capability contract
@@ -27,9 +34,9 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| A team member's resignation, passed on for the employment side | That the member has resigned. Open: which further facts | Membership & hiring of the member's own team (Product Team, Business Support Team, Technical Team, Management Team; context-map rows) | yes | when the person leaves by resignation |
+| A team member's resignation or retirement, passed on for the employment side | That the member has resigned or is retiring (a retirement follows the resignation route; a C-suite member's resignation too). Open: which further facts | Membership & hiring of the member's own team (Product Team, Business Support Team, Technical Team, Management Team; context-map rows) | yes | when the person leaves by resignation or retirement |
 | The person, passed on from termination execution | That the termination has been carried out | Termination execution (Employment & separation) | yes | when the person leaves by termination |
-| That the person retires, or has died | A fact about the person. Open: from whom (entry, Exceptions) | Open | yes | when the person leaves that way |
+| That the person has died | A fact about the person. Open: from whom (entry, Exceptions) | Open | yes | when the person has died |
 | The employment record | That a record is open for the person | Employee record keeping (Employment & separation); held there | yes | always |
 | That pay and benefits are ended, and that devices are recovered and accounts closed | Reported back. Open: whether the close-out waits for them (entry, open question 8) | Payroll & benefits; Workplace technology & support | yes | Open |
 
@@ -37,11 +44,12 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The ending of the person's pay and benefits | That the employment ends, for settlement. Open: the date, and the overlap with termination execution (entry, open question 1) | Payroll & benefits | yes |
-| The leaver signal | That the person is leaving, so that devices are recovered and accounts closed. *Proposed term.* Open: its content and timing; no context-map row carries it | Workplace technology & support | yes |
+| The final pay hand-over, with the ending of the person's benefits | That the employment ends, for settlement of final pay; given by offboarding for every leaver (steward survey Human Resources 2). Open: the date | Payroll & benefits | yes |
+| The leaver signal | That the person is leaving; it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management; offboarding sends nothing to Identity & access management directly (steward survey Human Resources 2; conflict 1). *Proposed term.* Open: its content | Workplace technology & support (joiner and leaver setup) | yes |
 | The approved close-out | That the person's employment is closed out | Employment & separation (the employment record) | yes |
-| Signals to others that act on a departure | Open: the signing-authority and company-card journeys start from a signal of offboarding; no context-map row | Open (Governance; Payables) | Open |
-| What the person's team is told | Open (entry, open question 5) | Open | Open |
+| The leaver signal, to Governance | That the person is leaving, so that any signing authority is removed at once (Strategy & Governance 8). No context-map row yet | Governance | yes |
+| Signals to others that act on a departure | Open: the company-card journey starts from a signal of offboarding; no context-map row | Open (Payables) | Open |
+| Notice of the departure, to the person's team | The fact of the departure only, never the reason, for every way of leaving; the team learns of it from Employment & separation and sends no leaver signal itself. In a termination the notice goes when the member is told, never before, and comes from termination execution (Product Team Management 15) | Membership & hiring of the member's own team | yes |
 
 ## Preconditions
 
@@ -58,6 +66,12 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 5. A resignation reaches offboarding only as passed on by the member's own team, and the team's side of it stays with the team ("A resignation reaches offboarding from the member's own team").
 6. Closing out disposes of no record: the employment record of a person who has left is kept ("The employment of a person who leaves is closed out once a person approves it"; records policy).
 7. What offboarding holds about the person stays inside Human Resources; what crosses to Workplace technology & support is the leaver signal only (entry, Rules it depends on; no scenario; the signal's content is open).
+8. Offboarding hands final pay to Payroll & benefits for every leaver, once, whatever the way of leaving, and gives the leaver signal through joiner-and-leaver setup (which sends the one signal to Identity & access management); no other capability hands over final pay (steward survey Human Resources 2; "Offboarding hands over final pay for every leaver").
+9. A retirement, and a C-suite member's resignation, reach offboarding by the resignation route; for the CEO and CTO founder roles Governance also takes the resignation to the board (steward survey Human Resources 2, as amended; "A retirement follows the resignation route", "A C-suite member's resignation starts in the member's team").
+10. Exit feedback is not collected by offboarding; the leaver signal is given only after the person has been asked for voluntary exit feedback (steward survey Human Resources 4; "Exit feedback is asked before access is recovered").
+11. Access is revoked when the departure takes effect; neither an unfinished handover nor the hold check delays it. A handover still open then continues from preserved records and break-glass custody. No account is closed, licence released or device wiped until the legal hold check clears, and a sole-held account first goes into break-glass custody in Workplace technology & support (Shared Operations 14; conflict 2). Offboarding asks for these; it carries out none of them (guarantee 3).
+12. The leaver signal also goes to Governance, so that the person's signing authority is removed at once (Strategy & Governance 8).
+13. The member's team is told of every departure by Employment & separation, the fact only; the team sends no leaver signal. In a termination the team is told when the member is told, never before (Product Team Management 15).
 
 ## Error behaviour
 
@@ -70,7 +84,6 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 | The approver declines the proposed close-out | `mgmt.declined.close-out-not-approved` | The close-out does not stand | Completes what is missing and proposes again |
 | A close-out is asked for while pay, benefits or equipment are outstanding, or equipment is not returned | `mgmt.undecided.close-out-with-items-outstanding` | Nothing is assumed | Stops and raises the open question (entry, open question 8) |
 | When the leaver signal is given, or what it carries, is asked | `mgmt.undecided.leaver-signal-not-defined` | Nothing beyond the fact that the person is leaving is passed | Stops and raises the open question (entry, open question 2) |
-| What the person's team is told, by whom or when, is asked | `mgmt.undecided.team-notification-of-departure` | Nothing about the person is passed to the team | Stops and raises the open question (entry, open question 5) |
 | What is owed to the person, or to a deceased person's estate or beneficiaries, for the place where the person works is asked | `mgmt.undecided.separation-obligations-by-work-location` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
@@ -85,7 +98,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Payroll processing (`mgmt:capability/payroll-processing`) | precedes | Offboarding | Order of `mgmt:journey/collective-separation` only (stages 6 and 8); offboarding's own graph edge to Payroll & benefits ("ending of pay and benefits") points the other way, see open question 1 |
+| Payroll processing (`mgmt:capability/payroll-processing`) | precedes | Offboarding | Order of `mgmt:journey/collective-separation` only (stages 6 and 8). Steward survey Human Resources 2 reverses it: offboarding hands final pay to Payroll & benefits, so the edge should become Offboarding `precedes` Payroll processing (listed for the graph in the knock-on notes) |
 | Benefits administration (`mgmt:capability/benefits-administration`) | precedes | Offboarding | Same |
 
 The edges from termination execution and from outplacement support to this capability are in those contracts. Outside this journey: offboarding gives the signal that starts the leaver side of joiner and leaver setup (`mgmt:journey/workplace-leaver-recovery`, stage 1); that edge belongs to that journey's run.
@@ -100,8 +113,9 @@ The edges from termination execution and from outplacement support to this capab
 
 ## Open questions
 
-1. In this journey final pay is settled (stage 6) before offboarding (stage 8), while offboarding's graph edge has it pass the ending of pay and benefits to Payroll & benefits. Guarantee 2 follows the graph; the `precedes` edges follow the journey. Which is right depends on entry open question 1.
-2. Three hand-overs cross a domain boundary with no context-map row: the leaver signal to Workplace technology & support, and the signals to Governance (signing authority) and Payables (company card). Reported, not invented.
+1. Settled by steward survey Human Resources 2 (guarantee 8): offboarding hands over final pay. The journey's stage order and the two `precedes` edges still show the old order until the graph is changed.
+2. Hand-overs cross a domain or team boundary with no context-map row: the leaver signal to Workplace technology & support and to Governance (settled by Human Resources 2 and Strategy & Governance 8; rows listed in the knock-on notes), the departure notice to the member's team (Product Team Management 15), and the signal to Payables (company card, still open). Reported, not invented.
+6. Settled (guarantee 13; Product Team Management 15): what the team is told and when. `mgmt.undecided.team-notification-of-departure` is no longer used here.
 3. Guarantee 6 rests on a draft external constraint that covers US federal and Canada federal law only; how long the record is kept is in that policy, not here.
 4. Whether the close-out waits for pay, benefits and equipment (Inputs; entry, open question 8).
 5. Whether the employment record is "closed" and by which capability (entry, open question 4).

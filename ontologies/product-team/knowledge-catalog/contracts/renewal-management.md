@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
 ---
 
 # Renewal management: capability contract
@@ -62,6 +63,7 @@ Promises a customer and the Product Team that a renewal is prepared before it fa
 4. Renewal management agrees no terms, signs no contract and changes or ends no subscription (same scenario; "A non-renewal is recorded and off-boarding begins").
 5. A recorded non-renewal starts customer off-boarding for that customer ("A non-renewal is recorded and off-boarding begins").
 6. Renewal signals are passed to Customer feedback & discovery ("Renewal signals reach Customer feedback & discovery").
+7. When the team changes a price, a plan or a sales channel, an existing customer keeps its terms until renewal; the customer is told of the change and moved to the new terms at renewal, here in Customer success & accounts, and Pricing & subscriptions makes the subscription change ("An existing customer keeps its terms until renewal, then is told and moved"; steward survey, Go-to-Market 14).
 
 ## Error behaviour
 

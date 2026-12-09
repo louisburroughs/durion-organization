@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/product-cover-arrangement]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Product portfolio management; Decisions from review, "Who keeps a product running when its Product Team cannot?" and "Which Management subdomain arranges cover for a product whose team cannot run it?")
   - ontologies/product-team/domain-models/domain-map.md (Decisions from review, "What is reserved to the Management Team in an emergency?")
   - ontologies/management/domain-models/context-map.md (section 1, Product portfolio management to Talent acquisition and to Enterprise risk; section 3, Other Durion teams, Product Teams and Product portfolio management)
@@ -98,11 +99,11 @@ The people arranged as cover are named people, and the terms they agree are abou
 
 ## Open questions
 
-1. **Who chooses the response to a failing team.** Stage 4 of `mgmt:journey/failing-team-response` names the Portfolio steward and the Chief technology officer and lists cover, rebuilding and succession or retirement, but no capability makes the choice and no rule says how it is made. For the steward: it changes the journey's stages.
-2. **Whether a failing team that can still run its product may be given cover.** The decision speaks of a product "whose Product Team cannot" run it; the failing-team journey offers cover as a response to failure. Whether cover may be imposed on a team that can still run its product, and whether that would be a routine gate on a Product Team, is not recorded. For the steward: it changes the specification's outcome.
+1. Settled (Strategy & Governance 11): the response to a failing team is chosen by the Management Team's consensus in Team failure determination.
+2. Settled (Strategy & Governance 11): cover is only for a team that cannot run its product; it is not imposed on a team that can still run it.
 3. What "cannot run its product" means, and who reports it when no member of the team is available (gap at stage 1 of `mgmt:journey/product-cover-arrangement`). No context-map row carries the report into Product portfolio management: the cover row runs out to the team only.
 4. **Where the people come from, by name.** The graph relates the capability to Talent acquisition for "help finding available people" and the cover journey to the Technical Team's transfer candidates; the only row to Talent acquisition carries team capacity needs, "never for named people", and the Technical context map sends members available for selection to Product Teams and Business Support only.
-5. **Technical Team people as cover.** Whether they may provide cover as individuals is not decided (gap at stage 3 of `mgmt:journey/product-cover-arrangement`). For the steward: it changes who the specification allows as cover.
+5. Settled (Strategy & Governance 11): a Technical Team member covers only by joining the team.
 6. What shows that the product's team, a rebuilt team or a successor team can take the product back, and who decides it (stage 6 of the same journey names the Portfolio steward).
 7. The terms agreed with a person who steps in (duration, time, pay, the person's own team's work) are not recorded. Whether stepping in changes the person's TMLU, team membership or profit share is not recorded.
 8. How the use of break-glass access to recover the product's critical accounts is asked for: no context-map row links Product portfolio management and Workplace technology & support, and who may ask for emergency access is not set.

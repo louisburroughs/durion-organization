@@ -14,6 +14,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:catalog/policy/published-roles-and-base-pay
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
 ---
 
 # Bonus payout
@@ -45,11 +48,18 @@ The allocated bonuses are paid through payroll (journey outcome: "Bonus allocati
 
 ## Exceptions
 
-None is settled by a recorded decision; each is an open question.
+Settled by a recorded decision (steward survey Human Resources 13):
 
-- What Payroll & benefits checks before paying, for example that the people named are current employees (`mgmt:journey/profit-share-bonus-payout`, stage 3 gap).
-- An allocation names a person who is not on payroll, or who has left since the team decided.
-- The allocations add up to more than the bonus portion of the team's profit participation.
+- Every team's allocation (Product, Business Support, Technical and Management Teams) is paid by one route, on the same terms, as each allocation arrives.
+- The Management Team's own allocation is paid only under profit rules the board has approved.
+- The allocation stays with the team: payout pays it and does not change it.
+- Before money moves, payroll checks three things only: that the team's decision is recorded, the payroll status of each person named, and the total.
+- Tax rules govern the payout ([Tax withholding on a bonus](../policies/tax-withholding-on-a-bonus.md)).
+- Nothing is paid while the team's consensus on the allocation fails.
+
+Not settled; each is an open question:
+
+- What happens when a check fails (a person not on payroll, or who has left; a total above the bonus portion), beyond the payment not being made.
 - An allocation does not fit the corporate rules a bonus structure must fit; those rules are not defined anywhere in the repository.
 - The team withdraws or changes an allocation after passing it on.
 - An allocation does not state a fact the payout needs.
@@ -82,13 +92,13 @@ None is settled by a recorded decision; each is an open question.
 
 ## Open questions
 
-1. What Payroll & benefits checks before paying, and what happens when a check fails: that each person is a current employee, that each is a member of the allocating team, that the total is within the bonus portion of the team's profit participation. Nothing is decided (`mgmt:journey/profit-share-bonus-payout`, stage 3 gap). A check that could stop a team's allocation must not become a routine approval gate.
-2. The "corporate rules" a bonus structure must fit are not defined, nor where they are kept (the journey's stage 1 reads them through role and pay frameworks), nor whether the payout tests an allocation against them or relies on the team.
-3. Which capability hands the allocations over. Stage 4 of the journey names the Profit participation steward but uses only Management capabilities; the context-map row has no cross-domain contract, and the Product Team (Profit participation allocation) owns what is exposed.
+1. **Closed** (steward survey Human Resources 13; Product Team Finance 3): payroll checks facts only (recorded decision, current employee, member of the team, total within the bonus portion) and returns only a failing item, with reasons; no role approves the team's choice. No error code yet names a failing item.
+2. **Closed** (Product Team Finance 3): Governance sets the corporate bonus rules, and the payout does not test an allocation against them.
+3. **Closed** (Product Team Finance 4): Profit participation allocation hands the allocations over from its own record; "nothing allocated" is reported and the share held; a correction before payment replaces the allocation. The context-map row still has no cross-domain contract.
 4. Whether bonuses are paid in the ordinary pay run or separately, in which pay cycle, and where the approval before money moves sits (payroll processing's secondary mode puts it with the pay run, which no entry covers yet).
 5. Whether the payout needs the bonus portion of the team's profit participation as an input, and from where: Business Support calculates the profit participation under rules Accounting & financial reporting owns; no context-map row carries the figure to Payroll & benefits.
 6. Whether the team is told that the bonuses have been paid. The context-map row runs one way, into the Management Team.
 7. Every legal point is unsourced: how a bonus is taxed and withheld, whether a bonus changes what is owed for hours worked, and when an allocated bonus must be paid, including to a person who has left (US federal and the states where people work, which are not listed; then Canada). Nothing here states it.
 8. How "personal data stays inside this domain" fits a bonus allocation, which names people and amounts and is decided in the team before it reaches Human Resources.
 9. How the cost reaches the team's books: the context map carries payroll costs to Accounting & financial reporting; the Management journey's last stage also names a Payables role.
-10. The rest of the capability (allocations from the Business Support, Technical and Management Teams, the last with the board's approval) is not specified here, and no context-map row carries those allocations.
+10. Partly closed (steward survey Human Resources 13): every team's allocation goes by one route; the Management Team's only under board-approved profit rules. No context-map row carries the Business Support, Technical or Management Teams' allocations to Payroll & benefits.

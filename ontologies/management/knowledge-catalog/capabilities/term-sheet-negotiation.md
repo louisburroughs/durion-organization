@@ -12,11 +12,19 @@ sources:
   - mgmt:catalog/policy/signing-authority-kept-in-governance
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
 ---
 
 # Term sheet negotiation
 
-Negotiates and agrees term sheets with prospective investors.
+Negotiates and agrees term sheets with prospective investors. The terms of a raise are agreed by the Management Team's consensus and then approved by the board through Board reporting; a signatory on Governance's list signs, and outside legal counsel supports the documents (Finance & Investor Relations 2, 7 December 2026). An investor counts as committed once the financing documents are signed (Finance & Investor Relations 15).
 
 ## Where it sits
 
@@ -28,7 +36,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Chief executive officer (representation of the company in negotiation with prospective investors); Treasurer (assessment of terms against the capital plan).
-- In `mgmt:journey/capital-raise`, stage 5 also names Business Support's Contract counsel; no capability covers that support (journey gap; Open questions 2).
+- In `mgmt:journey/capital-raise`, stage 5 uses the Investor relations officer, the Chief executive officer and the Corporate buyer (`mgmt:role/corporate-buyer`, for the counsel's engagement); Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) advises on request, replacing Contract counsel (leftover L5, confirmed 9 December 2026). Outside legal counsel supports the financing documents (Finance & Investor Relations 2). The stage's gap reads "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded." (open register item mgmt-058, confirmed 9 December 2026; Legal does not instruct counsel). Whether Legal drafts financing documents is not settled here (open register item bss-119).
 
 ## How it is done
 
@@ -48,13 +56,16 @@ Settled by a map or a catalog entry:
 
 - Modelling terms and comparing options agrees nothing: a person negotiates and agrees (candidate mode).
 - The list of who may bind the company is kept in Governance; New investor relations keeps no list of its own ([signing authority policy](../policies/signing-authority-kept-in-governance.md)).
+- Terms the Management Team has not agreed by consensus, or the board has not approved through Board reporting, are not agreed (Finance & Investor Relations 2).
+- Outside legal counsel supports the term sheet and financing documents (Finance & Investor Relations 2).
+- A term sheet going to a prospective investor passes the compliance gate first: every outward raise document does (Finance & Investor Relations 14).
+- An investor counts as committed once the financing documents are signed (Finance & Investor Relations 15).
 
 Not settled; each is an open question:
 
-- Who may agree or sign a term sheet for the company: signature authority for financing documents is not recorded (journey gap, stage 5).
-- Whether the board or the Management Team must approve the terms before they are agreed.
+- Who on Governance's list may sign financing documents: the list's content for them is not recorded (journey gap, stage 5).
 - The terms on offer do not fit the capital plan.
-- Legal support of the financing documents: no capability covers it.
+- The board refuses the terms.
 - The prospective investor withdraws, or the company ends the negotiation.
 - What a term sheet binds the company to. No source in the RAG; no rule is stated here.
 
@@ -63,7 +74,7 @@ Not settled; each is an open question:
 - [The list of who may bind the company is kept in Governance](../policies/signing-authority-kept-in-governance.md) (Management Team, draft).
 - [What leaves the company passes the disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md) (Management Team, draft): bears on what is given to the prospective investor during negotiation.
 - "Raises are sized to the plan" (context map, Capital planning to New investor relations). Recorded on the map; no catalog entry.
-- "Where the substance of a Management capability is legal advice or legal judgement, outside legal counsel provides it" (domain map, Decisions from review). The graph records this capability as in-house; how legal advice on the terms is obtained is open (Open questions 2).
+- "Where the substance of a Management capability is legal advice or legal judgement, outside legal counsel provides it" (domain map, Decisions from review), confirmed for financing documents by Finance & Investor Relations 2. The graph records this capability as in-house, which still holds: counsel supports, New investor relations negotiates.
 
 ## Used by
 
@@ -88,9 +99,9 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Who may agree and sign a term sheet for the company.** The journey records it as a gap. The signing authority register holds the list, but nothing records who is on it for financing documents, and no context-map row carries signing authority to New investor relations. The contract stops on `mgmt.undecided.signing-authority-not-defined`.
-2. **Legal support of the financing documents.** The journey names Business Support's Contract counsel, whose contract drafting is framed for product contracts; the decision on Management legal advice points to outside counsel; the graph has this capability in-house. Three sources, no answer. See the run notes, conflicts.
-3. Whether the terms need approval by the board or by the Management Team's consensus before they are agreed, and whether that differs from the decision to raise (journey gap, stage 2).
+1. **Who may agree and sign a term sheet for the company: partly settled.** A signatory on Governance's list signs (Finance & Investor Relations 2), but nothing records who is on the list for financing documents, and no context-map row carries signing authority to New investor relations. The contract stops on `mgmt.undecided.signing-authority-not-defined`.
+2. **Legal support of the financing documents: settled.** Outside legal counsel supports them (Finance & Investor Relations 2). The journey's stage 5 still names Business Support's Contract counsel; the route is settled by conflict 26 (confirmed 9 December 2026): counsel is engaged through Corporate purchasing (Procurement), instructed by New investor relations for a raise from new investors (point 5, confirmed 9 December 2026: one instructing subdomain is named and recorded for each engagement, Finance & Investor Relations decides which applies, and Legal advises and does not instruct), with checks in proportion and urgent engagements not gated; `bss-legal` supports the terms. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from New investor relations, Capital planning and Existing investor relations to External legal counsel (instruction on a financing from the one named instructing subdomain; advice, drafts and filings back); the engagement stays on Procurement's Suppliers row. Stage 5 uses the Investor relations officer, the Chief executive officer and the Corporate buyer, and Contract counsel is replaced by the Regulatory advisor, advising on request (a graph change, listed in the notes). **Decided (open register items mgmt-056 and mgmt-057, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; the instructing is done in the new capability `mgmt:capability/financing-counsel-instruction` in Capital planning (candidate), and Governance's row for "advice and drafting for company-level transactions and product sales" excludes financings, which the one named Finance & Investor Relations subdomain instructs. The board's resolution and certified vote for a financing stay in Governance. Which role instructs counsel stays a parked role question (open register item mgmt-111).
+3. **Approval of the terms: settled.** Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). Whether the decision to raise (journey stage 2) is approved the same way is for Strategy & Governance to confirm; what follows a board refusal is not recorded.
 4. What happens when the terms on offer do not fit the capital plan: whether the plan is changed, the terms refused, or the matter taken elsewhere.
 5. Whether a term sheet may be agreed with several prospective investors in one raise, and how they relate.
 6. What a term sheet binds the company to, and which securities rules bear on it (US federal and Delaware first, the states involved, then Canada). No source in the RAG.

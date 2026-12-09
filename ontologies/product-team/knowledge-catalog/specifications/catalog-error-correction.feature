@@ -4,11 +4,16 @@
 # capability: pt:capability/catalog-error-correction
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, role edges);
 #          ontologies/product-team/domain-models/journey-map.md (Halting and correcting the product's AI agent, stages 4 and 5;
-#          Correcting a wrong catalog entry, stages 2, 3, 5 and 6); pt:catalog/contract/catalog-version-history (guarantee 3)
+#          Correcting a wrong catalog entry, stages 2, 3, 5 and 6); pt:catalog/contract/catalog-version-history (guarantee 3);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1, 12 and 13)
 # rules: pt:catalog/policy/catalog-updated-before-behavior-changes; pt:catalog/policy/domain-agents-propose-stewards-decide
-# Not covered, because undecided: whether the corrected meaning also needs Meaning approval and who gives it;
-# which moment counts as "in force"; whether and how customers given a wrong answer are told; when a catalog
-# error is reported as risk. See Open questions in capabilities/catalog-error-correction.md.
+# Decided 7 December 2026: the Catalog steward approves under the team's decision rights (Product Ontology 1); the
+# Technical rule correction method is optional coaching (Product Ontology 12); a correction takes Data governance's
+# approved assessment as input, the notice crosses on "grounded answers", Support request handling tells affected
+# customers, and a rule needing remodeling goes in as a scope change through Product roadmap & improvement
+# (Product Ontology 13).
+# Not covered, because undecided: which moment counts as "in force"; when a catalog error is reported as risk.
+# See Open questions in capabilities/catalog-error-correction.md.
 Feature: Catalog error correction
 
   Background:
@@ -40,3 +45,25 @@ Feature: Catalog error correction
     When the correction is made
     Then no contract, tool, support answer, help content or product code is changed by it
     And the product's AI agent is neither halted nor restored by it
+
+  Scenario: A correction rests on Data governance's approved assessment
+    Given Data governance has not approved an assessment of the wrong entry
+    When a correction is asked for
+    Then no correction is drafted
+
+  Scenario: The notice crosses on grounded answers and Support tells the customers
+    Given the Catalog steward has approved the correction and its notice
+    When the notice is issued to Customer support
+    Then it crosses on the "grounded answers" row
+    And the customers given a wrong answer are told through Support request handling, not by this capability
+
+  Scenario: A rule needing remodeling goes in as a scope change
+    Given the wrong entry is a rule that cannot be corrected without changing the model
+    When the correction is considered
+    Then the rule is put in as a scope change through Product roadmap & improvement
+    And it is not remodeled here
+
+  Scenario: A correction does not wait for the Technical correction method
+    Given the team has not asked for the Technical Team's rule correction method
+    When an entry found wrong is corrected
+    Then the correction goes ahead without it

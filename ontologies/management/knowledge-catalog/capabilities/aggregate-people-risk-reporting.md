@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/enterprise-risk-register
   - mgmt:catalog/contract/workplace-health-and-safety
   - mgmt:catalog/contract/engagement-measurement
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-080)
 ---
 
 # Aggregate people-risk reporting
@@ -61,7 +62,7 @@ Not settled; each is an open question:
 
 ## Rules it depends on
 
-- [People risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md) (Management Team, draft; written in this run from the domain map and the context map).
+- [People risk is reported in aggregate only](../policies/people-risk-reported-in-aggregate-only.md) (Management Team, draft; written in this run from the domain map and the context map). The policy is owned by Enterprise risk; Organizational well-being, Compliance and Business Support's anonymised pattern sharing are bound by it, not owners (open register mgmt-080).
 - Management context map, section 2, "All domains → Risk & Compliance: ACL in Risk & Compliance": each domain reports in its own terms and never has to adopt the risk taxonomy. No catalog entry of its own; point 3 of the policy above carries it for people risk.
 - No external constraint is stated. The RAG holds no source on the law that may bear on this reporting (see Open questions, 8).
 

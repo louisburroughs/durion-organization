@@ -16,11 +16,15 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-084)
 ---
 
 # Pay and reward decisions: capability contract
 
-Promises Payroll & benefits that every pay and reward decision it is asked to pay has been approved by an accountable person and stays within the published pay rates, and promises every team that a pay and reward decision never allocates its profit share. It states no law: none that bears on pay decisions is in the RAG.
+Promises Payroll & benefits that every pay and reward decision it is asked to pay applies, by rule, the one published rate of the role the employee holds, with no case approval (steward survey Human Resources 11), and promises every team that a pay and reward decision never allocates its profit share. It states no law: none that bears on pay decisions is in the RAG.
 
 ## Inputs
 
@@ -28,7 +32,8 @@ Promises Payroll & benefits that every pay and reward decision it is asked to pa
 | --- | --- | --- | --- | --- |
 | The employee the decision is about, and the published role the employee holds or moves into | The employee's identity; which published role | Employee record keeping (Employment & separation); held there. Open: whether the record holds the role (record entry, open question 1) | yes | always |
 | The published pay rate for that role | Published pay rate | Role and pay frameworks (Talent acquisition) | no | always |
-| The yearly inflation adjustment of the published rates | That the published rates are adjusted for the year. Open: the measure, the reference market and the adjustment point (entry, open question 2) | Open: Talent retention or Talent acquisition (entry, open question 3) | no | when the decision applies the yearly adjustment |
+| The yearly inflation adjustment of the published rates | That the published rates are adjusted for the year, as changed frameworks agreed by Management Team consensus once costed (steward survey Human Resources 11). The planned adjustment is costed in Business Support's Pricing, budgeting & expense advisory, not in cost allocation (Financial Advisory 1). Open: the measure, the reference market and the adjustment point (entry, open question 2) | Role and pay frameworks (Talent acquisition) | no | when the decision applies the yearly adjustment |
+| That the loaded rate has taken effect | That the HR/payroll system change carrying the rate was tested and the rate has taken effect | HR/payroll system configuration (Payroll & benefits) | no | when the decision applies a changed rate |
 | An advancement or transfer outcome | That an employee has advanced or transferred, and into which published role | Advancement outcome intake (Talent retention), from the Technical Team's Advancement & transfer pathways | yes | when the decision follows an advancement or transfer |
 | Engagement signals | Signals in aggregate. Open: how they inform a decision within published rates (entry, open question 5) | Organizational well-being | no | Open |
 | The agreed people strategy | The strategy as the Management Team agreed it | People strategy (Talent acquisition) | no | Open: what it can change in a decision (entry, open question 7) |
@@ -37,23 +42,24 @@ Promises Payroll & benefits that every pay and reward decision it is asked to pa
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved pay and reward decision | Pay and reward decision (Management glossary), within the published pay rates | Payroll & benefits (payroll processing), to be paid | yes |
-| That a proposed decision was declined at approval | A fact about the proposal | Reward and retention specialist; nothing passes to Payroll & benefits | yes |
+| The pay and reward decision, applying the published rate of the role held | Pay and reward decision (Management glossary), within the published pay rates | Payroll & benefits (payroll processing), to be paid | yes |
 
 ## Preconditions
 
 1. The employee holds, or moves into, a published role that has a published pay rate (`mgmt:capability/role-and-pay-frameworks`; "A pay and reward decision stays within the published pay rates").
-2. For a decision that applies the yearly adjustment: the published pay rates have been adjusted for inflation for the year ("The yearly inflation adjustment is applied to an employee's pay"). Open: where and how the rates are adjusted.
-3. For the decision to be passed on to be paid: a person holding the accountable role has approved it ("Payroll pays what Talent retention has decided"; rests on the capability's candidate mode).
+2. For a decision that applies the yearly adjustment: the frameworks in Talent acquisition have been changed for the year, agreed by Management Team consensus once costed ("The yearly inflation adjustment is applied to an employee's pay"; steward survey Human Resources 11).
+3. For a decision that applies a changed rate to be paid: the rate has been loaded and has taken effect, after the system change was tested ("Pay moves when the loaded rate takes effect"; steward survey Human Resources 11). No case approval is needed.
 
 ## Guarantees
 
 1. The employee's base pay under the decision is the published rate for the published role the employee holds, and no decision puts an employee's pay outside the published pay rates ("A pay and reward decision stays within the published pay rates").
 2. An employee who moves into a different published role is paid the published rate for the new role ("An employee who moves into a different published role is paid that role's published rate").
 3. Where the published rates have been adjusted for inflation for the year, each employee's base pay is the adjusted published rate for the employee's role ("The yearly inflation adjustment is applied to an employee's pay").
-4. Only an approved decision is passed to Payroll & benefits to be paid; a decision that is not approved is not passed on ("Payroll pays what Talent retention has decided").
+4. A decision that applies the published rate of the role held is passed to Payroll & benefits by rule, with no case approval; nothing else is passed on ("Payroll pays what Talent retention has decided"; steward survey Human Resources 11).
 5. A pay and reward decision allocates none of a team's profit share; the allocation remains the team's own decision ("Profit sharing is not decided as a pay and reward decision").
 6. A pay and reward decision about an employee is personal data and passes only between Human Resources subdomains (entry, Rules it depends on; no scenario).
+7. The yearly adjustment of the published rates is not decided here: it is a change to the frameworks in Talent acquisition ("The yearly adjustment is not decided as a pay and reward decision"; steward survey Human Resources 11).
+8. After an agreed move between teams, pay changes only if the employee's published role does ("A move that keeps the role changes no pay"; steward survey Human Resources 10).
 
 ## Error behaviour
 
@@ -66,8 +72,7 @@ Promises Payroll & benefits that every pay and reward decision it is asked to pa
 | The person works in a high-wage area of the US | `mgmt.undecided.high-wage-area-adjustment` | The published rate applies (guarantee 1) | Uses the published rate; the question is parked |
 | A decision is asked for something other than the published rate of the role held: a rate between or above published rates, or a reward that is not base pay | `mgmt.undecided.pay-and-reward-discretion` | Nothing is decided beyond the published rate (guarantee 1) | Stops and raises the open question (entry, open question 1) |
 | An allocation of a team's profit share is asked for as a pay and reward decision | `mgmt.not-permitted.profit-share-not-a-pay-decision` | Nothing is allocated (guarantee 5) | Takes it to the team's own profit-share allocation; Payroll & benefits pays the bonuses the team allocates |
-| The approver declines a proposed decision | `mgmt.declined.pay-and-reward-decision-not-approved` | The decision does not stand and is not passed on (guarantee 4) | Changes the proposal and proposes it again |
-| A decision is to be passed to Payroll & benefits and has not been approved | `mgmt.not-ready.pay-and-reward-decision-not-approved` | Nothing is passed on (guarantee 4) | Takes the proposal to approval |
+| A changed rate is to be paid before it has taken effect | `mgmt.not-ready.published-rates-not-available` | The rate in effect is paid (precondition 3) | Waits for the loaded rate to take effect |
 
 ## Rules enforced
 
@@ -95,7 +100,7 @@ People strategy `precedes` this capability; the edge is in the [people strategy 
 ## Open questions
 
 1. What a pay and reward decision can decide (entry, open question 1). Guarantee 1 is written for the reading that base pay is the published rate of the role held; if a published rate is a range, guarantees 1 to 3 and the first error change.
-2. Where the yearly adjustment of the published rates is decided (entry, open question 3): precondition 2 names no capability.
-3. The approval (precondition 3, guarantee 4) rests on the capability's candidate mode, not on a recorded decision. Whether a decision that only applies a published rate needs a person's approval, or falls under the secondary mode (deterministic), is for the steward.
+2. Settled (guarantee 7; steward survey Human Resources 11): the yearly adjustment is a change to the frameworks in Talent acquisition.
+3. Settled (guarantee 4; steward survey Human Resources 11; open register mgmt-084): no case approval. The graph's mode is deterministic. The tool design has one operation, `record-pay-and-reward-decision`, which applies the role's published rate by rule with review after effect only; the approve and decline operations and their approval blocks are removed. The codes `mgmt.declined.pay-and-reward-decision-not-approved` and `mgmt.not-ready.pay-and-reward-decision-not-approved` are retired once nothing cites them (mgmt-099 rule).
 4. Who is told of a decision besides Payroll & benefits (the employee; Employment & separation for the agreement and the record), and from what date it takes effect (entry, open question 6).
 5. Outside evidence is missing for pay equity, pay transparency and notice of a pay change (US federal and state, then Canada); see the run notes.

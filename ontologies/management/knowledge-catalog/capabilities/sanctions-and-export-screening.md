@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/sanctions-and-export-screening]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance; Decisions from review, who owns trade compliance)
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
@@ -13,6 +14,8 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, role and mode; none agreed)
   - bss:catalog/capability/trade-compliance-advice
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
 ---
 
 # Sanctions and export screening
@@ -81,7 +84,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Which restrictions and lists are screened against, and which parties and transactions the programme covers. That is the programme's to state (`mgmt:capability/trade-compliance-programme`, no entry yet); no source records it.
-2. What "blocked" means for the one who referred the party: whether the team may not contract, and whether a team may go on to negotiate while a match awaits a decision. The journey says only that the referring team acts on the result.
+2. What "blocked" means for the one who referred the party, and whether a team may go on to negotiate while a match awaits a decision. *Decided in part 7 December 2026 (steward survey Risk & Compliance 12):* where a Compliance result rests on a legal obligation, the step that relies on it waits: contract drafting requires the party's screening result, and a team's vendor is screened at selection on request to Compliance. *Decided for a prospective customer (steward survey, Product Team, Go-to-Market 2):* negotiation may go on while a match is pending; the result is a condition of signing and of activation; a blocked result binds and closes the opportunity; Sales & customer contracts receives the result; and a self-service sign-up waits for a clear result before billing. *Decided 9 December 2026 (open register, pt-023):* when screening blocks a prospect, Sales & customer contracts tells the prospect one fixed message (Durion cannot go ahead with the sale), with no reason, no screening detail and no result; any question is referred to Compliance, not answered by Sales; the opportunity is closed. Compliance approves the wording once, and Business Support's Legal advises on it; the Product Team does not set it alone. What may be disclosed to a blocked party is a legal question that needs outside evidence (E), so the wording is not fixed here. Still open: what "blocked" obliges for a vendor.
 3. What must follow a true match (a report, a licence application), under US federal law first and then Canadian law. Not modelled; no source in the RAG.
 4. Rescreening when a list changes, and what happens to a live subscription on a match.
 5. Whether self-service sign-ups are screened automatically, and where.

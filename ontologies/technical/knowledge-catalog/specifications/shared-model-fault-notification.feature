@@ -9,11 +9,12 @@
 #          ontologies/product-team/domain-models/journey-map.md (Responding to a change in a shared model, generator or
 #          validation tool, stage 1),
 #          ontologies/technical/domain-models/journey-map.md (Handling a faulty or withdrawn shared model, stages 1 to 3),
-#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate)
+#          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
 # rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them (point 1);
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
-# Not covered, because undecided: whether a warned team must act or by when; registry statuses (faulty, superseded,
-# withdrawn); notices of a new version or other change; adopting teams that can no longer be reached; what the
+# Not covered, because undecided: the names of registry statuses and whether "superseded" is one; notices of a
+# change that is neither a fault, a withdrawal nor a new version; adopting teams that can no longer be reached; what the
 # warning carries beyond the model, its governing team and faulty or withdrawn. See Open questions in
 # capabilities/shared-model-fault-notification.md.
 Feature: Shared model fault notification
@@ -50,3 +51,15 @@ Feature: Shared model fault notification
     When the warning is to be passed on
     Then no warning is sent
     And the registry records that no adopting team was recorded, for the governing team to see
+
+  Scenario: Every recorded adopting team is told of a new version
+    Given the governing team of a registered model has released a new version of it
+    And the model adoption record shows the teams that have adopted the model
+    When the notice is passed on from the shared semantic model registry
+    Then every team recorded as having adopted the model is told of the new version
+
+  Scenario: The adopting team decides when to act
+    Given an adopting team has received a warning that a model it adopted is faulty or withdrawn
+    When the team reads the warning
+    Then the warning states no duty or deadline to act
+    And the team decides when to act and records the risk

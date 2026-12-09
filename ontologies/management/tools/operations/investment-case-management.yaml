@@ -71,12 +71,17 @@ operations:
         personal_data: false
         required: conditional
         note: "When an envelope has been set."
+      - fact: "A team's funding request"
+        from: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+        required: conditional
+        note: "When a team asks for extra funding; a separate request, decided by Product portfolio management with Capital planning (Product Team Finance 9)."
     outputs:
       - fact: "The drafted investment case"
         to: "mgmt:role/portfolio-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 5, 6]
+    guarantees: [2, 4, 5, 6, 7]
     errors:
       - "mgmt.not-ready.product-results-missing"
       - "mgmt.not-found.themes-and-goals-not-set"

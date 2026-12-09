@@ -11,7 +11,7 @@ context_map_link:
   carries: conflict coaching
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/mediation-conflict-resolution, pt:subdomain/consensus-decisions-escalation]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/disagreement-mediation, bss:catalog/specification/disagreement-mediation, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 3), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 8)]
 ---
 
 # Conflict coaching & advice to Consensus decisions & escalation, conflict coaching: cross-domain contract
@@ -34,13 +34,14 @@ Conflict coaching & advice (Business Support Team, Coaching & Advice) owns the c
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
 | Conflict coaching | Coaching of the people in a disagreement and advice on ways through it | no | When the people ask |
-| That conflict coaching took place | A fact about the engagement, never anything said and never an outcome | yes: it is about named people; held in Conflict coaching & advice | Open: when an engagement has ended is not recorded |
+| That conflict coaching took place | A fact about the engagement, never anything said, never an outcome and never whether the people settled; given only on escalation, as one of the steps taken (steward survey, Coaching & Advice 2) | yes: it is about named people; held in Conflict coaching & advice | On escalation |
+| That the help has ended | That Business Support's help has ended, so the team's record of its request closes; nothing of the content (steward survey, Coaching & Advice 4) | Open: whether it names a person | When the help ends |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Request for conflict coaching | That people in a disagreement want conflict coaching | yes: it shows that named people are in a disagreement. What may be recorded of it is open | To start |
+| Request for conflict coaching | That a person in a disagreement wants conflict coaching; any member may ask alone (steward survey, Coaching & Advice 3). It comes through Service request intake; a person asks and AI may only draft (steward survey, Coaching & Advice 4) | yes: it shows that named people are in a disagreement. What may be recorded of it is open | To start |
 | What the people say in conflict coaching | What each person says about the disagreement | yes; stays in the engagement, in Conflict coaching & advice | During the coaching |
 
 ## Permitted interactions
@@ -70,7 +71,7 @@ This is a **service the team's people request**. It is never a routine approval 
 | Business Support is asked to settle the disagreement or to say whether a member should leave the team | `bss.declined.resolution-stays-with-the-people` | The people resolve it; a removal goes to the team's own consensus decision |
 | Business Support is asked to arrange an outside mediator | `bss.declined.outside-mediator-not-arranged` | The team buys the service itself within its limits |
 | Somebody asks what was said in conflict coaching | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | On escalation, the Management Team asks for the steps already taken |
-| Only some of the people in the disagreement have asked | `bss.undecided.conflict-coaching-without-every-person` | Raises the open question |
+| Conflict coaching is asked for on another person's behalf | `bss.not-ready.conflict-coaching-not-requested` | That person asks, or not; a member who asks alone is coached (steward survey, Coaching & Advice 3) |
 
 ## Links
 
@@ -81,10 +82,10 @@ This is a **service the team's people request**. It is never a routine approval 
 
 ## Open questions
 
-1. How the request crosses: through Service catalog & service levels, whose row names Team & individual coaching as the destination of "coaching and conflict coaching services", or directly to the Conflict coach. No row says.
-2. Who must ask: whether one person in a disagreement, or the members who raise a removal, may be coached without the other person.
+1. Closed: the request crosses through Service request intake, as a catalog service (steward survey, Coaching & Advice 4). The context-map rows it needs, in both teams' maps, are not yet added.
+2. Closed: any member may ask alone (steward survey, Coaching & Advice 3).
 3. The Product Team map places the link at Consensus decisions & escalation, while `pt:journey/member-removal`, stage 1, names the TMLU steward (Responsibilities & TMLUs) beside the Conflict coach. Whether the request comes from one subdomain or from the people themselves is not recorded.
 4. What Conflict coaching & advice may keep of an engagement, and when it has ended.
-5. The same link carries conflict coaching over an unfulfilled TMLU commitment; a contract for that waits for its journey.
+5. The same link carries conflict coaching over an unfulfilled TMLU commitment, now part of the same capability (`bss:capability/disagreement-mediation`; steward survey, Coaching & Advice 8).
 6. No row carries conflict coaching to the Technical Team, the Management Team or the Business Support Team's own Team Management.
 7. No event is defined: nothing about a conflict coaching engagement is announced across the boundary.

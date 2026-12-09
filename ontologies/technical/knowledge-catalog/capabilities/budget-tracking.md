@@ -17,6 +17,9 @@ sources:
   - tech:catalog/capability/operating-budget-planning
   - tech:catalog/capability/consensus-decision-making
   - tech:catalog/capability/team-work-planning
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 ---
 
 # Budget tracking
@@ -65,6 +68,7 @@ Settled by a source:
 - **An adjustment of plans takes effect only by agreement.** The mode reason says adjusting plans "needs members' approval"; the journey's stage 3 is "Agreement of adjustments".
 - **No budget, no comparison.** Nothing is shown as a budget the team has not set (Team spend reporting contract, guarantees 2 and 5).
 - **Another team's spend is not tracked here** (graph description: "the team's spending").
+- **Paid training is checked against the agreed budget.** Mentoring & skill growth sends the cost of a member's paid training; within an agreed line no new decision is needed, and a change to the budget goes to the team's consensus (Technical decisions from the steward survey, Talent Development 8).
 
 Not settled; each is an open question:
 
@@ -108,7 +112,7 @@ Flagged until decided: whether the spend report shows which person claimed an ex
 3. **No cross-domain contract yet** for the context-map row that carries the spend report from Payables into Team budget & profit-share allocation. Payables is the side that exposes it, so it is the Management Team's to write (Team spend reporting contract, Links). Needs agreement from `mgmt-finance-investor-relations`.
 4. **Supplier spend.** The journey's stage 1 compiles "supplier, card and expense spend"; the decision of record and the context-map row name expense and company-card spend only (spend reporting policy, open questions). The tracking compares only what reaches it.
 5. **"Results" for the Technical Team.** The journey gives every team "its spend and results against its budget and envelope", and stage 3 includes Product P&L reporting. The Technical Team earns no product revenue of its own (`tech:journey/operating-budget-cycle`, gap); what results, if any, it is given beyond its spend is not recorded, nor how its funding becomes a budget ([Operating budget planning](operating-budget-planning.md), open question 2).
-6. **Confirmation of budget.** `tech:journey/external-training-and-certification`, stage 4, uses this capability for "Confirmation of budget and payment". This entry reads the capability as information that confirms or approves nothing; whether that stage should use another capability is not examined.
+6. *Closed (Team Management 2, 7 December 2026):* there is no budget confirmation. A spend within an agreed budget line, such as a member's external training (`tech:journey/external-training-and-certification`, stage 4), is checked against the budget, not confirmed or approved; the stage's name "Confirmation of budget and payment" now states the old position (see the survey knock-on notes). An overspend the team cannot cover by its own consensus goes to Business Support's consensus facilitation, then to Governance, and the outcome returns the matter to the team (Team Management 3; [Escalation to Management](escalation-to-management.md)).
 7. **Actuals from the books.** Unlike the other three teams' tracking capabilities, the graph relates this one to Payables only, not to Accounting & financial reporting. Whether anything beyond the spend report (for example payroll cost) is compared is not recorded.
 8. **What an AI agent may do** under the secondary mode: drafting an adjustment of plans is read as a proposal; no scenario covers what the agent drafts while a variance is undefined.
 9. **Role question, parked:** who holds the Team budget steward role is for the Management domain map's open questions.

@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
 # Customer discovery research: capability contract
@@ -36,7 +37,7 @@ Promises whoever relies on customer research that findings on a customer problem
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The discovery findings | What was found about the customer problem, against the research question | Customer feedback & discovery (Customer need synthesis, same subdomain); Product designer and Product design & UX (graph edge; Open: no context-map row) | no, as *Proposed* (problems by kind, no named person); Open (open question 4) |
-| Evidence of customer needs for an opportunity assessment | The findings, as evidence beyond the existing product's scope | Customer insight steward, who contributes it to the opportunity assessment (`pt:capability/opportunity-assessment`). Open: no context-map row to New product & ontology proposals | no, as *Proposed*; Open |
+| Evidence of customer needs for an opportunity assessment | The findings, as evidence beyond the existing product's scope | Customer insight steward, who contributes it to the opportunity assessment (`pt:capability/opportunity-assessment`); New product & ontology proposals draws on it as the evidence of customer needs (steward survey, Product Evolution 9). Open: no context-map row to New product & ontology proposals | no, as *Proposed*; Open |
 | Findings for ontology evidence | The findings, to be turned into ontology evidence | Practitioner researcher (graph edge; candidate role). Open: no context-map row to Knowledge acquisition & practitioner research | no, as *Proposed*; Open |
 
 ## Preconditions
@@ -51,6 +52,7 @@ Promises whoever relies on customer research that findings on a customer problem
 3. Findings are never given as a stated need for the roadmap; a need reaches the roadmap only once it is stated in Customer need synthesis ("Findings are not a need for the roadmap").
 4. The research is done within the published privacy requirements, and no draft or unpublished requirement is treated as one ("Customer research is done within the published privacy requirements").
 5. Findings supplied for an opportunity assessment are evidence only: they decide nothing about a venture and authorize nothing ("Findings are evidence for an opportunity assessment and decide nothing").
+6. Research into a new product idea, including among non-customers, is done here, under the Research privacy safeguards widened to cover it; Marketing, not this capability, studies the new market ("Research for a new product idea sits here, including among non-customers"; steward survey, Product Evolution 9).
 
 It promises nothing about which privacy safeguards were applied beyond the published requirements, because none is recorded for customer research (entry, open question 2), and nothing about how many customers took part.
 
@@ -64,7 +66,7 @@ It promises nothing about which privacy safeguards were applied beyond the publi
 | A safeguard for customer research is needed (what participants are told and agree to, recording, keeping of research material) and none is recorded | `pt.undecided.customer-research-privacy-safeguards` | Open; the published privacy requirements still apply (guarantee 4) | Stops and raises the open question (journey-map gap; entry, open question 2) |
 | No published privacy requirement covers the matter | `bss.not-found.no-privacy-requirement-published` (Business Support) | See the Business Support cross-domain contract | Raises the need with the Privacy officer |
 | The findings are to be handed to another subdomain and no context-map row carries them | `pt.undecided.discovery-findings-handover` | The findings remain available through the contributing roles the graph names; Open: the agreed message | Stops and raises the open question (entry, open question 3) |
-| The research would reach people who are not customers of the existing product | `pt.undecided.research-with-non-customers` | Open | Stops and raises the open question (entry, open question 6) |
+| The research would reach people who are not customers of the existing product, and it is for something other than a new product idea | `pt.undecided.research-with-non-customers` | Open; research for a new product idea may include non-customers (guarantee 6) | Stops and raises the open question (entry, open question 6) |
 | Too few customers take part, or a participant withdraws | `pt.undecided.research-participation-shortfall-or-withdrawal` | Open | Stops and raises the open question (entry, open question 8) |
 
 ## Rules enforced

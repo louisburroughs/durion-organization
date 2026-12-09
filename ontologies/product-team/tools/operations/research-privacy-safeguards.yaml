@@ -43,19 +43,18 @@ operations:
       - fact: "The safeguards practitioner research must follow"
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false
-        required: open
-        note: "Whether a row carries them and whether they bind is open (contract open question 4)."
+        required: conditional
+        note: "On the 'practitioner research methods' row. Offered for adoption; they bind only where Standards approves them or where they carry Business Support's privacy policy (Knowledge Engineering 1; contract guarantee 9)."
     outputs:
       - fact: "The safeguards applied to the research"
         to: "pt:role/practitioner-researcher"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 9]
     errors:
       - "bss.not-ready.privacy-requirements-not-approved"
       - "bss.not-found.no-privacy-requirement-published"
       - "bss.undecided.privacy-jurisdictions-in-scope"
-      - "pt.undecided.technical-research-safeguards-binding"
     permission: "pt:permission/research-privacy-safeguards/check-research-against-requirements"
     callers:
       roles:
@@ -64,17 +63,17 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which jurisdictions apply and whether the Technical Team's safeguards bind are open (contract open questions 2 and 4)."
+    open_note: "Which jurisdictions apply is open (contract open question 2). Whether the Technical Team's safeguards bind was decided 7 December 2026 (Knowledge Engineering 1)."
 
   - id: "pt:operation/research-privacy-safeguards/record-safeguards-applied"
     purpose: "Record how a round of practitioner research applies the published requirements: what is collected and how it is kept."
     kind: command
     when_to_use: >-
       Use it when the Practitioner researcher has decided how the research meets the published
-      requirements, before practitioners are recruited.
+      requirements, before the research method is chosen and before practitioners are recruited.
     when_not_to_use: >-
-      It does not obtain or record a practitioner's consent, which is not defined. It records no
-      practitioner's personal data and is not an approval by Business Support.
+      It records no practitioner's personal data and is not an approval by Business Support. A
+      practitioner's consent is recorded in this capability too, but by its own act, per practitioner.
     inputs:
       - fact: "The safeguards applied to the research"
         from: "pt:role/practitioner-researcher"
@@ -85,18 +84,49 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 7]
     errors:
       - "bss.not-ready.privacy-requirements-not-approved"
-      - "pt.undecided.practitioner-consent-recording"
     permission: "pt:permission/research-privacy-safeguards/record-safeguards-applied"
     callers:
       roles:
         - "pt:role/practitioner-researcher"
       ai_agent: with_person
       on_behalf_of: required
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 5): recorded before the method choice. Recording each practitioner's consent here needs an operation of its own, not yet designed (contract open question 1)."
+
+  - id: "pt:operation/research-privacy-safeguards/record-practitioner-consent"
+    purpose: "Record, per practitioner, that consent was obtained before the research method is chosen and before any session."
+    kind: command
+    when_to_use: >-
+      Use it once for each practitioner, before the method choice and before a session is held (Product Ontology 5).
+    when_not_to_use: >-
+      It records consent, not the practitioner's accounts. The practitioner's name stays in the restricted research
+      store and is never in the provenance of handed-over evidence (Product Ontology 4). The form of consent is not
+      decided here (policy content, open register pt-103).
+    inputs:
+      - fact: "The practitioner's consent"
+        from: "external party: domain practitioners"
+        personal_data: true
+        required: always
+        note: "The form in which consent is obtained is policy content (pt-103)."
+    outputs:
+      - fact: "The consent record"
+        to: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: true
+    preconditions: [1]
+    guarantees: [8, 10]
+    errors:
+      - "pt.not-ready.practitioner-consent-not-recorded"
+    permission: "pt:permission/research-privacy-safeguards/record-practitioner-consent"
+    callers:
+      roles:
+        - "pt:role/practitioner-researcher"
+      ai_agent: with_person
+      on_behalf_of: required
     open: true
-    open_note: "How consent is obtained and recorded is open (contract open question 1)."
+    open_note: "Added 9 December 2026 (open register pt-102). Open: the form of consent (pt-103, policy content) and the personal-data flag review by Data Management & Security."
 
   - id: "pt:operation/research-privacy-safeguards/request-requirement-explanation"
     purpose: "Ask Privacy & data protection what a published requirement means for the research, or for help to meet it."
@@ -188,7 +218,7 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: true
     preconditions: [2, 3]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 10]
     errors:
       - "pt.not-found.research-records-not-found"
       - "pt.declined.research-records-under-legal-hold"
@@ -205,6 +235,7 @@ operations:
 
 open_questions:
   - "No event: the only cross-domain contract on this capability's links (privacy requirements) is owned and emitted by Business Support; the team consumes it as an input fact."
-  - "How consent is obtained and recorded is not defined, so no operation records it (contract open question 1)."
+  - "Consent is recorded in this capability, before the method choice (Product Ontology 5), but the form in which it is obtained is not defined, so no operation records it yet (contract open question 1)."
   - "The retention schedule and legal holds reach the team by no context-map row (contract open question 5)."
   - "The personal-data flags on research records have not been reviewed by Data Management & Security."
+  - "Research personal data is kept in the team's own restricted store at the data classification's sensitivity, and a privacy referral runs alongside the research (Data Management & Security 18; contract guarantees 10 and 11). Where the store sits is not recorded."

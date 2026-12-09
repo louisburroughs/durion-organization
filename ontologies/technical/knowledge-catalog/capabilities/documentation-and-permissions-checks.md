@@ -20,6 +20,8 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - pt:catalog/capability/api-documentation
   - pt:catalog/capability/mcp-catalog-generation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
 ---
 
 # Documentation and permissions checks
@@ -52,6 +54,7 @@ Candidate, from the graph: mode **deterministic**, with **AI-led and human-appro
 
 - **The checks are built or changed:** Standards approves or revises a standard a pipeline can test, and a confirmed standards check definition reaches this subdomain (`tech:journey/documentation-and-permissions-check-rollout`, trigger and stage 2; `tech:journey/technical-standard-proposal`, stage 7); the API documentation standards are revised (`tech:journey/api-documentation-standard-revision`, stage 4); or the MCP catalog refresh is put into a product's pipeline and is paired with the checks (`tech:journey/mcp-catalog-pipeline-adoption`, stage 3).
 - **A team runs the checks:** in its own pipeline, on every build (guide 6, Checks to run, *Proposed*), and before a release (`pt:journey/pre-release-ontology-check`, stage 4; journey trigger "A release of the product is being prepared, or a scheduled freshness check is due").
+- **After a contract change:** in `pt:journey/contract-change-implementation`, the team runs the checks in its own pipeline after it updates the API documentation (stage 4) and before deployment (decision, Delivery Practices & Tooling 5; needs agreement from `pt-product-development`).
 
 ## Ends when
 
@@ -87,6 +90,7 @@ No law bears on this capability as far as the repository records.
 ## Used by
 
 - `pt:journey/pre-release-ontology-check`, "Checking the ontology before a release", stage 4, "Check of contracts, permissions and generated tools". The specification and contract are written for this journey.
+- `pt:journey/contract-change-implementation`, "Implementing a contract change", after the documentation update (stage 4) and before deployment (decision, Delivery Practices & Tooling 5; the graph does not yet show this stage).
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/documentation-and-permissions-check-rollout` (stage 2), `tech:journey/technical-standard-proposal` (stage 7), `tech:journey/api-documentation-standard-revision` (stage 4) and `tech:journey/mcp-catalog-pipeline-adoption` (stage 3).
 
 ## Specification
@@ -106,7 +110,7 @@ None is needed. A finding names a product, an operation and what is missing. An 
 1. **What "stale" means.** The domain map and guide 6 name stale documentation and permissions; nothing records against what staleness is judged (the implementation, the capability contract, the OpenAPI document for a permissions entry, or the deployed API version guide 6 names for the tool catalog). No scenario covers staleness until it is defined.
 2. **The effect of a rejection.** Whether a rejecting check stops the team's pipeline, or is a finding the team weighs in its release decision, is not decided (`pt:journey/pre-release-ontology-check`, stage 6 gap; guidelines rule 14, *Proposed*). The Product Team's catalog treats pipeline rejection as undecided (`pt.undecided.ci-rejection-of-stale-documentation`).
 3. **Mandatory or offered.** Whether a check for an approved standard may be made mandatory in Product Team pipelines (`tech:journey/documentation-and-permissions-check-rollout`, stage 4 gap; `tech.undecided.standards-check-mandatory-or-offered`).
-4. **Release.** What makes a release of the checks available to the teams, and whether a trial on real product repositories in a sandbox (`tech:journey/documentation-and-permissions-check-rollout`, stage 3, candidate) must come first.
+4. **Release.** *Partly closed* (Delivery Practices & Tooling 4): a release of the checks is made available directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, once a Pipeline tooling engineer other than its builder approves it. Still open: whether a trial on real product repositories in a sandbox (`tech:journey/documentation-and-permissions-check-rollout`, stage 3, candidate) must come first.
 5. **Guide 5 as a standard.** Whether guide 5's *Established* documentation rules count as an approved standard from which a check may be defined, or a check waits for a standard approved in Standards.
 6. **Lines with neighbours in the same domain.** Permissions file tooling reports out-of-step permissions files and rejects nothing (its open question 4); OpenAPI specification generation leaves open whether it stops on incomplete documentation (its open question 3). The domain map puts rejection here; the split is *Proposed* in this entry and needs the API documentation & contract tooling side's agreement.
 7. **Shortfalls to Standards or back to the Technical Team.** No context-map row carries a team's findings to Standards or to the Technical Team (`mgmt.undecided.shortfall-report-link-not-agreed`).

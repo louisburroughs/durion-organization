@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/context-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)
 ---
 
 # TMLU negotiation: capability contract
@@ -42,7 +43,7 @@ Promises each member that their commitments to the team are negotiated between t
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The negotiated commitments | What the member and the team have negotiated as the member's TMLU | Responsibilities & TMLUs only (TMLU record keeping) | yes; held in the team's own TMLU records |
-| A negotiated TMLU awaiting agreement | That a member's negotiated TMLU is ready for the team's agreement; never its content beyond what the team itself sees | Consensus decisions & escalation (context map, "commitments & gaps"). Whether agreement is a consensus decision is Open (open question 1) | yes; held in the team's own records |
+| A negotiated TMLU awaiting agreement | That a member's negotiated TMLU is ready for the team's agreement; never its content beyond what the team itself sees | Consensus decisions & escalation (context map, "commitments & gaps"), for the team's consensus decision in which the member is a decider (steward survey, Management 8) | yes; held in the team's own records |
 | The request for facilitation | That the team asks for facilitation of a TMLU negotiation | TMLU facilitation, Business Support Team (both context maps, "TMLU negotiation & reviews") | Open: what the facilitator is told about the member (open question 7) |
 | Who does what | That the member's commitments have changed what the member holds | Project management (context map, "who does what") | yes; held in the team's own records |
 
@@ -62,8 +63,9 @@ Whether the team's responsibilities must have been set out or allocated first is
 3. Where the team asks for facilitation, the TMLU facilitator supports the negotiation; the commitments are still negotiated by the member and the team, and the facilitator holds no TMLU record (scenario "The team asks Business Support to facilitate a negotiation").
 4. The negotiated commitments are passed on only to the team's own TMLU records; no other team and no other capability's records hold their content (scenario "The content of a negotiated TMLU stays in the team").
 5. The negotiation may draw on the team's agreed bonus structure and never changes it (scenario "The negotiation draws on the team's bonus structure without changing it").
-6. The capability does not itself agree the TMLU for the team or record it: the negotiated TMLU is passed on for the team's agreement and for recording (capability entry, Ends when; `pt:journey/tmlu-agreement`, stages 3 and 4, candidate). No scenario: how a negotiated TMLU becomes the member's TMLU is Open (open question 1).
+6. The capability does not itself agree the TMLU for the team or record it: the negotiated TMLU is passed on to the team's consensus decision, in which the member is a decider with the others, and is recorded only after that agreement (scenario "A negotiated TMLU is agreed by the team's consensus with the member as a decider"; steward survey, Management 8).
 7. It never ends a person's employment or removes a member from the team (capability entry, Rules it depends on; no scenario).
+8. A revision of a TMLU follows the same route as a first TMLU: negotiation between the member and the team, then the team's consensus with the member as a decider, then recording. If the member disagrees, the consensus-failure route applies (Business Support's consensus facilitation, then escalation); nothing is recorded meanwhile (scenario "A member who disagrees with a TMLU follows the consensus-failure route"; steward survey, Management 8).
 
 ## Error behaviour
 
@@ -74,8 +76,10 @@ Whether the team's responsibilities must have been set out or allocated first is
 | Commitments are offered as a member's TMLU that the member and the team have not negotiated themselves (set from outside the negotiation, or drafted and not negotiated) | `pt.not-permitted.commitments-not-negotiated-with-team` | They are not the member's negotiated commitments (guarantee 1) | Take them into the negotiation between the member and the team |
 | The content of a member's TMLU, or of an open negotiation, is asked for outside the team's own TMLU records | `pt.not-permitted.tmlu-content-stays-in-team` | Nothing of the content is given (guarantee 4) | Ask for a fact about it only (for example that a negotiation is open or concluded); originals for termination cases are Governance's (Management Team) |
 | The negotiation is to draw on the bonus structure and the team has none agreed by consensus | `pt.not-ready.bonus-structure-not-agreed` | The negotiation goes on without it; no draft structure is used (precondition 4) | Agree a bonus structure by consensus first |
-| The member and the team do not come to agreement on the commitments | `pt.undecided.tmlu-negotiation-without-agreement` | Open: no negotiated commitments are recorded; no rule says what follows | Stop and raise the open question (open question 4) |
-| A negotiated TMLU is to be treated as agreed, and no rule says who agrees it or how | `pt.undecided.tmlu-acceptance-procedure` | Open: the negotiated commitments stay negotiated, not agreed | Stop and raise the open question (open question 1) |
+| The member and the team do not come to agreement on the commitments, or the member disagrees in the team's decision | `pt.declined.consensus-not-reached` | No commitments are agreed or recorded (guarantee 8) | Follow the consensus-failure route: Business Support's consensus facilitation, then escalation (steward survey, Management 8) |
+| A negotiated TMLU is to be treated as agreed, or recorded, without the team's consensus with the member as a decider | `pt.not-ready.no-consensus-decision-to-record` | The negotiated commitments stay negotiated, not agreed (guarantee 6) | Take the negotiated TMLU to the team's consensus decision |
+
+The earlier rows for `pt.undecided.tmlu-negotiation-without-agreement` and `pt.undecided.tmlu-acceptance-procedure` were removed by the steward survey decision Management 8 (7 December 2026).
 | The negotiation is in a rebuilt or new team with no standing members, or too few, to negotiate with | `pt.undecided.team-side-without-members` | Open: no source says who holds the team's side | Stop and raise the open question (open question 2) |
 | The caller asks whether a negotiation followed the TMLU procedures, whose content is not recorded | `pt.undecided.tmlu-procedures-undefined` | Open: only that the member and the team negotiated can be stated | Stop and raise the open question (open question 3) |
 
@@ -83,7 +87,7 @@ Whether the team's responsibilities must have been set out or allocated first is
 
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records`: guarantees 3 and 4; error `pt.not-permitted.tmlu-content-stays-in-team`.
 - `pt:catalog/policy/bonus-structure-within-corporate-rules`: precondition 4 and guarantee 5.
-- `pt:catalog/invariant/consensus-not-voting`: guarantee 6, where the agreement of a TMLU is a collective decision (open question 1).
+- `pt:catalog/invariant/consensus-not-voting`: guarantees 6 and 8; the agreement of a TMLU is a consensus decision with the member as a decider (steward survey, Management 8).
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 7.
 - Guarantee 1 rests on the graph description ("with the team") and on the neighbouring contracts' guarantees; no policy or invariant in a catalog states it in one sentence. The TMLU procedures (Governance, Management Team) have no catalog entry.
 
@@ -108,15 +112,15 @@ Report only; proposed, not in a graph (the second row is already a typed edge in
 
 ## Open questions
 
-1. How a negotiated TMLU becomes the member's TMLU: by consensus of the whole team (`pt:journey/tmlu-agreement`, stage 3, candidate) or by agreement with the colleagues affected (operating model, evidence; "acceptance procedures to be ratified"). `mgmt:journey/product-team-rebuild` and `pt:journey/team-rebuild` have no stage for the agreement or for the recording.
+1. Settled; no longer open: a negotiated TMLU becomes the member's TMLU by the team's consensus, with the member deciding with the others, and is recorded only after (guarantee 6; steward survey, Management 8). Still open: `mgmt:journey/product-team-rebuild` and `pt:journey/team-rebuild` have no stage for the agreement or for the recording (listed for the graph).
 2. Who holds the team's side of a negotiation when most or all members of a rebuilt team are new, and whether the Portfolio steward takes any part.
 3. What the TMLU procedures (Governance) require of a negotiation; no catalog entry holds them.
-4. What follows when the member and the team cannot agree.
-5. The line between TMLU negotiation and TMLU review when responsibilities change.
+4. Settled; no longer open: when the member and the team cannot agree, the consensus-failure route applies (guarantee 8; steward survey, Management 8).
+5. The line between TMLU negotiation and TMLU review when responsibilities change. Settled in part: a revision follows the same route as a first TMLU (guarantee 8).
 6. Whether Responsibility allocation must come before the negotiation.
 7. What the TMLU facilitator is told about the member and the negotiation, and what crosses back. Business Support's context map lets only "anonymised patterns, agreed outcomes, and on escalation the list of steps already taken" cross its confidentiality wall for coaching; whether that wording covers TMLU facilitation is for the Business Support contract.
 8. Whether the team's TMLUs must be agreed before hiring returns to the team in a rebuild (`pt:journey/team-rebuild` has the outcome "with agreed TMLUs and responsibilities"; what shows the return is not defined).
 9. No graph role stands for the member whose TMLU is negotiated; parked as a role question.
 10. What the negotiation does with the bonus structure (cross-domain contract, question 1).
-11. Guarantees 6 and 7 have no scenario.
+11. Guarantee 7 has no scenario.
 12. No legal point is stated. Law on a TMLU as an employment record, and on what an employer may keep of it (US federal and the states involved, which are not listed; Canada by province), has no source in the RAG.

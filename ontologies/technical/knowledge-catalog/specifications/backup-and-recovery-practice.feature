@@ -8,13 +8,13 @@
 #          requirements every product must meet?" and "How far do legal holds and the retention schedule reach?"),
 #          ontologies/product-team/domain-models/context-map.md (section 4, "The Technical Team runs nothing for the team"),
 #          ontologies/product-team/domain-models/journey-map.md (Assuring backup and recovery, stages 2 to 4),
-#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles)
+#          ontologies/technical/knowledge-graph/graph.yaml (candidate mode and reason; candidate roles),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Not covered, because undecided: whether a practice may be offered before any requirements are approved; the
-# Standards steward's part at stage 4; the routes that carry the practice to SRE and DevOps and bring the approved
-# requirements and check definitions in; whether a recovery must be demonstrated before acceptance; rehearsals
+# Standards steward's part at stage 4; the routes that bring the approved requirements and check definitions in; whether a recovery must be demonstrated before acceptance; rehearsals
 # against production. See Open questions in capabilities/backup-and-recovery-practice.md.
 Feature: Backup and recovery practice
 
@@ -23,6 +23,17 @@ Feature: Backup and recovery practice
     And a practice and tooling for meeting them have been drafted with the help of AI
     When the Reliability practice engineer accepts the practice
     Then the practice and its tooling are offered to every Product Team as a way to meet the approved requirements
+    And they reach the team's SRE on the row "reliability and observability practices & tooling"
+    And DevOps reads them through SRE and the row "pipeline tooling, CI checks"
+    And the approved requirements themselves reach the team by the standards path, not on that row
+
+  # Open register tech-042: this capability drafts; the requirements-proposal capability only submits; Standards approves.
+  Scenario: The backup and recovery requirements are drafted here, reviewed by Business Support and approved in Standards
+    Given backup and recovery requirements are to be proposed
+    When the Reliability practice engineer drafts them in Reliability & observability practices
+    Then the draft goes to Technical standards, where Backup and recovery requirements proposal only submits it
+    And Records management & retention and Security policy & risk review the draft before it goes to Standards
+    And this capability approves no requirement
 
   Scenario: A drafted practice that is not accepted, or is declined, is offered to no team
     Given a backup and recovery practice has been drafted

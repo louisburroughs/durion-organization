@@ -8,8 +8,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate description and mode reason)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# Not covered, because undecided: how far a shared method or template carries the usage rules;
-# what a finding of non-conformity leads to; who approves a change to the rules; what the rules say;
+# Decided in Strategy & Governance 10 and Marketing & Analytics Enablement 9 (decisions-steward-survey.md of the
+# Management and Business Support teams): the approver, the consequence of a finding, how methods carry the rules.
+# Not covered, because undecided: what the rules say;
 # material that names both the corporation and a product.
 # See Open questions in capabilities/brand-usage-rules.md.
 Feature: Brand usage rules
@@ -38,6 +39,25 @@ Feature: Brand usage rules
     When the change is approved
     Then the updated usage rules are current
     And later checks apply the updated usage rules
+
+  Scenario: A brand refresh is approved by the brand role and a new brand element by consensus
+    Given a change to the corporate brand has been drafted
+    When the change is a refresh of an existing brand element
+    Then the brand role approves it
+    When the change is a new brand element
+    Then the Management Team approves it by consensus
+
+  Scenario: A finding of non-conformity is advice unless the rule is an approved standard
+    Given a use of the corporate brand does not conform to a usage rule
+    When the rule has not been approved as a standard
+    Then the finding is advice
+    And nothing is held back on it
+
+  Scenario: Other teams' methods and design systems point to the brand rules
+    Given a shared method or a design system uses the corporate brand
+    When it is published
+    Then it points to the brand rules in Brand and corporate communications
+    And it does not restate them
 
   Scenario: Business Support sets none of the usage rules
     Given the Marketing methods steward is aligning a shared marketing method with the corporate brand

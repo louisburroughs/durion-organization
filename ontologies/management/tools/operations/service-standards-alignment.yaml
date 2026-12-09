@@ -126,10 +126,10 @@ operations:
         to: "mgmt:subdomain/shared-services-management"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [4, 5, 7]
+    guarantees: [4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.alignment-amendment-not-approved"
-      - "mgmt.undecided.standards-check-before-first-agreement"
+      - "mgmt.undecided.service-standard-cannot-be-met"
     permission: "mgmt:permission/service-standards-alignment/approve-alignment-amendment"
     callers:
       roles:
@@ -142,7 +142,7 @@ operations:
       moment: before_effect
       what_is_approved: "The alignment amendment that passes to Service agreement management."
     open: true
-    open_note: "Whether the agreement may be agreed before the check is finished, or with a gap open, is open (contract open question 1)."
+    open_note: "Decided (Service Management 5): the check is finished before a new service's agreement is made (guarantee 8); the new code mgmt.not-ready.service-standards-check-not-finished is to be defined in errors.md before it is listed here. Whether an agreement may be made with a gap open is still open (contract open question 2)."
 
   - id: "mgmt:operation/service-standards-alignment/decline-alignment-amendment"
     purpose: "Decline a drafted alignment amendment, so that nothing passes on and the agreement stays as it was."

@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)
 ---
 
 # Escalation to Management Team: capability contract
@@ -52,7 +53,7 @@ Promises the Business Support Team's members that an issue they cannot resolve b
 
 1. The team has sought consensus on the issue and has not reached it ("An issue the team cannot resolve by consensus is taken to the Management Team"; made true by `bss:capability/consensus-decision-making`). It does not apply to an emergency referral, whose own condition is Open (open question 2).
 2. The team's members judge that consensus has failed ("A drafted escalation record is not an escalation and holds no coaching content"; graph mode reason, a candidate). How the judgement is reached is Open (open question 9).
-3. For a hiring decision: consensus facilitation has been tried and consensus is still not reached ("A hiring decision is escalated only after consensus facilitation"; Business Support domain map and Management domain map, Decisions from review, 5 December 2026). Whether Business Support can facilitate its own disagreement is parked, so how this is made true is Open (open question 3).
+3. For a hiring decision: consensus facilitation has been tried and consensus is still not reached ("A hiring decision is escalated only after consensus facilitation"; Business Support domain map and Management domain map, Decisions from review, 5 December 2026). For the Business Support Team's own disagreement it is made true by a Coaching & Advice member who is not party to the matter (steward survey, Coaching & Advice 6, 7 December 2026).
 
 ## Guarantees
 
@@ -67,14 +68,13 @@ Promises the Business Support Team's members that an issue they cannot resolve b
 
 ## Error behaviour
 
-Codes with the prefix `bss` are defined in the Business Support Team's [`errors.md`](errors.md). `bss.undecided.own-persistent-deadlock-criteria` and `bss.undecided.consensus-facilitation-of-own-team` exist there; every other `bss` code below is new with this contract.
+Codes with the prefix `bss` are defined in the Business Support Team's [`errors.md`](errors.md). `bss.undecided.own-persistent-deadlock-criteria` exists there; every other `bss` code below is new with this contract.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team has not sought consensus on the issue | `bss.not-ready.own-consensus-not-sought` | Nothing is escalated | Take the matter to the team's consensus decision (Consensus decision-making) |
 | The team's members have not judged that consensus has failed (a draft exists, or one role alone proposes to escalate) | `bss.not-ready.own-failed-consensus-not-judged-by-members` | Nothing is taken to the Management Team; a draft stays in the team | Put the question to the team's members |
 | A hiring decision is to be escalated and consensus facilitation has not been tried | `bss.not-ready.own-consensus-facilitation-not-tried` | The hiring decision is not escalated and stays undecided | Ask for consensus facilitation first |
-| Consensus facilitation of the team's own hiring decision cannot be shown to have been tried, because facilitating its own disagreement is parked | `bss.undecided.consensus-facilitation-of-own-team` | The hiring decision stays undecided | Stop and raise the open question (open question 3) |
 | Whether a failed consensus has become a persistent deadlock is asked | `bss.undecided.own-persistent-deadlock-criteria` | The issue stays undecided | Stop and raise the open question (open question 4) |
 | An issue that is not a hiring decision is to be escalated, and no rule says which steps must come first or how it is put to Governance | `bss.undecided.own-escalation-procedure-not-defined` | Open; the issue stays undecided | Stop and raise the open question (open questions 1, 4 and 5) |
 | An unresolved service complaint between teams is to be escalated here | `bss.undecided.own-service-complaint-escalation-route` | Open | Stop and raise the open question (open question 6) |
@@ -102,7 +102,7 @@ Edges to capabilities of `mgmt:journey/escalated-deadlock-resolution` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/consensus-facilitation` | precedes | `bss:capability/escalation-to-management-team` | Precondition 3: for a hiring decision, facilitation comes before escalation (stage 1 before stage 3; decision of 5 December 2026). Not `requires`: for other matters whether facilitation must come first is open, and facilitation of Business Support's own disagreement is parked. The same order is already written in `bss:catalog/contract/consensus-decision-making`, Related capabilities |
+| `bss:capability/consensus-facilitation` | precedes | `bss:capability/escalation-to-management-team` | Precondition 3: for a hiring decision, facilitation comes before escalation (stage 1 before stage 3; decision of 5 December 2026). Not `requires`: for other matters whether facilitation must come first is open here. Facilitation of Business Support's own disagreement, by a Coaching & Advice member not party to it, is settled (steward survey, Coaching & Advice 6). The same order is already written in `bss:catalog/contract/consensus-decision-making`, Related capabilities |
 | `bss:capability/escalation-to-management-team` | precedes | `mgmt:capability/escalated-deadlock-resolution` | Guarantees 1 and 8: the issue is taken to Governance, where the resolution sits (stage 3 before stage 6; Management domain map, "resolving escalated deadlocks"). Whether resolution `requires` this capability's output is for that capability's contract |
 | `bss:capability/escalation-to-management-team` | precedes | `bss:capability/escalation-process-history` | The Management Team asks Business Support which earlier steps were taken once an issue escalates (stage 3 before stage 4; Business Support domain map, "What is shared on escalation?"). Mere order |
 
@@ -120,7 +120,7 @@ No edge to `bss:capability/escalation-readiness-guidance` beyond sharing stage 3
 
 1. No context-map row carries the escalation of a matter that is not a hiring decision from this subdomain, and none carries the Management Team's outcome back to the team for any matter. The Outputs and Inputs rows for them rest on the domain map and the graph relation only.
 2. No context-map row carries an emergency referral from this subdomain (the Business Support map's row starts in Security operations & incident response), and nothing says what makes an issue one that "cannot wait for consensus".
-3. Whether Business Support can facilitate its own disagreement (parked). Precondition 3 cannot be made true for the team's own hiring decision until it is decided.
+3. Settled; no longer open: Business Support's own disagreement is facilitated by a Coaching & Advice member who is not party to it (steward survey, Coaching & Advice 6, 7 December 2026).
 4. The escalation procedure and the criteria for persistent deadlock are still to define.
 5. Which steps must come first for a matter that is not a hiring decision, and what the Management Team's resolution is for the team on such a matter.
 6. Whether an unresolved service complaint between teams is escalated here (`bss:journey/service-complaint-resolution`, stage 4, gap).

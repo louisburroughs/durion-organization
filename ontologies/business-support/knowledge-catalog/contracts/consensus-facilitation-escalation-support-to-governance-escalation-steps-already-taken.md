@@ -11,7 +11,7 @@ context_map_link:
   carries: "escalation: steps already taken"
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/consensus-facilitation-escalation-support, mgmt:subdomain/governance]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/escalation-process-history, bss:catalog/specification/escalation-process-history, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, bss:catalog/capability/escalation-process-history, bss:catalog/specification/escalation-process-history, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)]
 ---
 
 # Consensus facilitation & escalation support to Governance, escalation: steps already taken: cross-domain contract
@@ -33,7 +33,7 @@ Consensus facilitation & escalation support (Business Support Team, Coaching & A
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The steps already taken | Which of the named steps (direct discussion, renegotiation, conflict coaching, and for a hiring decision consensus facilitation) have been taken on the escalated issue; never what was said | yes: it is about a named team's members; the facts behind it are held in Coaching & Advice | On escalation, when the Management Team asks |
+| The steps already taken | Which of the named steps (consensus facilitation, the only step Business Support requires or reports as required, for every matter; and as information direct discussion, renegotiation and conflict coaching) have been taken on the escalated issue, and the fact of a conflict coaching suitability check (team, date, result; no person, content or reasons) where one was made; never what was said. Governance expects direct discussion; Business Support does not verify it (OUTCOME.md, conflicts 3 and 4) | yes: it is about a named team's members; the facts behind it are held in Coaching & Advice | On escalation, when the Management Team asks |
 | That Business Support holds no fact about a step | That nothing is held about the step, stated as such | no | On escalation, when the Management Team asks |
 
 ## Required
@@ -80,7 +80,7 @@ This is an **agreed message** given at the Management Team's question on an esca
 ## Open questions
 
 1. The two context maps word the row differently, and the Business Support map names no Management subdomain; Governance is taken from the Management map and the graph.
-2. Whether consensus facilitation is one of the steps for every issue or for a hiring decision only: the two glossaries differ.
+2. Closed (steward survey, Coaching & Advice 1; OUTCOME.md, conflict 4): consensus facilitation is the step for every issue and the only one required. The two glossaries still differ and are for the knowledge steward.
 3. The row is one-way ("Out to the team"; "Into the Management Team"), while the domain map has the Management Team "talk with" Business Support. The question that starts the exchange has no row of its own.
 4. No row carries a process history for the Management Team's own deadlock (to the CEO or the CTO); the row "Coaching through the Management Team's own deadlocks" does not name it.
 5. Which Management role asks, and whether the team that escalated is told what was shared.

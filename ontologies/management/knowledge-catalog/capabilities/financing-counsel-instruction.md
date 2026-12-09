@@ -1,0 +1,95 @@
+---
+id: mgmt:catalog/capability/financing-counsel-instruction
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [mgmt:capability/financing-counsel-instruction]
+sources:
+  - ontologies/management/domain-models/domain-map.md (Finance & Investor Relations, Capital planning, New investor relations, Existing investor relations; open question 11)
+  - ontologies/management/domain-models/context-map.md (section 3, External legal counsel; Procurement, Suppliers)
+  - ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 5; mgmt:journey/credit-facility-lifecycle, arrangement with the lender)
+  - ontologies/management/knowledge-graph/graph.yaml (candidate capabilities; none agreed)
+  - mgmt:catalog/capability/outside-counsel-instruction
+  - mgmt:catalog/capability/corporate-purchasing
+  - mgmt:catalog/capability/term-sheet-negotiation
+  - mgmt:catalog/capability/offering-filings
+  - mgmt:catalog/capability/credit-facility-management
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)
+---
+
+# Financing counsel instruction
+
+Instructs, and oversees the work of, the outside lawyers who prepare and advise on a financing: financing documents, term sheets, credit facility documents and offering filings.
+
+## Where it sits
+
+Capital planning subdomain, Finance & Investor Relations domain, Management Team (open register item mgmt-056, confirmed 9 December 2026). (A subdomain says where the responsibility lives; it does not act.) Which Finance & Investor Relations subdomain instructs a given engagement is decided by the matter and recorded on the engagement: New investor relations for a raise from new investors, Capital planning for a credit facility or other planned capital with no investor audience, Existing investor relations for matters with existing shareholders (open point 5, 9 December 2026). External legal counsel is an external party that connects to the instructing subdomain through an anti-corruption layer, two-way; the engagement itself stays on Procurement's Suppliers row. `mgmt:capability/outside-counsel-instruction` is not widened and stays for disputes and government inquiries (Risk & Compliance 14).
+
+## Roles
+
+Candidates; none is agreed. The role that instructs financing counsel is a parked role question (open register item mgmt-111).
+
+- Accountable (candidate in the graph): Treasurer (`mgmt:role/treasurer`), the accountable role of the neighbouring credit facility management.
+- Contributing: Corporate buyer (`mgmt:role/corporate-buyer`) for the engagement as a purchase; Investor relations officer (`mgmt:role/investor-relations-officer`) where the matter is a raise.
+- Legal advises on request through Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) and does not instruct (open register items mgmt-057, bss-119 and bss-120).
+
+## How it is done
+
+Candidate. Mode: AI-assisted. Provider: in-house. A person chooses, instructs and oversees financing counsel; AI helps compare firms, draft instructions and follow the work. Counsel's own work is outside.
+
+## Starts when
+
+A financing needs outside counsel: a raise has reached its term sheet (`mgmt:journey/capital-raise`, stage 5), a credit facility is to be arranged (`mgmt:journey/credit-facility-lifecycle`, "Arrangement with the lender"), or an offering filing is to be prepared.
+
+## Ends when
+
+Financing counsel is instructed for the matter, the instructing subdomain is named and recorded on the engagement, and the engagement has been handed to Corporate purchasing in Procurement as a purchase; oversight goes on while counsel acts.
+
+## Exceptions
+
+Settled by recorded decisions:
+
+- Governance never instructs financing counsel. Governance's "advice and drafting for company-level transactions and product sales" excludes financings. The board's resolution and certified vote for a financing stay in Governance (open register item mgmt-057).
+- Contract support does not draft financing documents; financing counsel drafts them (open register item bss-119). Legal's part is limited to explaining Durion-side constraints on request, through the existing row to Finance & Investor Relations (open register item bss-120).
+- Financing counsel is engaged through Corporate purchasing; Procurement does not choose the legal strategy or see privileged content; the vendor checks apply in proportion and an urgent engagement is not gated (conflict 26).
+- A financing that becomes a dispute is handed to Disputes & claims; one that becomes a regulator inquiry is led by Compliance, with the instructing subdomain supplying facts and records (conflict 26). Disputes & claims does not reinstruct financing counsel unless the dispute takes the matter over.
+
+Not settled; each is an open question:
+
+- Which role instructs (open register item mgmt-111).
+- Who signs the engagement with the firm, and against which delegated limit.
+- What choosing a firm tests, including a conflict of interest on the firm's side.
+- Who approves counsel's bill for payment, and how the reviewed bill reaches Payables.
+
+## Rules it depends on
+
+- [Buying for the corporation sits in Procurement and is paid through Payables](../policies/corporate-buying-sits-in-procurement.md) (Management Team, draft).
+- No external constraint is linked. No rule on engaging lawyers or on securities or credit law is in the RAG, and none is stated here.
+
+## Used by
+
+- `mgmt:journey/capital-raise`, stage 5 (proposed; the graph change is listed in the notes of open register item mgmt-056).
+- `mgmt:journey/credit-facility-lifecycle`, "Arrangement with the lender" (proposed).
+
+## Specification
+
+[`../specifications/financing-counsel-instruction.feature`](../specifications/financing-counsel-instruction.feature)
+
+## Contract
+
+[`../contracts/financing-counsel-instruction.md`](../contracts/financing-counsel-instruction.md) (draft)
+
+## Open questions
+
+1. Which role instructs (open register item mgmt-111; role question).
+2. Who signs the engagement and the delegated limit (shared with `mgmt:capability/corporate-purchasing`).
+3. What choosing a firm tests.
+4. Who approves counsel's bill and the route to Payables.
+5. Whether the two-way link to External legal counsel from each instructing subdomain is carried in the contract of this capability or by the context map alone (the rows are the cartographer's).
+6. Outside evidence is missing: no law on engaging counsel or on securities or credit documents is in the RAG.

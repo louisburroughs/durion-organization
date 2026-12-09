@@ -155,6 +155,11 @@ operations:
         personal_data: true
         required: conditional
         note: "For a leaver's withdrawal. Open: no context-map row carries it."
+      - fact: "The cards that pay a retired product's vendors"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: true
+        required: conditional
+        note: "At a product's end: product retirement execution hands over the cards that pay the vendors it ends (Finance & Investor Relations 8). No context-map row carries it yet."
       - fact: "The approval or the decline of an issue or a withdrawal"
         from: "mgmt:role/payables-specialist"
         personal_data: true
@@ -166,8 +171,8 @@ operations:
       - fact: "The card withdrawn"
         to: "mgmt:subdomain/payables"
         personal_data: true
-    preconditions: [2, 3]
-    guarantees: [3]
+    preconditions: [2, 3, 6]
+    guarantees: [3, 6]
     errors:
       - "mgmt.not-found.company-card-not-found"
       - "mgmt.not-ready.no-leaver-signal"
@@ -186,7 +191,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this card is withdrawn."
     open: true
-    open_note: "Whether a leaver's withdrawal waits for approval, and how the leaver signal reaches Payables, are open (contract open questions 2 and 3)."
+    open_note: "Whether a leaver's withdrawal waits for approval, and how the leaver signal reaches Payables, are open (contract open questions 2 and 3). Settled: at a product's end the cards come from product retirement execution and each card records the vendors it pays (Finance & Investor Relations 8)."
 
   - id: "mgmt:operation/company-card-administration/record-card-spend-settlement"
     purpose: "Record the settlement and reconciliation of spend on a card and pass it on for recording in its team's books."
@@ -206,6 +211,11 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
+      - fact: "A fraud control's hold, and its release"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: conditional
+        note: "When a financial fraud control holds the spend; released by a role other than the requester (Finance & Investor Relations 9)."
     outputs:
       - fact: "Card spend, for recording by team"
         to: "mgmt:subdomain/accounting-financial-reporting"
@@ -214,7 +224,7 @@ operations:
         to: "mgmt:role/payables-specialist"
         personal_data: true
     preconditions: [4, 5]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 7]
     errors:
       - "mgmt.not-found.company-card-not-found"
       - "mgmt.undecided.card-spend-not-reconciled"
@@ -233,7 +243,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the settled spend is matched to the right team before it is passed on for recording."
     open: true
-    open_note: "What spend is matched against, what follows when it cannot be, and how the card issuer is paid are open (contract open questions 4 and 5)."
+    open_note: "What spend is matched against, what follows when it cannot be, and how the card issuer is paid are open (contract open questions 4 and 5). Settled: held spend waits for release by a role other than the requester (Finance & Investor Relations 9); its error code is to be added (knock-on notes)."
 
 open_questions:
   - "Settlement and reconciliation run by rule in the graph (secondary mode deterministic), but the validator's rule for the primary mode puts an approval before effect on record-card-spend-settlement; whether that is wanted is for the Technical Team's method and the steward."

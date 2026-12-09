@@ -20,6 +20,12 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-069)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Product results explanation: capability contract
@@ -31,24 +37,25 @@ Promises a team an explanation of its numbers: what drove the period's results, 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Product-level P&L view | The team's product results for the period (glossary, "Product-level P&L view") | Product economics & profit participation (Product P&L reporting, same subdomain) | no | when the period's results are explained |
-| The team's profit participation and its derivation | The team's share as calculated and approved under the rules in force (Profit participation calculation contract, guarantees 1 and 2) | Product economics & profit participation (Profit participation calculation, same subdomain) | no: per team. Open whether it can ever name a member (Open question 7) | when the participation is explained |
-| The changed rule or limit | The profit participation rule as the Management Team set it, or the delegated limit as published in the service catalog | Rules: Accounting & financial reporting (Management Team), over the row "profit rules ⇄ allocations". Limits: Service catalog & service levels (Business Support) | no | in this journey: always. The limits have no values yet |
-| The modelled effect of the change | What the change does to the team's participation, pricing or budget, as modelled at stage 2 | Product economics & profit participation and Pricing, budgeting & expense advisory (same domain). What each capability of stage 2 hands over is Open (Open question 1) | no | in this journey: always |
-| A team's question | That a team asks about a figure | Open: the row runs out to the team only; a question arrives through Service request intake in `bss:journey/profit-participation-query` | no | Open (Open question 5) |
+| The team's profit participation and its derivation | The team's share as calculated, approved and confirmed against the books by Accounting & financial reporting under the rules in force (Profit participation calculation contract, guarantees 1 and 2; Financial Advisory 9) | Product economics & profit participation (Profit participation calculation, same subdomain) | no: per team. Open whether it can ever name a member (Open question 7) | when the participation is explained; for a change, only when a profit rule changed (Financial Advisory 11) |
+| The changed rule or limit, with its effective date | The profit participation rule as the Management Team set it, or the team pricing limit as published in the service catalog, and the date from which it applies (Financial Advisory 11) | Rules: Accounting & financial reporting (Management Team), over the row "profit rules ⇄ allocations". Limits: Service catalog & service levels (Business Support) | no | in this journey: always. The limits have no values yet |
+| The modelled effect of the change | What the change does to the team's participation, pricing or budget, as a modelled figure before the effective date (Financial Advisory 11) | Product economics & profit participation and Pricing, budgeting & expense advisory (same domain). What each capability of stage 2 hands over is Open (Open question 1) | no | in this journey: always |
+| A team's question or dispute | That a team asks about or disputes a figure; a dispute comes first to Product economics & profit participation (Financial Advisory 9) | The team (Product Team, or any affected team); a question arrives through Service request intake in `bss:journey/profit-participation-query` | no | when a team asks or disputes |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Team P&L explained | What drove the period's results and how the team's profit participation was derived (specification, scenario 1) | Over the row "team P&L explained, profit participation": Profit participation allocation (Product Team context map). The graph says Team budget & P&L (Open question 2) | no (subject to Open question 7) |
-| The effect of a change, explained | What a changed rule or limit does to the team's numbers, with the rule or limit stated as the Management Team set it (scenario 2) | As above; in this journey the candidate roles Team finance steward and Pricing steward (Product Team). No row reaches Pricing & subscriptions (Open question 2) | no |
-| Explanations given, for review | Open: nothing records a review or a record of the explanation (Open questions 6 and 8) | Candidate role Product economics analyst | Open |
+| Team P&L explained | What drove the period's results and how the team's profit participation was derived (specification, scenario 1); also carries the reviewed cost driver analysis | Team budget & P&L (Product Team), as one message, where Profit participation allocation and Pricing & subscriptions read it (Financial Advisory 3) | no (subject to Open question 7) |
+| The effect of a change, explained | What a changed rule or limit does to the team's numbers, on a modelled figure before the effective date, stating the date, with the rule or limit stated as the Management Team set it (scenarios 2 and 3) | Every affected team: for a Product Team, Team budget & P&L (Financial Advisory 3); for the Technical, Business Support and Management Teams, Team budget & profit-share allocation (Open question 3; open register bss-069) | no |
+| A dispute about the rules, passed on | A team's dispute that turns on the rules (Financial Advisory 9) | Accounting & financial reporting (Management Team) | no |
+| Explanations prepared, for review before issue | An explanation of figures that feed pay, awaiting a Business Support role's review (Financial Advisory 9) | Candidate role Product economics analyst | Open |
 
 ## Preconditions
 
-1. The figures to be explained exist: a product-level P&L view has been built for the team's product (Product P&L reporting contract, guarantee 1), and, where the participation is explained, the team's profit participation has been calculated and approved (Profit participation calculation contract). Specification, scenario 1.
-2. In this journey: the Management Team has changed a profit participation rule or a delegated limit, and the change is in force or published (specification, scenario 2; policies `profit-participation-rules-set-by-management-applied-by-business-support` and `delegated-limits-set-by-the-management-team-published-in-the-service-catalog`). Business Support never makes this true itself.
-3. In this journey: the effect of the change has been modelled for the team (specification, scenario 2; journey map, stage 2).
+1. The figures to be explained exist: a product-level P&L view has been built for the team's product (Product P&L reporting contract, guarantee 1), and, where the participation is explained, the team's profit participation has been calculated, approved and confirmed against the books by Accounting & financial reporting (Profit participation calculation contract, guarantee 2; Financial Advisory 9). Specification, scenario 1.
+2. In this journey: the Management Team has changed a profit participation rule or the team pricing limit and set the date from which the change applies (specification, scenarios 2 and 3; Financial Advisory 11; policies `profit-participation-rules-set-by-management-applied-by-business-support` and `delegated-limits-set-by-the-management-team-published-in-the-service-catalog`). The change need not yet be in force: it is explained before the effective date. Business Support never makes this true itself.
+3. In this journey: the effect of the change has been modelled for the team (specification, scenario 2; journey map, stage 2). A calculated profit participation is needed for this only when a profit rule changed (Financial Advisory 11).
 
 ## Guarantees
 
@@ -57,9 +64,13 @@ Promises a team an explanation of its numbers: what drove the period's results, 
 3. Explaining changes nothing: the figures stay as reported, the team books and actuals stay as the Management Team keeps them, and no rule or limit is changed, supplied or waived by the Business Support Team. Scenario: "Explaining the numbers changes none of them".
 4. What the team does about its numbers stays with the team; the explanation is never an approval or a refusal. Scenario: "What the team does about its numbers stays with the team".
 5. No charge is made for the explanation (domain map, scope decision "Funding"). No scenario.
-6. The accountable role can review the explanations given, after they are given. This follows the capability's candidate mode in the graph, not a rule; no scenario covers it (Open question 6).
+6. An explanation of figures that feed pay is not given to the team until a Business Support role has reviewed it. Scenario: "An explanation of figures that feed pay is reviewed before the team receives it" (Financial Advisory 9). The graph's mode is ai-led-human-approved (secondary ai-assisted); the tool design shows the review as `propose-results-explanation` and `approve-results-explanation` (approval before the effect), and `bss.declined.results-explanation-not-accepted` belongs to the approve operation (open register bss-080).
+7. Every affected team, the Technical, Business Support and Management Teams included, is told of a change in a profit rule or the team pricing limit, before the effective date, on a modelled figure that states the date. Scenario: "Every affected team is told of a change before it applies" (Financial Advisory 11).
+8. A change to the pricing limit alone is explained without a calculated participation. Scenario: "A change to the pricing limit is explained without a calculated participation" (Financial Advisory 11).
+9. A team's dispute is taken up first in Product economics & profit participation; a dispute about the rules goes on to Accounting & financial reporting. Scenario: "A disputed figure goes first to Product economics & profit participation" (Financial Advisory 9).
+10. The explanation reaches a Product Team as "team P&L explained", in Team budget & P&L. Scenario: "A team is walked through its numbers" (Financial Advisory 3).
 
-It does not guarantee that a team agrees with its numbers, nor that a disputed figure is corrected: where a dispute goes is Open (Open question 4).
+It does not guarantee that a team agrees with its numbers, nor that a disputed figure is corrected.
 
 ## Error behaviour
 
@@ -70,13 +81,15 @@ Codes are new unless marked existing; the new ones are in this run's notes for [
 | No product-level P&L view has been built (precondition 1) | `bss.not-found.no-p-l-view-built` (existing) | Nothing is explained as the period's results | Asks for the view to be built, or waits for the books |
 | No profit participation has been calculated (precondition 1) | `bss.not-found.no-profit-participation-calculated` (existing) | No derivation is explained | Waits for the calculation |
 | The profit participation has been calculated and not yet approved | `bss.not-ready.profit-participation-result-not-approved` (existing) | No unapproved figure is explained as the team's participation | Waits for the approval |
-| No profit participation rule is in force (precondition 2) | `mgmt.not-ready.profit-participation-rules-not-in-force` (existing, Management Team) | No effect of a rule is explained | Waits for the Management Team |
+| No profit participation rule is in force or set with an effective date (precondition 2) | `mgmt.not-ready.profit-participation-rules-not-in-force` (existing, Management Team) | No effect of a rule is explained | Waits for the Management Team |
+| The calculated profit participation has not been confirmed by Accounting & financial reporting (precondition 1) | `bss.not-ready.allocation-not-confirmed-by-accounting` (survey knock-on notes; Financial Advisory 9) | No unconfirmed figure is explained as the team's participation | Waits for the confirmation |
+| The reviewing role does not accept a prepared explanation of figures that feed pay (guarantee 6) | `bss.declined.results-explanation-not-accepted` (survey knock-on notes; Financial Advisory 9) | Nothing is given to the team | The explanation is prepared again |
 | The limit whose change is to be explained has no value (precondition 2) | `bss.undecided.delegated-limit-values` (existing) | No effect is stated against a limit with no value | Open: the limits have no values yet |
 | The effect of the change has not been modelled for the team (precondition 3) | `bss.not-ready.effect-of-change-not-modelled` | No effect is explained | Waits for stage 2; what it hands over is Open (Open question 1) |
-| The team disputes a figure that was explained to it | `bss.undecided.disputed-figure-route` | The figure stays as reported (guarantee 3); nothing is decided for the team | Open: waits on Open question 4. The candidate journey `bss:journey/profit-participation-query` starts at Service request intake |
-| The explanation is for a team that is not a Product Team | `bss.undecided.results-explanation-for-other-teams` | Open: no context-map row carries an explanation to that team | Open: waits on Open question 3 |
-| The explanation is to arrive somewhere other than where the row ends (Team budget & P&L, Pricing & subscriptions) | `bss.undecided.results-explanation-destination` | The explanation is given only over the recorded row | Open: waits on Open question 2 |
-| The review afterwards finds an explanation that was wrong | `bss.undecided.results-explanation-found-wrong-at-review` | Open | Open: waits on Open question 6 |
+| The explanation of a period's results (not of a change) is for a team that is not a Product Team | `bss.undecided.results-explanation-for-other-teams` | Open: no context-map row carries such an explanation to that team | Open: waits on Open question 3. A change is explained to every affected team (guarantee 7) |
+| The review afterwards finds an explanation that was wrong (explanations with no pay-related figure, while the mode stays AI-autonomous for them) | `bss.undecided.results-explanation-found-wrong-at-review` | Open | Open: whether such explanations are reviewed before issue is not stated |
+
+A team's dispute is no longer an error: it follows the route in guarantee 9 (Financial Advisory 9), and the figure stays as reported until the route ends. The destination is settled (Financial Advisory 3). `bss.undecided.disputed-figure-route` and `bss.undecided.results-explanation-destination` are no longer raised here.
 | Explanations given are asked for and none has been given | `bss.not-found.no-results-explanation-given` | Nothing is returned | Nothing to review |
 
 ## Rules enforced
@@ -92,7 +105,7 @@ Edges within `bss:journey/profit-rule-or-limit-change-impact` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/product-results-explanation` | requires | `bss:capability/profit-participation-calculation` | Precondition 1 (the participation and its derivation exist) and precondition 3 hold only because the calculation produced the figure under the rules (its guarantees 1 and 2) |
+| `bss:capability/profit-participation-calculation` | precedes (proposed; replaces the graph's `product-results-explanation requires profit-participation-calculation`) | `bss:capability/product-results-explanation` | A calculated participation is required only for a profit-rule change, not for a change to the pricing limit (Financial Advisory 11), so the edge cannot be `requires` for the journey as a whole; listed in the survey knock-on notes |
 | `bss:capability/pricing-advice` | precedes | `bss:capability/product-results-explanation` | Stage 2 comes before stage 3. Not `requires`: no source says what Pricing advice hands to the explanation (Open question 1) |
 | `bss:capability/budget-planning-advice` | precedes | `bss:capability/product-results-explanation` | Stage 2 comes before stage 3; the same |
 | `bss:capability/product-results-explanation` | precedes | `pt:capability/price-setting` | Stage 3 comes before stage 4. Not `requires`: the team may set its prices without the explanation (guarantee 4) |
@@ -112,16 +125,16 @@ No edge is reported to the stage 1 capabilities (`mgmt:capability/profit-partici
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. What stage 2 hands to the explanation, and whether the effect of a change is modelled before the changed rule has been applied to a real period (entry, open question 1). Would change precondition 3 and the edges to Pricing advice and Budget planning advice.
-2. Where the explanation arrives: Profit participation allocation (the Product Team context map's row), Team budget & P&L (the graph), or also Pricing & subscriptions (this journey's Pricing steward) (entry, open question 2). Would change the outputs and scenario 2.
-3. Which teams are explained to: the journey says each affected team; rows exist only for Product Teams (entry, open question 3). Would add scenarios and context-map rows.
-4. What happens when a team disputes its numbers (entry, open question 4). Would add a scenario and, if a person must step in before the team relies on anything, change the mode.
-5. Whether the explanation is reviewed by a person before the team receives it, given that the figures feed people's pay (entry, open question 6). Would change guarantee 6 and the mode.
+1. What stage 2 hands to the explanation (entry, open question 1). That the effect is modelled before the effective date is decided (Financial Advisory 11).
+2. *Decided 7 December 2026 (Financial Advisory 3):* Team budget & P&L, as "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there (guarantee 10).
+3. *Decided 7 December 2026 (Financial Advisory 11):* every affected team (guarantee 7). *Decided 9 December 2026 (open register bss-069, bss-055):* it lands in Team budget & profit-share allocation in each of the Technical, Business Support and Management Teams; the rows exist, only a wording fix to line 295 of the Business Support context map remains (the row's receiving end reads "Team budget" and is to read "Team budget & profit-share allocation"). No link exists, and none is drawn, between a team pricing limit and the operating budget or profit share: only the notice of a change to the limit is drawn, as this row.
+4. *Decided 7 December 2026 (Financial Advisory 9):* the dispute route (guarantee 9).
+5. *Decided 7 December 2026 (Financial Advisory 9):* reviewed before issue when the figures feed pay (guarantee 6). The graph's mode is to change.
 
 Parked:
 
 6. Whether an explanation is given unasked on every change or only on request (entry, open question 5).
 7. Whether the explanation can name a member (entry, open question 7). Needs agreement from `bss-data-management-security`.
 8. Record and retention of the explanation; the candidate role names (entry, open questions 8 and 9).
-9. The cross-domain contract's "Team P&L explained" row is still Open there.
+9. The cross-domain contract's "Team P&L explained" row is still Open there, and the contract still ends in Profit participation allocation; it is to be changed to Team budget & P&L (Financial Advisory 3).
 10. What "its numbers" are for a change to the outside-buying or signature limit (entry, Exceptions).

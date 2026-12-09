@@ -140,7 +140,6 @@ operations:
       - "pt.not-ready.design-rule-departure-reason-not-recorded"
       - "pt.declined.consensus-not-reached"
       - "pt.declined.vote-or-tie-breaker"
-      - "pt.undecided.context-map-agreement"
     permission: "pt:permission/bounded-context-mapping/record-context-map-agreed"
     callers:
       roles:
@@ -148,7 +147,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 to 3: what agreement the map needs and who gives it, whether it travels on the 'agreed model' row, and no row carries the team's agreement in."
+    open_note: "The map needs the team's consensus (decided 7 December 2026, Product Ontology 1). Still open, contract open questions 2 and 3: whether it travels on the 'agreed model' row, and no row carries the team's agreement in."
 
   - id: "pt:operation/bounded-context-mapping/read-context-map"
     purpose: "Gives the product's context map and says whether it is agreed or a draft."

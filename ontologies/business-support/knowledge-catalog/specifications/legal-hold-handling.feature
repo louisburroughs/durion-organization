@@ -9,15 +9,19 @@
 #          ontologies/management/domain-models/journey-map.md (Recovering technology from a leaver,
 #          stage 4),
 #          graph node bss:capability/legal-hold-handling (description, mode reason and relates_to
-#          edges, candidate)
+#          edges, candidate),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13, 14),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 # rules: bss:catalog/policy/who-may-request-a-legal-hold,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Scope: the workplace mail and chat of a departing person, run in Workplace technology & support
 # (mgmt:journey/workplace-leaver-recovery, stage 4) only.
 # Not covered, because undecided: whether the stage only checks for a hold or can lead to a new one;
 # how the holder is told and how it confirms that disposal is suspended; how the check is ordered
-# against the closing of accounts and release of licences; who may ask for a hold to be lifted; what
-# a hold's scope records about a person; what the law requires to be preserved. See Open questions in
+# against the closing of accounts and release of licences in the leaver journey; what a hold's scope
+# records about a person; what the law requires to be preserved. See Open questions in
 # capabilities/legal-hold-handling.md.
 Feature: Legal hold handling
 
@@ -55,3 +59,45 @@ Feature: Legal hold handling
     Then the hold is lifted
     And the holders are told that disposal is no longer suspended
     And the records return to the retention schedule
+
+  Scenario: Only the requester that placed a hold may ask to lift it
+    Given Compliance placed a legal hold
+    When Disputes & claims asks for the hold to be lifted
+    Then the request to lift is refused
+    And the hold stays in place
+
+  Scenario: An urgent hold is placed without waiting for the outside service's view
+    Given Legal has requested an urgent legal hold without the outside legal service's view
+    When the Records manager approves what the hold covers
+    Then the hold is placed and every holder is told to suspend disposal
+    And the request is confirmed by Legal afterwards
+
+  Scenario: Every holder is told, and each disposal checks for holds when it takes effect
+    Given a legal hold covers records held by several holders
+    When the hold is placed
+    Then every holder of records it covers is told to suspend disposal
+    And when any holder's disposal is about to take effect, it checks again whether a hold covers the records
+
+  # Management steward survey, Shared Operations 14.
+  Scenario: On a departure, accounts, licences and devices wait for the hold check to clear
+    Given a person is leaving Durion
+    When Workplace technology & support checks for holds on the person's mailbox, chat, accounts and devices
+    Then no account is closed, licence released or device wiped until the check clears
+    And where a hold applies, the records are preserved before anything is closed, released or wiped
+
+  # Conflict 25 (OUTCOME.md): preservation, then hold check, then each disposal re-checks.
+  Scenario: Each disposal stage re-checks holds when it takes effect
+    Given a person has left and access has been revoked
+    And the records on the person's equipment have been preserved
+    And the hold check has cleared
+    When account closure, licence release or a device wipe is about to take effect
+    Then that stage checks again whether a hold covers the records
+    And none of the three comes before the preservation or the hold check
+
+  # Product Team steward survey, Product Development 12.
+  Scenario: Held data is preserved before a product's switch-off
+    Given a product is to be switched off
+    And a legal hold covers data in the product
+    When the Product Team prepares the switch-off
+    Then the Product Team is told of the hold
+    And the held data is preserved before the product is switched off

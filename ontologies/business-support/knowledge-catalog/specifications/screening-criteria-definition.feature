@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/screening-criteria-definition
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)
 Feature: Screening criteria definition
   The criteria candidates are filtered against are agreed with the requesting
   team before screening starts. The hiring decision is the team's.
@@ -32,3 +33,16 @@ Feature: Screening criteria definition
     And the team has not asked Business Support to screen candidates
     When the team runs its own hiring
     Then no screening criteria are drawn up for that role
+
+  Scenario: Criteria are checked against equal-employment rules before screening starts
+    Given the screening criteria for a team's open role have been agreed with the team
+    When screening is to start
+    Then the candidate screener has checked the criteria against the published hiring practices
+    And against US federal equal-employment rules
+    And no candidate is filtered against criteria that have not been checked
+
+  Scenario: Regulatory & compliance advisory is asked only when the screening role is unsure
+    Given the candidate screener is checking the screening criteria for a team's open role
+    When the candidate screener is unsure whether a criterion meets equal-employment rules
+    Then Regulatory & compliance advisory is asked about that criterion
+    And when the candidate screener is not unsure, the check does not wait for Regulatory & compliance advisory

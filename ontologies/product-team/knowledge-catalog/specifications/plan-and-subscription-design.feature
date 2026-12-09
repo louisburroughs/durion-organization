@@ -4,11 +4,11 @@
 # capability: pt:capability/plan-and-subscription-design
 # sources: ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions; Decisions from review,
 #          record of promised service levels), ontologies/product-team/domain-models/journey-map.md
-#          (Introducing or changing prices and plans, stages 2 and 5), ontologies/product-team/knowledge-graph/graph.yaml
+#          (Introducing or changing prices and plans, stages 2 and 5), ontologies/product-team/knowledge-graph/graph.yaml,
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6, 14)
 # rules: pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit,
 #        pt:catalog/policy/team-keeps-its-customer-contract-register, pt:catalog/invariant/consensus-not-voting
-# Not covered, because undecided: what a plan definition must hold; who confirms a service level can be kept;
-# a plan changed or withdrawn while customers subscribe to it.
+# Not covered, because undecided: what a plan definition must hold; what SRE's confirmation consists of.
 # See Open questions in capabilities/plan-and-subscription-design.md.
 Feature: Plan and subscription design
 
@@ -24,10 +24,25 @@ Feature: Plan and subscription design
     When the product's plans are asked for
     Then the draft is not given as one of the product's plans
 
+  Scenario: SRE confirms a plan's service levels before the team agrees it
+    Given the Pricing steward has drafted a plan definition
+    And SRE has not confirmed that the service levels it offers can be kept
+    When the plan is put to the team for agreement
+    Then the team does not agree it yet
+    And the draft is not the product's plan
+
   Scenario: The team agrees its plans
     Given the Pricing steward has drafted plan definitions
+    And SRE has confirmed that the service levels they offer can be kept
     When the team agrees them by consensus
     Then they are the product's plans
+
+  Scenario: A changed plan leaves existing customers on their terms until renewal
+    Given the team has agreed a change to a plan, or withdrawn it
+    And customers subscribe to the plan
+    When the change stands
+    Then the customers keep their terms until renewal
+    And Customer success & accounts moves them at renewal
 
   Scenario: Promised service levels are read from the contract register
     Given customers hold service levels promised in confirmed entries of the customer contract register

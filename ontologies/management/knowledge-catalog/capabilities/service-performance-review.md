@@ -17,6 +17,9 @@ sources:
   - bss:catalog/contract/team-usage-reporting
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
 ---
 
 # Service performance review
@@ -65,10 +68,15 @@ Settled by the sources:
 - A drafted review the agreement owner has not approved is not the review's result (graph mode reason).
 - The review changes no agreement and no service by itself: a change to an agreement needs both sides' agreement in Service agreement management (`mgmt:catalog/contract/service-agreement-management`, guarantee 4).
 
+Settled by a recorded decision:
+
+- A review proposes improvements: they are proposals the providing team adopts or declines by its own consensus; a decline is recorded for follow-up, lasting shortfalls feed an agreement change in Service agreement management, and reports cross on their own context-map row (decisions-steward-survey.md, Shared Operations 11).
+- A Technical Team service is reviewed like a Business Support one, on simple measures (Shared Operations 10; needs agreement from `tech-experimentation-innovation` and `bss-service-management`).
+
 Not settled; each is an open question:
 
-- What follows a poor review (journey gap, stage 3: "Shared-services review enables rather than gates; what follows from a poor review is not decided").
-- A Technical Team service: there is no measurement of its performance or satisfaction (journey gap, stage 2).
+- What makes a shortfall lasting.
+- Which simple measures a Technical Team service is reviewed on, and who reports them (journey gap, stage 2: no capability measures them yet).
 - Whether the result is published to Product Teams (journey gap, stage 5).
 - A review with no satisfaction result for the service.
 
@@ -95,9 +103,9 @@ Recorded in the maps, not yet as catalog entries: Shared Operations to the Busin
 ## Open questions
 
 1. **Reports into Shared services management.** No context-map row carries service level performance reports, usage reports or satisfaction results from Business Support's Service Management domain to Shared services management; Business Support has the same question as `bss.undecided.service-level-performance-report-readers` and in `mgmt:catalog/contract/shared-services-management-to-service-catalog-service-levels-service-agreements`, open question 5.
-2. **A poor review.** What follows a poor review: improvements only, a change to the agreement, or something else; the journey gap says the review enables rather than gates, and nothing more is recorded.
+2. **A poor review.** Decided (Shared Operations 11): improvements are proposals, declines are recorded for follow-up, and lasting shortfalls feed an agreement change. What makes a shortfall lasting is not recorded. Decided 9 December 2026 (mgmt-075): the improvements go from Shared services management to the providing team's side as proposals, to Business Support's `bss:subdomain/service-catalog-service-levels` and, for the Technical Team, to the subdomain that provides the reviewed service (for the services in the Technical service-agreements row, Packaging & dissemination is the single contact point and the agreement names the providing subdomain: mgmt-076); the providing team's adoption or decline comes back and is recorded for follow-up. This is the existing two-way "Service review reports and proposed improvements" rows with those subdomains named.
 3. **When a review is due.** The review period or review point, and what counts as a pattern of complaints from Product Teams, are not defined; Business Support's report period is also open (`bss:catalog/contract/service-level-performance-reporting`, open question 2).
-4. **Technical Team services.** No capability measures their performance or satisfaction (journey gap, stage 2); how such a service is reviewed is not recorded.
+4. **Technical Team services.** Decided (Shared Operations 10) that they are reviewed on simple measures. No capability measures them yet (journey gap, stage 2), and which measures is not recorded.
 5. **Who hears the result.** Whether the result goes to Product Teams (journey gap, stage 5), and over which row it reaches Business Support's Service catalog & service levels or Team Management and the Technical Team's Team Management for improvement actions.
 6. **Satisfaction.** Whether a review may be approved without a satisfaction result for the service.
 7. **What a review compares.** What an agreement contains, and whether it states service levels or refers to the published ones, is open (`mgmt:catalog/capability/service-agreement-management`, open question 6); the review compares against both until that is settled.

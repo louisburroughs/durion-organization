@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/regulator-relationship-management]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Compliance)
   - ontologies/management/domain-models/context-map.md (section 3, External parties: Regulators & government agencies and Compliance; Tax authorities and Tax & statutory filings)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/government-inquiry-response, stage 7; mgmt:journey/regulatory-filing, stage 5; mgmt:journey/regulatory-inspection, stage 6)
@@ -75,7 +76,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether the capability only keeps a record, or also delivers anything to a regulator (emergency communications and breach notification use it in "Delivery" stages). For the steward: it would change this specification's outcome. Until decided, the contract keeps a record only.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 10):* the capability keeps the record only and delivers nothing to a regulator. The "Delivery" stages of emergency communications and breach notification that use it are to be served by another capability (steward-survey knock-on notes).
 2. How dealings had outside Compliance reach the history: Tax & statutory filings (tax authorities), New and Existing investor relations (securities regulators), Business Support's Privacy & data protection (data protection authorities). No context-map row carries any of them.
 3. What the review afterwards tests, how soon it happens, and what happens to an entry found wrong. The limits the AI works within are not set.
 4. What is kept about a regulator's contact person, and under which retention and privacy rule. Needs a privacy requirement from `bss-data-management-security`.

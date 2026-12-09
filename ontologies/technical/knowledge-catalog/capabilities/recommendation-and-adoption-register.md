@@ -12,11 +12,20 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
 ---
 
 # Recommendation and adoption register
 
-Keeps the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one.
+Keeps the Technical Team's one register of what it has recommended, covering components, frameworks and packaged innovations, and of which teams adopted each one. It also holds the standard billing integration, marked "required by policy", and every released version of an item the Technical Team releases (steward survey, Architecture & Standards 9 and 10). Adoption counts from each product's shipped-component record (Architecture & Standards 9).
 
 ## Where it sits
 
@@ -26,7 +35,7 @@ The graph relates the capability to:
 
 - **Component sourcing (build or buy)**, same domain ("source of the sourcing recommendations to register"); context-map row "Component sourcing (build or buy) | Reusable frameworks & components | sourced or built components".
 - **Packaging & dissemination**, in Experimentation & Innovation ("source of the packaged innovations recommended there and their adoptions, for the one register"); context-map row "Packaging & dissemination | Reusable frameworks & components | reusable components". The row carries components; no row carries adoption reports (Open questions 5).
-- the Product Team's **Product engineering** ("recording of the components its own product ships; confirmation of what it adopted"). The only context-map row between the two runs out to the team ("frameworks, standard billing integration"); nothing is recorded as coming back (Open questions 5).
+- the Product Team's **Product engineering** ("recording of the components its own product ships; confirmation of what it adopted"). It was decided that adoption counts from each product's shipped-component record (steward survey, Architecture & Standards 9), so the register reads those records; no team is asked to report. The only context-map row between the two runs out to the team ("frameworks, standard billing integration"); no row carries the shipped-component records in (Open questions 5).
 - the **Shared semantic model registry**, in Knowledge Engineering ("shared semantic models kept as a separate record, governed by the team that built each model").
 - Business Support's **Records management & retention** ("setting of the retention and legal-hold rules the register follows"). No context-map row carries those rules to the Technical Team (Open questions 5).
 
@@ -45,8 +54,8 @@ Candidate, from the graph: mode **deterministic**; provider **in-house**. Reason
 ## Starts when
 
 - The Technical Team recommends a component, a framework or a packaged innovation, or changes or withdraws a recommendation (`tech:journey/recommendation-register-upkeep`, stage 1; `tech:journey/recommended-component-watch`, stage 4; `tech:journey/build-or-buy-decision`, stage 6).
-- A team's adoption of something recommended is reported or confirmed: here, a product embedding the standard billing integration (`tech:journey/billing-service-sourcing-and-integration`, stage 7; `tech:journey/shared-component-lifecycle`, stage 4).
-- The teams that adopted something must be identified, for example to warn them of a fault (`tech:journey/component-fault-advisory`, stage 2).
+- A product's shipped-component record shows that it embeds something recommended: here, a product embedding the standard billing integration (`tech:journey/billing-service-sourcing-and-integration`, stage 7; `tech:journey/shared-component-lifecycle`, stage 4). Adoption counts from that record (steward survey, Architecture & Standards 9).
+- The teams that adopted something must be identified, for example to warn them of a fault (`tech:journey/component-fault-advisory`, stage 2), or to tell adopters that a reference architecture is retired (`tech:journey/reference-architecture-lifecycle`, stage 6; steward survey, Architecture & Standards 12).
 - The retention and legal-hold rules are applied to the register (`tech:journey/recommendation-register-upkeep`, stage 3).
 
 ## Ends when
@@ -61,12 +70,18 @@ Settled by a recorded decision or a catalog rule:
 - **Shared semantic models are not entered.** They stay a separate record in the Shared semantic model registry (same policy, point 2).
 - **Not the record of what a product ships.** Each Product Team records its own product's third-party and open-source components (same policy, point 3).
 - **A recommendation is not a requirement.** "Adoption is driven by demonstrated value. Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose). Recording a recommendation or an adoption asks nothing of a team.
+- **Billing is entered marked "required by policy".** The standard billing integration is in the register, marked so that the non-binding rule above does not apply to it; its binding force comes from the billing policy, not from the register (steward survey, Architecture & Standards 9; [one standard billing service](../policies/one-standard-billing-service-for-every-product.md)).
+- **Products' AI model dependencies are not kept here.** Model provider watch reads them from each product's shipped-component record (steward survey, Architecture & Standards 9).
+- **Adoption counts from shipped-component records.** No team is asked to report an adoption (steward survey, Architecture & Standards 9).
+- **A team's own purchase of a recommended component is an adoption (pt-085, 9 December 2026).** When a team buys a component Durion has recommended, within its limits and on its own contract, it is recorded in the register as an adoption, as for any adopter. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement; ordering under the shared contract adds no approval gate on the team's purchase.
+- **Ontology quality tooling is a component in the register.** Its adoption is shown by the team's own dependency record, with no report asked of the team (Technical steward-survey decisions, Knowledge Engineering 4).
+- **AI & Agent Engineering items.** Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with its adopters (AI & Agent Engineering 1).
+- **One owning record per fact.** The register owns only what was recommended and who adopted it; it refers to a product's shipped-component record, a shared semantic model and a data asset without owning them (Business Support steward-survey decisions, Data Management & Security 17). For a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Data Management & Security 6).
 - **Retention and legal hold.** The register is a record the Technical Team keeps itself; Records management & retention sets the rules and the holder carries them out, including suspending disposal under a legal hold ([policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md), Business Support, draft).
 
 Not settled; each is an open question:
 
 - What counts as a recommendation (Open questions 1).
-- How an adoption comes to be recorded (Open questions 2).
 - When the register is reconciled with what products ship (Open questions 3).
 - Who outside the Technical Team may read it (Open questions 4).
 - How long an entry is kept (Open questions 6).
@@ -96,8 +111,8 @@ None. The register names what was recommended and which *teams* adopted it (grap
 
 ## Open questions
 
-1. **What counts as a recommendation.** The decision says "components and packaged innovations"; the graph adds "frameworks". Journeys that release reference architectures, a design system, generators and the Technical Team's own pipeline and agent tooling also use the register. Whether each release of a maintained component is an entry, or only the component, is not recorded either.
-2. **How an adoption comes to be recorded.** The graph names the adopting team's "confirmation of what it adopted"; the mode reason has a system update "from recommendation and adoption events"; the register-upkeep journey reconciles with products' shipped-component records. Which of these makes an adoption count, and whether a team is ever asked to report, is not recorded. For the standard billing integration every product embeds it, yet no source says the embedding is reported.
+1. **What counts as a recommendation.** The decision says "components and packaged innovations"; the graph adds "frameworks". It was decided that the standard billing integration is entered, marked "required by policy" (steward survey, Architecture & Standards 9), and that every released version of an item AI & Agent Engineering releases is entered (Architecture & Standards 10, citing AI & Agent Engineering 1). Whether other releases (reference architectures, a design system, pipeline tooling) are entered per version or only per item is not recorded.
+2. **How an adoption comes to be recorded.** Decided (steward survey, Architecture & Standards 9): adoption counts from each product's shipped-component record; no team is asked to report. The graph's contributing description ("confirmation of what it adopted") and the mode reason's "adoption events" are to follow; no context-map row carries the shipped-component records in (Open questions 5). Needs agreement from `tech-ai-agent-engineering` for model dependencies, which Model provider watch reads from the same records.
 3. **Reconciliation.** "When reconciliation happens is not decided" (gap, `tech:journey/recommendation-register-upkeep`, stage 2).
 4. **Reading from outside the team.** Journeys in Business Support (vulnerability remediation, open-source licence clearance) and Management (retiring a standard) use the register; no context-map row gives either team access.
 5. **Links the graph has and the context maps do not:** adoptions from Product engineering into the register; packaged innovations' adoptions from Packaging & dissemination; the retention and legal-hold rules from Records management & retention; the register out to Business Support and the Management Team.

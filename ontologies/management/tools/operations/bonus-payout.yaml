@@ -18,38 +18,43 @@ operations:
     purpose: "Take the bonus allocations a team has passed on into Payroll & benefits, as allocated."
     kind: command
     when_to_use: >-
-      Use it when a Product Team's bonus allocations from its profit participation reach
-      Payroll & benefits. It records what the team allocated, to whom and from which team.
+      Use it when any team's bonus allocations from its profit participation reach Payroll &
+      benefits; every team's allocation takes this one route, as it arrives (steward survey Human
+      Resources 13). It records what the team allocated, to whom and from which team.
     when_not_to_use: >-
       Do not use it to set, change, question or approve an allocation or a bonus structure;
-      those are the team's own decisions. It pays nothing.
+      those are the team's own decisions. Do not use it while the team's consensus fails. It pays nothing.
     inputs:
       - fact: "The team's bonus allocations"
         from: "pt:subdomain/profit-participation-allocation"
         personal_data: true
         required: always
-        note: "An input fact from the team, not a request for approval. No cross-domain contract carries it yet."
-      - fact: "That the allocations are the team's consensus decision"
+        note: "An input fact from the team, not a request for approval, sent from Profit participation allocation's own record; it may be 'nothing allocated', or a correction before payment (Product Team Finance 4). Only the Product Team's row exists; no context-map row carries the other teams' allocations. No cross-domain contract carries it yet."
+      - fact: "That the allocations are the team's recorded consensus decision"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
-        required: open
-        note: "Open: whether the payout must be shown it."
-      - fact: "The bonus portion of the team's profit participation"
+        required: always
+        note: "Checked before money moves (steward survey Human Resources 13)."
+      - fact: "The total the allocations are checked against"
         from: "open"
         personal_data: false
-        required: open
-        note: "Open: no context-map row carries it to Payroll & benefits."
+        required: always
+        note: "The total is checked against the team's bonus portion (steward survey Human Resources 13; Product Team Finance 3); from where the portion comes is open."
+      - fact: "For the Management Team's own allocation: the board-approved profit rules"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "When the allocation is the Management Team's (steward survey Human Resources 13)."
     outputs:
       - fact: "The bonuses to be paid"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
-    preconditions: [1, 3]
-    guarantees: [2, 4]
+    preconditions: [1, 3, 4]
+    guarantees: [2, 4, 5, 8]
     errors:
       - "mgmt.not-found.bonus-allocation-not-received"
       - "mgmt.not-ready.bonus-allocation-facts-missing"
-      - "mgmt.undecided.bonus-allocation-exceeds-bonus-portion"
-      - "mgmt.undecided.bonus-corporate-rules-not-defined"
+      - "mgmt.withdrawn.bonus-allocation-withdrawn"
     permission: "mgmt:permission/bonus-payout/record-bonus-allocations"
     callers:
       roles:
@@ -57,7 +62,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How the allocations reach Payroll & benefits, and which Product Team capability hands them over, are open (contract open question 3); so is whether anything is tested against the bonus portion or corporate bonus rules (contract open questions 1 and 2)."
+    open_note: "Profit participation allocation hands the allocations over (Product Team Finance 4), but no cross-domain contract or row for the other teams carries them (contract open question 3), and the source of the bonus portion is open. Nothing is tested against the corporate bonus rules (Product Team Finance 3)."
 
   - id: "mgmt:operation/bonus-payout/issue-bonuses-for-payment"
     purpose: "Pass the recorded bonuses to payroll so that each is paid to the person it names, as allocated."
@@ -79,11 +84,11 @@ operations:
         from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
         required: always
-      - fact: "That each person named is a current employee and a member of the allocating team"
-        from: "mgmt:subdomain/employment-separation"
+      - fact: "That each person named is a member of the allocating team"
+        from: "open"
         personal_data: true
-        required: open
-        note: "Open: what is checked before paying is not decided."
+        required: always
+        note: "A fact check only (Product Team Finance 3); the source is not named."
       - fact: "That withholding is set up for each person"
         from: "mgmt:subdomain/payroll-benefits"
         personal_data: true
@@ -95,12 +100,15 @@ operations:
       - fact: "The cost of the bonuses, by team"
         to: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+      - fact: "A failing item, with its reasons"
+        to: "pt:subdomain/profit-participation-allocation"
+        personal_data: true
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "mgmt.not-found.bonus-allocation-not-received"
+      - "mgmt.not-ready.bonus-allocation-facts-missing"
       - "mgmt.not-found.allocated-person-not-on-payroll"
-      - "mgmt.undecided.bonus-allocation-checks-not-defined"
       - "mgmt.withdrawn.bonus-allocation-withdrawn"
       - "mgmt.not-ready.payroll-rules-not-published-for-work-location"
     permission: "mgmt:permission/bonus-payout/issue-bonuses-for-payment"
@@ -110,7 +118,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The checks before paying, the pay cycle and where the approval before money moves sits are open (contract open questions 1 and 4); the cost reaches the books with the pay run's payroll costs, a row with no cross-domain contract."
+    open_note: "The checks before paying (recorded decision, current employee, team member, total within the bonus portion) and what follows a failed check (only the failing item is returned, with reasons) are settled (steward survey Human Resources 13; Product Team Finance 3). No code yet names a failing item for team membership or the total. The pay cycle and where the approval before money moves sits are open (contract open question 4). The cost reaches the books with the pay run's payroll costs, a row with no cross-domain contract."
 
   - id: "mgmt:operation/bonus-payout/check-bonus-payout"
     purpose: "Say whether the bonuses a team allocated have been paid."
@@ -146,7 +154,7 @@ operations:
 
 open_questions:
   - "The row 'Bonus allocations from the team's profit participation' (Product Teams to Payroll & benefits) has no cross-domain contract, and the Product Team owns what is exposed; no event is defined here, and the allocations are named as an input fact."
-  - "What is checked before paying, and what follows a failed check, is not decided; a builder or buyer cannot fix the behaviour of issue-bonuses-for-payment until it is."
+  - "What is checked before paying, and what follows a failed check, are settled (steward survey Human Resources 13; Product Team Finance 3); no error code yet covers an unrecorded decision, a Management Team allocation without board-approved rules, or a failing item."
   - "No operation moves money: payment happens in the pay run, which is not designed yet (payroll processing's secondary mode has a role holder approve each pay run)."
-  - "Allocations from the Business Support, Technical and Management Teams are not designed here; no context-map row carries them."
+  - "Allocations from the Business Support, Technical and Management Teams take the same operations (steward survey Human Resources 13), but no context-map row carries them yet, so only the Product Team's source is named."
   - "The AI-agent and personal-data flags are drafts, not reviewed by Data Management & Security."

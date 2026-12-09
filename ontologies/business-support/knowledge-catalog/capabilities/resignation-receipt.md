@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - mgmt:catalog/invariant/only-management-ends-employment
   - mgmt:catalog/contract/offboarding
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
 ---
 
 # Resignation receipt
@@ -66,6 +67,7 @@ Settled by a source:
 - **The employment side of a resignation.** Not this capability: a resignation "starts in the member's own team, in Membership & hiring, and passes to Employment & separation for the employment side" (Business Support and Management domain maps, Decisions from review, "Where is a team member's resignation handled?"). The team ends nobody's employment ([Only the Management Team ends employment](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)).
 - **A person who is not a member of the Business Support Team.** Not received here: a resignation starts in the member's own team (same decision).
 - **A departure that is not the member's own resignation** (termination, transfer, another separation). Not this capability: the team's side is `bss:journey/member-departure-other-separation`, which does not use it.
+- **The team keeps its membership; access waits for the handover.** The team records a member's membership change in Membership & hiring, and reallocates the member's responsibilities by consensus (Member departure handover); access revocation, which joiner and leaver setup in the Management Team triggers, comes after the team's handover (steward survey, Data Management & Security 8, 7 December 2026). Which capability of Membership & hiring records the membership change is not named in the graph.
 
 Not settled; each is an open question:
 

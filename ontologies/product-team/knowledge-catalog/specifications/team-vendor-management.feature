@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/team-vendor-management
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team; ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10); ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
 # Roles are candidates from the graphs. "Team vendor record" is a proposed name for what the capability keeps.
 # The approval by the Team purchasing coordinator rests on the graph's candidate mode (AI-led and human-approved).
 # Not specified because undecided: who decides a renewal, a renegotiation or an exit; what a performance review
@@ -39,6 +39,31 @@ Feature: Team vendor management
     Given the Vendor relationship advisor of the Business Support Team has given advice about a team vendor
     Then the Business Support Team neither approves nor refuses anything about the vendor
     And the team vendor record changes only on the Team purchasing coordinator's approval
+
+  # Decision: Procurement Advisory 3 (Business Support); Legal 10 (renewals and exits are decided in Purchasing & outside services)
+  Scenario: The team is warned before a notice date when renewal advice is not ready
+    Given a team vendor's contract has a notice date ahead
+    And renewal advice for the vendor is not ready
+    When the Business Support Team warns the team
+    Then the team is warned before the notice date
+    And unapproved advice is not released
+    And the renewal decision stays in Purchasing & outside services
+
+  # Decision: Legal 11 (Business Support)
+  Scenario: A single team vendor's exit is helped by Contract support
+    Given the team has decided to leave one of its vendors
+    When the team asks Contract support for help ending the contract
+    Then Contract support helps with the ending of that contract
+    And what the contract obliges on the return of data passes to the capability that recovers the data
+    And Contract support ends nothing for the team
+
+  # Decision: pt-082 (open register, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md; agreed with bss-data-management-security)
+  Scenario: An incident summary is taken in and holds nothing up
+    Given a vendor of the team is failing because of a security incident
+    When Business Support sends the summary of the incident's outcome and the notification decision, without the incident record
+    Then the team records the summary against the vendor
+    And nothing in the team's handling of the vendor waits for the summary
+    And no incident record reaches the team
 
   # Rule: bss policies/retention-schedule-and-legal-holds-reach-everything
   Scenario: Vendor records under a legal hold are kept

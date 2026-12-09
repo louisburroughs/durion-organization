@@ -21,11 +21,11 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/graduate-intake/record-graduate-received"
-    purpose: "Record that a graduate hire placed in the Technical Team has been received for onboarding."
+    purpose: "Record that a graduate hire whose placement the role holder decided and whom the Technical Team admitted by consensus (no comparison) has been received for onboarding."
     kind: command
     when_to_use: >-
-      Use it when the Management Team has placed a graduate hire in the Technical Team as an employee.
-      The placement is an input fact, not a request to approve.
+      Use it when the role holder has decided a graduate hire's placement in the Technical Team and
+      the team has admitted the graduate by consensus. Both are input facts, not requests to approve.
     when_not_to_use: >-
       Do not use it for a person who is not yet employed or not handed to the team, or to identify whom
       to place. It hires nobody and places nobody, and takes in nothing about a person from a university.
@@ -40,20 +40,19 @@ operations:
         personal_data: true
         required: always
         note: "Open: what makes a hire a graduate hire, and where the fact comes from (contract open question 3)."
-      - fact: "The Technical Team's own selection of the graduate"
-        from: "open"
+      - fact: "The team's admission"
+        from: "tech:subdomain/membership-hiring"
         personal_data: true
-        required: open
-        note: "Open: no rule says whether it is needed (contract open question 2)."
+        required: always
+        note: "Admission by the Technical Team's consensus (Talent Development 7). No context-map row carries it yet."
     outputs:
       - fact: "The graduate hire, received for intake"
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 5]
     errors:
       - "tech.not-ready.person-not-handed-over"
-      - "tech.undecided.placement-or-own-selection"
       - "tech.undecided.graduate-hire-not-defined"
       - "tech.undecided.graduate-source-exchange-not-defined"
       - "tech.declined.outside-graduate-intake"
@@ -64,7 +63,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Placement or own selection, what a graduate hire is, and where the capability belongs in the placement journey are open (contract open questions 1 to 3)."
+    open_note: "What a graduate hire is is open (contract open question 3). The code for a graduate not admitted (`tech.not-ready.person-not-admitted-by-team`) is in the error vocabulary."
 
   - id: "tech:operation/graduate-intake/record-intake-arrangements"
     purpose: "Record which Onboarding guide is assigned to a received graduate hire and that an initial assessment is scheduled."
@@ -129,11 +128,11 @@ operations:
       - fact: "The graduate hire, received into onboarding"
         to: "tech:subdomain/onboarding-capability-assessment"
         personal_data: true
-      - fact: "Feedback to the university or research partner"
+      - fact: "Feedback on graduates"
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 6]
     errors:
       - "tech.not-ready.guide-or-initial-assessment-not-arranged"
       - "tech.withdrawn.person-left-during-onboarding"
@@ -145,7 +144,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Where intake ends and New-hire onboarding starts is open (contract open question 5); feedback to a graduate source is undecided and nothing is sent (contract open question 4)."
+    open_note: "Where intake ends and New-hire onboarding starts is open (contract open question 5). Feedback is given from Talent Development's facts, to a research partner only after Management agreement and a research agreement (Talent Development 11); what may be shared about a named graduate is open, so nothing about a named person is sent (contract open question 4)."
 
   - id: "tech:operation/graduate-intake/list-graduates-in-intake"
     purpose: "List the graduate hires received and not yet passed on to onboarding, with what is still to be arranged for each."
@@ -182,7 +181,7 @@ events: []
 
 open_questions:
   - "No event is defined: the hand-over of a placed person crosses on the Management Team's cross-domain contract (mgmt:catalog/contract/talent-acquisition-to-onboarding-capability-assessment-placed-people), whose owner emits; it is named here as an input fact only."
-  - "No operation takes anything from, or tells anything to, a university or research partner: what the external-party row 'graduate hires' carries is open (contract open question 4)."
-  - "No operation covers stage 1 of mgmt:journey/technical-team-placement (identification of the person to place): what the capability does there is not recorded (contract open question 1)."
+  - "No operation takes anything about a named person from, or tells it to, a university or research partner: what may be shared about a named graduate is open (contract open question 4); a university is a separate kind of party handled in Talent Development (Experimentation & Innovation 11)."
+  - "No operation covers stage 1 of mgmt:journey/technical-team-placement: decided that intake takes no part in identifying whom to place (Talent Development 7)."
   - "The passes to New-hire onboarding and Capability assessment stay inside one subdomain; no cross-domain contract is needed."
   - "No review of the personal-data flags by Data Management & Security has been done."

@@ -6,11 +6,13 @@
 #          review, who owns disputes and litigation; chargebacks; who may request a legal hold),
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/lawsuit-defence, stages 2 and 3),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7; Data Management & Security 13)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims,
 #        bss:catalog/policy/who-may-request-a-legal-hold
-# Not covered, because undecided: how served papers pass from Governance; a claim by an employee or former
-# employee; when a vendor issue becomes a claim; what must be done by when after service; the release of the
+# Not covered, because undecided: how served papers pass from Governance; what passes back to Employment &
+# separation for a claim by an employee or former employee; when a vendor issue becomes a claim; what must be done by when after service; the release of the
 # hold. See Open questions in capabilities/lawsuit-and-claim-intake.md.
 Feature: Lawsuit and claim intake
 
@@ -46,3 +48,23 @@ Feature: Lawsuit and claim intake
     When the chargeback is brought to Disputes & claims as a claim
     Then it is not taken in as a claim
     And it stays in Revenue collection & billing operations
+
+  Scenario: Intake runs beside Legal's first reading
+    Given a claim has reached Disputes & claims
+    And Business Support's Legal domain has not yet given its first legal reading
+    When the Disputes and claims coordinator confirms the prepared claim record
+    Then the claim is recorded
+    And the first legal reading is added when it comes
+
+  Scenario: A claim by an employee comes straight from Employment & separation
+    Given an employee or former employee has brought a claim against the corporation
+    When Employment & separation passes it on
+    Then it reaches Disputes & claims directly
+    And it is taken in as any other claim
+
+  Scenario: A contract-obligation question that has become a dispute is taken in whole
+    Given Contract support has been advising on what a contract obliges
+    And the question has become a dispute
+    When Contract support passes the matter to Disputes & claims
+    Then the whole matter is taken in as a claim in Disputes & claims
+    And Contract support continues only as dispute case support

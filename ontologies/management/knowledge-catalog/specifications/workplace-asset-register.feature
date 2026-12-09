@@ -7,7 +7,8 @@
 #          Recovering technology from a leaver, outcome and stage 6),
 #          ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, where
 #          granting a new employee's access sits, 4 December 2026),
-#          mgmt:catalog/contract/offboarding (guarantee 3)
+#          mgmt:catalog/contract/offboarding (guarantee 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14 and other 18)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: the leaver side only (journey mgmt:journey/voluntary-separation). Registration on purchase, issue to a
 # joiner, loss, disposal, planning and the books are not covered.
@@ -39,3 +40,9 @@ Feature: Workplace asset register
     When no recovery of that device has been reported
     Then the register still shows the device as held by that person
     And the register itself recovers no device, closes no account and removes no access
+
+  Scenario: A returned device is shown on the role holder's confirmation alone
+    Given the register shows a workplace device as held by a departing employee
+    When the role holder who received the device confirms that it was returned
+    Then the register shows the device as no longer held by that person
+    And no further agreement is asked for

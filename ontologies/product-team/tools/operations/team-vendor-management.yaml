@@ -32,10 +32,10 @@ operations:
       or for a vendor every product depends on (Procurement holds those).
     inputs:
       - fact: "That a contract with an outside service provider has been signed, and the contract"
-        from: "open"
+        from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "No context-map row carries the signed contract to this subdomain (contract open question 2). Personal data only where the provider, its signatory or its contact is a person."
+        note: "From Outside service contracting, which receives the signature result (steward survey, Finance 12). No context-map row yet carries the result from the signer to this subdomain (contract open question 2). Personal data only where the provider, its signatory or its contact is a person."
       - fact: "The provider, its contract and the dates that matter for it, as drafted for the record"
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
@@ -63,7 +63,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted entry for the provider and its signed contract, before it is in the team vendor record."
     open: true
-    open_note: "Contract open questions 2 and 6: how the signed contract reaches this subdomain, and where the signed copy is kept."
+    open_note: "Contract open questions 2 and 6: no context-map row yet carries the signature result from the signer, and where the signed copy is kept is not recorded. Settled (Finance 12): the signed contract comes from Outside service contracting, and a provider is a team vendor only once signed."
 
   - id: "pt:operation/team-vendor-management/approve-vendor-record-entry"
     purpose: "Approve the drafted entry so that the signed contract is recorded and the provider is a team vendor."
@@ -186,6 +186,44 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "Contract open question 3: who outside the team may read the record is not agreed, so only Product Team roles are callers."
+
+  - id: "pt:operation/team-vendor-management/record-vendor-incident-summary"
+    purpose: "Record the summary of a security incident's outcome at a vendor and the notification decision, against that team vendor."
+    kind: command
+    when_to_use: >-
+      Use it when Business Support sends the summary after a vendor fails
+      because of an incident, so that the team can weigh a renewal or an exit.
+    when_not_to_use: >-
+      Never as a precondition of anything: no renewal, exit, order or filing
+      waits for it (pt-082). It never holds the incident record, only the
+      summary. It decides nothing.
+    inputs:
+      - fact: "The summary of the incident's outcome and the notification decision, without the incident record"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "Also from bss:subdomain/privacy-data-protection for the notification decision. A conditional input only; when a vendor fails because of an incident. No context-map row yet (to be drawn, pt-082)."
+    outputs:
+      - fact: "The summary, recorded against the team vendor"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: []
+    guarantees: [9]
+    errors:
+      - "pt.not-found.team-vendor-not-found"
+    permission: "pt:permission/team-vendor-management/record-vendor-incident-summary"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/team-purchasing-coordinator"
+      moment: before_effect
+      what_is_approved: "That the summary is recorded against the named team vendor."
+    open: true
+    open_note: "Added from FINAL-SET.md (pt-082, pt-088); the context-map row from Business Support is to be drawn, and the permission added when permissions are reassembled."
 
   - id: "pt:operation/team-vendor-management/dispose-vendor-records"
     purpose: "Dispose of vendor and purchase records whose retention period has passed and that no legal hold covers."

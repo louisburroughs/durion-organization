@@ -48,7 +48,7 @@ Candidate, from the graph. Mode: AI-autonomous. Provider: in-house. Reason: "Com
 
 - In general: a customer support request asks a question that Customer support interprets against the approved catalog (`pt:journey/support-request-resolution`, stages 2 and 4; `pt:journey/customer-complaint-resolution`, stage 2).
 - For a release: support is made ready to answer questions on what the release changes (`pt:journey/release-education-readiness`, stage 3; not covered in depth).
-- In this journey: a correction of an approved catalog entry has been approved and Customer support is told what was wrong and since when (`pt:catalog/contract/catalog-error-correction`, guarantee 3; its output "The correction notice" to Customer support, row "grounded answers"). Whether the notice crosses on that row with that content is not recorded (open question 2).
+- In this journey: a correction of an approved catalog entry has been approved and Customer support is told what was wrong and since when (`pt:catalog/contract/catalog-error-correction`, guarantee 3; its output "The correction notice" to Customer support, row "grounded answers"). The notice crosses on that row with that content (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`)).
 
 ## Ends when
 
@@ -70,7 +70,7 @@ Settled by the graph, the maps or a catalog contract:
 Not settled; each is an open question:
 
 - Whether and how customers given a wrong answer are told (gap on stage 7), and which customers received an answer resting on a given entry (gap on stage 2 of `pt:journey/wrong-answer-correction`).
-- What crosses with a correction (open question 2), the sampling (open question 3), and the route back for a suspected wrong meaning (open question 4).
+- The sampling (open question 3), and the route back for a suspected wrong meaning (open question 4).
 
 ## Rules it depends on
 
@@ -97,7 +97,7 @@ Jurisdiction: answers composed by AI go to customers in the US, and possibly Can
 ## Open questions
 
 1. **Customers given a wrong answer** (gap on stage 7 of `pt:journey/catalog-error-correction`): whether and how they are told, and which capability tells them. `pt:journey/wrong-answer-correction` puts the notice in Support request handling (stage 4) and names no capability that traces which customers received an answer from a given entry (gap on its stage 2).
-2. **What crosses with a correction.** Catalog error correction lists Customer support (row "grounded answers") among those told what was wrong and since when, but the grounded-answers contract exposes only "That the published language has changed" (`pt:catalog/contract/catalog-error-correction`, open question 4).
+2. **What crosses with a correction.** *Settled (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13):* the correction notice, with what was wrong and since when, crosses to Customer support on the row "grounded answers", and the grounded-answers contract exposes it.
 3. **Sampling.** Which role samples answers afterwards, how often, and what follows a wrong answer found in a sample; the mode reason names no role.
 4. **Route back to the catalog.** How Customer support reports a meaning it finds wrong or missing; no context-map row runs from Customer support to Catalog stewardship & change control (grounded-answers contract, open question 2).
 5. **Reusable answers.** Whether reusable answers are kept in Customer support or are help content kept in Customer onboarding & education; the graph's contributing edge of the Education content author does not say.

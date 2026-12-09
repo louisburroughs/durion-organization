@@ -67,7 +67,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the outside tax firm is instructed, and what is given to it."
     open: true
-    open_note: "Which returns are due, and whether and how an outside tax firm is engaged, are open (contract open questions 1 and 2)."
+    open_note: "One outside tax firm prepares the returns from the records Durion supplies, and a Finance role approves (Finance & Investor Relations 11). Which returns are due, and how the firm is engaged, are open (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/tax-return-preparation/record-prepared-return"
     purpose: "Record the prepared return the outside tax firm hands back, for review."

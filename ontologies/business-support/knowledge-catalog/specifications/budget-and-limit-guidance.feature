@@ -4,22 +4,26 @@
 # capability: bss:capability/budget-and-limit-guidance
 # sources: ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement", "Funding",
 #          "Buying services from outside"; Decisions from review, "Who sets the limits ..." and "Who buys, and who advises?"),
-#          ontologies/business-support/domain-models/context-map.md (rows "team budgets" and "sourcing and vendor advice")
+#          ontologies/business-support/domain-models/context-map.md (rows "team budgets" and "sourcing and vendor advice"),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/alternatives-when-a-plan-does-not-fit,
 #        pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers a planned purchase above an outside-buying limit, the review after the guidance is given,
-# or which budget is used while a budget is being set: each is an open question in the capability entry.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-054)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 16)
+# No scenario covers a planned purchase above an outside-buying limit, what follows when the review finds guidance
+# wrong, or whether the current period's budget counts while the next is being set: each is an open question in the
+# capability entry.
 Feature: Budget and limit guidance
   Advises a team on how to buy within its budget and the outside-buying limits the Management Team sets.
   The team buys; guidance never becomes approval.
 
   Background:
     Given a Product Team that has stated what it plans to buy from outside
-    And the outside-buying limits set by the Management Team are published in the service catalog
 
   Scenario: A team is shown how its planned buying fits within its budget and the published limits
-    Given the team's budget is known to Sourcing & purchasing advice
+    Given the outside-buying limits set by the Management Team are published in the service catalog
+    And the team's budget is known to Sourcing & purchasing advice
     When the team asks the Business Support Team for budget and limit guidance
     Then the team receives guidance on how its planned buying fits within its budget
     And the team receives guidance on how its planned buying fits within the published outside-buying limits
@@ -34,6 +38,7 @@ Feature: Budget and limit guidance
     And no charge for the guidance is made to the team
 
   Scenario: Guidance states the limits as published and changes none
+    Given the outside-buying limits set by the Management Team are published in the service catalog
     When budget and limit guidance is given
     Then each outside-buying limit is stated as the service catalog publishes it
     And no limit is set, changed or waived by the guidance
@@ -44,3 +49,23 @@ Feature: Budget and limit guidance
     Then the guidance states that the planned buying does not fit the budget
     And the team is pointed to the funding, phasing or cost alternatives that Financial Advisory sets out
     And the choice among them stays with the team
+
+  Scenario: Limits with no values are recorded as not given and the journey goes on
+    Given the outside-buying limits have no published values
+    When the team asks the Business Support Team for budget and limit guidance
+    Then the guidance on the limits is recorded as "not given, values missing"
+    And no planned buying is presented as within or above a limit
+    And the team's journey goes on without waiting for the limits
+
+  Scenario: No budget to guide within is recorded as not given and the journey goes on
+    Given no budget exists for the team's planned buying
+    When the team asks the Business Support Team for budget and limit guidance
+    Then the guidance on the budget is recorded as "not given, values missing"
+    And no fit within a budget is stated
+    And the team's journey goes on without waiting for a budget
+
+  Scenario: The guidance is reviewed by a person before the team receives it
+    Given budget and limit guidance has been prepared for the team
+    When the Sourcing advisor has not yet reviewed it
+    Then the guidance is not given to the team
+    And the review is of the guidance and not of the team's purchase, order or budget

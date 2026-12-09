@@ -77,6 +77,12 @@ operations:
         from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
+        note: "Nothing is recorded or passed on while consensus fails; a deadlock gets direction only (steward survey decisions, Human Resources 13 and Team Management 2)."
+      - fact: "The effect of a profit-rule change, on a modelled figure that states the effective date"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: conditional
+        note: "When a profit rule changes; given before the effective date (steward survey decision, Financial Advisory 11)."
     outputs:
       - fact: "How the team decided its share is used"
         to: "mgmt:role/board-member"
@@ -85,7 +91,7 @@ operations:
         to: "mgmt:role/management-budget-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 5, 6]
+    guarantees: [2, 3, 5, 6, 7, 9, 10]
     errors:
       - "mgmt.not-ready.management-profit-share-not-calculated"
       - "mgmt.undecided.management-profit-share-not-set"
@@ -157,14 +163,14 @@ operations:
         personal_data: true
         required: always
     outputs:
-      - fact: "Which member is allocated which bonus, from the Management Team's share"
+      - fact: "Which member is allocated which bonus, from the Management Team's share, with the team's recorded decision"
         to: "mgmt:subdomain/payroll-benefits"
         personal_data: true
       - fact: "The part allocated to other uses: a use and an amount"
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.profit-share-allocation-not-approved-by-board"
       - "mgmt.undecided.profit-share-allocation-route-to-payroll"
@@ -177,7 +183,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 and 5: no agreed message carries the Management Team's bonuses to Payroll & benefits, and uses other than payments to members have no named path."
+    open_note: "Contract open questions 3 and 5: Bonus payout's one route takes the Management Team's bonuses (steward survey decision, Human Resources 13), but no context-map row or message carries it yet; uses other than payments to members have no named path."
 
 events: []
 

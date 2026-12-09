@@ -18,6 +18,10 @@ sources:
   - pt:catalog/contract/consensus-decision-making
   - pt:catalog/contract/member-departure-handling
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
 ---
 
 # Member removal from team
@@ -51,7 +55,7 @@ Candidate, from the graph: mode **human-only**; provider **in-house**. Reason gi
 
 ## Starts when
 
-Members raise that a member should leave the team (`pt:journey/member-removal`, trigger). In that journey the removal decision is stage 2, after an attempt to resolve the concern; whether that attempt is required is not defined (journey gap; open question 2).
+Members raise that a member should leave the team (`pt:journey/member-removal`, trigger). The removal is raised and recorded first; the recorded removal is then the occasion of a TMLU review (or a direct renegotiation), which is a condition before the team decides the removal. A member with no TMLU skips the review with a recorded reason, and a review already open closes as overtaken (steward survey, Management 10 and 12, 7 December 2026).
 
 ## Ends when
 
@@ -65,12 +69,13 @@ Settled by a source:
 - **A removal is not a termination decision and starts no offboarding.** The Management Team's termination decision never treats a removal as one (`mgmt:catalog/contract/termination-decision`, guarantee 2), and offboarding starts on no team's removal alone (`mgmt:catalog/contract/offboarding`, guarantee 4).
 - **A removal is not a resignation.** It is not the member's own act and is not passed on as one (`pt:catalog/contract/member-departure-handling`; code `pt.not-permitted.team-removal-not-a-resignation`).
 - **The decision is the team's, by consensus, never by voting** ([consensus, never voting](../invariants/consensus-not-voting.md)). Without consensus nobody is removed.
-- **No AI agent takes part** (graph mode, a candidate).
+- **No AI agent takes part** (graph mode, a candidate), and no AI agent prepares the comparison of the member's commitments for the review (steward survey, Management 12).
+- **Resolution comes first.** A TMLU review or direct renegotiation is a condition before a removal is decided; Business Support's coaching stays offered and is never a condition (steward survey, Management 10).
+- **A personal stake.** A member with a personal stake in the removal declares it and stands aside (steward survey, Management other 18).
 
 Not settled; each is an open question:
 
-- Whether resolution must be attempted before a removal.
-- Whether the member concerned takes part in the consensus, and what the conflict-of-interest rule requires.
+- Whether the member concerned counts as having a personal stake and so takes no part in the consensus.
 - Whether a removal leads to termination or to redeployment, and what the team passes to Employment & separation.
 - A removal the team cannot agree on.
 - What becomes of the removed member's TMLU record.
@@ -103,8 +108,8 @@ That members have raised that a named member should leave, the team's decision, 
 ## Open questions
 
 1. **No context-map row** carries a removal, or the employment question that follows one, from Membership & hiring to Employment & separation. The graph relation, `pt:journey/member-removal` (stage 5) and `mgmt:journey/termination` (stage 1) show a hand-over; the only rows from Membership & hiring to the Management Team are "hiring procedures & conditions ⇄ hires" and the resignation.
-2. **Whether resolution must be attempted before a removal** (journey gap, stage 1). The operating model's progression for an unfulfilled commitment is evidence only.
-3. **Whether the member concerned takes part in the consensus** (journey gap, stage 2), and what the conflict-of-interest rule requires; its content is not recorded.
+2. Settled; no longer open: **resolution before a removal.** A TMLU review or direct renegotiation is a condition; the removal is raised and recorded first, then reviewed (steward survey, Management 10 and 12). `pt:journey/member-removal` gains a raising stage (listed for the graph).
+3. **Whether the member concerned takes part in the consensus** (journey gap, stage 2). Settled: the conflict-of-interest rule requires a member with a personal stake to declare it and stand aside (steward survey, Management other 18). Settled (open register, pt-099): the member whose removal is decided is such a member: they declare the stake, stand aside and are heard first.
 4. **What a removal leads to.** "Whether a team removing a member from the team leads to termination or to redeployment is not decided" (`mgmt:journey/termination`, stage 1, gap); how a removed member finds another team is not defined (`pt:journey/member-removal`, stage 5, gap); the invariant's first open question is the same point.
 5. **A removal the team cannot agree on.** The recorded route for a failed consensus (Business Support's consensus facilitation, then escalation, the outcome returning the matter to the team) was decided for hiring decisions only.
 6. **The removed member's TMLU record**, and the original for a termination case: no capability covers passing it to Governance (`pt:journey/member-removal`, stage 5, gap).

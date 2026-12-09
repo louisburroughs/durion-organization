@@ -5,11 +5,11 @@
 # sources: ontologies/technical/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode reason, relation to Project management and
 #          role edges of the capability), ontologies/technical/domain-models/journey-map.md
-#          (new-hire-onboarding-and-assessment stage 7; first-tmlu-agreement stages 1 and 2)
+#          (new-hire-onboarding-and-assessment stage 7; first-tmlu-agreement stages 1 and 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1; Talent Development 7,
+#          9 and other 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
 # rules: none in the Technical Team's catalog; consensus follows mgmt:catalog/capability/common-consensus-decision-making
-# Not specified because undecided: whether a placed new hire is a member on placement alone; how the
-# development plan and the first responsibilities relate; whether every allocation needs the team's consensus;
-# which capability sets the responsibilities out; where the allocation is recorded.
+# Not specified because undecided: which capability sets the responsibilities out; where the allocation is recorded.
 # See Open questions in capabilities/responsibility-allocation.md.
 Feature: Responsibility allocation
   Allocating the Technical Team's responsibilities among its members.
@@ -19,9 +19,15 @@ Feature: Responsibility allocation
 
   Scenario: A new member's first responsibilities are allocated by agreement
     Given a person has joined the Technical Team as a member
-    When the member and the team agree which responsibilities the member takes
+    When the member and the affected colleagues agree which responsibilities the member takes
     Then each of those responsibilities is held by the member
     And the allocated commitments are available to the Work coordinator for planning the team's work
+
+  Scenario: An agreed allocation needs no whole-team consensus
+    Given a responsibility has been proposed for a member
+    When the member and the affected colleagues agree to the allocation
+    Then the responsibility is held by the member
+    And no consensus decision of the whole team is needed
 
   Scenario: No responsibility is allocated to a member who has not agreed to take it
     Given a responsibility has been proposed for a member
@@ -40,3 +46,21 @@ Feature: Responsibility allocation
     Given an AI agent has shown the members' load, skills and the gaps in the allocation
     When no member has agreed to take a responsibility
     Then nothing is allocated on what the AI agent has shown
+
+  Scenario: The team's needs are identified before responsibilities are allocated
+    Given the team identifies its needs with Business Support's TMLU facilitation
+    When responsibilities are to be allocated
+    Then the needs are identified first
+    And the allocation follows them
+
+  Scenario: Allocation comes before the TMLU is negotiated
+    Given a new member's first responsibilities have been agreed
+    When the member's first commitments are taken up
+    Then they are negotiated with the member and the affected colleagues in TMLU negotiation
+    And the development plan is weighed there, not in the allocation
+
+  Scenario: Nothing is allocated to a placed person the team has not admitted
+    Given the role holder has decided a person's placement in the Technical Team
+    And the Technical Team has not admitted the person by consensus
+    When a responsibility is to be allocated to the person
+    Then nothing is allocated to the person

@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/records-disposal]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/retention-schedule-management, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/non-hire-record-disposal]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/capability/retention-schedule-management, bss:catalog/capability/legal-hold-handling, bss:catalog/capability/non-hire-record-disposal, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)", "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)", "ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)"]
 ---
 
 # Records disposal
@@ -51,6 +51,11 @@ Settled by a recorded source:
 - **Nothing is disposed of before its published period has passed, and nothing on an assumed period** (Retention schedule management: a published period applies to every record of its kind; where none is published, "dispose of nothing on an assumed period").
 - **Disposal is evidenced** (graph description: "in a controlled, evidenced way").
 - **The disposal method is approved by a role before it is used** (graph, mode reason; candidate).
+- **Each disposal checks for holds again when it takes effect** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 14). Legal hold handling notifies every holder; a check made when the disposal was planned is not enough.
+- **Wiping workplace equipment is disposal of copies**, started by the retirement schedule once the records are preserved (Data Management & Security 14; needs agreement from `mgmt-shared-operations`).
+- **Records inside a product are disposed of by a named Product Team capability** (Data Management & Security 14). Named (open register bss-039, decided 9 December 2026): `pt:capability/backup-and-restore-operation` (DevOps) disposes of product records held in production, including backups, to the retention schedule and after a fresh check for legal holds, and reports the disposal back to this capability; disposal of a closed customer's data stays in `pt:capability/customer-environment-closure`. The roles are: disposal of product-held records names the Product engineer role beside the Site reliability engineer role, and before a product's switch-off data under legal hold is preserved first (Product Team steward survey, Product Development 12).
+- **Applicant records are disposed of by their holder, Candidate screening support**, through Non-hire record disposal, under Records management & retention's rules (Business Support steward survey, People Enablement 2).
+- **Records still to be kept from a retired tools-development sandbox** move to a Technical Team record store under Records management & retention's rules (Technical steward survey, Experimentation & Innovation 1). The store sits in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule and, where personal data is in it, as a restricted store with a named holder (open register tech-047, decided 9 December 2026).
 
 Not settled; each is an open question:
 
@@ -101,6 +106,6 @@ The Management RAG's research notes behind [Employment and payroll records an em
 4. **The disposal method** is not written for any kind of record, nor is what makes disposal "controlled".
 5. **What an exception is** (the mode reason says a role approves "the disposal method and exceptions"), and whether a holder may ask for one.
 6. **What evidence a holder returns, and whether Records management & retention checks it** (gap in `bss:journey/retention-and-disposal-cycle`, stage 6).
-7. **How this capability and [Non-hire record disposal](non-hire-record-disposal.md) divide** for applicant records: both are used at the same stage of `bss:journey/applicant-record-lifecycle`.
+7. **How this capability and [Non-hire record disposal](non-hire-record-disposal.md) divide** for applicant records. Decided (People Enablement 2): Candidate screening support holds the applicant record and carries out disposal of a non-hire record, so Non-hire record disposal disposes and this capability sets only the rules. Both are still used at the same stage of `bss:journey/applicant-record-lifecycle` in the graph.
 8. **Whether a retired system's vendor holds copies**, and who sees to their disposal. A contract term for return and deletion would sit in Contract support; nothing records it. Needs agreement from `bss-legal`.
 9. **Which system, if any, holds the records Records management & retention holds itself** (the restricted repositories), so that the "records it holds itself" can be named.

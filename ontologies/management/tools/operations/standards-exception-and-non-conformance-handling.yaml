@@ -54,15 +54,15 @@ operations:
     purpose: "Record a report that a product or service does not meet an approved standard."
     kind: command
     when_to_use: >-
-      Use it when a certification audit, a pipeline check, a review or a team reports a shortfall against an approved standard.
+      Use it when a check a team chose to run, a review or a team reports a shortfall against an approved standard.
     when_not_to_use: >-
-      It corrects nothing and gates nothing; correction is the team's own work.
+      It corrects nothing and gates nothing; correction is the team's own work. Do not use it for certification findings, which go to Compliance (Shared Operations 3).
     inputs:
       - fact: "The report of a shortfall"
-        from: "mgmt:subdomain/standards"
+        from: "open"
         personal_data: false
         required: always
-        note: "Certification findings come from the same subdomain; other sources have no context-map row."
+        note: "Certification findings go to Compliance (Shared Operations 3); the Technical Team's checks and Compliance's control testing have no context-map row to Standards."
       - fact: "The approved standard concerned"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -72,7 +72,7 @@ operations:
         to: "mgmt:role/standards-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 6, 7, 9, 10]
     errors:
       - "mgmt.not-found.standard-not-published"
       - "mgmt.undecided.shortfall-report-link-not-agreed"
@@ -112,11 +112,9 @@ operations:
         to: "mgmt:role/standards-steward"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 6, 8]
     errors:
       - "mgmt.not-ready.exception-advice-not-received"
-      - "mgmt.undecided.exception-to-policy-or-obligation-route"
-      - "mgmt.undecided.uncorrected-shortfall-handling"
     permission: "mgmt:permission/standards-exception-and-non-conformance-handling/propose-assessment"
     callers:
       roles:
@@ -124,8 +122,8 @@ operations:
         - "mgmt:role/chief-technology-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "What may follow a shortfall, and exceptions to a standard embedding a policy or obligation, are open (contract open questions 1 and 2)."
+    open: false
+    open_note: "Settled by Shared Operations 3: a shortfall leads to an exception request with the risk registered and the standard applying meanwhile; a security-policy exception is for Security policy & risk and a legal obligation cannot be excepted. Codes for those two refusals are to be defined (contract, Error behaviour)."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/approve-exception"
     purpose: "Grant a team's request for an exception, after the Technical Team's advice, and tell the team."
@@ -147,7 +145,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 6, 8]
     errors:
       - "mgmt.not-ready.exception-advice-not-received"
       - "mgmt.undecided.exception-risk-link-not-agreed"
@@ -159,7 +157,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Conditions, end dates and the hand-over of risk to Enterprise risk are open (contract open questions 3 and 4)."
+    open_note: "The risk goes to the enterprise risk register (Shared Operations 3), but no context-map row carries it yet; conditions and end dates are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
     purpose: "Refuse a team's request for an exception, after the Technical Team's advice, and tell the team."
@@ -239,6 +237,6 @@ events:
     operation: "mgmt:operation/standards-exception-and-non-conformance-handling/decline-exception"
 
 open_questions:
-  - "No operation decides what follows a shortfall: the options are not set (contract open question 1)."
+  - "No operation decides what follows a shortfall: by Shared Operations 3 the team asks for an exception (record-exception-request) and the standard applies meanwhile."
   - "The Technical Team's advice arrives on a row the Technical Team owns; it is an input fact here, with no event."
   - "No context-map row to Enterprise risk, so no event carries the accepted risk."

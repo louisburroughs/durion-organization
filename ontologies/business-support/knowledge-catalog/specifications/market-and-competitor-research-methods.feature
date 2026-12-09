@@ -2,9 +2,8 @@
 # status: draft
 # steward: TBD
 # capability: bss:capability/market-and-competitor-research-methods
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)
 # Roles named here are candidate roles from the graph; none is agreed.
-# No scenario covers the Management Team's use for corporate market
-# intelligence: whether the capability serves it is open (entry, open question 1).
 Feature: Market and competitor research methods
   Teams are given methods to size a market and to analyse competitors
   and substitute products for their own product. Business Support
@@ -16,6 +15,14 @@ Feature: Market and competitor research methods
     Then the team sizes its own market with it
     And the team analyses its own competitors and substitute products with it
     And no team needs an approval to use the method
+
+  Scenario: The Management Team gathers its own corporate market intelligence with the methods
+    Given the marketing methods steward has approved a market and competitor research method
+    And the corporate strategy is due for renewal
+    When the Management Team gathers market intelligence
+    Then the Management Team uses the approved method itself
+    And no approval is needed to use it
+    And Business Support makes no study for it
 
   Scenario: Business Support supplies methods, not research
     Given a team holds the market and competitor research methods

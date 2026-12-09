@@ -15,6 +15,12 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
 ---
 
 # Team decision record: capability contract
@@ -26,7 +32,7 @@ Promises the members of a Product Team that what the team decision record shows 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's decision | What the team decided by consensus, and on which matter | Consensus decisions & escalation (Consensus decision-making) | depends on the decision; none for a bonus structure. Held in Consensus decisions & escalation, the team's own records | always |
-| The agreed bonus allocations | What the team agreed each member's bonus allocation to be. Open: whether the decision record holds them at all (open question 5) | Profit participation allocation (Bonus structure design). Open: no context-map row carries it | yes (pay of a named person); held in Profit participation allocation | Open; at stage 3 of the bonus journey at most |
+| A received decision that binds the team | A decision taken outside the team that binds it, such as a declared emergency's binding decision, with its sender | The deciding body, for example the Management Team through Emergency referral and response (steward survey, Management 7) | depends on the decision | when one is received |
 | The confirmation of the wording | That the drafted entry states what the members agreed. Open: who confirms (open question 3) | The team's members; Consensus facilitator (candidate) | no | always, before the entry stands |
 | The retention schedule | How long the decision record is kept. Open: no period is recorded | Records management & retention (Business Support Team, Data Management & Security). Open: no context-map row carries it | no | for disposal |
 | A legal hold | That a hold covers the decision record, or has been lifted | Records management & retention (Business Support Team) | no | when a hold is placed or lifted |
@@ -35,20 +41,25 @@ Promises the members of a Product Team that what the team decision record shows 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The decision entry | The decision, in confirmed wording. Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation) | depends on the decision |
+| The decision entry | The decision, in confirmed wording, with a stable id others can link to; a received decision is marked as received, with its sender (steward survey, Management 7). Open: whether it carries a status | The members of the team; the subdomain that raised the matter (in the bonus journey, Profit participation allocation); Marketing, which reads the team's consensus on a launch and on a product brand (steward survey, Go-to-Market 10 and 12); Product engineering, whose architecture decision records link to it as the business-decision record (Go-to-Market 20) | depends on the decision; none for a bonus structure and split |
 | That the decision record was disposed of, or is kept under a hold | The state of the record under the retention schedule | Consensus decisions & escalation. Open: whether Records management & retention is told | no |
 
 ## Preconditions
 
-1. The team has reached consensus on the matter (specification, "A decision the team reached by consensus is recorded"; made true by `pt:capability/consensus-decision-making`, guarantee 1 of its contract).
+1. The team has reached consensus on the matter (specification, "A decision the team reached by consensus is recorded"; made true by `pt:capability/consensus-decision-making`, guarantee 1 of its contract), or the decision was received from outside the team and binds it (scenario "A received decision that binds the team is recorded"; steward survey, Management 7).
 2. The wording of the drafted entry has been confirmed as stating what the members agreed (same scenario; graph, mode reason). Needed for the entry to stand; drafting comes before it.
 
 ## Guarantees
 
-1. A decision the team reached by consensus is held in the team decision record, in the confirmed wording, and the members can find it ("A decision the team reached by consensus is recorded").
+1. A decision the team reached by consensus is held in the team decision record, in the confirmed wording, and the members can find it ("A decision the team reached by consensus is recorded"). The consensus outcome is the entry: it enters the record as part of Consensus decision-making, with no separate recording act after consensus (conflict 8, `OUTCOME.md`, answer A).
 2. A drafted entry whose wording has not been confirmed is not shown as the team's record ("A decision entry does not stand until its wording is confirmed").
 3. A matter the team has not reached consensus on is never shown as a decision of the team ("A matter without consensus is not recorded as a decision"). The capability decides nothing, and records no vote, majority or member's position.
 4. The decision record is not disposed of while a legal hold covers it; the team carries out the hold on the record it keeps ("A legal hold suspends disposal of the decision record").
+5. The record holds every decision that binds the team, including those it received (such as a declared emergency's binding decision), each with a stable id others can link to; a received decision is marked as received and is not shown as the team's own consensus ("A received decision that binds the team is recorded"; steward survey, Management 7).
+6. A recorded decision is reopened only by the team's consensus; until then the entry stands as recorded ("A recorded decision is reopened only by consensus"; steward survey, Management 7).
+7. For a bonus decision the record holds only the bonus structure and the split, never a member's allocation; per-member allocations are kept in Profit participation allocation's own record, which sends them to Payroll & benefits (scenario "The record holds the bonus structure and the split, never a member's allocation"; steward survey, Finance 4).
+8. The team's consensus on a launch (go or no-go) and on a product brand is held here, and Marketing can read it; a product brand stands as the team's once that consensus is recorded (scenario "A launch or product brand decision is readable by Marketing"; steward survey, Go-to-Market 10 and 12).
+9. The record is the business-decision record an architecture decision record links to: each entry's stable id is in a form a check can resolve (steward survey, Go-to-Market 20). No scenario.
 
 It promises nothing about whether the recorded decision fits the corporate rules for bonuses, which this capability does not check (capability entry, Rules it depends on).
 
@@ -60,10 +71,12 @@ It promises nothing about whether the recorded decision fits the corporate rules
 | A drafted entry is asked to stand and its wording has not been confirmed | `pt.not-ready.decision-entry-not-confirmed` | The draft is not the team's record (guarantee 2) | Have the wording confirmed |
 | The wording of a draft is not accepted | `pt.declined.decision-entry-wording-not-accepted` | The draft does not stand | Correct the draft and propose it again |
 | A decision is looked for and the record holds no entry for it | `pt.not-found.team-decision-not-recorded` | Nothing is returned as a decision | Check with Consensus decision-making whether the team has decided the matter |
-| An entry would state the bonus allocation of a named member | `pt.undecided.named-member-allocation-in-decision-entry` | Open: no source says whether the record holds it. The decision on the structure can still be recorded without it | Stops and raises the open question (open question 5) |
+| An entry would state the bonus allocation of a named member | `pt.not-permitted.member-allocation-not-in-decision-record` | The allocation is not recorded here; the structure and the split can still be recorded (guarantee 7) | Keep the allocation in Profit participation allocation's own record (steward survey, Finance 4) |
 | Disposal is asked for and a legal hold covers the record | `pt.declined.records-under-legal-hold` | The record is kept (guarantee 4) | Wait for Records management & retention to lift the hold |
 | Disposal is asked for and the retention schedule sets no period for the decision record | `pt.undecided.decision-record-retention-period` | The record is kept | Stops and raises the open question with Records management & retention |
-| A recorded decision is to be revisited, changed or replaced | `pt.undecided.decision-revisiting` | Open: the recorded entry stays as it is | Stops and raises the open question (open question 2) |
+| A recorded decision is to be reopened, changed or replaced and the team has not reached consensus to reopen it | `pt.not-ready.no-consensus-decision-to-record` | The recorded entry stays as it is (guarantee 6) | Take the reopening to the team's consensus decision (steward survey, Management 7) |
+
+The earlier row for `pt.undecided.decision-revisiting` was removed by the steward survey decision Management 7 (7 December 2026): a decision is reopened only by consensus.
 
 ## Rules enforced
 
@@ -90,12 +103,12 @@ Edges to capabilities of `pt:journey/bonus-structure-and-payout` only.
 ## Open questions
 
 1. No context-map row carries the retention schedule or a legal hold from Records management & retention to Consensus decisions & escalation, and none carries a recorded decision to Profit participation allocation, so no cross-domain contract was written and the tool design has no event.
-2. How a recorded decision is revisited, changed or replaced, and whether an entry carries a status.
+2. Settled in part: a recorded decision is reopened only by the team's consensus (guarantee 6; steward survey, Management 7). Still open: whether an entry carries a status, and how a replaced entry points to its successor.
 3. Who confirms the wording: one member, the Consensus facilitator or every member. The tool design names the capability's candidate owner as approver.
 4. No retention period is recorded for the decision record.
-5. Whether the decision record holds a named member's bonus allocation, or only the structure with the allocations held in Profit participation allocation; and who may read such an entry.
-6. Whether recording the outcome in Consensus decision-making and the entry here are one act or two.
+5. Settled: the record holds only the bonus structure and the split; allocations stay in Profit participation allocation (guarantee 7; steward survey, Finance 4).
+6. Settled (conflict 8, `OUTCOME.md`, answer A, 9 December 2026): recording the outcome and the entry here are one act, as in the Management Team (Team Management 1). This capability stays, because it also holds received decisions that are no consensus act (guarantee 5; steward survey, Management 7). The Management Team keeps `mgmt:capability/team-decision-recording`, narrowed; the edge from `consensus-decision-making` is for the Management domain agent.
 7. Whether Records management & retention is told that a record was disposed of or kept under a hold.
-8. Whether Bonus payout (Management Team) relies on the recorded decision, or only on the allocations sent by Bonus structure design.
+8. Settled: Bonus payout relies on the allocations Profit participation allocation sends from its own record, not on this record (steward survey, Finance 4).
 9. Whether the record shows a declared personal stake or a member standing aside (journey gap at stage 3; the conflict-of-interest rule's content is not in a catalog).
 10. Whether an undecided, escalated or returned matter is shown, and whether an entry states the limit set by the Management Team that a decision was taken within.

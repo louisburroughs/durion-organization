@@ -6,8 +6,8 @@
 # sources: ontologies/product-team/domain-models/domain-map.md ("What the team decides, and what is reserved"; Management domain, "Membership & hiring");
 #          ontologies/business-support/domain-models/domain-map.md ("Candidate screening support");
 #          ontologies/management/domain-models/domain-map.md (Human Resources: "Hiring decisions stay with the teams")
-# Not specified because undecided: a hire that does not fit corporate personnel and budget procedures (not yet defined);
-#          what AI may do in comparing candidates. (Decided 4 December 2026: the Management Team makes the offer, in
+# Not specified because undecided: the content of corporate personnel and budget procedures (they bind at intake only
+#          once published as conditions; steward survey, Management 2); what AI may do in comparing candidates. (Decided 4 December 2026: the Management Team makes the offer, in
 #          Talent acquisition, and may decline a selected hire only where a published condition of employment is not met.)
 #          Also undecided: how facilitation and escalation work, what happens if the team still cannot reach consensus
 #          after the matter has returned to it, and whether the team may keep looking instead.
@@ -17,6 +17,11 @@
 # Decided 5 December 2026: a selection the team cannot reach by consensus goes to Business Support's consensus
 #          facilitation first, then to the Management Team; the outcome is not the team's selection, it only returns
 #          the matter to the team, and nobody is handed over for employment on it alone.
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 1 to 4):
+#          the selection is never delegated to one member; a decline at intake or a withdrawal returns to selection,
+#          then to sourcing if no candidate is left; the hand-over triggers a direct transfer of the applicant record
+#          from Candidate screening support to Human Resources; Business Support takes no part in the selection, and
+#          any reference check is part of the team's selection.
 # Common versions this capability fills: mgmt:catalog/specification/common-member-selection and
 #          mgmt:catalog/specification/common-hiring-within-corporate-procedures.
 Feature: Member selection and hiring
@@ -70,3 +75,31 @@ Feature: Member selection and hiring
     When the selected hire has been handed over
     Then the employment agreement is handled in the Management Team
     And the person is a member of the team once employed by Durion
+
+  # Steward survey, Management 1 (7 December 2026).
+  Scenario: The selection is never delegated to one member
+    Given the team has interviewed the candidates
+    When one member, the Membership coordinator included, names a candidate on the team's behalf
+    Then that candidate is not the team's selection
+    And no hire is handed over until the team reaches consensus on a candidate
+
+  # Steward survey, Management 4 (7 December 2026).
+  Scenario: A reference check is part of the team's selection
+    Given the team has interviewed the candidates
+    When the team checks a candidate's references
+    Then the reference check is part of the team's own selection
+    And no Business Support role takes part in the selection
+
+  # Steward survey, Management 2 (7 December 2026).
+  Scenario: A hire declined at intake or withdrawn returns to the selection
+    Given the team has handed a selected hire over to the Management Team
+    When the hire is declined at intake on a published condition of employment, or the selected person withdraws
+    Then the hiring returns to the team's selection among the remaining candidates
+    And if no candidate is left, it returns to sourcing candidates
+
+  # Steward survey, Management 3 (7 December 2026).
+  Scenario: The hand-over triggers the transfer of the applicant record
+    Given the team has selected a candidate by consensus
+    When the Membership coordinator hands the selected hire over to the Management Team
+    Then the hand-over carries the selected person's identity and the vacancy, and no applicant record
+    And the hand-over triggers a direct transfer of that person's applicant record from Candidate screening support to Human Resources

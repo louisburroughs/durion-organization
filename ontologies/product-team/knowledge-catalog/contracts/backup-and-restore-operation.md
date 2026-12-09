@@ -18,18 +18,20 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)
 ---
 
 # Backup and restore operation: capability contract
 
-Promises the Product Team, its customers' data and the teams that rely on its recovery that production data and configuration are backed up on schedule to the approved requirements, that production data is overwritten by a restore only on the accountable role's approval, and that backups are kept and disposed of to the retention schedule and never while a legal hold covers them. Written for `pt:journey/production-environment-establishment`, stage 4; the capability's other journeys were read for inputs and triggers. The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
+Promises the Product Team, its customers' data and the teams that rely on its recovery that production data and configuration are backed up on schedule to the approved requirements, that production data is overwritten by a restore only on the accountable role's approval, and that backups and the other product records held in production are kept and disposed of to the retention schedule, after a fresh check for legal holds, and never while a legal hold covers them (open register, bss-039). Written for `pt:journey/production-environment-establishment`, stage 4; the capability's other journeys were read for inputs and triggers. The capability sits in **DevOps** (`pt:subdomain/devops`). It is a draft of a candidate capability; all roles named are candidates, and the grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Production running | The product's production data and configuration to back up | DevOps (`pt:catalog/contract/production-infrastructure-operation`, guarantee 1) | yes: customer data may include personal data. Held in DevOps, in the product | always |
-| The approved backup and recovery requirements | What a backup must meet | Standards, Management Team, proposed by Technical standards (graph). No context-map row ends in DevOps | no | always. Open: not written (open question 1) |
+| The approved backup and recovery requirements | What a backup must meet | Standards, Management Team, proposed by Technical standards (graph): decided in Technical standards approval (`mgmt:capability/technical-standards-approval`) by Management Team consensus with the CTO's agreement, the decision recorded there with its reasons (Shared Operations 1). No context-map row ends in DevOps | no | always. Open: not written (open question 1) |
 | A need to restore | That data or configuration is to be restored, and from which backup | DevOps; SRE when it leads recovery in an incident or a customer data loss (graph) | yes, when the data restored is customer data | when a restore is needed |
 | The approval | That the Delivery engineer approves or declines the drafted restore | Delivery engineer | no | always, before a restore takes effect |
 | The retention schedule and legal holds | How long backups are kept, and which data a hold covers | Records management & retention, Business Support Team (graph; no context-map row to DevOps) | no | always, before a backup is disposed of |
@@ -42,6 +44,7 @@ Promises the Product Team, its customers' data and the teams that rely on its re
 | A recorded backup | That a backup of production data and configuration exists, when it was taken and whether it ran | DevOps; SRE for recovery exercising (same domain) | the backup itself: yes, customer data; the record of it: no |
 | A restore that took effect | That data or configuration was restored from a backup, on approval | DevOps; SRE | no. The restored data stays in the product |
 | A backup disposed of | That a backup past its retention and under no hold was disposed of | DevOps. Open: whether Records management & retention is told (`bss` policy, open question 3) | no |
+| Product records held in production, disposed of | That records of a kind held in production, past the published period and under no hold at the time of disposal, were disposed of (open register, bss-039) | DevOps. Open: evidence to Records management & retention (open question 7) | no (kinds of record only) |
 
 ## Preconditions
 
@@ -49,6 +52,7 @@ Promises the Product Team, its customers' data and the teams that rely on its re
 2. Before a backup is recorded as meeting the requirements: the backup and recovery requirements have been approved in Standards (same scenario; Decisions from review). None is written (open question 1).
 3. Before a restore takes effect: the Delivery engineer has approved it (scenario "A restore takes effect only once the Delivery engineer has approved it"; graph mode reason).
 4. Before a backup is disposed of: its retention has passed and no legal hold covers it (scenario "A backup under a legal hold is kept"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
+5. Before product records held in production are disposed of: the published period for their kind has passed and a check for legal holds made at the time of disposal shows no hold covers them (scenarios "Product records held in production are disposed of here to the schedule after a fresh hold check", "A hold found by the fresh check keeps the records"; open register, bss-039).
 
 ## Guarantees
 
@@ -57,6 +61,7 @@ Promises the Product Team, its customers' data and the teams that rely on its re
 3. In a customer data loss without a breach, data is restored from backup as far as the backups allow, with Data governance & stewardship's help, and Privacy & data protection's when personal data is involved (scenario "Customer data lost without a breach is restored with Business Support's help"; Decisions from review).
 4. A backup covered by a legal hold is kept; backups are disposed of only to the retention schedule (scenario "A backup under a legal hold is kept").
 5. It sets no backup and recovery requirement, holds no break-glass access and reports nothing to Enterprise risk itself; the report after a non-breach data loss is SRE's (capability entry, Exceptions; no scenario).
+6. Product records held in production are disposed of here, to the schedule and only after a fresh check for legal holds; nothing is disposed of on an assumed period; a closed customer's data is not disposed of here but in Customer environment closure (scenarios "Product records held in production are disposed of here to the schedule after a fresh hold check", "A hold found by the fresh check keeps the records", "Nothing is disposed of on an assumed period", "A closed customer's data is not disposed of here"; open register, bss-039).
 
 It promises nothing about what the requirements say, how often backups run, how long they are kept, how fast a restore completes, how deletion of a customer's data reaches backups, or what happens while the provider holding them is unavailable.
 
@@ -73,6 +78,9 @@ Codes are proposed in the notes for the team's `contracts/errors.md`, except tho
 | A restore is asked for from a backup that does not exist | `pt.not-found.backup-not-found` | Nothing is restored | Choose another backup; if none exists, treat it as a product incident |
 | A backup is to be disposed of and a legal hold covers it (precondition 4) | `pt.declined.backup-under-legal-hold` | The backup is kept (guarantee 4) | Wait for Records management & retention to lift the hold |
 | A backup is to be disposed of and the retention schedule sets no period for it | `pt.undecided.backup-retention-period` | The backup is kept | Stop and raise the open question with Records management & retention |
+| Product records held in production are to be disposed of and the published period has not passed (precondition 5) | `pt.not-ready.product-records-retention-period-not-passed` (existing) | The records are kept | Wait |
+| Product records held in production are to be disposed of and a hold found by the fresh check covers them (precondition 5) | `pt.declined.product-records-under-legal-hold` (existing) | The records are kept while the hold applies | Wait for Records management & retention to lift the hold |
+| Product records held in production are to be disposed of and no period is published for their kind | `pt.undecided.product-records-retention-period` (existing) | Nothing is disposed of | Stop and raise the open question with Records management & retention |
 | It must be said how deletion of a departing customer's data reaches backups | `pt.undecided.deletion-from-backups` (existing) | Open | Stop and raise the open question |
 | The cloud or technology provider holding the backups is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No backup or restore is recorded as done | Try again; a failing product is handled as a product incident |
 | It must be said who approves a restore when SRE leads recovery in an incident | `pt.undecided.restore-approver-in-incident` | Open; no restore takes effect without an approval | Stop and raise the open question (open question 4) |
@@ -110,3 +118,4 @@ Question 1 is for the steward; the rest are parked.
 4. **Who approves a restore** when SRE leads recovery in an incident or a customer data loss.
 5. **No context-map rows** to DevOps for the requirements and the retention schedule.
 6. **Guarantee 5 has no scenario.**
+7. **Disposal of other product records** (open register, bss-039): evidence of disposal to Records management & retention, the approved disposal method and how the schedule and hold notices reach DevOps are not recorded; outside law on deleting customer data (US federal and the states involved; Canada) is not in the RAG.

@@ -2,10 +2,12 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/profit-share-allocation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/policy/bonus-structure-within-corporate-rules; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md; pt:catalog/policy/team-allocates-its-own-profit-participation; pt:catalog/policy/bonus-structure-within-corporate-rules; pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/profit-participation-rules-set-by-management-applied-by-business-support; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 1); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4); ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18); ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13); ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 # Roles are candidates from the graphs. No percentages or amounts are stated because none is recorded.
 # Not specified because undecided: a nil share or a loss; uses other than marketing, bonuses and R&D;
-#          carry-over of what is not allocated; changing an agreed split; how a member's personal stake is handled.
+#          carry-over of what is not allocated; changing an agreed split after payment or after funds are committed.
+# Decided 7 December 2026 (steward survey, Finance 1, 2 and 4): the split is agreed by consensus each period; a shared stake
+#          does not stop it; the team decision record holds the split; a correction before payment that changes it returns here.
 Feature: Profit share allocation
   Deciding how the team's share of net subscription profits is split between
   marketing, bonuses and R&D.
@@ -15,7 +17,7 @@ Feature: Profit share allocation
     Given the Business Support Team has calculated the Product Team's profit participation for the period under the Management Team's rules
     And the Profit participation steward has put a proposed split between marketing, bonuses and R&D to the team
     When the Product Team agrees the split by consensus
-    Then the agreed split is recorded
+    Then the agreed split is recorded in the team decision record
     And the bonus portion of the profit share is known for the team's bonus structure
     And the marketing and R&D portions are known
 
@@ -44,3 +46,32 @@ Feature: Profit share allocation
     Given the Product Team has agreed the bonus portion of its profit share
     Then no bonus is paid on the agreed split alone
     And bonuses are paid only on bonus allocations the team sends to Payroll & benefits of the Management Team
+
+  # Decision: Finance 2.
+  Scenario: A stake every member shares does not stop the split
+    Given every member of the Product Team has a stake in the bonus portion
+    And the stake is declared
+    When the Product Team seeks consensus on the split
+    Then the shared stake does not stop the decision
+
+  # Decision: Finance 4.
+  Scenario: A correction to sent bonus allocations that changes the split needs the team's consensus
+    Given the Product Team has sent bonus allocations to Payroll & benefits that are not yet paid
+    And a correction would change the split between marketing, bonuses and R&D
+    When the changed split is put to the Product Team
+    Then the correction is sent only once the Product Team agrees the changed split by consensus
+    And until then the agreed split stays as it is
+
+  # Decisions: Human Resources 13 (Management); Team Management 2 (Technical)
+  Scenario: Nothing goes toward Bonus payout while the team's consensus on the split fails
+    Given the Product Team has not reached consensus on the split for the period
+    When the team's bonus allocations are looked for
+    Then nothing is sent toward Bonus payout for the period
+    And the matter follows the common route of consensus facilitation, then escalation to Governance, which returns it to the team
+
+  # Decision: Management other 18
+  Scenario: A member with a stake particular to them stands aside
+    Given a member of the Product Team has a stake in the split that is particular to them
+    When the Product Team seeks consensus on the split
+    Then the member declares the stake and stands aside
+    And the rest of the team decides the split

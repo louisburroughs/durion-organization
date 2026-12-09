@@ -46,12 +46,17 @@ operations:
         personal_data: false
         required: conditional
         note: "When the release corrects a fault found in a released component."
+      - fact: "An approved change to the standard billing integration"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "When the release is of the billing integration, released here with one approval (steward survey, Architecture & Standards 10)."
     outputs:
       - fact: "The drafted release, awaiting approval"
         to: "tech:role/component-maintainer"
         personal_data: false
     preconditions: [1]
-    guarantees: [3]
+    guarantees: [3, 10, 11]
     errors:
       - "tech.not-found.component-not-in-reusable-set"
       - "tech.undecided.component-release-scope"
@@ -68,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted release, before it is available to any team."
     open: true
-    open_note: "Whether the standard billing integration and tooling products do not embed are released here, and what a version means, are open (contract open questions 1, 3 and 5)."
+    open_note: "The billing integration is released here and tooling products do not embed is released by the domain that builds it (Architecture & Standards 10). The one billing approval is the release approval given at approve-component-release (tech-048, 9 December 2026), and the design system is released here too; items the decisions do not name and what a version means are open (contract open questions 3 and 5)."
 
   - id: "tech:operation/component-maintenance-and-release/approve-component-release"
     purpose: "Approve a drafted release, so that it may be made available to Product Teams."
@@ -177,8 +182,11 @@ operations:
       - fact: "A release of the shared component"
         to: "pt:subdomain/product-engineering"
         personal_data: false
+      - fact: "A released version, for the register"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [1, 3]
-    guarantees: [1, 2, 5, 6, 7, 8]
+    guarantees: [1, 2, 5, 6, 7, 8, 9, 12]
     errors:
       - "tech.not-ready.component-release-not-approved"
       - "tech.not-found.component-not-in-reusable-set"
@@ -245,7 +253,7 @@ events:
 
 open_questions:
   - "The cross-domain contract the event refers to still marks its 'Frameworks' row open; the event rests on the context-map row 'frameworks, standard billing integration' it realizes (contract open question 7)."
-  - "Standard billing integration has its own propose, approve, decline and publish operations for the integration; whether a release of the integration also passes through these is open (contract open question 1)."
+  - "Standard billing integration keeps its propose, decline and publish operations for the integration; its approve operation is removed (tech-048, 9 December 2026), the one approval being the release approval given here. Removing the permission needs permissions.yaml regenerated (generate_tools.py)."
   - "No operation withdraws a release or warns adopters: that sits in Component advisory and withdrawal, which has no entry yet. No operation retires a healthy component (contract open question 6)."
-  - "No operation records a release or an adoption in the register: whether a release is itself a recommendation is open."
+  - "Every released version is entered in the register (Architecture & Standards 10): publish-component-release hands the version to record-recommendation in the register's tool design; no event is written because both sides are in the same subdomain."
   - "The secondary mode is deterministic (pipelines version and build); which steps run by rule alone is not recorded."

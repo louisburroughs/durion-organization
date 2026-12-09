@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml (candidate capability, mode, roles; none agreed)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 ---
 
 # Design system maintenance: capability contract
@@ -59,6 +60,7 @@ Promises every Product Team that a released design system version contains only 
 4. The Technical Team designs no product, approves no team's design and changes no product's own design system, which stays in Product design & UX (same scenario; Technical and Product Team domain maps, Decisions from review, "Who covers design and user experience?").
 5. The corporate brand, including the corporate design system, is not changed in Design systems & UX practices; a change to it is asked for in Brand & corporate communications ("The corporate brand's design system is not changed in Design systems & UX practices"; Management domain map, Brand & corporate communications).
 6. A released version is made available to every Product Team's Product design & UX on the row "design methods & systems" (first scenario; context maps; cross-domain contract `tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems`).
+7. The design system is released in `tech:capability/component-maintenance-and-release`, where the Component maintainer gives the one release approval; this capability prepares the release and checks design quality (the Design system steward's check) before that approval, and gives no release approval of its own ("The design system is released in Component maintenance and release after its design quality is checked"; tech-048, 9 December 2026).
 
 ## Error behaviour
 
@@ -74,7 +76,6 @@ Codes are defined in the Technical Team's [`errors.md`](errors.md) and the Manag
 | The Technical Team is asked to design a product, approve a team's design or change a product's own design system | `tech.declined.products-are-designed-by-the-product-team` | Nothing is designed, approved or changed here (guarantee 4) | The Product Team does it in Product design & UX |
 | A change to the corporate logos, design system or style guide is brought here | `tech.not-permitted.corporate-brand-changed-in-technical-team` | Nothing in the corporate brand is changed (guarantee 5) | Asks Brand & corporate communications for the change |
 | A change would carry a corporate brand change into the Technical Team's design systems, and how the two relate is not decided | `mgmt.undecided.corporate-and-technical-design-system-relation` | The released design system stays as it was | Stops and raises the open question (entry, open question 1) |
-| A release is to be approved and it is needed whether the Component maintainer must also approve the release of its shared components | `tech.undecided.design-system-release-co-approval` | Nothing is released on an assumed approval | Stops and raises the open question (entry, open question 3) |
 | A released design system, or a team's adoption of it, is to be entered in the one register | `tech.undecided.what-counts-as-a-recommendation` | Nothing is entered | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
@@ -106,7 +107,7 @@ No `requires` edge is reported: no precondition here holds because another capab
 
 1. What stage 5 of `mgmt:journey/corporate-brand-change` asks of this capability, and how the corporate design system relates to the Technical Team's design systems (entry, open question 1); precondition 3 and the third input rest on it.
 2. No context-map row brings proven patterns in from Product design & UX (entry, open question 2).
-3. Whether the Component maintainer also approves a release (entry, open question 3).
+3. Decided (tech-048, 9 December 2026): the design system is released in Component maintenance and release, where the Component maintainer gives the release approval; this capability prepares it and checks design quality before then (guarantee 7). The undecided code for co-approval of a release is no longer used here (see the notes' error-code rows).
 4. Whether a released design system is in the one register (entry, open question 4).
 5. Withdrawing or superseding a released version, and telling adopting teams (entry, open question 5).
 6. The existing cross-domain contract lists "A design system" as open; its Exposed row should be completed from guarantees 1, 2 and 6 here, by its owner.

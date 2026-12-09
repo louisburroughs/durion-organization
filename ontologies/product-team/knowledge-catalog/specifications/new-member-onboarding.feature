@@ -10,7 +10,9 @@
 # Not specified because undecided: what the team receives at the hand-back beyond the fact of employment; when
 # onboarding has ended ("enough knowledge of the product"); what happens when devices and accounts are not ready,
 # or when the person leaves or the employment does not hold after onboarding has started; members who arrive by
-# transfer, exchange or a team rebuild; mentoring. See Open questions in capabilities/new-member-onboarding.md.
+# transfer, exchange or a team rebuild. See Open questions in capabilities/new-member-onboarding.md.
+# Decided 7 December 2026 (ontologies/technical/domain-models/decisions-steward-survey.md, Talent Development 10):
+# Technical Team mentor matching is a service on the team's request, not a step of onboarding; no scenario needed.
 Feature: New member onboarding
   Bringing a new or successor member into the team and preparing them to build,
   operate and support its product.

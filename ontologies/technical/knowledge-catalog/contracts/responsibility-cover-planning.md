@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
 ---
 
 # Responsibility cover planning: capability contract
@@ -48,20 +50,19 @@ Promises the Technical Team that each responsibility, piece of knowledge or tool
 
 1. Each single-holder dependency found ends with a recorded cover arrangement or a recorded cover gap ("A single-holder dependency gets a second member able to cover it"; "A cover gap no present member can cover is passed on as one that needs a new member"; `tech:journey/single-holder-cover-review`, outcome).
 2. No cover arrangement is recorded until the member who would cover has agreed to take it on ("No cover arrangement takes effect without the covering member's agreement"; graph mode reason, a candidate).
-3. Nothing is recorded, as a cover arrangement or as a cover gap, until the TMLU steward has approved it ("A single-holder dependency gets a second member able to cover it"; "A cover gap no present member can cover is passed on as one that needs a new member"; graph mode, a candidate).
-4. A cover gap no present member can cover is passed to Membership & hiring as a cover gap that needs a new member. Passing it states no staffing need, opens no vacancy and decides nothing: the need, the team's own budget check and the consensus on opening a vacancy follow, in that order ("A cover gap no present member can cover is passed on as one that needs a new member"; Management domain map, Decisions from review, 5 December 2026).
+3. The members' agreement is the approval of a cover arrangement: no role holder approves it as well, and a disagreement goes to the team ("A single-holder dependency gets a second member able to cover it"; "A disagreement over a proposed cover arrangement goes to the team"; Team Management 4).
+4. A cover gap no present member can cover is recorded once and, in the same act, passed to Membership & hiring as a cover gap that needs a new member (Team Management 4); nobody confirms it first and no separate approval comes between the recording and its arrival in Membership & hiring (Management steward survey, Team Management 7). Passing it states no staffing need, opens no vacancy and decides nothing: the need, the team's own budget check and the consensus on opening a vacancy follow, in that order ("A cover gap no present member can cover is passed on as one that needs a new member"; Management domain map, Decisions from review, 5 December 2026).
 5. In a long absence the absent member's responsibilities are reallocated and covered in the team, and the capability never administers the leave or holds the reason for the absence ("In a long absence the team covers the responsibilities and does not administer the leave"; Technical domain map, Decisions from review, "Where does a team member's long absence sit?").
 6. It holds no emergency access to critical accounts: that is held in Workplace technology & support (entry, Exceptions; graph relation).
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the five below are new with this contract.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md); the four below were new with this contract. `tech.not-ready.cover-not-approved` is no longer used here (Team Management 4).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The team's responsibilities and their holders are not recorded | `tech.not-ready.responsibilities-not-recorded` | No cover arrangement and no cover gap is recorded | Have the responsibilities allocated and recorded (Responsibility allocation), then start again |
-| The member who would cover has not agreed | `tech.not-ready.cover-not-agreed` | No cover arrangement is recorded; the dependency stays a single-holder one | Ask the member, or propose another member. What happens when nobody agrees is Open (open question 5) |
-| The TMLU steward has not approved the cover arrangement or the cover gap | `tech.not-ready.cover-not-approved` | Nothing is recorded or passed on | Put the proposal to the TMLU steward |
+| The member who would cover has not agreed | `tech.not-ready.cover-not-agreed` | No cover arrangement is recorded; the dependency stays a single-holder one | Ask the member, or propose another member; a disagreement goes to the team. What follows when the team does not settle it and nobody else can cover is Open (open question 5) |
 | Cover is asked for an absence and no source says whether it is a long absence | `tech.undecided.long-absence-not-defined` | Open: no length is defined | Stop and raise the open question (entry, open question 4) |
 | Notice of a leave would have to carry personal or medical detail to reach the team | `tech.undecided.absence-notice-route` | Open; no such detail is taken in | Stop and raise the open question (entry, open question 5) |
 
@@ -73,7 +74,7 @@ No policy or invariant in a catalog governs this capability. The guarantees rest
 - Technical and Management domain maps, Decisions from review, "Who holds the company-wide view of key-person dependency?": the capability as a whole (each team manages its own).
 - Management domain map, Decisions from review, 5 December 2026 (order of need, budget check and consensus to open): guarantee 4.
 
-No rule stands behind guarantees 2 and 3; they rest on the graph's mode and mode reason, which are candidates.
+Guarantees 2 and 3 rest on the Technical decisions from the steward survey, Team Management 4 (7 December 2026); no catalog rule stands behind them.
 
 ## Related capabilities
 
@@ -98,9 +99,9 @@ No edge to `tech:capability/mentor-capacity-monitoring`, the other capability of
 
 1. No context-map row links Responsibilities & TMLUs with Payroll & benefits (notice of a long absence) or with Workplace technology & support (break-glass access for critical accounts). Those rows of the tables above rest on the graph and the journeys only.
 2. Where the view of tool and sandbox access held by one member comes from, and who gives the covering member the access.
-3. What the TMLU steward's approval covers beyond the covering member's agreement, on what grounds it may be withheld, and whether it is wanted at all.
+3. *Closed (Team Management 4):* no role holder's approval; the members' agreement is the approval. Which role records it stays parked (Management open question 7).
 4. What counts as a long absence.
-5. What happens when the member asked does not agree and nobody else can cover.
+5. What happens when the member asked does not agree, the team does not settle it, and nobody else can cover.
 6. What makes a cover gap one that needs a new member rather than one closed by reallocation.
 7. Whether a cover arrangement revises the covering member's TMLU, and how the hand-back on return is recorded (`tech:journey/long-absence-cover`, stages 4 and 6).
 8. Leave law: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source on leave, or on what an employer may tell a team about a member's absence.

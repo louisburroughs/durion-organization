@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
 ---
 
 # Consensus decision-making: capability contract
@@ -28,7 +29,7 @@ Promises whoever brings a collective matter to the Business Support Team that it
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The matter to decide | A question the team must decide collectively | Any Team Management subdomain (journey `bss:journey/consensus-decision`) | depends on the matter | always |
-| The staffing need | The skills and roles the team lacks, approved by the accountable role | Membership & hiring (Staffing needs identification) | no | at stage 3 of the hiring journey |
+| The staffing need | The skills and roles the team lacks, with its wording confirmed by the accountable role (not an approval for the team; steward survey, Team Management 4) | Membership & hiring (Staffing needs identification) | no | at stage 3 of the hiring journey |
 | The result of the budget check | Whether the planned vacancy fits the team's operating budget (fits / does not fit). The team's own check, which it weighs in this decision; not an approval and not a budget confirmation (decision of 5 December 2026, Management domain map, Decisions from review). Its result binds: the decision to open a vacancy can only be taken on "fits" (precondition 5) | Team budget & profit-share allocation (Operating budget management) | no | at stage 3 of the hiring journey |
 | The candidates for the vacancy | Who the candidates are and what the team learned of them | Membership & hiring (Member selection) | yes; held in the team's own records, in Membership & hiring | at stage 6 of the hiring journey |
 | Each member's position on the matter | Agreement or not | The team's members | yes; held by the team | always |

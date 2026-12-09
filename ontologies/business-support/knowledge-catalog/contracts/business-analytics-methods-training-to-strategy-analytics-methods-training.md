@@ -11,7 +11,7 @@ context_map_link:
   carries: analytics methods, training
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/business-analytics-methods-training, mgmt:subdomain/strategy]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/capability/analytics-method-library, bss:catalog/specification/analytics-method-library, bss:catalog/capability/goal-and-measure-setting-methods, bss:catalog/specification/goal-and-measure-setting-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/capability/analytics-method-library, bss:catalog/specification/analytics-method-library, bss:catalog/capability/goal-and-measure-setting-methods, bss:catalog/specification/goal-and-measure-setting-methods, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)]
 ---
 
 # Business analytics methods & training to Strategy, analytics methods and training: cross-domain contract
@@ -23,7 +23,7 @@ Promises Strategy (Management Team) that the shared analytics methods, the goal 
 - Business Support context map, section 4, Management Team: "Business analytics methods & training | analytics methods, training | Out to the team" (`ontologies/business-support/domain-models/context-map.md`).
 - Management context map: "Business Support Team | Strategy | Analytics methods and training | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
 
-The two maps word what crosses almost the same ("analytics methods, training"; "Analytics methods and training"); the front matter copies the Business Support row. Both show it one way. The Business Support row names the Management Team and no subdomain; the Management row names Strategy, and the Management domain map's open question 3 says: "Which Management subdomain uses Business Support's analytics methods. The context map places it in Strategy until decided."
+The two maps word what crosses almost the same ("analytics methods, training"; "Analytics methods and training"); the front matter copies the Business Support row. Both show it one way. The Business Support row names the Management Team and no subdomain; the Management row names Strategy, and the Management domain map's open question 3, "Which Management subdomain uses Business Support's analytics methods", is closed: it is Strategy (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)).
 
 ## Owner
 
@@ -70,7 +70,6 @@ This is a **service**: an open host service, published once (Business Support co
 | The goal and measure-setting method is asked for and none is approved | `bss.not-found.no-goal-and-measure-method-published` | Raises the method need; no goal or measure is set for it meanwhile |
 | Business Support is asked to produce the Management Team's analysis or market intelligence | `bss.declined.marketing-and-analysis-stay-with-team` | Produces its own with the methods |
 | Business Support is asked to choose a corporate goal, measure, baseline or target | `bss.declined.goals-and-targets-stay-with-team` | Chooses its own with the method |
-| A Management subdomain other than Strategy is to be served on this link | `bss.undecided.management-subdomain-using-analytics-methods` | Stops and raises the open question (Management domain map, open question 3) |
 
 ## Links
 
@@ -81,7 +80,7 @@ This is a **service**: an open host service, published once (Business Support co
 
 ## Open questions
 
-1. Which Management subdomain uses the analytics methods (Management domain map, open question 3). If it is not Strategy, this contract's link changes.
+1. Closed: Management's use of the analytics methods and training sits in Strategy, as the context map shows; reporting standards needed company-wide go to Standards for approval, which is approval and not use (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)). `bss.undecided.management-subdomain-using-analytics-methods` is retired.
 2. How a method need reaches Business Support from the Management Team: the row is one-way. `bss:journey/management-team-method-support`, stage 1, takes it through Service request intake, and no row carries it on to this subdomain.
 3. The training half of the row: Analytics training delivery (`bss:capability/analytics-training-delivery`) has no entry or contract yet, so nothing is promised here for training.
 4. Market and competitor research methods sit in Marketing methods & training, whose row to the Management Team goes to Brand & corporate communications. No row carries them to Strategy, where `mgmt:journey/corporate-strategy-cycle`, stage 1, uses them; this contract does not cover them.

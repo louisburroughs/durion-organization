@@ -11,7 +11,7 @@ context_map_link:
   carries: Contract drafting for vendors every product depends on
   maps: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/contract-support, mgmt:subdomain/procurement]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/corporate-buying-sits-in-procurement]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/contract-drafting, bss:catalog/specification/contract-drafting, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/corporate-buying-sits-in-procurement, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 19)"]
 ---
 
 # Contract support to Procurement, contract drafting for vendors every product depends on: cross-domain contract
@@ -81,3 +81,4 @@ This is a **service** Business Support provides to the Management Team.
 2. Whether the row also covers Procurement's other corporate purchases (`mgmt:journey/corporate-purchase` uses contract drafting) or only vendors every product depends on, as worded.
 3. Who signs a contract Procurement holds, and whether the delegated limits apply to it (Management error vocabulary, `mgmt.undecided.purchase-contract-and-signature`).
 4. Whether negotiation support and contract ending for these vendors cross on this link; the row names drafting only.
+5. Decided 7 December 2026 (Legal other 19): Procurement holds and files the one contract for a vendor every product depends on, Governance keeps no copy, and Contract support drafts. Procurement decides what counts as "shared" by a published rule; until one exists, the requesting team files the contract, and the draft then goes to that team, not over this link. No rule is published yet.

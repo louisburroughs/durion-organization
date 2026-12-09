@@ -52,11 +52,10 @@ operations:
         to: "pt:role/continuity-steward"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 3, 6]
+    guarantees: [1, 2, 3, 6, 7]
     errors:
       - "pt.not-ready.dependency-sources-not-available"
       - "pt.undecided.key-dependency-criteria"
-      - "pt.undecided.team-side-without-members"
     permission: "pt:permission/key-dependency-tracking/propose-key-dependency-findings"
     callers:
       roles:
@@ -100,10 +99,9 @@ operations:
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 7]
     errors:
       - "pt.declined.key-dependency-finding-not-agreed"
-      - "pt.undecided.team-side-without-members"
     permission: "pt:permission/key-dependency-tracking/approve-key-dependency-findings"
     callers:
       roles:
@@ -116,7 +114,7 @@ operations:
       moment: before_effect
       what_is_approved: "Each finding that something rests with a single holder, and its remedy."
     open: true
-    open_note: "Contract open questions 4 and 5: who agrees when nobody holds the accountable role; whether the team agrees findings by consensus."
+    open_note: "Contract open questions 4 and 5: who agrees when nobody holds the accountable role; whether the team agrees findings by consensus. Who speaks for a team that has lost most of its people is settled (Product Evolution 11)."
 
   - id: "pt:operation/key-dependency-tracking/record-dependency-reduced"
     purpose: "Record that a listed dependency is shared or documented and that cover is in place."
@@ -205,6 +203,7 @@ operations:
 events: []
 
 open_questions:
+  - "The residual key-person dependency (an aggregate, no personal data, no member named) is an output to Project management as an input to the team's risk report, pt:capability/team-risk-reporting (open register, pt-030; contract Outputs). No event is written until the cartographer has drawn the row Product succession & continuity to Project management and a cross-domain contract exists."
   - "No event is written: no context-map row and no cross-domain contract carries the critical accounts to Workplace technology & support, the continuity risk to Enterprise risk, or what remains covered to Product portfolio management (contract open question 1)."
   - "The Management contract for Product Team rebuilding takes 'what remains of the team' as an input from Product succession & continuity; read-key-dependencies names the Portfolio steward as a destination only, not as a caller, until a message is agreed (contract open question 2)."
   - "Every operation but one touches personal data (which member alone holds a responsibility, knowledge or access); the flags have not been reviewed by Data Management & Security."

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/tmlu-commitment-negotiation-support
 graph_nodes: [bss:capability/tmlu-commitment-negotiation-support]
-sources: [bss:catalog/capability/tmlu-commitment-negotiation-support, bss:catalog/specification/tmlu-commitment-negotiation-support, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/tmlu-commitment-negotiation-support, bss:catalog/specification/tmlu-commitment-negotiation-support, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, pt:catalog/policy/team-keeps-its-own-tmlu-records, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16), ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-065)]
 ---
 
 # TMLU commitment negotiation support: capability contract
@@ -22,6 +22,7 @@ Promises a team that asks for it a facilitator for the negotiation of TMLU commi
 | The member whose TMLU is negotiated | Which member's commitments are to be negotiated | Responsibilities & TMLUs (Product Team), which holds it | yes | always |
 | What the member and the team say in the negotiation | The proposals and expectations put forward in the negotiation | The member and the team; it stays in the negotiation and in Responsibilities & TMLUs (Product Team). What TMLU facilitation may note of it is open (open question 4) | yes | always |
 | TMLU procedures | The procedures a TMLU negotiation follows; content not recorded | Governance (Management Team) | no | always |
+| That a facilitated first TMLU was recorded | A fact-only event that the team has recorded a first TMLU whose negotiation was facilitated; never its content (Product Team steward survey, Management 9) | The team's TMLU record keeping, in Responsibilities & TMLUs (`pt:capability/tmlu-record-keeping` for a Product Team) | yes: it is about a named member | conditional: after a facilitated first TMLU |
 
 ## Outputs
 
@@ -46,6 +47,9 @@ The agreed commitments and the TMLU are **not** outputs of this capability. They
 3. The team keeps the record in its own TMLU records; Business Support holds no TMLU record (scenario "Business Support holds no TMLU record").
 4. What was said in the negotiation stays behind the confidentiality wall (scenario "Business Support holds no TMLU record").
 5. Facilitation is never a condition of a TMLU: a team that does not ask negotiates in the team, and no approval from Business Support is needed (scenario "A team negotiates a TMLU without asking for facilitation").
+6. A TMLU is recorded only after agreement of those affected (the member and the colleagues the TMLU affects); whole-team consensus applies only to a dispute. Where they do not reach agreement, nothing is recorded, and the matter goes to consensus facilitation and then to escalation to Governance (scenario "A negotiation without agreement of those affected records nothing and goes to consensus facilitation"; steward survey, Coaching & Advice 1 and 12; OUTCOME.md, conflict 20).
+7. The Business Support Team's own negotiations are facilitated when it asks, by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6 and Team Management 16).
+8. TMLU facilitation learns that a facilitated first TMLU was recorded only as a fact-only event from the team's TMLU record keeping, and receives and keeps nothing of its content (scenario "TMLU facilitation learns only that a facilitated first TMLU was recorded"; Product Team steward survey, Management 9; `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`).
 
 ## Error behaviour
 
@@ -56,13 +60,11 @@ The agreed commitments and the TMLU are **not** outputs of this capability. They
 | The facilitator, or AI, is asked to set, agree or decide a commitment | `bss.declined.tmlu-commitments-stay-with-member-and-team` | No commitment is set by Business Support | The member and the team agree it themselves |
 | Business Support is asked to keep, hold or supply a TMLU or its content | `bss.not-permitted.tmlu-record-not-held-in-business-support` | No TMLU record is held in Business Support | Goes to the team's own TMLU records, in the team's Responsibilities & TMLUs |
 | Another team, or the Management Team, asks what was said in the negotiation | `bss.not-permitted.negotiation-content-behind-confidentiality-wall` | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
-| The member and the team do not reach agreement | `bss.undecided.tmlu-negotiation-without-agreement` | Nothing is decided for them; no commitment is recorded by Business Support | Raises the open question (open question 2) |
+| Those affected (the member and the colleagues the TMLU affects) do not reach agreement | `pt.declined.consensus-not-reached` (exists) | Nothing is decided for them and nothing is recorded; a TMLU is recorded only after agreement of those affected (steward survey, Coaching & Advice 12; OUTCOME.md, conflict 20) | The team asks for consensus facilitation (`bss:capability/consensus-facilitation`), then escalates to Governance (steward survey, Coaching & Advice 1) |
 | Something of the negotiation is to be noted in TMLU facilitation and it cannot be told whether the note would be a TMLU record | `bss.undecided.tmlu-facilitation-note-content` | Nothing of what was said is noted | Raises the open question (open question 4) |
 | The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
 | The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
-| The request comes from the Management Team for one of its own members | `mgmt.undecided.management-tmlu-not-ratified` (exists) | No facilitation starts on an unratified TMLU | Raises the open question (Management domain map, open question 2) |
-| The request comes from the Technical Team, for which no context-map row carries TMLU facilitation | `bss.undecided.tmlu-facilitation-for-team-without-link` | Open | Raises the open question (open question 6) |
-| The request is for a TMLU negotiation inside the Business Support Team itself | `bss.undecided.tmlu-facilitation-of-own-team` | Open | Raises the open question (open question 6) |
+| The request comes from the Technical Team, or from the Management Team for one of its own members | none: the row exists (FINAL-SET.md, bss-065); `bss.undecided.tmlu-facilitation-for-team-without-link` is retired | Served through the row TMLU facilitation to Responsibilities & TMLUs (customer-supplier, advice only, no approval). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Proceeds as for a Product Team (open question 6, closed) |
 
 ## Rules enforced
 
@@ -90,11 +92,11 @@ No edge to the capabilities of stages 3, 4 or 6 is reported: only the order of t
 ## Open questions
 
 1. How a request for TMLU facilitation arrives, and what may be recorded of it at intake (entry, open question 1).
-2. What happens when the member and the team do not reach agreement (entry, open question 2).
+2. Closed: when those affected do not reach agreement nothing is recorded, and the matter goes to consensus facilitation, then escalation (steward survey, Coaching & Advice 1 and 12; OUTCOME.md, conflict 20; entry, open question 2). Who counts as an affected colleague in the Technical Team is `tech-team-management`'s.
 3. What the TMLU procedures require (entry, open question 3). Precondition 3 can be checked only as "received", not for content.
 4. What an engagement note of a facilitated negotiation may hold (entry, open question 4; policy, open question 1).
 5. A rebuilt team: who "the team" is, the order of the negotiations and whether needs are identified first (entry, open question 5).
-6. Requests from the Technical Team, the Management Team and the Business Support Team itself: no context-map row, an unratified TMLU, and Business Support facilitating its own negotiation (entry, open question 6).
+6. Closed (FINAL-SET.md, bss-065): requests from the Technical Team and the Management Team go through the row TMLU facilitation to Responsibilities & TMLUs (advice only; entry, open question 6). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
 7. Whether the agreed commitments are an "agreed outcome" that may cross the wall (entry, open question 7).
 8. AI in the negotiation: the operating model's proposals are not decisions, and no law is in the RAG (entry, open question 8).
 9. Whether "Business Support is never a neutral go-between within a team" (domain map, Conflict coaching & advice) bears on a facilitator placed between a member and the team in a negotiation. The decision was taken for conflict; the graph's mode reason calls this role "a trusted facilitator". No source says how the two fit.

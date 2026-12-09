@@ -43,8 +43,13 @@ operations:
       - fact: "That the team has agreed the TMLU"
         from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
-        required: open
-        note: "Whether the team agrees a TMLU by consensus before it is recorded is open (contract open question 5)."
+        required: always
+        note: "The team agrees a TMLU by consensus, with the member as a decider, before it is recorded (steward survey, Management 8)."
+      - fact: "That Business Support's TMLU facilitation supported the negotiation of a first TMLU"
+        from: "pt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        required: conditional
+        note: "When the first TMLU's negotiation was facilitated (steward survey, Management 9)."
       - fact: "The procedures a TMLU record follows"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -54,12 +59,15 @@ operations:
       - fact: "The content of the member's TMLU, as the member's current TMLU"
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
-    preconditions: [1]
-    guarantees: [1, 2, 6]
+      - fact: "That a facilitated first TMLU has been recorded; never its content"
+        to: "bss:subdomain/tmlu-facilitation"
+        personal_data: true
+    preconditions: [1, 3]
+    guarantees: [1, 2, 6, 7, 8]
     errors:
       - "pt.not-ready.tmlu-record-person-not-a-team-member"
       - "pt.not-ready.tmlu-commitments-not-passed-on"
-      - "pt.undecided.tmlu-acceptance-procedure"
+      - "pt.not-ready.no-consensus-decision-to-record"
       - "pt.undecided.tmlu-procedures-undefined"
     permission: "pt:permission/tmlu-record-keeping/record-negotiated-tmlu"
     callers:
@@ -68,7 +76,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What a record holds, how agreement is shown and whether earlier versions are kept depend on contract open questions 4 and 5."
+    open_note: "What a record holds and whether earlier versions are kept depend on contract open question 4. Settled by the steward survey (7 December 2026): a TMLU is recorded only after the team's consensus (Management 8); a fact-only notice goes to TMLU facilitation for a facilitated first TMLU (Management 9), written as an output because no cross-domain contract exists for the 'TMLU negotiation & reviews' row, so no event is declared."
 
   - id: "pt:operation/tmlu-record-keeping/read-tmlu-record"
     purpose: "Read the content of a member's current TMLU from the team's own TMLU records."
@@ -169,7 +177,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How the hold reaches the team, how the team confirms it, and whether the TMLU steward approves applying it are open (contract open questions 1 and 8)."
+    open_note: "How the hold reaches the team and how the team confirms it are open (contract open question 1). Applying a hold needs no approval from the TMLU steward (Business Support steward survey, Coaching & Advice 12)."
 
   - id: "pt:operation/tmlu-record-keeping/dispose-tmlu-record"
     purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."

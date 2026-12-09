@@ -33,8 +33,9 @@ operations:
       version; it goes nowhere until the MCP generator maintainer approves its release.
     when_not_to_use: >-
       Never write to assumed input formats, never test outside a tools-development sandbox, and
-      never let a version assume a permission for an operation with no permissions entry. It
-      generates no product's catalog.
+      never let a version assume a permission for an operation with no permissions entry: such an
+      operation, or one lacking documentation, is left out, named in the report and the catalog
+      marked incomplete, without stopping the team's delivery. It generates no product's catalog.
     inputs:
       - fact: "The input formats"
         from: "tech:subdomain/api-documentation-contract-tooling"
@@ -59,7 +60,6 @@ operations:
     errors:
       - "tech.not-ready.generator-input-formats-not-given"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.missing-permission-entry-handling-not-defined"
       - "tech.declined.outside-mcp-tool-catalog-generation"
     permission: "tech:permission/mcp-tool-catalog-generation/propose-generator-version"
     callers:
@@ -72,25 +72,31 @@ operations:
       approver_role: "tech:role/mcp-generator-maintainer"
       moment: before_effect
       what_is_approved: "That the tested version may be released to Product Teams."
-    open: true
-    open_note: "Contract open question 1: whether a version stops the run or leaves out an operation with no permissions entry."
+    open: false
+    open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 4 and Product Ontology 8: an operation lacking documentation or a permissions entry is left out, named and the catalog marked incomplete, without stopping delivery."
 
   - id: "tech:operation/mcp-tool-catalog-generation/approve-generator-release"
     purpose: "Approve the release of a tested generator version so that Product Teams may run it."
     kind: command
     when_to_use: >-
       Use it when a person holding the MCP generator maintainer role has checked a version tested
-      in a sandbox and finds it turns OpenAPI.yaml and permissions.yaml into a catalog without
-      assuming any permission.
+      in a sandbox, whose permission mapping has passed the test against the approved standard's
+      rules, and finds it turns OpenAPI.yaml and permissions.yaml into a catalog without assuming
+      any permission.
     when_not_to_use: >-
       Never called by an AI agent. It generates no team's catalog and requires no team to use the
-      version. Do not describe the permission mapping as checked against security policy while no
-      such check is defined.
+      version. Never release a version whose permission-mapping test has not passed, or while no
+      standard setting the permission-mapping rules is approved.
     inputs:
       - fact: "A generator version awaiting release"
         from: "tech:subdomain/mcp-tool-generation"
         personal_data: false
         required: always
+      - fact: "The permission-mapping rules"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+        note: "Rules of an approved standard (decisions-steward-survey, AI & Agent Engineering 3); none is approved yet."
       - fact: "The approval or the decline"
         from: "tech:role/mcp-generator-maintainer"
         personal_data: false
@@ -99,13 +105,16 @@ operations:
       - fact: "The released generator version"
         to: "pt:subdomain/contracts-mcp-tool-catalog"
         personal_data: false
+      - fact: "The register entry of a released version"
+        to: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
     preconditions: [3, 4]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6, 8]
     errors:
       - "tech.not-found.generator-version-not-found"
       - "tech.not-ready.generator-version-not-tested"
-      - "tech.undecided.generator-security-check-not-defined"
-      - "tech.undecided.generator-release-route-not-decided"
+      - "tech.not-ready.permission-mapping-standard-not-approved"
+      - "tech.declined.permission-mapping-test-failed"
     permission: "tech:permission/mcp-tool-catalog-generation/approve-generator-release"
     callers:
       roles:
@@ -117,8 +126,85 @@ operations:
       approver_role: "tech:role/mcp-generator-maintainer"
       moment: before_effect
       what_is_approved: "That the tested version is released to Product Teams."
+    open: false
+    open_note: "Settled by decisions-steward-survey, AI & Agent Engineering 3, 8 and 1: release waits on the permission-mapping test; the owning capability approves the release; the released version is entered in the one register. No standard setting the rules is approved yet (not-ready error), and the context-map row to the register is still to be added."
+
+  - id: "tech:operation/mcp-tool-catalog-generation/check-generator-permission-mapping"
+    purpose: "Test a generator version's permission mapping against the permission-mapping rules of the approved standard before release."
+    kind: query
+    when_to_use: >-
+      Use it before a version's release is approved, to test in a tools-development sandbox that the
+      tools it generates carry only the permissions permissions.yaml lists, as the approved
+      standard's rules require.
+    when_not_to_use: >-
+      Never on a product's own catalog, and never against assumed rules while no standard setting
+      them is approved. It decides nothing about a security incident: a mapping that grants more
+      than permissions.yaml allows is referred to Business Support's Data Management & Security.
+    inputs:
+      - fact: "A generator version awaiting release"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+      - fact: "The permission-mapping rules"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The referral of an over-granting mapping"
+        to: "bss:domain/data-management-security"
+        personal_data: false
+    preconditions: [3, 4]
+    guarantees: [6]
+    errors:
+      - "tech.not-found.generator-version-not-found"
+      - "tech.not-ready.permission-mapping-standard-not-approved"
+      - "tech.declined.permission-mapping-test-failed"
+      - "tech.declined.permission-mapping-grants-beyond-permissions-file"
+    permission: "tech:permission/mcp-tool-catalog-generation/check-generator-permission-mapping"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 3: no security-policy check of the permission mapping is defined, and who releases a version is not decided."
+    open_note: "No standard setting the permission-mapping rules is approved yet, and the context-map rows for the referral to Security operations & incident response and for the hand-over to Identity & access management are decided (open-register tech-052) but not yet drawn (contract open questions 2 and 3)."
+
+  - id: "tech:operation/mcp-tool-catalog-generation/withdraw-generator-approval"
+    purpose: "Withdraw the approval of a generator version whose later validation or packaging failed, so that it is not offered as released."
+    kind: command
+    when_to_use: >-
+      Use it when a validation or packaging of a version the MCP generator maintainer approved has
+      failed. An AI agent may propose the withdrawal; a person holding the role approves it.
+    when_not_to_use: >-
+      It changes no product's catalog and requires no team to regenerate; a fault in a version teams
+      already run is warned of through Generator fault notification.
+    inputs:
+      - fact: "A generator version awaiting release"
+        from: "tech:subdomain/mcp-tool-generation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That no version is released"
+        to: "tech:role/mcp-generator-maintainer"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [7]
+    errors:
+      - "tech.not-found.generator-version-not-found"
+      - "tech.withdrawn.generator-approval-withdrawn"
+    permission: "tech:permission/mcp-tool-catalog-generation/withdraw-generator-approval"
+    callers:
+      roles:
+        - "tech:role/mcp-generator-maintainer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/mcp-generator-maintainer"
+      moment: before_effect
+      what_is_approved: "That the approval is withdrawn and the version is not offered as released."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/mcp-tool-catalog-generation/decline-generator-release"
     purpose: "Decline the release of a generator version, so that it is not released."
@@ -206,6 +292,6 @@ events:
 
 open_questions:
   - "No operation generates a product's catalog: that is pt:capability/mcp-catalog-generation, run by the team."
-  - "No operation checks a permission mapping against Business Support's security policy (contract open question 2)."
-  - "Whether releases go through Component maintenance and release instead (contract open question 3)."
+  - "The permission-mapping test waits for an approved standard setting the rules (contract open question 2)."
+  - "Releases go through Component maintenance and release only if the team agrees a generator is a shared component products embed (decisions-steward-survey, AI & Agent Engineering 8)."
   - "No review of the personal-data flags by Data Management & Security has been done."

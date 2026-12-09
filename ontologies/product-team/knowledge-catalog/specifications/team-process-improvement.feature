@@ -7,9 +7,12 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, owner, contributing roles,
 #          relations), ontologies/product-team/domain-models/journey-map.md (team-process-improvement stages 1 to 4),
 #          ontologies/business-support/knowledge-graph/graph.yaml (kaizen-gemba-walk stage 1)
-# rules: pt:catalog/invariant/consensus-not-voting
-# Not specified because undecided: whether the team decides which agreed changes it shows at a walk; whether a review
-# may concern an individual member's work; whether 'no change needed' is recorded. See Open questions in
+# rules: pt:catalog/invariant/consensus-not-voting, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
+# Decided 7 December 2026 (ontologies/product-team/domain-models/decisions-steward-survey.md, Management 6 and 13): the
+# team's consensus is a precondition of a process change; any agreed change may be shown at a walk without a further
+# consensus; the coaching confidentiality policy governs this capability.
+# Not specified because undecided: whether a review may concern an individual member's work; whether 'no change
+# needed' is recorded. See Open questions in
 # capabilities/team-process-improvement.md.
 Feature: Team process improvement
   Reviewing how the Product Team plans, coordinates and carries out its own work, and agreeing and following
@@ -40,6 +43,14 @@ Feature: Team process improvement
     When a kaizen and gemba walk is due
     Then the agreed change is available to Cross-team improvement sharing
     And Team process improvement runs no walk itself
+
+  # Steward survey, Management 13 (7 December 2026).
+  Scenario: No coaching content is passed on to show at a walk
+    Given the team has agreed a process change by consensus
+    And the change was prompted in part by coaching the team received
+    When the agreed change is made available to Cross-team improvement sharing
+    Then the change is passed on without any coaching content
+    And the coaching content stays behind the confidentiality wall
 
   Scenario: Only the team's own processes are improved, and no central quality function approves
     Given a change is asked of Team process improvement

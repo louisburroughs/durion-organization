@@ -5,11 +5,12 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources; Organizational well-being),
 #          ontologies/management/domain-models/journey-map.md (Carrying out a collective separation, stage 7;
 #          Running well-being programmes), ontologies/management/knowledge-graph/graph.yaml (mode reason),
-#          mgmt:catalog/contract/people-strategy (guarantee 3)
+#          mgmt:catalog/contract/people-strategy (guarantee 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4, Human Resources 18)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: what a programme holds; support for people whose employment has ended
-# or for an employee's family; when support starts in a collective separation; an outside provider and
-# what may be given to it; the level of aggregation in a small group.
+# Not covered, because undecided: what a programme holds; how long support lasts after employment ends,
+# and support for an employee's family; what may be given to a provider; the level of aggregation in a
+# small group.
 # See Open questions in capabilities/well-being-programmes.md.
 Feature: Well-being programmes
 
@@ -27,10 +28,18 @@ Feature: Well-being programmes
 
   Scenario: Well-being support is available to the people affected by a collective separation
     Given a collective separation measure has recorded the people affected
-    When the collective separation reaches outplacement and well-being support
-    Then well-being support is available to the people affected
+    When the measure is announced
+    Then well-being support is available from the announcement
+    And it is available to those who leave and to those who stay
     And the support ends nobody's employment
     And who is affected remains as the measure recorded it
+
+  Scenario: Support is delivered by a provider engaged in advance
+    Given Organizational well-being has chosen a well-being provider
+    And Procurement has contracted the provider and holds the contract
+    When well-being support is needed for an event
+    Then the support is delivered by that provider
+    And no provider is first sought when the event happens
 
   Scenario: Only an agreed people strategy is carried into a well-being programme
     Given a people strategy has been drafted

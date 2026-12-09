@@ -10,6 +10,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 7)
 ---
 
 # Payroll tax withholding
@@ -45,11 +46,17 @@ In this journey: the new employee's withholding is set up under the rules Compli
 
 ## Exceptions
 
-None is settled by a recorded decision; each is an open question.
+Settled by steward survey Human Resources 7 (7 December 2026, as amended):
 
-- The person works in a US state where Durion has no employee yet: state payroll tax registration has no capability (journey stage 7 gap).
+- Registration for payroll taxes (withholding accounts and state unemployment accounts) sits in Payroll & benefits, with the payroll returns; this capability covers it, including registration in a US state where Durion has no employee yet. Every other tax registration sits in Statutory financial filing (Tax & statutory filings).
+- State new-hire reporting sits in Payroll & benefits; this capability covers it.
+- When a new employee gives no withholding certificate, the federal default withholding is applied (US federal; see the policy linked below). Canada would differ.
+- Compliance publishes the obligations; which states apply is open (US federal and state law; Canada would differ).
+
+Not settled; each is an open question:
+
 - Compliance has not published the payroll tax and employment rules for the place where the person works.
-- The new employee does not supply a fact the withholding needs.
+- The new employee does not supply a fact the withholding needs, other than the withholding certificate (whose absence brings the federal default).
 - The person lives in one place and works in another, or works in more than one place.
 - The person works outside the US.
 
@@ -77,9 +84,9 @@ None is settled by a recorded decision; each is an open question.
 ## Open questions
 
 1. Outside evidence is missing: what an employer must collect from a new employee, withhold, register for, report and remit, to whom and when, in the US (federal, and the states and localities where people work, which are not listed) and then in Canada (federal and the provinces). Nothing here states it. The points are listed as evidence needed in the run notes.
-2. State payroll tax registration where Durion has no employee yet in that state has no capability (journey stage 7 gap). `mgmt:journey/tax-obligation-in-new-jurisdiction` uses this capability; whether registration sits here, in Tax & statutory filings or in Compliance is not decided.
+2. **Closed** (steward survey Human Resources 7): payroll tax registration (withholding and state unemployment accounts) sits here; every other tax registration in Statutory financial filing. Which states apply is not known.
 3. Which place's rules apply when a remote employee lives in one place and works in another, and what "where the person works" means (employee record keeping, open question 2): depends on law not in the RAG.
 4. How Compliance's rules reach this capability: the context-map row exists, the published form (the obligations register) is a candidate and no cross-domain contract exists. The owner of what is exposed is Compliance (`mgmt-risk-compliance`).
-5. Whether anything about a new employee must be passed to a tax authority or another government agency at hire. The context map connects tax authorities to Tax & statutory filings only; no row connects them to Payroll & benefits.
-6. Whether payroll returns sit in Payroll & benefits or Tax & statutory filings (gap in `mgmt:journey/year-end-payroll-reporting`).
+5. State new-hire reporting sits here (steward survey Human Resources 7); what is reported, to which state agency and when has no source in the RAG. The context map connects tax authorities to Tax & statutory filings only; no row connects them, or a state new-hire reporting agency, to Payroll & benefits (listed in the knock-on notes).
+6. **Closed** (steward survey Human Resources 7): payroll returns sit in Payroll & benefits.
 7. No state model is written.

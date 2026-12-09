@@ -13,6 +13,8 @@ sources:
   - bss:catalog/capability/product-p-l-reporting
   - bss:catalog/capability/cost-allocation
   - bss:catalog/capability/analytics-method-library
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)
 ---
 
 # Reporting standards definition
@@ -49,7 +51,7 @@ One of these, each from a journey map (candidates):
 
 ## Ends when
 
-The reporting standard is defined or changed, published and used by teams in their own reporting (`bss:journey/reporting-standard-lifecycle`, outcome). For an inconsistency: the standard is clarified or corrected and the teams concerned are helped to report to it, without the domain judging or correcting their numbers (`bss:journey/reporting-inconsistency-resolution`, outcome).
+The reporting standard is defined or changed, published and used by teams in their own reporting (`bss:journey/reporting-standard-lifecycle`, outcome). Business Support publishes it as a shared definition that teams adopt by choice; a standard needed for company-wide reporting goes to the Management Team's Standards for approval and binds every team once approved (decided, Marketing & Analytics Enablement 10; needs agreement from `mgmt-shared-operations`). For an inconsistency: the standard is clarified or corrected and the teams concerned are helped to report to it, without the domain judging or correcting their numbers (`bss:journey/reporting-inconsistency-resolution`, outcome).
 
 ## Exceptions
 
@@ -58,21 +60,26 @@ Settled by recorded text:
 - Business Support is asked to produce a team's report, analysis or figures: it declines; the team produces its own with the standards ([Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md)).
 - Two teams report the same measure differently: the standard is clarified or corrected; Business Support does not judge or correct the teams' numbers (`bss:journey/reporting-inconsistency-resolution`, outcome; a candidate journey).
 
+Settled by decision (Business Support, `decisions-steward-survey.md`, Marketing & Analytics Enablement 10):
+
+- Business Support publishes reporting standards as shared definitions; a team adopts one by choice and may report differently.
+- Only a standard needed for company-wide reporting goes to the Management Team's Standards for approval (`bss:journey/reporting-standard-lifecycle`, stage 4); once approved it binds every team, as a Management-approved standard. Until then it is a shared definition.
+
 Resting on the graph's mode (candidate):
 
 - A draft standard or metric definition the Analytics methods steward has not settled is not presented as a published one.
 
 Not settled; each is an open question:
 
-- How teams agree a standard, and whether a reporting standard is a Management-approved standard (gap in `bss:journey/reporting-standard-lifecycle`, stages 3 and 4).
-- Whether a team must report to a published standard, or may differ.
+- Which standards count as needed for company-wide reporting, and who says so.
 - Whether an inconsistency comes from an unclear standard or from a team's data (gap in `bss:journey/reporting-inconsistency-resolution`, stage 2).
+- How long a retired standard stays readable: the library's review may mark a standard to retire (Marketing & Analytics Enablement 4); the notice period is not recorded.
 
 ## Rules it depends on
 
 - [Marketing and analytics: methods and training only](../policies/marketing-and-analytics-methods-and-training-only.md) (Business Support Team, draft): the standards produce no team's report and set no team's figure, goal or target.
 - Business Support context map, design principles 1 and 2 ("Product Teams are customers", "Enable, don't gate"): no team needs an approval to use a published standard. No catalog entry states the principles yet.
-- `CLAUDE.md`, context-map design rules: the constraints a team must accept as they are include Management-approved standards. Whether a reporting standard is one is open (open question 1); until then nothing here binds a team.
+- `CLAUDE.md`, context-map design rules: the constraints a team must accept as they are include Management-approved standards. A reporting standard is one only once Standards has approved it as needed for company-wide reporting (Marketing & Analytics Enablement 10); every other reporting standard binds no team.
 
 ## Used by
 
@@ -94,7 +101,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **How a standard is agreed, and whether it binds.** The journey map leaves open whether teams agree a standard by consensus among teams or whether reporting standards are Management-approved standards (Management domain map: Standards approves "the technical standards the Technical Team proposes" and turns regulatory requirements into working standards; "Only approved standards bind teams"). Until decided, no scenario says a standard binds a team or how one is agreed.
+1. **How a standard is agreed, and whether it binds.** Settled (Marketing & Analytics Enablement 10): Business Support publishes shared definitions teams adopt by choice; only those needed for company-wide reporting go to Standards and then bind. Which standards those are, and who decides it, is not recorded. Needs agreement from `mgmt-shared-operations`.
 2. **No reporting standard has content.** The glossary entry "Reporting standards" says "No content yet"; the Product P&L reporting and Cost allocation entries both wait on it (their open questions 3 and 8).
 3. **The cause of an inconsistency.** Telling an unclear standard from a team's data problem may need Data governance & stewardship; no agreed hand-off exists and no context-map row links the two subdomains.
 4. **Order in the P&L cycle.** In `bss:journey/product-pl-explanation` this capability is at stage 3, after Cost allocation at stage 2, while the Cost allocation contract names the reporting standards as one of its inputs. In a closed-period cycle the stage uses a standard already published; defining one belongs to `bss:journey/reporting-standard-lifecycle`.

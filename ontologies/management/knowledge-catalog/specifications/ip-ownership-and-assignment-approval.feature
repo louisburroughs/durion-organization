@@ -7,11 +7,13 @@
 #          licensing Durion's intellectual property to others ...?"),
 #          ontologies/management/domain-models/context-map.md (section 3, Business Support Team and Product
 #          portfolio management), ontologies/business-support/domain-models/domain-map.md (Intellectual
-#          property support), mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+#          property support), mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)
 # The approval scenarios rest on the capability's candidate mode (AI-led and human-approved).
-# Not covered, because undecided: who signs an assignment; where the record of Durion's IP is kept;
-# whether registrations are approved here; what IP a new venture needs assigned at hand-over; an
-# assignment out of Durion; the approver's personal stake; anything the law requires (no source in the RAG).
+# Not covered, because undecided: which listed signatory signs an assignment; whether the proposing team's
+# own work needs an assignment; an assignment out of Durion beyond a sale; the approver's personal stake;
+# anything the law requires (no source in the RAG).
 # See Open questions in capabilities/ip-ownership-and-assignment-approval.md.
 Feature: IP ownership and assignment approval
 
@@ -19,7 +21,8 @@ Feature: IP ownership and assignment approval
     Given Intellectual property support has prepared an IP assignment and handed it over for approval
     When the Portfolio steward approves the assignment
     Then the assignment stands as approved by the Management Team
-    And the approval is on record in Product portfolio management
+    And the approval is on record in the one IP record kept in Intellectual property support for Product portfolio management
+    And no second register is kept
 
   Scenario: An assignment that is not approved does not stand
     Given Intellectual property support has prepared an IP assignment
@@ -33,7 +36,38 @@ Feature: IP ownership and assignment approval
     Given Intellectual property support has prepared an IP assignment and handed it over for approval
     When the Portfolio steward declines the assignment
     Then the assignment does not stand
+    And the decline is recorded in the one IP record
     And preparing it again stays with Intellectual property support
+
+  Scenario: Approval ends at approved and a listed signatory signs
+    Given the Portfolio steward has approved an IP assignment
+    When the approval is recorded
+    Then the assignment stands as approved, not as signed
+    And it is signed for the corporation by a signatory on Governance's list
+
+  Scenario: A registration is approved on Legal's advice
+    Given Intellectual property support has advised on what to register and prepared a registration
+    When the Portfolio steward approves the registration
+    Then the registration stands as approved
+    And the one IP record shows it
+
+  Scenario: A filing waits for an executed assignment
+    Given a registration has been approved
+    And the assignment of the intellectual property it covers has not been executed
+    When the registration is to be filed
+    Then it is not filed
+
+  Scenario: A sale's assignments wait for the decision to sell and the draft IP clauses
+    Given the sale of a product is in negotiation
+    And the decision to sell has not been taken, or the draft IP clauses are not ready
+    When an assignment of the product's intellectual property is handed over for approval
+    Then it is not approved
+
+  Scenario: A venture's hand-over waits for the assignment of IP from outside Durion
+    Given an authorized venture rests on intellectual property held outside Durion
+    And the assignment of that intellectual property to Durion has not been executed
+    When the venture is to be handed over to its team
+    Then the hand-over does not take place
 
   Scenario: A team does not assign intellectual property
     Given a Product Team wants intellectual property to move into or out of Durion

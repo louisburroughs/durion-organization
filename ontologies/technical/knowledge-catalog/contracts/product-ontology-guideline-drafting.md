@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 ---
 
 # Product-ontology guideline drafting: capability contract
@@ -40,7 +42,7 @@ Promises the Management Team's Standards subdomain, and through it every Product
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved guideline change | The rules, each citing its source and tagged Proposed, with the case for change | Standards (`mgmt:subdomain/standards`, for approval as a standard; graph relation). Open: no context-map row, and the route is undecided (entry, open question 1) | no |
+| The approved guideline change | The rules, each citing its source and tagged Proposed, with the case for change | Technical standards (`tech:subdomain/technical-standards`, Architecture & Standards), which submits it to Standards (`mgmt:subdomain/standards`) for approval as a standard (decided 7 December 2026, Architecture & Standards 4). Open: no context-map row from Ontology engineering methods to Technical standards, and the submitting capability is not named (entry, open question 1) | no |
 | The case for change and each rule's source | What an approved guideline change was drafted from | *Proposed:* available with the published guideline (`pt:journey/guideline-change-adoption`, stage 1). Open (entry, open question 5) | no |
 
 ## Preconditions
@@ -48,7 +50,7 @@ Promises the Management Team's Standards subdomain, and through it every Product
 1. For a guideline change to go forward: the Ontology methodologist has approved it (scenario "An approved guideline change goes forward for approval as a standard"; graph mode reason).
 2. For a guideline change to be drafted: a case for change exists (entry, "Starts when"; `tech:journey/product-ontology-guideline-revision`, trigger).
 3. For a rule to be put forward: its wording comes from the operating model or a recorded decision, and the source is cited (scenario "A rule with no source is not put forward"; `CLAUDE.md`, Product ontology guidelines).
-4. For a guideline change to reach Standards: the route is agreed. Open (entry, open question 1).
+4. For a guideline change to reach Standards: it is handed to Technical standards, which submits it (decided 7 December 2026, Architecture & Standards 4; scenario "An approved guideline change goes to Technical standards for submission").
 5. For a guideline change to be put forward: whether Product Teams' ontology stewards must be heard first is decided. Open (entry, open question 2).
 6. For a guideline's retirement to be drafted here: it is decided that retirement is drafted in this capability. Open (entry, open question 4).
 
@@ -58,6 +60,7 @@ Promises the Management Team's Standards subdomain, and through it every Product
 2. Every rule put forward cites its source; a rule with none is raised as an open question instead (scenario "A rule with no source is not put forward").
 3. Every rule put forward is tagged Proposed; none is tagged Established, published or treated as binding before Standards approves it and the decision is recorded (scenarios "An approved guideline change goes forward for approval as a standard" and "Drafting makes no rule Established or binding"; guidelines README; Technical domain map, Decisions from review "Who approves technical standards?").
 4. Drafting changes, approves or requires nothing in any Product Team's ontology, and decides no exception (scenario "Drafting changes nothing in a team's ontology"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 to 3; Technical domain map, Decisions from review on exceptions).
+5. An approved guideline change goes to Technical standards for submission; drafting submits nothing to Standards itself (scenario "An approved guideline change goes to Technical standards for submission"; decided 7 December 2026, Architecture & Standards 4).
 
 Not promised, because nothing recorded supports it: how long drafting takes; that a team's request is drafted; that Standards approves what is put forward; that teams are told of a draft before approval.
 
@@ -73,8 +76,7 @@ Codes marked (existing) are in a team's `contracts/errors.md`; the others are ne
 | A rule in a draft cites neither the operating model nor a recorded decision | `tech.not-ready.guideline-rule-source-not-cited` | The rule is not put forward (guarantee 2) | Cites the source, or raises the rule as an open question |
 | A drafted rule is to be tagged Established before Standards has approved it | `mgmt.not-ready.guideline-not-approved-in-standards` (existing, Management) | It stays Proposed (guarantee 3) | Takes the guideline to Standards |
 | A drafted guideline change is to be treated as binding, published or applied to a team before Standards approves it | `tech.declined.standard-proposal-binds-no-team` (existing) | Nothing binds and nothing is published (guarantee 3) | Waits for Standards' decision |
-| Drafting is asked to change a team's ontology, approve or publish a guideline, or decide an exception | `tech.declined.outside-guideline-drafting` | Nothing in any team's ontology or in the guidelines in force changes (guarantees 3 and 4) | The team conforms in its own ontology or asks Standards for an exception; Standards approves and publishes |
-| An approved guideline change is to be handed to Standards and the route is not agreed | `tech.undecided.guideline-route-to-standards-not-agreed` | Nothing is handed over on an assumed route (precondition 4) | Stops and raises the open question (entry, open question 1) |
+| Drafting is asked to change a team's ontology, approve or publish a guideline, decide an exception, or submit a guideline change to Standards itself | `tech.declined.outside-guideline-drafting` | Nothing in any team's ontology or in the guidelines in force changes, and nothing reaches Standards except through Technical standards (guarantees 3, 4 and 5) | The team conforms in its own ontology or asks Standards for an exception; Technical standards submits; Standards approves and publishes |
 | A guideline change is to be put forward and it is not decided whether Product Teams' ontology stewards are heard first | `tech.undecided.standards-consultation-before-submission` (existing) | Nothing is put forward on an assumed rule (precondition 5) | Stops and raises the open question (entry, open question 2) |
 | A guideline change Standards left Proposed with reasons is to be redrafted and put forward again | `tech.undecided.standard-proposal-resubmission-after-decline` (existing) | Nothing is put forward again on an assumed rule | Stops and raises the open question (entry, open question 3) |
 | A guideline's retirement is to be drafted | `tech.undecided.guideline-retirement-drafting-not-defined` | No retirement is drafted here (precondition 6) | Stops and raises the open question (entry, open question 4) |
@@ -105,7 +107,7 @@ Edges to other capabilities of `pt:journey/guideline-change-adoption` only. Repo
 
 ## Open questions
 
-1. Route to Standards (entry, open question 1): precondition 4. Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+1. Route to Standards: settled 7 December 2026 (Architecture & Standards 4), through Technical standards (precondition 4, guarantee 5). Settled 9 December 2026 (`FINAL-SET.md` tech-043): `tech:capability/standards-proposal-drafting` submits, receiving the approved draft from this capability, and the Technical-map-only row Ontology engineering methods to Technical standards (customer-supplier) carries it (entry, open question 1).
 2. Hearing Product Teams' ontology stewards first (entry, open question 2): precondition 5. Needs agreement from `pt-product-ontology`.
 3. Redrafting a change left Proposed (entry, open question 3).
 4. Retiring a guideline (entry, open question 4): precondition 6.

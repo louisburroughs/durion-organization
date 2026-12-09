@@ -15,6 +15,9 @@ sources:
   - mgmt:catalog/capability/board-reporting
   - mgmt:catalog/capability/bonus-payout
   - mgmt:catalog/capability/profit-participation-rule-setting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
 ---
 
 # Profit-share allocation
@@ -59,9 +62,12 @@ Settled by the sources:
 - **No board approval.** An allocation the board has not approved does not stand: the allocation is made "with the board's approval" (domain map, Team budget & profit-share allocation row). What the team may do after the board declines is open.
 - **Uses other than payments to members.** They are allowed: the share may be used for whatever the team decides (Decisions from review, "What may the Management Team's profit share be used for?").
 
+- **No consensus, no payout.** The allocation is the team's recorded consensus decision; nothing is passed to payroll while consensus fails (steward survey decision, Human Resources 13). A deadlock follows the team's own route, Business Support's coaching and then the CEO or the CTO, whose answer on this finance matter is direction back to the team (Team Management 2, Board decision).
+- **One route to payout.** Approved bonuses go to Bonus payout by the one route it takes for every team's allocation, with the recorded decision; the Management Team's are paid only under board-approved profit rules (Human Resources 13).
+- **A profit-rule change is explained first.** When a profit rule changes, Financial Advisory tells the team the effect before the effective date, on a modelled figure that states the date (steward survey decision, Financial Advisory 11).
+
 Open:
 
-- The team does not reach consensus on the allocation.
 - A member has a personal stake: members decide an allocation that may benefit themselves (gap in `mgmt:journey/mgmt-profit-share-allocation`, stage 2).
 - The share for the period is not set or not calculated.
 - A member joins or leaves during the period.
@@ -98,7 +104,7 @@ An allocation to members names who is allocated which bonus: personal data. It i
 
 1. **How the share is set.** How the Management Team's share of corporate profits is set and who agrees it is tabled (Management domain map, open question 5). The capability allocates a share it is given; it does not set it.
 2. **The route to the board.** How the allocation is put to the board is not modelled (gap in `mgmt:journey/mgmt-profit-share-allocation`, stage 3). The context-map row between the board and this subdomain names only "larger items of the corporation's own capital spending"; the board's approvals otherwise cross at Governance, in [board reporting](board-reporting.md). Needs agreement from `mgmt-strategy-governance`.
-3. **The route to payroll.** How the approved allocation reaches Payroll & benefits is not modelled. The context-map row "Bonus allocations from the team's profit participation" is from Product Teams only, and [bonus payout](bonus-payout.md)'s contract covers a Product Team's allocations only. Needs agreement from `mgmt-human-resources`.
+3. **The route to payroll.** *Partly settled (steward survey decision, Human Resources 13):* Bonus payout takes every team's allocation, the Management Team's included, by one route with the recorded decision. The context-map row "Bonus allocations from the team's profit participation" is still from Product Teams only.
 4. **Personal stake.** Every member has a stake in an allocation that may pay members. How the conflict-of-interest rule set in Governance applies is not recorded; the board's approval is the only check the sources name.
 5. **Other uses.** Allocations to uses other than payments to members have no named path beyond team spending (gap in `mgmt:journey/mgmt-profit-share-allocation`, stage 4).
 6. **After the board declines.** Whether the team may put a changed allocation forward again, and what happens to the share meanwhile, is not recorded.

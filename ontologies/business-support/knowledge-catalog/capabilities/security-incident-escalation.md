@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination
   - bss:catalog/capability/security-incident-response
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
 ---
 
 # Security incident escalation
@@ -52,7 +53,7 @@ A security incident handled in Security operations & incident response, or a pro
 ## Ends when
 
 - The Management Team decides not to declare: the incident stays with Security operations & incident response below that level ([cross-domain contract](../../../management/knowledge-catalog/contracts/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination.md), Exposed).
-- The Management Team declares an emergency: the security response goes on under its coordination until the emergency is closed and returned to the teams. How an emergency is closed is not defined (gap in `mgmt:journey/cross-team-emergency`, stage 6; `mgmt.undecided.emergency-closure`).
+- The Management Team declares an emergency: the security response goes on under its coordination until the emergency is closed and returned to the teams. Enterprise risk closes the emergency (Management domain map, Decisions from review, steward survey Risk & Compliance 1; open register mgmt-099).
 
 ## Exceptions
 
@@ -62,6 +63,7 @@ Settled by a recorded source:
 - **The referral is a person's judgement.** AI may flag an incident; the Security incident responder decides to refer (graph mode reason, candidate).
 - **What is said outside is not approved here.** During a declared emergency it is coordinated and approved in Brand & corporate communications ([Management policy](../../../management/knowledge-catalog/policies/outside-communications-in-the-corporations-name.md), point 3; graph relation).
 - **Notification duties are not decided here.** The Privacy officer's notification assessment informs the escalation (graph contribution); the notification decision sits in Breach notification, in Privacy & data protection (context-map row "breach notification triggers").
+- **The referral does not wait for the notification assessment** (Management steward survey, Risk & Compliance 2): Security operations & incident response may refer a security case to Enterprise risk directly; the first referral opens the case and a second joins it.
 
 Not settled; each is an open question:
 

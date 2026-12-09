@@ -11,7 +11,7 @@ context_map_link:
   carries: innovations discovered locally
   maps: [ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/local-innovation, tech:subdomain/technology-research-experiments]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, ontologies/technical/knowledge-graph/graph.yaml, pt:catalog/capability/innovation-sharing, pt:catalog/specification/innovation-sharing, pt:catalog/contract/innovation-sharing, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:rag/organizational-operating-model]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/technical/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/product-team/knowledge-graph/graph.yaml, ontologies/technical/knowledge-graph/graph.yaml, pt:catalog/capability/innovation-sharing, pt:catalog/specification/innovation-sharing, pt:catalog/contract/innovation-sharing, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:rag/organizational-operating-model, "ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)"]
 ---
 
 # Local innovation to Technology research & experiments, innovations discovered locally: cross-domain contract
@@ -39,7 +39,7 @@ Local innovation (Product Team, Product Evolution) owns the meaning of what it e
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded | The row runs one way, out to the Technical Team. Whether the Technical Team owes the team an acknowledgement, its findings or a report of adoption on this link is open (open question 2) | no | Open |
+| The adoption report | Whether the shared innovation was generalized and which teams adopted it, sent by Innovation adoption reporting (`tech:capability/innovation-adoption-register`) to the origin team as an agreed message on this link (decisions from the steward survey, Technical Team, Experimentation & Innovation 2). Whether an acknowledgement or an experiment's findings also come back on this link is still open (open question 2) | no | After the hand-over; nothing in the hand-over waits for it |
 
 ## Permitted interactions
 
@@ -80,7 +80,7 @@ What comes back to Product Teams as packaged reusable assets crosses on another 
 ## Open questions
 
 1. Which Technical subdomain is the other end: Technology research & experiments (both context maps; where the Technical Team's intake sits) or Generalization & validation (the Product Team graph's edge from `pt:capability/innovation-sharing`). Needs agreement from `tech-experimentation-innovation`.
-2. Whether the Technical Team may decline an innovation, and whether an acknowledgement, the findings of an experiment or a report of adoption come back on this link or another. The Technical journey map records a gap ("No capability covers reporting the findings back to the origin team"); no context-map row carries a reply. Needs agreement from `tech-experimentation-innovation`.
+2. Whether the Technical Team may decline an innovation, and whether an acknowledgement or the findings of an experiment come back on this link or another. *Settled in part (Experimentation & Innovation 2):* the adoption report comes back on this link as an agreed message. The Technical journey map records a gap ("No capability covers reporting the findings back to the origin team"); no context-map row carries a reply. Needs agreement from `tech-experimentation-innovation`.
 3. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. Business Support's security and privacy policies apply to every team; none in a catalog speaks to this hand-over.
 4. Whether an innovation must be recorded as Durion IP before it crosses, and who owns what the Technical Team makes of it. Ownership of Durion's IP sits in Product portfolio management (`mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`, point 1); nothing says more.
 5. Whether the same link carries the harvest at a product's retirement when the team may no longer exist to answer the Technical Team's questions (`pt:journey/product-retirement`, stage 9 gap).

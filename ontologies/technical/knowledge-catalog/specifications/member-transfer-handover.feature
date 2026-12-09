@@ -7,11 +7,11 @@
 #          ontologies/technical/domain-models/journey-map.md (Transferring a member to a Product Team;
 #          Adjusting membership after a member is selected by another team),
 #          ontologies/management/domain-models/journey-map.md (Moving an employee between teams, stage 1),
-#          graph description and mode reason of tech:capability/member-transfer-handover (candidate)
+#          graph description and mode reason of tech:capability/member-transfer-handover (candidate),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4 and 5)
 # rules: tech:catalog/policy/transfer-needs-selection-by-the-receiving-team,
 #        mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: whether the hand-over tells the Management Team of the agreed move;
-# whether the member may object to what is handed over or decline the move; a member exchange, a team
+# Not covered, because undecided: whether the member may object to what is handed over or decline the move; a member exchange, a team
 # rebuilt by Product portfolio management or a move to the Management Team; what the receiving team
 # needs to know and may keep; a selection withdrawn before the hand-over; the order against the
 # adjustment of the Technical Team's membership.
@@ -44,3 +44,10 @@ Feature: Member transfer handover
     Then the member's employment is not ended or changed by the hand-over
     And the adjustment of the Technical Team's membership is left to Membership change handling
     And the member's role, pay and employment record are left to the Management Team
+
+  Scenario: No TMLU and no notice to the Management Team go with the hand-over
+    Given a receiving team has selected a member
+    When the Mentor hands the summary over to the receiving team with the member taking part
+    Then the member's Technical Team TMLU record is not handed over and stays closed in the Technical Team
+    And the receiving team negotiates its own TMLU with the member
+    And the Management Team is told of the transfer only in Advancement and transfer reporting

@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/08-how-to-build.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
 ---
 
 # Reverse engineer existing product: capability contract
@@ -55,6 +56,7 @@ Promises a Product Team that builds the ontology of a product it already runs an
 3. Every draft names the artifact it was recovered from, and a recovered rule is shown as a proposal, not as a rule the product must keep because it runs it (scenario "Each draft names the artifact it was recovered from"; guidelines rules 6 and 11).
 4. A technical choice is drafted as a link to its ADR, never as a catalog rule; a business decision the ADR implements is drafted separately (scenario "A technical choice found in the artifacts stays an architecture decision"; guidelines rule 10; guide 8, step 16).
 5. The tooling changes nothing in the product's ontology or code, and the Technical Team runs nothing in production (scenario "A declined draft ...", last Then; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1).
+6. Only at the Product Team's request does the Technical Team produce drafts from a running product's code and stories; they are labelled proposals the team reviews, screen and endpoint stories are treated as evidence, and every conflict between a story and the code is listed as a gap for the steward (scenario "At the team's request, the Technical Team drafts from code and stories"; decided 7 December 2026, Product Ontology 17).
 
 Not promised, because nothing recorded supports it: that drafts are complete or correct; that a recovered rule matches the running product (checking that uses Ontology quality & validation tooling); any marking of currency, which the team makes in Existing knowledge inventory.
 
@@ -73,7 +75,8 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | The Domain modeler declines a draft | `tech.declined.ontology-drafts-not-accepted` | The draft does not enter the team's working drafts (guarantee 2) | Drafts by hand, or runs again with other artifacts |
 | The tooling is asked to approve meaning, put a draft in the catalog as accepted, change the product's ontology or code, or mark an artifact's currency | `tech.declined.outside-reverse-engineer-existing-product` | Nothing is approved, changed or marked (guarantees 2 and 5) | The team decides in Existing knowledge inventory, Meaning approval and its own change control |
 | Artifacts are to be read that may hold personal data and no handling is set | `tech.undecided.artifact-personal-data-handling-not-defined` | No personal data is carried into a draft on an assumption | Stops and raises the open question (entry, open question 2) |
-| The Technical Team is asked to read a product's artifacts and draft for the team itself | `tech.undecided.reverse-engineering-run-by-technical-team-not-agreed` | Nothing of the product's artifacts is taken to the Technical Team on an assumption | The team runs the tooling with coaching; raises the open question (entry, open question 1) |
+| The Technical Team is to read a product's artifacts without the Product Team's request | `tech.declined.outside-reverse-engineer-existing-product` | Nothing of the product's artifacts is read by the Technical Team (guarantee 6) | The team asks, or runs the tooling itself with coaching |
+| The Technical Team is asked to draft for the team from decision records or business-rule documents, which the decision does not name | `tech.undecided.reverse-engineering-run-by-technical-team-not-agreed` | Nothing of those artifacts is taken to the Technical Team on an assumption | The team runs the tooling with coaching; raises the open question (entry, open question 1) |
 
 ## Rules enforced
 
@@ -103,7 +106,7 @@ Edges to other capabilities of `pt:journey/existing-product-ontology-build` only
 
 ## Open questions
 
-1. Who reads the artifacts (entry, open question 1).
+1. Who reads the artifacts: settled for code and stories (Product Ontology 17; guarantee 6); open for decision records and business-rule documents (entry, open question 1).
 2. Personal data in the artifacts (entry, open question 2): precondition 3.
 3. Receiving subdomains beyond Domain modeling & context mapping (entry, open question 3).
 4. Where a recovered rule's decision is drafted (entry, open question 4).

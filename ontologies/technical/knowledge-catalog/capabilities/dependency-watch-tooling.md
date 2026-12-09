@@ -17,6 +17,8 @@ sources:
   - pt:catalog/contract/shipped-component-inventory
   - pt:catalog/contract/live-product-maintenance
   - tech:catalog/capability/recommended-component-watch
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
 ---
 
 # Dependency watch tooling
@@ -32,7 +34,7 @@ Subdomain **CI/CD practices & pipeline tooling**, in the Technical Team's **Deli
 The graph relates the capability to:
 
 - The Product Team's **Product engineering** ("patching and upgrading of the product's dependencies"). The context-map row that carries pipeline tooling to a Product Team goes to **DevOps** ("pipeline tooling, CI checks", in both teams' maps); no row carries it to Product engineering (Open questions 4).
-- Business Support's **Security operations & incident response** ("tracking of vulnerabilities and threat advisories"). No context-map row runs between it and CI/CD practices & pipeline tooling (Open questions 3).
+- Business Support's **Security operations & incident response** ("tracking of vulnerabilities and threat advisories"). A security-relevant finding from the team's run of the tooling goes once to Vulnerability tracking there, which sends the owning team a single notice; no second route tells the team on the Technical side (decisions, Data Management & Security 6 and Experimentation & Innovation 5). The context-map row for it is still to be added (Open questions 3).
 - Business Support's **Intellectual property support** ("advice on open-source licence terms"). No context-map row runs between it and CI/CD practices & pipeline tooling (Open questions 3).
 
 The coupling from Delivery Practices & Tooling to the Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, Domain coupling).
@@ -69,12 +71,13 @@ Settled by a recorded decision, a domain or context map, a catalog rule or the g
 - **The tooling requires nothing of a team.** It is an open host service the teams run themselves (Technical context map). Whether a team must act on a finding, and by when, is not the tooling's to say; the only constraints a team must accept as they are come from approved standards, Business Support's security and privacy policies, and legal and financial obligations (repository design rule). Which of those, if any, requires action on a vulnerability is not recorded (Open questions 2).
 - **The record watched is the team's own inventory.** The Technical Team's register of recommendations and adoptions is not the record of what a product ships (`tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 3; `pt:catalog/policy/team-records-the-components-its-product-ships`, point 3). Recommended component watch watches what the Technical Team recommended; this tooling serves what a product ships.
 - **No legal opinion on a licence.** Advice on open-source licence terms is Business Support's (graph edge to Intellectual property support).
+- **A security-relevant finding goes once, to Vulnerability tracking.** It triggers Vulnerability tracking in Business Support's Security operations & incident response, which sends the owning team one notice at once within its severity rules, with the rating following; the tooling sends no second security notice of its own. Findings that are not security-relevant (a licence change, an end of support) are told to the team as before (decisions, Data Management & Security 6 and Experimentation & Innovation 5; needs agreement from `bss-data-management-security`).
 
 Not settled; each is an open question:
 
-- Which data is read and what counts as a finding (Open questions 1).
+- Which data is read and what counts as a finding, including which findings are security-relevant (Open questions 1).
 - The data cannot be read (Open questions 5).
-- A finding is to reach Security operations & incident response (Open questions 3).
+- Advisories coming in from Security operations & incident response, and licence advice from Intellectual property support (Open questions 3).
 
 ## Rules it depends on
 
@@ -106,7 +109,7 @@ None is needed. A finding names a product, a component, a version and what was f
 
 1. **The data and the limits.** Which advisory, licence and support data the tooling reads, from which outside parties (the Technical context map has no external party for CI/CD practices & pipeline tooling), and what counts as a finding a team is told of. The mode reason says matching is rule-based; no rule is recorded.
 2. **Must a team act?** Whether Business Support's security policies, an approved standard or a legal obligation requires a team to act on a vulnerability finding, and by when, is not recorded. The tooling itself requires nothing.
-3. **Links the graph has and the context maps do not:** advisories from Business Support's Security operations & incident response into the tooling, findings from a team's run of the tooling to Security operations & incident response (in `bss:journey/vulnerability-remediation` the Security incident responder takes in the advisory and finds affected products at stages 1 and 2), and licence advice from Intellectual property support.
+3. **Links the graph has and the context maps do not:** advisories from Business Support's Security operations & incident response into the tooling, and licence advice from Intellectual property support. *Partly closed* (Data Management & Security 6; Experimentation & Innovation 5): a security-relevant finding goes once to Vulnerability tracking, which notifies the owning team; the context-map row for that hand-over is still to be added in both maps.
 4. **DevOps or Product engineering.** The row carries pipeline tooling into DevOps; the graph relates the capability to Product engineering, where upgrades are made. Whether findings reach Product engineering through DevOps inside the team is the Product Team's own arrangement (needs agreement from `pt-product-development`).
 5. **Data cannot be read.** What a team is told when the tooling cannot read its advisory, licence or support data.
 6. **How soon.** No period is recorded for telling a team of a finding.

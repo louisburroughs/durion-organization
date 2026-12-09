@@ -7,7 +7,8 @@
 #          (Decisions from review, emergencies that cross teams); ontologies/management/domain-models/domain-map.md
 #          (Decisions from review, who declares and coordinates an emergency); Business Support context map,
 #          Management Team row "Emergency referrals to the Management Team; its emergency declaration and
-#          coordination back"; mgmt:journey/cross-team-emergency, stage 1
+#          coordination back"; mgmt:journey/cross-team-emergency, stage 1;
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
 # rules: bss:catalog/policy/security-incidents-coordinated-below-declared-emergency,
 #        mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk,
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name
@@ -46,3 +47,11 @@ Feature: Security incident escalation
     When the escalation is considered
     Then the Privacy officer's notification assessment is taken into account where it is available
     And no notification duty is decided in Security incident escalation
+
+  # Management steward survey, Risk & Compliance 2.
+  Scenario: A security referral does not wait for the notification assessment
+    Given a security case is to be referred to Enterprise risk
+    And the Privacy officer's notification assessment is not yet available
+    When the Security incident responder refers the case
+    Then the referral goes to Enterprise risk without waiting for the assessment
+    And if a referral for the same situation has already opened a case, this one joins it

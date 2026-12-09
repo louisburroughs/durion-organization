@@ -17,6 +17,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 ---
 
 # Compliant-path design: capability contract
@@ -28,6 +29,7 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team's plan and what blocks it | What the team wants to do (here, how it wants to apply a shared marketing or analytics method) and the legal constraint that blocks it | The team that asks. By the context-map row, the Product Team's Product roadmap & improvement; in this journey, the team's Marketing or Business analytics, or the Management Team. Open: no row for those (open question 1) | no in this journey. Open elsewhere (open question 5) | always |
+| The referral from method help | A legal question raised while a team applies a shared method, referred to Legal | The method steward in Marketing methods & training or Business analytics methods & training (Marketing & Analytics Enablement 15) | no | in `bss:journey/method-application-help` |
 | The explanation of the constraints | Which legal constraints apply and why, with their jurisdictions | Regulatory & compliance advisory ([Legal constraint explanation](legal-constraint-explanation.md), guarantees 1, 2 and 4) | no | when the constraint was explained there |
 | The jurisdictions involved | Which US states, and whether Canada, the plan touches | The team that asks | no | when known; where not, see guarantee 4 |
 | The outside service's advice on compliant alternatives | What would be compliant, in the service's own terms | External party: third-party legal expert service (policy). Open: whether this is the context map's "External law firms" | no in this journey | always |
@@ -38,7 +40,7 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The question put to the outside service | The plan, what blocks it, and what is asked | External party: third-party legal expert service | no in this journey |
-| The compliant alternatives | One or more ways the team could do what it wants that the outside service judges compliant, each naming the constraints it meets and their jurisdictions, and any open point | The team that asked. Open: which subdomain receives them in this journey (open question 1) | no |
+| The compliant alternatives | One or more ways the team could do what it wants that the outside service judges compliant, each naming the constraints it meets and their jurisdictions, and any open point | The team subdomain that asked, also when the question was referred from method help (Marketing & Analytics Enablement 15) | no |
 | The record of alternatives given | The alternatives, the service's advice behind them, and to whom they went | Held in Regulatory & compliance advisory (*Proposed* shape) | no |
 
 ## Preconditions
@@ -54,6 +56,8 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 4. Each constraint an alternative meets names its jurisdiction; where a US state (or Canada) is not recorded, it is named as an open point and none is chosen for the team ("A jurisdiction that is not known is named as an open point").
 5. The legal constraint itself is not relaxed: the alternatives are help to meet it (context map, design principle 2; no scenario, follows from guarantee 1).
 6. The alternatives given can be read afterwards by the team that asked and the Regulatory advisor (Outputs; *Proposed* shape, no scenario covers it).
+7. A legal question the method steward refers from method help is taken up here, and the alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15; scenario "A question referred from method help is answered to the team that asked").
+8. Where no compliant alternative is found, the team is told so, with Legal's advice on record, and decides its path itself; nothing is approved or refused here, and the legal obligations still bind (Marketing & Analytics Enablement 15; scenario "With no compliant path found, the team decides with Legal's advice on record").
 
 ## Error behaviour
 
@@ -64,7 +68,7 @@ Promises a team whose preferred path is blocked by a legal constraint compliant 
 | The team asks for its plan to be approved or refused, or for a path to be chosen for it | `bss.declined.path-choice-stays-with-team` | Nothing is approved, refused or chosen; the alternatives stand (guarantee 2) | Chooses its path itself |
 | The capability is asked to carry out the team's marketing, analysis or change | `bss.declined.compliant-path-carried-out-by-team` | Nothing is carried out here (guarantee 3) | Does the work itself, with method help from Marketing & Analytics Enablement where needed |
 | The outside service does not deliver | `bss.provider-unavailable.legal-expert-service-not-delivered` | No alternative is given in its place | Open (open question 6) |
-| No compliant alternative is found | `bss.undecided.no-compliant-path-found` | The team is told none was found; nothing is approved or refused | Stops and raises the open question (open question 2) |
+| No compliant alternative is found | Code needed: see the survey knock-on notes for `bss-legal`, Pass 2 (proposed *not-found* class; replaces `bss.undecided.no-compliant-path-found` for this capability) | The team is told none was found, with Legal's advice on record; nothing is approved or refused, and the legal obligations still bind (guarantee 8) | Decides its path itself, with the advice on record |
 | The constraint can only be settled by the Management Team's Compliance | `bss.undecided.reserved-matter-referral` | No alternative is given on the matter reserved | Stops and raises the open question (open question 3) |
 | The alternatives are to go to an asker no context-map row connects for compliant-path design | `bss.undecided.compliant-path-handover-message` | Open | Stops and raises the open question (open question 1) |
 | The plan involves personal data and something about it is to go to the outside service | `bss.undecided.personal-data-to-legal-expert-service` | Nothing identifying a person goes to the service | Stops and raises the open question (open question 5) |
@@ -96,8 +100,8 @@ No edge to the stage 2 and 3 capabilities (method advice, the team's own applica
 
 ## Open questions
 
-1. Which subdomain receives the alternatives in this journey, and by which link (entry, open question 1). Needs agreement from `pt-go-to-market` and `pt-product-development` on whether the row's Product roadmap & improvement or Go-to-market is the counterpart.
-2. What follows when no compliant alternative is found (entry, open question 2).
+1. *Partly closed by Marketing & Analytics Enablement 15:* the method steward refers the question, and the alternatives go to the team subdomain that asked. Which context-map rows carry them to Marketing, Business analytics or the Management Team is still open.
+2. *Closed by Marketing & Analytics Enablement 15:* with no compliant path found, the team decides with Legal's advice on record, and legal obligations still bind (guarantee 8).
 3. How a reserved matter is referred to the Management Team's Compliance (entry, open question 3). Needs agreement from `mgmt-risk-compliance`.
 4. What follows when a team keeps to its blocked path (entry, open question 4).
 5. What may go to the outside service when a plan involves personal data (entry, open question 6).

@@ -58,7 +58,6 @@ operations:
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
       - "mgmt.undecided.hire-outside-procedures-budget-or-rate"
-      - "mgmt.undecided.own-hire-c-level-role"
     permission: "mgmt:permission/team-hiring-within-procedures/check-hire-readiness"
     callers:
       roles:
@@ -66,7 +65,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). How a C-level role joins the team's hiring is not modelled (open question 3)."
+    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (entry, open question 4). For the CEO or CTO founder role the selection is the board's, not the team's (steward survey decision, Team Management 14); no context-map row carries it."
 
   # The operation record-budget-fit was removed by the decision of 5 December 2026: there is no
   # budget confirmation, and no role confirms or approves the budget for a hire.
@@ -77,7 +76,8 @@ operations:
     when_to_use: >-
       Use it when the team has selected a person by consensus for a published role.
     when_not_to_use: >-
-      Never use it without the team's selection by consensus. What the CEO or the CTO decides on
+      Never use it without the team's selection by consensus (or, for the CEO or CTO founder
+      role, the board's selection; steward survey decision, Team Management 14). What the CEO or the CTO decides on
       the team's deadlock is direction to the team, not its selection: never use it on that alone.
       It makes no offer, does not approve or employ the person, and carries no pay other than the
       published rate.
@@ -100,11 +100,10 @@ operations:
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "mgmt.not-ready.own-member-not-selected"
       - "mgmt.not-found.role-not-published"
-      - "mgmt.undecided.own-hire-c-level-role"
       - "mgmt.undecided.own-hire-conflict-of-interest"
       - "mgmt.declined.published-condition-not-met"
       - "mgmt.withdrawn.selected-person-withdrew"
@@ -124,4 +123,5 @@ open_questions:
   - "No event is defined: the hand-over crosses from Team Management to Human Resources with no context-map row and no cross-domain contract; the existing contract covers Product Teams only."
   - "The selection itself is recorded in Member selection (mgmt:capability/member-selection, human-only), which has no tool design yet; this design reads it as an input fact."
   - "Whether the offer for a Management Team hire is made in Talent acquisition (decision of 4 December 2026) or by a member (graph mode reason) is to be confirmed; no offer operation is written here."
+  - "Settled (steward survey decision, Team Management 14): a C-level role no longer stops the hand-over; for the CEO or CTO founder role the board's selection is handed over (contract guarantee 5). mgmt.undecided.own-hire-c-level-role is no longer used."
   - "How the conflict-of-interest rule applies when the Management Team approves its own hire at intake has no rule; mgmt.undecided.own-hire-conflict-of-interest is listed where it can surface."

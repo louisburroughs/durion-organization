@@ -7,34 +7,48 @@
 #          Decisions from review: "How far do legal holds and the retention schedule reach?", "Who may request a legal hold?");
 #          ontologies/management/domain-models/journey-map.md ("Setting the people strategy and workforce plan", stage 5);
 #          ontologies/management/knowledge-graph/graph.yaml (the capability, its mode reason and its edges to
-#          Project management and to Records management & retention)
-# Not specified because undecided: how an outcome the CEO or the CTO decides after a deadlock is recorded;
-#          whether a decision that names a person or concerns employment is recorded, and with what;
-#          how a recorded decision is revisited or replaced; how long the decision record is kept;
-#          whether every member must confirm a record; what passes to Project management as work to plan.
+#          Project management and to Records management & retention);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1);
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+# Narrowed (conflict 8, A): this capability keeps the Team decision record. It does not record the team's own
+#          outcome as a second act: the consensus outcome is itself the entry (Consensus decision-making).
+# Not specified because undecided: how an outcome the CEO or the CTO decides after a deadlock is entered;
+#          whether a decision that names a person or concerns employment is entered, and with what;
+#          how long the decision record is kept; what passes to Project management as work to plan.
 #          See Open questions in capabilities/team-decision-recording.md.
 Feature: Team decision recording
-  Keeping a record of the Management Team's own decisions and the reasoning behind them so members and
-  later work can rely on them.
+  Keeping the Management Team's decision record: the store of its decisions, with stable ids, entries for
+  binding decisions received from outside the team, correction on the record, and reopening only by consensus.
 
-  Scenario: A decision the team reached by consensus is recorded with its reasoning
-    Given the Management Team has agreed the people strategy and the workforce plan by consensus
-    And the members have confirmed that the drafted record says what they decided
-    When the decision is recorded
-    Then the team's decision record holds the decision and the reasoning behind it
+  Scenario: The team's consensus outcome is the entry, with no separate recording act
+    Given the Management Team has reached consensus on a matter of its own
+    When the consensus outcome is made
+    Then the team's decision record holds that outcome as an entry with a stable id
+    And no separate act of recording follows
     And the members of the Management Team can find it
-    And later work can rely on it
 
-  Scenario: A drafted record does not stand until the members have confirmed it
-    Given a record has been drafted for a decision of the Management Team
-    And the members have not confirmed that it says what they decided
-    When later work looks for the decision in the team's decision record
-    Then the drafted record is not shown as the team's record
-
-  Scenario: A matter without consensus is not recorded as a decision the team reached
+  Scenario: A matter without consensus has no entry as a decision the team reached
     Given the Management Team has not reached consensus on a matter
-    When the matter is brought to be recorded
+    When the record is looked at for the matter
     Then the team's decision record does not show it as a decision the team reached by consensus
+
+  Scenario: A binding decision received from outside the team is entered with a stable id
+    Given a decision that binds the Management Team has been received from outside the team
+    When the decision is entered in the team's decision record
+    Then the entry has a stable id
+    And the entry shows that the decision was received and not reached by the team's consensus
+
+  Scenario: A correction is made on the record
+    Given the team's decision record holds an entry
+    When the entry is found to be wrongly recorded
+    Then the correction is made on the record
+    And the entry keeps its stable id
+
+  Scenario: A decision is reopened only by consensus
+    Given the team's decision record holds a decision
+    When a member asks for the decision to be reopened
+    Then the decision is reopened only if the team reaches consensus to reopen it
+    And until then the entry stands as it is
 
   Scenario: A legal hold suspends disposal of the decision record
     Given a legal hold covers the Management Team's decision record

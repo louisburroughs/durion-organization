@@ -17,6 +17,7 @@ sources:
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
   - mgmt:catalog/capability/corporate-brand-stewardship
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 ---
 
 # Design system maintenance
@@ -62,12 +63,12 @@ Settled by a recorded decision, a domain map or the graph:
 - **Not approved.** A change the Design system steward has not approved is in no release (graph mode reason, candidate).
 - **A design system binds no team.** The Technical Team demonstrates rather than polices; only standards approved in the Management Team's Standards subdomain bind teams (Technical domain map, purpose and Decisions from review, "Who approves technical standards?"). A requirement on every team goes the standards path, not through a release.
 - **The Technical Team designs no product.** Each Product Team designs its own product and keeps its own product's design system in Product design & UX (Technical and Product Team domain maps, Decisions from review, "Who covers design and user experience?").
+- **The release approval is given in Component maintenance and release** (tech-048, 9 December 2026). This capability prepares the design system and checks its design quality (the Design system steward's check) before that release approval; the design system is released in `tech:capability/component-maintenance-and-release`, where the Component maintainer gives the one release approval.
 - **The corporate brand is not changed here.** The corporate logos, design system and style guide sit in Brand & corporate communications (Management domain map); a change to them is asked for there.
 
 Not settled; each is an open question:
 
 - Whether, and how, an approved corporate brand change is carried into the Technical Team's design systems (Open questions 1).
-- Whether the Component maintainer must also approve a release of the design system's shared components (Open questions 3).
 - Whether a released design system is a recommendation the one register holds (Open questions 4).
 - Withdrawing or superseding a released version (Open questions 5).
 
@@ -98,7 +99,7 @@ None is needed. A design system holds reusable design elements, not records of p
 
 1. **What stage 5 of `mgmt:journey/corporate-brand-change` asks of this capability.** The journey names the Design system steward beside the Brand and communications steward and records the gap "How the corporate design system relates to the Technical Team's design system is not decided". Whether an approved corporate brand change is taken into the Technical Team's design systems, whether the corporate design system is itself one of them, or whether the two stay separate is not recorded. No context-map row carries the corporate brand to Design systems & UX practices. For the steward: the answer changes the journey's stage 5 and this specification's outcome. Needs agreement from `mgmt-strategy-governance`.
 2. **Collection of proven patterns.** `tech:journey/design-system-release-and-adoption`, stage 1, collects proven design patterns with the Product Team's Product design system upkeep; the row "design methods & systems" runs one way, out to the team, so no row brings patterns in.
-3. **Release with the Component maintainer.** The graph gives the Component maintainer "versioning and release of the design system's shared components", and stage 2 of the same journey uses Component maintenance and release. Whether a release then needs the Component maintainer's approval as well as the Design system steward's is not recorded.
+3. **Release with the Component maintainer.** The graph gives the Component maintainer "versioning and release of the design system's shared components", and stage 2 of the same journey uses Component maintenance and release. Decided (tech-048, 9 December 2026): the design system is released in Component maintenance and release, where the Component maintainer gives the release approval; this capability prepares it and checks design quality before that approval, and gives no release approval of its own.
 4. **The one register.** Whether a released design system, and a team's adoption of it, is entered in the Recommendation and adoption register (`tech.undecided.what-counts-as-a-recommendation`).
 5. **Withdrawing a released version** and telling the teams that adopted it: nothing recorded covers it.
 6. **Coupling.** The Technical context map records no coupling pattern for Architecture & Standards to Product Teams.

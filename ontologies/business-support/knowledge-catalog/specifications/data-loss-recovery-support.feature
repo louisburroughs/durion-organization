@@ -7,11 +7,13 @@
 #          and which Business Support subdomain helps), ontologies/business-support/domain-models/context-map.md
 #          and ontologies/product-team/domain-models/context-map.md (row "Help when customer data is lost or
 #          corrupted without a security breach"), graph node bss:capability/data-loss-recovery-support
-#          (description, mode, mode reason, relates_to edges, candidate)
+#          (description, mode, mode reason, relates_to edges, candidate),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4)
 # Scope: the capability as the sources settle it, for a non-breach loss of customer data inside a product.
-# Not covered, because undecided: what the capability does at stage 4 of
-# bss:journey/vendor-dependency-preparation ("Securing of exit and data-return terms"), the journey this was
-# written for; how the account of actions taken reaches Enterprise risk; what "who owns it" means. No scenario
+# It leaves stage 4 of bss:journey/vendor-dependency-preparation, the journey this was first written for
+# (Procurement Advisory 8).
+# Not covered, because undecided: how the account of actions taken reaches Enterprise risk. No scenario
 # states a law. See Open questions in capabilities/data-loss-recovery-support.md.
 Feature: Data loss recovery support
 
@@ -42,3 +44,11 @@ Feature: Data loss recovery support
     When the account of actions taken is prepared with the Data steward's help
     Then it is the Product Team's report of the actions taken
     And it goes to the Management Team's Enterprise risk
+
+  # Management steward survey, Risk & Compliance 4.
+  Scenario: The duty-to-notify check comes before customers are told
+    Given the customer data lost includes personal data
+    And the Product Team intends to tell its affected customers
+    When the Privacy officer has not yet checked whether the loss triggers a notification duty
+    Then the customers are not yet told
+    And they are told once the check has run

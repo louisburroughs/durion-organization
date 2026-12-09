@@ -15,6 +15,12 @@ sources:
   - bss:catalog/policy/procurement-advice-is-advisory
   - bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog
   - bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-084)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
 ---
 
 # Product purchasing
@@ -70,10 +76,10 @@ Ordering is not paying: the Management Team's Payables pays (domain map).
 ## Exceptions
 
 - **The outside-buying limit has no value.** No order can yet be tested against it (`CLAUDE.md`, Known gaps; open question 1).
-- **The purchase is above the outside-buying limit.** What follows is not recorded (Business Support's error `bss.undecided.purchase-above-outside-buying-limit`; open question 1).
+- **The purchase is above the outside-buying limit.** The team may plan it, but the Management Team decides it, as for signature; whether it is above the limit is known from the one check of the limit against the value published in the service catalog, which this capability calls (steward survey, Finance 11). Nothing commits spend until the agreed budget holds it (Finance 7).
 - **The purchase does not fit the team budget.** "Purchases stay within the team budget" (context-map row): no order is placed. What the team does next (the journey map names a budget revision) is the team's own decision and is not written here.
 - **The need is a technical component.** The build-or-buy position comes from the Technical Team (journey "Buying for the product, from need to payment", stage 2). No context-map row carries it to this subdomain (open question 5).
-- **The supplier is a vendor every product depends on.** Contracts with such vendors come into the team from Procurement (row "Contracts with vendors every product depends on"); buying for the corporation sits in Procurement. Whether a team orders under such a contract itself is not recorded (open question 6).
+- **The supplier is a vendor every product depends on.** Procurement publishes which vendors are shared and holds their contracts (row "Contracts with vendors every product depends on"); the team considers shared vendors first but is not bound to them (Finance 13). Decided 9 December 2026 (pt-085): a team holds no separate contract with the shared vendor for what the shared contract covers, and orders under it through Procurement; a purchase from another vendor, or of what the shared contract does not cover, stays the team's own within its limits. Ordering under the shared contract adds no approval gate on the team's purchase. A team's own purchase of a component Durion has recommended is recorded as an adoption in the Technical Team's `recommendation-and-adoption-register`, as for any adopter. Licence advice is an optional input to a purchase, recorded on receipt and never a precondition; the licence obligation binds whether or not advice was asked (pt-084).
 - **Advice differs from the team's choice.** Sourcing advice decides nothing: the team buys ([`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
 
 ## Rules it depends on
@@ -110,12 +116,12 @@ No legal point is stated here. What makes an order bind the corporation (Delawar
 
 ## Open questions
 
-1. **The outside-buying limit has no value, and what follows above it is not recorded.** Until both are set, no order can be tested against the limit.
+1. **The outside-buying limit has no value.** Until it is set, no order can be tested against the limit. What follows above it is settled (Finance 11): the Management Team decides; which Management subdomain, and by which route, is not recorded.
 2. **Whether an order is the Team purchasing coordinator's to approve, or the team's to agree by consensus.** The graph gives approval to a role holder; two Business Support journeys pair this capability with Consensus decision-making ("Team decision and placing of the order", "Team choice of vendor"); this journey does not.
-3. **How the outside-buying limit reaches this subdomain.** The context map routes limits through Consensus decisions & escalation; the graph relates this capability to Governance directly; Business Support publishes the limits in the service catalog. Needs agreement from `pt-management`, `mgmt-strategy-governance` and `bss-service-management`.
+3. **How the outside-buying limit reaches this subdomain.** Settled in part (Finance 11): each limit has one check against the value published in the service catalog, which this capability calls. Which capability holds that check is not recorded. Needs agreement from `mgmt-strategy-governance` and `bss-service-management`.
 4. **What a "small routine buy" is**, and so whether any order may be placed without a person (graph, secondary mode).
 5. **No context-map row carries the build-or-buy position** from the Technical Team to this subdomain. Needs agreement from `tech-architecture-standards`.
-6. **Whether a team orders for itself under a contract with a vendor every product depends on.** Needs agreement from `mgmt-shared-operations`.
+6. Settled (pt-085, 9 December 2026): the team orders under a shared vendor's contract through Procurement and holds no separate contract for what that contract covers; the remainder stays the team's own within its limits. The context-map row's wording between Purchasing & outside services and Procurement changes; the remainder is parked in the Management and Product Team context-map open questions.
 7. **Suppliers of goods.** The context map names "Outside service providers" only.
 8. **Whether an order needs a signed contract first, and when.** In this journey the contract is signed at stage 5; no source says which purchases need one.
 9. **Personal data.** Where the supplier or its contact is a person, the order identifies that person. Which facts are held, and where, is not recorded.

@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/team-work-planning
   - tech:catalog/contract/tmlu-review
   - tech:catalog/contract/team-risk-reporting
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 12)
 ---
 
 # Progress tracking
@@ -60,14 +61,15 @@ Settled by a source:
 - **Nobody acts on each item.** Status is gathered and published "without anyone acting on each item"; the accuracy is reviewed afterwards (graph mode reason). Nothing waits for that review.
 - **Tracking finds no shortfall.** A shortfall is found by "a member or the team" (journey trigger), and what an AI agent gathers is evidence, not a review ("AI can only gather evidence of what was agreed", graph mode reason of TMLU review). The operating model, as evidence only, says "AI must not make consequential personnel decisions". Tracking raises no shortfall, and decides nothing about a member.
 - **Tracking changes nothing it tracks.** Replanning is in [Team work planning](team-work-planning.md) (same journey stage 6); matches to commitments in [Commitment matching](commitment-matching.md); TMLUs in TMLU negotiation, TMLU review and TMLU record keeping. Tracking changes no plan, no match, no allocation and no TMLU.
+- **Evidence only on request.** Progress tracking gives evidence of a member's delivered work only on request, after a member or the team has raised a shortfall; it never points anyone to a possible shortfall unasked. The TMLU review takes the evidence from Project management (Technical decisions from the steward survey, Team Management 12).
+- **Evidence later found wrong.** If the recorded status behind evidence already given proves wrong, the TMLU review is reopened and the member is told (Team Management 12).
 - **TMLU content stays in the team's TMLU records.** A capability other than TMLU negotiation, TMLU review and TMLU record keeping handles a TMLU only as a fact about it ([The team keeps its own TMLU records](../../../product-team/knowledge-catalog/policies/team-keeps-its-own-tmlu-records.md), point 4, *Proposed* there). *Proposed:* the evidence is therefore built from the work matched to the member's commitments, which Commitment matching makes "available to the Work coordinator for planning and tracking the team's work" (`tech:catalog/contract/commitment-matching`, guarantee 2), and not from the TMLU itself.
 
 Not settled; each is an open question:
 
 - From which work systems status may be gathered (open question 1).
-- What follows when the review afterwards finds recorded status wrong (open question 3).
+- How a status found wrong is corrected in the progress record itself (open question 3).
 - Whether the progress the members see names which member carries or delivered which work (open question 4).
-- Whether tracking may itself point the TMLU steward to matched work that is not delivered (open question 2).
 
 ## Rules it depends on
 
@@ -97,11 +99,11 @@ The evidence of what a member has delivered against the work matched to the memb
 ## Open questions
 
 1. **From which work systems may status be gathered, and what may an AI agent read there?** The graph says "work systems"; none is named, and no source says what may be read about a member's work.
-2. **May tracking point the TMLU steward to matched work that is not delivered**, or does it only give evidence when asked? The journey's trigger says a member or the team finds the shortfall; whether an unattended agent may draw attention to a possible one is not recorded. The same gap is in TMLU review (its open question 6: "no rule says when a review becomes a shortfall").
-3. **What follows when the Work coordinator's review afterwards finds recorded status wrong**, and whether evidence already given to a TMLU review is corrected.
+2. *Closed (Team Management 12, 7 December 2026):* evidence only on request, after a member or the team raises a shortfall.
+3. **What follows when the Work coordinator's review afterwards finds recorded status wrong.** For evidence already given to a TMLU review, settled: the TMLU review is reopened and the member told (Team Management 12). How the progress record itself is corrected, and whether the members are told, is not recorded.
 4. **Do the members see who delivered what?** "Making it visible to its members" (graph) does not say whether the progress names members. The Team risk reporting contract takes the progress of the team's work as not personal data; the shortfall journey needs it per member.
 5. **What counts as delivered**, and against what period, is not recorded; the TMLU review interval is set by Management's TMLU procedures and is not stated.
 6. **Whether any law on monitoring employees' work applies** to gathering status from work systems: US federal and the states involved (not listed), then Canada by province. The RAG holds no source.
 7. **Whether "the team tracks its own work's progress" becomes a catalog rule**, and in which team's catalog.
 8. **Where the progress and the evidence are recorded, and for how long.**
-9. **Role question, parked:** who holds the Work coordinator role, and whether the TMLU steward may read a member's evidence, are role questions for the Management domain map's open questions.
+9. **Role question, parked:** who holds the Work coordinator role, which role supplies the evidence (Team Management 12 leaves it parked), and whether the TMLU steward may read a member's evidence, are role questions for the Management domain map's open questions (open question 7).

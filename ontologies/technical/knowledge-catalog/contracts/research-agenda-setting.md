@@ -19,6 +19,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/context-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 13)
 ---
 
 # Research agenda setting: capability contract
@@ -33,10 +35,12 @@ Promises the Technical Team that a candidate topic is on the agenda draft only w
 | A candidate topic from a received innovation | That a received innovation is available to be chosen for investigation | Product Team innovation intake, same subdomain (`tech:catalog/contract/product-team-innovation-intake`, output "A candidate topic for the research agenda") | no | one candidate topic of any kind is needed |
 | A stated tooling need | What teams that use the Technical Team's research, tools and methods need from them | Tooling needs gathering, Packaging & dissemination (same domain, shared kernel); Innovation disseminator (`tech:role/innovation-disseminator`), contributing role in the graph | no | one candidate topic of any kind is needed |
 | An early view of an innovation worth generalizing | Which received innovations are worth generalizing, as agenda candidates | Innovation generalizer (`tech:role/innovation-generalizer`), contributing role in the graph | no | when the Innovation generalizer gives one |
-| A signal from AI & Agent Engineering | A change in the MCP specification or in an AI model, as a possible topic | Open: MCP specification tracking and Model provider watch (stage 1 of the journey); no context-map row (entry, open question 6) | no | Open |
+| A signal from AI & Agent Engineering | A change in an AI model, as a possible topic. Not a change to the MCP specification, which is not a scouting signal and keeps its own journey (steward survey decision, Experimentation & Innovation 13) | Open: Model provider watch (stage 1 of the journey); no context-map row (entry, open question 6) | no | Open |
 | Strategic themes and technical priorities | The themes and priorities the agenda takes into account | Open: graph names Strategy (Management Team); the context-map row "technical priorities" comes from Product portfolio management (Management Team); no cross-domain contract; whether they bind is not recorded (entry, open question 4) | no | Open |
 | The Technology researcher's choice | A person's choice of a candidate topic for the agenda | Technology researcher (`tech:role/technology-researcher`) | no | for a topic to be on the agenda draft |
 | The team's consensus on the agenda | That the Technical Team has reached consensus on the agenda draft | Consensus decision-making, Consensus decisions & escalation (`tech:capability/consensus-decision-making`; the slot's files govern). No context-map row inside the team (Technical context map, section 1) | no | for the agreed research agenda |
+| The reserved share for scouted work | The share of capacity the agreed agenda reserves for scouted work the Technology researcher may take up alone, and how much of it is left | The agreed research agenda (steward survey decision, Experimentation & Innovation 12). Open: its size is policy content not yet written | no | for a scouted topic to go on without the team's consensus |
+| Facilitation and escalation when consensus fails | Business Support's consensus facilitation advice; then Governance's perspective, which returns the matter to the team | Consensus facilitation, Coaching & Advice (Business Support); Governance (Management Team), through Consensus decisions & escalation (steward survey decision, Experimentation & Innovation 12). The existing context-map rows carry this for hiring only (entry, open question 9) | no | when consensus on a new agenda fails |
 
 ## Outputs
 
@@ -51,7 +55,7 @@ Promises the Technical Team that a candidate topic is on the agenda draft only w
 1. At least one candidate topic exists: from scouting, a received innovation or a stated tooling need (glossary *Candidate topic*; `tech:journey/research-agenda-cycle`, stage 1).
 2. For a topic to be on the agenda draft: it is a candidate topic and a person holding the Technology researcher role has chosen it (graph mode reason; specification, scenarios 1 and 2).
 3. For the agenda to stand as the agreed research agenda, or to be passed on as agreed: the Technical Team has reached consensus on the agenda draft (`pt:catalog/invariant/consensus-not-voting`, point 1; `tech:journey/research-agenda-cycle`, stage 4; specification, scenario 3).
-4. For a topic to be passed on to Practical experimentation: it is on the agreed research agenda. Open: whether a topic chosen between planning cycles may go on without the team's consensus (entry, open question 1); until it is decided, that case stops on `tech.undecided.topic-selection-outside-agreed-agenda`.
+4. For a topic to be passed on to Practical experimentation: it is on the agreed research agenda, or it is a scouted topic the Technology researcher has taken up alone within the share of capacity the agreed agenda reserves for scouted work (steward survey decision, Experimentation & Innovation 12). The size of the share is policy content not yet written; until it is, a scouted topic outside the agenda stops on `tech.undecided.topic-selection-outside-agreed-agenda`.
 
 ## Guarantees
 
@@ -59,6 +63,10 @@ Promises the Technical Team that a candidate topic is on the agenda draft only w
 2. No candidate topic is on the agenda draft because an AI agent ranked it; a ranking is not a choice ("A ranking an AI agent prepares is not a choice"). Rests on the graph's candidate mode and mode reason.
 3. The agenda draft is given as the agreed research agenda only once the Technical Team has reached consensus on it; no vote or tie-breaker makes it so ("The agenda draft is not the agreed research agenda until the team has reached consensus"; `pt:catalog/invariant/consensus-not-voting`, points 1 and 2).
 4. A topic on the agenda is not a recommendation, asks no team to approve, change or adopt anything, and nothing is bought, licensed or run in production because it was chosen ("A topic on the research agenda is not a recommendation and asks nothing of any team"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; context-map design rules).
+
+5. A scouted topic the Technology researcher takes up alone goes on only within the share of capacity the agreed agenda reserves for scouted work; it is recorded against that share, and nothing beyond the share goes on without the team's consensus ("A scouted topic goes on alone only within the reserved share"; steward survey decision, Experimentation & Innovation 12).
+6. If the team cannot reach consensus on a new agenda, the previous agreed agenda stands; Business Support's consensus facilitation advises, then Governance gives a new perspective and returns the matter to the team, and the new draft becomes the agreed agenda only when the team itself reaches consensus. No facilitation or escalation outcome makes it the agreed agenda ("When consensus on a new agenda fails, the previous agenda stands"; steward survey decision, Experimentation & Innovation 12; `pt:catalog/invariant/consensus-not-voting`).
+7. A change to the MCP specification is not taken in as a candidate topic; it is handled in its own journey ("A change to the MCP specification is not a scouting signal"; steward survey decision, Experimentation & Innovation 13).
 
 Not promised, because nothing recorded supports it: an order of the candidate topics (ranking is undecided; entry, open question 2); that a candidate not chosen is set aside with a reason (entry, open question 3); that the agreed agenda reaches Team work planning (entry, open question 5); that strategic themes or technical priorities are reflected (entry, open question 4).
 
@@ -74,11 +82,14 @@ Not promised, because nothing recorded supports it: an order of the candidate to
 | The agenda draft is to stand, be given or be passed on as the agreed research agenda and the team has not reached consensus on it | `tech.not-ready.research-agenda-not-agreed` | The draft stays a draft (guarantee 3) | Takes the draft to the team's consensus decision (Consensus decision-making) |
 | No agreed research agenda exists and one is asked for | `tech.not-found.no-agreed-research-agenda` | Nothing is given as the agreed agenda; no draft is given in its place | Drafts the agenda and takes it to the team's consensus |
 | Agenda setting is asked to recommend an item or ask a team to adopt it, to approve or stop a Product Team's use of its innovation, to buy or license something, to run something, or to plan the team's work or match it to members | `tech.declined.outside-research-agenda-setting` | Nothing is recommended, approved, stopped, bought, run or planned (guarantee 4) | Recommendation and adoption register for a recommendation; Vendor and licence assessment or Component sourcing for buying; Practical experimentation for a trial; Team work planning and Commitment matching for planning |
-| A topic is to go to Practical experimentation on the Technology researcher's choice alone, outside an agreed research agenda | `tech.undecided.topic-selection-outside-agreed-agenda` | The topic stays on the agenda draft; nothing goes to an experiment on an assumed authority | Stops and raises the open question (entry, open question 1), or takes the draft to the team's consensus |
+| A scouted topic is to go to Practical experimentation on the Technology researcher's choice alone, outside the agreed research agenda, and the size of the reserved share is not yet set | `tech.undecided.topic-selection-outside-agreed-agenda` | The topic stays on the agenda draft; nothing goes to an experiment on an assumed authority | Stops and raises the open question (entry, open question 1: the size of the share is policy content), or takes the draft to the team's consensus |
+| A scouted topic is to go on alone and the reserved share is used up, or the topic is not scouted work | `tech.not-ready.scouted-work-share-used-up` | Nothing goes to an experiment beyond the share (guarantee 5) | Takes the topic to the team's consensus on the agenda |
+| The team has not reached consensus on a new agenda | `tech.not-ready.research-agenda-not-agreed` (existing) | The previous agreed agenda stands; the new draft stays a draft (guarantee 6) | Asks for Business Support's consensus facilitation, then escalation to Governance; the team must then agree itself |
 | Candidate topics are to be ranked, or a ranking relied on to order them | `tech.undecided.candidate-topic-ranking-not-defined` | No ranking is given as an order of priority; topics are listed unranked | Stops and raises the open question (entry, open question 2) |
 | A candidate not chosen is to be set aside with a reason, or removed as a candidate | `tech.undecided.unchosen-candidate-handling-not-defined` | The candidate stays as it is | Stops and raises the open question (entry, open question 3) |
 | Strategic themes or technical priorities are to be taken in, or the agreed agenda passed to Team work planning, by a link no context-map row or cross-domain contract carries | `tech.undecided.research-agenda-link-not-agreed` | Nothing crosses on an assumed link; the agenda stands where it is held | Stops and raises the open question (entry, open questions 4 and 5) |
-| A signal from MCP specification tracking or Model provider watch is to be taken in as a candidate topic | `tech.undecided.scouting-candidate-handover-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 6); the signal may come in as a watch-list entry through Technology scouting |
+| A signal from Model provider watch is to be taken in as a candidate topic | `tech.undecided.scouting-candidate-handover-not-agreed` (existing) | Nothing crosses on an assumed link | Stops and raises the open question (entry, open question 6); the signal may come in as a watch-list entry through Technology scouting |
+| A change to the MCP specification is offered as a candidate topic | `tech.declined.outside-research-agenda-setting` (existing) | Nothing is put on the agenda draft (guarantee 7) | MCP specification change uptake handles it in its own journey |
 
 ## Rules enforced
 
@@ -97,7 +108,9 @@ Edges to other capabilities of `tech:journey/technology-scouting-to-experiment` 
 | `tech:capability/research-agenda-setting` | precedes | `tech:capability/vendor-and-licence-assessment` | Order of the journey (stage 2, then stage 3). Not `requires`: no context-map row links Technology research & experiments to Component sourcing, and whether a candidate needs the agenda's choice before it is assessed is open (Technology scouting, open question 3) |
 | `tech:capability/research-agenda-setting` | precedes | `tech:capability/practical-experimentation` | Order of the journey (stage 2, then stages 5 and 6); output "A chosen topic to investigate" is one source of Practical experimentation's "item to investigate". Not `requires`: that input also comes from a watch-list entry or a received innovation |
 
-No edge is reported to MCP specification tracking or Model provider watch (stage 1): no context-map row carries their signals here (entry, open question 6).
+No edge is reported to Model provider watch (stage 1): no context-map row carries its signals here (entry, open question 6). MCP specification tracking leaves stage 1 (steward survey decision, Experimentation & Innovation 13; graph change proposed in the survey knock-on notes).
+
+In `tech:journey/research-agenda-cycle`, stage 4, Consensus facilitation (`bss:capability/consensus-facilitation`) and Escalated deadlock resolution (`mgmt:capability/escalated-deadlock-resolution`) follow a failed consensus on a new agenda (Experimentation & Innovation 12); proposed for the graph in the survey knock-on notes.
 
 ## Links
 
@@ -109,9 +122,10 @@ No edge is reported to MCP specification tracking or Model provider watch (stage
 
 ## Open questions
 
-1. A topic chosen between planning cycles (entry, open question 1): precondition 4 cannot hold for the scouting journey's stage 2 until it is decided whether the team's consensus is needed.
+1. A topic chosen between planning cycles (entry, open question 1): settled by Experimentation & Innovation 12 (a reserved share the researcher may use alone); the size of the share is policy content not yet written.
 2. Ranking (entry, open question 2): guarantee 2 holds, but no order of priority is given.
 3. An unchosen candidate (entry, open question 3).
 4. Strategic themes and technical priorities, and the hand-on to planning (entry, open questions 4 and 5): the sixth input and the destination of the second output are open.
-5. Signals from AI & Agent Engineering (entry, open question 6): the fifth input is open.
+5. Signals from AI & Agent Engineering (entry, open question 6): the fifth input is open for model changes; MCP specification changes are excluded (Experimentation & Innovation 13).
 6. Guarantees 1 and 2 rest on the graph's candidate mode and on candidate journeys; guarantee 3 on the invariant, whose points 1 and 2 rest on a draft domain map and on the operating model, not on a ratified decision.
+7. Facilitation and escalation for a failed agenda consensus (entry, open question 9): the existing context-map rows carry them for hiring only; widening them needs agreement from `tech-team-management`.

@@ -80,7 +80,7 @@ operations:
         from: "bss:role/privacy-officer"
         personal_data: false
         required: conditional
-        note: "When available; whether the referral waits for it is open (contract open question 1). Personal data in it is open."
+        note: "When available; the referral does not wait for it (Management steward survey, Risk & Compliance 2). Personal data in it is open."
     outputs:
       - fact: "The emergency referral"
         to: "mgmt:subdomain/enterprise-risk"
@@ -89,7 +89,7 @@ operations:
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 7]
     errors:
       - "bss.not-permitted.emergency-referral-only-by-a-person"
       - "bss.not-found.no-security-incident-recorded"

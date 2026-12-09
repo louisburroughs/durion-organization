@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/books-kept-per-team-and-consolidated
   - mgmt:catalog/contract/central-revenue-collection
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
 ---
 
 # Refund and credit issuance
@@ -55,7 +56,7 @@ Settled by a decision or a map:
 Not settled; each is an open question:
 
 - A credit or refund decided above the team pricing limit, or while the limit has no value.
-- Who decides the final credits or refunds when a product is retired, sold or spun off, and what is owed for unused prepayments.
+- How a refund "by rule" of an unused prepayment is worked out at a wind-down (the rule is settled; its computation is not recorded).
 - The billing provider does not confirm a refund, or a refund fails or is returned.
 - How the credit or refund reaches the finance system, which is separate from the billing service.
 
@@ -90,7 +91,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 ## Open questions
 
 1. What happens to a credit or refund decided above the team pricing limit, and whether issuance checks the limit at all; the limit has no value.
-2. In a wind-down, who decides the final credits or refunds: the journey's stage 2 uses this capability and not the Product Team's *Service credit and refund decisions*, and the team may not exist after a sale or retirement. What is owed for unused prepayments is not recorded.
+2. **Settled (Finance & Investor Relations 7, 7 December 2026):** at a wind-down, unused prepayments are refunded by rule under the retirement decision; discretionary credits stay with Customer success & accounts, or Product portfolio management once the team is gone; billing ends after the refunds. Still open: how the refund by rule is computed, and how a credit decided in Product portfolio management reaches here (no context-map row).
 3. What a decided credit or refund carries when it is passed on (the customer, the amount, credit against future fees or refund of money paid), and whether a team's consensus or one role's decision stands behind it.
 4. A refund the billing provider does not confirm, or that fails or is returned.
 5. How a credit or refund reaches the finance system (the same gap as revenue by team: *subscription billing to cash*, stage 5), and how it enters the profit participation amount (profit participation calculation contract, open question 8).

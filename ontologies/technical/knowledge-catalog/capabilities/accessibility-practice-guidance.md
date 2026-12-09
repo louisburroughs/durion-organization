@@ -19,6 +19,8 @@ sources:
   - tech:catalog/capability/design-method-guidance
   - tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
 ---
 
 # Accessibility practice guidance
@@ -48,7 +50,7 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 ## Starts when
 
 - An accessibility rule or standard changes, and the practice must be revised (`tech:journey/design-and-accessibility-practice-update`, trigger and stages 1 and 2).
-- In `pt:journey/help-content-update`, stage 4 ("Accessibility check of the content"), a Product Team looks for the accessibility practice on offer while it checks updated help content. Whether the practice covers help content and training at all is open (open question 1).
+- In `pt:journey/help-content-update`, stage 4 ("Accessibility check of the content"), a Product Team looks for the accessibility practice on offer while it checks updated help content. The practice covers help content and training (steward survey, Customer Experience 11).
 - In `pt:journey/design-system-upkeep`, stage 1, a Product Team takes in changes to the shared accessibility practice.
 
 ## Ends when
@@ -64,9 +66,10 @@ Settled by a recorded decision, a domain map or a catalog rule:
 - **A requirement on every team goes the standards path.** Where an accessibility requirement should bind every team, it is proposed as a standard (`tech:journey/design-and-accessibility-practice-update`, stage 3, Standards proposal drafting; graph note on the Standards proposer), not imposed through this capability.
 - **Nothing drafted is offered before approval.** Graph candidate mode and reason.
 
+- **The practice covers help content and training.** It reaches Customer onboarding & education (Product Team) by a new context-map row in both teams' maps, which Customer Experience agrees to (steward survey, Customer Experience 11).
+
 Not settled; each is an open question:
 
-- Whether the practice covers help content and training, and how it reaches Customer onboarding & education (open question 1).
 - Which accessibility rules and standards the practice draws on, in which jurisdictions (open question 2).
 
 ## Rules it depends on
@@ -77,8 +80,9 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `pt:journey/help-content-update`, stage 4, "Accessibility check of the content", with Accessibility design (Product Team). The journey map records a gap there: no capability covers the accessibility of help content and training. The specification and contract are written for this journey.
+- `pt:journey/help-content-update`, stage 4, "Accessibility check of the content", with Accessibility design (Product Team). The journey map records a gap there (no capability covered the accessibility of help content and training); this capability now covers it (Customer Experience 11). The specification and contract are written for this journey.
 - Also, in the graphs, not taken through phase 5 here: `pt:journey/design-system-upkeep` (stage 1) and `tech:journey/design-and-accessibility-practice-update` (stages 1 and 2).
+- Decided, not yet in the graph: `pt:journey/feature-delivery`, stage 3, "Design of the user experience", beside Accessibility design and Design method guidance (steward survey, Architecture & Standards 6; needs agreement from `pt-product-development`).
 
 ## Specification
 
@@ -98,7 +102,7 @@ None is needed to draft or offer practice. A practice that involves testing with
 
 ## Open questions
 
-1. **Help content and training.** The graph description covers product design ("when they design their own products"); the journey uses the capability for help content and training at stage 4 of `pt:journey/help-content-update`, and its map records the gap. No context-map row carries anything from Design systems & UX practices to Customer onboarding & education. Whether this capability's practice covers help content, and by which row it reaches the Education content author, would change the stage and this capability's scope. For the steward; needs agreement from `pt-customer-experience`.
+1. **Help content and training.** Settled (steward survey, Customer Experience 11): the practice covers help content and training and reaches Customer onboarding & education by a new context-map row in both teams' maps. What remains is the graph description, which still says "when they design their own products", and the row itself, which the cartographers add.
 2. **Which rules the practice draws on.** Which accessibility laws and standards apply, in which US states and Canadian provinces, is not recorded and not in the RAG; the Technical journey map names Legal advice as needed and records that no capability watches accessibility law.
 3. **The row.** The row "design methods & systems" does not name accessibility practice, and its cross-domain contract holds only design methods. Whether accessibility practice is added to that contract or needs its own row is open.
 4. **Demonstration and help.** The Design system steward's graph role note names "demonstration of design methods and accessibility practice". Whether the Technical Team demonstrates the practice on a team's own design or content when asked, and by which link (the row runs one way), is not recorded.

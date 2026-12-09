@@ -18,6 +18,11 @@ sources:
   - bss:catalog/contract/consensus-decision-making
   - pt:catalog/invariant/consensus-not-voting
   - mgmt:rag/organizational-operating-model
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2)
 ---
 
 # Profit-share allocation
@@ -50,21 +55,24 @@ The team's profit participation for a period has been calculated (stage 1, "Calc
 
 ## Ends when
 
-The team has reached consensus on how its share is allocated among its members, and the agreed allocation is kept in the team's own records (`bss:journey/profit-share-allocation`, stages 3 and 4). In the Management journey the allocation is then received by payroll (stage 3, "Receipt and check of the allocation"); how it gets there is open (open question 3).
+The team has reached consensus on how its share is allocated among its members, and the agreed allocation is kept in the team's own records (`bss:journey/profit-share-allocation`, stages 3 and 4). In the Management journey the allocation is then received by payroll (stage 3, "Receipt and check of the allocation"), by the one route every team's allocation takes, with the team's recorded decision (Management steward survey, Human Resources 13); no context-map row carries it yet (open question 3).
 
 ## Exceptions
 
 Settled by a source:
 
 - **No consensus.** A majority never decides and no vote or tie-breaker settles the matter; without consensus there is no allocation (`pt:catalog/invariant/consensus-not-voting`, as extended to this team; Consensus decision-making contract, guarantees 1 to 3).
+- **Outside the operating budget.** The profit share stays outside the team's operating budget, in its own allocation: it is neither part of the budget nor among the actuals compared with it (steward survey, Team Management 11, 7 December 2026).
 - **Base pay.** An allocation changes no base pay: base pay stays the published rate for the role, and more than base pay comes only through profit sharing (`mgmt:catalog/policy/profit-sharing-follows-team-membership`, point 1; `mgmt:catalog/policy/published-roles-and-base-pay`).
+- **One route to payout.** Bonus payout takes every team's allocation by one route, with the team's recorded decision; the allocation stays with the team, and nothing is paid while consensus fails (Management steward survey, Human Resources 13, 7 December 2026).
+- **A failed consensus follows the common route.** Consensus facilitation, then escalation to Governance, whose outcome returns the matter to the team (Technical steward survey, Team Management 2; Business Support steward survey, Coaching & Advice 1).
+- **A profit-rule change is explained first.** Financial Advisory tells the team the effect of a profit-rule change before its effective date, on a modelled figure that states the date (steward survey, Financial Advisory 11).
 
 Not settled; each is an open question:
 
 - Whether the share may be used for anything other than payments to members.
 - A person who joined or left the team during the period.
 - Every member has a personal stake in an allocation among members; the conflict-of-interest rule is not in a catalog.
-- What happens when the team still does not reach consensus on the allocation.
 - An allocation that adds up to more, or less, than the team's calculated share.
 
 ## Rules it depends on
@@ -98,11 +106,11 @@ Yes. Which member is allocated which part of the team's share is personal data a
 
 1. **What the share may be used for.** The graph and the journey say "among members"; the domain map says only "allocating its agreed percentage of total company profits". A Product Team may use its fund for marketing, bonuses or research and development (operating model), and the Management Team's share may be used for "whatever the team decides" (Management domain map, Decisions from review). Nothing is recorded for the Business Support Team.
 2. **The percentage and the profit it applies to** are not recorded, and no "Decisions from review" row states the team's share (`mgmt:catalog/policy/profit-sharing-follows-team-membership`, open questions).
-3. **How the agreed allocation reaches Payroll & benefits.** The only context-map row for bonus allocations is from Product Teams ("Bonus allocations from the team's profit participation"), and the Bonus payout contract covers a Product Team's allocations only. Needs agreement from `mgmt-human-resources`.
+3. **The context-map row for the payout.** It is decided that Bonus payout takes every team's allocation by one route (Management steward survey, Human Resources 13), but the only context-map row for bonus allocations is still from Product Teams ("Bonus allocations from the team's profit participation"), and the Bonus payout contract still covers a Product Team's allocations only.
 4. **How the calculated share reaches this subdomain.** Product economics & profit participation and Team budget & profit-share allocation are in different domains of the same team; no context-map row carries the calculated participation between them. Whether the figures are also explained to the team is a recorded gap (`bss:journey/profit-share-allocation`, stage 2). Needs agreement from `bss-financial-advisory`.
 5. **A person who joined or left during the period** (same policy, open questions; the Product Team's `pt.undecided.bonus-coverage-on-membership-change`).
 6. **Personal stake.** Each member decides on an allocation that includes the member's own part. What Governance's conflict-of-interest rule requires is not recorded (Consensus decision-making contract, open question 3).
-7. **What follows a failed consensus on the allocation.** The route decided on 5 December 2026 (consensus facilitation, then escalation) speaks of hiring decisions only (Consensus decision-making contract, open question 10).
+7. Settled; no longer open: a failed consensus on the allocation follows the common route, consensus facilitation and then escalation to Governance (Technical steward survey, Team Management 2; Coaching & Advice 1, 7 December 2026).
 8. **What the decision log holds** of the allocation, and how long the allocation record is kept.
 9. **Whether anybody checks the allocation against corporate bonus rules.** They are not defined (Bonus payout contract, open question 2).
 10. **The secondary mode.** The graph says the arithmetic after the decision is rule-based; what that arithmetic is (for example turning agreed proportions into amounts) is not recorded.

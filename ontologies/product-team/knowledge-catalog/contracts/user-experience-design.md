@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 6)
 ---
 
 # User experience design: capability contract
@@ -31,6 +33,7 @@ Promises Product engineering that a design reaches it to be built only once the 
 | The planned work | Work the team has planned that changes what users see or do | Project management, through Product engineering (row "planned work"; Product Development shares its model inside the domain) | no | always |
 | The approved catalog and contracts | The behaviour the product must have | Contracts & MCP tool catalog, through Product engineering (row "contracts, MCP catalog") | no | always |
 | The design methods and systems | Methods and reusable design systems the team may adopt | Design systems & UX practices, Technical Team (row "design methods & systems") | no | when they help |
+| Accessibility practice guidance | Advice on designing for accessibility | Accessibility practice guidance (`tech:capability/accessibility-practice-guidance`), Technical Team, at stage 3 of `pt:journey/feature-delivery` (Architecture & Standards 6) | no | when the team asks; advice, not an approval |
 | The discovery findings | What customer research found about a customer problem | Customer feedback & discovery. Open: no context-map row carries them here (open question 2) | no | when research was done |
 | The feasibility input | The Product engineer's view on whether and how the draft can be built | Product engineer (graph contributing role) | no | when given |
 | A drafted design | User flows, interactions and interface for the planned work, drafted with AI help | Product designer | no | always |
@@ -54,8 +57,8 @@ Promises Product engineering that a design reaches it to be built only once the 
 3. No design is recorded that needs behaviour the approved catalog and contracts do not describe; that behaviour is taken to catalog change first (scenario "A design that needs behaviour the approved catalog does not describe goes to catalog change first").
 4. The Product engineer's feasibility input is kept with the draft; the choice of design stays with the Product designer (scenario "The Product engineer's feasibility input is kept with the draft").
 5. It builds nothing and changes no catalog entry, contract or plan (entry, Where it sits and Ends when). No scenario.
-
-It promises nothing about usability testing before build (open question 1).
+6. A design that changes a user workflow goes to usability testing before it is built; for any other design, testing is the team's choice (scenario "A design that changes a user workflow goes to usability testing before build"; Product Development 14).
+7. A recorded design may be revised while it is being built; the revised design is recorded the same way, and the build follows the latest recorded version (scenario "A design revised during build is followed by the build"; Product Development 14).
 
 ## Error behaviour
 
@@ -65,7 +68,7 @@ It promises nothing about usability testing before build (open question 1).
 | A design is looked for and none exists for the planned work | `pt.not-found.design-not-found` | Nothing changes | Check which planned work is meant, or have a design drafted |
 | Design is asked for and there is no planned work | `pt.not-found.planned-work-not-found` (existing) | Nothing is designed as planned work | Have the work planned (Work planning) |
 | The design needs behaviour the approved catalog and contracts do not describe | `pt.not-ready.behaviour-not-in-approved-catalog` (existing) | The design is not recorded as one to build (guarantee 3) | Take it to catalog change |
-| It must be known whether the design is to be usability-tested before build | `pt.undecided.usability-test-before-build` | Nothing is assumed; the design is neither held nor released on that ground | Stop and raise the open question (open question 1) |
+| A design that changes a user workflow is to be built and has not been usability-tested | `pt.not-ready.workflow-change-not-usability-tested` | It is not available to build (guarantee 6) | Have it tested (Usability testing) |
 | Discovery findings are to reach design and no row carries them | `pt.undecided.discovery-findings-handover` (existing) | Nothing is taken over an assumed link | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
@@ -81,7 +84,7 @@ Edges within `pt:journey/feature-delivery`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/user-experience-design` | requires | `pt:capability/work-planning` | Precondition 1: design starts from planned work (stage 1 before stage 3) |
-| `pt:capability/user-experience-design` | precedes | `pt:capability/usability-testing` | Stage 3 before stage 4; usability testing tries the recorded design |
+| `pt:capability/user-experience-design` | precedes | `pt:capability/usability-testing` | Stage 3 before stage 4; usability testing tries the recorded design; required before build for a change to a user workflow (guarantee 6) |
 | `pt:capability/user-experience-design` | precedes | `pt:capability/feature-implementation` | Row "designs"; stage 3 before stage 5. Mere order: the feature implementation contract needs designs only when a change has a user experience |
 
 Accessibility design `requires` this capability (a drafted design); the edge is in its contract. Not reported: an edge with `pt:capability/customer-discovery-research` (no context-map row carries the findings) or with `tech:capability/design-method-guidance` (the methods are adopted where they help, so neither requires the other).
@@ -96,7 +99,7 @@ Accessibility design `requires` this capability (a drafted design); the edge is 
 
 ## Open questions
 
-1. When a design must be usability-tested before build (journey-map gap, stage 4).
+1. Settled on 7 December 2026 (Product Development 14): a change to a user workflow is usability-tested before build, otherwise at the team's choice; a design may be revised during build and the build follows the new version.
 2. No context-map row carries discovery findings from Customer feedback & discovery to Product design & UX.
 3. Who besides the Product designer records a design, and whether larger design changes need the team's consensus.
 4. No context-map row runs from Product design & UX to Catalog stewardship & change control for behaviour a design needs.

@@ -116,7 +116,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Open: how the determination is reached and by whom (contract open question 1)."
+        note: "Reached by the Management Team's consensus (Strategy & Governance 11)."
       - fact: "The product's results"
         from: "open"
         personal_data: false
@@ -137,7 +137,6 @@ operations:
     errors:
       - "mgmt.not-ready.team-failure-determination-not-made"
       - "mgmt.not-permitted.team-failure-determination-reserved-to-management-team"
-      - "mgmt.undecided.team-failure-decision-authority"
       - "mgmt.undecided.failure-determination-as-termination-referral"
       - "mgmt.undecided.failure-of-team-other-than-product-team"
     permission: "mgmt:permission/team-failure-determination/record-determination"
@@ -147,7 +146,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "How the determination is reached, what the team is told and whether it refers a termination case are open (contract open questions 1 to 3)."
+    open_note: "What the team is told and whether it refers a termination case are open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/team-failure-determination/read-determination"
     purpose: "Read the recorded determination for a Product Team and what it rests on."

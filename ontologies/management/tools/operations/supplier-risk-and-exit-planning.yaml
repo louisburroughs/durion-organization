@@ -82,8 +82,8 @@ operations:
       replacing it is to be prepared.
     when_not_to_use: >-
       Do not use it to decide an exit, to select a replacement or to end a contract: a replacement for
-      a vendor every product depends on is selected in the Technical Team, and who decides an exit is
-      not set.
+      a vendor every product depends on is selected in the Technical Team, and an exit is decided by the
+      Management Team by consensus after Enterprise risk checks the continuity plan.
     inputs:
       - fact: "The accepted supplier risk assessment"
         from: "mgmt:subdomain/procurement"
@@ -93,7 +93,7 @@ operations:
         from: "mgmt:role/chief-technology-officer"
         personal_data: false
         required: conditional
-        note: "Open: whether it binds."
+        note: "The CTO's agreement to the plan is required for a vendor every product depends on (Shared Operations 5); it is given at approve-assessment-or-plan."
       - fact: "The planning of the mandatory cross-team change"
         from: "mgmt:role/shared-services-agreement-owner"
         personal_data: false
@@ -106,12 +106,16 @@ operations:
       - fact: "The need for replacement vendors to be evaluated"
         to: "open"
         personal_data: false
+      - fact: "Supplier-risk findings for the watch"
+        to: "tech:capability/recommended-component-watch"
+        personal_data: false
+        note: "Architecture & Standards 13; no context-map row carries it yet."
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 9, 10]
     errors:
       - "mgmt.not-ready.supplier-risk-assessment-not-accepted"
       - "mgmt.not-permitted.product-team-own-vendor"
-      - "mgmt.not-permitted.shared-vendor-selected-in-technical-team"
+      - "mgmt.not-permitted.shared-vendor-not-evaluated-by-technical-team"
       - "mgmt.undecided.supplier-risk-criteria-not-defined"
       - "mgmt.undecided.replacement-vendor-request-not-agreed"
       - "mgmt.undecided.vendor-exit-data-return"
@@ -133,10 +137,20 @@ operations:
     purpose: "Accept a prepared supplier risk assessment or exit plan, so that it stands for the vendor."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role accepts what was prepared.
+      Use it when a person holding the approving role accepts what was prepared, with the CTO's agreement for a vendor every product depends on, and the risk is within appetite.
     when_not_to_use: >-
       Never called by an AI agent. It decides no exit, approves no contract and chooses no replacement.
     inputs:
+      - fact: "The CTO's agreement"
+        from: "mgmt:role/chief-technology-officer"
+        personal_data: false
+        required: conditional
+        note: "For a vendor every product depends on (Shared Operations 5)."
+      - fact: "The risk appetite"
+        from: "mgmt:subdomain/enterprise-risk"
+        personal_data: false
+        required: always
+        note: "Risk is accepted only within appetite (Shared Operations 5). No context-map row carries it to Procurement."
       - fact: "The accepted supplier risk assessment"
         from: "mgmt:subdomain/procurement"
         personal_data: false
@@ -154,13 +168,11 @@ operations:
       - fact: "The accepted exit plan"
         to: "mgmt:subdomain/shared-services-management"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 4, 5]
+    guarantees: [1, 2, 3, 4, 7, 8]
     errors:
       - "mgmt.not-found.supplier-risk-position-not-found"
       - "mgmt.undecided.risk-report-link-not-agreed"
-      - "mgmt.undecided.shared-vendor-exit-decision"
-      - "mgmt.undecided.supplier-risk-before-contract"
     permission: "mgmt:permission/supplier-risk-and-exit-planning/approve-assessment-or-plan"
     callers:
       roles:
@@ -171,9 +183,9 @@ operations:
       required: true
       approver_role: "mgmt:role/corporate-buyer"
       moment: before_effect
-      what_is_approved: "That this assessment or plan stands for the vendor."
+      what_is_approved: "That this assessment or plan stands for the vendor, with the CTO's agreement for a vendor every product depends on and the risk within appetite."
     open: true
-    open_note: "Who accepts is the capability's candidate owner; whether the Chief technology officer's judgement binds, and how the accepted assessment reaches Enterprise risk (no context-map row), are open (contract open questions 3 and 4)."
+    open_note: "The CTO's agreement and the appetite are settled (Shared Operations 5). How the accepted assessment reaches Enterprise risk, and the appetite reaches Procurement (no context-map row), are open (contract open question 3)."
 
   - id: "mgmt:operation/supplier-risk-and-exit-planning/decline-assessment-or-plan"
     purpose: "Decline a prepared supplier risk assessment or exit plan, so that it does not stand."
@@ -215,6 +227,51 @@ operations:
       approver_role: "mgmt:role/corporate-buyer"
       moment: before_effect
       what_is_approved: "That what was prepared is declined and does not stand."
+    open: false
+    open_note: ""
+
+  - id: "mgmt:operation/supplier-risk-and-exit-planning/record-vendor-return"
+    purpose: "Record that a vendor every product depends on is returned to the Technical Team, either because a vendor check failed or because the vendor will not sign on acceptable terms, and why."
+    kind: command
+    when_to_use: >-
+      Use it when a vendor every product depends on has failed the supplier risk assessment, the exit plan or the
+      vendor security and privacy check ("returned: checks failed"), or has passed the checks but will not sign on terms
+      the corporation can accept ("returned: terms not agreed"). The two reasons are recorded apart.
+    when_not_to_use: >-
+      Do not use it for a Product Team's own vendor or for the corporation's own purchase (that returns to selection).
+      It selects no replacement, contracts nothing and decides no exit; a vendor Procurement would merely prefer to replace is
+      offered to the Technical Team only as a candidate, never as a return.
+    inputs:
+      - fact: "The vendor returned"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "The reason: the failed check, or terms not agreed, and why"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The return of the vendor, with the failed check or the terms not agreed and why"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        note: "Carried on the existing Procurement row to the Technical Team (Component sourcing, build or buy) and its cross-domain contract; received by the re-recommendation path of tech:capability/shared-vendor-selection. No new event (mgmt-060)."
+    preconditions: [1, 2]
+    guarantees: [5, 11]
+    errors:
+      - "mgmt.not-permitted.product-team-own-vendor"
+      - "mgmt.not-permitted.shared-vendor-not-evaluated-by-technical-team"
+      - "mgmt.not-ready.vendor-checks-not-passed"
+    permission: "mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That the vendor is returned to the Technical Team, for the reason recorded."
     open: false
     open_note: ""
 
@@ -261,6 +318,6 @@ operations:
 open_questions:
   - "No event is defined: no context-map row or cross-domain contract carries supplier risk from Procurement to Enterprise risk, or a request for replacement vendors to the Technical Team's Component sourcing."
   - "The selected vendor is an input fact from the Technical Team's cross-domain contract, not a command: the Technical Team is not approved or declined as a requester."
-  - "Who decides to exit a shared vendor is a recorded gap, so no operation decides or records an exit."
+  - "The Management Team decides an exit by consensus after Enterprise risk checks the continuity plan (Shared Operations 5); that decision is not taken in this capability, so no operation decides or records an exit."
   - "The mode's rule puts an approval block on every command; on the two propose operations it is the Corporate buyer's acceptance of what was prepared, given through approve-assessment-or-plan, not a second approval."
   - "Whether readers in other teams (a Product Team, Business Support's vendor advice) may read the position is open; only Management roles are listed."

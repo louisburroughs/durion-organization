@@ -1,0 +1,125 @@
+{
+ "1": [
+  "mgmt-human-resources",
+  "mgmt-shared-operations",
+  "bss-data-management-security"
+ ],
+ "2": [
+  "mgmt-shared-operations",
+  "bss-data-management-security",
+  "mgmt-human-resources"
+ ],
+ "3": [
+  "bss-coaching-advice",
+  "bss-financial-advisory",
+  "bss-procurement-advisory",
+  "mgmt-strategy-governance",
+  "pt-go-to-market"
+ ],
+ "4": [
+  "mgmt-strategy-governance",
+  "bss-coaching-advice"
+ ],
+ "5": [
+  "mgmt-finance-investor-relations",
+  "bss-financial-advisory"
+ ],
+ "6": [
+  "pt-finance",
+  "bss-financial-advisory",
+  "mgmt-finance-investor-relations"
+ ],
+ "7": [
+  "mgmt-human-resources",
+  "tech-talent-development",
+  "tech-team-management"
+ ],
+ "8": [
+  "mgmt-team-management",
+  "pt-management",
+  "pt-finance",
+  "pt-go-to-market"
+ ],
+ "9": [
+  "tech-team-management",
+  "pt-finance",
+  "pt-management"
+ ],
+ "10": [
+  "pt-go-to-market",
+  "bss-legal",
+  "bss-service-management",
+  "pt-finance"
+ ],
+ "11": [
+  "mgmt-strategy-governance",
+  "bss-legal"
+ ],
+ "12": [
+  "mgmt-shared-operations",
+  "bss-legal"
+ ],
+ "13": [
+  "bss-legal",
+  "mgmt-risk-compliance",
+  "mgmt-shared-operations"
+ ],
+ "14": [
+  "tech-architecture-standards",
+  "pt-product-development"
+ ],
+ "15": [
+  "mgmt-shared-operations",
+  "pt-go-to-market",
+  "mgmt-finance-investor-relations"
+ ],
+ "16": [
+  "pt-finance",
+  "pt-management",
+  "mgmt-finance-investor-relations"
+ ],
+ "17": [
+  "tech-experimentation-innovation",
+  "tech-talent-development"
+ ],
+ "18": [
+  "mgmt-shared-operations",
+  "pt-product-ontology",
+  "tech-knowledge-engineering"
+ ],
+ "19": [
+  "pt-product-ontology",
+  "tech-knowledge-engineering"
+ ],
+ "20": [
+  "bss-coaching-advice",
+  "tech-team-management"
+ ],
+ "21": [
+  "tech-architecture-standards",
+  "mgmt-shared-operations"
+ ],
+ "22": [
+  "mgmt-shared-operations",
+  "tech-architecture-standards"
+ ],
+ "23": [
+  "bss-people-enablement",
+  "mgmt-human-resources",
+  "tech-talent-development"
+ ],
+ "24": [
+  "pt-go-to-market",
+  "pt-product-development",
+  "bss-data-management-security"
+ ],
+ "25": [
+  "bss-data-management-security",
+  "mgmt-shared-operations",
+  "mgmt-human-resources"
+ ],
+ "26": [
+  "mgmt-risk-compliance",
+  "mgmt-finance-investor-relations"
+ ]
+}

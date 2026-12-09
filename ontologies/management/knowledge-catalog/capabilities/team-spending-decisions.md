@@ -18,6 +18,7 @@ sources:
   - mgmt:catalog/capability/consensus-decision-making
   - mgmt:catalog/capability/capital-allocation
   - mgmt:catalog/capability/corporate-purchasing
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 17)
 ---
 
 # Team spending decisions
@@ -81,7 +82,7 @@ Open:
 
 ## Used by
 
-- `pt:journey/budget-revision`, "Revising the budget for an unplanned need", stage 4, Request for additional funding from the Management Team. The journey records the gap: "Whether mgmt:capability/team-spending-decisions applies to Product Teams is unconfirmed." By its graph description and the domain map it does not: see open question 2.
+- `pt:journey/budget-revision`, "Revising the budget for an unplanned need", stage 4, Request for additional funding from the Management Team. The journey records the gap: "Whether mgmt:capability/team-spending-decisions applies to Product Teams is unconfirmed." Decided that it does not: the stage uses only capital allocation (steward survey decision, Team Management 17); the graph is still to be changed.
 - `mgmt:journey/mgmt-team-spending`, "Spending the Management Team's operating budget", stage 1, Decision on the spending.
 - `mgmt:journey/corporate-purchase`, stage 1; `mgmt:journey/vendor-renewal`, stage 3; `mgmt:journey/mgmt-profit-share-allocation`, stage 4.
 - `bss:journey/over-limit-purchase-advice`, stage 3.
@@ -103,7 +104,7 @@ None expected: a spending decision is about an item and its cost. A reimbursemen
 ## Open questions
 
 1. **Routine items and limits.** The mode reason speaks of "routine items within set limits". No limit is set for the Management Team's own operating spending, and no source says which items one member may decide and which need the team's consensus. The limit for outside buying sits in Governance and its value is not defined; whether it binds the corporation's own purchases is not recorded.
-2. **Product Teams' funding requests.** `pt:journey/budget-revision` uses this capability where a Product Team asks the Management Team for funding beyond its budget. The capability decides the Management Team's own operating budget only; funding envelopes for the portfolio sit in Capital planning ([capital allocation](capital-allocation.md)), and how a team asks for a change between planning rounds is open there. Needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
+2. *Settled (steward survey decision, Team Management 17):* `pt:journey/budget-revision` stage 4 stops using this capability and uses only [capital allocation](capital-allocation.md) in Capital planning. Still open there: how a team asks for a change between planning rounds. The graph change needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
 3. **An item beyond the budget.** For a hire, a recorded decision says the vacancy cannot be opened until the hire fits the existing budget. No decision says the same for other spending.
 4. **One confirmation or two.** [Corporate purchasing](corporate-purchasing.md) lists "that the need and budget are confirmed" as an open input from this subdomain, and asks whether it and the Corporate buyer's approval are one approval or two. Needs agreement from `mgmt-shared-operations`.
 5. **No row to Procurement.** The graph relates this capability to Procurement, but no context-map row links Team budget & profit-share allocation with Procurement (they are in different domains).

@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
 ---
 
 # Permissions catalog maintenance: capability contract
@@ -39,7 +41,9 @@ Promises the team, Product engineering and the generation of the MCP tool catalo
 | --- | --- | --- | --- |
 | A proposed permissions change | The permissions derived for an operation, or a change to them, not yet approved | Contract and tool curator | no |
 | The permissions record | `permissions.yaml`: for each operation, the permissions it requires, each with a description a person can review | Contracts & MCP tool catalog, for MCP catalog generation (`pt:capability/mcp-catalog-generation`); Product engineer (`pt:role/product-engineer`), who enforces it in code. Open: whether it travels on the row "contracts, MCP catalog" (open question 2) | no |
-| Operations lacking an entry | The operations that have no permissions entry | Contract and tool curator | no |
+| Operations lacking an entry | The operations that have no permissions entry, as a finding | Contract and tool curator; the team's release decision (Product Ontology 10) | no |
+| Access capabilities | Job-shaped bundles of recorded permissions, kept with the record (Product Ontology 7) | Contracts & MCP tool catalog; Agent tool exposure and Product engineering read them | no |
+| The permissions record, for exposure | Which operations have approved entries, so exposure selects only from them | Agent tool exposure (`pt:capability/agent-tool-exposure`; Product Ontology 7) | no |
 
 ## Preconditions
 
@@ -53,6 +57,9 @@ Promises the team, Product engineering and the generation of the MCP tool catalo
 3. An operation with no entry is reported as lacking one and never treated as needing no permission (scenario "An operation with no permissions entry is reported as a gap"; guidelines rule 8, *Established*).
 4. When an operation's behaviour, contract or permissions change, its entry is brought into step once approved (scenario "A changed operation has its permission entry brought into step"; guide 5, *Established*).
 5. The record grants nobody access; authorization is enforced when an operation runs, and a filtered list of tools is not access control (scenario "Recording a permission grants nobody access"; guidelines rule 9, *Established*).
+6. Permissions are recorded before exposure: an operation without an approved entry is not available for exposure to the product's AI agent (scenario "Permissions are recorded before any exposure to the product's AI agent"; Product Ontology 7).
+7. Access capabilities are kept with the record, name only permissions it holds, and stand only once the Contract and tool curator approves them (scenario "Access capabilities bundle recorded permissions"; Product Ontology 7).
+8. A missing or stale entry is reported to the team's release decision; it stops a release only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking (scenario "A missing entry is a finding for the team's release decision"; Product Ontology 10).
 
 ## Error behaviour
 
@@ -66,7 +73,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | The Contract and tool curator declines a proposed change | `pt.declined.permissions-change-not-accepted` (*new*) | The record is unchanged | Correct the proposal and propose it again |
 | An operation has no entry in the record | `pt.not-ready.operation-permission-entry-missing` (*new*) | The operation is reported, not treated as needing no permission (guarantee 3) | Derive and propose its entry |
 | The record is to be used to grant access, or a filtered tool list is offered as access control | `pt.not-permitted.permission-record-grants-no-access` (*new*) | No access is granted by the record (guarantee 5) | Enforce authorization when the operation runs; grants follow the access policy |
-| Access capabilities or the lexicon are asked of this capability | `pt.undecided.access-capabilities-placement` (*new*) | Nothing is bundled on an assumption | Stop and raise the open question (open question 1) |
+| An access capability names a permission the record does not hold | `pt.not-ready.access-capability-permission-not-recorded` | The access capability does not stand (guarantee 7) | Record the permission first, or correct the bundle |
 | The record is to be handed to Product engineering and no route is agreed | `pt.undecided.permissions-record-route-to-product-engineering` (*new*) | The record stays in Contracts & MCP tool catalog | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
@@ -85,19 +92,20 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 | `pt:capability/permissions-catalog-maintenance` | requires | `pt:capability/contract-definition` | Precondition 1: permissions are recorded only for operations of an approved contract (graph mode reason, "derive required permissions from the contracts"; stage 18 before 19) |
 | `pt:capability/permissions-catalog-maintenance` | parallel_with | `pt:capability/api-documentation` | Both at stage 19 with no order given |
 | `pt:capability/permissions-catalog-maintenance` | parallel_with | `tech:capability/permissions-file-tooling` | Both at stage 19 with no order given; the tooling's row is open (open question 6) |
-| `pt:capability/mcp-catalog-generation` | requires | `pt:capability/permissions-catalog-maintenance` | The MCP catalog is generated "from its contracts and permissions" (graph description of MCP catalog generation; guide 5, *Established*); stage 19 before 20 |
+| `pt:capability/mcp-catalog-generation` | requires | `pt:capability/permissions-catalog-maintenance` | The MCP catalog is generated from `OpenAPI.yaml` and `permissions.yaml` (guide 5, *Established*; Product Ontology 7); stage 19 before 20 |
+| `pt:capability/agent-tool-exposure` | requires | `pt:capability/permissions-catalog-maintenance` | Guarantee 6: permissions come first (Product Ontology 7). Proposed; graph not yet changed |
 
 ## Links
 
 - Capability entry: [`../capabilities/permissions-catalog-maintenance.md`](../capabilities/permissions-catalog-maintenance.md)
 - Specification: [`../specifications/permissions-catalog-maintenance.feature`](../specifications/permissions-catalog-maintenance.feature)
 - Rules: [`../policies/catalog-updated-before-behavior-changes.md`](../policies/catalog-updated-before-behavior-changes.md); [`access-follows-access-policy`](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md)
-- Decisions: none recorded.
+- Decisions: steward survey, Product Ontology 7 and 10 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`](contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog.md), only if the record travels on that row (open question 2). No row links this subdomain with Business Support's Identity & access management.
 
 ## Open questions
 
-1. Where access capabilities (job-shaped bundles of permissions) and the generated lexicon sit (journey gap, stage 19).
+1. *Decided* (Product Ontology 7): access capabilities sit here (guarantee 7); the lexicon sits in MCP catalog generation. No tool operation records an access capability yet.
 2. Whether `permissions.yaml` travels to Product engineering on the row "contracts, MCP catalog" (that contract's open question 3), and whether operations come back from Product engineering by any row.
 3. No context-map row links Contracts & MCP tool catalog with Identity & access management, although Business Support's journey on scoping an agent's access uses this record.
 4. Whether permissions are derived from the contracts or from the implementation, and which wins for an existing product when they differ.

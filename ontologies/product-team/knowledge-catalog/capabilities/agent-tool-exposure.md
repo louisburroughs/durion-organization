@@ -16,6 +16,9 @@ sources:
   - pt:catalog/contract/contract-definition
   - pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   - pt:catalog/contract/production-ai-agent-oversight
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
 ---
 
 # Agent tool exposure
@@ -74,10 +77,14 @@ Settled by the sources:
 - **The exposure falls outside the approved AI standards.** It is not made. The team may ask Standards for an exception; "Standards decides after the Technical Team's advice" (domain map, Decisions from review, "Who proposes retiring an approved standard, and who decides an exception to one?"; `pt:journey/agent-tool-exposure-request`, hands_to "Standards exception request").
 - **Filtering the tool list is offered as access control.** It is not: each tool names the permissions it requires, and authorization is enforced when the tool runs (guidelines rule 9, *Established*).
 
+Decided 7 December 2026 (steward survey):
+
+- **Who decides.** The team, by consensus (Product Ontology 1).
+- **Order with permissions.** Permissions come first; the exposure selects a subset of the documented operations for the product's agent (Product Ontology 7).
+- **No AI agent standard yet.** An exposure may be made provisionally, after a check against Business Support's security and privacy policies, recorded as provisional and rechecked once a standard is approved. The AI agent standards cover the production agent; the domain agents that draft the ontology follow guide 7 (Product Ontology 9).
+
 Not settled; each is an open question:
 
-- No AI agent standard is approved or written (gap on stage 2 of `pt:journey/agent-tool-exposure-request`: "there is nothing to check the exposure against"). Whether a tool may be exposed before they exist is not recorded (open question 1).
-- Who decides an exposure: the Contract and tool curator, or the team by consensus (open question 2).
 - Which tool actions need human confirmation (gap on stage 4 of the same journey; open question 3).
 
 ## Rules it depends on
@@ -108,12 +115,12 @@ This entry was written for the first journey and draws on the third, whose stage
 
 ## Open questions
 
-1. **Exposure before AI standards exist.** No AI agent standard is approved or written. Whether a tool may be exposed meanwhile, and against what it is checked, would change the specification's outcome; no scenario states it.
-2. **Who decides.** The graph says "a decision for people" and makes the Contract and tool curator accountable; the policy makes the agent the team's own. Whether the curator decides or the team decides by consensus would change the specification's outcome.
+1. *Decided (Product Ontology 9):* exposure before AI standards exist is provisional, checked against Business Support's security and privacy policies and rechecked once a standard is approved.
+2. *Decided (Product Ontology 1):* the team decides by consensus.
 3. **Which tool actions need human confirmation** (journey gap, stage 4); the Technical Team's Agent confirmation and halt controls supplies the controls.
 4. **Rows that land elsewhere.** The approved AI standards (Standards) and the agent methods (Domain agent methods) reach the Product Team on rows that end in Product engineering and Knowledge acquisition & practitioner research, not in Contracts & MCP tool catalog. A request for an exception to a standard runs on Product engineering's row. Reported in the run's notes.
 5. **What crosses to Product engineering.** The cross-domain contract lists the approved contracts and the MCP catalog; the exposure decision and the permissions each tool requires are not listed in its "Exposed" table.
 6. **Hand-over to agent oversight.** `pt:journey/agent-tool-exposure-request` ends with "Hand-over to agent oversight" in SRE; no context-map row runs from Contracts & MCP tool catalog to SRE.
-7. **Order with permissions.** In `pt:journey/agent-tool-exposure-request` the exposure (stage 2) comes before the permissions are defined (stage 3); in `pt:journey/existing-product-ontology-build` the permissions (stage 19) come before it (stage 20).
+7. *Decided (Product Ontology 7):* permissions come first. `pt:journey/agent-tool-exposure-request` still puts the exposure (stage 2) before the permissions (stage 3); its stages need reordering in the graph.
 8. **No law is stated.** Any US federal or state law, or Canadian law, on AI agents acting for a business or its customers is not in the RAG (listed in the run's notes as evidence needed).
 9. **The roles are candidates.** Parked in the Management domain map's open questions.

@@ -77,7 +77,6 @@ operations:
       - "mgmt.undecided.long-absence-not-defined"
       - "mgmt.undecided.team-notification-of-departure"
       - "mgmt.undecided.management-tmlu-not-ratified"
-      - "mgmt.undecided.member-unable-to-hand-over"
     permission: "mgmt:permission/member-departure-handover/propose-handover-inventory"
     callers:
       roles:
@@ -86,16 +85,20 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 4, 5 and 7: how the team learns of a departure other than a resignation or of a long absence, a member who cannot hand over, what makes an absence long, and where commitments are read from."
+    open_note: "Contract open questions 2, 5 and 7: how the team learns of a departure other than a resignation or of a long absence, what makes an absence long, and where commitments are read from. A member who cannot hand over is settled (steward survey decision, Team Management 5): the inventory is made from what is documented."
 
   - id: "mgmt:operation/member-departure-handover/record-handover"
-    purpose: "Record the handover as done: who holds or covers each of the member's responsibilities, which are gaps, and that the open commitments and any gap have been passed on."
+    purpose: "Record the handover as done: carry out the allocation the team decided in Responsibility allocation, note which responsibilities are gaps, and pass on the open commitments, the gaps and what the member could not hand over."
     kind: command
     when_to_use: >-
-      Use it when a person holding the responsibilities steward role confirms that each
-      responsibility of the member is held or covered by another member or is reported as a gap.
-      It passes the open commitments to Project management and a gap that needs a new member to Membership & hiring.
+      Use it when Responsibility allocation has decided, by the team's consensus, who takes each responsibility, and
+      a person holding the responsibilities steward role confirms that each responsibility of the member is held or
+      covered by another member or is reported as a gap.
+      It passes the open commitments to Project management and a gap back to Responsibility allocation.
+      Where the member cannot hand over in person, it reports undocumented knowledge to Membership & hiring and
+      access nobody else holds to Workplace technology & support.
     when_not_to_use: >-
+      Do not use it to decide who takes a responsibility: that is Responsibility allocation's.
       Do not use it while a responsibility of the member is neither taken on nor reported as a gap.
       It states no membership need, opens no vacancy and replans no work.
       It ends no employment, administers no leave, closes no account and grants or revokes no access.
@@ -108,8 +111,8 @@ operations:
       - fact: "For each responsibility: the member who takes it on or covers it"
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
-        required: open
-        note: "Whether decided here or in Responsibility allocation by the team's consensus is open (contract open question 1)."
+        required: always
+        note: "Decided in Responsibility allocation by the team's consensus (steward survey decision, Team Management 5)."
       - fact: "That a person has confirmed the handover is done"
         from: "mgmt:role/management-responsibilities-steward"
         personal_data: true
@@ -123,15 +126,20 @@ operations:
         to: "mgmt:subdomain/project-management"
         personal_data: true
       - fact: "Which responsibility nobody in the team takes on; it names no person"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+      - fact: "That knowledge the responsibilities need is not documented, where the member cannot hand over in person"
         to: "mgmt:subdomain/membership-hiring"
         personal_data: false
+      - fact: "That an account or access the member held is held by nobody else in the team"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "mgmt.not-ready.handover-not-confirmed"
       - "mgmt.not-found.departure-handover-not-started"
       - "mgmt.not-permitted.employment-leave-or-access-outside-handover"
-      - "mgmt.undecided.handover-and-allocation-division"
       - "mgmt.undecided.access-and-shared-secrets-in-handover"
     permission: "mgmt:permission/member-departure-handover/record-handover"
     callers:
@@ -140,7 +148,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 3 and 6: who decides the reallocation, what is done about access and shared secrets only the member holds, and who confirms."
+    open_note: "Contract open questions 2, 3 and 6: no context-map row carries the report of access nobody else holds to Workplace technology & support (needs agreement from mgmt-shared-operations); a shared secret the member can still hand over and the order against access removal; who confirms."
 
   - id: "mgmt:operation/member-departure-handover/read-handover"
     purpose: "Read where a member's handover stands: what is listed, which responsibilities are held or covered, which are gaps."
@@ -185,8 +193,8 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: what passes to Membership & hiring and Project management stays inside the Team Management domain, and no context-map row or cross-domain contract carries anything between Responsibilities & TMLUs and another domain."
-  - "No operation tells Workplace technology & support or Business Support's Identity & access management about access or a shared secret only the member holds: what the handover does there is open (contract open question 3)."
+  - "No event is written: what passes to Membership & hiring and Project management stays inside the Team Management domain, and no context-map row or cross-domain contract carries anything between Responsibilities & TMLUs and another domain, including the report of access nobody else holds to Workplace technology & support that the steward survey decision (Team Management 5) requires."
+  - "No operation tells Business Support's Identity & access management about a shared secret the member can still hand over: what the handover does there is open (contract open question 3)."
   - "No operation hands responsibilities back on the return from a long absence: no capability names the return (contract open question 5)."
   - "Two existing codes are reused with a wider meaning than errors.md gives them: mgmt.not-ready.allocation-of-responsibilities-missing and mgmt.undecided.management-tmlu-not-ratified."
   - "The handover inventory is personal data about a member; no review of the personal-data flags by Data Management & Security has been done."

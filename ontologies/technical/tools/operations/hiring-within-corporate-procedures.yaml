@@ -53,7 +53,6 @@ operations:
       - "tech.not-ready.member-not-selected"
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
-      - "tech.undecided.hire-outside-corporate-procedures"
     permission: "tech:permission/hiring-within-corporate-procedures/check-hire-readiness"
     callers:
       roles:
@@ -61,7 +60,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Corporate personnel and budget procedures are not defined, so fit with them cannot be checked (contract open question 2)."
+    open_note: "Corporate personnel and budget procedures are not defined; they bind at intake only once published as conditions (Management 2; contract open question 2)."
 
   # The operation record-budget-confirmation was removed with the decision of 5 December 2026
   # (Management domain map, Decisions from review): there is no budget confirmation. The budget check
@@ -97,7 +96,6 @@ operations:
       - "tech.not-ready.member-not-selected"
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
-      - "tech.undecided.hire-outside-corporate-procedures"
     permission: "tech:permission/hiring-within-corporate-procedures/propose-hire-hand-over"
     callers:
       roles:
@@ -199,7 +197,7 @@ operations:
       moment: before_effect
       what_is_approved: "The hand-over approved in approve-hire-hand-over; no second decision."
     open: true
-    open_note: "No context-map row and no cross-domain contract carry this hand-over (contract open question 1). What the team does when the hire is declined at intake or the selected person withdraws is open (open question 5)."
+    open_note: "No context-map row and no cross-domain contract carry this hand-over (contract open question 1). A decline at intake or a withdrawal returns the team to selection, then to sourcing (Management 2; Human Resources 8)."
 
 open_questions:
   - "No event is written: the hand-over of the selected hire crosses to Talent acquisition, but no cross-domain contract covers the Technical Team (the existing one covers Product Teams only) and no context-map row carries it."

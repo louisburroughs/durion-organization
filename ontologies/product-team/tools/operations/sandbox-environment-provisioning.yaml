@@ -65,7 +65,8 @@ operations:
       feature or trial a local innovation. It runs as code, within the limits.
     when_not_to_use: >-
       Not for running the product for customers: that is production, through DevOps. It places no
-      production or customer data in the sandbox.
+      production or customer data in the sandbox: only synthetic or masked data, and never usability
+      session material; anything else needs an exception in Security policy & risk (Product Development 15).
     inputs:
       - fact: "The sandbox request"
         from: "pt:subdomain/product-engineering"
@@ -78,20 +79,25 @@ operations:
         required: always
         note: ""
       - fact: "Data for the sandbox"
-        from: "open"
+        from: "pt:subdomain/sre"
         personal_data: true
-        required: open
-        note: "Flagged as possible personal data: whether production or customer data may be used is undecided (contract open question 1)."
+        required: conditional
+        note: "Synthetic or masked data only (Product Development 15). The flag may be set false only after Privacy & data protection has reviewed that data set and recorded it as synthetic or fully de-identified, repeated when the source changes; without a recorded review it stays true. Masked data stays true unless the recorded review says it is de-identified; until the legal test for de-identification is recorded only synthetic data may be set false (open register, pt-014; the legal test is an evidence question)."
+      - fact: "An exception for other data"
+        from: "bss:subdomain/security-policy-risk"
+        personal_data: false
+        required: conditional
+        note: "Only when data other than synthetic or masked data is to be used (Product Development 15; needs agreement from bss-data-management-security)."
     outputs:
       - fact: "The provided sandbox"
         to: "pt:subdomain/product-engineering"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 6]
     errors:
       - "pt.not-ready.sandbox-template-not-defined"
       - "pt.declined.sandbox-request-outside-limits"
-      - "pt.undecided.production-or-customer-data-in-sandbox"
+      - "pt.not-permitted.production-data-in-development-store"
       - "pt.undecided.sandbox-use-outside-the-team"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
     permission: "pt:permission/sandbox-environment-provisioning/issue-sandbox"
@@ -104,7 +110,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: data in a sandbox, and use from outside the team."
+    open_note: "Contract open question 4: use from outside the team."
 
   - id: "pt:operation/sandbox-environment-provisioning/dispose-sandbox"
     purpose: "Remove a sandbox that is no longer needed."
@@ -176,5 +182,5 @@ operations:
 events: []
 
 open_questions:
-  - "Whether production or customer data may enter a sandbox is undecided; the data input is flagged and has not been reviewed by Data Management & Security (contract open question 1)."
+  - "Whether production or customer data may enter a sandbox is undecided; the data input is flagged true and stays true until Privacy & data protection records a review of the data set (open register, pt-014; contract open question 1)."
   - "Retirement of sandboxes nobody asks to remove, and their cost, has no operation (contract open question 2)."

@@ -14,13 +14,15 @@ sources:
   - mgmt:catalog/contract/common-consensus-decision-making
   - mgmt:catalog/capability/common-member-selection
   - mgmt:catalog/contract/common-member-selection
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
 ---
 
 # Decision conflict handling
 
 Recognizing when a Management Team member has a personal stake in one of the team's own decisions and handling that member's part in the decision under the conflict-of-interest rule set in Governance. In hiring a Management Team member, the decision is the team's selection of the new member.
 
-The rule is Governance's; this capability applies it and adds none. The rule's content is not in a catalog or in the RAG, so what "handling the member's part" comes to is open (see Open questions, 1).
+The rule is Governance's; this capability applies it and adds none. The shape of the handling is decided (steward survey decision, Team Management 10): **anyone may raise a stake; the member declares it and stands aside; the handling is judged and recorded only if the stake is disputed.** It is one shape with the Technical Team's conduct and conflict-of-interest application. The rule's content is not in a catalog or in the RAG, so what standing aside covers (the discussion, the consensus or both) is open (see Open questions, 1).
 
 ## Where it sits
 
@@ -52,11 +54,11 @@ Candidate, from the graph: mode **human-only**, with an AI-assisted secondary mo
 
 A matter is before the Management Team for its own collective decision and a member has, or may have, a personal stake in it. In `mgmt:journey/mgmt-member-hiring` that is stage 6, "Selection of the new member by consensus": a member has a personal stake in a candidate. In `mgmt:journey/mgmt-consensus-decision` it is stage 2, "Declaration and handling of conflicts of interest", before the facilitated discussion and consensus (stage 3).
 
-How a stake comes to light (the member declares it, another member raises it, or the facilitator notices it) is not recorded (Open questions, 2).
+Anyone may raise a stake, and the member with it declares it (steward survey decision, Team Management 10).
 
 ## Ends when
 
-The member's part in the decision has been handled under Governance's conflict-of-interest rule and the matter goes to, or continues in, the team's consensus decision; or no personal stake is found and the decision proceeds unchanged.
+The member has declared the stake and stood aside, and the matter goes to, or continues in, the team's consensus decision; or no personal stake is raised and the decision proceeds unchanged; or the stake is disputed and goes to intake (Governance's intake, under Governance's conflict-of-interest rule; for someone working in Governance, complaint intake in Employment & separation; for a C-level subject, the board, as recorded) (steward survey decisions, Team Management 9 and 10).
 
 The decision itself is [Consensus decision-making](consensus-decision-making.md) and, for a new member, [Member selection](member-selection.md). Recording the decision is Team decision recording, a separate candidate capability.
 
@@ -66,12 +68,14 @@ Settled by a source:
 
 - **The outcome is never the decision.** Handling a member's stake does not decide the matter for the team. The Management Team makes its own collective decisions by consensus (Management domain map, Consensus decisions & escalation), and for a hiring decision nothing but the team's own consensus selects a person (decisions of 5 December 2026, Management domain map, Decisions from review).
 - **The team does not make its own rule.** Governance sets the conflict-of-interest rule and every team applies it (Decisions from review). A change to the rule is Governance's (`mgmt:journey/operating-rule-revision`), not this capability's.
+- **Declare and stand aside; judge only a dispute.** Anyone may raise a stake; the member declares it and stands aside; the handling is judged and recorded only if the stake is disputed (steward survey decision, Team Management 10).
+- **A disputed stake leaves the team.** It goes to Governance's intake, under Governance's conflict-of-interest rule; a disputed stake of someone working in Governance goes to complaint intake in Employment & separation; a C-level subject goes to the board, as recorded (Team Management 9, as amended in review; needs agreement from `mgmt-strategy-governance`).
+- **The facilitator's own stake.** When the holder of the consensus facilitator role has the stake, another member holds that role for the case (Team Management 9).
+- **An executive who is party to an escalated matter.** When the Management Team cannot agree on another team's escalated deadlock, its own-deadlock route applies, and a CEO or CTO who is party to the matter steps aside for the other (steward survey decision, Strategy & Governance 6). The step-aside is carried in [Own-deadlock handling](own-deadlock-handling.md); this capability's check at stage 5 of `mgmt:journey/escalated-deadlock-resolution` is where being party comes to light.
 
 Not settled; each is an open question:
 
-- The rule's content is not available, so how the member's part changes cannot be told (common consensus contract, error row `mgmt.undecided.personal-stake-in-decision`).
-- The member and the team disagree on whether there is a stake.
-- The holder of the consensus facilitator role is the member with the stake.
+- What standing aside covers (the discussion, the consensus or both), as the rule's content is not available (common consensus contract, error row `mgmt.undecided.personal-stake-in-decision`).
 - A stake comes to light after the team has decided, or after the selected person has been handed over for employment.
 - Every member has a stake in the matter (for example the team's own profit-share allocation; gap in `mgmt:journey/mgmt-profit-share-allocation`, stage 2).
 - A candidate for membership, not a member, has the stake.
@@ -108,13 +112,14 @@ That a named member has a personal stake in a matter, what the stake is, and how
 
 ## Open questions
 
-1. **What the rule says.** Governance's conflict-of-interest rule is not in a catalog or in the RAG: what counts as a personal stake, whether a member with one takes part in the discussion or in the consensus, and what must be recorded. Until it is, the handling cannot be specified (common consensus entry, open question 5; common member selection entry, open question 4).
-2. **How a stake comes to light**, and whether members declare interests ahead of a decision. The graph's mode reason speaks of "declared interests"; no source says a declaration is required.
-3. **Who handles the stake when the consensus facilitator role holder has it.** The domain map records "nobody investigates a complaint about themselves" for complaints only.
-4. **A disputed stake.** Who settles whether a member has a stake is not recorded. Whether it is then a deadlock (Business Support's coaching, then the CEO or the CTO) is not recorded either.
+1. **What the rule says.** Governance's conflict-of-interest rule is not in a catalog or in the RAG: what counts as a personal stake, and whether standing aside means leaving the discussion, the consensus or both. The shape is decided (Team Management 10); its content is Governance's (common consensus entry, open question 5; common member selection entry, open question 4).
+2. *Settled (steward survey decision, Team Management 10):* anyone may raise a stake and the member declares it. Whether members declare interests ahead of every decision is not recorded.
+3. *Settled (Team Management 9):* another member holds the facilitator role for the case.
+4. *Settled (Team Management 9, as amended in review):* a disputed stake goes to Governance's intake, under Governance's conflict-of-interest rule, or for someone working in Governance to complaint intake in Employment & separation; a C-level subject goes to the board. It is not a deadlock of the team. No context-map row carries the referral from Consensus decisions & escalation yet.
 5. **A stake found after the decision**, or after the hand-over for employment: whether the decision stands is not recorded.
 6. **No context-map row** carries the conflict-of-interest rule from Governance to the Management Team's own Consensus decisions & escalation (rows exist for the Product Teams, the Business Support Team and the Technical Team only), and none carries Business Support's facilitation of a decision to it (the one row is "Coaching through the Management Team's own deadlocks"). Both cross a domain boundary. No cross-domain contract was written.
 7. **Boundary with Code of conduct application** (`mgmt:capability/code-of-conduct-application`) and with the conflict of interest in approving the team's own hire at intake ([Team hiring within procedures](team-hiring-within-procedures.md), open question 2): whether those cases are handled here is not recorded.
-8. **What AI may do.** The graph's secondary mode has AI flag declared interests against agenda items; the primary mode is human-only. Which holds for each step is a mode question for the graph.
+8. **What AI may do.** The graph's secondary mode has AI flag declared interests against agenda items; the primary mode is human-only. Which holds for each step is a mode question for the graph. The mode reason ("Judging a colleague's personal stake") now applies to a disputed stake only, and the judging is done at intake, outside this capability (Team Management 9 and 10); the graph's mode reason may need rewording.
 9. **Law.** Whether corporate or employment law bears on a member's stake in a decision (United States: Delaware for the entity, federal law and the states involved, which are not listed; Canada differs) is not in the RAG. No law is stated here.
 10. **Role question, parked:** who holds the Management Team consensus facilitator role, and whether it rotates (Management domain map, open question 7).
+11. **One shape with the Technical Team.** The Technical Team's conduct and conflict-of-interest application follows the same shape (Team Management 10; needs agreement from `tech-team-management`). Whether it becomes a slot of a common journey is for the method.

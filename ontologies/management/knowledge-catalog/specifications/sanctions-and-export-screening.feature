@@ -5,11 +5,14 @@
 # sources: ontologies/management/domain-models/domain-map.md (Compliance; Decisions from review, who owns
 #          trade compliance), ontologies/management/domain-models/context-map.md (Product Teams and
 #          Compliance), ontologies/management/domain-models/journey-map.md (Screening a party against
-#          sanctions and export restrictions), ontologies/management/knowledge-graph/graph.yaml
+#          sanctions and export restrictions), ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
 # rules: mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
 # Not covered, because undecided: which restrictions and lists are screened against; what "blocked" obliges
-# the referring team to do; what must follow a true match; rescreening when a list changes and a live
-# subscription on a match; self-service sign-ups; how a team's own vendor reaches screening.
+# for a vendor; what the prospect is told on a blocked result; what must follow a true match; rescreening
+# when a list changes and a live subscription on a match; how a self-service sign-up reaches screening.
 # States no law: the RAG holds no source on sanctions or export controls.
 # See Open questions in capabilities/sanctions-and-export-screening.md.
 Feature: Sanctions and export screening
@@ -48,3 +51,36 @@ Feature: Sanctions and export screening
     When the vendor is screened against the sanctions and export restrictions the programme covers
     Then the vendor is recorded as cleared or a match awaits a decision
     And the Corporate buyer has the screening result to act on
+
+  Scenario: A team's vendor is screened at selection on request
+    Given a Product Team is selecting a vendor of its own
+    When the team requests screening of the vendor from Compliance
+    Then the vendor is screened before it is chosen
+    And the team has the screening result to act on
+
+  Scenario: A contract is not drafted before the party's screening result
+    Given a contract with a party is to be drafted
+    And the party has no screening result, or a match awaits a decision
+    When contract drafting is to start
+    Then it waits for the party's screening result
+    And the wait rests on a legal obligation, not on a routine approval
+
+  Scenario: A pending match lets negotiation go on and signing waits for the result
+    Given a prospective customer referred by a Product Team has a match that awaits a decision
+    When the team goes on negotiating terms
+    Then negotiation may go on
+    And no contract is signed and no subscription is activated before the party is cleared
+    And a self-service sign-up is not billed before a clear result
+
+  Scenario: A blocked result closes the opportunity
+    Given the Trade compliance officer has decided that a prospective customer is blocked
+    When Sales & customer contracts receives the result
+    Then the result binds
+    And the opportunity is closed
+
+  Scenario: A blocked prospect is given one fixed message
+    Given a prospective customer has been blocked on screening
+    When the prospect asks why the sale cannot go ahead
+    Then Sales & customer contracts gives only the one fixed message that Durion cannot go ahead with the sale
+    And no reason, screening detail or result is given
+    And any further question is referred to Compliance and not answered by Sales

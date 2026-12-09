@@ -14,6 +14,8 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - pt:catalog/capability/analytics-data-preparation
   - pt:catalog/capability/commercial-results-reporting
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-068)
 ---
 
 # Channel performance analysis
@@ -33,7 +35,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: channel measurement against agreed measures is recurring analysis; the team reviews the findings when it receives them.
+Candidate. Mode: AI-autonomous. Provider: in-house. Reason (graph, reworded to Go-to-Market 8; open register pt-068): channel measurement against baselines recorded as starting values is recurring analysis; the team reviews the findings when it receives them.
 
 *Proposed* (shape only): the output is called **channel findings**.
 
@@ -43,9 +45,16 @@ Channels are reviewed (`pt:journey/sales-channel-review`, stage 1); baselines ar
 
 ## Ends when
 
-Findings on how each channel performs are recorded and Sales & customer contracts and Marketing can read them; the team reviews them when it receives them.
+Findings on how each channel performs are recorded, each with the method and version used, and Sales & customer contracts and Marketing can read them; the team reviews them when it receives them.
 
 ## Exceptions
+
+Settled by decision (steward survey, Go-to-Market 8):
+
+- **Every finding records its basis**: the analytics method and the version used.
+- **Baselines before measures are agreed** are recorded as starting values, with no judgement against a measure.
+- **A new product with no history**: stage 1 of *Choosing and reviewing sales channels* produces market evidence and baselines instead of channel findings.
+- **A method is retired**: the team receives a notice; analysis in progress may finish, marked as done with a retired method.
 
 Resting on the sources:
 
@@ -55,7 +64,6 @@ Resting on the sources:
 
 Not settled; each is an open question:
 
-- What channel findings measure against when they prepare baselines before any measure is agreed.
 - Whether a finding may concern a single customer or prospect who is a person.
 
 ## Rules it depends on
@@ -82,7 +90,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Baselines before measures are agreed.** The graph's mode reason measures "against agreed measures", but in *Setting sales and marketing goals* the analysis prepares baselines before the goals and their measures are agreed. What it measures against then is not recorded (the Commercial results reporting entry chose, as its own *Proposed* shape, to report baselines and say no goals are agreed).
+1. **Baselines before measures are agreed.** Settled (steward survey, Go-to-Market 8): baselines are recorded as starting values without judgement; for a new product, stage 1 of the channel review produces market evidence and baselines. The graph's mode reason now says "against baselines recorded as starting values" (open register pt-068).
 2. **What a channel is and what "performance" holds**: which channels (direct sales, self-service sign-up, each marketing channel) and which measures. Not recorded.
 3. **Personal data.** Whether a finding may concern a customer or prospect who is a person, and what US federal and state law, and Canadian law, require. Not in the RAG. Needs agreement from `bss-data-management-security`.
 4. **Channel data from outside channels and agencies** (context map, section 3, "Marketing channels & agencies | Marketing | campaigns") and from the billing service (self-service sign-ups): no row brings it to Business analytics.

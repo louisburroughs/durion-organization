@@ -8,7 +8,8 @@
 #          stage 1; "Delivering a product feature", stage 8);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode, secondary mode and mode reason);
 #          pt:catalog/contract/innovation-sharing (guarantee 2); pt:catalog/contract/new-product-idea-referral (guarantee 2);
-#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
 # Not specified because undecided: what follows when the review afterwards finds a record wrong; whether a record may
 #          name the member who made the discovery or hold customer information; whether Intellectual property support
 #          must be told; discoveries made while running the product, or models the team originated, which no
@@ -21,6 +22,13 @@ Feature: Innovation capture
     When the discovery is captured
     Then the innovation is held in Local innovation in the team's own terms
     And Local innovation trials, Innovation sharing and New product idea referral can take it up
+
+  Scenario: At a retirement, capture gathers innovations and reusable knowledge
+    Given the Management Team has decided to retire the product
+    And the product's records have not been disposed of and the product has not been switched off
+    When the harvest is gathered
+    Then the innovations held in Local innovation and the product's reusable knowledge, such as its ontology and lessons, are gathered
+    And Innovation sharing can hand them to the Technical Team
 
   Scenario: A member records an innovation that only they noticed
     Given a member has noticed an innovation that was not logged from the team's work

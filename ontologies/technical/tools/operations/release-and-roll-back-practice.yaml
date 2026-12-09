@@ -54,10 +54,10 @@ operations:
         required: conditional
         note: "When the practice carries roll-back tooling."
       - fact: "A lesson from a failed or risky release"
-        from: "open"
+        from: "pt:subdomain/devops"
         personal_data: false
-        required: open
-        note: "No context-map row from the Product Team's SRE (contract open question 3)."
+        required: conditional
+        note: "A direct input on the row 'pipeline tooling, CI checks', two-way; no innovation intake (open register tech-075; needs agreement from pt-product-development)."
     outputs:
       - fact: "The drafted practice, awaiting acceptance"
         to: "tech:role/pipeline-tooling-engineer"
@@ -67,7 +67,6 @@ operations:
     errors:
       - "tech.not-ready.tooling-sandbox-not-ready"
       - "tech.declined.pipeline-tooling-is-provided-not-run"
-      - "pt.undecided.incident-lessons-to-technical-team-not-agreed"
       - "pt.undecided.release-approval-not-defined"
     permission: "tech:permission/release-and-roll-back-practice/propose-release-practice"
     callers:
@@ -78,7 +77,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The Reliability practice engineer's part and lessons from failed releases are open (contract open questions 1 and 3)."
+    open_note: "The Reliability practice engineer's part is open (contract open question 1). Lessons from failed releases are settled (open register tech-075)."
 
   - id: "tech:operation/release-and-roll-back-practice/publish-release-practice"
     purpose: "Accept a drafted release and roll-back practice and offer it, with any roll-back tooling it carries, to every Product Team."
@@ -107,14 +106,15 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 3, 4, 5, 6]
+    guarantees: [1, 3, 4, 5, 6, 8]
     errors:
       - "tech.not-found.release-practice-draft-not-found"
       - "tech.not-ready.release-practice-not-accepted"
       - "tech.declined.release-practice-is-not-a-requirement"
       - "tech.undecided.release-practice-checks-before-acceptance"
       - "tech.undecided.release-practice-route-to-devops"
-      - "tech.undecided.pipeline-tooling-release-practice-not-defined"
+      - "tech.not-ready.pipeline-tooling-release-not-versioned"
+      - "tech.declined.pipeline-tooling-release-approved-by-builder"
     permission: "tech:permission/release-and-roll-back-practice/publish-release-practice"
     callers:
       roles:
@@ -125,9 +125,9 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "That the drafted practice, and any roll-back tooling it carries, is offered to every Product Team."
+      what_is_approved: "That the drafted practice, and any roll-back tooling it carries, is offered to every Product Team; for the tooling the approver is a Pipeline tooling engineer other than its builder, and the tooling is released directly, versioned with Semantic Versioning (decision, Delivery Practices & Tooling 4)."
     open: true
-    open_note: "The route of the practice to DevOps, the Reliability practice engineer's part and how the tooling is versioned are open (contract open questions 1, 2 and 5)."
+    open_note: "The route of the practice (as distinct from its tooling) to DevOps and the Reliability practice engineer's part are open (contract open questions 1 and 2). The versioning of the tooling is settled (Delivery Practices & Tooling 4)."
 
   - id: "tech:operation/release-and-roll-back-practice/decline-release-practice"
     purpose: "Decline a drafted release and roll-back practice, so that no team is offered it."
@@ -220,6 +220,6 @@ events:
 open_questions:
   - "The cross-domain contract for the row 'pipeline tooling, CI checks' does not yet list the release and roll-back tooling in its Exposed table (its open question 1)."
   - "No event carries the practice itself to DevOps: whether practices travel on that row is open (contract open question 2)."
-  - "No operation takes in a lesson from a team's failed release: no context-map row (contract open question 3)."
+  - "The lesson from a team's failed release is an input of propose-release-practice, on the row 'pipeline tooling, CI checks' marked two-way (open register tech-075); the row's mirror on the Product Team side needs agreement from pt-product-development."
   - "No operation withdraws a superseded practice (contract open question 7)."
   - "Other journeys use this capability (tech:journey/release-and-rollback-practice-adoption); those uses are outside this design."

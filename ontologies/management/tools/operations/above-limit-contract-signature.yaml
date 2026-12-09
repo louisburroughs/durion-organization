@@ -89,6 +89,11 @@ operations:
         personal_data: false
         required: conditional
         note: "In mgmt:journey/product-sale-or-spin-off."
+      - fact: "The board's resolution, and any required vote, certified"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: conditional
+        note: "For a company-level transaction or a product sale or spin-off (Strategy & Governance 9)."
     outputs:
       - fact: "The signed contract"
         to: "bss:subdomain/contract-support"
@@ -96,14 +101,15 @@ operations:
       - fact: "The record of the signature decision"
         to: "mgmt:subdomain/governance"
         personal_data: true
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 5, 6]
+    preconditions: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "mgmt.not-permitted.signatory-not-on-signing-list"
       - "mgmt.not-permitted.signature-without-a-persons-decision"
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.not-ready.vote-outcome-not-certified"
       - "mgmt.undecided.above-limit-signatory-not-named"
       - "mgmt.undecided.transaction-signatory-not-named"
-      - "mgmt.undecided.board-approval-before-signature"
       - "mgmt.withdrawn.counterparty-withdrew-before-signature"
     permission: "mgmt:permission/above-limit-contract-signature/approve-signature"
     callers:
@@ -117,7 +123,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the corporation is bound by this contract."
     open: true
-    open_note: "Who on the list signs which contract, whether the board approves a product sale first, and where the signed contract is registered are open (contract open questions 2 and 3; entry open question 6). The signed contract also returns to a Product Team where one brought it."
+    open_note: "The board's resolution before a transaction is signed is settled (Strategy & Governance 9), and corporate contracts with no team limit are signed here (Strategy & Governance 5). Still open: who on the list signs which contract, and where the signed contract is registered (contract open question 3; entry open question 6). The signed contract also returns to a Product Team where one brought it."
 
   - id: "mgmt:operation/above-limit-contract-signature/decline-signature"
     purpose: "Return a contract unsigned to the team that brought it, with reasons."

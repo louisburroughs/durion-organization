@@ -34,8 +34,9 @@ operations:
       or diagnosing it for a team. The result is by rule and the same every time.
     when_not_to_use: >-
       It changes no entry, marks none as wrong and sets no review date: stale means check again. It
-      does not decide whether a stale entry holds a release, and passes no result to the Technical
-      Team. It never runs in production.
+      does not decide whether a stale entry holds a release (a finding the team weighs; Knowledge
+      Engineering 2), and passes no result to the Technical Team unless the team chooses to share it
+      (Knowledge Engineering 9). It never runs in production.
     inputs:
       - fact: "The ontology to measure"
         from: "pt:subdomain/catalog-stewardship-change-control"
@@ -62,7 +63,7 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 6, 7]
     errors:
       - "tech.not-found.ontology-to-measure-not-found"
       - "tech.undecided.freshness-criteria-not-defined"
@@ -70,9 +71,7 @@ operations:
       - "tech.provider-unavailable.freshness-source-not-readable"
       - "tech.not-ready.measurement-sandbox-not-available"
       - "tech.undecided.sandbox-data-rules-not-stated"
-      - "tech.undecided.stale-entry-release-effect-not-decided"
       - "tech.undecided.tool-catalog-freshness-placement-not-agreed"
-      - "tech.undecided.freshness-results-sharing-not-defined"
       - "tech.declined.outside-ontology-freshness-measurement"
     permission: "tech:permission/ontology-freshness-measurement/check-ontology-freshness"
     callers:
@@ -83,7 +82,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 4, 5 and 6: the freshness criteria, the effect of a stale entry at release, unreadable source dates, results shared back, and the tool catalog against the deployed API version."
+    open_note: "Contract open questions 1, 4 and 6: the freshness criteria, unreadable source dates, and the tool catalog against the deployed API version. The effect of a stale entry at release and results shared back are settled (Knowledge Engineering 2 and 9)."
 
   - id: "tech:operation/ontology-freshness-measurement/publish-freshness-tooling"
     purpose: "Offer a validated version of the freshness tooling for Product Teams to run on their own ontologies."
@@ -161,7 +160,7 @@ events:
     operation: "tech:operation/ontology-freshness-measurement/publish-freshness-tooling"
 
 open_questions:
-  - "No operation records or keeps a freshness report: the report goes to the role that ran it, and whether a Product Team's results come back to the Technical Team is not defined (contract open question 5)."
+  - "No operation records or keeps a freshness report: the report goes to the role that ran it, and a Product Team's results come back to the Technical Team only when the team chooses to share them, on 'ontology validation tooling' (Knowledge Engineering 9); no operation is designed for that sharing yet."
   - "No operation acts on a stale entry or sets a review date: that is the Product Team's, in Catalog stewardship & change control."
   - "No operation checks the tool catalog against the deployed API version: where that sits is not agreed (contract open question 6)."
   - "No operation hands the tooling to Cross-context validation: no context-map row (contract open question 7)."

@@ -41,6 +41,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the constraint was explained by Legal constraint explanation."
+      - fact: "The referral from method help"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "In method help the method steward refers the question (Marketing & Analytics Enablement 15); from Business analytics methods & training for an analytics method."
       - fact: "The jurisdictions involved"
         from: "pt:subdomain/marketing"
         personal_data: false
@@ -85,10 +90,9 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 6]
+    guarantees: [1, 6, 8]
     errors:
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
-      - "bss.undecided.no-compliant-path-found"
     permission: "bss:permission/compliant-path-design/record-path-advice"
     callers:
       roles:
@@ -96,7 +100,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the service cannot deliver, or finds no compliant alternative, is open (contract open questions 2 and 6)."
+    open_note: "What follows when the service cannot deliver is open (contract open question 6). Where it finds no compliant alternative, the advice is recorded and the team decides with it on record (Marketing & Analytics Enablement 15); the error code for that case is still to be defined."
 
   - id: "bss:operation/compliant-path-design/propose-compliant-alternatives"
     purpose: "Give the team the compliant alternatives worked out with it, each naming the constraints it meets, their jurisdictions and any open point."
@@ -126,12 +130,11 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-permitted.compliant-path-without-role-holder"
       - "bss.declined.path-choice-stays-with-team"
       - "bss.declined.compliant-path-carried-out-by-team"
-      - "bss.undecided.no-compliant-path-found"
       - "bss.undecided.compliant-path-handover-message"
     permission: "bss:permission/compliant-path-design/propose-compliant-alternatives"
     callers:
@@ -141,7 +144,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The output names the context-map row's subdomain; in this journey the alternatives go to the team's Marketing or Business analytics, or the Management Team, which no row connects (contract open question 1)."
+    open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the context-map row's subdomain; in this journey the asker may be the team's Marketing or Business analytics, or the Management Team, which no row connects yet (contract open question 1)."
 
   - id: "bss:operation/compliant-path-design/read-compliant-alternatives"
     purpose: "Read the compliant alternatives given to a team."

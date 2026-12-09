@@ -10,6 +10,24 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Carrying out a collective separation; Buying for the corporation; Paying a supplier invoice)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations other 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-074)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
 ---
 
 # Corporate purchasing
@@ -45,6 +63,21 @@ The order is placed with the supplier and the purchase has been passed to Payabl
 Settled by a recorded decision:
 
 - The purchase is a Product Team's own. It is not placed here: Product Teams place their own orders within their limits ([buying for the corporation sits in Procurement](../policies/corporate-buying-sits-in-procurement.md), point 2).
+- The purchase is the Business Support Team's own. It is not corporate buying: that team places its own orders and confirms them against its operating budget, as a Product Team does, and Payables pays (Business Support decisions, Team Management 12).
+- The purchase is for something the corporation or more than one team uses (shared components, AI model accounts, security tests). It is placed here, and the Technical Team's build-or-buy outcome is a recommendation (decisions-steward-survey.md, Shared Operations 7; Product Team decisions, Go-to-Market 18).
+- The supplier has not cleared the security, privacy and sanctions checks. The purchase waits on them, and Payables pays only a purchase that has cleared them: the clearance travels with the purchase for payment (Finance & Investor Relations other 18).
+- Benefits, well-being and outplacement providers are chosen in Organizational well-being and sourced, contracted and held here; they are engaged in advance, not at a departure (Human Resources 4 and 18).
+- Outside counsel for a dispute or an inquiry is instructed by Disputes & claims and engaged through this capability (Risk & Compliance 14).
+- The outside investigator of fraud that implicates the Financial controller is engaged through this capability, as a purchase of an outside service, before Compliance instructs it (`mgmt:capability/controller-fraud-outside-investigation`; Procurement's Suppliers row; open register mgmt-065).
+- Financing counsel (for financing documents and offering filings) is engaged through this capability as a purchase of an outside service, instructed by one Finance & Investor Relations subdomain, named and recorded for each engagement (conflict 26; open point 5). Finance & Investor Relations decides what counsel is needed and instructs; Procurement does not choose the legal strategy or see privileged content. The vendor checks apply in proportion, and an urgent engagement is not gated. Business Support's Legal supports the engagement terms. Risk & Compliance 14 is unchanged; a financing that becomes a dispute or inquiry passes to Disputes & claims, and Compliance leads regulator inquiries.
+- Which Finance & Investor Relations subdomain instructs financing counsel is decided by the matter (open point 5, 9 December 2026): New investor relations for a raise from new investors, Capital planning for a credit facility or other planned capital with no investor audience, Existing investor relations for matters with existing shareholders. Finance & Investor Relations decides which applies; a matter that spans two still has one named instructing subdomain, recorded on the engagement. The engagement always goes through this capability; Legal advises and does not instruct. A financing that becomes a dispute is handed to Disputes & claims; one that becomes a regulator inquiry is led by Compliance, with the instructing subdomain supplying facts and records.
+- The engagement itself (letter, fees, orders and invoices with financing counsel) stays on Procurement's existing Suppliers row; no Procurement row to External legal counsel is added. Instructions on the financing go from the one named instructing subdomain to External legal counsel, and advice, drafts and filings come back to it, on that subdomain's own two-way link through the anti-corruption layer, not through Procurement. In stage 5 of `mgmt:journey/capital-raise` the Corporate buyer (`mgmt:role/corporate-buyer`) is the role for the engagement; Legal advises on request through `bss:role/regulatory-advisor` (decided 9 December 2026, leftover L5). Which role instructs for Capital planning and Existing investor relations, and whether `mgmt:capability/outside-counsel-instruction` is widened beyond disputes, stay open for Finance & Investor Relations; the overlap with Governance's transaction row is parked for `mgmt-strategy-governance`.
+- The outside auditor is chosen in Governance and ordered here (Strategy & Governance 8).
+- No recorded capital decision covers the purchase. It waits: routine spending needs a decision recorded in Team budget & profit-share allocation, and larger items the board's decision through Board reporting (Shared Operations 9). The amount that separates routine from larger spending is parked (survey #659).
+- What was ordered has not been confirmed as received by the requester. It is not payable: the requester confirms receipt before payment, and invoice matching stays in Payables (Shared Operations 9).
+- A licence a joiner needs is missing. Joiner and leaver setup starts a corporate purchase and waits for it (Shared Operations 13).
+- The supplier's security, privacy, supplier-risk or sanctions check has failed, or the contract is unsigned. The purchase returns to selection (Shared Operations 6).
+- When AI works with no person present, a person confirms each payment or other effect that reaches outside; otherwise AI acts within the limits of the approved offering (Shared Operations 15).
 
 Following from the capability's candidate mode (not a decision):
 
@@ -52,8 +85,7 @@ Following from the capability's candidate mode (not a decision):
 
 Not settled; each is an open question:
 
-- No supplier has been chosen, or the purchase needs a contract and a signature first.
-- Nobody has confirmed the need and the budget.
+- The purchase needs a contract and a signature first, and the delegated signature limits are not defined.
 - The supplier does not confirm the order or cannot deliver.
 - The need is withdrawn after the order is placed.
 - The purchase would exceed a limit for outside buying: the limits are not yet defined.
@@ -83,13 +115,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Who approves an order. The graph's candidate mode has a role holder approve each order "until buying limits are defined", and the candidate owner is the Corporate buyer. The journey *Buying for the corporation* puts the confirmation of need and budget with the Management Team budget steward, in Team budget & profit-share allocation, before the order. Whether these are one approval or two, and what changes once limits are defined, is not decided.
-2. In the collective separation journey, stage 7 names only this capability from Procurement. Whether the outplacement provider is chosen, contracted and signed in that stage (the steps of *Buying for the corporation*, stages 1 to 3) or engaged beforehand is not recorded.
+1. Who approves an order. The graph's candidate mode has a role holder approve each order "until buying limits are defined", and the candidate owner is the Corporate buyer. The journey *Buying for the corporation* puts the confirmation of need and budget with the Management Team budget steward, in Team budget & profit-share allocation, before the order. Shared Operations 9 now requires a recorded capital decision before buying (Team budget & profit-share allocation for routine spending, the board through Board reporting for larger items). Whether the Corporate buyer's approval of the order remains a second approval, and where the line between routine and larger spending falls (parked, #659), is not decided.
+2. Decided (Human Resources 18): the outplacement provider is chosen in Organizational well-being and engaged in advance, its contract held here; in the collective separation journey, stage 7 uses the arrangement already in place. Whether stage 7 still needs an order for each separation is not recorded.
 3. Outplacement support (`mgmt:capability/outplacement-support`) is a candidate third-party capability in which "a role holder approves the arrangement for each departure". How that approval and the approval of the order relate is not recorded: they sit in two domains and have two candidate owners.
 4. No context-map row carries a need from Employment & separation (or any other Human Resources subdomain) to Procurement. Only two rows leave Procurement inside the team (to Payables, to Workplace technology & support) and none enters it from another Management domain.
 5. Whether the limit for outside buying binds the corporation's own purchases, and what happens above it (policy, open questions).
-6. Whether a supplier is screened under the trade-compliance programme before every order. *Buying for the corporation* places the screening at the choice of supplier; the collective separation journey does not name it. The law behind the screening is not in the RAG (US federal first, then Canada).
+6. Decided (Shared Operations 6): the vendor checks, sanctions screening among them, run during the vendor assessment and are conditions of signature; they are made in vendor sourcing and selection, not before every order. The law behind the screening is not in the RAG (US federal first, then Canada).
 7. What follows when the supplier does not confirm or deliver, or when the need is withdrawn after the order is placed: no rule is recorded.
-8. Who confirms that goods or services were received before payment is a recorded gap of *Paying a supplier invoice* (stage 3); it decides what "passed on for payment" must carry.
+8. Decided (Shared Operations 9): the requester confirms receipt before payment, and invoice matching stays in Payables. How the requester's confirmation reaches Payables is decided (9 December 2026, mgmt-074): one row to Payables, "Confirmation of receipt before an invoice is payable", from each Management subdomain that raises a corporate purchase (Workplace technology & support, Organizational well-being, Disputes & claims and Governance; a subdomain that later raises purchases is added to the row). The cross-domain contract with Payables is `mgmt-finance-investor-relations`'s side as well. Also decided (9 December 2026): the engagement of outside counsel for a financing, which Capital planning instructs through `mgmt:capability/financing-counsel-instruction` (mgmt-056), and of the outside investigator of a fraud that implicates the Financial controller, which Compliance instructs through `mgmt:capability/controller-fraud-outside-investigation` (mgmt-065), run here, on Procurement's Suppliers row.
 9. The maps use "supplier" (context map, Payables) and "vendor" (domain map, Procurement) for the same parties; neither is in a glossary.
 10. The secondary mode (deterministic) is not described by any source: which orders, if any, could be placed by rule once limits are defined.

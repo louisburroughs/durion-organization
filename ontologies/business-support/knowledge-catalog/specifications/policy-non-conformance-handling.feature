@@ -7,13 +7,15 @@
 #          ontologies/business-support/domain-models/journey-map.md (Assessing security risk, stage 4; Handling a team that
 #          cannot yet meet a security or privacy policy),
 #          ontologies/business-support/knowledge-graph/graph.yaml,
-#          ontologies/business-support/knowledge-catalog/glossary.md ("Draft security policy")
+#          ontologies/business-support/knowledge-catalog/glossary.md ("Draft security policy"),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 11),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 # rules: bss:catalog/policy/security-policies-published-once-for-every-team,
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: whether an interim exception can be granted and by whom; what happens if the agreed
-# path is not followed; what follows a vendor's non-conformance; which rated risks count as a shortfall; how a team's
-# report reaches Security policy & risk; the rating scale. See Open questions in capabilities/policy-non-conformance-handling.md.
+# Not covered, because undecided: the risk appetite and which policies allow an exception; exceptions to a privacy
+# requirement; what follows a vendor's non-conformance; which rated risks count as a shortfall; how a team's report
+# reaches Security policy & risk; the rating scale. See Open questions in capabilities/policy-non-conformance-handling.md.
 Feature: Policy non-conformance handling
   Where a team cannot yet meet a security or privacy policy, the shortfall is recorded, the risk it leaves open is
   assessed, and a path to meeting the policy is worked out with the team.
@@ -51,3 +53,24 @@ Feature: Policy non-conformance handling
     When the Security risk architect has approved the assessment of that risk
     Then the open risk is passed to Enterprise risk
     And no open risk is passed to Enterprise risk from an assessment that has not been approved
+
+  Scenario: The owning team accepts a security risk only within the appetite, in writing and for a limited time
+    Given a team's shortfall against a published security policy has been recorded
+    And the policy allows an exception
+    When the owning team accepts the risk instead of fixing it
+    Then the acceptance is recorded in Security policy & risk only if it is within the risk appetite, in writing and time-limited
+    And a risk above the risk appetite is accepted by nobody and the shortfall stays open
+
+  Scenario: A team that cannot meet a security policy asks for an exception, and a legal obligation is not excepted
+    Given a team cannot meet a published security policy
+    When the team asks Security policy & risk for an exception
+    Then the request is taken as an exception request in Security policy & risk
+    And the published policy applies to the team meanwhile
+    But a legal obligation is not excepted here
+
+  Scenario: An agreed path that is not followed goes to consensus facilitation, then Governance
+    Given a path to meeting a published security policy has been agreed with a team
+    When the team does not follow it
+    Then the matter goes to consensus facilitation
+    And if it is not resolved there, it is escalated to Governance
+    And the published policy keeps binding the team throughout

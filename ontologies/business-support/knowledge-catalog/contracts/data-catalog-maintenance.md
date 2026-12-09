@@ -17,6 +17,9 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-078)
 ---
 
 # Data catalog maintenance: capability contract
@@ -52,12 +55,15 @@ No data asset, record or personal data is written into this ontology repository.
 
 ## Guarantees
 
-1. An entry is in the catalog without waiting for a person's approval, and the Data steward samples entries afterwards ("A data asset is described in the catalog and the Data steward samples entries afterwards"; graph mode, candidate).
+1. A routine addition or refresh of an entry is in the catalog without waiting for a person's approval, and the Data steward samples entries afterwards ("A data asset is described in the catalog and the Data steward samples entries afterwards", "A routine addition or refresh stands without approval"; graph mode, candidate). The exception is a change guarantee 8 names.
 2. The catalog records what a business data asset means and where it lives, and takes over no product ontology; the product ontology stays with its Product Team ("The catalog does not take over a product ontology"; `bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams`).
 3. An entry marked as holding personal data is part of the data inventory Privacy & data protection starts from ("An entry that holds personal data is marked for the personal data inventory").
 4. Asked where the records a production request calls for live, the catalog gives the places its entries record, and says which records it has no entry for ("The catalog says where records live and hands nothing over"; the second half is *Proposed* shape).
 5. The catalog collects no record, hands no record over and grants no access; a restricted repository is reached only with access granted in Identity & access management ("The catalog says where records live and hands nothing over"; `bss:catalog/policy/access-follows-access-policy`).
 6. The catalog places, lifts and disposes of nothing; the retention schedule and legal holds go on reaching the data it describes, carried out by whoever holds it (entry, Exceptions; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`). *Proposed* shape; no scenario covers it.
+7. Each fact has one owning record and any other record only refers to it: the catalog owns business data assets; the Technical Team's registry owns models and lists data assets by reference to the catalog ("Each fact has one owning record"; Data Management & Security 17).
+8. Where the catalog and another record disagree, the owning record's side changes and the other is brought to refer to it. A catalog change that settles a disagreement between two records, or changes an asset's owner, classification or meaning, stands only once the Data steward has approved it ("Where two records disagree, the owner's side changes", "A change that settles a disagreement or changes an asset's owner, classification or meaning waits for the Data steward"; Data Management & Security 17, read narrowly: open register bss-078, decided 9 December 2026). Routine additions and refreshes are not held for approval (guarantee 1); the graph's AI-autonomous mode stays.
+9. The catalog does not change the registry automatically, and the registry does not change the catalog; the retirement of a data asset triggers a comparison that lists the differences, and the model's governing team is told ("A data asset's retirement triggers a comparison with the registry"; Knowledge Engineering 5).
 
 ## Error behaviour
 
@@ -69,6 +75,8 @@ No data asset, record or personal data is written into this ontology repository.
 | A record asked about is held by another team or subdomain and it is not decided whether the catalog describes it | `bss.undecided.data-catalog-coverage-of-other-holders` | Nothing is reported as described or as absent | Stops and raises the open question (open question 3) |
 | The catalog is asked to collect or hand over a record, or to grant access to one | `bss.declined.data-catalog-collects-and-grants-nothing` | Nothing is collected, handed over or granted (guarantee 5) | Takes the collection and the hand-over to Records production, and the access to Identity & access management |
 | A record called for is to be collected from another holder | `bss.undecided.records-collection-from-other-holders` (existing) | The record is not collected by assumption | Stops and raises the open question (Records production, open question 3) |
+| A catalog change to settle a disagreement with another record is to stand and the Data steward has not approved it | `bss.not-ready.data-catalog-change-not-approved` (new) | The catalog entry stays as it was (guarantee 8) | Takes the change to the Data steward |
+| A data asset's description is to be held as owned in a record other than the catalog | `bss.declined.data-asset-owned-by-catalog` (new) | Nothing is recorded as owned there; the other record refers to the catalog (guarantee 7) | Refers to the catalog entry |
 
 ## Rules enforced
 
@@ -92,7 +100,7 @@ Not reported, because the sources do not show it: any edge with Access provision
 - Capability entry: [`../capabilities/data-catalog-maintenance.md`](../capabilities/data-catalog-maintenance.md)
 - Specification: [`../specifications/data-catalog-maintenance.feature`](../specifications/data-catalog-maintenance.feature)
 - Rules: [`../policies/data-catalog-leaves-product-ontologies-with-their-teams.md`](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md), [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md)
-- Decisions: Business Support domain map, Data governance & stewardship row ("product ontologies stay with their teams"); Decisions from review, "How far do legal holds and the retention schedule reach?"
+- Decisions: Business Support domain map, Data governance & stewardship row ("product ontologies stay with their teams"); Decisions from review, "How far do legal holds and the retention schedule reach?"; Business Support decisions from the steward survey, Data Management & Security 17 (7 December 2026; licence and decision records need agreement from `bss-legal`, `tech-architecture-standards` and `tech-knowledge-engineering`).
 - Cross-domain contracts it relies on: none. The row to Privacy & data protection ("data inventory") links two subdomains of one domain. The two-way row with the Technical Team's Shared semantic model registry ("data catalog, stewardship") has no contract yet and is not used in this journey (open question 5).
 
 ## Open questions
@@ -101,6 +109,7 @@ Not reported, because the sources do not show it: any edge with Access provision
 2. The catalog format (entry, open question 2).
 3. Whether the catalog describes data held by other teams (product data, mail and chat, team-kept records): the gap of `bss:journey/records-production`, stage 4 (entry, open question 1).
 4. How many entries are sampled, how often, and what follows an entry found wrong after it was relied on, for example in a records production (entry, open question 4).
-5. What crosses the two-way row with the Shared semantic model registry, and which side owns which part (entry, open question 6). Needs agreement from the Technical Team's domain agent for that registry.
+5. What crosses the two-way row with the Shared semantic model registry. Decided which side owns which part (Data Management & Security 17): the catalog owns business data assets, the registry owns models and lists data assets by reference (entry, open question 6). The registry's side needs agreement from `tech-architecture-standards` and `tech-knowledge-engineering`.
 6. Who may read which entry, and whether an entry may name a person (entry, open question 8).
 7. What "business data asset" covers, and how it relates to "company record" and "retained records" (entry, open question 5).
+8. Closed (open register bss-078, decided 9 December 2026): the Data steward's approval covers only a change that settles a disagreement between two records or changes an asset's owner, classification or meaning (guarantee 8). The mode stays AI-autonomous. How a tool design shows an approval before effect inside an AI-autonomous capability is open (tool design `open_note`).

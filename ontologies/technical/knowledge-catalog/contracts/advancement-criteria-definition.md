@@ -20,6 +20,10 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-059)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
 ---
 
 # Advancement criteria definition: capability contract
@@ -33,7 +37,8 @@ Promises members, the Readiness review and the teams that select Technical Team 
 | The technical skills framework | The technical skills and levels, as approved | Onboarding & capability assessment (Technical skills framework; Capability assessor role) | no | always, to draft (precondition 1) |
 | Alignment with the skills framework | How the criteria bear on the skill levels | Capability assessor (role) | no | when a draft is made or checked |
 | Why criteria are needed or must change | The first need for criteria, or a change in the skills framework, the role frameworks or reporting | Talent pathway steward (role); Onboarding & capability assessment; Talent retention and Talent acquisition (Management Team). Open: no context-map row carries a change in the role frameworks or reporting back into this subdomain (entry, open question 2) | no | when a draft is started |
-| What selecting teams look for | Views of Product Teams and Business Support on what they look for in a member | Membership & hiring (Product Team; Business Support). Open: no capability or context-map row carries it (entry, open question 4) | no | open |
+| What selecting teams look for | Views of Product Teams and Business Support on what they look for in a member, invited inside this capability (Talent Development 1) | Membership & hiring (Product Team; Business Support). Open: no context-map row carries the invitation or the views yet | no | the invitation always, before the team's agreement (precondition 5); the views when given |
+| The published role and pay framework | The roles and base pay the Management Team has published, read before publication; a check, not an approval (Talent Development 2) | Talent acquisition (Management Team; `mgmt:capability/role-and-pay-frameworks`). Open: no context-map row carries it into this subdomain | no | always, to publish (precondition 6) |
 | The team's agreement on the draft | The Technical Team's consensus decision on the drafted criteria, as recorded | Consensus decisions & escalation (Consensus decision-making; Team decision record keeping) | no | always, to publish (precondition 3) |
 | What is asked about | Which criteria or paths are to be read | Whoever reads the criteria. Open: who may read them (entry, open question 2) | no | when the criteria are read |
 
@@ -53,8 +58,11 @@ No output is about a person.
 
 1. To draft or check: a technical skills framework has been approved (Technical skills framework, guarantee 1; journey stage 1; specification, "Criteria agreed by the team are published").
 2. To publish: criteria and paths have been drafted (specification, "Criteria agreed by the team are published").
-3. To publish: the Technical Team has agreed the drafted criteria by consensus (journey stage 4, candidate; Consensus decision-making; `pt:catalog/invariant/consensus-not-voting`, point 1; specification, "A draft the team has not agreed is not published"). Open: whether the Management Team must also approve them (entry, open question 1).
+3. To publish: the Technical Team has agreed the drafted criteria by consensus (journey stage 4, candidate; Consensus decision-making; `pt:catalog/invariant/consensus-not-voting`, point 1; specification, "A draft the team has not agreed is not published"). The Management Team does not approve them (Technical steward survey, Talent Development 1).
 4. To read: criteria have been published (guarantee 1 makes it true).
+5. To publish: the views of Product Teams and the Business Support Team were invited before the team's agreement (Talent Development 1; specification, "Views of selecting teams are invited before the team agrees").
+6. To publish: the Management Team's role and pay framework has been published and read (Talent Development 2; specification, "Criteria are not published before the role and pay framework is published"). Drafting does not wait for it.
+7. To publish: the criteria match the published role and pay framework (tech-059; specification, "Criteria that do not match the published role and pay framework are not published").
 
 ## Guarantees
 
@@ -62,6 +70,9 @@ No output is about a person.
 2. The published criteria are the criteria a readiness review is judged against ("Criteria agreed by the team are published"; Readiness review contract, precondition 1).
 3. The criteria name no person, judge nobody's readiness, decide no advancement and no transfer, and require no Product Team or Business Support Team to select a member ("Criteria decide no transfer"; `tech:catalog/policy/transfer-needs-selection-by-the-receiving-team`, points 1 and 2).
 4. The criteria determine no role and no base pay rate: the Management Team determines both ("Criteria set no role and no base pay"; `mgmt:catalog/policy/published-roles-and-base-pay`, point 1).
+5. The published criteria are the Technical Team's own, agreed by consensus after the selecting teams' views were invited; no Management Team approval is sought, and the views given decide nothing ("Criteria agreed by the team are published"; "Views of selecting teams are invited before the team agrees"; Talent Development 1).
+6. Criteria that do not match the published role and pay framework are not published and no advancement is decided on them; the Technical Team revises them, or sends a request to the Management Team in the next Advancement and transfer reporting report; the framework stays as published until the Management Team changes it. A request for a missing role goes to Talent acquisition and the Management Team decides (tech-059; specification, "Criteria that do not match the published role and pay framework are not published"; "A request for a role that is missing goes to the Management Team").
+7. The agreed criteria are told to the Management Team through Advancement and transfer reporting, with no member names, and the same report is sent to Talent acquisition's role and pay frameworks (tech-063; specification, "Agreed criteria are reported without member names").
 
 ## Error behaviour
 
@@ -71,9 +82,10 @@ No output is about a person.
 | Publication is asked for and nothing has been drafted | `tech.not-ready.advancement-criteria-not-drafted` | Nothing is published; the criteria stand as last published | Drafts the criteria first |
 | Publication is asked for and the team has not agreed the draft by consensus | `tech.not-ready.advancement-criteria-not-agreed` | The draft is not published; the criteria stand as last published (guarantee 1) | Takes the draft to the team's consensus (Consensus decision-making) |
 | A draft states a role a person is hired into or a base pay rate | `tech.declined.advancement-criteria-set-role-or-pay` | The draft is not published as it stands (guarantee 4) | Removes the role or pay from the draft; roles and base pay are the Management Team's |
-| Publication is asked for and no rule says whether the Management Team must approve the criteria first | `tech.undecided.advancement-criteria-approval-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
+| Publication is asked for and the views of Product Teams and Business Support were not invited before the team's agreement | `tech.not-ready.selecting-team-views-not-invited` | Nothing is published; the criteria stand as last published | Invites the views, then takes the draft back to the team's consensus |
+| Publication is asked for and the Management Team has not published its role and pay framework | `tech.not-ready.role-and-pay-framework-not-published` | Nothing is published; drafting may go on | Waits for the published framework (Talent acquisition, Management Team) |
 | Publication is asked for and where the criteria are published, or who may read them, is not decided | `tech.undecided.advancement-criteria-publication-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
-| A draft is to be checked against the pay and reward frameworks and no source says what the check is or who makes it | `tech.undecided.advancement-criteria-pay-check-not-defined` | Open; nothing is published on an assumed check | Stops and raises the open question (entry, open question 3) |
+| The draft does not match the published role and pay framework when it is read | `tech.declined.advancement-criteria-do-not-match-role-and-pay-framework` | The criteria are not published; the criteria stand as last published; the framework stays as published (guarantee 6) | Revises the criteria, or sends a request to the Management Team in the next Advancement and transfer reporting report; a request for a missing role goes to Talent acquisition |
 | Criteria are asked for and none have been published | `tech.not-found.advancement-criteria-not-published` | Nothing is given as the criteria and no draft is given in their place | Asks for criteria to be drafted, agreed and published |
 
 ## Rules enforced
@@ -91,8 +103,9 @@ Edges to other capabilities of `tech:journey/advancement-criteria-setting` only.
 | Advancement criteria definition | requires | Technical skills framework (`tech:capability/technical-skills-framework`) | Precondition 1: criteria are drafted from the approved framework (stage 1; that contract's precondition 1 and guarantee 2) |
 | Advancement criteria definition | requires | Consensus decision-making (`tech:capability/consensus-decision-making`) | Precondition 3: publication holds only on the team's consensus (stage 4, candidate) |
 | Team decision record keeping (`tech:capability/team-decision-record-keeping`) | precedes | Advancement criteria definition | Stage 4 before stage 5: the agreement is recorded before publication. Not `requires`: precondition 3 rests on the consensus, not on the record |
+| Advancement criteria definition | requires | Role and pay frameworks (`mgmt:capability/role-and-pay-frameworks`) | Precondition 6: publication reads the published role and pay framework (Talent Development 2). Proposed with the decision; not yet in the graph |
 
-No edge is reported to the stage 2 capabilities (Member selection, Business Support; Technical Team member selection, Product Team): they select members and give no input to the criteria (journey gap on stage 2). No edge is reported to the stage 3 capabilities (Role and pay frameworks; Advancement outcome intake): no source says what the check is, and Advancement outcome intake receives outcomes, not criteria (its open question 6).
+No edge is reported to the stage 2 capabilities (Member selection, Business Support; Technical Team member selection, Product Team): they select members; the views on the criteria are invited inside this capability (Talent Development 1), so stage 2 needs no capability of its own. No edge is reported to Advancement outcome intake (stage 3): it receives outcomes, not criteria (its open question 6).
 
 Outside this journey, and so not reported as edges: Readiness review (`tech:capability/readiness-review`) requires the published criteria (its precondition 1).
 
@@ -106,9 +119,9 @@ Outside this journey, and so not reported as edges: Readiness review (`tech:capa
 
 ## Open questions
 
-1. Whether the Management Team must approve the criteria, or only the team's consensus is needed (entry, open question 1). `tech.undecided.advancement-criteria-approval-not-defined` stands in for the answer.
+1. *Closed (Talent Development 1):* only the team's consensus is needed; the Management Team is informed by report. *Closed (tech-063):* the report is Advancement and transfer reporting (guarantee 7).
 2. Where the criteria are published and who may read them (entry, open question 2). The journey's outcome names members, Product Teams and Business Support; the only rows from this subdomain to those teams carry "members available for selection". No cross-domain contract was written and no event is defined.
-3. Consultation with selecting teams (stage 2) and the check against pay and reward frameworks (stage 3) have no capability or context-map row that carries them (entry, open questions 3 and 4).
+3. The invitation of views (Talent Development 1) and the read of the published role and pay framework (Talent Development 2) are decided but have no context-map row yet. *Closed (tech-059):* what follows when a draft does not fit the framework is stated in guarantee 6.
 4. Whether transfer has criteria of its own (entry, open question 5). The contract treats "the criteria" as one set.
 5. What happens to readiness findings resting on earlier criteria when a new version is published (entry, open question 6). The contract promises nothing about earlier versions.
 6. Whether any law bears on written criteria used for promotion and internal moves (US federal and the states involved, not listed; then Canada). No source is in the RAG, so no check is in this contract.

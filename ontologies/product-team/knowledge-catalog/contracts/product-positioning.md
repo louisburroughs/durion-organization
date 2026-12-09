@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-110)
 ---
 
 # Product positioning: capability contract
@@ -32,7 +34,8 @@ Promises the team, and whoever writes its materials and runs its campaigns, that
 | The market study | The market, its size and competing or substitute products | Marketing (`pt:capability/market-and-competitor-analysis`, same subdomain) | no | Open: when there is one; whether it is a condition is not recorded (open question 4) |
 | Customer and segment findings | Findings about customers and segments behind the positioning | Business analyst (candidate role; graph edge); Business analytics (row "insights") | no | when available |
 | Marketing methods | A shared method for positioning, and training | Marketing methods & training, Business Support Team (row "marketing methods, training") | no | when the team uses one; not a condition (`bss:catalog/policy/marketing-and-analytics-methods-and-training-only`) |
-| Corporate brand usage rules | The rules for using the corporate brand | Brand & corporate communications, Management Team (graph edge). Open: no context-map row carries them (open question 1) | no | Open |
+| Superseded-constraint flag | That a method the team used for its positioning carries a superseded constraint; the method stays available | Marketing methods & training, Business Support Team (`bss:catalog/contract/marketing-compliance-guidance`, guarantee 5; Marketing & Analytics Enablement 3) | no | when a method is flagged |
+| Corporate brand usage rules | The rules for using the corporate brand's own name and marks | Brand & corporate communications, Management Team (graph edge). Not a condition: corporate brand rules do not bind a product brand (Go-to-Market 12; pt-110); needed only where a piece names both brands | no | when a piece names both brands |
 | The team's consensus decision on the draft | That the team agreed the draft, or did not | Consensus decisions & escalation (`pt:capability/consensus-decision-making`) | no | before the positioning stands |
 
 ## Outputs
@@ -56,8 +59,10 @@ Nothing leaves the Product Team from this capability itself; material that carri
 3. Options drafted by AI enter the draft only as the Product marketer chooses them, and none is the team's positioning unagreed ("Options drafted by AI are not the positioning"; graph, mode reason, candidate).
 4. What the positioning says the product does comes only from the approved catalog; evidence, proposals and drafts are not described as the product's behaviour ("The positioning describes the product only in the published language"; cross-domain contract).
 5. The positioning is the team's own: Business Support provides methods and training and does not position the product ("The team positions its own product with Business Support's methods"; Business Support policy).
+6. When a method the team used for its positioning is flagged as carrying a superseded constraint, the team re-checks its own positioning and the material made with it; the agreed positioning stays as it was until the team agrees a change (steward survey, Marketing & Analytics Enablement 3; guarantee 2; no scenario).
+7. Corporate brand rules do not bind the product brand: the team's positioning is not held to them, and Business Support's marketing guidance on them is advice unless Standards approves a standard (Go-to-Market 12; Marketing & Analytics Enablement 9; open-register pt-110). **Proposal:** for material that names both brands, the corporate brand's rules apply to the corporate brand's own name and marks wherever they appear, and the product brand part stays the team's.
 
-It promises nothing about what a positioning must contain beyond guarantee 1, how the corporate brand's rules apply, or whether the positioning passes a disclosure gate (open questions 1 to 3).
+It promises nothing about what a positioning must contain beyond guarantee 1, or whether the positioning passes a disclosure gate (open questions 1 and 2).
 
 ## Error behaviour
 
@@ -73,7 +78,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A term or rule the positioning would use is not in the published language | `pt.not-found.published-language-entry-not-found` | The product is not described with it (guarantee 4) | Check whether the entry is approved; describe nothing on unapproved material |
 | The positioning would rest on an entry not yet approved | `pt.not-ready.entry-not-approved-for-publishing` | The entry is treated as evidence or a proposal (guarantee 4) | Wait for approval, or position without it |
 | Business Support is asked to position the product | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the methods (guarantee 5) | Position the product itself; may ask for training or help applying a method |
-| It must be known how far the corporate brand's usage rules bind the positioning or the product brand | `pt.undecided.corporate-brand-rules-for-product-marketing` (*new*) | No corporate brand rule is applied or set aside on a guess | Stop and raise the open question (open question 1) |
 | It must be known whether the positioning passes Governance's disclosure gate before it leaves the company | `pt.undecided.product-marketing-disclosure-gate` (*new*) | Nothing is sent to the gate, or released as having passed it, on a guess | Stop and raise the open question (open question 2) |
 
 ## Rules enforced
@@ -104,7 +108,7 @@ Edges within `bss:journey/marketing-method-lifecycle` only.
 
 ## Open questions
 
-1. How far the corporate brand's usage rules bind a product's positioning and product brand; no context-map row links Brand & corporate communications and Marketing. Needs agreement from `mgmt-strategy-governance`.
+1. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind the product brand; the undecided code on corporate brand rules for product marketing is retired. Still a Proposal: for material naming both brands, the corporate brand's rules apply to its own name and marks (`mgmt-strategy-governance` can live with it; `bss-marketing-analytics-enablement` takes no position).
 2. Whether the positioning, carried in material that leaves the company, passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance`.
 3. What a positioning must state beyond who the product is for and how it is described, and whether it must follow a published method.
 4. Whether a market study is a condition of drafting.

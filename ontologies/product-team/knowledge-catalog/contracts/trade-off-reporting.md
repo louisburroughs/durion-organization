@@ -17,17 +17,18 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 ---
 
 # Trade-off reporting: capability contract
 
-Promises a Product Team's members that a trade-off report put to them for a decision has been checked as fair and complete and approved by the accountable role, and that the report itself decides nothing and changes no plan, roadmap or budget. It sits in **Project management** (Product Team, Management domain). `pt:journey/budget-revision` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a Product Team's members that a trade-off report put to them for a decision has been checked as fair and complete and approved by the accountable role, and that the report itself decides nothing and changes no plan, roadmap or budget. It sits in **Project management** (Product Team, Management domain). It was written for stage 3 of `pt:journey/budget-revision`, which no longer uses it: in a budget revision, Budget tracking makes a shortfall known and a revised draft budget goes to the team's consensus (steward survey, Finance 9). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The trade-off to set out | What competes in scope, time or capacity (in a budget revision: the unplanned need and what it would displace) | Project management (Work coordinator); in `pt:journey/budget-revision`, the need stated at stage 1 | no | always |
+| The trade-off to set out | What competes in scope, time or capacity (for example an unplanned need and what it would displace) | Project management (Work coordinator) | no | always |
 | Progress of the planned work | How far planned work has come | Project management (the candidate capability Progress tracking), shared model | no | when the trade-off touches work under way |
 | The matches and the unmatched work | Which planned work is matched to which member's commitment, and which is not | Project management (`pt:capability/commitment-and-capacity-matching`), shared model | yes; the team's own record | when the trade-off touches capacity |
 | A member's capacity | Open: no source says what it is or where it is read from (open question 2) | Open | Open | Open |
@@ -42,7 +43,7 @@ Promises a Product Team's members that a trade-off report put to them for a deci
 
 ## Preconditions
 
-1. A trade-off in scope, time or capacity is before the team (specification, Background). In `pt:journey/budget-revision`: a need the agreed budget does not cover has been stated (stage 1).
+1. A trade-off in scope, time or capacity is before the team (specification, Background).
 2. To approve: a report has been drafted, and the Work coordinator has checked that it is fair and complete ("An approved trade-off report is put to the team for its decision"; graph mode reason, a candidate).
 
 ## Guarantees
@@ -79,13 +80,11 @@ A trade-off on which the team does not reach consensus is the Consensus decision
 
 ## Related capabilities
 
-Edges to capabilities of `pt:journey/budget-revision` only.
-
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/trade-off-reporting` | precedes | `pt:capability/consensus-decision-making` | Guarantee 4: the approved report is put to the team, which then decides (context map, "progress & trade-offs"; both in stage 3). Not `requires`: the Consensus decision-making contract has no precondition on a report |
+| `pt:capability/trade-off-reporting` | precedes | `pt:capability/consensus-decision-making` | Guarantee 4: the approved report is put to the team, which then decides (context map, "progress & trade-offs"). Not `requires`: the Consensus decision-making contract has no precondition on a report |
 
-No edge to `pt:capability/operating-budget-planning` (same stage) or `pt:capability/budget-tracking-and-variance` (stage 1): no context-map row links Project management with Team budget & P&L, and how the need and its cost reach the report is Open (open question 3). No edge to `pt:capability/team-decision-record` (stage 5): it records the team's decision, not the report.
+No edge to `pt:capability/operating-budget-planning` or `pt:capability/budget-tracking-and-variance`: this capability has left `pt:journey/budget-revision` (steward survey, Finance 9). No edge to `pt:capability/team-decision-record`: it records the team's decision, not the report.
 
 ## Links
 
@@ -100,7 +99,7 @@ No edge to `pt:capability/operating-budget-planning` (same stage) or `pt:capabil
 
 1. What a trade-off report must contain, and what "fair and complete" is checked against.
 2. What a member's capacity is and where it is read from.
-3. How the unplanned need, its cost, the variance and the budget effect reach the report: no context-map row links Project management with Team budget & P&L (Finance domain), though the graph has the Team finance steward contribute and `pt:journey/budget-revision` puts both in one stage.
+3. How the budget effect reaches the report when the Team finance steward supplies it: no context-map row links Project management with Team budget & P&L (Finance domain). The capability no longer takes part in `pt:journey/budget-revision` (steward survey, Finance 9).
 4. Who approves: the mode reason says "a member"; the Work coordinator is the candidate owner.
 5. What follows when the team cannot reach consensus on a trade-off.
 6. Whether progress reported back to the Management Team on mandatory cross-team changes (context map) uses this report.

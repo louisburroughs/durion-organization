@@ -63,7 +63,6 @@ Both founder agents suggest asking question 1 first. Asking them reopens part of
 
 **Principles:** no change needed from this run.
 
-## Next
+## Confirmed
 
-1. The Board answers the three intent questions, one at a time.
-2. The Board confirms the responses (the round 1 files, as amended by `facilitation.md` and `round3/`). Each confirmed answer is recorded with `record-decision` in the owning team's "Decisions from review" table, and its knock-on effects are carried through.
+The Board answered the three intent questions on 7 December 2026 (founder intentions I-11 to I-13) and confirmed every other response the same day. They are recorded in each team's Decisions from review: steward survey ([Management](../../decisions-steward-survey.md), [Business Support](../../../../business-support/domain-models/decisions-steward-survey.md), [Technical](../../../../technical/domain-models/decisions-steward-survey.md), [Product Team](../../../../product-team/domain-models/decisions-steward-survey.md)). Their knock-on effects on catalog entries, specifications, contracts, tool designs and context maps are still to be carried through.

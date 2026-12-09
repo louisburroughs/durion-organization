@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/contract/shared-vendor-contract-ownership
   - mgmt:catalog/contract/billing-service-configuration
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
 ---
 
 # Billing provider management
@@ -87,7 +88,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. When a day-to-day matter becomes a vendor performance matter for Procurement, and how it gets there: the graph links this capability to Procurement, and the shared vendor contract ownership contract takes "experience of the vendor's service" from this subdomain, but no context-map row carries it.
+1. When a day-to-day matter becomes a vendor performance matter for Procurement, and how it gets there. *Settled:* billing provider performance matters pass to Procurement (Shared Operations 8). Still open: the line between a day-to-day matter and a performance matter, and the context-map row that carries it.
 2. How the work on sales tax divides between this capability and sales tax oversight in Tax & statutory filings, and what the Financial controller's review needs from it.
 3. What is kept about a matter raised with the provider and its outcome (*Proposed* shape only).
 4. What happens when the provider does not respond or its service is unavailable; which service levels the contract sets is not recorded.

@@ -60,7 +60,7 @@ operations:
     guarantees: [2, 3]
     errors:
       - "tech.not-ready.no-transfer-records"
-      - "tech.undecided.ontology-preservation-measure-not-defined"
+      - "tech.not-ready.ontology-check-missing"
       - "tech.undecided.migration-method-input-not-agreed"
       - "tech.declined.outside-portability-pattern-capture"
     permission: "tech:permission/portability-pattern-capture/propose-portability-pattern"
@@ -76,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted pattern is a sound lesson of the transfers, before Reference architectures & patterns can rely on it."
     open: true
-    open_note: "Contract open questions 1 and 4: what preserving the ontology is measured against, and how ontology check results arrive."
+    open_note: "Contract open question 4: how ontology check results arrive. A pattern on a sample application is marked 'ontology check missing' (open register, tech-053)."
 
   - id: "tech:operation/portability-pattern-capture/approve-portability-pattern"
     purpose: "Approve a drafted pattern, so that it is available to Reference architectures & patterns with the transfer records it draws on."
@@ -96,15 +96,26 @@ operations:
         from: "tech:role/portability-method-steward"
         personal_data: false
         required: always
+      - fact: "The generalized pattern"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: conditional
+        note: "For the pattern to be offered for the pattern catalog (Experimentation & Innovation 10)."
+      - fact: "Use in a product"
+        from: "tech:subdomain/reusable-frameworks-components"
+        personal_data: false
+        required: conditional
+        note: "For the pattern to be offered for the pattern catalog. The adopting team's own record of the shipped component, read in the one register through tech:capability/innovation-adoption-register (open register, tech-054); a shared architecture decision record may be added as an optional supplementary source, never the only record."
     outputs:
       - fact: "An approved portability pattern"
         to: "tech:subdomain/reference-architectures-patterns"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3]
+    preconditions: [1, 2, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "tech.not-ready.portability-pattern-not-approved"
-      - "tech.undecided.pattern-generalization-before-approval"
+      - "tech.not-ready.portability-pattern-not-generalized"
+      - "tech.not-ready.ontology-check-missing"
     permission: "tech:permission/portability-pattern-capture/approve-portability-pattern"
     callers:
       roles:
@@ -117,7 +128,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the pattern is made available to Reference architectures & patterns as it stands."
     open: true
-    open_note: "Contract open question 2: whether a pattern drawn from one team's transfer must first be generalized."
+    open_note: "Experimentation & Innovation 10 decides the gate: offered for the pattern catalog only once generalized beyond one team and used in a product, marked 'ontology check missing' until the measure is in use. Use in a product is shown by the adopting team's record in the innovation adoption register (open register, tech-054); the error code for a pattern not yet generalized or used is to be defined (survey knock-on notes)."
 
   - id: "tech:operation/portability-pattern-capture/decline-portability-pattern"
     purpose: "Decline a drafted pattern, so that it never becomes a pattern."

@@ -36,12 +36,22 @@ operations:
         personal_data: false
         required: conditional
         note: "When an outside programme is used."
+      - fact: "Published obligations register"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: conditional
+        note: "Read directly when an employment obligation changes (steward survey People Enablement 3)."
+      - fact: "Explanation of a changed obligation"
+        from: "bss:subdomain/regulatory-compliance-advisory"
+        personal_data: false
+        required: conditional
+        note: "Only when the trainer asks; revision does not wait for it (People Enablement 3)."
     outputs:
       - fact: "A proposed release of the materials and screening guides awaiting approval"
         to: "bss:role/people-practice-trainer"
         personal_data: false
     preconditions: [1]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 6]
     errors:
       - "bss.not-ready.frameworks-not-published"
     permission: "bss:permission/hiring-and-interviewing-training/propose-materials-release"
@@ -63,7 +73,8 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed release and
-      agrees that it matches the published frameworks.
+      agrees that it matches the published frameworks and the published privacy
+      requirements. The approved release is published with its version.
     when_not_to_use: >-
       An AI agent never calls it. It approves materials only, never a team's vacancy,
       interview or selection.
@@ -73,6 +84,11 @@ operations:
         personal_data: false
         required: always
         note: ""
+      - fact: "Published privacy requirements"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: conditional
+        note: "Checked at approval where published; while none is published the release goes ahead (steward survey People Enablement 4)."
     outputs:
       - fact: "Current hiring and interviewing materials"
         to: "pt:subdomain/membership-hiring"
@@ -80,8 +96,14 @@ operations:
       - fact: "Screening guides"
         to: "bss:subdomain/candidate-screening-support"
         personal_data: false
+      - fact: "Notice of what changed"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Notice of what changed"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
     preconditions: [1]
-    guarantees: [1, 3, 4]
+    guarantees: [1, 3, 4, 5, 7, 8]
     errors:
       - "bss.not-ready.frameworks-not-published"
     permission: "bss:permission/hiring-and-interviewing-training/approve-materials-release"
@@ -177,6 +199,46 @@ operations:
     open: true
     open_note: "What happens when an outside training provider cannot deliver a programme is open: no source covers it (contract error behaviour). Whether training is required or offered is treated as offered (contract open question 2)."
 
+  - id: "bss:operation/hiring-and-interviewing-training/record-release-under-revision"
+    purpose: "Mark the current release 'under revision' because an employment obligation it rests on has changed, and keep it available until the revised release is approved."
+    kind: command
+    when_to_use: >-
+      Use it when Compliance's published obligations register shows a change to an employment
+      obligation the current release rests on. Revision starts from the register and does not
+      wait for Legal's explanation.
+    when_not_to_use: >-
+      It withdraws nothing: the release stays available. It revises nothing; a revised release
+      is proposed and approved with the other two operations.
+    inputs:
+      - fact: "Published obligations register"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "The changed obligation (steward survey People Enablement 3 and 5)."
+    outputs:
+      - fact: "Release version and 'under revision' mark"
+        to: "pt:subdomain/membership-hiring"
+        personal_data: false
+      - fact: "Release version and 'under revision' mark"
+        to: "bss:subdomain/candidate-screening-support"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [6]
+    errors: []
+    permission: "bss:permission/hiring-and-interviewing-training/record-release-under-revision"
+    callers:
+      roles:
+        - "bss:role/people-practice-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/people-practice-trainer"
+      moment: before_effect
+      what_is_approved: "That the current release is marked 'under revision' because the obligation it rests on changed."
+    open: false
+    open_note: ""
+
 events:
   - id: "pt:event/hiring-and-interviewing-training/training-request"
     direction: consumes
@@ -206,3 +268,5 @@ open_questions:
   - "No cross-domain contract carries the published frameworks in from Talent acquisition (the Management Team's to write); no event is defined for it."
   - "Screening guides pass to Candidate screening support inside People Enablement; no event is defined, as subdomains of one domain may share a model."
   - "Whether the people-practice trainer takes part at stage 5 or equips the team beforehand is to confirm (contract open question 1); this design follows the contract's reading."
+  - "record-release-under-revision marks a current release 'under revision' when an obligation it rests on changes (contract guarantee 6; People Enablement 5; open register bss-090). Its permission waits for generate_tools.py."
+  - "No cross-domain contract carries the published obligations register in from Compliance or privacy requirements in from Privacy & data protection; no event is defined."

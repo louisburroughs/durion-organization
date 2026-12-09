@@ -238,10 +238,108 @@ operations:
     open: true
     open_note: "Contract open question 2, and the Open error code for a budget change the team does not reach consensus on."
 
+  - id: "pt:operation/operating-budget-planning/hand-over-agreed-budget"
+    purpose: "Sends the agreed operating budget, or an agreed change to it, to Accounting & financial reporting so that the books hold it as the one register of the budget."
+    kind: command
+
+    when_to_use: >-
+      Use it after the team has agreed the budget, or a change to it, by
+      consensus and the agreement is recorded (Finance 8, conflict 6).
+    when_not_to_use: >-
+      Do not use it for a draft or a proposed revision: the budget changes
+      only by the team's consensus. Do not use it to ask for funding (that is
+      request-extra-funding) and do not use it to send actuals, which come back
+      from the books to Budget tracking and variance. Payables reads the budget
+      in the books and the team sends it nowhere else.
+
+    inputs:
+      - fact: "The agreed operating budget, or the agreed change to it, as recorded by the team"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: "Recorded through approve-budget-decision. Whether the budget must be the agreed one for the current period is Open (contract open question 6)."
+    outputs:
+      - fact: "The agreed budget, as an agreed message"
+        to: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: false
+
+    preconditions: [3]
+    guarantees: [4, 10]
+
+    errors:
+      - "pt.not-ready.operating-budget-missing"
+
+    permission: "pt:permission/operating-budget-planning/hand-over-agreed-budget"
+
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "That the budget handed over is the one the team agreed by consensus."
+
+    open: true
+    open_note: "Added from FINAL-SET.md (pt-089, a W row). No context-map row or cross-domain contract carries the message yet, so no event is defined; the permission is to be added when permissions are reassembled."
+
+  - id: "pt:operation/operating-budget-planning/request-extra-funding"
+    purpose: "Sends a funding request for a new product's first budget to Product portfolio management, which decides with Capital planning."
+    kind: command
+
+    when_to_use: >-
+      Use it when the team has set the first budget of a new product and the
+      funding it needs is beyond what the team holds (Finance 9; FINAL-SET.md,
+      pt-055). A running team's shortfall is sent by Budget tracking and
+      variance, not here.
+    when_not_to_use: >-
+      Do not use it to change the agreed budget: the budget is unchanged until
+      the team agrees a revision by consensus. Do not use it for an item above
+      a limit (that goes to the Management Team under the one limit check) or
+      for a product results report. The decision on the request is not made
+      here.
+
+    inputs:
+      - fact: "The need for funding beyond the agreed budget, with its cost"
+        from: "pt:subdomain/team-budget-pl"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A funding request"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+
+    preconditions: [3]
+    guarantees: [4, 11]
+
+    errors:
+      - "pt.not-ready.operating-budget-missing"
+
+    permission: "pt:permission/operating-budget-planning/request-extra-funding"
+
+    callers:
+      roles:
+        - "pt:role/team-finance-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+
+    approval:
+      required: true
+      approver_role: "pt:role/team-finance-steward"
+      moment: before_effect
+      what_is_approved: "That the request states the need and cost the team means to ask funding for."
+
+    open: true
+    open_note: "Added from FINAL-SET.md (pt-055). No context-map row from Team budget & P&L to Product portfolio management yet (contract open question 13), so no event is defined."
+
 events:
   - id: "pt:event/operating-budget-planning/draft-budget-for-advice"
     direction: emits
-    fact: "The team's request for advice with its draft operating budget, or the change to it, with the planned hire in it"
+    fact: "The team's request for advice with its draft operating budget, or the change to it, with the planned hire in it, and the product results, forecast and recorded spend the team has assembled (Financial Advisory 7)"
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
@@ -257,6 +355,7 @@ open_questions:
   - "No cross-domain contract carries the result of the check from Team budget & P&L to Membership & hiring for stage 3, so no event is defined for it. Settled by the decision of 5 December 2026: stage 3 needs the result (the vacancy can be opened only on a result of fits); what is passed on is the result of the team's own check, never a confirmation. Where the result is recorded and how long a result of fits stands are Open (contract open question 10)."
   - "The approver named is the capability's owning role, but a budget or a change to it is agreed only by the team's consensus (guarantee 4). The approval here confirms the record, not the decision; whether a single role may do that is a role question, and no role is agreed yet."
   - "No error code exists for a budget change the team does not reach consensus on: the contract leaves it Open as belonging to Consensus decision-making's contract. propose-revised-budget and approve-budget-decision list no codes for it."
-  - "The request for advice is expected to be made through an operation of Business Support's capability budget-planning-advice; none is defined here."
+  - "The request for advice is expected to be made through an operation of Business Support's capability budget-planning-advice; none is defined here. The team assembles its product results, forecast and recorded spend and shares them with the request; advice without results or a forecast comes back as partial advice naming what is missing (Financial Advisory 5 and 7)."
+  - "No operation drafts the operating budget itself (guarantees 7 to 11). When one is added: limit guidance may arrive as 'not given, values missing', and the stage is neither skipped nor waited on (Procurement Advisory 2); the draft takes the revenue expectation in the forecast, never sales targets (Marketing & Analytics Enablement other 18; code `pt.not-permitted.sales-targets-sent-to-budget-directly`, defined in errors.md)."
   - "How a planned hire is costed, and whether the budget must be the agreed one for the current period, are Open (contract open questions 3 and 6); a builder cannot fix the check's rule until they are answered."
   - "Settled; no longer open: a result of does not fit stops the vacancy, whether or not an alternative is taken (contract open question 1; decision of 5 December 2026). Still Open: what the team does after that result, and what the existing budget covers (contract open questions 8 and 9)."

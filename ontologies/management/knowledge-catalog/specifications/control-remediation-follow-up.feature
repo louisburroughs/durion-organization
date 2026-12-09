@@ -5,12 +5,12 @@
 # sources: ontologies/management/domain-models/domain-map.md (Compliance),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance, "Obligations;
 #          control status"), ontologies/management/domain-models/journey-map.md (control testing cycle,
-#          stages 4 and 7), ontologies/management/knowledge-graph/graph.yaml
+#          stages 4 and 7), ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 8),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
 # rules: mgmt:catalog/policy/obligations-published-once-for-every-domain
-# Not covered, because undecided: the operating domain and Compliance not agreeing on a fix; a fix that is
-# late or not made; a retest that shows the control still does not work; a fix that requires a working
-# standard to change; how shortfalls arrive from the outside auditor, a certification audit or a
-# government inquiry.
+# Not covered, because undecided: a fix that is late or not made; a fix that requires a working standard to
+# change; how shortfalls arrive from the outside auditor or a government inquiry.
 # See Open questions in capabilities/control-remediation-follow-up.md.
 Feature: Control remediation follow-up
 
@@ -28,6 +28,7 @@ Feature: Control remediation follow-up
   Scenario: A fix that the operating domain has not agreed does not stand
     Given a shortfall is recorded as open
     And a fix has been proposed that the domain that operates the control has not agreed to
+    And the fix does not meet a legal obligation
     When the fix is put forward for approval
     Then the fix does not stand as the agreed fix
 
@@ -41,3 +42,32 @@ Feature: Control remediation follow-up
     Given a shortfall is recorded as open
     When Enterprise risk takes in control status
     Then the open shortfall is part of the control status
+
+  Scenario: A fix that meets a legal obligation binds the operating domain
+    Given a shortfall is recorded as open
+    And the proposed fix meets a legal obligation
+    And the domain that operates the control has not agreed to it
+    When the Compliance officer approves the fix
+    Then the fix stands as the agreed fix for the shortfall
+    And the record shows the legal obligation the fix rests on
+
+  Scenario: A disagreement over a fix that rests on no legal obligation goes to Governance
+    Given a shortfall is recorded as open
+    And the domain that operates the control and Compliance disagree over a fix that does not meet a legal obligation
+    When the disagreement is recorded
+    Then the matter goes to Governance
+    And no fix stands and the shortfall stays open until Governance has answered
+
+  Scenario: A failed retest keeps the same shortfall open under a revised fix
+    Given an agreed fix has been made and the control has been retested
+    When the retest shows the control still does not work
+    Then the same shortfall stays open
+    And a revised fix is proposed for it
+    And no new shortfall is opened
+
+  Scenario: A certification finding passed on by Standards is recorded as a shortfall
+    Given a certification audit has found a shortfall, or a certification has been refused or lost
+    When Standards passes it to Compliance
+    Then it is recorded as an open shortfall against the control it concerns
+    And it is followed to remediation and a retest as any other shortfall
+    And Compliance does not deal with the certification body

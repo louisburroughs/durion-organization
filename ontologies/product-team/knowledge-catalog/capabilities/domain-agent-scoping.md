@@ -15,6 +15,7 @@ sources:
   - guidelines/product-ontology/07-domain-agents.md
   - guidelines/product-ontology/08-how-to-build.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 9)
 ---
 
 # Domain agent scoping
@@ -54,9 +55,10 @@ Settled by a catalog rule:
 - A domain agent proposes and the steward decides meaning: an agent's contract never lets the agent approve its own drafts or the product's meaning ([domain agents propose; human stewards decide meaning](../policies/domain-agents-propose-stewards-decide.md); guidelines rule 5, *Established*).
 - When knowledge is missing or contradictory, the agent escalates and does not fill the gap with a plausible rule (same policy, statement 3; guidelines rule 6, *Established*; guide 8, step 9, "Escalation").
 
+Decided 7 December 2026 (steward survey, Product Ontology 9): the approved AI agent standards cover the product's agent in production; the agents that draft the ontology follow guide 7.
+
 Not settled (open questions):
 
-- Whether the approved AI agent standards apply to the agents that draft the ontology, or only to the product's agent in production (journey gap, stage 21).
 - Whether a domain agent may conduct practitioner interviews, and under which safeguards (graph contributing role of the Practitioner researcher).
 
 ## Rules it depends on
@@ -82,7 +84,7 @@ Not settled (open questions):
 
 ## Open questions
 
-1. Whether the approved AI agent standards (Technical Team proposes, Standards approves) apply to the agents that draft the ontology, or only to the product's agent in production (journey gap, stage 21). If they apply, scoping would have to check each agent's contract against them; no standard is written yet.
+1. *Decided* (Product Ontology 9): only to the product's agent in production; drafting agents follow guide 7.
 2. The Technical Team's row "domain agent methods" lands in Knowledge acquisition & practitioner research, not in Domain modeling & context mapping where this capability sits; and no row carries agent tooling from Automation & agent tooling to the Product Team's Product Ontology domain, though the graph relates both.
 3. Whether a domain agent may conduct practitioner interviews or lead research, and under which safeguards (Practitioner researcher's contribution; guide 4 safeguards are *Proposed*).
 4. Who the steward is that an agent asks and escalates to, per domain (journey gap, stage 4: "Whether a domain steward approves alone or the team decides by consensus is not decided").

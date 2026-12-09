@@ -2,11 +2,15 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/product-purchasing
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; mgmt:catalog/policy/corporate-buying-sits-in-procurement; bss:catalog/policy/procurement-advice-is-advisory; ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11); ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13); ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
 # Roles are candidates from the graph. No amount or limit value is stated because none is recorded.
-# Not specified because undecided: what follows above the outside-buying limit; whether an order needs the
-#          team's consensus; which buys may be placed without a person; whether a contract must be signed
-#          before an order; ordering under a contract with a vendor every product depends on.
+# Decided 7 December 2026 (steward survey, Finance 7, 11 and 13): nothing commits spend until the agreed budget holds it;
+#          one check of each limit against the service catalog, above it the Management Team decides; shared vendors first.
+# Decided 9 December 2026 (open register, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, pt-084 and pt-085):
+#          ordering under a shared vendor's contract goes through Procurement; licence advice is never a precondition.
+# Not specified because undecided: whether an order needs the team's consensus; which buys may be placed without a
+#          person; whether a contract must be signed before an order; which Management Team subdomain decides an
+#          above-limit purchase.
 Feature: Product purchasing
   Selecting and ordering goods and outside services for the product within the
   team's buying limits and budget.
@@ -46,3 +50,55 @@ Feature: Product purchasing
     Then the order is the team's own to place within its limits
     And the Business Support Team neither approves nor refuses the purchase
     And the order is not placed in Procurement
+
+  # Decision: Finance 11. The limit has no value yet.
+  Scenario: A purchase above the limit is planned and decided by the Management Team
+    Given the one check of the outside-buying limit against the value published in the service catalog says the purchase is above it
+    When the Product Team wants to make the purchase
+    Then the team may keep the purchase in its plan
+    And no order is placed until the Management Team has decided the purchase, as for signature
+    And no second check of the same limit is made here
+
+  # Decision: Procurement Advisory 3 (Business Support)
+  Scenario: A corrected quote comparison reaches the team after ordering
+    Given the Business Support Team gave the Product Team a quote comparison
+    And the team has already placed an order
+    When the comparison is found wrong and corrected
+    Then the team is told of the correction
+    And the team decides what follows
+
+  # Decision: Finance 13 (agreed with mgmt-shared-operations).
+  Scenario: Shared vendors are considered first but do not bind the team's purchase
+    Given Procurement of the Management Team has published which vendors are shared
+    When the Product Team chooses a supplier for its product
+    Then the Team purchasing coordinator reads the published list first
+    And the team considers a shared vendor that covers the need first
+    And the team may choose another supplier
+
+  # Decision: pt-085 (open register, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md)
+  Scenario: A team orders under a shared vendor's contract through Procurement
+    Given the Product Team chooses a vendor every product depends on
+    And the need is covered by the shared vendor's contract
+    When the team places its order
+    Then it orders under the shared contract through Procurement
+    And the team holds no separate contract with that vendor for what the shared contract covers
+    And ordering under the shared contract adds no approval gate on the team's purchase
+
+  # Decision: pt-085
+  Scenario: A purchase the shared contract does not cover stays the team's own
+    Given the Product Team chooses a vendor every product depends on
+    And the need is not covered by the shared vendor's contract
+    Then the purchase stays the team's own within its limits
+
+  # Decision: pt-085
+  Scenario: A recommended component bought by a team is recorded as an adoption
+    Given Durion has recommended a component
+    When the Product Team buys that component itself
+    Then the purchase is recorded as an adoption in the recommendation and adoption register
+
+  # Decision: pt-084 (agreed with bss-legal)
+  Scenario: Licence advice is an optional input and never a precondition
+    Given the Product Team is buying a component to which a licence applies
+    When no licence advice has been asked for
+    Then the order is not held back for it
+    And the licence obligation still binds the team

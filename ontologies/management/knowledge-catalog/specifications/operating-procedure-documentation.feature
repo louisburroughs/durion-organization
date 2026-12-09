@@ -5,11 +5,25 @@
 # sources: ontologies/management/knowledge-graph/graph.yaml (description and mode reason; candidate),
 #          ontologies/management/domain-models/journey-map.md (Revising an operating rule),
 #          mgmt:rag/organizational-operating-model (Management ontology and corporate constitution),
-#          CLAUDE.md (How knowledge moves through the layers; Working agreements)
-# Not covered, because undecided: who the named owner of a rule is; whether the owner's approval and the
-# steward's approval are one act; intake of a change need; a decided rule that contradicts an existing entry.
+#          CLAUDE.md (How knowledge moves through the layers; Working agreements),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
+# Not covered, because undecided: who the named owner of a rule is; whether the owner's approval of the
+# wording is a step beyond the Management Team's agreement; a decided rule that contradicts an existing entry.
 # See Open questions in capabilities/operating-procedure-documentation.md.
 Feature: Operating procedure documentation
+
+  Scenario: An agreed rule comes into force when it is published
+    Given the capability that sets an operating rule has drafted a change to it
+    And the Management Team has agreed the change
+    When the change is published in the organization ontology's knowledge catalog
+    Then the changed rule is in force from its publication
+    And it was not in force before
+
+  Scenario: A change need is passed to the capability that sets the rule
+    Given a need to change an operating rule is raised here
+    When it is taken in
+    Then it is passed to the capability that sets the rule, which drafts the change
+    And nothing is drafted or published here on the need alone
 
   Scenario: A decided rule is documented with a named owner and published
     Given an operating rule has been decided

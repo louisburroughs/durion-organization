@@ -18,6 +18,7 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - pt:catalog/capability/strategic-domain-modeling
   - pt:catalog/contract/strategic-domain-modeling
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 11 and 12)
 ---
 
 # Domain modeling and context mapping method
@@ -50,6 +51,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 
 - In `pt:journey/existing-product-ontology-build` (stage 7, "Drawing of the domain map"): a Product Team that has inventoried its existing product draws its domain map and takes up the method to do so.
 - In `tech:journey/ontology-method-development` (stage 3, "Drafting of the method and templates"): a gap in the ontology methods has been found and candidate practices tried.
+- In `pt:journey/existing-product-ontology-build` (stage 8, "Drawing of the context map"): the team draws its context map with the method (Knowledge Engineering 12).
 
 ## Ends when
 
@@ -63,12 +65,12 @@ Settled by a domain map, a context map, the guidelines or a catalog rule:
 - **A draft is not the method.** A method drafted with AI help stands only once the Ontology methodologist has set it (graph mode reason; candidate).
 - **The team stays accountable.** The method models no product's domain and approves no team's domain map or context map; Product Teams take it up because it helps, and only a standard approved in the Management Team's Standards subdomain binds a team ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md), points 1 to 3; Technical context map, design principles 1 and 2).
 - **The guidelines are not changed through the method.** The product-ontology guidelines are proposed by the Technical Team and approved in Standards (guidelines README). A method that should become a rule goes on as a proposal to revise the guidelines (`tech:journey/ontology-method-development`, hands to "Revision of the product-ontology guidelines").
+- **A revised method reaches Domain agent methods as a message.** It crosses as an agreed "method revised" message on the existing row "knowledge-engineering method", with no new capability (decided 7 December 2026, Technical survey decisions, Knowledge Engineering 11).
+- **The method is used for the context map too.** Journeys that build or move an ontology use context mapping when drawing the map: in `pt:journey/existing-product-ontology-build` the method is used at stage 8, "Drawing of the context map", as well as at stage 7 (Knowledge Engineering 12).
 
 Not settled; each is an open question:
 
 - How teams learn that the method was revised or retired (open question 1).
-- How a change of method reaches Domain agent methods (open question 2).
-- Why stage 8 of the journey, "Drawing of the context map", does not use the method (open question 3).
 
 ## Rules it depends on
 
@@ -98,7 +100,7 @@ No legal point arises: the method is internal practice. Nothing here states a la
 ## Open questions
 
 1. **Notice of a changed method.** "No capability covers retiring a superseded ontology method or telling teams that still use it" (gap, `tech:journey/ontology-method-development`, stage 8); `tech.undecided.ontology-method-change-notice-not-defined`.
-2. **Hand-off to agent methods.** "Needs agreement from tech-ai-agent-engineering on how a method change reaches the agent methods; the partnership exists in the context map but no hand-off step is defined" (gap, same journey, stage 4); `tech.undecided.ontology-method-to-agent-methods-handoff-not-defined`. Needs agreement from `tech-ai-agent-engineering`.
-3. **Stage 8.** The graph description covers context mapping, but `pt:journey/existing-product-ontology-build` uses the capability at stage 7 (domain map) only, not at stage 8 (context map). Whether stage 8 should use it is for the steward.
+2. **Hand-off to agent methods.** Decided 7 December 2026 (Knowledge Engineering 11): an agreed "method revised" message on the row "knowledge-engineering method", with no new capability (Exceptions). The row's cross-domain contract is not written; the message is to be added to the context map's row.
+3. **Stage 8.** Decided 7 December 2026 (Knowledge Engineering 12): stage 8 of `pt:journey/existing-product-ontology-build` uses the method (Exceptions); the graph's journey stage is to be changed.
 4. **Standing of the lifecycle.** Guide 2 tags the lifecycle *Established*, while the guidelines as a whole are `status: draft`, approved in Standards only as far as recorded. Whether any part of the method binds a team is therefore read from the policy above (point 3), not from the tag. Needs agreement from `mgmt-shared-operations`.
 5. **Role question, parked:** who holds the Ontology methodologist role belongs in the Management domain map's open questions.

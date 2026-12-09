@@ -16,6 +16,9 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/policy/one-register-of-recommendations-and-adoptions
   - tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-076)
 ---
 
 # Semantic model registration
@@ -57,13 +60,16 @@ Settled by a domain map, a context map or a catalog rule:
 - **Registration takes over no ontology.** The offering team stays accountable for its own ontology; registration changes nothing in it ([policy](../policies/product-teams-stay-accountable-for-their-ontologies.md)).
 - **A separate record.** A shared semantic model is never entered in the recommendation and adoption register ([policy](../policies/one-register-of-recommendations-and-adoptions.md), point 2).
 - **Not the data catalog.** Recording a model in the registry is not a catalog entry for the business data asset; the data catalog is kept in Business Support's Data governance & stewardship (Data catalog maintenance), and between domains only agreed messages cross (context-map design rules).
+- **Models owned here, data assets by reference.** The registry owns models and lists data assets only by reference; the data catalog owns business data assets, and on a difference the owner's side changes (decided 7 December 2026, Business Support survey decisions, Data Management & Security 17). Registration records no business data asset of its own.
+- **A retiring product's harvested ontology is an offer, not an obligation.** In `pt:journey/product-retirement`, at its harvest stage, the typed edge `pt:capability/innovation-sharing` `triggers` this capability is read as an offer to register: the team that built the model decides whether to offer it, and registration starts only when it does (decided 9 December 2026, `FINAL-SET.md` pt-076; no new stage).
+- **Faulty and withdrawn models stay findable.** A faulty or withdrawn model stays in the registry, findable, with a warning (decided 7 December 2026, Product Team survey decisions, Product Ontology 16). Registration never removes such an entry.
 
 Not settled; each is an open question:
 
-- Whether a business data asset, or the domain knowledge it carries, is registered when no team offers a model (Open questions 1).
+- Whether the domain knowledge a business data asset carries is registered when no team offers a model (Open questions 1).
 - What makes a model registrable (Open questions 2).
 - When a person checks an entry (Open questions 3).
-- The versioning convention and the statuses an entry may have (Open questions 4).
+- The versioning convention and the full set of statuses an entry may have (Open questions 4).
 - Registration of a model built by a team that is not a Product Team (Open questions 5).
 
 ## Rules it depends on
@@ -76,7 +82,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `bss:journey/business-data-asset-onboarding`, "Bringing a business data asset under governance", stage 4, Catalog entry and alignment with the semantic model registry. The specification and contract are written for this journey.
-- Its home journey is `tech:journey/shared-model-registration` (stage 3). Also, in the graphs: `pt:journey/shared-model-contribution` (4), `tech:journey/shared-model-fault-or-withdrawal` (5), `tech:journey/shared-model-version-update` (2) and `tech:journey/shared-model-governance-handover` (4); those uses are outside this entry.
+- Its home journey is `tech:journey/shared-model-registration` (stage 3). Also, in the graphs: `pt:journey/product-retirement` (harvest stage, by the offer edge from `pt:capability/innovation-sharing`, `FINAL-SET.md` pt-076), `pt:journey/shared-model-contribution` (4), `tech:journey/shared-model-fault-or-withdrawal` (5), `tech:journey/shared-model-version-update` (2) and `tech:journey/shared-model-governance-handover` (4); those uses are outside this entry.
 
 ## Specification
 
@@ -92,10 +98,10 @@ None intended. An entry names the model, its governing team, its version and its
 
 ## Open questions
 
-1. **What stage 4 registers.** The journey puts Semantic model registration at stage 4 of bringing a business data asset under governance, but the registry holds "semantic models and domain knowledge" offered by the team that built them. Whether a business data asset, or the knowledge it carries, is registered when no model was offered at stage 1 is not recorded.
+1. **What stage 4 registers.** The journey puts Semantic model registration at stage 4 of bringing a business data asset under governance, but the registry holds "semantic models and domain knowledge" offered by the team that built them. Decided 7 December 2026 (Data Management & Security 17): the registry lists a business data asset only by reference to the data catalog, which owns it, so the asset itself is not registered here. Whether the domain knowledge it carries is registered when no model was offered at stage 1 is not recorded.
 2. **Registration criteria.** "Registration criteria (what makes a model registrable) are not defined" (gap, `tech:journey/shared-model-registration`, stage 3).
 3. **When a person checks.** The secondary mode says "a role checks an entry only where its description is unclear"; what is unclear is not recorded.
-4. **Versions and statuses.** "Versioning convention for registered models is not defined" (gap, `tech:journey/shared-model-version-update`, stage 2); "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5).
+4. **Versions and statuses.** "Versioning convention for registered models is not defined" (gap, `tech:journey/shared-model-version-update`, stage 2); "Registry statuses for faulty, superseded or withdrawn models are not defined" (gap, `tech:journey/shared-model-fault-or-withdrawal`, stage 5). Decided 7 December 2026 (Product Ontology 16): faulty and withdrawn models stay findable with a warning (Exceptions). The names of the statuses, and whether "superseded" is one, are still not defined.
 5. **Teams other than Product Teams.** Only the Product Team row carries the registry; Business Support's row carries "data catalog, stewardship" ([policy](../policies/shared-semantic-models-are-governed-by-the-team-that-built-them.md), Not settled). Whether Business Support, or the Technical Team spotting a model (trigger of `tech:journey/shared-model-registration`), may put a model forward is open.
 6. **Rights to reuse.** Who authorizes reuse of one product's model in another (guidelines rule 15, Established) is not recorded.
 7. **Role question, parked:** who holds the Semantic registry curator role belongs in the Management domain map's open questions.

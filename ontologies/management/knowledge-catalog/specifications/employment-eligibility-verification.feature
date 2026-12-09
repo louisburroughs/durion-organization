@@ -32,8 +32,20 @@ Feature: Employment eligibility verification
     Then the result says only whether the published condition is met
     And the choice of person remains the team's decision
 
-  Scenario: Eligibility is verified after the offer is accepted
-    Given a hire has been approved on condition that employment eligibility is verified
-    And the selected person has accepted the offer
-    When employment eligibility is verified before or at the start of work
-    Then the condition on the approval is met
+  # Order decided (open register mgmt-094): the offer is conditional and comes first; eligibility is
+  # verified after it is accepted and before the hire approval and the employment agreement.
+  Scenario: Eligibility is verified after the offer is accepted and before the hire is approved
+    Given the selected person has accepted the offer, conditional on the published conditions
+    And no hire approval has been given
+    When employment eligibility is verified
+    Then intake is told the outcome
+    And the hire approval and the employment agreement follow the outcome
+
+  # open register mgmt-095
+  Scenario: An eligibility that is not verified lapses the offer
+    Given the selected person has accepted the offer, conditional on the published conditions
+    When employment eligibility is not verified
+    Then intake declines the hire on that published condition and on no other ground
+    And the conditional offer lapses by its own condition
+    And no employment agreement is prepared
+    And nothing is handed to the team

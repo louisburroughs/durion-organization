@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
 ---
 
 # Rule correctness review method: capability contract
@@ -59,8 +61,10 @@ Promises Product Teams a method, set by a person, for checking that an approved 
 4. The method judges, confirms, corrects, writes or changes nothing in a team's ontology; the team does that in its own catalog stewardship (scenario "The method leaves the judgement with the team"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`, points 1 and 2).
 5. Following the method is required of no team; it binds a team only once Standards has approved it (scenario "A set method is available to Product Teams", last Then; Technical domain map, purpose and Decisions from review "Who approves technical standards?"; policy, point 3).
 6. Nothing of a team's case reaches the Technical Team, and no revision is drafted from it, unless the team has chosen to share it (scenario "A team's case reaches the method only by the team's choice").
+7. The method carries the criteria by which a team picks rules for review; a team may review without the method, and records that it did (scenario "A team may review a rule without the method"; decided 7 December 2026, Product Ontology 12). What the criteria say is not yet written (open question 1).
+8. When a Product Team corrects a catalog error, the method is the one used at confirmation, and the ontology rule correction method follows for the correction and tracing (scenario "The method is used at confirmation when a team corrects a catalog error"; decided 7 December 2026, Shared Operations other 20).
 
-Not promised, because nothing recorded supports it: any time to set a version; that a team is told of a new version; how a rule is selected for review; where an outcome is recorded.
+Not promised, because nothing recorded supports it: any time to set a version; that a team is told of a new version; what the selection criteria say; where an outcome is recorded.
 
 ## Error behaviour
 
@@ -103,9 +107,9 @@ Edges to other capabilities of `pt:journey/rule-correctness-review` only. Report
 
 ## Open questions
 
-1. What selects a rule for review (gap, `pt:journey/rule-correctness-review`, stage 1).
+1. What the selection criteria say (gap, `pt:journey/rule-correctness-review`, stage 1). That the method carries them is decided (guarantee 7); `pt.undecided.rule-review-selection-not-defined` can retire once they are written.
 2. Where a review outcome, especially a confirmation, is recorded (`pt:catalog/contract/rule-correctness-review`, open question 3).
-3. Which method applies at stage 2 of `pt:journey/catalog-error-correction`: this one, the correction method, or both. Needs agreement from `pt-product-ontology`.
+3. Settled 7 December 2026 (Shared Operations other 20): both, this method at confirmation and then the correction method (guarantee 8). The graph's stage 2 of `pt:journey/catalog-error-correction` is still to follow; needs agreement from `pt-product-ontology`.
 4. How a team learns of a new version: no capability covers notice.
 5. How a case a team chooses to share reaches the Technical Team, and whether any of the team's evidence may come with it (precondition 3).
 6. How the method stays consistent with how domain agents propose rules: needs agreement from `tech-ai-agent-engineering`.

@@ -11,6 +11,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; basis: proposal; none agreed)
   - mgmt:catalog/capability/strategic-theme-setting
   - mgmt:catalog/contract/board-reporting
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
 ---
 
 # Corporate performance measurement
@@ -50,7 +52,7 @@ Settled by the maps and the graph:
 
 Not settled; each is an open question:
 
-- Which measures are chosen, who decides them, and how often they are monitored.
+- Which measures are chosen, and how often they are monitored. (Who decides them is settled: Management Team consensus, before board submission; Strategy & Governance 1 and 2.)
 - A source a measure needs is missing or late, or the period it rests on is not closed.
 - A corporate measure and one of Business Support's common metric definitions differ.
 - A corporate goal is changed or withdrawn while a measure rests on it.
@@ -78,7 +80,7 @@ No catalog policy or invariant covers this capability. It rests on:
 
 ## Open questions
 
-1. Who decides which measures are kept, and what their definitions are: the Management Team by consensus, the CEO, or the board that receives them. For the steward: it changes the specification's outcome (the last scenario).
+1. *Settled* (steward survey decisions, Strategy & Governance 1 and 2): the Management Team decides the measures and their definitions by consensus, before the strategy is submitted to the board, which oversees them and does not approve them.
 2. Which measures, with what targets or thresholds, and how often they are monitored; nothing is recorded.
 3. Which Management subdomain uses Business Support's analytics methods and common metric definitions (Management domain map, open question 3), and whether a corporate measure must follow a common metric definition or may differ. Needs agreement from `bss-marketing-analytics-enablement`.
 4. No context-map row carries financial actuals from Accounting & financial reporting to Strategy; the graph edge is the only source. Reported as a hand-over with no row. Needs agreement from `mgmt-finance-investor-relations`.

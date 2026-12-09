@@ -135,7 +135,7 @@ operations:
         required: always
     outputs:
       - fact: "A proposed adjustment, awaiting approval"
-        to: "tech:role/talent-pathway-steward"
+        to: "tech:role/mentor"
         personal_data: true
     preconditions: [4]
     guarantees: [3, 4, 6]
@@ -152,30 +152,31 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "tech:role/talent-pathway-steward"
+      approver_role: "tech:role/mentor"
       moment: before_effect
-      what_is_approved: "The change to the member's learning approach, before it takes effect."
+      what_is_approved: "The change to the member's learning approach, agreed by the Mentor and the member, before it takes effect."
     open: true
-    open_note: "Who approves an adjustment is open (contract open question 1); the Talent pathway steward is named from the graph's contributing edge."
+    open_note: "Decided that the Mentor and the member agree an adjustment, with no other approval, and that a plan revision is agreed in Development planning (Talent Development 8). The member's agreement has no role in a graph."
 
   - id: "tech:operation/learning-effectiveness-review/approve-adjustment"
-    purpose: "Approve, or decline, a proposed adjustment to a member's learning approach."
+    purpose: "Record the Mentor's and the member's agreement to, or refusal of, a proposed adjustment to the member's learning approach."
     kind: command
     when_to_use: >-
-      Use it when an adjustment has been proposed on a finding that growth falls short. Declining leaves
-      the learning approach as it was.
+      Use it when an adjustment has been proposed on a finding that growth falls short and the Mentor and
+      the member have agreed or refused it. Refusal leaves the learning approach as it was.
     when_not_to_use: >-
-      Never called by an AI agent. It approves no development plan and no pairing on their own terms, and
-      no change of employment, role or pay.
+      Never called by an AI agent. A plan revision is agreed in Development planning, a new pairing in
+      Mentor matching. It changes no employment, role or pay.
     inputs:
       - fact: "A proposed adjustment, awaiting approval"
         from: "tech:subdomain/mentoring-skill-growth"
         personal_data: true
         required: always
       - fact: "Approval of an adjustment"
-        from: "tech:role/talent-pathway-steward"
+        from: "tech:role/mentor"
         personal_data: true
         required: always
+        note: "The Mentor's and the member's agreement (Talent Development 8); the member has no role in a graph."
     outputs:
       - fact: "The approved adjustment"
         to: "tech:role/mentor"
@@ -193,16 +194,16 @@ operations:
     permission: "tech:permission/learning-effectiveness-review/approve-adjustment"
     callers:
       roles:
-        - "tech:role/talent-pathway-steward"
+        - "tech:role/mentor"
       ai_agent: none
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "tech:role/talent-pathway-steward"
+      approver_role: "tech:role/mentor"
       moment: before_effect
-      what_is_approved: "The change to the member's learning approach, before it takes effect."
+      what_is_approved: "The change to the member's learning approach, agreed by the Mentor and the member, before it takes effect."
     open: true
-    open_note: "Contract open question 1: whether the Talent pathway steward, the Capability assessor or neither approves."
+    open_note: "Decided that the Mentor and the member agree (Talent Development 8). How the member's agreement is given and recorded is not designed."
 
   - id: "tech:operation/learning-effectiveness-review/read-progress-finding"
     purpose: "Read a member's progress finding and any approved adjustment."
@@ -239,6 +240,41 @@ operations:
       on_behalf_of: required
     open: true
     open_note: "Who else may read a finding, and for how long it is kept, is open (contract open question 4)."
+
+  - id: "tech:operation/learning-effectiveness-review/record-member-feedback"
+    purpose: "Record the Technical Team's own members' feedback on the team's talent practices, for the review of those practices."
+    kind: command
+    when_to_use: >-
+      Use it when the Technical Team reviews its talent practices (`tech:journey/talent-practice-review`,
+      stage 2) and its members' feedback is to be collected (bss-038). An AI agent may help collect it in a
+      session a person is driving.
+    when_not_to_use: >-
+      It records no progress finding, judges no member, revises no plan and reads nothing said in Business
+      Support coaching. It is not Business Support's feedback on people-practice materials.
+    inputs:
+      - fact: "Member feedback"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "From the Technical Team's members; no role for a member is in a graph."
+    outputs:
+      - fact: "The collected member feedback"
+        to: "tech:role/talent-pathway-steward"
+        personal_data: true
+    preconditions: []
+    guarantees: [5, 7]
+    errors:
+      - "tech.not-permitted.coaching-content-not-used"
+      - "tech.declined.outside-learning-effectiveness-review"
+    permission: "tech:permission/learning-effectiveness-review/record-member-feedback"
+    callers:
+      roles:
+        - "tech:role/capability-assessor"
+        - "tech:role/talent-pathway-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Who may read the feedback and for how long it is kept is not recorded; the stage 2 use in the graph is a change listed in the open-register notes (bss-038)."
 
 events: []
 

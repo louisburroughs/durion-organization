@@ -16,6 +16,9 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)
 ---
 
 # Pattern catalog curation: capability contract
@@ -45,6 +48,7 @@ Promises Architecture & Standards, and every team that reads the pattern catalog
 2. For a pattern or a revision to enter the catalog: the Reference architect has confirmed it was proven in use ("An approved portability pattern enters the catalog once the Reference architect confirms it"; graph mode reason). Open: what counts as proven in use (entry, open question 1).
 3. For a confirmation or a decline: a described pattern exists, awaiting confirmation (scenarios 2 and 3).
 4. For a pattern to be read from the catalog: it has entered it (guarantee 1).
+5. For a portability pattern to enter: it has been generalized beyond one team and used in at least one product ("A portability pattern not yet used in a product does not enter the catalog"; Experimentation & Innovation 10).
 
 ## Guarantees
 
@@ -53,6 +57,10 @@ Promises Architecture & Standards, and every team that reads the pattern catalog
 3. A declined description does not enter the catalog, and the catalog stays as it was ("A declined pattern does not enter the catalog").
 4. Nothing is described or catalogued from a drafted or declined portability pattern ("A portability pattern that is not approved is not taken in"; cross-domain contract, Permitted interactions).
 5. A catalogued pattern requires nothing of any team, is not a standard and is not a recommendation; it becomes a proposed standard only through Technical standards, and only Standards-approved standards bind ("A catalogued pattern binds no team and is not a standard"; Technical domain map, purpose and Decisions from review; context-map row "proven patterns"; `tech:catalog/policy/one-register-of-recommendations-and-adoptions`, point 1).
+6. A portability pattern enters the catalog only once generalized beyond one team and used in at least one product ("A portability pattern not yet used in a product does not enter the catalog"; Experimentation & Innovation 10).
+7. Until the ontology measure is defined, a portability pattern is catalogued only marked "ontology check missing", and none is catalogued as preserving an ontology ("A portability pattern is catalogued marked ontology check missing"; Experimentation & Innovation 10).
+8. A packaged innovation reaches a standard proposal only through the pattern catalog, once proven in use ("A packaged innovation reaches a standard proposal only through the catalog"; Experimentation & Innovation 7).
+9. On notice from Reference architecture publication that a reference architecture is retired, this capability decides whether to revise or withdraw the matching pattern ("A retired reference architecture's pattern is revised or withdrawn on notice"; tech-049, 9 December 2026). Which role decides is parked (tech-095).
 
 Not promised, because nothing recorded supports it: that a pattern is catalogued as preserving an ontology (entry, open question 2); that the catalog reaches the Product Teams (entry, open question 4); that anything goes back to Technology portability & migration methods (entry, open question 7).
 
@@ -68,7 +76,8 @@ New codes are reported in the run notes; the others exist in the Technical `erro
 | The Reference architect declines a described pattern | `tech.declined.catalog-pattern-not-accepted` | The catalog stays as it was (guarantee 3) | Redescribes from the evidence, or leaves it |
 | A described pattern is confirmed, declined or read and none exists | `tech.not-found.catalog-pattern-draft-not-found` | Nothing changes | Has the pattern described first |
 | A pattern is asked for from the catalog and it is not in it | `tech.not-found.catalog-pattern-not-found` | Nothing is returned in its place; no draft is returned as a catalogued pattern | Checks which pattern is meant |
-| A pattern is to be confirmed and it is needed what counts as proven in use, or whether a method tried only in a sandbox counts | `tech.undecided.proven-in-use-not-defined` | The description stays a description | Stops and raises the open question (entry, open question 1) |
+| A portability pattern is to be confirmed and it has not been generalized beyond one team or used in a product (guarantee 6) | `tech.not-ready.catalog-pattern-not-confirmed` | Nothing enters the catalog | Waits until the pattern is generalized and used in a product |
+| A pattern that is not a portability pattern is to be confirmed and what counts as proven in use is needed | `tech.undecided.proven-in-use-not-defined` | The description stays a description | Stops and raises the open question (entry, open question 1) |
 | A pattern is to be catalogued as preserving an ontology | `tech.undecided.ontology-preservation-measure-not-defined` (existing) | Nothing is catalogued as preserving an ontology | Stops and raises the open question (entry, open question 2) |
 | A pattern other than a portability pattern is put forward and no source of evidence that it was proven in use is recorded | `tech.undecided.pattern-evidence-source-not-defined` | Nothing is described on an assumed source | Stops and raises the open question (entry, open question 3) |
 | The catalog is asked to make a pattern binding, to propose it as a standard itself, or to record it as a recommendation | `tech.declined.catalog-pattern-is-not-a-standard` | Nothing is required, proposed or recorded (guarantee 5) | Technical standards for a proposed standard; the Recommendation and adoption register for a recommendation |
@@ -100,11 +109,11 @@ No edge to Model provider watch, Recommended component watch, Tooling needs gath
 
 ## Open questions
 
-1. What counts as proven in use, and whether a method tried only in a sandbox counts (entry, open question 1): precondition 2.
-2. Whether a pattern can be catalogued as preserving an ontology (entry, open question 2).
+1. What counts as proven in use for a pattern that is not a portability pattern (entry, open question 1): precondition 2. A portability pattern needs generalization beyond one team and use in a product (precondition 5).
+2. What the ontology measure is (entry, open question 2); until then guarantee 7 applies.
 3. Other sources of proven patterns (entry, open question 3): the second input is open.
 4. Whether the catalog reaches the Product Teams (entry, open question 4).
-5. What starts a refresh, and whether a pattern can be retired from the catalog (entry, open question 5).
+5. What starts a refresh, and whether a pattern can be retired from the catalog for a reason other than the retirement of a reference architecture (entry, open question 5; the retirement case is decided, guarantee 9).
 6. Whether a portability pattern and a pattern have one meaning (entry, open question 6).
 7. Whether anything goes back to Technology portability & migration methods (entry, open question 7).
 8. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 and 5 on the draft context and domain maps, a draft cross-domain contract and a draft catalog rule.

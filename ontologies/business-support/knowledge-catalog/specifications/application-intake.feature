@@ -3,6 +3,7 @@
 # steward: TBD
 # capability: bss:capability/application-intake
 # Roles named here are candidate roles from the graph; none is agreed.
+# sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)
 Feature: Application intake
   Applications from candidates and shortlists from recruiting partners are
   received for a team's open role. Intake makes no judgement about a candidate.
@@ -25,3 +26,11 @@ Feature: Application intake
     When they have been filed against the role
     Then no candidate has been filtered out, selected or rejected by the intake
     And the hiring decision remains the team's
+
+  Scenario: Intake runs for every open role of the Business Support Team
+    Given the Business Support Team has an open role
+    And the team has not asked for its candidates to be screened
+    When the first application for that role arrives in Candidate screening support
+    Then the application is filed against that role
+    And the applicant record for the role starts with it
+    And no screening is carried out unless the team asks for it

@@ -12,8 +12,9 @@
 #          bss:catalog/contract/data-catalog-maintenance
 # rules: tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them;
 #        bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams
-# Not covered, because undecided: which side changes when the registry and the catalog disagree; the knowledge
-# formats of either side; whether the Data steward approves a difference; assets with no registered model; review
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5),
+#            ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+# Not covered, because undecided: the knowledge formats of either side; whether the Data steward's approval covers every catalog entry; licence and decision records; assets with no registered model; review
 # points. See Open questions in capabilities/registry-and-data-catalog-alignment.md.
 Feature: Registry and data catalog alignment
 
@@ -46,3 +47,24 @@ Feature: Registry and data catalog alignment
     When the registry and the data catalog are aligned
     Then the model is unchanged
     And the difference is listed with the model's governing team named
+
+  Scenario: A difference changes neither side automatically and the governing team is told
+    Given the registry entry and the data catalog entry for an asset disagree
+    When they are compared
+    Then neither the registry nor the data catalog is changed automatically
+    And the difference is listed
+    And the model's governing team is told
+
+  Scenario: A data asset's retirement triggers a comparison
+    Given a business data asset with a registered model is retired in the data catalog
+    When the retirement is known to the Shared semantic model registry
+    Then the registry entry is compared with the data catalog
+    And any difference is listed and the model's governing team is told
+
+  Scenario: The owning record's side changes
+    Given the registry lists a business data asset by reference
+    And the reference differs from the data catalog entry that owns the asset
+    When the difference is settled
+    Then the data catalog stays the record of the business data asset
+    And the registry's reference follows the data catalog once the Semantic registry curator approves it
+    And the registry records no business data asset of its own

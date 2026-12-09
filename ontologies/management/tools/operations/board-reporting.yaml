@@ -21,7 +21,7 @@ operations:
       Use it when work depends on the board's oversight or approval of a matter, for example
       before a larger item of the corporation's own capital spending goes ahead.
     when_not_to_use: >-
-      Do not use it to learn whether a matter needs the board: no consolidated list exists.
+      Do not use it to learn whether a matter needs the board: that is the board's reserved set.
       It never returns an approval the board has not given, and it changes nothing.
     inputs:
       - fact: "A matter for the board's approval"
@@ -51,7 +51,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who may read a board decision on a matter about a person is not recorded; the callers are the candidate roles of the subdomains that put the matters named in the entry. The Treasurer's read rests on the undecided question whether the capital allocation goes to the board (contract open question 1)."
+    open_note: "Who may read a board decision on a matter about a person is not recorded; the callers are the candidate roles of the subdomains that put the matters named in the entry. The capital allocation goes to the board (Finance & Investor Relations 2)."
 
   - id: "mgmt:operation/board-reporting/propose-board-pack"
     purpose: "Assemble a board pack from the measures and findings supplied and the matters put for the board's approval, and put it to the accountable role holder."
@@ -93,17 +93,16 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "When a matter is put. Open: which matters and by which link. A matter about a person is personal data, held in Governance."
+        note: "When a matter in the board's reserved set is put after the Management Team's consensus (Strategy & Governance 1). Open: by which link. A matter about a person is personal data, held in Governance."
     outputs:
       - fact: "The assembled board pack, for approval"
         to: "mgmt:role/corporate-secretary"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 6]
+    guarantees: [2, 6, 7]
     errors:
       - "mgmt.undecided.board-pack-with-reporting-missing"
-      - "mgmt.undecided.matter-for-board-not-defined"
-      - "mgmt.undecided.capital-allocation-approval-not-defined"
+      - "mgmt.not-permitted.matter-not-reserved-to-board"
     permission: "mgmt:permission/board-reporting/propose-board-pack"
     callers:
       roles:
@@ -118,7 +117,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assembled pack, before it stands as the board pack; given through approve-board-pack."
     open: true
-    open_note: "Which matters go to the board is only partly decided, and whether a pack may be assembled without the cycle's measures or findings is open (contract error behaviour). In the capital allocation journey the allocation is not taken in as a matter until where its approval sits is decided."
+    open_note: "Whether a pack may be assembled without the cycle's measures or findings is open (contract error behaviour), and no context-map row carries most matters to Governance. Which matters go to the board is settled (Strategy & Governance 1; Finance & Investor Relations 2)."
 
   - id: "mgmt:operation/board-reporting/approve-board-pack"
     purpose: "Approve the assembled board pack as what the board will receive."
@@ -214,6 +213,12 @@ operations:
         to: "mgmt:subdomain/team-budget"
         personal_data: false
       - fact: "The board's oversight and approvals, brought back"
+        to: "mgmt:subdomain/capital-planning"
+        personal_data: false
+      - fact: "The board's oversight and approvals, brought back"
+        to: "mgmt:subdomain/procurement"
+        personal_data: false
+      - fact: "The board's oversight and approvals, brought back"
         to: "open"
         personal_data: false
       - fact: "The board's decisions, for the corporate record"
@@ -224,7 +229,6 @@ operations:
     errors:
       - "mgmt.not-ready.board-decision-not-given"
       - "mgmt.declined.board-approval-not-given"
-      - "mgmt.undecided.capital-allocation-approval-not-defined"
     permission: "mgmt:permission/board-reporting/record-board-decision"
     callers:
       roles:
@@ -237,11 +241,12 @@ operations:
       moment: before_effect
       what_is_approved: "That the record says what the board decided, and nothing more."
     open: true
-    open_note: "No context-map row carries the board's decision back to Capital planning or Accounting & financial reporting, so those destinations are open; what a subdomain may do after the board does not approve is open (contract open questions 3; entry open question 4)."
+    open_note: "The decision goes back to Capital planning (Finance & Investor Relations 2) and to Procurement for larger capital items (Shared Operations 9), but no context-map row carries either yet, nor one to Accounting & financial reporting; what a subdomain may do after the board does not approve is open (contract open question 3; entry open question 4)."
 
 open_questions:
   - "No events are defined: no cross-domain contract exists for any hand-over of this capability. The row Enterprise risk to Governance (risk appetite reporting) is Enterprise risk's to write; the board is an external party."
-  - "Whether the capital allocation is a matter for the board is not decided, so nothing here builds in the board's approval of it; the operations stop on mgmt.undecided.capital-allocation-approval-not-defined."
+  - "The capital allocation, borrowing and capital-raise terms are matters for the board after the Management Team's consensus (Finance & Investor Relations 2)."
   - "The mode's rule puts an approval block on issue-board-pack and record-board-decision; both are acts of the accountable role holder in person (secondary mode human-only), so the block restates who acts and is not a second approval."
-  - "Which matters need the board's approval has no consolidated list; propose-board-pack cannot check a matter against one."
+  - "The board's reserved set (Strategy & Governance 1) is the list propose-board-pack checks a matter against; it is not closed, and a later recorded decision may add to it."
+  - "Open register item mgmt-087 (contract guarantee 8): Governance tells the board at once when a shared emergency decision of the CEO and the CTO goes to the board. Dealing with the board is done by a person, so the notice is made by the corporate secretary or the CEO; no separate operation is added because the notice is outside the board-pack cycle and its form is not recorded (steward)."
   - "Minuting and recording resolutions sit in Corporate records keeping (same subdomain), not written yet; record-board-decision hands the decision to it without an event."

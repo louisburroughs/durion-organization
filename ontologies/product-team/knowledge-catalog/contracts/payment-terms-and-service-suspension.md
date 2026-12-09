@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
 ---
 
 # Subscription payment terms: capability contract
@@ -47,7 +49,7 @@ Promises the corporation that every subscription is set up to be paid by card on
 
 1. The subscription is set up to be paid by card on file or by prepayment ("A subscription is set up to be paid by card on file or prepayment").
 2. No subscription is set up on customer credit ("No subscription is set up on credit").
-3. This capability never stops or resumes service for non-payment and never tells the customer: Revenue collection & billing operations does ("The team does not stop or resume service for non-payment").
+3. This capability never stops or resumes service for non-payment and never tells the customer: Revenue collection & billing operations sets the stop or resumption and tells the customer, and the product's billing integration applies it automatically and reports back; activating a subscription is Subscription order handling's ("The team does not stop or resume service for non-payment"; steward survey, Finance & Investor Relations 5).
 4. The status of service stopped or resumed for non-payment, as central billing reports it, can be seen by the team and is never changed here ("The team can see what has happened to its customer").
 
 ## Error behaviour
@@ -57,12 +59,11 @@ Promises the corporation that every subscription is set up to be paid by card on
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Payment terms are to be set up and no subscription order has been taken | `pt.not-ready.no-subscription-order` | Nothing is set up | Takes the order first (Subscription order handling) |
-| The customer has given no card and chosen no prepayment, or what was given cannot be used | `pt.not-ready.payment-method-not-given` | No payment terms are set up. Open: what follows (entry, open question 3) | Asks the customer for a card on file or prepayment |
+| The customer has given no card and chosen no prepayment, or what was given cannot be used | `pt.not-ready.payment-method-not-given` | No payment terms are set up; the order stays taken and not active, and Subscription order handling tells Customer success & accounts (steward survey, Go-to-Market 3) | Asks the customer for a card on file or prepayment |
 | Payment on credit is asked for | `pt.declined.customer-credit-not-agreed` | No credit is set up (guarantee 2) | Offers card on file or prepayment |
 | The team is asked to stop or resume service for non-payment, or to tell the customer | `pt.not-permitted.service-stop-sits-in-central-billing` | Nothing is stopped, resumed or sent here (guarantee 3) | Revenue collection & billing operations (Management Team) does it; the team reads the status |
 | Payment terms, or a stopped-service status, are looked for and none is recorded | `pt.not-found.subscription-payment-terms-not-found` | Nothing is returned | Checks whether the order was taken |
 | The billing service cannot be reached | `pt.provider-unavailable.billing-service-not-reachable` | Nothing is set up or changed | Tries again; tells the Delivery engineer |
-| It must be known how this capability and the Management Team's non-payment capabilities divide the work, or where the team reads the status | `pt.undecided.payment-terms-split-with-central-billing` | The team still does not act on non-payment (guarantee 3) | Stops and raises the open question (entry, open questions 1 and 2) |
 
 ## Rules enforced
 
@@ -74,7 +75,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Subscription payment terms | parallel_with | Subscription order handling (`pt:capability/subscription-order-handling`) | Both are stage 7: the terms are set up on an order that has been taken, and the order is activated only with them (that contract's guarantee 6) |
+| Subscription payment terms | parallel_with | Subscription order handling (`pt:capability/subscription-order-handling`) | Both are stage 7: the terms are set up after the order is taken, and the order is activated only with them (that contract's guarantees 6 and 7; steward survey, Go-to-Market 3) |
 | Subscription payment terms | requires | Billing integration operation (`pt:capability/billing-integration-operation`) | The terms are a setting in the billing service, reached through the embedded integration (precondition 3) |
 
 ## Links
@@ -87,7 +88,7 @@ Edges to capabilities of `pt:journey/lead-to-signed-contract`.
 
 ## Open questions
 
-1. The split with the Management Team's non-payment capabilities (entry, open question 1). Needs agreement from `mgmt-finance-investor-relations`.
-2. Where the team reads the status (entry, open question 2). Needs agreement from `pt-customer-experience`.
-3. No usable payment method, and a later change of method (entry, open question 3).
+1. Settled (steward survey, Finance & Investor Relations 5): Revenue collection & billing operations sets the stop or resumption, the product's billing integration applies it and reports back, and Pricing & subscriptions activates subscriptions (guarantee 3). `pt.undecided.payment-terms-split-with-central-billing` is no longer used here.
+2. Where the team reads the status (entry, open question 2). Needs agreement from `pt-customer-experience`. No code stands for it now; the read operation stays open on this point.
+3. A later change of payment method (entry, open question 3). Settled (steward survey, Go-to-Market 3): with no usable method the order stays taken and not active.
 4. Payment details: where held, and the law and standards that apply; no law is stated (entry, open question 4).

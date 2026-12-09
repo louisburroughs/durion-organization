@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/capability/workplace-user-support
   - mgmt:catalog/contract/workplace-technology-planning
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 ---
 
 # Workplace service management
@@ -96,7 +97,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **What "how support is offered" contains.** No source states it. In particular, whether the limits within which AI resolves a support request on its own (glossary, "Limits set for AI (workplace support)"; [Workplace user support](workplace-user-support.md), open question 1) are part of the support offering, and so set here, is not recorded.
+1. **What "how support is offered" contains.** No source states it. In particular, whether the limits within which AI resolves a support request on its own (glossary, "Limits set for AI (workplace support)"; [Workplace user support](workplace-user-support.md), open question 1) are part of the support offering, and so set here: Shared Operations 15 says AI acts "within the limits set in the capability's approved offering", read here as the support offering, with a person confirming each irreversible or outward effect. What else the offering contains is not recorded.
 2. **Which measures of performance are used, over what period, and what they are compared with.** The graph says performance is "measured by rule"; no rule is recorded. No target, service level or time limit is in the repository, and none is stated here.
 3. **Where the cost of support comes from.** The graph has the capability measure cost; no source says where the cost is held (the books, the Management Team's budget, vendor invoices in Payables) and no context-map row carries it to Workplace technology & support.
 4. **Who approves the support offering.** This draft follows the graph: the accountable role, the Workplace support agent. Whether the role that gives support should also approve how it is offered, and whether the Workplace technology planner must accept its fit with the plan, are role questions and not decided.

@@ -5,10 +5,10 @@
 # sources: ontologies/management/domain-models/domain-map.md (Human Resources, hiring and pay model;
 #          Talent retention; Payroll & benefits; Decisions from review, roles and base pay and earning
 #          more than base pay), ontologies/management/domain-models/context-map.md (Talent retention
-#          to Payroll & benefits, Pay and reward decisions)
+#          to Payroll & benefits, Pay and reward decisions),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10, Human Resources 11)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: what a decision can decide beyond the published rate of the role
-# held; which inflation measure the yearly adjustment uses and when; high-wage areas of the US; how
+# Not covered, because undecided: what "reward" covers besides base pay; which inflation measure the yearly adjustment uses and when; high-wage areas of the US; how
 # engagement signals and the people strategy inform a decision; the date a decision takes effect.
 # See Open questions in capabilities/pay-and-reward-decisions.md.
 Feature: Pay and reward decisions
@@ -30,10 +30,28 @@ Feature: Pay and reward decisions
     Then each employee's base pay is the adjusted published rate for the employee's role
 
   Scenario: Payroll pays what Talent retention has decided
-    Given a pay and reward decision for an employee is proposed
-    When the Reward and retention specialist approves the decision
+    Given a pay and reward decision applies the published rate of the role an employee holds
+    When the decision is made
     Then the decision is passed to Payroll & benefits to be paid
-    And a decision that is not approved is not passed on
+    And no case approval is asked for
+
+  Scenario: Pay moves when the loaded rate takes effect
+    Given a changed published rate has been loaded into the HR/payroll system
+    And the system change has been tested
+    When the loaded rate takes effect
+    Then each employee who holds the role is paid the changed rate
+
+  Scenario: The yearly adjustment is not decided as a pay and reward decision
+    Given the yearly inflation adjustment is due
+    When the adjusted rates are to be set
+    Then they are set as a change to the frameworks in Talent acquisition
+    And the change is agreed by Management Team consensus once it is costed
+
+  Scenario: A move that keeps the role changes no pay
+    Given an employee moves between teams by an agreed move
+    And the employee's published role does not change
+    When the move is received
+    Then the employee's pay does not change
 
   Scenario: Profit sharing is not decided as a pay and reward decision
     Given a team has profit participation to allocate

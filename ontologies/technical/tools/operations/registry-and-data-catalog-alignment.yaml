@@ -28,11 +28,13 @@ operations:
     kind: query
     when_to_use: >-
       Use it at stage 4 of bringing a business data asset under governance, once the model is in the
-      registry and the asset has a data catalog entry. An agent may run the comparison with no person
-      present; it changes nothing.
+      registry and the asset has a data catalog entry, and whenever a data asset with a registered
+      model is retired in the data catalog (the retirement triggers it; Knowledge Engineering 5). An
+      agent may run the comparison with no person present; it changes nothing.
     when_not_to_use: >-
-      It settles no difference and changes neither side. Do not report anything as conforming to a
-      format that is not recorded.
+      It settles no difference and changes neither side: neither the registry nor the data catalog
+      changes the other automatically (Knowledge Engineering 5). Do not report anything as conforming
+      to a format that is not recorded.
     inputs:
       - fact: "The registry entry"
         from: "tech:subdomain/shared-semantic-model-registry"
@@ -53,6 +55,11 @@ operations:
         personal_data: false
         required: open
         note: "Not recorded (contract open question 2)."
+      - fact: "That a data asset was retired"
+        from: "bss:subdomain/data-governance-stewardship"
+        personal_data: false
+        required: conditional
+        note: "Triggers a comparison (Knowledge Engineering 5). Carried on the row data catalog, stewardship, which has no cross-domain contract (contract open question 5)."
     outputs:
       - fact: "The comparison"
         to: "tech:role/semantic-registry-curator"
@@ -60,14 +67,17 @@ operations:
       - fact: "A listed difference"
         to: "bss:role/data-steward"
         personal_data: false
+      - fact: "A listed difference"
+        to: "pt:subdomain/domain-modeling-context-mapping"
+        personal_data: false
+        note: "The model's governing team is told (Knowledge Engineering 5); the governing team is usually a Product Team's Domain modeling & context mapping."
     preconditions: [1, 2, 3]
-    guarantees: [1, 4, 5, 6]
+    guarantees: [1, 4, 5, 6, 7]
     errors:
       - "tech.not-found.registered-model-not-found"
       - "bss.not-found.data-asset-not-in-catalog"
       - "tech.undecided.registry-knowledge-format-not-defined"
       - "bss.undecided.data-catalog-format"
-      - "tech.undecided.registry-catalog-difference-resolution"
     permission: "tech:permission/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
     callers:
       roles:
@@ -88,7 +98,8 @@ operations:
       before it has any effect.
     when_not_to_use: >-
       Never for a difference on the data catalog's side or one needing a model's meaning changed: those
-      are listed, not proposed. Never where it is undecided which side changes.
+      are listed, not proposed, and the governing team is told. It never changes either side
+      automatically: every proposal waits for the curator (Knowledge Engineering 5).
     inputs:
       - fact: "The comparison"
         from: "tech:subdomain/shared-semantic-model-registry"
@@ -106,7 +117,6 @@ operations:
     guarantees: [2, 4, 5, 6]
     errors:
       - "tech.not-found.registered-model-not-found"
-      - "tech.undecided.registry-catalog-difference-resolution"
       - "tech.undecided.registry-knowledge-format-not-defined"
       - "tech.declined.outside-registry-and-data-catalog-alignment"
     permission: "tech:permission/registry-and-data-catalog-alignment/propose-registry-alignment"
@@ -121,7 +131,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed change to the registry entry, before the entry is changed."
     open: true
-    open_note: "Which side changes on a disagreement is not decided (contract open question 1)."
+    open_note: "The registry's knowledge format is not recorded (contract open question 2). Which side changes is settled: neither automatically (Knowledge Engineering 5)."
 
   - id: "tech:operation/registry-and-data-catalog-alignment/approve-registry-alignment"
     purpose: "Approve a proposed alignment, so that the registry entry is aligned and the approval recorded with it."
@@ -227,7 +237,7 @@ operations:
     preconditions: []
     guarantees: [1, 3, 4, 5, 6]
     errors:
-      - "tech.undecided.registry-catalog-difference-resolution"
+      - "tech.declined.outside-registry-and-data-catalog-alignment"
     permission: "tech:permission/registry-and-data-catalog-alignment/list-alignment-differences"
     callers:
       roles:
@@ -239,7 +249,7 @@ operations:
     open_note: ""
 
 open_questions:
-  - "Which side changes when the registry and the data catalog disagree (contract open question 1)."
+  - "Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed and the governing team told. Decided 9 December 2026 (FINAL-SET.md tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping over the existing two-way shared model registry row, as an output of this capability. The contract names no event ids yet, so none is emitted here."
   - "The knowledge formats of the registry and the data catalog are not recorded (contract open question 2)."
-  - "No cross-domain contract carries the row data catalog, stewardship, so no event is emitted (contract open question 5)."
+  - "The cross-domain contract for the row data catalog, stewardship is written (draft, FINAL-SET.md tech-056); it names no event ids, so no event is emitted (contract open question 5)."
   - "Other journeys use this capability; their review points are outside this design."

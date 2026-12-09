@@ -14,6 +14,10 @@ sources:
   - mgmt:catalog/contract/member-departure-handover
   - mgmt:catalog/contract/responsibility-deputy-cover
   - mgmt:catalog/contract/budget-spend-tracking
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2, 3, 11)
+  - ontologies/management/domain-models/domain-map.md (Decisions from review, 7 December 2026: when the Management Team cannot reach consensus on its own matter, whether the CEO's or the CTO's answer settles it)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
 ---
 
 # Team work planning
@@ -40,7 +44,7 @@ Candidates from the graph; none is agreed.
 
 Candidate, from the graph: mode **AI-led and human-approved**; provider **in-house**. Reason given there: "AI can draft and sequence the plan from decisions and deadlines; members approve priorities before it binds them."
 
-The reason says "members approve"; the mode needs an approving role. *Proposed:* the Management Team work coordinator, as the accountable role, approves for the members. Whether the members approve their plan by consensus, or one role approves for them, is not recorded (open question 2).
+The members approve the team's work plan by consensus (steward survey decision, Team Management 3). The tool design names the work coordinator as the role that records the members' consensus, because the graph has no role for a member as such; the coordinator does not approve for them.
 
 ## Starts when
 
@@ -50,24 +54,25 @@ One of, from the journeys that use it:
 - A planning period starts, or decisions and obligations add new work (`mgmt:journey/mgmt-work-planning-cycle`, trigger and stage 1); work slips or priorities change (same journey, stage 5).
 - A member leaves or is absent and the member's open commitments are passed on for replanning (`mgmt:catalog/contract/member-departure-handover`, guarantee 2); deputies have stepped in for a suddenly unavailable member (`mgmt:catalog/contract/responsibility-deputy-cover`, guarantee 3).
 - Spending drifts from the budget and plans are to be adjusted (`mgmt:catalog/contract/budget-spend-tracking`, output "The drift").
+- Employment & separation, where a complaint about a member is investigated, tells the team that the member's responsibilities need cover for a time; the notice holds no complaint content (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 3; steward survey decision, Team Management 11).
 
 ## Ends when
 
-The plan, as drafted or revised, has been approved and is the team's current work plan, against which progress is tracked (`mgmt:journey/mgmt-work-planning-cycle`, outcome; graph mode reason). In this journey: the work that carries out the recorded outcome is in the team's current plan.
+The plan, as drafted or revised, has been approved by the members' consensus and is the team's current work plan, against which progress is tracked (`mgmt:journey/mgmt-work-planning-cycle`, outcome; graph mode reason). In this journey: the work that carries out the recorded outcome is in the team's current plan.
 
 ## Exceptions
 
 Settled by a source:
 
-- **A draft binds no one.** Nothing in a draft or revision binds a member until it is approved (graph mode reason, candidate).
-- **Direction on a hiring decision is not the team's decision.** Where the CEO or the CTO decided a deadlocked hiring decision, the outcome is direction to the team: no vacancy is opened and no candidate is selected until the team itself reaches consensus (Management domain map, Decisions from review, 5 December 2026; `mgmt:catalog/contract/own-deadlock-handling`, guarantee 6). No work to open the vacancy or to hand over a selected candidate is planned on the direction alone.
+- **A draft binds no one.** Nothing in a draft or revision binds a member until the members have approved it by consensus (graph mode reason, candidate; steward survey decision, Team Management 3).
+- **What a CEO's or CTO's answer after a deadlock does depends on the subject.** On strategy and product direction the CEO's answer settles the matter, and on technical matters the CTO's; such an outcome is carried out as it stands. On people and hiring, finance and sales the answer is direction only: no work that carries it out is planned until the team itself reaches consensus. Reserved matters need both the CEO and the CTO (Management domain map, Decisions from review, 7 December 2026, steward survey Team Management 2; `mgmt:catalog/contract/own-deadlock-handling`). For a hiring decision this means no work to open the vacancy or to hand over a selected candidate is planned on the direction alone (Decisions from review, 5 December 2026).
+- **During an open complaint the team plans from a cover notice only.** Before planning work around a member about whom a complaint is being investigated, the team is told only that the member's responsibilities need cover for a time, with no complaint content (steward survey decision, Team Management 11).
 - **The plan allocates no responsibility.** Allocation and reallocation sit in Responsibilities & TMLUs (domain map).
 - **Planning decides nothing.** The plan carries out what the team decided; it does not make, change or reopen a decision (team decision recording, guarantee 5, which holds the same of recording).
 
 Not settled; each is an open question:
 
-- Whether, outside hiring, an outcome the CEO or the CTO decided is carried out without the team's consensus (`mgmt:catalog/contract/own-deadlock-handling`, open question 3).
-- How the members approve their plan.
+- *Settled (The Board, 9 December 2026, open register mgmt-085):* which matters fall under which subject is the classification in [Own-deadlock handling](own-deadlock-handling.md); a matter that fits no subject, or two, is direction only. What is left open is only an outcome whose subject the record does not show (`mgmt.undecided.executive-outcome-carrying-out`, narrowed by mgmt-038): nothing is planned on it until the subject is known.
 - How work that carries out an outcome is planned when the work sits in another domain.
 - The planning period and its cadence.
 
@@ -98,9 +103,9 @@ Which member is planned to do which work is a fact about members, held in Projec
 
 ## Open questions
 
-1. **A CEO's or CTO's outcome outside hiring.** The journey carries out "the outcome", whether the team resolved the matter after coaching or the CEO or the CTO decided it. For hiring decisions the outcome is direction; for other matters no source says whether the decision is carried out as it stands or returns to the team (own-deadlock handling, open question 3). How such an outcome is recorded is open too (team decision recording, open question 1).
-2. **How the members approve their plan**: by consensus, or through the accountable role. The approving role here is *Proposed*.
-3. **Work in another domain.** A deadlocked matter may belong to another domain of the Management Team (the journey comes, among others, from Strategy & Governance's corporate strategy cycle). Whether its carrying out is planned here as the team's own work, or handed to that domain, is not recorded, and no context-map row carries it.
+1. *Partly settled (Management domain map, Decisions from review, 7 December 2026; steward survey Team Management 2):* a CEO's answer on strategy and product direction and a CTO's answer on technical matters settle the matter and are carried out as they stand; on people and hiring, finance and sales the answer is direction and the team must reach consensus before work is planned; reserved matters need both. Still open: which matters fall under which subject, and how a settling outcome is recorded (team decision recording, open question 1).
+2. *Settled (steward survey decision, Team Management 3):* the members approve their plan by consensus.
+3. **Work in another domain.** A deadlocked matter may belong to another domain of the Management Team (the journey comes, among others, from Strategy & Governance's corporate strategy cycle). Whether its carrying out is planned here as the team's own work, or handed to that domain, is not recorded, and no context-map row carries it. The survey's question on it (Team Management 2) was answered by The Board on what the answer does, not on where its work is planned.
 4. **The planning period**: no source gives a length or a cadence.
 5. **Planning and matching.** The planning cycle plans (stage 1), then matches work to commitments (stage 2, Commitment matching); stage 6 here names no matching. Whether the outcome's work is matched to members before it is in the current plan is not recorded. Commitment matching has no catalog entry yet.
 6. **What reaches the plan from a recorded decision**: the whole record or only the work it implies (team decision recording, open question 10).

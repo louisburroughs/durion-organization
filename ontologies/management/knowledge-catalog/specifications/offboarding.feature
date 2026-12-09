@@ -6,12 +6,16 @@
 #          Decisions from review, "Where is a team member's resignation handled?"),
 #          ontologies/management/knowledge-graph/graph.yaml (description; mode reason; edges to Payroll &
 #          benefits, Workplace technology & support and the teams' Membership & hiring),
-#          ontologies/management/domain-models/journey-map.md (collective-separation, stage 8)
+#          ontologies/management/domain-models/journey-map.md (collective-separation, stage 8),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2, 4;
+#          Shared Operations 14; Strategy & Governance 8),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 1, 2)
 # rules: mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/employment-and-payroll-records-kept
-# Not covered, because undecided: from whom a retirement or a death reaches offboarding; equipment
-# that is not returned; a close-out with pay, benefits or equipment outstanding; what the person's
-# team is told; which of offboarding and termination execution hands over final pay and gives the
-# leaver signal. No law on what is owed to a person who leaves is stated: it is not in the RAG.
+# Not covered, because undecided: from whom a death reaches offboarding; equipment
+# that is not returned; a close-out with pay, benefits or equipment outstanding; what the leaver
+# signal carries. No law on what is owed to a person who leaves is
+# stated: it is not in the RAG.
 # See Open questions in capabilities/offboarding.md.
 Feature: Offboarding
 
@@ -46,6 +50,70 @@ Feature: Offboarding
     When the member's team passes the resignation on for the employment side
     Then offboarding starts for that person
     And the team's side of the resignation stays with the team
+
+  Scenario Outline: Offboarding hands over final pay for every leaver
+    Given an employee is leaving by <way of leaving>
+    When offboarding starts for that person
+    Then offboarding hands the final pay to Payroll & benefits
+    And final pay is handed over once only, by offboarding
+    And the leaver signal is given to joiner-and-leaver setup, which sends the one signal to Identity & access management
+
+    Examples:
+      | way of leaving                               |
+      | a resignation passed on by the member's team |
+      | retirement                                   |
+      | a termination that has been carried out      |
+      | death                                        |
+
+  Scenario: A retirement follows the resignation route
+    Given a team member is retiring
+    When the retirement is handled
+    Then it starts in the member's own team in Membership & hiring, as a resignation does
+    And it is passed to Employment & separation for the employment side
+
+  Scenario: A C-suite member's resignation starts in the member's team
+    Given a member who holds a C-suite position resigns
+    When the resignation is handled
+    Then it starts in the member's own team in Membership & hiring and passes to Employment & separation
+    And if the position is the CEO or CTO founder role, Governance also takes the resignation to the board
+
+  Scenario: Exit feedback is asked before access is recovered
+    Given an employee is leaving
+    When offboarding gives the leaver signal
+    Then the person has first been asked for exit feedback, which the person may decline
+    And no exit feedback is collected as part of offboarding itself
+
+  Scenario: Access is revoked when the departure takes effect and closures wait for the legal hold check
+    Given an employee is leaving
+    And the handover of the person's work is not finished
+    When the departure takes effect
+    Then the person's access is revoked at once
+    And neither the handover nor the hold check delays the revocation
+    And no account is closed, licence released or device wiped until the legal hold check clears
+    And a sole-held account first goes into break-glass custody in Workplace technology & support
+
+  Scenario: Governance receives the leaver signal and removes signing authority at once
+    Given an employee who holds signing authority is leaving
+    When offboarding gives the leaver signal
+    Then the leaver signal also goes to Governance
+    And the person's signing authority is removed at once
+
+  Scenario Outline: The member's team learns of every departure from Employment & separation
+    Given a team member is leaving by <way of leaving>
+    When the departure is established
+    Then the member's team is told the fact of the departure, never the reason
+    And the team sends no leaver signal itself
+
+    Examples:
+      | way of leaving |
+      | retirement     |
+      | death          |
+
+  Scenario: In a termination the team is told when the member is told
+    Given a termination of a team member has been decided
+    When the member has not yet been told
+    Then the member's team is not told of the departure
+    And the team is told when the member is told, never before
 
   Scenario: A team's removal of a member starts no offboarding
     Given a team has removed a member from the team

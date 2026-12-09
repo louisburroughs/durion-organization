@@ -18,6 +18,10 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Team process improvement: capability contract
@@ -40,7 +44,7 @@ Promises the Business Support Team that a change to how it works is made only wh
 | --- | --- | --- | --- |
 | A proposed process change | A change to one of the team's own processes, with the figures it rests on, as a matter for the team to decide | Consensus decisions & escalation (Business Support consensus steward) | no |
 | The adopted process change | A process change the team adopted, and the work needed to carry it out | Project management (Team work planning; Business Support work coordinator) | no |
-| The team's process changes | The changes the team adopted and whether each has been carried out | Project management (Cross-team improvement sharing, to show at a walk); the team's members | no |
+| The team's process changes | The changes the team adopted and whether each has been carried out. For a walk, the process only: no coaching content, and nothing that identifies a member unless that member agrees (steward survey, Team Management 14) | Project management (Cross-team improvement sharing, to show at a walk); the team's members | no |
 | The state of improvement actions for the next review | Which improvements from a review the team took up, and whether they are carried out | Open: Shared services management, Management Team (journey stage 6); no context-map row (open question 1) | no |
 
 ## Preconditions
@@ -55,6 +59,9 @@ Promises the Business Support Team that a change to how it works is made only wh
 3. A process change alters no service agreement and no published service level; those stay with Service agreement management (Management Team) and Service level definition (Service catalog & service levels) ("A process change alters no service agreement and no published service level"; domain maps).
 4. A carried-out process change is available for the team to show at a kaizen and gemba walk ("A carried-out process change is available to share at a kaizen and gemba walk"; domain map, Decisions from review; `bss:journey/kaizen-gemba-walk`, stage 1).
 5. No central quality function decides or approves the team's process changes (domain map, Decisions from review, "There is no central quality function"; no scenario).
+6. An improvement action agreed with the Management Team in a service performance review is put to the team as a proposal and is carried out only once the team has adopted it by consensus ("An improvement action agreed in a service performance review is a proposal to the team"; steward survey, Team Management 4).
+7. What is made available to show at a walk is the process only: no coaching or conflict-coaching content, and nothing that identifies a member unless that member agrees ("A walk shows only the process"; steward survey, Team Management 14).
+8. A change reaches a walk only when the team offers it through Cross-team improvement sharing, saying it is in use ("in use" is part of the offer, not a separate record); a walk is optional and nothing here waits on one ("Only a change the team offers as in use reaches a walk"; steward survey, Coaching & Advice 9 and 10).
 
 ## Error behaviour
 
@@ -69,13 +76,15 @@ All codes below are new with this contract, except where marked (exists).
 | A vote or tie-breaker is proposed to settle the change | `bss.declined.own-vote-or-tie-breaker` (exists) | The change is not decided | Return to seeking consensus |
 | A process change is asked to change a service agreement or a published service level | `bss.declined.own-process-change-alters-no-service-level` | The agreement and the service level stand (guarantee 3) | Take the service level to Service level definition and the agreement to Service agreement management |
 | The team's process changes are asked for and none is recorded | `bss.not-found.own-process-change-not-found` | Nothing changes | Propose a change, or ask again after the team has adopted one |
-| An improvement action agreed with the Management Team in a service performance review is to be carried out without the team's own consensus | `bss.undecided.own-review-improvement-action-binding` | Open; nothing is carried out on the caller's assumption | Stop and raise the open question (open question 2) |
+| An improvement action agreed with the Management Team in a service performance review is to be carried out without the team's own consensus | `bss.declined.own-process-change-not-adopted-by-team` (exists) | Nothing is carried out (guarantee 6) | Put the action to the team's consensus decision as a proposed change |
 | A review result is to come in from Shared services management, or the state of improvement actions is to go back to it | `bss.undecided.own-service-review-handover` | Open; nothing crosses on an assumed message | Stop and raise the open question (open question 1) |
 | A process measure would show which member did which work | `bss.undecided.own-process-measure-names-member` | Open; no measure naming a member is read | Stop and raise the open question (open question 4) |
 
 ## Rules enforced
 
-- `pt:catalog/invariant/consensus-not-voting`: a change is adopted by consensus only (precondition 2, guarantees 1 and 2, the vote code).
+- `pt:catalog/invariant/consensus-not-voting`: a change is adopted by consensus only (precondition 2, guarantees 1, 2 and 6, the vote code).
+
+Guarantee 6 rests on the steward survey, Team Management 4, and guarantee 7 on Team Management 14; no catalog entry states either.
 - `bss:catalog/policy/usage-is-not-a-basis-for-charging`: the usage figures read here are never used to charge a team (input "Figures on the team's services").
 
 Guarantee 5 rests on the domain maps' Decisions from review, not on a catalog entry (entry, open question 6).
@@ -107,8 +116,8 @@ Outside this journey: `bss:capability/team-process-improvement` requires `bss:ca
 ## Open questions
 
 1. No context-map row carries figures from Service usage & demand reporting to Project management, a review result from Shared services management to Project management, or the state of improvement actions back.
-2. Whether an improvement action agreed with the Management Team at stage 4 of the service performance review binds the team without its own consensus.
-3. Stage 4 of the journey uses no consensus capability.
+2. Settled; no longer open: an improvement action agreed at stage 4 of the service performance review does not bind the team without its own consensus (guarantee 6; steward survey, Team Management 4).
+3. Stage 4 of the journey uses no consensus capability, though adoption is the team's consensus (steward survey, Team Management 4); listed for the graph.
 4. Whether process measures, including delivery figures, may show an individual member's work.
 5. How often the team measures its processes.
 6. Guarantee 5 has no scenario and rests on no catalog entry.

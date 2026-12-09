@@ -17,6 +17,16 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/context-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-062)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-075)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
 ---
 
 # Innovation sharing: capability contract
@@ -29,14 +39,20 @@ Promises the Technical Team that an innovation it receives from a Product Team w
 | --- | --- | --- | --- | --- |
 | The innovation | An innovation discovered in the team and held in Local innovation | Local innovation (same subdomain; `pt:capability/innovation-capture`) | no, as *Proposed* (the innovation is described; no person is named; open question 3) | always |
 | The decision on the write-up | That the accountable role approves or declines handing the drafted write-up over | Innovation liaison (candidate role) | no | always, before anything is handed over |
-| That the product is being retired | A fact about the product: the Management Team's retirement decision | Product succession & continuity (same domain; `pt:capability/product-retirement-execution`) | no | when the sharing is the harvest at a retirement. Open: what it changes (open question 6) |
+| That the product is being retired | A fact about the product: the Management Team's retirement decision | Product succession & continuity (same domain; `pt:capability/product-retirement-execution`) | no | when the sharing is the harvest at a retirement, which comes before records are disposed of and the product is switched off (Product Evolution 10) |
+| The reusable knowledge | At a retirement: the product's ontology and lessons, gathered with the innovations | Local innovation (`pt:capability/innovation-capture`; Product Evolution 10) | no, as *Proposed* | when the sharing is the harvest at a retirement |
+| The trial result | The Innovation liaison's judgement from a local trial, when one was run; a trial is optional (Experimentation & Innovation 14) | Local innovation (same subdomain; `pt:capability/local-innovation-trials`) | no, as *Proposed* | when a trial was run |
+| The adoption report | Whether the shared innovation was generalized and which teams adopted it, sent to the origin team as an agreed message on the existing "innovations discovered locally" link (Experimentation & Innovation 2) | Innovation adoption reporting, Technical Team (`tech:capability/innovation-adoption-register`) | no | after the hand-over; nothing here waits for it |
+| The outcome and credit | The Technical Team's outcome of validating and generalizing the innovation, and the credit for the discovery | Technical Team, sent by `tech:capability/product-team-innovation-intake` at stage 5 of `tech:journey/innovation-generalization-and-validation` (Product Evolution 5; open register, pt-075 and tech-079); the context-map row from Technical generalization & validation to Local innovation carries it | no | after the hand-over; nothing here waits for it |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The shared innovation | The approved write-up of the innovation, in the team's own terms. Open: what it must contain (open question 3) | Technology research & experiments, Technical Team (both context maps: "innovations discovered locally"); the Technical Team's intake (`tech:capability/product-team-innovation-intake`) | no, as *Proposed* |
+| The shared innovation | The approved write-up of the innovation, in the team's own terms, carrying the trial result when there is one (Experimentation & Innovation 14). Open: what else it must contain (open question 3) | Technology research & experiments, Technical Team (both context maps: "innovations discovered locally"); the Technical Team's intake (`tech:capability/product-team-innovation-intake`) | no, as *Proposed* |
 | A write-up not handed over | That the accountable role declined the drafted write-up | Local innovation (stays where the innovation is held) | no |
+| The harvested ontology | At a retirement, the product's ontology for reuse | Technical Team, through its innovation intake; and offered to the Shared semantic model registry (`tech:capability/semantic-model-registration`; Product Evolution 10) by the typed edge `innovation-sharing` triggers it, read as an offer and not an obligation (open register, pt-076); no context-map row names the registry for a harvest | no |
+| That the harvest is done | That the harvest at a retirement has been handed over | Product succession & continuity (`pt:capability/product-retirement-execution`, precondition 5) | no |
 
 No input or output is personal data as the sources describe them. That a write-up names no person and no customer is *Proposed* and has not been reviewed by Data Management & Security.
 
@@ -47,11 +63,17 @@ No input or output is personal data as the sources describe them. That a write-u
 
 ## Guarantees
 
-1. A write-up the Innovation liaison approves puts the innovation with the Technical Team in Technology research & experiments, in the team's own terms, where it can be taken in to generalize and reuse ("An innovation the Innovation liaison approves is handed to the Technical Team"; "The innovations of a product being retired are handed over in the same way"; both context maps; Technical context map, design rule 3).
-2. Nothing is handed to the Technical Team until the Innovation liaison has approved the write-up ("A write-up that is not approved hands nothing over").
+1. A write-up the Innovation liaison approves puts the innovation with the Technical Team in Technology research & experiments, in the team's own terms, where it can be taken in to generalize and reuse ("An innovation the Innovation liaison approves is handed to the Technical Team"; "The harvest of a product being retired comes first and covers reusable knowledge"; both context maps; Technical context map, design rule 3).
+2. Nothing is handed to the Technical Team until the Innovation liaison has approved the write-up ("A write-up that is not approved hands nothing over"). The approval is the Innovation liaison's alone; no consensus of the team is needed ("The Innovation liaison passes an innovation on without waiting for the team's consensus"; Product Evolution 1).
 3. Sharing assigns no intellectual property ("Sharing an innovation assigns no intellectual property"; `mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team`).
+4. Local innovation's part ends at the hand-over to `tech:journey/innovation-generalization-and-validation`; Local innovation keeps the record so that the outcome and credit reported back can be attached to it ("The hand-over ends Local innovation's part and the outcome comes back"; Product Evolution 5).
+5. At a retirement, the harvest covers innovations and reusable knowledge (the ontology, lessons) and is handed over before records are disposed of and the product is switched off ("The harvest of a product being retired comes first and covers reusable knowledge"; Product Evolution 10). Where the team has lost most of its people, the remaining members speak for it; if none remain, the role in Product portfolio management that holds the rebuild does ("A team that has lost most of its people still has someone to speak for it in a harvest"; Product Evolution 11).
+6. No trial is required before sharing; when a trial was run, the approved write-up carries its result ("A trial is optional and its result travels with the write-up"; Experimentation & Innovation 14).
+7. The adoption report the Technical Team sends back is attached to the innovation's record in Local innovation, beside the outcome and credit ("The origin team receives the adoption report"; Experimentation & Innovation 2). The operation `record-innovation-outcome-and-adoption-report` records them (open register, pt-062).
+8. The outcome of validating and generalizing the innovation and the credit for the discovery are sent to the origin team by `tech:capability/product-team-innovation-intake` alone, at stage 5 of `tech:journey/innovation-generalization-and-validation`; Local innovation's part ends at the hand-over, and stages 6 and 7 of `pt:journey/local-innovation-sharing` are removed (open register, pt-075 and tech-079).
+9. The harvested ontology is offered to `tech:capability/semantic-model-registration` by the typed edge from this capability, with no new stage; the offer carries no obligation on either side (open register, pt-076).
 
-It promises nothing about whether the Technical Team takes the innovation in, experiments with it, generalizes it or reports back (capability entry, open question 6), nor about whether another team adopts the result.
+It promises nothing about whether the Technical Team takes the innovation in or what it decides, nor about whether another team adopts the result; the report back of outcome and credit, and the adoption report, are the Technical Team's to give (Product Evolution 5; Experimentation & Innovation 2).
 
 ## Error behaviour
 
@@ -64,10 +86,11 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | The shared innovation is asked for and the drafted write-up has not been approved | `pt.not-ready.innovation-sharing-not-approved` | No innovation has been handed over (guarantee 2) | Take the drafted write-up to the Innovation liaison for approval |
 | The Innovation liaison declines the drafted write-up | `pt.declined.innovation-sharing-not-accepted` | Nothing is handed over; the innovation stays in Local innovation | Change the write-up and propose it again, or leave the innovation where it is |
 | Sharing is asked to assign intellectual property, or is treated as an assignment | `pt.not-permitted.sharing-assigns-no-intellectual-property` | No intellectual property is assigned (guarantee 3) | Take the assignment to Intellectual property support (Business Support Team), which prepares it for the Management Team's approval |
-| It must be said whether the innovation has to be trialled, or recorded as Durion IP, before it is shared, and no rule says | `pt.undecided.innovation-sharing-prior-steps` | Open: nothing is handed over on an assumed rule | Stop and raise the open question (open questions 1 and 2) |
+| It must be said whether the innovation has to be recorded as Durion IP before it is shared, and no rule says | `pt.undecided.innovation-sharing-prior-steps` | Open: nothing is handed over on an assumed rule. A trial is not a prior step (guarantee 6) | Stop and raise the open question (open question 2) |
 | The write-up would hold customer information or name a person, or it cannot be said what it must contain | `pt.undecided.innovation-write-up-content-undefined` | Open: nothing is handed over that holds such a fact | Stop and raise the open question (open question 3) |
-| At a retirement, reusable knowledge that is not an innovation held in Local innovation is to be harvested, or what the harvest needs no longer exists | `pt.undecided.retirement-harvest-scope-undefined` | Open: only innovations held in Local innovation are handed over | Stop and raise the open question (open question 6) |
 | The Technical Team cannot or does not take the innovation in | Open: the code belongs to the Technical Team's side | Open (open question 5) | Open |
+
+The row for `pt.undecided.retirement-harvest-scope-undefined` was removed: what the harvest covers and when it comes are settled (Product Evolution 10; guarantee 5).
 
 ## Rules enforced
 
@@ -82,8 +105,11 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Innovation sharing | triggers | Product Team innovation intake (`tech:capability/product-team-innovation-intake`) | The approved hand-over (guarantee 1) is what the intake receives; both context maps carry "innovations discovered locally" |
-| Product retirement execution (`pt:capability/product-retirement-execution`) | precedes | Innovation sharing | Journey stage 7 before stage 8. Mere order; whether the order is right is open (open question 6) |
+| Innovation sharing | precedes | Production infrastructure operation (`pt:capability/production-infrastructure-operation`) and Records disposal (`bss:capability/records-disposal`) | The harvest comes before switch-off and record disposal (Product Evolution 10). Replaces the earlier `precedes` from Product retirement execution to Innovation sharing; to be applied in the graphs |
+| Innovation capture (`pt:capability/innovation-capture`) | precedes | Innovation sharing | At a retirement, Innovation capture gathers the innovations and reusable knowledge first (Product Evolution 10); to be applied in the graph |
+| Innovation sharing | triggers | Semantic model registration (`tech:capability/semantic-model-registration`) | At the harvest stage of `pt:journey/product-retirement`, an offer and not an obligation, with no new stage (open register, pt-076); to be applied in the graph |
 | Innovation sharing | precedes | Product results reporting (`pt:capability/product-results-reporting`) | Journey stage 8 before stage 9. Mere order |
+| Innovation adoption reporting (`tech:capability/innovation-adoption-register`) | triggers | Innovation sharing | The adoption report sent to the origin team is attached to the innovation's record (guarantee 7; Experimentation & Innovation 2); in `pt:journey/local-innovation-sharing`, stage 7, which is removed (open register, pt-075); the adoption report is sent on the "innovations discovered locally" link and recorded here; to be applied in the graphs |
 
 ## Links
 
@@ -95,11 +121,11 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 ## Open questions
 
-1. Whether a local trial must come before sharing.
+1. *Settled (Experimentation & Innovation 14):* a local trial is optional; the write-up carries its result when there is one.
 2. Whether, and when, an innovation must be recorded as Durion IP before it is shared.
 3. What a write-up must contain, and whether it may hold customer information or name the member who made the discovery. *Proposed:* it names no person and no customer.
-4. Whether the team agrees by consensus what is shared, or the Innovation liaison's approval suffices.
-5. Whether the Technical Team may decline an innovation, what the team does then, and whether the outcome comes back to the team.
-6. At a retirement: what reusable knowledge is beyond the innovations held; whether the harvest can still be done after records are disposed of (stage 6) and the product is switched off (stage 7); and who holds the Innovation liaison role once the product is retired.
+4. *Settled (Product Evolution 1):* the Innovation liaison's approval suffices.
+5. Whether the Technical Team may decline an innovation at intake, and what the team does then. *Settled in part (Product Evolution 5; open register, pt-075 and tech-079):* the outcome and credit come back through the Technical Team's generalization and validation journey, sent by `tech:capability/product-team-innovation-intake`; contract open question 2 of the Technical Team's `innovation-generalization` is answered the same way.
+6. *Settled (Product Evolution 10 and 11):* the harvest covers innovations and reusable knowledge, comes before stages 6 and 7, and the remaining members, or else the rebuild's role in Product portfolio management, speak for the team. Who holds the Innovation liaison role is a role question, parked.
 7. Where in the Technical Team the innovation arrives: Technology research & experiments (both context maps) or Generalization & validation (the Product Team graph's edge from this capability).
 8. Whether an innovation referred as a new product idea is also shared, and in which order.

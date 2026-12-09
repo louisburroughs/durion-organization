@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
 ---
 
 # Agent confirmation and halt controls: capability contract
@@ -31,7 +32,7 @@ Promises a Product Team that the controls it is offered let it set its agent's a
 | --- | --- | --- | --- | --- |
 | The call for controls | That AI agent requirements or a Product Team's need call for controls on an agent's autonomy; in this journey, a team deploying an agent that needs to act on Durion systems or data | Open: no context-map row carries a Product Team's need into Automation & agent tooling (entry, open question 1) | no | always |
 | The autonomy requirements | What autonomy levels and checks the controls must make possible | Agent requirements drafting (same subdomain; `tech:journey/agent-control-tooling-release`, stage 1). Open: none is approved (entry, open question 4) | no | always |
-| The mapping onto the tool catalog | How the controls attach to the tools a generated catalog exposes | MCP generator maintainer (`tech:role/mcp-generator-maintainer`; graph, contributing role). Open: how a tool's confirmation requirement is declared (entry, open question 2) | no | to link to the tool catalog |
+| The mapping onto the tool catalog | How the controls attach to the tools a generated catalog exposes; a tool's confirmation needs are declared in `permissions.yaml` (Business Support decisions-steward-survey, Data Management & Security 3) | MCP generator maintainer (`tech:role/mcp-generator-maintainer`; graph, contributing role) | no | to link to the tool catalog |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to build and test |
 | Test data | Data used to test the controls | Open: which data may enter a sandbox is not stated (sandbox policy, Not settled) | Open | Open |
 | The verification or the decline | The Agent tooling engineer's decision on the built controls | Agent tooling engineer (`tech:role/agent-tooling-engineer`) | no | always, before any team relies on the controls |
@@ -59,25 +60,26 @@ Promises a Product Team that the controls it is offered let it set its agent's a
 4. The controls fix no autonomy level, confirmation requirement or automatic halt on a team's behalf; those come through the standards path or the team's own choice (fourth scenario; Technical domain map, Decisions from review, "Who owns AI governance for product AI agents?").
 5. The controls grant or revoke no identity or access; a halt leaves the agent's identity and access to Identity & access management (fifth scenario; `bss:journey/agent-and-service-identity-lifecycle`, stages 1, 2 and 6).
 6. Verified controls oblige no Product Team to adopt them; they become a recommendation only once entered in the register (one-register policy; Technical domain map, "Demonstrate, don't police").
+7. In a security incident the controls let the owning team halt its agent first, without waiting for anyone; Identity & access management suspends the agent's identity once triage confirms an incident, and the owning team restores the agent once the Security incident responder role agrees. The controls let the team restore; they do not restore on their own, and halting does not suspend the identity ("In an incident the owning team halts first and restores only once the Security incident responder agrees"; Data Management & Security 3).
+8. The controls read a tool's confirmation needs from its `permissions.yaml` entry and add none of their own ("Confirmation needs are read from permissions.yaml"; Data Management & Security 3).
+9. The same controls serve agents the Management and Business Support Teams run in corporate systems ("Corporate agents get the same controls"; Data Management & Security 3).
 
 ## Error behaviour
 
-`tech.not-ready.tooling-sandbox-not-ready` and `tech.undecided.sandbox-data-rules-not-stated` exist. `tech.undecided.agent-tooling-for-corporate-systems` is proposed in the same run by `tech:catalog/contract/agent-action-trail-tooling`; this contract also raises it. The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.not-ready.tooling-sandbox-not-ready` and `tech.undecided.sandbox-data-rules-not-stated` exist. `tech.undecided.agent-tooling-for-corporate-systems` is no longer raised here: corporate agents get the same controls (Data Management & Security 3). The other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Controls are to be built and nothing calls for them | `tech.not-ready.no-control-call-stated` | Nothing is built | States the requirement or the team's need |
 | Controls are to be built and no AI agent requirement states the autonomy levels and checks they must make possible | `tech.undecided.autonomy-levels-not-defined` | No autonomy level is fixed on an assumption (guarantee 4) | Stops and raises the open question with Agent requirements drafting (entry, open question 4) |
-| Controls are to be linked to the tool catalog and it is not decided how a tool's confirmation requirement is declared | `tech.undecided.confirmation-requirement-declaration` | Nothing is linked on an assumed declaration | Stops and raises the open question (entry, open question 2) |
 | Controls are to halt an agent with no person's approval and the rules for an automatic halt are not written | `tech.undecided.automatic-halt-rules-not-written` | No automatic halt is built in (guarantee 4) | Stops and raises the open question (entry, open question 3) |
 | Controls are to be built or tested and no tools-development sandbox is ready | `tech.not-ready.tooling-sandbox-not-ready` | Nothing is built or tested anywhere else (guarantee 2) | Asks the Sandbox steward for a sandbox and tries again |
 | Data is to be used to test the controls and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No data is used on an assumption | Stops and raises the open question |
 | Controls are asked for, or are to be relied on, and the Agent tooling engineer has not verified them | `tech.not-ready.agent-controls-not-verified` | They are available to no team (guarantee 1) | Puts the built controls to the Agent tooling engineer |
 | The Agent tooling engineer declines the built controls | `tech.declined.agent-controls-not-accepted` | The build does not stand; controls verified earlier are unchanged (guarantee 1) | Changes the build and proposes it again |
 | Built or verified controls are asked about, verified or declined and none exist | `tech.not-found.agent-controls-not-found` | Nothing is changed or returned; built controls are not returned as verified | Checks what is meant, or has controls built |
-| The capability is asked to set a team's autonomy level, confirm an action, halt, restrict or restore an agent, grant or revoke an identity or access, or require a team to adopt the controls | `tech.declined.outside-agent-confirmation-and-halt-controls` | None of it is done here (guarantees 2, 3, 5 and 6) | The Product Team operates its controls; Identity & access management handles identity and access |
+| The capability is asked to set a team's autonomy level, confirm an action, halt, restrict or restore an agent, grant, suspend or revoke an identity or access, or require a team to adopt the controls | `tech.declined.outside-agent-confirmation-and-halt-controls` | None of it is done here (guarantees 2, 3, 5, 6 and 7) | The owning team operates its controls and restores its agent once the Security incident responder agrees; Identity & access management suspends and revokes identity and access |
 | Verified controls are to go to a Product Team, or a team's need is to come in, and no context-map row carries it | `tech.undecided.agent-controls-route-to-teams` | Nothing crosses on an assumed link; the verified controls stay recorded here | Stops and raises the open question (entry, open question 1) |
-| The controls are asked for an agent or service in corporate systems, not a product's agent | `tech.undecided.agent-tooling-for-corporate-systems` | Nothing is offered for it on an assumption | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
 
@@ -95,7 +97,7 @@ Edges to other capabilities of `bss:journey/agent-and-service-identity-lifecycle
 | Agent confirmation and halt controls | parallel_with | Agent action trail tooling (`tech:capability/agent-action-trail-tooling`) | Both in stage 3, both built in Automation & agent tooling for a team's agent; no source shows either using the other's output |
 | Agent confirmation and halt controls | parallel_with | Production AI agent oversight (`pt:capability/production-ai-agent-oversight`) | Both in stage 3; the graph relates the controls to SRE's "operation of the controls", but no context-map row carries them to the team, so not `requires` (entry, open question 1) |
 
-Not reported: an edge with Permissions catalog maintenance and Permissions file tooling (stage 2), since whether a tool's confirmation requirement is declared in `permissions.yaml` is not decided (entry, open question 2); with Agent tool exposure (stage 1), which no source in this journey shows handing anything to the controls; and with Access revocation (stage 6), whose relation to a halt is open (entry, open question 7).
+Not reported: an edge with Permissions catalog maintenance and Permissions file tooling (stage 2); confirmation needs are now declared in `permissions.yaml` (Data Management & Security 3), so an edge there is for the graph to consider; with Agent tool exposure (stage 1), which no source in this journey shows handing anything to the controls; and with Access revocation (stage 6): the halt comes first and Identity & access management suspends the identity once triage confirms an incident (Data Management & Security 3), but no source names the capability that suspends, so no edge is reported.
 
 ## Links
 
@@ -107,10 +109,10 @@ Not reported: an edge with Permissions catalog maintenance and Permissions file 
 
 ## Open questions
 
-1. How the controls reach a Product Team, and a team's need reaches this subdomain (entry, open question 1); the first input and the second output are open.
-2. How a tool's confirmation requirement is declared (entry, open question 2); the third input is open.
+1. How the controls reach a Product Team, or another team for its corporate agents, and a team's need reaches this subdomain (entry, open question 1); the first input and the second output are open.
+2. Decided: in `permissions.yaml` (Data Management & Security 3; guarantee 8). Which tool actions need confirmation stays the Product Team's (entry, open question 2).
 3. Which wrong actions halt an agent automatically (entry, open question 3).
 4. Which autonomy levels exist while no AI agent requirement is approved (entry, open question 4); the second input is open.
-5. Whether the controls serve agents and services in corporate systems (entry, open question 5).
-6. Whether an agent is stopped in an emergency by its halt control or by revoking its access (entry, open question 7).
+5. Decided: corporate agents get the same controls (Data Management & Security 3; guarantee 9).
+6. Decided: the owning team's halt control stops the agent first; Identity & access management suspends its identity once triage confirms an incident; the owning team restores it once the Security incident responder agrees (Data Management & Security 3; guarantee 7).
 7. Which data may be used to test the controls; the fifth input is open.

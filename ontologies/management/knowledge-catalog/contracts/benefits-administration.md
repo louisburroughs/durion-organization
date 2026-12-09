@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
 ---
 
 # Benefits administration: capability contract
@@ -47,6 +48,7 @@ Promises a new employee whose employment record is open that the person is enrol
 1. The employee is enrolled, with the benefits provider, in the plans the employee chose ("A new employee is enrolled in the benefit plans the employee chose").
 2. The employee is enrolled only in plans that are on offer; the enrolment designs, adds and changes no plan ("Enrolment is only in plans that are on offer").
 3. The deductions that follow from the enrolment are passed to payroll processing and match the plans the employee is enrolled in ("The payroll deductions match the enrolment").
+4. When a plan's renewal fails, the current plan is extended and enrolments in it continue ("A failed renewal leaves enrolments in the current plans"; steward survey Human Resources 18).
 
 ## Error behaviour
 

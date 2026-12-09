@@ -17,6 +17,8 @@ sources:
   - pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog
   - pt:catalog/policy/catalog-updated-before-behavior-changes
   - bss:catalog/policy/access-follows-access-policy
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
 ---
 
 # Permissions catalog maintenance
@@ -58,12 +60,15 @@ Settled by the graph or an *Established* guideline:
 - No change to the record stands until the Contract and tool curator approves it (graph mode reason).
 - The record grants nobody access: authorization is enforced when an operation runs, and filtering the tool list is not access control (guidelines rule 9 and guide 5, *Established*). Enforcement in code is Product engineering's part (graph contributing role).
 
+Decided 7 December 2026 (steward survey):
+
+- Permissions come first: they are recorded before Agent tool exposure selects tools for the product's agent. Access capabilities (job-shaped bundles of permissions) sit here; the lexicon sits in MCP catalog generation (Product Ontology 7).
+- A missing or stale entry is reported as a finding to the team's release decision; it blocks only where an approved standard, or a check the team adopted into its own pipeline, makes it blocking (Product Ontology 10, as amended).
+
 Not settled (open questions):
 
-- Access capabilities (job-shaped bundles of permissions) and the generated lexicon that guide 8 proposes: no capability covers them (gap on stage 19).
 - Whether the record travels to Product engineering on the row "contracts, MCP catalog".
 - How the record relates to Business Support's access policy and to the security policy for agent identities (gap in Business Support's journey, stage 2).
-- Whether CI rejects missing or stale entries (guidelines rule 14, *Proposed*).
 
 ## Rules it depends on
 
@@ -86,7 +91,7 @@ Not settled (open questions):
 
 ## Open questions
 
-1. Where access capabilities and the lexicon sit (journey gap, stage 19). If they sit here, this capability gains outputs and operations.
+1. *Decided (Product Ontology 7):* access capabilities sit here; the lexicon sits in MCP catalog generation. This capability gains an output (access capabilities) and needs an operation for it, not yet designed.
 2. Whether `permissions.yaml` travels to Product engineering on the row "contracts, MCP catalog" (`pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog`, open question 3), or is Product engineering's own output from implementation metadata (guide 5).
 3. Business Support's journey uses this record to scope an AI agent's access, but no context-map row links Contracts & MCP tool catalog with Identity & access management.
 4. Whether the permissions are derived from the contracts (graph mode reason) or from the implementation (guide 5 generates OpenAPI "from the same implementation metadata"); for an existing product, which wins when they differ.

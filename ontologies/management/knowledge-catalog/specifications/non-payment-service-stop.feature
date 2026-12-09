@@ -12,10 +12,40 @@
 # rules: mgmt:catalog/policy/non-payment-stops-service-in-central-billing,
 #        mgmt:catalog/policy/billing-and-collection-through-the-standard-billing-service,
 #        pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-# Not covered, because undecided: how this capability and the Product Team's subscription payment terms
-# divide the work; when a stopped subscription ends and passes to off-boarding; what a stop withholds;
-# what the notice says. See Open questions in capabilities/non-payment-service-stop.md.
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5, 6)
+# Not covered, because undecided: the set period after which a stopped subscription ends, and the set
+# time after which a pending resumption becomes an incident (policy content, parked); what a stop
+# withholds; what the notice says. See Open questions in capabilities/non-payment-service-stop.md.
 Feature: Non-payment service stop
+
+  Scenario: The billing integration applies the stop and reports back
+    Given Revenue collection & billing operations has set a stop or a resumption in the billing service
+    When the product's billing integration applies it
+    Then the integration reports back that it took effect
+    And only then are the customer and the Product Team told it is in effect
+
+  Scenario: A paid customer whose resumption is pending is told so
+    Given a stopped customer's overdue fee has been collected
+    And the billing integration has not yet applied the resumption
+    When the customer asks about the service
+    Then the stopped-service status shows "paid, resumption pending"
+    And the answer, which AI may give from the status, says so
+
+  Scenario: A pending resumption past the set time becomes an incident
+    Given a customer's status has shown "paid, resumption pending"
+    When the set time has passed without the resumption applied
+    Then it becomes an incident for Revenue collection & billing operations
+
+  Scenario: A dispute of a stop returns to Revenue collection
+    Given a customer disputes a stop for non-payment with the Product Team's customer support
+    When the dispute is passed on
+    Then it returns to Revenue collection & billing operations
+
+  Scenario: A subscription stopped past the set period ends and passes to off-boarding
+    Given a customer's service has stayed stopped for non-payment past the set period
+    When the period ends
+    Then the subscription ends
+    And Customer success & accounts in the Product Team carries out off-boarding
 
   Scenario: Service is stopped when a failed payment is still unpaid after follow-up
     Given a customer's card payment failed or prepayment ran out

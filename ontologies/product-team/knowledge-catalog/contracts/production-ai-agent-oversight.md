@@ -19,6 +19,12 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development other 17)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
 ---
 
 # Production AI agent oversight: capability contract
@@ -36,6 +42,9 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 | The published retention period | How long AI agent logs are kept | Records management & retention (`bss:capability/retention-schedule-management`). Open: no context-map row; none is published (open question 4) | no | for a disposal |
 | Whether a legal hold covers the trail | That a hold covers entries, or that none does | Records management & retention (`bss:capability/legal-hold-handling`, guarantee 5). Open: no context-map row (open question 4) | no | for a disposal |
 | A model change notice | That a model the agent uses changes or is ending | Automation & agent tooling (Technical Team), through Product engineering (`tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`) | no | when a model changes |
+| The corrected rule and the released tools | That the rule a halted agent acted on is corrected, and the corrected tools are released | Catalog stewardship & change control (correction); Release deployment, DevOps (release) (Product Development 5) | no | before a halted agent returns to full service |
+| The Security incident responder's agreement | That the agent halted in a security incident may be restored to service | Security incident responder (`bss:role/security-incident-responder`), Security operations & incident response, Business Support Team (Data Management & Security 3) | no | before an agent halted in a security incident is restored |
+| Agent evaluation tooling | Evaluation tooling fit for a new model, when offered | Automation & agent tooling, Technical Team, on its own context-map row to SRE and Product engineering (Product Development 5; row not yet in the context maps) | no | when the team chooses, for a model change |
 
 ## Outputs
 
@@ -45,11 +54,15 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 | The agent's state | That the agent runs, is restricted or halted, as last approved | SRE; Product engineering | no |
 | The disposal of trail entries | That entries past their published period, with no hold, have been disposed of | SRE | Open: kinds of entry, not content |
 | Evidence of disposal | That disposal took place, of which entries, when | Records management & retention. Open (open question 5) | no |
-| The report of the agent's risk | The risk the team's own AI agent carries | Enterprise risk (Management Team), through [`sre-to-enterprise-risk-risk-from-own-ai-agents`](sre-to-enterprise-risk-risk-from-own-ai-agents.md) | no |
+| The report of the agent's risk | The risk the team's own AI agent carries, reported as an event (an AI-agent incident, customer data loss, an emergency) | Enterprise risk (Management Team), through [`sre-to-enterprise-risk-risk-from-own-ai-agents`](sre-to-enterprise-risk-risk-from-own-ai-agents.md) | no |
+| The periodic agent-risk input | The risk the team's own AI agent carries, as a periodic input to the team's risk report (open register, pt-029) | Project management, for `pt:capability/team-risk-reporting`; the context-map row is not yet drawn | no |
+| Agent activity | The agreed security events from what the agent did, forwarded by the team as holder, for security watch | Security monitoring, Business Support Team (Product Development other 18; Data Management & Security 1: each holder sends agreed security events). Open: which events are agreed, and how they reach Security monitoring, are Business Support's to decide; no context-map row yet | Open (open question 7) |
 
 ## Preconditions
 
-1. Before a restriction or a restoration takes effect: the Site reliability engineer has approved it (scenario "A restriction of the agent takes effect only once the Site reliability engineer has approved it"; graph candidate mode). For a restoration after a halt, who agrees is open (open question 1).
+1. Before a restriction or a restoration takes effect: the Site reliability engineer has approved it (scenario "A restriction of the agent takes effect only once the Site reliability engineer has approved it"; graph candidate mode). For a restoration after a halt in a security incident, the Security incident responder has also agreed (precondition 6); after any other halt, which role besides the Site reliability engineer agrees is open (open question 1).
+6. Before an agent halted in a security incident is restored to service: the Security incident responder has agreed (scenario "An agent halted in a security incident is restored only once the Security incident responder agrees"; Data Management & Security 3).
+5. Before a halted agent returns to full service: the rule it acted on has been corrected and the corrected tools have been released; until then it may run restricted, on the Site reliability engineer's approval (scenarios "A halted agent returns to full service only once its rule is corrected and the tools are released" and "A corrected agent returns to full service"; Product Development 5 and other 17).
 2. Before a disposal: the retention schedule publishes a period for AI agent logs and it has passed (scenario "Trail entries are disposed of only once their published period has passed and no hold covers them"; made true by `bss:capability/retention-schedule-management`). Not yet true.
 3. Before a disposal: no legal hold covers the entries (same scenario; made true by the check in `bss:capability/legal-hold-handling`).
 4. Before a disposal or a report takes effect: the Site reliability engineer has approved it (scenarios "Trail entries are disposed of ..." and "The team reports its own agent's risk to Enterprise risk"; graph candidate mode).
@@ -61,10 +74,14 @@ Promises the Product Team, Enterprise risk and whoever relies on Durion's record
 3. Trail entries are disposed of only once their published period has passed, no hold covers them and the Site reliability engineer has approved (scenario "Trail entries are disposed of only once their published period has passed and no hold covers them").
 4. No entry is disposed of while a legal hold covers it (scenario "A legal hold keeps the agent's action trail"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 5. No entry is disposed of on an assumed period; the need for a period is raised with Records management & retention (`bss:catalog/contract/records-disposal`, guarantee 4; no scenario of its own).
-6. The team's own report of its agent's risk goes to Enterprise risk on the Site reliability engineer's approval; the Technical Team's watch on model providers does not replace it (scenario "The team reports its own agent's risk to Enterprise risk"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 3).
+6. The team's own event report of its agent's risk (an AI-agent incident, customer data loss, an emergency) goes to Enterprise risk on the Site reliability engineer's approval; the Technical Team's watch on model providers does not replace it (scenario "The team reports its own agent's risk to Enterprise risk"; `pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent`, point 3).
 7. It corrects no catalog rule, watches no model provider, sets no retention period and places or lifts no legal hold (capability entry, Exceptions; no scenario).
+8. A halted agent never returns to full service before its rule is corrected and the corrected tools are released; meanwhile it runs restricted or stays halted (scenarios "A halted agent returns to full service only once its rule is corrected and the tools are released" and "A corrected agent returns to full service"; Product Development 5).
+9. In a security incident the team's own halt control stops the agent first, before Identity & access management suspends its identity once triage confirms the incident; the team restores the agent only once the Security incident responder agrees (scenario "An agent halted in a security incident is restored only once the Security incident responder agrees"; Data Management & Security 3).
+10. The agreed security events from the agent's activity are forwarded to Security monitoring; the trail itself is recorded by the Technical Team's trail tooling in the product (Data Management & Security 1; Product Development other 18; no scenario of its own).
+11. The AI-agent risk joins the team's periodic risk report as a periodic input sent through Project management on the Site reliability engineer's approval; an event keeps its own route to Enterprise risk (guarantee 6); what the periodic report holds is Enterprise risk's policy content and is not promised here (scenario "The agent's risk joins the team's periodic risk report"; open register, pt-029).
 
-It promises nothing about when the agent halts automatically, who agrees a return to service, or what a risk report contains (open questions 1, 2 and 6).
+It promises nothing about when the agent halts automatically, which role besides the Site reliability engineer agrees a return to service after a halt outside a security incident, or what a risk report contains (open questions 1, 2 and 6).
 
 ## Error behaviour
 
@@ -77,7 +94,9 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | A draft is looked for and none exists | `pt.not-found.agent-control-change-not-found` | Nothing is changed | Have it drafted |
 | The action trail is looked for and holds nothing for the period or action asked about | `pt.not-found.agent-action-trail-not-found` | Nothing is changed | Check the period; if actions are missing from the trail, treat it as a product incident |
 | It must be said which wrong actions halt the agent with no approval | `pt.undecided.agent-automatic-halt-rules` | Open; no halt is defined here | Stop and raise the open question (open question 2) |
-| The agent is to return to service after a halt and it must be said who agrees | `pt.undecided.agent-return-to-service-approver` | The agent stays halted or restricted | Stop and raise the open question (open question 1) |
+| A halted agent is to return to full service before its rule is corrected and the corrected tools are released (precondition 5) | `pt.not-ready.agent-correction-not-released` | The agent stays halted or runs restricted (guarantee 8) | Correct the rule through Catalog stewardship & change control and release the tools |
+| An agent halted in a security incident is to be restored and the Security incident responder has not agreed (precondition 6) | `pt.not-ready.agent-control-change-not-approved` (existing) | The agent stays halted or restricted (guarantee 9) | Ask Security operations & incident response for the Security incident responder's agreement |
+| The agent is to return to service after a halt outside a security incident and it must be said which role besides the Site reliability engineer agrees | `pt.undecided.agent-return-to-service-approver` | The agent stays halted or restricted | Stop and raise the open question (open question 1) |
 | The agent's behaviour must be checked against the AI standards and none is written | `pt.undecided.approved-standards-not-written` (existing) | Open | Stop and raise the open question with Standards (open question 3) |
 | The published period has not passed for the entries (precondition 2) | `pt.not-ready.product-records-retention-period-not-passed` | The entries are kept (guarantee 3) | Wait |
 | A legal hold covers the entries (precondition 3) | `pt.declined.product-records-under-legal-hold` | The entries are kept while the hold applies (guarantee 4) | Wait for Records management & retention to lift the hold |
@@ -117,7 +136,7 @@ Not reported: an edge with `bss:capability/records-disposal` (stages 3, 5 and 6)
 
 Question 1 is for the steward; the rest are parked.
 
-1. Who agrees the agent's return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Would change precondition 1 and add a scenario.
+1. Who agrees the agent's return to service after a halt (journey gap, `pt:journey/ai-agent-misbehaviour`, stage 5). Product Development 5 (7 December 2026) settles what must be in place first (precondition 5); it names no approver beyond the Site reliability engineer of precondition 1. Data Management & Security 3 settles it for a halt in a security incident: the Security incident responder agrees (precondition 6). Open for any other halt.
 2. Which wrong actions halt the agent automatically, with no approval; no rule is written.
 3. The AI standards are not written, and the rows that carry standards land in Product engineering, not SRE.
 4. No context-map row carries the retention schedule or legal hold notices to SRE.

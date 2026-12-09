@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
 ---
 
 # Workplace service management: capability contract
@@ -56,6 +57,7 @@ Promises the review of current systems and service performance that it receives 
 3. No support offering stands before the Workplace support agent has approved it, a declined one does not stand, and nothing is measured against a draft as if it were agreed ("How support is offered does not stand before it is approved").
 4. An approved support offering is within Business Support's security and access policies and has support grant no access ("The support offering stays within the security and access policies").
 5. It changes nothing in the workplace technology plan: the plan is changed in Workplace technology planning and agreed by consensus ("The measure informs the plan and changes nothing in it"). It resolves no support request (entry, Where it sits).
+6. The approved support offering is where the limits within which AI resolves a support request with no person present are set, and it keeps every effect that cannot be undone or that reaches outside for a person to confirm (Shared Operations 15, read with `mgmt:catalog/contract/workplace-user-support`, guarantee 8). No scenario; what the limits are is not recorded.
 
 ## Error behaviour
 
@@ -68,7 +70,7 @@ Promises the review of current systems and service performance that it receives 
 | The cost of support is needed and no source says where it is held or how it crosses | `mgmt.undecided.support-cost-source-not-defined` | Open; the summary gives no cost | Stops and raises the open question (entry, open question 3) |
 | The period holds no support requests to measure | `mgmt.not-found.support-requests-not-found-for-period` | Nothing is measured and nothing is assumed about performance | Checks the period. Open: what the review is told |
 | The security and access policies are not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question |
-| The support offering is to state the limits set for AI and they are not set | `mgmt.undecided.support-limits-not-set` (existing) | Open: whether they are part of the support offering | Stops and raises the open question (entry, open question 1) |
+| The support offering is to state the limits set for AI and they are not set | `mgmt.undecided.support-limits-not-set` (existing) | The limits are part of the approved offering (guarantee 6; Shared Operations 15); what they are is open | Stops and raises the open question (entry, open question 1) |
 | A drafted support offering would have support grant, change or remove access | `mgmt.not-permitted.access-granted-in-identity-access-management` (existing) | No support offering stands with that content (guarantee 4) | Removes it from the draft; access is asked of Identity & access management (Business Support Team) |
 | The summary, or a measure, is asked for by person | `mgmt.not-permitted.support-measure-by-person` | Nothing about a person is given (guarantee 2) | Asks for it by kind. Open: whether any measure by person is allowed (entry, open question 7) |
 | It is asked to change or agree the workplace technology plan | `mgmt.not-permitted.plan-change-sits-in-workplace-technology-planning` | Nothing in the plan is changed (guarantee 5) | Takes the matter to Workplace technology planning; the plan is agreed by consensus |

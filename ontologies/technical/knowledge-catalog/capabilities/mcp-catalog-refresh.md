@@ -20,6 +20,9 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - pt:catalog/capability/mcp-catalog-generation
   - pt:catalog/contract/mcp-catalog-generation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # MCP catalog refresh
@@ -70,13 +73,15 @@ Settled by a recorded decision, a domain or context map, a catalog contract, an 
 - **No permission is assumed and the catalog is not access control.** Authorization is enforced at execution time (guide 5, *Established*).
 - **The team runs it; the Technical Team runs nothing.** "Product Teams run their own pipelines and operations. The Technical Team provides the practices and the tooling" (Technical domain map, Delivery Practices & Tooling; scope decisions "DevOps, CI/CD & reliability" and "Production operations"). Anything the Technical Team runs while preparing an offer runs in its tools-development sandboxes ([policy](../policies/tools-development-sandboxes-are-non-production.md)).
 - **It binds no team.** Only approved standards bind a team ("Demonstrate, don't police"; open host service).
+- **Offered as a pipeline step, only once released after the permission-mapping test.** MCP tool generation releases a generator version only after testing its permission mapping against an approved standard applying Business Support's security policy; CI/CD practices & pipeline tooling then offers it as a pipeline step (decision, Product Ontology 19).
+- **On a fault, adopters are warned and advised, not required, to move.** Teams that adopted a step running a faulty generator version are warned at once with the risk and a workaround, and advised, not required, to move to a corrected version (decision, Product Ontology 19).
+- **Missing or stale inputs are left out and named.** Generation leaves out an operation with a missing input (no permissions entry, no maintained documentation standard), names it and marks the catalog incomplete; "stale" means out of step with the capability contract or the `OpenAPI.yaml` document (decision, Product Ontology 8).
 - **Not here:** writing and releasing generator versions (*MCP tool catalog generation*); the documentation and permissions checks ([entry](documentation-and-permissions-checks.md)); warning teams of a faulty generator (AI & Agent Engineering, this journey's stage 1); generating, owning, revalidating and exposing a product's catalog (the Product Team).
 
 Not settled; each is an open question:
 
 - The line with *Tool-catalog refresh in pipelines* (Open questions, 1).
-- What happens to an offered step that runs a faulty or withdrawn generator version (Open questions, 4).
-- What the step does with an operation that lacks documentation or a permissions entry, or with stale entries (Open questions, 5).
+- Which generator versions count as supported, and whether a withdrawn version's step leaves the offer (Open questions, 4).
 - Whether the step refreshes against the delivered or the deployed API version (Open questions, 6).
 
 ## Rules it depends on
@@ -111,8 +116,9 @@ None is needed. The step reads a product's operation descriptions and permission
 
 1. **The line with Tool-catalog refresh in pipelines.** Both graph descriptions say much the same; both capabilities sit in stage 2 of both Technical journeys. The cross-domain contract already gives MCP tool generation "which released generator version a step runs and what it reads and produces" and this subdomain "how the step is offered to Product Teams as pipeline tooling". *Proposed* (from this domain): packaging stays with *Tool-catalog refresh in pipelines*; this capability offers the packaged step to the teams, says which step runs which released version, and keeps the offer current. The alternative is to merge the two, which moves an owner. Needs agreement from `tech-ai-agent-engineering`.
 2. **The route to a team.** *Proposed:* "pipeline tooling, CI checks" (to DevOps), as the neighbouring cross-domain contract's Permitted interactions ("Offer the step to Product Teams as pipeline tooling") and the onward contract's open question 1 suggest. The alternative, "MCP generators" (MCP tool generation to Contracts & MCP tool catalog), is left open by the neighbouring entry. That onward contract's Exposed table lists only the dependency watch tooling so far. Needs agreement from `pt-product-ontology` and `tech-ai-agent-engineering`.
+2a. *Applied* (Delivery Practices & Tooling 4, under open register tech-033): a step is released like any pipeline tooling, directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder. Question 2 stays open for the row "MCP generators".
 3. **The graph's destination.** The graph names Contracts & MCP tool catalog as the destination of the refreshed catalog; no row runs there from this subdomain, and the catalog never leaves the team. Whether the relation is only descriptive is not recorded.
-4. **A faulty or withdrawn generator version.** This journey starts with notice of a fault or withdrawal, and `tech:journey/generator-fault-correction` releases a corrected generator into the refresh step. No source says whether an offered step that runs a faulty version is withdrawn from the offer, kept with a warning, or simply superseded, nor which versions count as supported. No scenario states it.
-5. **Missing or stale inputs.** Rule 8 (*Established*) requires both for every operation; rejection in CI is rule 14 (*Proposed*). Whether the step stops, leaves the operation out or reports it is not decided (the same question as the neighbouring entry's open question 3 and `pt:catalog/capability/mcp-catalog-generation`, open question 1).
+4. **A faulty or withdrawn generator version.** *Partly closed* (Product Ontology 19): on a fault, adopting teams are warned at once with the risk and a workaround, and advised, not required, to move. Still open: which versions count as supported, and what happens to the offer of a withdrawn version. Earlier text: This journey starts with notice of a fault or withdrawal, and `tech:journey/generator-fault-correction` releases a corrected generator into the refresh step. No source says whether an offered step that runs a faulty version is withdrawn from the offer, kept with a warning, or simply superseded, nor which versions count as supported. No scenario states it.
+5. *Closed* (Product Ontology 8): an operation with a missing input is left out, named, and the catalog marked incomplete; "stale" means out of step with the capability contract or `OpenAPI.yaml`. Earlier text: Rule 8 (*Established*) requires both for every operation; rejection in CI is rule 14 (*Proposed*). Whether the step stops, leaves the operation out or reports it is not decided (the same question as the neighbouring entry's open question 3 and `pt:catalog/capability/mcp-catalog-generation`, open question 1).
 6. **Delivered or deployed version.** Guide 5's proposed CI controls refresh against the deployed API version; the graph and rule 8 say "on every delivery".
 7. **Role question, parked:** who holds the Pipeline tooling engineer role is for the Management domain map's open questions.

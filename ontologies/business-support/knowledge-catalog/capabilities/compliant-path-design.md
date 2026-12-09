@@ -13,6 +13,7 @@ sources:
   - bss:catalog/capability/legal-constraint-explanation
   - bss:catalog/contract/legal-constraint-explanation
   - bss:catalog/contract/data-protection-impact-checks
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
 ---
 
 # Compliant-path design
@@ -58,10 +59,11 @@ Settled by a recorded source:
 - **The judgement of what is compliant is the outside service's**; a role holder works with it and the team (graph mode reason; policy).
 - **The team's work stays with the team.** Its marketing, analysis and any change to its product or plan are carried out by the team (journey outcome; domain map, Marketing & Analytics Enablement: teams "produce their own marketing and their own analytics").
 - **Privacy is checked in Data Management & Security.** Whether a plan meets the published privacy requirements, and the privacy-side compliant path, come from [Data protection impact checks](data-protection-impact-checks.md), used beside this capability at stage 4 (journey `hands_to`).
+- **Referral from method help** (decided 7 December 2026, Marketing & Analytics Enablement 15). The method steward refers a legal question raised in method help to Legal; the alternatives go to the team subdomain that asked.
+- **No compliant path found** (same decision). The team decides with Legal's advice on record, and legal obligations still bind.
 
 Not settled; each is an open question below:
 
-- No compliant alternative can be found.
 - The constraint is a matter only the Management Team's Compliance can settle.
 - The team keeps to its blocked path.
 - The asker is a team or subdomain no context-map row connects to Regulatory & compliance advisory for this.
@@ -93,8 +95,8 @@ The RAG holds no source on the legal constraints that marketing or analytics met
 
 ## Open questions
 
-1. **Who the asker is in this journey, and by which link.** The context-map row runs to the Product Team's Product roadmap & improvement; the graph names Go-to-market as the typical requester; in this journey the question comes from a team's Marketing or Business analytics while applying a method (stage 3), or from the Management Team (trigger), or through Marketing & Analytics Enablement. No row carries compliant-path design to Marketing, Business analytics, the Management Team or Marketing methods & training.
-2. **When no compliant alternative is found**, what follows is not recorded (also `bss.undecided.no-compliant-path-found`, raised by Data protection impact checks).
+1. **By which link the alternatives reach the asker in this journey.** Partly closed by Marketing & Analytics Enablement 15: the method steward refers the question and the alternatives go to the team subdomain that asked. The context-map row runs to the Product Team's Product roadmap & improvement; the graph names Go-to-market as the typical requester; in this journey the question comes from a team's Marketing or Business analytics while applying a method (stage 3), or from the Management Team (trigger), or through Marketing & Analytics Enablement. No row carries compliant-path design to Marketing, Business analytics, the Management Team or Marketing methods & training.
+2. *Closed by Marketing & Analytics Enablement 15:* when no compliant alternative is found, the team decides with Legal's advice on record, and legal obligations still bind. `bss.undecided.no-compliant-path-found` is still raised by Data protection impact checks.
 3. **A reserved matter.** Where the constraint can only be settled by the Management Team's Compliance, no capability covers the referral (`bss:journey/compliant-path-design`, stage 6 gap).
 4. **A team that keeps to its blocked path.** No source says what follows; this capability gates nothing.
 5. **Where legal and privacy sides meet.** The glossary holds "Compliant-path design" (this capability) and "Compliant path" (given with a data protection impact check); whether one alternative must meet both, and who brings them together, is not recorded.

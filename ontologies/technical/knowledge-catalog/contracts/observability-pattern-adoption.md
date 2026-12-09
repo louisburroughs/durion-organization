@@ -18,6 +18,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-077)
 ---
 
 # Observability pattern adoption: capability contract
@@ -32,6 +35,7 @@ Promises every Product Team's SRE that an observability practice offered by the 
 | The fit with reliability practices | Whether the drafted practice fits the reliability practices on offer | Reliability practice engineer (`tech:role/reliability-practice-engineer`; graph, contributing role) | no | Open: whether it is needed before approval (open question 3) |
 | A drafted observability practice | The practice drafted from the pattern, with AI | Reliability & observability practices, same subdomain | no | always |
 | The approval or the decline of the practice | The Observability tooling engineer's decision on the drafted practice | Observability tooling engineer (`tech:role/observability-tooling-engineer`) | no | always, before a practice is offered |
+| Notice that a pattern is revised or withdrawn | That a retired reference architecture's observability pattern has been revised or withdrawn | Reference architectures & patterns (Reference architecture publication; decision, Architecture & Standards 12; row "observability patterns") | no | when a reference architecture is retired |
 
 ## Outputs
 
@@ -41,6 +45,7 @@ Promises every Product Team's SRE that an observability practice offered by the 
 | An offered observability practice | A practice Product Teams can use to observe their running products | SRE, Product Teams (context-map row "observability practices & tooling", out to the team); read in Reliability monitoring (`pt:catalog/contract/reliability-monitoring`, Inputs, "Observability practices and tooling") | no |
 | That a practice is offered to no team | That the draft was declined or is not approved | Whoever drafted or asked for it | no |
 | Tooling for an offered practice | Open: whether provided here or in Monitoring tooling provision (open question 2) | Open | no |
+| The Observability tooling engineer's view on a pattern | The view given when consulted on an observability pattern before a reference architecture is published; the Reference architect role approves the pattern (decision, Architecture & Standards 11) | Reference architectures & patterns; Reference architect (`tech:role/reference-architect`). The existing row "observability patterns" between the two subdomains is made two-way (open register, tech-077, 9 December 2026): the return flow is "consultation on a pattern by the Observability tooling engineer role, before it is approved", added to the existing direction (observability patterns and notice of withdrawal); decided jointly with `tech-architecture-standards`. The cartographer redraws the row | no |
 
 ## Preconditions
 

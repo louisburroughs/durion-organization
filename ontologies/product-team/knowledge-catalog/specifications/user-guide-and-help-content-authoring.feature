@@ -7,11 +7,13 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Launching a product or major release to market", stage 4;
 #          "Keeping help content in step with the product", stages 3 and 5; "Preparing customers and support for a release",
 #          stages 2 and 4);
-#          pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge
-# Not specified because undecided: who checks the accessibility of help content; how the readiness of content reaches
-#          launch coordination and what "ready" means; how content reaches customers; whether it passes the disclosure
-#          gate; where describing the product ends and publishing catalog content begins; what becomes of content
-#          written from an entry later corrected. See Open questions in capabilities/user-guide-and-help-content-authoring.md.
+#          pt:catalog/contract/catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10 and 11; Go-to-Market 10 and 11; Product Ontology 14);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
+# Not specified because undecided: which accessibility standard binds in law; what "ready" means for a launch;
+#          whether it passes the disclosure gate; where describing the product ends and publishing catalog content
+#          begins; what becomes of content written from an entry later corrected.
+#          See Open questions in capabilities/user-guide-and-help-content-authoring.md.
 Feature: User guide and help content authoring
   Writing and maintaining user guides and help content from the product's approved catalog.
 
@@ -42,6 +44,25 @@ Feature: User guide and help content authoring
 
   Scenario: The state of the help content for a release is known at the launch readiness check
     Given a new product or major release is to be launched
-    And help content for the release has been asked for
+    And help content for the release has been asked for through release education readiness
     When the team checks its readiness across sales, support and education
-    Then the Education content author can state whether the help content for the release has been approved
+    Then the Education content author confirms explicitly whether the help content for the release has been approved
+    And the launch's readiness check takes that state from the result of release education readiness, not from this capability directly
+
+  Scenario: Approved help content is published from one source to the help centre and in-product help
+    Given a guide or piece of help content has been approved
+    When it is published
+    Then it is published from one source both to the support desk's help centre and as in-product help
+    And the team may publish it to further channels it has chosen for its product
+
+  Scenario: Help content is checked for accessibility when it is approved
+    Given a draft guide or piece of help content is at the Education content author's check
+    When the content is checked for approval
+    Then its accessibility is checked, using Product design & UX's Accessibility design and the Technical Team's accessibility practice guidance
+    And content that fails the accessibility check is not approved
+
+  Scenario: Content found lagging is rewritten here and published at release
+    Given Help content currency has found help content affected by a catalog change ahead of the product's behaviour
+    When the Education content author rewrites it and approves the rewrite in step with the catalog
+    Then the rewritten content is published at release and not before
+    And on a rollback of the release the content reverts

@@ -13,6 +13,9 @@
 # rules: pt:catalog/policy/team-decides-service-credits-and-refunds,
 #        pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit,
 #        bss:catalog/policy/financial-advice-is-advisory
+# decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7);
+#            ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7, 10 and 11);
+#            ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 # Not covered, because undecided: a credit or refund above the team pricing limit, and how one is counted against a
 # limit with no value; whether the decision is one role's or the team's by consensus; a credit or refund due at a
 # subscription's ending or a product's wind-down; a refund that is not issued, fails or is returned; how the cost
@@ -52,3 +55,28 @@ Feature: Service credit and refund decisions
     When a separate limit for credits and refunds is asked for
     Then none is applied
     And the team pricing limit that Governance sets and Business Support publishes is the one the decision falls under
+
+  Scenario: A credit or refund above the team pricing limit goes to the Management Team
+    Given a case for a credit or refund
+    And the credit or refund is above the team pricing limit, by the one limit check against the value published in the service catalog
+    When the team plans it
+    Then the Management Team decides it, as for signature
+    And nothing above the limit is passed to Revenue collection & billing operations on the team's decision
+
+  Scenario: A service credit after a breach is decided here within the team pricing limit
+    Given a breach has affected a customer and a service credit, including one in a settlement, is asked for
+    When the credit is within the team pricing limit
+    Then it is decided in Customer success & accounts by this capability, and no other capability decides it
+    And a credit above the limit is decided by the Management Team
+
+  Scenario: A decision commits no spend the agreed budget does not hold
+    Given a credit or refund has been decided
+    When it is passed on
+    Then it commits no spend outside the team's agreed budget
+    And its cost reaches the team from the books once issued, as a cost that reduces net subscription profit
+
+  Scenario: At a wind-down, refunds of unused prepayments are not decided here
+    Given a product is being wound down under a retirement decision
+    When unused prepayments are to be refunded
+    Then they are refunded by rule under the retirement decision and not decided here
+    And a discretionary credit is still decided in Customer success & accounts until the team is gone, and by Product portfolio management after that

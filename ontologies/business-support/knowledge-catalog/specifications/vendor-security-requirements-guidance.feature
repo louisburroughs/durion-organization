@@ -6,13 +6,14 @@
 #          ontologies/business-support/domain-models/domain-map.md (Procurement Advisory; scope decisions "Procurement" and "Funding"),
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; row "vendor security requirements"),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/vendor-security-check, outcome),
-#          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions)
+#          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12; People Enablement 10)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers what follows when a vendor does not meet a requirement, which evidence is acceptable, whether a
-# check must come before the team's choice or the contract, which of this capability and Vendor security requirements
-# holds the check, how the security check and the privacy impact check combine, or a team that is not a Product Team:
-# each is an open question in the capability entry.
+# No scenario covers which evidence is acceptable, what follows a "not met" for a vendor other than a recruiting partner
+# handling personal data, which of this capability and Vendor security requirements holds the check, how the security
+# check and the privacy impact check combine, or a team that is not a Product Team: each is an open question in the
+# capability entry.
 Feature: Vendor security requirements guidance
   Explains the security requirements vendors must meet and helps a team check a vendor against them.
   The team decides what to do about the vendor; the guidance never becomes a purchase decision.
@@ -46,3 +47,32 @@ Feature: Vendor security requirements guidance
     When the vendor is checked against the vendor security requirements
     Then the result covers the published vendor security requirements only
     And the privacy requirements remain those published in Privacy & data protection
+
+  Scenario: The data classification sets which requirements apply
+    Given the data the vendor will handle has a classification
+    When the team asks which security requirements the vendor must meet
+    Then the requirements explained are those the classification makes apply
+
+  Scenario: The check comes before the team's choice
+    Given a team has asked for help checking a vendor it is considering
+    When the result of the check is approved
+    Then the result reaches the team before it chooses the vendor
+
+  Scenario: A recruiting partner who handles personal data is engaged only after the check
+    Given a recruiting partner the team would engage will handle personal data
+    And the owning team has accepted no risk in writing and no exception is recorded in Security policy & risk
+    When the vendor security check of the partner is not met
+    Then the partner is not engaged
+    And another partner is sought
+
+  Scenario: A recruiting partner who fails the check is engaged only on a written risk acceptance or a recorded exception
+    Given a recruiting partner the team would engage will handle personal data
+    And the vendor security check of the partner is not met
+    When the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk
+    Then the partner may be engaged
+    And no risk above appetite is accepted by anyone
+
+  Scenario: A changed requirement starts a re-check of a recruiting partner
+    Given a recruiting partner who handles personal data has been checked
+    When a vendor security requirement that applies to the partner changes
+    Then the partner is checked again against the changed requirement

@@ -64,7 +64,8 @@ operations:
       in hiring, an interest in a candidate while the team selects.
     when_not_to_use: >-
       Never use it to declare for a member, and never for an interest someone else has raised that the member
-      has not declared: what follows there is open. It does not say whether the member must stand aside,
+      has not declared: anyone may raise a stake, but the member declares it and stands aside (Management steward
+      survey, Team Management 10), and the handling is judged and recorded only if the stake is disputed. It does not say whether the member must stand aside,
       and it never judges a candidate.
     inputs:
       - fact: "Which matter is before the team for a consensus decision"
@@ -82,12 +83,11 @@ operations:
         to: "tech:role/consensus-facilitator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 8]
     errors:
       - "tech.not-ready.no-matter-under-decision"
       - "tech.not-found.conduct-code-or-rule-not-available"
       - "tech.not-permitted.declaration-not-by-the-member"
-      - "tech.undecided.interest-identified-not-declared"
       - "mgmt.undecided.personal-stake-in-decision"
     permission: "tech:permission/conduct-and-conflict-of-interest-application/record-interest-declaration"
     callers:
@@ -122,7 +122,7 @@ operations:
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5]
+    guarantees: [3, 4, 5, 7]
     errors:
       - "tech.not-ready.no-matter-under-decision"
       - "tech.not-ready.interest-not-declared"
@@ -135,7 +135,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "When the rule requires a member to stand aside, and what happens when too few members remain, are not recorded (contract open questions 1 and 5)."
+    open_note: "In a selection a member who declares an interest stands aside until Governance's rule is recorded, and too few remaining takes the failed-hiring route (Team Management 7). Outside a selection, when the rule requires standing aside and what happens when too few remain are not recorded (contract open questions 1 and 5)."
 
   - id: "tech:operation/conduct-and-conflict-of-interest-application/list-declared-interests"
     purpose: "List, for one matter, which members have declared an interest and which have stood aside."

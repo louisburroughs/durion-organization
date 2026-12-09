@@ -164,6 +164,43 @@ operations:
     open: false
     open_note: ""
 
+  - id: "tech:operation/monitoring-tooling-provision/issue-fault-warning"
+    purpose: "Warn the adopters of a version of the monitoring tooling that it is faulty, using the one register of recommendations and adoptions."
+    kind: command
+    when_to_use: >-
+      Use it when a fault is found in a version of the monitoring tooling offered here. The warning says
+      what is affected and what teams can do; a corrected version follows through the approve operation.
+    when_not_to_use: >-
+      Not for a packaged innovation (that goes through Adopter fault notification) and not for a fault in
+      the agent action trail component, which Automation & agent tooling warns about. It repairs nothing
+      in any product and requires no team to move.
+    inputs:
+      - fact: "An offered version of the monitoring tooling"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "A warning of a fault in delivery tooling"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "tech.not-found.monitoring-tooling-version-not-found"
+    permission: "tech:permission/monitoring-tooling-provision/issue-fault-warning"
+    callers:
+      roles:
+        - "tech:role/observability-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/observability-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the adopters named in the one register are warned of the fault (decision, Experimentation & Innovation 4; open register tech-031)."
+    open: false
+    open_note: ""
+
   - id: "tech:operation/monitoring-tooling-provision/list-monitoring-tooling"
     purpose: "List the versions of the monitoring tooling offered to Product Teams."
     kind: query

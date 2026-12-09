@@ -13,6 +13,13 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/lawsuit-and-claim-intake
   - bss:catalog/contract/regulatory-compliance-advisory-to-disputes-claims-legal-advice-and-case-support
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
 ---
 
 # Outside counsel instruction
@@ -50,6 +57,11 @@ Settled by the sources:
 - A Management role instructs outside counsel and works with the result; the legal judgement is counsel's (policy, point 6).
 - AI compares firms, drafts instructions and reviews bills; a role holder chooses and instructs (graph, mode reason; candidate).
 - Counsel's invoices are paid in Payables, not here (graph edge; journey stage 9).
+- There is one outside counsel relationship for the corporation; Disputes & claims instructs counsel within it and sets up none of its own (steward survey, Business Support, People Enablement 17 and Legal 17). Whether that means one firm is not stated.
+
+- *Decided 9 December 2026 (open register, mgmt-056):* this capability is not widened beyond disputes and government inquiries. Instructing financing counsel is the separate candidate capability `mgmt:capability/financing-counsel-instruction` in Capital planning (Finance & Investor Relations), which triggers `mgmt:capability/corporate-purchasing`; this capability is kept for disputes and inquiries only.
+- Counsel for a financing (financing documents, offering filings) is not instructed here: it is engaged through Corporate purchasing, instructed by Finance & Investor Relations, and this capability is unchanged. A financing that becomes a dispute is handed to Disputes & claims; one that becomes a regulator inquiry is led by Compliance, with the instructing subdomain supplying facts and records (decided 9 December 2026, conflict 26; no role id added).
+- Which Finance & Investor Relations subdomain instructs financing counsel is decided by the matter (decided 9 December 2026, open point 5): New investor relations for a raise from new investors, Capital planning for a credit facility or other planned capital with no investor audience, Existing investor relations for matters with existing shareholders. Finance & Investor Relations decides which applies, and one instructing subdomain is named and recorded for each engagement, so a financing that becomes a dispute has one clear point to hand over from. Legal advises and does not instruct. Disputes & claims does not reinstruct financing counsel unless the dispute takes the matter over; its own instructions under Risk & Compliance 14 are unchanged.
 
 Not settled; each is an open question:
 
@@ -82,12 +94,12 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Whether the engagement of counsel is always a corporate purchase placed in Procurement, and the order of the instruction and the order at stage 5; no context-map row carries a need from Disputes & claims to Procurement. Needs agreement from `mgmt-shared-operations`.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 14):* Disputes & claims instructs outside counsel for disputes and for government inquiries, through Corporate purchasing in Procurement. Still open: the order of the instruction and the order at stage 5, and the context-map row carrying the need from Disputes & claims to Procurement (needs agreement from `mgmt-shared-operations`).
 2. Who signs the engagement with the firm, and against which delegated limit; the limits have no values. Needs agreement from `mgmt-strategy-governance`.
-3. Whether the insurer chooses or approves counsel, or pays it directly. For the steward: it could change who acts at stage 5 of `mgmt:journey/lawsuit-defence` and the outcome of the instruction scenario.
+3. *Decided in principle (steward survey Risk & Compliance 14):* where a claim is insured, counsel follows the policy's consent terms, checked through Insurance programme management. Still open: the terms (no policy recorded), and whether the insurer pays counsel directly.
 4. What choosing a firm tests (expertise, the places where it may act, a conflict of interest); nothing is recorded.
 5. Who approves counsel's bill for payment, and how the reviewed bill reaches Payables (no context-map row from Disputes & claims to Payables; counsel's invoice arrives on the Suppliers row). Needs agreement from `mgmt-finance-investor-relations`.
-6. Whether Business Support's third-party expert service's analysis may go to counsel in the briefing, or only the legal background and earlier advice (raised by `bss-legal`; the graph names background and earlier advice).
+6. Whether Business Support's third-party expert service's analysis may go to counsel in the briefing, or only the legal background and earlier advice (raised by `bss-legal`; the graph names background and earlier advice). Steward survey Risk & Compliance 15: once counsel is instructed the case rests on counsel's analysis, with Legal supplying history and earlier advice; whether an earlier analysis counts as history is not stated.
 7. What follows when counsel cannot act, does not deliver or is replaced.
 8. Who besides the coordinator may read an engagement and its instructions, which are confidential.
 9. Outside evidence is missing; see the notes of this run (`evidence_needed`). No law is stated here.

@@ -13,6 +13,7 @@ sources:
   - pt:catalog/policy/team-designs-its-own-product
   - pt:catalog/contract/customer-need-synthesis
   - pt:catalog/contract/consensus-decision-making
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 13)
 ---
 
 # Customer experience design
@@ -61,10 +62,12 @@ Settled by a recorded rule:
 - **A draft is not the team's design.** A design or improvement plan stands as the team's only once the team has agreed it by consensus; there is no vote and no tie-breaker ([consensus, not voting](../invariants/consensus-not-voting.md); graph mode reason).
 - **The product's interface is designed in Product design & UX.** Aligning with the customer experience does not design or change the product's interface or its design system; that sits in Product design & UX ([the team designs its own product](../policies/team-designs-its-own-product.md), statement 1).
 
+- **A clash is settled by the team's consensus.** A design-system change reaches engineering after accessibility review, usability testing and alignment; a clash with the agreed customer experience is settled by team consensus (steward survey, Product Development 13).
+- **With no agreed customer experience design, the alignment is recorded as not applicable** (Product Development 13).
+
 Not settled; each is an open question:
 
-- What follows when the interface change and the agreed customer experience design differ: which side changes, and whether rollout waits.
-- What happens when an interface change is to be aligned and the team has no agreed customer experience design.
+- Which side changes on a clash, and whether rollout waits while the team reaches consensus.
 - What a customer experience design and an improvement plan must contain, and how often the team revisits them.
 
 ## Rules it depends on
@@ -93,9 +96,9 @@ The specification and contract are written for `pt:journey/design-system-upkeep`
 
 ## Open questions
 
-1. **Misalignment.** When an interface change and the agreed customer experience design differ, which side changes, who decides, and whether rollout (`pt:journey/design-system-upkeep`, stage 5) waits. It would change the journey's stage 4 outcome.
+1. **Misalignment.** Partly settled (Product Development 13): the team settles a clash by consensus. Still open: which side changes, and whether rollout (`pt:journey/design-system-upkeep`, stage 5) waits meanwhile. It would change the journey's stage 4 outcome.
 2. **No row to Product design & UX.** No context-map row carries the in-product experience to Customer success & accounts, or the alignment back, although the graph and both journeys join them.
-3. **No agreed design.** What happens when an interface change is to be aligned and the team has not agreed a customer experience design.
+3. **No agreed design.** Settled (Product Development 13): the alignment is recorded as not applicable.
 4. **Content and cadence.** What a customer experience design and an improvement plan contain, and how often they are revisited. *Proposed:* the design names, by stage of the customer's life (onboarding, support, account reviews, renewal), the experience intended and the stated needs it answers; the plan lists the improvements the team has agreed.
 5. **Accessibility.** Which accessibility requirements bind the product is not decided (journey-map gap, `pt:journey/design-system-upkeep`, stage 3); this entry claims no conformance.
 6. **Putting the design to the team.** No context-map row runs from Customer success & accounts to Consensus decisions & escalation; the journey uses Consensus decision-making at stage 4.

@@ -14,6 +14,11 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - mgmt:rag/research-note-employment-eligibility
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-090)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-092)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
 ---
 
 # Employment eligibility verification: capability contract
@@ -24,7 +29,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The hire approved on condition | The selected person's identity, and that the hire is approved on condition that eligibility is verified | New-hire intake (Talent acquisition); held in Employment & separation (candidate placement) | yes | always |
+| The selected person, with the conditional offer accepted | The selected person's identity, and that the person holds an accepted offer conditional on the published conditions (conditional offer first; open register mgmt-094) | New-hire intake (Talent acquisition); held in Employment & separation | yes | always |
 | That the offer is accepted | A fact about the hire. The Management Team makes the offer, in Talent acquisition, on the team's selection (decision of 4 December 2026) | Offer of employment (Talent acquisition; proposed capability), through new-hire intake | yes | always |
 | The published condition on the right to work | What the verification tests | Conditions of employment publication (Talent acquisition) | no | always |
 | The jurisdiction where the person will work | The place the right to work is tested for. Open: the US states are not listed | Open: the work-location record sits in Employment & separation | yes | always |
@@ -39,7 +44,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 ## Preconditions
 
 1. The right to work in the jurisdiction is a published condition of employment (`mgmt:capability/conditions-of-employment-publication`; specification, first two scenarios). It is an example in the decision, not yet a published condition (entry, open question 2).
-2. The hire has been approved on condition that eligibility is verified (`mgmt:capability/new-hire-intake`; "Eligibility is verified after the offer is accepted").
+2. New-hire intake has received the selected person (`mgmt:capability/new-hire-intake`). Eligibility is verified after the offer is accepted and before the hire approval and the employment agreement (open register mgmt-094); the hire is approved on the published conditions only, once the results are in.
 3. The selected person has accepted the offer (same scenario; decision "When is employment eligibility verified ...?"). The offer is the Management Team's, made in Talent acquisition on the team's selection (decision "Who makes the offer to the person a team has selected: the team or the Management Team?"; `mgmt:capability/offer-of-employment`, proposed capability).
 
 ## Guarantees
@@ -56,8 +61,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 | --- | --- | --- | --- |
 | No published condition calls for the verification | `mgmt.not-ready.no-published-condition` | No verification is started and the hire is not tested on it | Intake proceeds on the conditions that are published |
 | The offer is not accepted yet | `mgmt.not-ready.offer-not-accepted` | No verification is started | Waits for the acceptance |
-| The verification finds the condition not met | `mgmt.declined.published-condition-not-met` (raised by intake on this outcome) | Intake has been told "not met". Open: what happens to an agreement already signed | See `mgmt.undecided.eligibility-unverified-after-agreement` |
-| The verification cannot be completed before or at the start of work | `mgmt.undecided.eligibility-unverified-after-agreement` | The condition on the approval is not met. Open: what happens to the agreement and the hire (Management journey, stage 5 gap) | Stops and raises the open question |
+| The verification finds the condition not met, or cannot be completed | `mgmt.declined.published-condition-not-met` (raised by intake on this outcome) | Intake has been told "not met". Intake declines the hire on that published condition and on no other ground; the conditional offer lapses by its own condition; no employment agreement is prepared and nothing is handed to the team (open register mgmt-095) | The team is told the hire does not proceed; its hiring journey returns to selection, then sourcing (Product Team route) |
 
 ## Rules enforced
 
@@ -86,7 +90,7 @@ Employment agreements `precedes` this capability; that edge is in the agreements
 
 ## Open questions
 
-1. What follows when eligibility is not verified after the agreement is signed is a recorded gap (Management journey, stage 5); this contract cannot state a guarantee for it.
+1. Settled (open register mgmt-095): when eligibility is not verified, intake declines the hire on that published condition, the conditional offer lapses, no agreement is prepared and nothing is handed to the team. `mgmt.undecided.eligibility-unverified-after-agreement` is retired once no contract or tool design cites it (mgmt-099 rule). The legal effect on an offer already accepted is evidence, not decided here.
 2. What the law requires of the employer is evidenced at US federal and Canadian federal level only (`mgmt:rag/research-note-employment-eligibility`; evidence, not legal advice). The US states where people work are not listed. Work outside the US and Canada would need its own rule.
-3. Runs into parked points (Management domain map, open question 8): where verification records are kept and which retention and privacy rules cover them (second item); whether the capability sits in Employment & separation or Talent acquisition (fourth item); whether a transfer or member exchange needs it (fifth item).
+3. Settled in part (open register mgmt-090, mgmt-092, mgmt-093): the employee record holds only the outcome; verification documents stay in a restricted store inside Human Resources held by Employment & separation; the capability stays in Employment & separation; a transfer or member exchange needs no verification, and every journey reaching intake for a person new to Durion as an employee uses it. Which retention and privacy rules cover the records stays open (policy content).
 4. What Compliance tracks and reports about verifications, never as individual data (entry, open question 7).

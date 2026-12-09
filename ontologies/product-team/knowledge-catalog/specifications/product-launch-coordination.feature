@@ -6,10 +6,12 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Launching a product or major release to market", trigger, outcome, stages 1 and 4;
 #          "Preparing customers and support for a release", stage 4);
 #          pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-item-handoff;
-#          pt:catalog/contract/release-deployment; pt:catalog/contract/release-planning-and-rollback
-# Not specified because undecided: who makes the go or no-go judgement; what counts as ready for each area and what follows
-#          when an area is not ready; whether the market launch waits for deployment; whether launch messages pass the
-#          disclosure gate. See Open questions in capabilities/product-launch-coordination.md.
+#          pt:catalog/contract/release-deployment; pt:catalog/contract/release-planning-and-rollback;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10; Customer Experience 10)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109: the billing setup is a condition
+#          of sales readiness, see specifications/sales-readiness-confirmation.feature)
+# Not specified because undecided: whether the market launch
+#          waits for deployment; whether launch messages pass the disclosure gate. See Open questions in capabilities/product-launch-coordination.md.
 Feature: Product launch coordination
   Preparing and running the market launch of a product or major release,
   checking that the team is ready for it and reviewing it afterwards.
@@ -33,15 +35,34 @@ Feature: Product launch coordination
     Then the launch readiness is not recorded as confirmed
     And Marketing does not confirm that area's readiness on its behalf
 
+  Scenario: Support and education readiness come from release education readiness
+    Given a launch has been taken in
+    When the launch's readiness check needs support and education readiness
+    Then it takes Customer Experience's result of release education readiness
+    And it does not call a support readiness or training readiness capability directly
+
   Scenario: AI tracks readiness and drafts the review but decides nothing
     Given AI has tracked the readiness checklists and drafted a launch review
     When no person has made the launch decision or recorded the review
     Then the launch has not been decided to go
     And the drafted review is not the launch review
 
+  Scenario: The team decides the launch by consensus
+    Given every area has confirmed its readiness for the launch
+    When the team reaches consensus that the launch goes
+    And the consensus is recorded in the Team decision record
+    Then the launch decision is recorded as go
+    And no launch goes ahead before the team's consensus is recorded
+
+  Scenario: An area that is not ready: the team decides to wait or go without it
+    Given one of sales, support or education has not confirmed its readiness
+    When the team decides by consensus whether to wait or to go without that area
+    Then the launch waits, unless the team has decided to go without the area
+    And a launch that goes without an area records which area it went without
+
   Scenario: The launch is reviewed afterwards
     Given the launch has run
     And Business analytics has passed post-launch results to Marketing
-    When the Product marketer records the launch review
+    When the Product marketer records the launch review on stage 6
     Then the launch review is recorded in Marketing
     And nothing in the review changes the agreed roadmap

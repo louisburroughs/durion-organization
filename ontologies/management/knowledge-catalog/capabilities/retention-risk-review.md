@@ -22,6 +22,7 @@ sources:
   - tech:catalog/contract/advancement-and-transfer-reporting
   - tech:catalog/contract/advancement-transfer-pathways-to-talent-retention-advancement-transfer-outcomes
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 17)
 ---
 
 # Retention risk review
@@ -72,9 +73,13 @@ Settled by recorded statements:
 - **Asked to have a ready member selected or moved.** A member moves only when a receiving team selects the member, and a team selects its own members ([Transfer needs selection by the receiving team](../../../technical/knowledge-catalog/policies/transfer-needs-selection-by-the-receiving-team.md); [The team selects its own members](../../../product-team/knowledge-catalog/policies/team-selects-its-own-members.md)). The Technical journey map records that "no team can be required to select a member".
 - **Coaching.** Nothing the member said in coaching (`tech:journey/unselected-ready-member`, stage 4) reaches the review ([Coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md), Business Support).
 
+Settled by a recorded decision (steward survey Human Resources 17):
+
+- **A ready member long unselected.** Reports of a ready member who stays unselected come here. The response is one of three: noting the report, a suggestion, or action within the published rates. No team is required to select the member.
+- **Engagement signals** reach the review in aggregate only, from anonymous surveys; coaching patterns arrive only after a privacy check.
+
 Not settled; each is an open question:
 
-- What the Management Team may do about a ready member who stays unselected (Open questions 1).
 - Whether the Technical Team's report names the member or only counts (Open questions 2).
 - A group so small that an aggregate trend could point to one person (Open questions 4).
 
@@ -104,12 +109,12 @@ This entry was written for `tech:journey/unselected-ready-member`; the other two
 
 ## Open questions
 
-1. **What the Management Team may do about a ready member who stays unselected.** Stage 5 of `tech:journey/unselected-ready-member` records the gap: "What the Management Team may then do is not decided; no team can be required to select a member." The operating model names the risk ("Technical Team loses talent") and its proposed response ("Mentors, rotation pathways, valued specialist careers"), and the proposed safeguard that the Technical Team should not become "a permanent holding area" (`mgmt:rag/organizational-operating-model`); neither says what Talent retention does. Until decided, a review of such a report suggests no action specific to the member.
+1. **Closed** (steward survey Human Resources 17): the response is noting, a suggestion, or action within published rates. Stage 5 of `tech:journey/unselected-ready-member` still records the gap (graph change needed).
 2. **Named or counted.** Whether the Technical Team's report of ready members long unselected names them or counts them is open on both sides (`tech:catalog/contract/advancement-and-transfer-reporting`, open question 1; `mgmt.undecided.individual-or-aggregate-outcome`). A review of one member's retention needs a named report; the reporting journey is aggregate.
 3. **Whether anything goes back to the Technical Team.** No context-map row carries anything from Talent retention to the Technical Team (the row "Advancement and transfer outcomes" is one-way, into the Management Team; cross-domain contract, open question 4). Whether the review's result is told to the Technical Team, and in what form, is not recorded.
 4. The level of aggregation that keeps a person unidentifiable in a small company is not decided (gap in `mgmt:journey/people-risk-reporting`, stage 1). The same gap holds for retention-risk trends.
 5. Which signals a review must draw on. The graph names engagement signals; the journey map adds exit feedback (stage 2) and Business Support's anonymised coaching patterns (stage 3). Exit feedback's contract says no catalog entry names it as an input to retention work (open question 5 there). No context-map row carries anonymised patterns from Business Support to Talent retention.
-6. Whether Talent retention may receive engagement signals that are not aggregate (engagement measurement contract, open question 5; `mgmt.undecided.engagement-signals-shared-within-human-resources`).
+6. **Closed** (steward survey Human Resources 17): Talent retention receives engagement signals in aggregate only.
 7. What a review contains, how often it is made, how long it is kept and who inside Human Resources may read it: nothing records it. The shape of a "compiled retention-risk review" is *Proposed* only in the contract.
 8. What the "fairness" in the graph's mode reason requires of the approving person is not recorded.
 9. Outside evidence is missing: US federal and state rules, and where Canada differs, on gathering and using workforce signals to judge who may leave (privacy, non-discrimination in any action that follows), and on holding them inside an employer. The US states where people work are not listed. Nothing here states them.

@@ -6,14 +6,25 @@
 #          signature; Decisions from review, who sets the limits),
 #          ontologies/business-support/domain-models/context-map.md (section 4, Management Team, "contracts above
 #          delegated limits"), ontologies/management/domain-models/context-map.md,
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 2),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 12),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
+# The signing itself within the limit is the capability bss:capability/delegated-contract-signing (its own specification); the scenarios here that mention it state only what this capability promises.
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
 # Roles named here are candidate roles from the graph; none is agreed.
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
-# Not covered, because undecided: who signs within the limits; a contract tested with no limit value; renewals,
-# amendments, notices, terminations and assignments; a contract the Management Team returns with reasons; a
-# limit that changes before signature. See Open questions in capabilities/signature-routing.md.
+# Not covered, because undecided: a contract tested with no limit value; renewals, amendments, notices, and
+# terminations and assignments other than a sale's; a contract the Management Team returns with reasons; a
+# limit that changes before signature; which results each contract type requires. See Open questions in
+# capabilities/signature-routing.md.
 Feature: Signature routing
   A contract is checked against the delegated signature limits, and one above them goes to the Management Team for signature.
 
@@ -33,11 +44,72 @@ Feature: Signature routing
     Then the contract is not sent to the Management Team
     And the team that asked is told that the contract is signed under the delegated authority
 
+  Scenario: Within the limit a Contract support role on Governance's list of signatories signs
+    Given a final contract has been found within the delegated signature limit
+    When the contract is signed under the delegated authority
+    Then it is signed by a person holding a Contract support role on Governance's list of signatories
+    And nobody who is not on that list signs it for the corporation
+
+  Scenario: A Product Team's contract is checked by the one check in Contract support
+    Given Sales & customer contracts or Purchasing & outside services has a final contract ready for signature
+    When it asks for the contract to be checked against the delegated signature limit
+    Then the check is made here, against the limit Governance set and the service catalog published
+    And the Product Team keeps no second check of its own
+    And the Product Team keeps the request, the customer relationship and the hand-over of an above-limit contract to Governance
+
+  Scenario: Sales receives the signed result of a contract signed within the limit
+    Given a customer contract was signed within the limit by a Contract support role on Governance's list of signatories
+    When the signing is complete
+    Then Sales & customer contracts receives the signed result
+
+  Scenario: Supplier risk is checked only for being on record
+    Given a vendor contract whose type requires the supplier risk result Procurement records
+    When the contract is put forward for signature routing
+    Then the check confirms only that the supplier risk result is on record
+    And it does not judge the result
+
+  Scenario: A Product Team's own vendor contract within its limits needs no Procurement supplier risk result
+    Given a Product Team's own vendor contract, within the team's limits
+    And the vendor is not one every product depends on
+    When the contract is put forward for signature routing
+    Then the check confirms only that the results that apply to that route are on record
+    And it neither asks for a supplier risk result from Procurement nor stops for the lack of one
+    And it does not judge any result the team made and keeps itself
+
+  Scenario: A sale's terminations and assignments go straight to Management Team signature
+    Given a termination or an assignment prepared for a product's sale
+    When it is ready for signature
+    Then it is sent to the Management Team for signature
+    And it is not checked against the delegated signature limit
+
+  Scenario: The check confirms that each required result is on record and does not judge it
+    Given a final contract whose type requires a result before signature
+    When the contract is put forward for signature routing
+    Then the check confirms only that each required result is on record
+    And it does not judge the result or ask for checks the contract's type does not require
+
+  Scenario: A contract with a required result missing is not routed for signature
+    Given a final contract whose type requires a result that is not on record
+    When the contract is put forward for signature routing
+    Then it is neither signed under the delegated authority nor sent to the Management Team
+    And the team that asked is told which result is missing
+
   Scenario: The check compares the contract with the published limit and judges nothing else
     Given a final contract has been prepared for signature
     When the contract is checked against the delegated signature limit
     Then the result says only whether the contract is within the limit or above it
     And whether to enter the deal and on what terms stays with the team that asked
+
+  Scenario: Routing above the limit is not an approval
+    Given a final contract has been found above the delegated signature limit
+    When it is sent to the Management Team for signature
+    Then the sending neither approves nor refuses the contract
+    And the only limit read is the one Governance set and the service catalog published
+
+  Scenario: A vendor contract's signature outcome returns to Outside service contracting
+    Given a Product Team's vendor contract was put forward for signature
+    When it is signed, or returned with reasons
+    Then the outcome goes to Outside service contracting in Purchasing & outside services
 
   Scenario: The check and the sending bind nobody
     Given a contract has been sent to the Management Team for signature

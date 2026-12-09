@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, Strategy & Governance 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 11)
 ---
 
 # Strategic partnership planning: capability contract
@@ -34,7 +36,7 @@ Promises the Management Team, and those who screen, negotiate and sign a partner
 | Alliances and joint plans | What the partner proposes or plans with Durion | External party: strategic partners, through an anti-corruption layer | Open, as above | when there is any |
 | Technology assessment | How a technology partner or alliance fits Durion's technology | Chief technology officer | no | for a technology partner |
 | Portfolio fit | How the partnership fits the product portfolio | Portfolio steward (Product portfolio management) | no | always |
-| Decision to pursue or decline | That the partnership is to be pursued, or declined | Open: the Management Team's consensus (Consensus decisions & escalation) or the Chief executive officer (entry, open question 1) | no | always, before the plan is taken forward |
+| Decision to pursue or decline | That the partnership is to be pursued, or declined | The Management Team's consensus (Strategy & Governance 1) | no | always, before the plan is taken forward |
 | Clearance at the disclosure gate | That what is to be given to the partner about Durion has passed the gate | Governance and Compliance | no | before anything about Durion is given to the partner |
 
 ## Outputs
@@ -60,8 +62,13 @@ Promises the Management Team, and those who screen, negotiate and sign a partner
 4. Nothing about Durion leaves for a partner without passing the disclosure gate, and internal plans and the portfolio model are never given to a partner directly ("What is given to a potential partner passes the disclosure gate").
 5. Running a partnership once it is agreed, and licensing Durion's intellectual property to the partner, are not taken on ("Running a partnership once agreed is not taken on").
 6. A declined opportunity is recorded as declined, with the reasons, and is not taken forward (journey outcome; entry, "Ends when").
+7. The decision to pursue or decline is the Management Team's consensus (Strategy & Governance 1).
+8. A partner reaches Strategy only through the domain that owns the relationship: an investor through Existing investor relations, a key account through its Product Team; an investor binds Durion only by agreement, board seat or vote (Strategy & Governance 2).
+9. Nothing is shared with a research partner before the Management Team has agreed and a research agreement is in place (Talent Development 11, recorded in `ontologies/technical/domain-models/decisions-steward-survey.md`).
 
 ## Error behaviour
+
+Strategy & Governance 1 settled who decides to pursue or decline a partnership (the Management Team's consensus), so `mgmt.undecided.partnership-decision-authority` is no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -72,7 +79,6 @@ Promises the Management Team, and those who screen, negotiate and sign a partner
 | A decision on a possible screening match is put forward in partnership planning | `mgmt.not-permitted.screening-decided-outside-compliance` | Nothing is recorded as a decision on the match (guarantee 3) | Take the match to the Trade compliance officer |
 | Running an agreed partnership is put to partnership planning | `mgmt.not-permitted.partner-relationship-running-out-of-scope` | Nothing is taken on (guarantee 5) | None here; out of scope until decided otherwise |
 | Licensing Durion's intellectual property to the partner is put forward | `mgmt.not-permitted.ip-licensing-out-of-scope` | Nothing is taken on or approved (guarantee 5) | None here; out of scope until decided otherwise |
-| It must be known who decides to pursue or decline a partnership | `mgmt.undecided.partnership-decision-authority` | Nothing is taken forward on an assumed decision | Stop and raise the open question (entry, open question 1) |
 | A research partnership is brought for alignment and it must be known whether it counts as a strategic partnership | `mgmt.undecided.research-partnership-as-strategic-partnership` | Open | Stop and raise the open question (entry, open question 2) |
 | A partner arrives from, or is to go to, another domain or team by a route no context map carries | `mgmt.undecided.partner-handover-not-agreed` | Open | Stop and raise the open question (entry, open question 3) |
 | The partner is blocked in screening | `mgmt.undecided.partnership-after-screening-block` | Open: what follows for the plan | Stop and raise the open question (entry, open question 4) |
@@ -108,7 +114,7 @@ Not reported: an edge to contract drafting, contract negotiation support or abov
 
 ## Open questions
 
-1. Where the decision to pursue or decline sits (entry, open question 1). Changes precondition 3 and the first scenario.
+1. Settled (Strategy & Governance 1): the decision to pursue or decline is the Management Team's consensus.
 2. Whether a research partnership counts as a strategic partnership (entry, open question 2). Changes stage 2 of `tech:journey/research-partnership`.
 3. The routes from Strategy to Compliance, Enterprise risk and Contract support, and from teams and investors into Strategy, have no context-map row (entry, open question 3). Guarantee 1 is open until they do.
 4. What follows a block in screening, and a partner's withdrawal before signature.

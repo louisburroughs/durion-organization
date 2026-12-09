@@ -28,7 +28,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it at a health and continuity review, after a dependency has been reduced, when a long absence is covered, or when the Management Team has decided a succession or a transfer and the plan must follow.
-      The draft is a proposal: nothing stands until the members agree it.
+      At a periodic review the draft is a proposal that stands once the members agree it by consensus; between reviews the Continuity steward's update stands alone (Product Evolution 1).
     when_not_to_use: >-
       Do not use it to plan a handover before the Management Team has decided a transfer or split.
       It decides nothing reserved to the Management Team and chooses no receiver.
@@ -54,6 +54,11 @@ operations:
         personal_data: false
         required: open
         note: ""
+      - fact: "The vendor services the product depends on, and vendor failure notice"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is still to be added (contract open question 5). What the plan does with a failure notice is settled: contract guarantee 8 (open register, pt-111)."
       - fact: "Members' own intentions and circumstances"
         from: "open"
         personal_data: true
@@ -69,7 +74,7 @@ operations:
         to: "pt:role/continuity-steward"
         personal_data: true
     preconditions: [2]
-    guarantees: [3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 7, 8]
     errors:
       - "pt.not-ready.product-handover-not-decided"
       - "pt.not-permitted.matter-reserved-outside-team"
@@ -86,7 +91,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: whether the plan of a transfer is held here; what a plan holds; what may be recorded of members' intentions; no agreed message carries most inputs."
+    open_note: "Contract open questions 2, 3 and 5: what a plan holds; what may be recorded of members' intentions; no agreed message carries most inputs. The transfer plan is held here (Product Evolution 14); the Continuity steward's update between reviews stands without consensus (Product Evolution 1)."
 
   - id: "pt:operation/product-continuity-planning/record-continuity-plan-agreed"
     purpose: "Record that the members have agreed, or not agreed, the proposed continuity plan."
@@ -128,7 +133,41 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 5: how the plan is agreed and what follows when the members cannot agree; no context-map row carries the plan of a decided action to Project management."
+    open_note: "Contract open questions 4 and 5: what follows when the members cannot agree at a periodic review; no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1)."
+
+  - id: "pt:operation/product-continuity-planning/record-vendor-failure-notice"
+    purpose: "Record a vendor failure notice against the matching vendor dependency and mark the plan as needing review."
+    kind: command
+    when_to_use: >-
+      Use it when Reliability monitoring in SRE sends a vendor failure notice for a vendor the product depends on.
+      The sections of the plan that depend on the vendor are found from the vendor services SRE publishes.
+      The Continuity steward may then update the plan before the next periodic review without waiting for consensus; the periodic review takes the change to the team's consensus (open register, pt-111).
+    when_not_to_use: >-
+      Do not use it to start exit planning: the team's consensus decides that, and the plan then hands over to Team vendor exit planning.
+      It changes no budget and no purchasing limit.
+    inputs:
+      - fact: "The vendor services the product depends on, and vendor failure notice"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: always
+        note: "Published and sent by Reliability monitoring (Product Development 11); the context-map row is still to be added (contract open question 5)."
+    outputs:
+      - fact: "The plan marked as needing review, with the notice recorded against the vendor dependency"
+        to: "pt:role/continuity-steward"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "pt.not-found.continuity-plan-not-found"
+    permission: "pt:permission/product-continuity-planning/record-vendor-failure-notice"
+    callers:
+      roles:
+        - "pt:role/continuity-steward"
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
   - id: "pt:operation/product-continuity-planning/check-continuity-coverage"
     purpose: "Check a proposed or agreed plan for places where support of the product is not covered."

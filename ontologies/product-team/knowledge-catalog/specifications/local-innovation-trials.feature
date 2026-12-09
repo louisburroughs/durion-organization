@@ -9,10 +9,11 @@
 #          trigger and stage 1);
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its description, mode and mode reason);
 #          pt:catalog/contract/innovation-sharing (guarantee 2); pt:catalog/contract/new-product-idea-referral (guarantee 2);
-#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Not specified because undecided: whether a trial runs on the live product or in a non-production sandbox, and
-#          whether it may use customer data; which fund pays for a trial; whether the Innovation liaison or the team
-#          chooses what is tried, and what "small scale" bounds; whether a trial must come before sharing or referral;
+#          mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6);
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+# Not specified because undecided: whether the Innovation liaison or the team
+#          chooses what is tried, and what "small scale" bounds;
 #          what happens to an innovation whose trial shows no value. See Open questions in
 #          capabilities/local-innovation-trials.md.
 Feature: Local innovation trials
@@ -24,6 +25,33 @@ Feature: Local innovation trials
     When the trial has been run and the Innovation liaison judges whether it showed value
     Then the trial result is recorded with the innovation in Local innovation
     And Innovation sharing and New product idea referral can take the trial result into account
+
+  Scenario: A trial is funded from the R&D share once a profit share exists
+    Given the product has a profit share
+    And the team has agreed by consensus a split whose R&D share covers the trial
+    When the Innovation liaison's chosen trial is recorded
+    Then the trial is funded from the R&D share
+    And no separate consensus is asked for the trial
+
+  Scenario: Until a profit share exists, a trial is funded from the operating budget
+    Given the product has no profit share yet
+    When the Innovation liaison's chosen trial is recorded
+    Then the trial is funded from the team's operating budget
+
+  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14.
+  Scenario: A trial runs in the team's own sandbox
+    Given the Innovation liaison has chosen to try an innovation
+    When the trial is set up
+    Then it runs in the Product Team's own sandbox and not on the live product
+    And it uses customer data only as Business Support's privacy rules allow
+
+  # Decisions from the steward survey (Technical Team), Experimentation & Innovation 14.
+  Scenario: An innovation may be shared without a trial
+    Given an innovation is held in Local innovation
+    And no trial of it has been run
+    When the Innovation liaison shares it with the Technical Team
+    Then the innovation is shared without a trial
+    And when a trial has been run, the shared write-up carries its result
 
   Scenario: An assessment drafted by AI is not a trial result
     Given a trial of an innovation has been run

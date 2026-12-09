@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [tech:capability/member-selection]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
@@ -13,6 +14,11 @@ sources:
   - mgmt:catalog/capability/common-member-selection
   - mgmt:catalog/specification/common-member-selection
   - mgmt:catalog/contract/common-member-selection
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
 ---
 
 # Member selection
@@ -71,9 +77,9 @@ One touches the stage this capability is used in; none changes the capability it
 
 ## Open questions
 
-1. The slot's open questions hold for this team as written there (who interviews and what record is kept, whether the team may keep looking, lawful selection criteria, who tells the candidates not selected, what happens if the team still cannot reach consensus after an escalation has returned the matter to it).
+1. The slot's open questions hold for this team as written there (who interviews and what record is kept, whether the team may keep looking, lawful selection criteria, who tells the candidates not selected). *Closed for this team (open register tech-066):* if the team still cannot reach consensus after an escalation has returned the matter to it, there is no second escalation; nothing is decided for the team and the matter goes to The Board with each member's position.
 2. **How candidates and the screened shortlist reach the team.** The graph relates this capability to Business Support's Candidate screening support, and the journey uses Business Support's sourcing, intake and screening at stages 4 and 5; the Technical Team's context map has no row between Membership & hiring and those subdomains. The journey records as a gap whether the team posts and sources candidates itself (`tech:journey/member-hiring`, stage 4).
 3. **Mode.** The slot has no mode. This filler is human-only, as Business Support's is, and the Product Team's is AI-assisted (the slot's difference 5). Business Support's version carries a guarantee that no AI agent selects, ranks or rejects a candidate; the common contract carries none, so nothing in a catalog states it for this team. Whether it should is for the steward.
-4. **A member with a personal stake in a candidate.** The slot stops on it (`mgmt.undecided.personal-stake-in-decision`); see [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md), open questions 1 and 5.
-5. **Selection or placement.** `tech:journey/graduate-and-developing-employee-placement` uses this capability for a person the Management Team places with the team; whether such a person is also selected by the team is recorded as open in New-hire onboarding (`tech.undecided.placement-or-own-selection`).
+4. **A member with a personal stake in a candidate.** *Settled for the Technical Team until Governance's conflict-of-interest rule is recorded (Team Management 7, 7 December 2026):* the member who declares an interest stands aside and the others select; if too few remain to reach consensus, the failed-hiring route applies (Business Support's consensus facilitation, then Governance, matter returned to the team). See [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md), guarantee 7 of its contract. The slot still stops on it (`mgmt.undecided.personal-stake-in-decision`) until its own files carry the decision.
+5. **Selection, placement and admission.** *Settled (Talent Development 7; Management steward survey, Human Resources 8; conflict 7, 9 December 2026):* the order is employment, then the role holder decides the placement, then the Technical Team admits the person by consensus ("admission to the team", not selection), then graduate intake and onboarding; a placed person needs no further team selection and admission carries no comparison of candidates, so this capability is not run again for the person, and a hire the team selected itself skips placement. The admission is a whole-team consensus decision ([Consensus decision-making](consensus-decision-making.md)). Admission by consensus is not a "further selection" in the sense of Human Resources 8. Still open: which capability in Membership & hiring records the admission (the graph names none, and `tech:journey/graduate-and-developing-employee-placement` still uses this capability at its admission stage; whether to name one is for this team and The Board). *Settled (open point 1, 9 December 2026):* a declined placement returns to the capability that decided it, `mgmt:capability/technical-team-placement` (Talent acquisition), as an uncompleted placement. The role holder decides again: another placement, or the person stays where they are. The person's employment is unchanged, and Employment & separation holds the record only. The Technical Team records the decline as its own decision, with a team-level reason and no comparison of people. No applicant record is created, and the person is not put on a Technical journey on a decline. A further placement into the team is a new admission consensus, not an appeal; the Technical Team decides whether and when one may be asked.
 6. **Role question, parked:** who holds the Membership coordinator role is for the Management domain map's open questions.

@@ -16,6 +16,12 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-076)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
 ---
 
 # Service agreement management: capability contract
@@ -30,6 +36,8 @@ Promises Business Support's Service catalog & service levels that when Business 
 | The case for the change | Usage, performance and satisfaction behind the change | Business Support (Service Management; journey stage 1) | no | Open: whether the agreement needs it (entry, open question 6) |
 | The service agreement in force | What is currently agreed for the service | Shared services management (held here) | no | always |
 | Service catalog owner's agreement | That the providing side agrees the changed or withdrawn agreement | Service catalog owner (Business Support) | no | always |
+| The Technical Team's service levels and agreement | For a Technical Team service: the service levels the Technical Team drafted and its agreement as a party (Shared Operations 10) | Technical Team, over the "Service agreements" row with Shared services management. Which Technical Team subdomain is open | no | for a Technical Team service |
+| A lasting shortfall | That a service performance review found a shortfall that lasts (Shared Operations 11) | Service performance review (`mgmt:capability/service-performance-review`, same subdomain) | no | when a review found one |
 
 No fact about a person is an input or an output.
 
@@ -45,8 +53,9 @@ No fact about a person is an input or an output.
 
 1. A service agreement is in force for the service (scenarios "A decided change to a service is reflected in its service agreement", "A decided withdrawal ends the service agreement", Given).
 2. Business Support has decided the change or the ending by consensus and recorded it (journey stage 2; scenario "An agreement is not changed on a change Business Support has not decided").
-3. For a withdrawal: it moves no responsibility a decision from review assigned to Business Support (journey gap, stage 2; scenario "A decided withdrawal ends the service agreement", Given). Otherwise open (entry, open question 1).
+3. For a withdrawal or change that would move a responsibility a decision from review assigned: the steward has decided it (Service Management 6; scenario "Nothing that moves a responsibility is withdrawn before the steward decides").
 4. For recording a change or a withdrawal: both the Shared services agreement owner and the Service catalog owner have agreed it (graph description "Agreeing"; mode reason; two-way row; scenario "A draft is not an agreement").
+5. For the first agreement of a new Business Support service: its check against the service standards in Service standards alignment is finished (Service Management 5; scenario "A new service's agreement waits for the service standards check").
 
 ## Guarantees
 
@@ -55,6 +64,12 @@ No fact about a person is an input or an output.
 3. The agreement in force is never changed on a change Business Support has not decided ("An agreement is not changed on a change Business Support has not decided").
 4. A draft, or a change only one side has agreed, is never the agreement in force; the last agreed agreement stands ("A draft is not an agreement"; mode: AI drafts, people agree).
 5. The capability does not set or publish service levels or the catalog, and does not handle open requests: those sit in Business Support (entry, Where it sits; journey stages 4 and 5).
+6. A Technical Team service is under a service agreement in the same way: the Technical Team drafts its service levels and is a party, and guarantees 1 to 4 hold for it with the Technical Team in Business Support's place (Shared Operations 10; "A Technical Team service is under a service agreement like Business Support's"). Needs agreement from `tech-experimentation-innovation` and `bss-service-management`.
+7. A withdrawn agreement withdraws the offering: a service whose agreement is withdrawn is no longer offered (Shared Operations 10; "A withdrawn agreement withdraws the offering").
+8. A lasting shortfall found in a service performance review feeds a change to the agreement; the change still needs the providing team's decision (precondition 2) and both sides' agreement (precondition 4) (Shared Operations 11; "A lasting shortfall feeds a change to the agreement").
+9. When the Shared services agreement owner does not accept a change or withdrawal Business Support has decided, the current agreement stays in force and the disagreement goes to escalation (Governance), which gives a new perspective and returns the matter to the two sides; it does not decide (Service Management 6; "A disagreement keeps the current agreement and goes to escalation").
+10. Nothing that would move a responsibility a decision from review assigned is withdrawn or changed before the steward decides (Service Management 6).
+11. No first agreement for a new Business Support service is made before its check against the service standards is finished (Service Management 5).
 
 ## Error behaviour
 
@@ -63,8 +78,9 @@ No fact about a person is an input or an output.
 | A change or withdrawal is asked for a service with no agreement recorded | `mgmt.not-found.service-agreement-not-found` (new) | Nothing is changed | Check which service is meant; a first agreement is open (entry, open question 7) |
 | A change is put forward that Business Support has not decided and recorded | `mgmt.not-ready.service-change-not-decided` (new) | The agreement in force stays as it was (guarantee 3) | Take the change through Business Support's consensus first |
 | A change or withdrawal is to be recorded and only one side has agreed it | `mgmt.not-ready.service-agreement-not-agreed-by-both-sides` (new) | The last agreed agreement stands (guarantee 4) | Continue the agreement between the two sides |
-| The withdrawal or change would move a responsibility a decision from review assigned to Business Support | `mgmt.undecided.service-withdrawal-moves-responsibility` (new) | Nothing is withdrawn or changed on it | Stop and raise the question for the user's decision (entry, open question 1) |
-| The Shared services agreement owner does not agree to a change Business Support has decided | `mgmt.undecided.service-agreement-disagreement` (new) | The last agreed agreement stands. Open: what follows | Stop and raise the open question (entry, open question 2) |
+| The withdrawal or change would move a responsibility a decision from review assigned to Business Support | `mgmt.undecided.service-withdrawal-moves-responsibility` (to be reworded: the route is decided, Service Management 6) | Nothing is withdrawn or changed on it before the steward decides (guarantee 10) | Takes it to the steward |
+| The Shared services agreement owner does not agree to a change Business Support has decided | `mgmt.undecided.service-agreement-disagreement` (to be reworded: the route is decided, Service Management 6) | The current agreement stays in force (guarantee 9) | Takes the disagreement to escalation (Governance); the matter returns to the two sides |
+| The first agreement for a new Business Support service is to be made before its check against the service standards is finished | mgmt.not-ready.service-standards-check-not-finished (new, to be defined in errors.md) | No agreement is made (guarantee 11) | Finishes the check in Service standards alignment |
 | It is needed whether the changed agreement must first meet the service standards | `mgmt.undecided.service-standards-check-on-change` (new) | Open | Stop and raise the open question (entry, open question 3) |
 
 ## Rules enforced
@@ -81,6 +97,7 @@ Only capabilities of `bss:journey/service-change-or-retirement`, and only what t
 | Team decision log (`bss:capability/team-decision-log`) | precedes | Service agreement management | Stage 2 then stage 3; precondition 2 needs the decision recorded |
 | Service agreement management | precedes | Service request intake (`bss:capability/service-request-intake`) | Stage 3 then stage 4 (journey order only) |
 | Service level definition (`bss:capability/service-level-definition`) | requires | Service agreement management | Its precondition 3 ("A service agreement is in force for the service") and guarantee 2 (levels in step with the agreement in force) hold only because this capability produced the agreement (`bss:catalog/contract/service-level-definition`) |
+| Service standards alignment (`mgmt:capability/service-standards-alignment`) | precedes | Service agreement management | For a new Business Support service, the check against the service standards is finished before the agreement is made (Service Management 5; precondition 5). Replaces any `parallel_with` between the two |
 | Service agreement management | precedes | Service catalog publication (`bss:capability/service-catalog-publication`) | Stage 3 then stage 5; whether a listing change needs the agreement first is Business Support's open question (`bss:catalog/capability/service-catalog-publication`, open question 9) |
 
 ## Links
@@ -89,11 +106,12 @@ Only capabilities of `bss:journey/service-change-or-retirement`, and only what t
 - Specification: [`../specifications/service-agreement-management.feature`](../specifications/service-agreement-management.feature)
 - Rules: none in the catalog yet.
 - Decisions: none specific to this capability.
-- Cross-domain contracts it relies on: [`shared-services-management-to-service-catalog-service-levels-service-agreements`](shared-services-management-to-service-catalog-service-levels-service-agreements.md) (draft). The Technical Team row has none yet.
+- Cross-domain contracts it relies on: [`shared-services-management-to-service-catalog-service-levels-service-agreements`](shared-services-management-to-service-catalog-service-levels-service-agreements.md) (draft); and, for the Technical Team row, [`shared-services-management-to-packaging-dissemination-service-agreements`](shared-services-management-to-packaging-dissemination-service-agreements.md) (draft; the Technical party is Packaging & dissemination through `tech:capability/technical-service-offering`).
 
 ## Open questions
 
-1. A withdrawal or change that moves a responsibility a decision from review assigned (entry, open question 1). For the steward: it decides whether stage 2 of the journey can end in a withdrawal without a further stage.
-2. What follows when the agreement owner does not agree to a decided change (entry, open question 2). For the steward: it changes this specification's outcome.
-3. Whether a changed agreement is checked against service standards (entry, open question 3). For the steward: it would add a stage (Service standards alignment) to the journey.
+1. Decided (Service Management 6): a withdrawal or change that moves a responsibility goes to the steward first (guarantee 10).
+2. Decided (Service Management 6): on disagreement the current agreement stays in force and the matter goes to escalation (guarantee 9). No context-map row carries the escalation from Shared services management to Governance.
+3. Decided for a new service (Service Management 5, guarantee 11). Whether a changed agreement is checked against service standards is still open (entry, open question 3).
 4. Open requests (entry, open question 4), what an agreement contains (open question 6), first agreements and renewals (open question 7).
+5. The Technical Team's services (Shared Operations 10): decided 9 December 2026 (mgmt-076, tech-081): the party is Packaging & dissemination through `tech:capability/technical-service-offering`, the agreement names the subdomain that provides each service, and the cross-domain contract is written (see Links). The capability is still limited here to `bss:journey/service-change-or-retirement`; no Technical Team journey uses it yet.

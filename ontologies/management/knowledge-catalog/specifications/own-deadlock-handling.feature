@@ -7,12 +7,16 @@
 #          "How are the Management Team's own deadlocks resolved?"; 5 December 2026, "When a hiring decision has gone
 #          through consensus facilitation and escalation, does the outcome count as the team's own decision?"),
 #          ontologies/management/domain-models/journey-map.md (mgmt-own-deadlock stages 1 to 4; escalated-deadlock-resolution stage 6),
-#          ontologies/business-support/domain-models/domain-map.md (Consensus facilitation & escalation support)
+#          ontologies/business-support/domain-models/domain-map.md (Consensus facilitation & escalation support),
+#          Management domain map, Decisions from review, 7 December 2026 ("When the Management Team cannot reach consensus on
+#          its own matter and coaching has not settled it, does the CEO's or the CTO's answer settle it?"; steward survey
+#          Team Management 2), ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085, mgmt-037)
 # rules: pt:catalog/invariant/consensus-not-voting (extended to the Management Team by its domain map). The route itself
-#        rests on the recorded decision; no policy in a catalog states it.
-# Not covered, because undecided: when a failed consensus counts as a deadlock; which of the CEO or the CTO decides a given
-# matter, and which matters are weighty enough; a deadlock the decider is party to; whether, outside hiring, the decision
-# stands without the team's consensus; what happens when the team still cannot reach consensus after direction.
+#        rests on the recorded decisions; no policy in a catalog states it.
+# Not covered, because undecided: when a failed consensus counts as a deadlock; which matters are weighty enough
+# (which matter falls under which subject is settled: open register mgmt-085); a deadlock on the team's own matter
+# that the decider is party to; what happens when the team still cannot reach consensus after direction.
 # See Open questions in capabilities/own-deadlock-handling.md.
 Feature: Own-deadlock handling
   Recognizing when the Management Team cannot reach consensus, taking the matter first to Business Support for coaching
@@ -39,6 +43,69 @@ Feature: Own-deadlock handling
     And the referral carries the steps already taken
     And the referral carries no content of the coaching
 
+  Scenario Outline: On strategy or technical matters the executive's answer settles the matter
+    Given the deadlocked matter is one of <subject>
+    And coaching by Business Support has not resolved it
+    When the <executive> answers the matter
+    Then the answer settles the matter
+    And the team does not have to reach consensus on it again
+
+    Examples:
+      | subject                        | executive |
+      | strategy and product direction | CEO       |
+      | technical matters              | CTO       |
+
+  Scenario Outline: On people and hiring, finance or sales the answer is direction to the team
+    Given the deadlocked matter is one of <subject>
+    And coaching by Business Support has not resolved it
+    When the CEO or the CTO answers the matter
+    Then what they answer is direction to the team
+    And the matter is settled only when the team itself reaches consensus
+
+    Examples:
+      | subject           |
+      | people and hiring |
+      | finance           |
+      | sales             |
+
+  Scenario Outline: The matter's subject follows the recorded classification
+    Given the deadlocked matter is <matter>
+    And coaching by Business Support has not resolved it
+    When the matter is referred
+    Then it is classified as <subject>
+    And the answer is <effect>
+
+    Examples:
+      | matter                                                 | subject                      | effect                              |
+      | a standard or a shared service where it is technical   | technical matters            | the CTO's, settling the matter      |
+      | a Technical Team proposal for a standard               | technical matters            | the CTO's, settling the matter      |
+      | a team's pricing or contract above the limit           | finance and sales            | direction only                      |
+      | an operating rule of Governance                        | no subject                   | direction only                      |
+      | Procurement, outside a declared emergency              | no subject                   | direction only                      |
+
+  Scenario: A matter that fits no subject or two is direction only
+    Given the deadlocked matter fits no subject, or fits two
+    And coaching by Business Support has not resolved it
+    When the CEO or the CTO answers the matter
+    Then what they answer is direction to the team
+    And no tie-breaker inside the team settles it
+    And the matter is settled only when the team itself reaches consensus
+
+  Scenario: Both executives disagree on a reserved matter
+    Given the deadlocked matter is a reserved matter
+    And the CEO and the CTO do not agree
+    When the answers are recorded
+    Then the matter is not settled
+    And no tie-breaker settles it
+    And the code "mgmt.undecided.reserved-matter-executives-disagree" is raised
+
+  Scenario: A reserved matter needs both the CEO and the CTO
+    Given the deadlocked matter is a reserved matter, such as debt, equity or a sale of the company
+    And coaching by Business Support has not resolved it
+    When only one of the CEO and the CTO answers the matter
+    Then the matter is not settled
+    And no tie-breaker settles it
+
   Scenario: On a hiring decision the CEO's or the CTO's decision is direction to the team
     Given the deadlocked matter is the decision to open a vacancy or the selection of a new member
     And coaching by Business Support has not resolved it
@@ -49,5 +116,19 @@ Feature: Own-deadlock handling
   Scenario: Another team's deadlock is not handled as the Management Team's own
     Given a Product, Business Support or Technical Team has escalated a matter it cannot decide by consensus
     When the matter reaches the Management Team
-    Then it is resolved in Governance as an escalated deadlock
-    And this route applies only if the Management Team itself cannot reach consensus on a decision of its own
+    Then it is resolved in Governance as an escalated deadlock, by the Management Team's consensus
+    And this route applies only if the Management Team itself cannot reach consensus
+
+  Scenario: The Management Team cannot agree on an escalated deadlock
+    Given Governance is resolving another team's escalated deadlock by the Management Team's consensus
+    And the Management Team cannot reach consensus on it
+    When the Management Team consensus facilitator recognizes the deadlock
+    Then the Management Team's own-deadlock route applies to the Management Team's decision
+    And the escalating team is told that the matter has stalled
+
+  Scenario: A CEO or CTO who is party to an escalated matter steps aside
+    Given the Management Team's deadlock on an escalated matter goes to the CEO or the CTO
+    And one of the CEO and the CTO is party to the matter
+    When the matter is referred
+    Then that executive steps aside
+    And the other answers it

@@ -14,6 +14,9 @@ sources:
   - tech:catalog/policy/one-standard-billing-service-for-every-product
   - tech:catalog/contract/standard-billing-integration
   - tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 ---
 
 # Component maintenance and release
@@ -43,7 +46,8 @@ Candidate, from the graph: mode **AI-led and human-approved**, with a determinis
 ## Starts when
 
 - A component in the maintained reusable set is to be released for the first time, or a change to it is to be released (`tech:journey/shared-component-lifecycle`, stage 2, "Versioned release").
-- The standard billing integration is built and released for a selected provider, or for a replacement provider (`tech:journey/billing-service-sourcing-and-integration`, stage 5; `tech:journey/shared-vendor-reselection`, stage 4). How this capability and Standard billing integration divide that work is not recorded (Open questions 1).
+- The standard billing integration is built and released for a selected provider, or for a replacement provider (`tech:journey/billing-service-sourcing-and-integration`, stage 5; `tech:journey/shared-vendor-reselection`, stage 4). It was decided that the integration is released here, with one approval (steward survey, Architecture & Standards 10); Standard billing integration builds it.
+- AI & Agent Engineering has an item the team agrees is a shared component products embed, for example an agent framework or a model integration taken into the maintained set (Architecture & Standards 10, amended in review).
 - A corrected release of a faulty component is needed (`tech:journey/component-fault-advisory`, stage 4).
 
 ## Ends when
@@ -58,14 +62,16 @@ Settled by a recorded decision or a catalog rule:
 - **A release binds no team.** "Adoption is driven by demonstrated value. Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose, "Demonstrate, don't police"). The one recorded limit on a team's choice here is billing: billing stays standardized ([policy](../policies/one-standard-billing-service-for-every-product.md), point 1).
 - **A drafted release is not a release.** Each release is approved by a role (graph mode reason; candidate).
 - **A release changes no product by itself.** A product changes only when its own team embeds the release (same purpose rule; for billing, `pt:catalog/contract/billing-integration-operation`, guarantee 4).
+- **The standard billing integration is released here, with one approval** (steward survey, Architecture & Standards 10). The Component maintainer approves it once, not once in Standard billing integration and again here. The one approval is the release approval here; Standard billing integration builds and changes the integration and has no approval of its own (tech-048, 9 December 2026).
+- **The design system is released here too** (tech-048, 9 December 2026). `tech:capability/design-system-maintenance` prepares it and checks design quality before the release approval given here.
+- **Tooling products do not embed is not released here.** It is released by the domain that builds it: the owning capability approves the build and the release, and a failed validation or packaging withdraws the approval. An AI & Agent Engineering item the team agrees is a shared component products embed is released here (Architecture & Standards 10, amended in review; needs agreement from `tech-delivery-practices-tooling` and `tech-ai-agent-engineering`, recorded in the decision).
+- **Every released version is entered in the one register** ([Recommendation and adoption register](recommendation-and-adoption-register.md); Architecture & Standards 10, citing AI & Agent Engineering 1).
 
 Not settled; each is an open question:
 
-- How the work divides with Standard billing integration (Open questions 1).
 - What is checked before a release is approved (Open questions 2).
 - What a version says, and what a team may rely on between versions (Open questions 3).
 - How adopting teams are told of a release, and whether a team must ever take one (Open questions 4).
-- Whether what products do not embed is released here (Open questions 5).
 
 ## Rules it depends on
 
@@ -93,11 +99,11 @@ None is held here. A component is software; the Technical Team runs it nowhere, 
 
 ## Open questions
 
-1. **Division with Standard billing integration.** Both capabilities sit in stage 5 of the billing journey, in the same subdomain, with the same accountable role. Standard billing integration's contract already has the Component maintainer approve each *change* and publish each release of the integration; this capability's mode reason has the role approve each *release*. Whether the integration's releases are made here, there, or in both steps is not recorded.
+1. **Division with Standard billing integration.** Decided: the integration is released here, with one approval (steward survey, Architecture & Standards 10). Decided (tech-048, 9 December 2026): the one approval is this capability's release approval; Standard billing integration has no approval of its own and its approve operation is removed.
 2. **What is checked before a release is approved.** Conformance to approved standards and to Business Support's security and privacy policies, licence clearance of what a component contains, and testing in a sandbox are not recorded as conditions of approval.
 3. **Versioning.** The graph says the components are versioned. No source says what a version means, what may change between versions, or how long an earlier release stays available.
 4. **Notice and uptake.** How adopting teams are told of a release, and whether a team must ever take one. A change every team must make by a fixed date is tracked by the Management Team (Technical domain map, Decisions from review); whether a release is ever such a change is not recorded.
-5. **Scope.** The graph description covers what "products embed". The journey map records the gap "component-maintenance-and-release covers embedded components, not pipeline tooling", yet journeys that release generators, agent tooling, off-boarding automation and a design system use this capability. Whether those are released here is not decided.
+5. **Scope.** The graph description covers what "products embed". The journey map records the gap "component-maintenance-and-release covers embedded components, not pipeline tooling", yet journeys that release generators, agent tooling, off-boarding automation and a design system use this capability. Decided (steward survey, Architecture & Standards 10, amended in review): tooling is released by the domain that builds it, and an AI & Agent Engineering item agreed to be a shared component products embed is released here. The journeys that still use this capability to release tooling are to follow in the graph (see the notes). The design system, which products embed, is released here (tech-048, 9 December 2026).
 6. **Planned retirement.** "Withdrawal is defined for faulty components; planned retirement of a healthy but superseded component, and its notice to adopters, has no capability" (gap, `tech:journey/shared-component-lifecycle`, stage 6).
-7. **Whether a release is a recommendation.** Whether each release is entered in the recommendation and adoption register, or only the component, is not recorded (see that entry).
+7. **Whether a release is a recommendation.** Decided: every released version is entered in the one register (steward survey, Architecture & Standards 10, citing AI & Agent Engineering 1).
 8. **Role question, parked:** who holds the Component maintainer role is a role question for the Management domain map's open questions.

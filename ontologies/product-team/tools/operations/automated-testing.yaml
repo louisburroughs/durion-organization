@@ -55,10 +55,20 @@ operations:
         required: always
         note: "Reaches the team through DevOps."
       - fact: "Test data"
-        from: "open"
+        from: "pt:subdomain/product-engineering"
         personal_data: true
-        required: open
-        note: "Flagged as possible personal data: whether customer or production data may be used is undecided (contract open question 2)."
+        required: always
+        note: "Synthetic or masked; customer or production personal data only under an exception granted in Security policy & risk (Product Development 15). Kept flagged because the exception route can bring personal data in. The flag may be set false only after Privacy & data protection has reviewed that test data set and recorded it as synthetic or fully de-identified, repeated when the source changes; masked data stays true unless that review says it is de-identified, and until the legal test is recorded only synthetic data may be set false (open register, pt-014)."
+      - fact: "The Product engineer's approval of the change"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: "A change goes to DevOps only once approved and its tests pass (Product Development 7)."
+      - fact: "Agent evaluation tooling"
+        from: "tech:subdomain/automation-agent-tooling"
+        personal_data: false
+        required: conditional
+        note: "For a model change, when offered; otherwise the team's own tests, with the gap recorded (Product Development 5)."
     outputs:
       - fact: "The test result"
         to: "pt:subdomain/product-engineering"
@@ -69,15 +79,18 @@ operations:
       - fact: "A failed change returned"
         to: "pt:subdomain/product-engineering"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5]
+      - fact: "An evaluation gap"
+        to: "pt:subdomain/sre"
+        personal_data: false
+    preconditions: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "pt.not-found.change-to-test-not-found"
       - "pt.declined.change-failed-automated-tests"
       - "pt.not-ready.contract-under-test-not-approved"
+      - "pt.not-ready.feature-change-not-approved"
       - "pt.not-permitted.deployment-sits-in-devops"
-      - "pt.undecided.release-over-failed-test"
-      - "pt.undecided.test-data-from-customer-or-production"
+      - "pt.not-permitted.production-data-in-development-store"
       - "tech.undecided.mandatory-change-tooling-use-binding"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
     permission: "pt:permission/automated-testing/record-test-run"
@@ -88,7 +101,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: release over a failed test, and which data tests may use."
+    open_note: "Contract open question 3: whether the Technical Team's mandatory-change tooling binds or shows the change done. Release over a failed test and test data were settled 7 December 2026 (Product Development 7 and 15)."
 
   - id: "pt:operation/automated-testing/propose-test"
     purpose: "Draft a new or changed test that checks the product against an approved contract or catalog rule."
@@ -245,5 +258,4 @@ operations:
 events: []
 
 open_questions:
-  - "Whether a change whose tests fail may still be released, and by whom, is undecided (contract open question 1)."
-  - "Which data tests may use is undecided; the test-data input is flagged open and has not been reviewed by Data Management & Security (contract open question 2)."
+  - "The test-data input stays flagged as personal data because an exception in Security policy & risk can let such data in; the flag is set false only on a recorded review by Privacy & data protection (open register, pt-014); none is recorded yet, so it stays true."

@@ -95,7 +95,7 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   REC -> SS [label="candidate shortlists", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
   CAND -> SS [label="applications", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
   TRN -> PT [label="programmes, materials", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  TRN -> TC [label="external coaching", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  TRN -> TC [label="external coaching, incl. an outside\ncoach bought for Business Support's own case", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   DPA -> PV [label="notifications, inquiries", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   SEC -> SO [label="monitoring, incident response", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   { rank=min; LAW IPO REC CAND TRN DPA SEC }

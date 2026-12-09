@@ -20,6 +20,11 @@ sources:
   - bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges
   - mgmt:catalog/contract/refund-and-credit-issuance
   - pt:catalog/contract/budget-tracking-and-variance
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 ---
 
 # Service credit and refund decisions
@@ -60,13 +65,16 @@ Settled by a recorded rule or decision:
 - The team does not set, change or waive the team pricing limit: Governance sets it ([pricing rule](../policies/prices-and-plans-within-the-team-pricing-limit.md), point 2).
 - What the signed contract and its promised service levels oblige is read from the customer contract register ([register rule](../policies/team-keeps-its-customer-contract-register.md)).
 - There is no customer credit in the sense of paying later: fees are paid by card on file or prepayment (domain map, Decisions from review, "Who decides customer credit and what happens on non-payment?"). A service credit is not that.
+- **The limit is checked once.** A credit or refund is checked by the one limit check against the value published in the service catalog; above the limit the team may plan it, but the Management Team decides it, as for signature (steward survey, Finance 11).
+- **An issued credit or refund is a cost from the books.** It reaches the team from the books as a cost that reduces net subscription profit; nothing commits spend until the agreed budget holds it (steward survey, Finance 7 and 10).
+- **A service credit after a breach** (including a credit in a settlement) is decided here within the team pricing limit, and above the limit by the Management Team; no new capability decides it. Telling customers of the breach is a separate capability, `pt:capability/customer-breach-notice-delivery` (open register, pt-056).
+- **At a product's wind-down**, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management after that (steward survey, Finance & Investor Relations 7).
 
 Not settled; each is an open question:
 
-- A credit or refund above the team pricing limit (gap in *Deciding a service credit or refund*, stage 4).
-- How a credit or refund is counted against a limit whose value and measure are not defined.
+- How a credit or refund is counted against a limit whose value and measure are not defined (what follows above the limit is settled: the Management Team decides).
 - Whether a decision is one role's or the team's by consensus.
-- A credit or refund due when a subscription ends or a product is retired, sold or spun off.
+- A credit or refund due when a single subscription ends or a product is sold or spun off (a wind-down is settled, above).
 - A refund that central billing cannot issue, or that fails or is returned.
 - A customer who disputes the decision.
 
@@ -97,13 +105,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. The team pricing limit has no value and what it measures is not defined (domain map, open question; pricing rule, "What this entry does not say"). Whether a given credit or refund is within it cannot be checked today, and what happens to one above it is not stated.
+1. The team pricing limit has no value and what it measures is not defined (domain map, open question; pricing rule, "What this entry does not say"). Whether a given credit or refund is within it cannot be checked today. What happens to one above it is settled (Finance 11): the Management Team decides it.
 2. Whether a decision is the Customer success partner's alone or a collective matter the team decides by consensus, for all cases or for some. The graph's candidate owner and mode are the only source.
 3. No context-map row brings the promised service levels and the contract's terms from Sales & customer contracts to Customer success & accounts (the register rows go to SRE and to Pricing & subscriptions), and none brings the published team pricing limit there (the service catalog row lands in Purchasing & outside services, the Management row on limits in Consensus decisions & escalation). The graph edges are the only source.
-4. No context-map row carries the cost of decided credits and refunds from Customer success & accounts to Team budget & P&L, though the graph says they are tracked against the budget there and this journey's stage 2 includes them ([Budget tracking and variance contract](../contracts/budget-tracking-and-variance.md), open question 3). Whether the cost reaches the budget from this decision, or from the books once issued, is not recorded.
+4. No context-map row carries the cost of decided credits and refunds from Customer success & accounts to Team budget & P&L, though the graph says they are tracked against the budget there and this journey's stage 2 includes them ([Budget tracking and variance contract](../contracts/budget-tracking-and-variance.md), open question 3). Settled (Finance 10): the cost reaches the team from the books once issued, not from this decision.
 5. Whether anything comes back from central billing: that the credit or refund was issued, or that it failed. The Management contract proposes such an output as shape only; the context-map row is one-way.
 6. What a decision carries when it is passed on (which customer, a credit or a refund, how much, why), and what a "service credit" and a "refund" consist of. Neither term is in a glossary.
 7. How the decision is communicated to the customer and where that sits (the journey's outcome says "communicated"; the external-party row for Customer success & accounts carries "renewals, reviews" only).
-8. Who decides a credit or refund due when a subscription ends, or the final ones when a product is retired, sold or spun off (Customer off-boarding entry, open question 9; Refund and credit issuance contract, open question 2).
+8. Who decides a credit or refund due when a single subscription ends, or when a product is sold or spun off (Customer off-boarding entry, open question 9; Refund and credit issuance contract, open question 2). At a wind-down it is settled (Finance & Investor Relations 7): see Exceptions.
 9. Whether Business Support's two pieces of advice arrive as one answer or two, and how the team's question and the signed contract reach Business Support (the rows are one-way).
 10. Any law that bears on refunds, on credits against fees or on what a customer is owed for a missed service level (US federal and the customers' states, which are not listed; then Canada, federal and provincial) is not in the RAG, and no legal point is stated here.

@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
 ---
 
 # R&D fund allocation: capability contract
@@ -35,7 +37,7 @@ Promises a Product Team, and Product roadmap & improvement which receives the fu
 | The named R&D work | The work the fund is to be committed to. Open: what it is (a roadmap item, an innovation trial or other) and who names it (open question 5) | Open: the journeys name the Roadmap steward and the Innovation liaison at the commitment stage; no context-map row carries anything from Product roadmap & improvement into this subdomain | no | always (spec scenario 1) |
 | Budget fit of the committed R&D fund | What the Team finance steward contributes on the budget (graph, contributing role) | Team budget & P&L; Team finance steward (same domain) | no | Open: the graph names the contribution; nothing makes it a condition (open question 7) |
 | The proposed commitment | The R&D portion, or part of it, proposed for named R&D work, with the options modelled | Profit participation steward | no | always, before the team decides |
-| The team's consensus on the commitment | That the Product Team has agreed the commitment by consensus | Consensus decisions & escalation (`pt:capability/consensus-decision-making`). Open: no context-map row between the two subdomains (open question 9) | no | always, before a commitment stands (open question 1) |
+| The team's consensus on the split | That the Product Team has agreed by consensus the split of its profit share, with the R&D portion and the work it is committed to; that consensus commits the fund, and no consensus of its own is needed (Product Evolution 6) | Consensus decisions & escalation (`pt:capability/consensus-decision-making`). Open: no context-map row between the two subdomains (open question 9) | no | always, before a commitment stands |
 
 ## Outputs
 
@@ -47,19 +49,21 @@ Promises a Product Team, and Product roadmap & improvement which receives the fu
 ## Preconditions
 
 1. The Product Team has agreed the split of its profit share by consensus, and the R&D portion is known (spec scenario "There is no R&D fund before the team has agreed the R&D portion"; made true by `pt:capability/profit-share-allocation`, its guarantee 1).
-2. Before a commitment stands: the Product Team has agreed it by consensus (scenarios "The team commits its R&D portion to named R&D work" and "A proposed commitment is not the R&D fund until the team has agreed it"; `pt:catalog/invariant/consensus-not-voting`; policy `team-allocates-its-own-profit-participation`, point 3, which the steward is asked to confirm; open question 1).
+2. Before a commitment stands: the commitment is part of the split the Product Team has agreed by consensus; agreeing the split commits it, with no consensus of its own (scenarios "The team commits its R&D portion to named R&D work" and "A proposed commitment is not the R&D fund until the team has agreed the split"; `pt:catalog/invariant/consensus-not-voting`; policy `team-allocates-its-own-profit-participation`, point 3; Product Evolution 6).
 3. The R&D work the fund is committed to is named (scenario "The team commits its R&D portion to named R&D work"; journey "Committing profit-share funds to marketing and R&D", outcome). What naming requires is Open (open question 5).
 
 ## Guarantees
 
 1. Once the team has agreed it by consensus, the R&D fund is recorded as committed to the named R&D work and is available to Product roadmap & improvement (scenario "The team commits its R&D portion to named R&D work"; context-map row "R&D fund").
 2. Nothing is committed as the R&D fund for a period before the team has agreed the split with an R&D portion (scenario "There is no R&D fund before the team has agreed the R&D portion").
-3. A proposed commitment is never given as the R&D fund; neither a vote, a tie-breaker nor an option modelled by an AI agent makes it one (scenario "A proposed commitment is not the R&D fund until the team has agreed it"; invariant, points 1 and 2; graph mode reason).
+3. A proposed commitment is never given as the R&D fund until the team has agreed the split that holds it; neither a vote, a tie-breaker nor an option modelled by an AI agent makes it one (scenario "A proposed commitment is not the R&D fund until the team has agreed the split"; invariant, points 1 and 2; graph mode reason).
 4. The commitment is the team's own: neither the Business Support Team nor the Management Team commits or changes it (same scenario; policy `team-allocates-its-own-profit-participation`, points 1 and 2).
 5. The R&D fund informs the roadmap and orders nothing: it is an input to the prioritization proposal, and the order of the roadmap is set only by the team's consensus on the roadmap (scenario "The R&D fund informs the roadmap and does not order it"; `pt:catalog/contract/roadmap-prioritization`, input "The R&D fund" and guarantee 2).
 6. Committing the R&D fund changes no operating budget (scenario "Committing the R&D fund does not change the operating budget"; glossary, "Profit participation", "on top of its operating budget"; `pt:catalog/contract/operating-budget-planning`, guarantee 4).
+7. An innovation trial or other R&D work is funded from the R&D fund once a profit share exists; until then nothing is committed as R&D fund and trials come from the team's agreed operating budget (scenario "Before a profit share exists, trials come from the operating budget"; Product Evolution 6).
+8. A commitment, once made, changes only when the team reopens it by consensus on a changed split; until then it stays as it is (scenario "A commitment changes only by the team's consensus"; Management 7).
 
-It promises nothing about carry-over of unspent funds, a commitment larger than the R&D portion, the funding source of an innovation trial, or changing a commitment once made (open questions 2, 3, 4 and 6). It spends nothing: what is bought or built with the fund is done elsewhere, and tracking it against the budget sits in Budget tracking and variance.
+It promises nothing about carry-over of unspent funds or a commitment larger than the R&D portion (open questions 2 and 4). It spends nothing: what is bought or built with the fund is done elsewhere, and tracking it against the budget sits in Budget tracking and variance.
 
 ## Error behaviour
 
@@ -69,15 +73,15 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | --- | --- | --- | --- |
 | A commitment is to be proposed or agreed and the team has not agreed the split with an R&D portion (precondition 1) | `pt.not-ready.profit-share-split-not-agreed` (existing) | Nothing is committed (guarantee 2) | Bring the proposed split to the team's consensus decision (Profit share allocation) |
 | A commitment is to be proposed or agreed and no R&D work is named (precondition 3) | `pt.not-ready.r-d-work-not-named` (*new*) | Nothing is committed | Name the work, then propose the commitment again |
-| The R&D fund is asked for, or a commitment is to be recorded, and the team has not agreed the commitment by consensus (precondition 2) | `pt.not-ready.r-d-fund-commitment-not-agreed` (*new*) | The proposed commitment is not given or recorded as the R&D fund (guarantee 3) | Bring the proposed commitment to the team's consensus decision |
-| The team does not reach consensus on the commitment | `pt.declined.consensus-not-reached` (existing) | No commitment stands; an earlier commitment is unchanged | As `pt:catalog/contract/consensus-decision-making` sets out: keep working on it, ask Business Support for coaching and advice, or escalate an unresolved issue |
+| The R&D fund is asked for, or a commitment is to be recorded, and the commitment is not part of a split the team has agreed by consensus (precondition 2) | `pt.not-ready.r-d-fund-commitment-not-agreed` (*new*) | The proposed commitment is not given or recorded as the R&D fund (guarantee 3) | Bring the proposed commitment to the team's consensus decision on the split (Profit share allocation) |
+| The team does not reach consensus on the split that holds the commitment | `pt.declined.consensus-not-reached` (existing) | No commitment stands; an earlier commitment is unchanged | As `pt:catalog/contract/consensus-decision-making` sets out: keep working on it, ask Business Support for coaching and advice, or escalate an unresolved issue |
 | A vote or tie-breaker is proposed to settle the commitment | `pt.declined.vote-or-tie-breaker` (existing) | It settles nothing (guarantee 3) | Return to seeking consensus |
 | The commitment is to be made or changed by someone outside the team | `pt.not-permitted.r-d-fund-committed-outside-the-team` (*new*) | The R&D fund is unchanged (guarantee 4) | Bring the matter to the team |
 | The R&D fund is looked for and none has been committed for the period | `pt.not-found.r-d-fund-not-found` (*new*) | Nothing is returned as the R&D fund; the roadmap is prioritized without one (guarantee 5) | Carry on without it, or have the team commit one |
 | Unspent R&D funds are to be carried into a later period | `pt.undecided.r-d-fund-carry-over` (*new*) | Open: nothing is carried over on an assumption | Stop and raise the open question (open question 2) |
 | A commitment is larger than the agreed R&D portion, or is to be combined with operating budget for the same work | `pt.undecided.r-d-commitment-beyond-r-d-portion` (*new*) | Open: nothing beyond the R&D portion is committed | Stop and raise the open question (open question 4) |
-| An innovation trial is to be funded and it is not decided whether from the R&D share or the operating budget | `pt.undecided.innovation-trial-funding-source` (*new*) | Open: nothing is committed to the trial as R&D fund on an assumption | Stop and raise the open question (open question 3) |
-| A commitment is to be changed or withdrawn after it was made | `pt.undecided.decision-revisiting` (existing, team decision record) | The commitment stays as it is | Stop and raise the open question (open question 6) |
+| An innovation trial is to be funded from the R&D fund and no profit share exists yet | `pt.not-found.r-d-fund-not-found` (*new*) | Nothing is committed to the trial as R&D fund (guarantee 7) | Fund the trial from the team's agreed operating budget (Product Evolution 6) |
+| A commitment is to be changed or withdrawn after it was made and the team has not agreed the changed split by consensus | `pt.not-ready.profit-share-split-not-agreed` (existing) | The commitment stays as it is (guarantee 8) | Bring the change to the team's consensus; a decision is reopened only by consensus (Management 7) |
 | The calculated profit participation is nil or a loss, so there is no R&D portion | `pt.undecided.profit-share-split-without-distributable-profit` (existing) | Open: nothing is committed | Stop and raise the open question (Product Team domain map, open question 4) |
 
 ## Rules enforced
@@ -110,14 +114,12 @@ Outside this journey, and not reported as an edge from this run: precondition 1 
 
 ## Open questions
 
-Questions 1 and 3 are for the steward; the rest are parked.
-
-1. **For the steward. Is committing the R&D fund a consensus decision of its own, or settled when the team agrees the split?** The graph's mode reason says "consensus trade-off"; no domain-map sentence says so, and the journey "Committing profit-share funds to marketing and R&D" has no consensus stage. If the split settles it, precondition 2, guarantee 3 and scenarios 1 and 3 change.
+1. *Settled* (Product Evolution 6): agreeing the profit-share split by consensus commits the R&D fund; the commitment has no consensus of its own.
 2. **Carry-over of unspent R&D funds** (glossary; journey gap on stage 3 of `pt:journey/profit-funded-marketing-and-r-d`).
-3. **For the steward. Whether an innovation trial is funded from the R&D share or the operating budget** (journey gap on stage 2 of `pt:journey/local-innovation-sharing`). The answer decides whether this capability belongs in that stage.
+3. *Settled* (Product Evolution 6): a trial is funded from the R&D share once a profit share exists, and from the operating budget until then; this capability belongs in stage 2 of `pt:journey/local-innovation-sharing` only once a profit share exists.
 4. **A commitment larger than the R&D portion**, or combined with operating budget for the same work.
 5. **What "named R&D work" is and who names it.** No row carries anything from Product roadmap & improvement into Profit participation allocation. Needs agreement from `pt-product-evolution`.
-6. **Changing or withdrawing a commitment** once made, for example when the roadmap drops the work.
+6. *Settled* (Management 7): a commitment, once made, is reopened only by the team's consensus (guarantee 8).
 7. **What the Team finance steward's "budget fit" contribution is**, and whether it is a check with a result.
 8. **A nil share or a loss** (Product Team domain map, open question 4).
 9. **No context-map row** between Profit participation allocation and Consensus decisions & escalation for the proposed and the agreed commitment (the same gap as Profit share allocation's open question 4). Needs agreement from `pt-management`.

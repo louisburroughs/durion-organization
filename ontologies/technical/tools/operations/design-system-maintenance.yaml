@@ -97,7 +97,7 @@ operations:
         from: "tech:role/component-maintainer"
         personal_data: false
         required: conditional
-        note: "When the release holds shared components; whether the Component maintainer also approves is open (contract open question 3)."
+        note: "When the release holds shared components; the Component maintainer's release approval is given in Component maintenance and release (tech-048)."
     outputs:
       - fact: "A released design system version"
         to: "pt:subdomain/product-design-ux"
@@ -107,7 +107,6 @@ operations:
     errors:
       - "tech.not-found.design-system-change-draft-not-found"
       - "tech.not-ready.design-system-change-not-approved"
-      - "tech.undecided.design-system-release-co-approval"
       - "tech.undecided.what-counts-as-a-recommendation"
     permission: "tech:permission/design-system-maintenance/approve-design-system-release"
     callers:
@@ -119,9 +118,9 @@ operations:
       required: true
       approver_role: "tech:role/design-system-steward"
       moment: before_effect
-      what_is_approved: "That the change meets design quality and consistency and is released in a new version."
+      what_is_approved: "That the change meets design quality and consistency, before the release approval given in Component maintenance and release (tech-048); the new version is released there."
     open: true
-    open_note: "Contract open questions 3 and 4: co-approval by the Component maintainer; entry in the one register."
+    open_note: "Decided (tech-048, 9 December 2026): the design system is released in Component maintenance and release, where the Component maintainer gives the release approval; this operation records the design quality check that comes before it (contract guarantee 7). Contract open question 4 stays open: entry in the one register."
 
   - id: "tech:operation/design-system-maintenance/decline-design-system-change"
     purpose: "Decline a drafted design system change, so that nothing is released and the released version stays as it was."

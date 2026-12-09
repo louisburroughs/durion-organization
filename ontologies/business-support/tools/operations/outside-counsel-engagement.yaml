@@ -24,8 +24,11 @@ operations:
       a person holding the Regulatory advisor role instructs a firm. An AI agent may help
       prepare the brief in a session that person drives.
     when_not_to_use: >-
-      Do not use it for counsel on a dispute or litigation: that is instructed from the
-      Management Team's Disputes & claims. Do not use it while who buys the firm's
+      Do not use it for counsel on a dispute or litigation, or counsel for a financing.
+      Counsel on a dispute is instructed from the Management Team's Disputes & claims.
+      Counsel for a financing is instructed from one named Finance & Investor Relations
+      subdomain, through Corporate purchasing (Legal advises that subdomain on request and
+      does not instruct). Do not use it while who buys the firm's
       services, and from which budget, is unsettled for the case at hand. It pays nobody
       and waives no limit.
     inputs:
@@ -43,7 +46,12 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: open
-        note: "Whether and how the fee is tested is open; the limit has no value."
+        note: "In a capacity shortfall it is tested at the purchase stage before the engagement (Service Management 1); elsewhere open. The limit has no value."
+      - fact: "The completed purchase"
+        from: "bss:subdomain/team-budget-profit-share-allocation"
+        personal_data: false
+        required: conditional
+        note: "In a capacity shortfall: bought from Business Support's own team budget, within its limits, through sourcing advice, a contract and signature routing before the engagement (Service Management 1)."
     outputs:
       - fact: "The brief"
         to: "external party: external law firms"
@@ -51,16 +59,16 @@ operations:
       - fact: "The record of the engagement"
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
-    preconditions: [1, 2, 3, 4, 5]
-    guarantees: [3, 4, 5, 6]
+    preconditions: [1, 2, 3, 4, 5, 6]
+    guarantees: [3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.specialist-need-not-stated"
       - "bss.declined.dispute-counsel-instructed-from-disputes-claims"
+      - "bss.declined.financing-counsel-instructed-from-finance-investor-relations"
       - "bss.not-permitted.law-firm-instructed-without-role-holder"
       - "bss.undecided.outside-counsel-buying-and-budget"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.personal-data-to-legal-expert-service"
-      - "bss.undecided.outside-counsel-as-capacity-remedy"
     permission: "bss:permission/outside-counsel-engagement/hand-over-counsel-brief"
     callers:
       roles:
@@ -68,7 +76,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who buys, from which budget and against which limit, what may go to the firm when a brief identifies a person, and what outside help means in a capacity shortfall are open (contract open questions 1, 2 and 5)."
+    open_note: "In a capacity shortfall Business Support buys from its own team budget before the engagement, and the Regulatory advisor, not the work coordinator, starts it (Service Management 1 and 2). Outside a shortfall, who buys, from which budget and against which limit, and what may go to the firm when a brief identifies a person are open (contract open questions 2 and 5). In a capacity shortfall the firm may take more of the work and never stands in for the roles (Legal 17); the error code for that refusal is not yet defined (survey knock-on notes, bss-legal)."
 
   - id: "bss:operation/outside-counsel-engagement/record-counsel-advice"
     purpose: "Record the advice or drafting an external law firm returns for a brief."
@@ -91,7 +99,7 @@ operations:
         to: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
     preconditions: [1, 3]
-    guarantees: [2]
+    guarantees: [2, 8]
     errors:
       - "bss.provider-unavailable.external-law-firm-not-delivered"
     permission: "bss:permission/outside-counsel-engagement/record-counsel-advice"

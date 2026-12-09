@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/unresolved-issue-handover]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, bss:catalog/capability/disagreement-mediation, bss:catalog/contract/disagreement-mediation, bss:catalog/capability/consensus-facilitation, bss:catalog/contract/consensus-facilitation, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6)]
 ---
 
 # Unresolved issue handover
@@ -45,7 +45,7 @@ Consensus facilitation & escalation support has received that an unresolved coll
 - The Conflict coach is asked to say, with the hand-over, what was said, who took which position or why coaching did not settle it: not permitted (`bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 - The people coached do not want the issue passed on: Open. The hand-over shows that named people were in conflict coaching and that it did not settle the matter; whether they must agree first is not recorded (open question 1).
 - The hand-over is taken as a request for consensus facilitation, or as an escalation: it is neither. The team asks for facilitation; the team escalates.
-- The team concerned is the Business Support Team itself: that Business Support would facilitate its own disagreement is parked, not decided (domain map, Decisions from review, 5 December 2026).
+- The team concerned is the Business Support Team itself: the hand-over goes ahead as for any team, and the facilitation it may lead to is given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (steward survey, Coaching & Advice 6). The parked point is settled.
 
 ## Rules it depends on
 

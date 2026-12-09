@@ -165,7 +165,7 @@ nodes:
   - id: tech:capability/product-team-innovation-intake
     type: Capability
     label: "Product Team innovation intake"
-    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments."
+    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments. Sends the origin team the outcome of generalization and validation and the credit back to Local innovation."
     props:
       status: candidate
       basis: map
@@ -364,17 +364,17 @@ nodes:
     sources: ["tech:catalog/capability/portability-pattern-capture", "tech:catalog/contract/portability-pattern-capture"]
   - id: tech:capability/cross-team-migration-method
     type: Capability
-    label: "Cross-team migration method"
-    description: "Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider."
+    label: Cross-team migration method
+    description: Supplying the method for a change that every team must make by a fixed date, such as moving off a shared technology or provider.
     props:
       status: candidate
       basis: map
       mode: ai-assisted
       provider: in-house
-      mode_reason: "A method every team must follow by a fixed date carries high stakes and accountability; a person leads with AI help."
-
-  # Capabilities of Tools-development sandboxes
-    sources: ["tech:catalog/capability/cross-team-migration-method", "tech:catalog/contract/cross-team-migration-method"]
+      mode_reason: The method is offered; only the change by the fixed date binds. It carries high stakes and accountability; a person leads with AI help.
+    sources:
+    - tech:catalog/capability/cross-team-migration-method
+    - tech:catalog/contract/cross-team-migration-method
   - id: tech:capability/sandbox-provisioning
     type: Capability
     label: "Sandbox provisioning"
@@ -645,8 +645,8 @@ nodes:
     sources: ["tech:catalog/capability/capability-and-cross-domain-contract-method", "tech:catalog/contract/capability-and-cross-domain-contract-method"]
   - id: tech:capability/adr-and-ddr-practice
     type: Capability
-    label: "ADR and DDR practice"
-    description: "Maintains the practice for recording architecture and domain decisions alongside specifications."
+    label: "DDR practice"
+    description: "Maintains the practice for recording domain decisions (DDRs) alongside specifications; ADR practice sits in Architecture decision practice (ADRs)."
     props:
       status: candidate
       basis: map
@@ -810,29 +810,32 @@ nodes:
     sources: ["tech:catalog/capability/mcp-specification-tracking", "tech:catalog/contract/mcp-specification-tracking"]
   - id: tech:capability/generator-fault-notification
     type: Capability
-    label: "Generator fault notification"
-    description: "Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping, and releases a corrected generator."
+    label: Generator fault notification
+    description: Warns the teams using a generator when it is found to produce a wrong MCP tool catalog or permission mapping.
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both."
-
-  # Capabilities of Automation & agent tooling
-    sources: ["tech:catalog/capability/generator-fault-notification", "tech:catalog/contract/generator-fault-notification"]
+      mode_reason: AI drafts the warning and the fix, but a wrong permission mapping is serious enough that a role holder approves both.
+    sources:
+    - tech:catalog/capability/generator-fault-notification
+    - tech:catalog/contract/generator-fault-notification
   - id: tech:capability/agent-framework-evaluation
     type: Capability
-    label: "Agent framework evaluation"
-    description: "Assesses and demonstrates agent frameworks and automation tools that teams could adopt."
+    label: Agent framework evaluation
+    description: Assesses agent frameworks and automation tools that teams could adopt.
     props:
       status: candidate
       basis: proposal
       mode: ai-assisted
       provider: in-house
-      mode_reason: "AI can run trials and comparisons, but judging fit for teams and demonstrating to them needs a person."
-    sources: ["tech:catalog/capability/agent-framework-evaluation", "tech:catalog/contract/agent-framework-evaluation"]
+      mode_reason: AI can run trials and comparisons, but judging fit for teams and demonstrating to them needs a person.
+    sources:
+    - tech:catalog/capability/agent-framework-evaluation
+    - tech:catalog/contract/agent-framework-evaluation
   - id: tech:capability/model-integration
     type: Capability
     label: "Model integration"
@@ -1080,38 +1083,45 @@ nodes:
     sources: ["tech:catalog/capability/standards-check-definition", "tech:catalog/contract/standards-check-definition"]
   - id: tech:capability/standards-publication-and-guidance
     type: Capability
-    label: "Standards publication and guidance"
-    description: "Publishing approved standards to teams with help to meet them, and keeping unapproved proposals clearly marked as advice."
+    label: Standards publication and guidance
+    description: Helping teams meet approved standards, and keeping unapproved proposals clearly marked as advice.
     props:
       status: candidate
       basis: proposal
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard."
-    sources: ["tech:catalog/capability/standards-publication-and-guidance", "tech:catalog/contract/standards-publication-and-guidance"]
+      mode_reason: Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard.
+    sources:
+    - tech:catalog/capability/standards-publication-and-guidance
+    - tech:catalog/contract/standards-publication-and-guidance
   - id: tech:capability/ai-agent-standards-proposal
     type: Capability
-    label: "AI agent standards proposal"
-    description: "Drafting and proposing for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked."
+    label: AI agent standards proposal
+    description: Proposing for approval, through Technical standards, the requirements for how product AI agents behave, how much autonomy they have and how they are checked.
     props:
       status: candidate
       basis: map
       mode: ai-assisted
       provider: in-house
-      mode_reason: "How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft."
-    sources: ["tech:catalog/capability/ai-agent-standards-proposal", "tech:catalog/contract/ai-agent-standards-proposal"]
+      mode_reason: How much autonomy product agents get and how they are checked is an accountability judgement people must make; AI helps draft.
+    sources:
+    - tech:catalog/capability/ai-agent-standards-proposal
+    - tech:catalog/contract/ai-agent-standards-proposal
   - id: tech:capability/backup-and-recovery-requirements-proposal
     type: Capability
-    label: "Backup and recovery requirements proposal"
-    description: "Drafting and proposing for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against."
+    label: Backup and recovery requirements proposal
+    description: Proposing for approval, through Technical standards, the backup and recovery requirements every product must meet, in a form each Product Team can test against.
     props:
       status: candidate
       basis: map
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI can draft testable requirements from established practice; a role owns the proposal since every product must meet it."
-    sources: ["tech:catalog/capability/backup-and-recovery-requirements-proposal", "tech:catalog/contract/backup-and-recovery-requirements-proposal"]
+      mode_reason: AI can draft testable requirements from established practice; a role owns the proposal since every product must meet it.
+    sources:
+    - tech:catalog/capability/backup-and-recovery-requirements-proposal
+    - tech:catalog/contract/backup-and-recovery-requirements-proposal
   - id: tech:capability/standards-exception-advice
     type: Capability
     label: "Standards exception advice"
@@ -1232,7 +1242,7 @@ nodes:
   - id: tech:capability/shared-vendor-selection
     type: Capability
     label: "Shared vendor selection"
-    description: "Selecting, and when needed reselecting, the vendor for a component every product depends on, and handing the choice over for contracting."
+    description: "Recommending, and when needed re-recommending, the vendor for a component every product depends on; the choice binds on technical fit, and Procurement confirms that the vendor checks (supplier risk assessment and exit plan) are met, contracts with the vendor, holds the contract and signs."
     props:
       status: candidate
       basis: map
@@ -1242,16 +1252,19 @@ nodes:
     sources: ["tech:catalog/capability/shared-vendor-selection", "tech:catalog/contract/shared-vendor-selection"]
   - id: tech:capability/recommended-component-watch
     type: Capability
-    label: "Recommended component watch"
-    description: "Watching the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviewing the recommendation when one occurs."
+    label: Recommended component watch
+    description: Watching the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and starting a build-or-buy evaluation when one occurs.
     props:
       status: candidate
       basis: proposal
       mode: ai-autonomous
-      mode_secondary: [deterministic, ai-led-human-approved]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation."
-    sources: ["tech:catalog/capability/recommended-component-watch", "tech:catalog/contract/recommended-component-watch"]
+      mode_reason: Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation.
+    sources:
+    - tech:catalog/capability/recommended-component-watch
+    - tech:catalog/contract/recommended-component-watch
   - id: tech:capability/licence-clearance-record-keeping
     type: Capability
     label: "Licence clearance record keeping"
@@ -1384,18 +1397,19 @@ nodes:
     sources: ["tech:catalog/capability/release-and-roll-back-practice", "tech:catalog/contract/release-and-roll-back-practice"]
   - id: tech:capability/mandatory-change-tooling
     type: Capability
-    label: "Mandatory change tooling"
-    description: "Supply the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done."
+    label: Mandatory change tooling
+    description: Supply the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done.
     props:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "AI builds the change tooling for each declared change; a role approves it before every team must use it; completion evidence is generated."
-
-  # Capabilities of Reliability & observability practices
-    sources: ["tech:catalog/capability/mandatory-change-tooling", "tech:catalog/contract/mandatory-change-tooling"]
+      mode_reason: AI builds the change tooling for each declared change; a role approves it before it is offered to teams; completion evidence is generated.
+    sources:
+    - tech:catalog/capability/mandatory-change-tooling
+    - tech:catalog/contract/mandatory-change-tooling
   - id: tech:capability/reliability-practice-guidance
     type: Capability
     label: "Reliability practice guidance"
@@ -1467,18 +1481,19 @@ nodes:
     sources: ["tech:catalog/capability/capacity-planning-practice", "tech:catalog/contract/capacity-planning-practice"]
   - id: tech:capability/agent-action-observability
     type: Capability
-    label: "Agent action observability"
-    description: "Provide practices and monitoring tooling with which a Product Team keeps a trail of its product AI agent's actions and observes them in production."
+    label: Agent action observability
+    description: Provide practices, dashboards and alerts, built on the one agent action trail component, with which a Product Team observes its product AI agent's actions in production.
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "AI builds the trail and monitoring tooling; a role approves it because accountability for agent actions depends on a complete trail."
-
-  # Capabilities of API documentation & contract tooling
-    sources: ["tech:catalog/capability/agent-action-observability", "tech:catalog/contract/agent-action-observability"]
+      mode_reason: AI builds the trail and monitoring tooling; a role approves it because accountability for agent actions depends on a complete trail.
+    sources:
+    - tech:catalog/capability/agent-action-observability
+    - tech:catalog/contract/agent-action-observability
   - id: tech:capability/api-documentation-standards
     type: Capability
     label: "API documentation standards"
@@ -1571,6 +1586,18 @@ nodes:
       provider: in-house
       mode_reason: "Relationships with universities and incoming graduates need a person; intake records and scheduling can follow fixed rules."
     sources: ["tech:catalog/capability/graduate-intake", "tech:catalog/contract/graduate-intake"]
+  - id: tech:capability/placed-person-admission
+    type: Capability
+    label: "Placed person admission"
+    description: "Records the Technical Team's admission of a person placed with it by Talent acquisition, or its decline with a team-level reason and no comparison of people, and gives a decline to Technical team placement."
+    props:
+      status: candidate
+      basis: proposal
+      mode: human-only
+      mode_secondary: [ai-assisted]
+      provider: in-house
+      mode_reason: "Admission is a consensus decision the members must reach themselves; AI can help keep the record and prepare the hand-over but cannot consent or record an outcome on a member's behalf."
+    sources: ["tech:catalog/capability/placed-person-admission", "tech:catalog/contract/placed-person-admission"]
   - id: tech:capability/technical-skills-framework
     type: Capability
     label: "Technical skills framework"
@@ -2238,9 +2265,11 @@ nodes:
           roles: ["tech:role/agent-methods-engineer", "tech:role/ontology-methodologist"]
         - name: "Trial of the method in a tools-development sandbox"
           roles: ["tech:role/agent-methods-engineer", "tech:role/sandbox-steward", "tech:role/technology-researcher"]
+        - name: "Missed-ambiguity test of the ambiguity-detection method"
+          roles: ["tech:role/agent-methods-engineer", "tech:role/ontology-methodologist"]
         - name: "Check that stewards, not agents, decide meaning"
           roles: ["tech:role/agent-methods-engineer", "pt:role/catalog-steward"]
-          gap: "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use."
+          gap: "The trial in the sandbox (stage 4) tries each of the four domain agent method capabilities; the missed-ambiguity test applies to ambiguity detection only; no test is invented for research or rule proposal."
         - name: "Documentation and publication of the method to Product Teams"
           roles: ["tech:role/innovation-disseminator", "tech:role/agent-methods-engineer"]
         - name: "Application of the method by the Product Team to its own ontology"
@@ -2271,55 +2300,83 @@ nodes:
           roles: ["tech:role/innovation-disseminator", "pt:role/practitioner-researcher"]
   - id: tech:journey/domain-agent-tooling-release
     type: Journey
-    label: "Turning agent methods into reusable tooling"
-    description: "Packages a published domain agent method as agent tooling that a Product Team can run itself, without the Technical Team running it in production."
+    label: Turning agent methods into reusable tooling
+    description: Packages a published domain agent method as agent tooling that a Product Team can run itself, without the Technical Team running it in production.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A published domain agent method is in enough use that teams ask for tooling to run it"
-      outcome: "Reusable agent tooling implementing the method is released, recorded in the recommendation register and adopted by choice"
-      hands_to: ["Architecture & Standards: component intake and recommendation register (tech-architecture-standards)"]
+      trigger: A published domain agent method is used beyond its origin and teams ask for tooling to run it
+      outcome: Reusable agent tooling implementing the method is released, recorded in the recommendation register and adopted by choice
+      hands_to:
+      - 'Architecture & Standards: component intake and recommendation register (tech-architecture-standards)'
       stages:
-        - name: "Selection of the method to implement"
-          roles: ["tech:role/agent-methods-engineer", "tech:role/innovation-disseminator"]
-        - name: "Choice of the agent framework and model integration"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/model-provider-watcher"]
-        - name: "Building and testing of the tooling in a sandbox"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer", "tech:role/sandbox-steward"]
-        - name: "Validation beyond the originating team"
-          roles: ["tech:role/innovation-generalizer", "tech:role/agent-tooling-engineer"]
-        - name: "Packaging, documentation and registration of the recommendation"
-          roles: ["tech:role/innovation-disseminator", "tech:role/component-maintainer"]
-        - name: "Adoption by a Product Team"
-          roles: ["tech:role/innovation-disseminator", "pt:role/domain-modeler"]
+      - name: Selection of the method to implement
+        roles:
+        - tech:role/agent-methods-engineer
+        - tech:role/innovation-disseminator
+      - name: Choice of the agent framework and model integration
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/model-provider-watcher
+      - name: Building and testing of the tooling in a sandbox
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/agent-methods-engineer
+        - tech:role/sandbox-steward
+      - name: Validation beyond the originating team
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/agent-tooling-engineer
+      - name: Packaging, documentation and registration of the recommendation
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/component-maintainer
+      - name: Adoption by a Product Team
+        roles:
+        - tech:role/innovation-disseminator
+        - pt:role/domain-modeler
   - id: tech:journey/mcp-generator-release
     type: Journey
-    label: "Releasing an MCP tool catalog generator"
-    description: "Takes a new or revised portable generator from design to a release Product Teams use to turn their OpenAPI and permissions.yaml into their MCP tool catalog."
+    label: Releasing an MCP tool catalog generator
+    description: Takes a new or revised portable generator from design to a release Product Teams use to turn their OpenAPI and permissions.yaml into their MCP tool catalog.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A need for a new generator, a new generator feature or a revision of the input formats"
-      outcome: "A validated generator version is released, and Product Teams can generate their own MCP tool catalogs with it"
-      hands_from: ["Delivery Practices & Tooling: OpenAPI and permissions file tooling (tech-delivery-practices-tooling)"]
-      hands_to: ["Product Team: contracts and MCP tool catalog upkeep (pt-product-ontology)", "This domain: mcp-catalog-pipeline-adoption"]
+      trigger: A need for a new generator, a new generator feature or a revision of the input formats
+      outcome: A validated generator version is released, and Product Teams can generate their own MCP tool catalogs with it
+      hands_from:
+      - 'Delivery Practices & Tooling: OpenAPI and permissions file tooling (tech-delivery-practices-tooling)'
+      hands_to:
+      - 'Product Team: contracts and MCP tool catalog upkeep (pt-product-ontology)'
+      - 'This domain: mcp-catalog-pipeline-adoption'
       stages:
-        - name: "Intake of the input contracts"
-          roles: ["tech:role/api-contract-steward", "tech:role/mcp-generator-maintainer"]
-        - name: "Building of the generator"
-          roles: ["tech:role/mcp-generator-maintainer"]
-        - name: "Check of the permission mapping against security policy"
-          roles: ["tech:role/standards-proposer", "tech:role/mcp-generator-maintainer", "bss:role/security-risk-architect"]
-          gap: "No capability checks a generated catalog's permission mapping against Business Support's security policy before release; only pipeline documentation and permissions checks exist."
-        - name: "Testing of the generator in a sandbox"
-          roles: ["tech:role/mcp-generator-maintainer", "tech:role/sandbox-steward", "tech:role/innovation-generalizer"]
-        - name: "Release and registration of the generator version"
-          roles: ["tech:role/component-maintainer", "tech:role/mcp-generator-maintainer"]
-          gap: "Whether generators are released as components in Reusable frameworks & components or by MCP tool generation itself is not decided."
-        - name: "Generation of the product's MCP tool catalog"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+      - name: Intake of the input contracts
+        roles:
+        - tech:role/api-contract-steward
+        - tech:role/mcp-generator-maintainer
+      - name: Building of the generator
+        roles:
+        - tech:role/mcp-generator-maintainer
+      - name: Check of the permission mapping against security policy
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/mcp-generator-maintainer
+        - bss:role/security-risk-architect
+      - name: Testing of the generator in a sandbox
+        roles:
+        - tech:role/mcp-generator-maintainer
+        - tech:role/sandbox-steward
+        - tech:role/innovation-generalizer
+      - name: Release and registration of the generator version
+        roles:
+        - tech:role/component-maintainer
+        - tech:role/mcp-generator-maintainer
+      - name: Generation of the product's MCP tool catalog
+        roles:
+        - pt:role/contract-and-tool-curator
+        - pt:role/product-engineer
   - id: tech:journey/mcp-catalog-pipeline-adoption
     type: Journey
     label: "Putting the MCP catalog refresh into a product's pipeline"
@@ -2385,29 +2442,39 @@ nodes:
           roles: ["pt:role/contract-and-tool-curator"]
   - id: tech:journey/generator-fault-correction
     type: Journey
-    label: "Correcting a faulty MCP generator"
-    description: "Handles a generator found to produce a wrong tool catalog or permission mapping, from report to corrected release and regenerated catalogs in the adopting teams."
+    label: Correcting a faulty MCP generator
+    description: Handles a generator found to produce a wrong tool catalog or permission mapping, from report to corrected release and regenerated catalogs in the adopting teams.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping"
-      outcome: "A corrected generator is released, every adopting team is warned and has regenerated its catalog"
-      hands_to: ["Business Support: security incident response, if the fault exposed a tool beyond its permissions (bss-data-management-security)"]
+      trigger: A team or a pipeline check finds that a generator produced a wrong MCP tool catalog or permission mapping
+      outcome: A corrected generator is released, every adopting team is warned and is advised to regenerate its catalog
+      hands_to:
+      - 'Business Support: security incident response, if the fault exposed a tool beyond its permissions (bss-data-management-security)'
       stages:
-        - name: "Report and confirmation of the fault"
-          roles: ["tech:role/mcp-generator-maintainer", "pt:role/contract-and-tool-curator"]
-        - name: "Referral of a security effect to security operations"
-          roles: ["bss:role/security-incident-responder"]
-          gap: "When a wrong permission mapping counts as a security incident is for Business Support's security policy to say; not recorded."
-        - name: "Identification of adopting teams"
-          roles: ["tech:role/component-maintainer"]
-        - name: "Warning to adopting teams"
-          roles: ["tech:role/mcp-generator-maintainer"]
-        - name: "Release of the corrected generator into the refresh step"
-          roles: ["tech:role/mcp-generator-maintainer", "tech:role/pipeline-tooling-engineer"]
-        - name: "Regeneration and check of the product's catalog"
-          roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+      - name: Report and confirmation of the fault
+        roles:
+        - tech:role/mcp-generator-maintainer
+        - pt:role/contract-and-tool-curator
+      - name: Referral of a security effect to security operations
+        roles:
+        - bss:role/security-incident-responder
+        gap: "Whether an over-granting mapping is a security incident is decided by Business Support's Security operations & incident response on triage; the Technical Team only refers it (AAE 3). The classification rule is not recorded."
+      - name: Identification of adopting teams
+        roles:
+        - tech:role/component-maintainer
+      - name: Warning to adopting teams
+        roles:
+        - tech:role/mcp-generator-maintainer
+      - name: Release of the corrected generator into the refresh step
+        roles:
+        - tech:role/mcp-generator-maintainer
+        - tech:role/pipeline-tooling-engineer
+      - name: Regeneration and check of the product's catalog
+        roles:
+        - pt:role/contract-and-tool-curator
+        - pt:role/product-engineer
   - id: tech:journey/agent-framework-recommendation
     type: Journey
     label: "Recommending an agent framework or automation tool"
@@ -2538,25 +2605,36 @@ nodes:
           roles: ["tech:role/standards-proposer", "mgmt:role/standards-steward"]
   - id: tech:journey/agent-evaluation-tooling-release
     type: Journey
-    label: "Providing agent evaluation tooling"
-    description: "Builds tooling a Product Team runs to check that its agent's actions are correct, before release and in use, and helps the team put it into its pipeline and operations."
+    label: Providing agent evaluation tooling
+    description: Builds tooling a Product Team runs to check that its agent's actions are correct, before release and in use, and helps the team put it into its pipeline and operations.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Approved or proposed AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions"
-      outcome: "A Product Team runs the evaluation tooling on its own agent in its pipeline and in production"
+      trigger: Approved AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions
+      outcome: A Product Team runs the evaluation tooling on its own agent in its pipeline and in production
       stages:
-        - name: "Intake of the requirements to evaluate against"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/standards-proposer"]
-        - name: "Building of the evaluation on ontology checks"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer", "tech:role/ontology-quality-toolsmith"]
-        - name: "Sandbox demonstration"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/sandbox-steward"]
-        - name: "Packaging as a pipeline step"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/pipeline-tooling-engineer"]
-        - name: "Running of the evaluation by the Product Team"
-          roles: ["pt:role/product-engineer", "pt:role/site-reliability-engineer"]
+      - name: "Intake of the criteria the Product Team supplies"
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/standards-proposer
+      - name: Building of the evaluation on ontology checks
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/agent-methods-engineer
+        - tech:role/ontology-quality-toolsmith
+      - name: Sandbox demonstration
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/sandbox-steward
+      - name: Packaging as a pipeline step
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/pipeline-tooling-engineer
+      - name: Running of the evaluation by the Product Team
+        roles:
+        - pt:role/product-engineer
+        - pt:role/site-reliability-engineer
   - id: tech:journey/agent-control-tooling-release
     type: Journey
     label: "Providing agent confirmation and halt controls"
@@ -2624,8 +2702,14 @@ nodes:
         - name: "Check against privacy requirements for data return and deletion"
           roles: ["bss:role/privacy-officer"]
           gap: "Which US state privacy laws apply to a customer's data depends on where the customer is; not recorded."
+        - name: "Validation beyond the originating team"
+          roles: []
+        - name: "Reuse readiness, licence check and component intake"
+          roles: []
         - name: "Release and documentation for Product Teams"
           roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
+        - name: "Documentation and adoption support"
+          roles: []
         - name: "Fitting into the product's off-boarding steps"
           roles: ["pt:role/customer-success-partner", "pt:role/delivery-engineer"]
   - id: tech:journey/off-boarding-automation-revision
@@ -2689,7 +2773,7 @@ nodes:
           gap: "No capability carries post-incident findings about agents from a Product Team to the Technical Team; the innovation intake is the nearest route."
         - name: "Analysis against tooling, methods and integrations"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer"]
-        - name: "Correction of tooling and notice to adopters"
+        - name: "Hand-over of a confirmed fault to the correction of agent tooling"
           roles: ["tech:role/agent-tooling-engineer"]
         - name: "Input to revised AI agent requirements"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/standards-proposer"]
@@ -2718,36 +2802,59 @@ nodes:
           roles: ["tech:role/sandbox-steward", "bss:role/records-manager"]
   - id: tech:journey/technical-standard-proposal
     type: Journey
-    label: "Proposing a new technical standard"
-    description: "Takes a need for an architectural or coding standard from a request or a proven pattern to a proposal decided in Standards and, once approved, published with help to meet it and checks teams can run."
+    label: Proposing a new technical standard
+    description: Takes a need for an architectural or coding standard from a request or a proven pattern to a proposal decided in Standards and, once approved, published with help to meet it and checks teams can run.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A team asks for a standard, or a pattern or recurring architecture decision shows one is needed"
-      outcome: "The proposal is decided in Standards; if approved, teams have the standard, guidance to meet it and testable checks"
-      hands_from: ["Reference architecture lifecycle (this domain)", "Architecture decision recording (this domain)"]
-      hands_to: ["Standards approval and publication (mgmt Shared Operations / Standards)", "Pipeline check provision (tech-delivery-practices-tooling)"]
+      trigger: A team asks for a standard, or a pattern or recurring architecture decision shows one is needed
+      outcome: The proposal is decided in Standards; if approved, teams have the standard, guidance to meet it and testable checks
+      hands_from:
+      - Reference architecture lifecycle (this domain)
+      - Architecture decision recording (this domain)
+      hands_to:
+      - Standards approval and publication (mgmt Shared Operations / Standards)
+      - Pipeline check provision (tech-delivery-practices-tooling)
       stages:
-        - name: "Intake of the request or candidate pattern"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
-          gap: "No capability for receiving and triaging standards requests from any team; the domain map says any team may ask but not how a request arrives."
-        - name: "Drafting of the proposed standard"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
-        - name: "Incorporation of security and privacy policy"
-          roles: ["tech:role/standards-proposer", "bss:role/security-risk-architect", "bss:role/privacy-officer"]
-        - name: "Consultation with the teams the standard would bind"
-          roles: ["tech:role/standards-proposer", "pt:role/product-engineer"]
-          gap: "No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided."
-        - name: "Submission and decision in Standards"
-          roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer", "tech:role/standards-proposer"]
-        - name: "Publication and versioning of the approved standard"
-          roles: ["mgmt:role/standards-steward", "tech:role/standards-proposer"]
-          gap: "Two publication capabilities (Management's publication and versioning, Technical's publication with guidance); the boundary between them is not stated."
-        - name: "Definition of testable checks for the standard"
-          roles: ["tech:role/standards-proposer", "tech:role/pipeline-tooling-engineer", "tech:role/api-contract-steward"]
-        - name: "Help for teams working within the standard"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect", "pt:role/product-engineer"]
+      - name: Intake of the request or candidate pattern
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/reference-architect
+        gap: No capability for receiving and triaging standards requests from any team; the domain map says any team may ask but not how a request arrives.
+      - name: Drafting of the proposed standard
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/reference-architect
+      - name: Incorporation of security and privacy policy
+        roles:
+        - tech:role/standards-proposer
+        - bss:role/security-risk-architect
+        - bss:role/privacy-officer
+      - name: Consultation with the teams the standard would bind
+        roles:
+        - tech:role/standards-proposer
+        - pt:role/product-engineer
+        gap: No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided.
+      - name: Submission and decision in Standards
+        roles:
+        - mgmt:role/standards-steward
+        - mgmt:role/chief-technology-officer
+        - tech:role/standards-proposer
+      - name: Publication and versioning of the approved standard
+        roles:
+        - mgmt:role/standards-steward
+        - tech:role/standards-proposer
+      - name: Definition of testable checks for the standard
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/pipeline-tooling-engineer
+        - tech:role/api-contract-steward
+      - name: Help for teams working within the standard
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/reference-architect
+        - pt:role/product-engineer
   - id: tech:journey/technical-standard-revision
     type: Journey
     label: "Revising an approved technical standard"
@@ -2795,75 +2902,110 @@ nodes:
           gap: "No capability records exceptions granted so their pattern can inform a revision."
   - id: tech:journey/ai-agent-requirements-proposal
     type: Journey
-    label: "Proposing requirements for product AI agents"
-    description: "Takes the requirements for product AI agents' behaviour, autonomy and checks through the standards path so each Product Team can own and oversee its agent against them."
+    label: Proposing requirements for product AI agents
+    description: Takes the requirements for product AI agents' behaviour, autonomy and checks through the standards path so each Product Team can own and oversee its agent against them.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Product AI agents need requirements, or agent tooling, model changes or experience show the current ones need revising"
-      outcome: "Approved AI agent requirements are published with tooling and checks teams can use"
-      hands_to: ["Agent tooling provision (tech-ai-agent-engineering)", "Agent oversight (pt-product-development)"]
+      trigger: Product AI agents need requirements, or agent tooling, model changes or experience show the current ones need revising
+      outcome: Approved AI agent requirements are published with tooling and checks teams can use
+      hands_to:
+      - Agent tooling provision (tech-ai-agent-engineering)
+      - Agent oversight (pt-product-development)
       stages:
-        - name: "Drafting of agent behaviour, autonomy and check requirements"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/standards-proposer", "tech:role/agent-methods-engineer"]
-          gap: "Two capabilities (Automation & agent tooling's drafting, Technical standards' proposal) cover overlapping work; the hand-off between them is not stated."
-        - name: "Incorporation of security and privacy policy"
-          roles: ["tech:role/standards-proposer", "bss:role/security-risk-architect"]
-        - name: "Decision in Standards"
-          roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
-        - name: "Definition of testable agent checks"
-          roles: ["tech:role/standards-proposer", "tech:role/agent-tooling-engineer"]
-        - name: "Oversight of the product agent within the requirements"
-          roles: ["pt:role/site-reliability-engineer", "pt:role/product-engineer"]
+      - name: Drafting of agent behaviour, autonomy and check requirements
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/standards-proposer
+        - tech:role/agent-methods-engineer
+      - name: Incorporation of security and privacy policy
+        roles:
+        - tech:role/standards-proposer
+        - bss:role/security-risk-architect
+      - name: Decision in Standards
+        roles:
+        - mgmt:role/standards-steward
+        - mgmt:role/chief-technology-officer
+      - name: Definition of testable agent checks
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/agent-tooling-engineer
+      - name: Oversight of the product agent within the requirements
+        roles:
+        - pt:role/site-reliability-engineer
+        - pt:role/product-engineer
   - id: tech:journey/reference-architecture-lifecycle
     type: Journey
-    label: "Reference architecture from proven pattern to retirement"
-    description: "Turns a pattern proven in use into a demonstrated, observable reference architecture that Product Teams can choose to adopt, and retires it when superseded."
+    label: Reference architecture from proven pattern to retirement
+    description: Turns a pattern proven in use into a demonstrated, observable reference architecture that Product Teams can choose to adopt, and retires it when superseded.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A pattern is proven in a product, an experiment or a technology transfer"
-      outcome: "A published, demonstrated reference architecture with its observability pattern is available for adoption, or a superseded one is retired"
-      hands_from: ["Packaging & dissemination of innovations (tech-experimentation-innovation)", "Technology transfer (tech-experimentation-innovation)"]
-      hands_to: ["Technical standard proposal (this domain)", "Observability practice (tech-delivery-practices-tooling)"]
+      trigger: A pattern is proven in a product, an experiment or a technology transfer
+      outcome: A published, demonstrated reference architecture with its observability pattern is available for adoption, or a superseded one is retired
+      hands_from:
+      - Packaging & dissemination of innovations (tech-experimentation-innovation)
+      - Technology transfer (tech-experimentation-innovation)
+      hands_to:
+      - Technical standard proposal (this domain)
+      - Observability practice (tech-delivery-practices-tooling)
       stages:
-        - name: "Capture of the proven pattern"
-          roles: ["tech:role/reference-architect", "tech:role/portability-method-steward"]
-        - name: "Working demonstration of the architecture"
-          roles: ["tech:role/reference-architect", "tech:role/component-maintainer", "tech:role/sandbox-steward"]
-        - name: "Design of how to observe the architecture"
-          roles: ["tech:role/reference-architect", "tech:role/observability-tooling-engineer"]
-        - name: "Publication of the reference architecture"
-          roles: ["tech:role/reference-architect", "tech:role/design-system-steward"]
-        - name: "Adoption by choice in a product"
-          roles: ["pt:role/product-engineer", "tech:role/component-maintainer"]
-        - name: "Retirement of a superseded architecture"
-          roles: ["tech:role/reference-architect"]
-          gap: "No capability covers withdrawing a reference architecture and telling the teams that adopted it."
+      - name: Capture of the proven pattern
+        roles:
+        - tech:role/reference-architect
+        - tech:role/portability-method-steward
+      - name: Working demonstration of the architecture
+        roles:
+        - tech:role/reference-architect
+        - tech:role/component-maintainer
+        - tech:role/sandbox-steward
+      - name: Design of how to observe the architecture
+        roles:
+        - tech:role/reference-architect
+        - tech:role/observability-tooling-engineer
+      - name: Publication of the reference architecture
+        roles:
+        - tech:role/reference-architect
+        - tech:role/design-system-steward
+      - name: Adoption by choice in a product
+        roles:
+        - pt:role/product-engineer
+        - tech:role/component-maintainer
+      - name: Retirement of a superseded architecture
+        roles:
+        - tech:role/reference-architect
   - id: tech:journey/architecture-decision-recording
     type: Journey
-    label: "Recording an architecture decision"
-    description: "Lets a team record an architecture decision with the ADR method, linked to the business decision it implements, and passes on what matters for standards."
+    label: Recording an architecture decision
+    description: Lets a team record an architecture decision with the ADR method, linked to the business decision it implements, and passes on what matters for standards.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "A team makes an architecture decision for its product or tooling"
-      outcome: "The decision is recorded, traced to its business decision, and passed on as input to standards where it recurs or matters"
-      hands_to: ["Technical standard proposal (this domain)", "Technical risk reporting (this domain)"]
+      trigger: A team makes an architecture decision for its product or tooling
+      outcome: The decision is recorded, traced to its business decision, and passed on as input to standards where it recurs or matters
+      hands_to:
+      - Technical standard proposal (this domain)
+      - Technical risk reporting (this domain)
       stages:
-        - name: "Supply of the ADR method and templates"
-          roles: ["tech:role/reference-architect", "tech:role/specification-practice-coach"]
-          gap: "ADR practice appears in both Architecture decision practice and Specification & contract methods; the capability map marks it as an overlap to settle."
-        - name: "Recording of the decision by the team"
-          roles: ["pt:role/product-engineer"]
-          gap: "pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs."
-        - name: "Linking to the business decision implemented"
-          roles: ["tech:role/reference-architect", "tech:role/specification-practice-coach"]
-        - name: "Passing of recurring decisions to standards"
-          roles: ["tech:role/reference-architect", "tech:role/standards-proposer"]
+      - name: Supply of the ADR method and templates
+        roles:
+        - tech:role/reference-architect
+        - tech:role/specification-practice-coach
+      - name: Recording of the decision by the team
+        roles:
+        - pt:role/product-engineer
+        gap: pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs.
+      - name: Linking to the business decision implemented
+        roles:
+        - tech:role/reference-architect
+        - tech:role/specification-practice-coach
+      - name: Passing of recurring decisions to standards
+        roles:
+        - tech:role/reference-architect
+        - tech:role/standards-proposer
   - id: tech:journey/technical-risk-reporting
     type: Journey
     label: "Reporting technical risk found in architecture decisions"
@@ -2956,6 +3098,8 @@ nodes:
           roles: ["tech:role/sourcing-analyst", "mgmt:role/corporate-buyer"]
         - name: "Selection of the replacement vendor"
           roles: ["tech:role/sourcing-analyst", "tech:role/component-maintainer"]
+        - name: "Decision to exit the vendor, by Management Team consensus after Enterprise risk checks the continuity plan"
+          roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator"]
         - name: "Contracting with the replacement vendor"
           roles: ["mgmt:role/corporate-buyer", "bss:role/contract-counsel"]
         - name: "Integration to the new vendor's service"
@@ -3095,31 +3239,43 @@ nodes:
           roles: ["pt:role/product-designer"]
   - id: tech:journey/pipeline-tooling-development
     type: Journey
-    label: "Developing and releasing pipeline tooling"
-    description: "Takes a need for new or improved pipeline tooling from Product Teams to a released, documented version that teams can adopt in their own pipelines."
+    label: Developing and releasing pipeline tooling
+    description: Takes a need for new or improved pipeline tooling from Product Teams to a released, documented version that teams can adopt in their own pipelines.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Product Teams report a delivery need, or a Technical Team experiment shows a better pipeline practice"
-      outcome: "A version of the pipeline tooling and its practice is released and offered to Product Teams"
-      hands_from: ["Product Team innovation sharing (Product Strategy & Innovation) when a team's own pipeline improvement is offered for reuse"]
-      hands_to: ["pipeline-tooling-adoption"]
+      trigger: Product Teams report a delivery need, or a Technical Team experiment shows a better pipeline practice
+      outcome: A version of the pipeline tooling and its practice is released and offered to Product Teams
+      hands_from:
+      - Product Team innovation sharing (Product Strategy & Innovation) when a team's own pipeline improvement is offered for reuse
+      hands_to:
+      - pipeline-tooling-adoption
       stages:
-        - name: "Gathering of tooling needs"
-          roles: ["tech:role/pipeline-tooling-engineer", "pt:role/delivery-engineer"]
-        - name: "Experimentation in the tools-development sandbox"
-          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/sandbox-steward", "tech:role/technology-researcher"]
-        - name: "Building of the tooling and its practice"
-          roles: ["tech:role/pipeline-tooling-engineer"]
-        - name: "Validation beyond the originating team"
-          roles: ["tech:role/innovation-generalizer", "tech:role/pipeline-tooling-engineer"]
-        - name: "Packaging and documentation of the release"
-          roles: ["tech:role/innovation-disseminator", "tech:role/pipeline-tooling-engineer"]
-          gap: "No versioning or release practice is named for the Technical Team's own pipeline tooling; component-maintenance-and-release covers embedded components, not pipeline tooling."
-        - name: "Recording of the recommendation"
-          roles: ["tech:role/component-maintainer"]
-          gap: "Whether pipeline tooling belongs in the one recommendation register is not stated in the domain map."
+      - name: Gathering of tooling needs
+        roles:
+        - tech:role/pipeline-tooling-engineer
+        - pt:role/delivery-engineer
+      - name: Experimentation in the tools-development sandbox
+        roles:
+        - tech:role/pipeline-tooling-engineer
+        - tech:role/sandbox-steward
+        - tech:role/technology-researcher
+      - name: Building of the tooling and its practice
+        roles:
+        - tech:role/pipeline-tooling-engineer
+      - name: Validation beyond the originating team
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/pipeline-tooling-engineer
+      - name: Packaging and documentation of the release
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/pipeline-tooling-engineer
+      - name: Recording of the recommendation
+        roles:
+        - tech:role/component-maintainer
+        gap: Whether pipeline tooling belongs in the one recommendation register is not stated in the domain map.
   - id: tech:journey/pipeline-tooling-adoption
     type: Journey
     label: "Adopting pipeline tooling in a Product Team"
@@ -3188,33 +3344,43 @@ nodes:
           roles: ["pt:role/contract-and-tool-curator"]
   - id: tech:journey/mandatory-change-tooling-supply
     type: Journey
-    label: "Supplying tooling for a mandatory cross-team change"
-    description: "Gives every Product Team the pipeline tooling to make a declared mandatory change in its own product by the fixed date and to show that it is done."
+    label: Supplying tooling for a mandatory cross-team change
+    description: Gives every Product Team the pipeline tooling to make a declared mandatory change in its own product by the fixed date and to show that it is done.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "The Management Team's Shared services management declares a change mandatory for every team by a fixed date"
-      outcome: "Every affected team has the tooling and can show completion; the Management Team can track the change from that evidence"
-      hands_from: ["Mandatory cross-team change declaration (Management Team, Shared services management)"]
-      hands_to: ["Tracking of the mandatory change to its date (Management Team, Shared services management)"]
+      trigger: The Management Team's Shared services management declares a change mandatory for every team by a fixed date
+      outcome: Every affected team has the tooling and can show completion; the Management Team can track the change from that evidence
+      hands_from:
+      - Mandatory cross-team change declaration (Management Team, Shared services management)
+      hands_to:
+      - Tracking of the mandatory change to its date (Management Team, Shared services management)
       stages:
-        - name: "Declaration of the mandatory change"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
-        - name: "Supply of the change method"
-          roles: ["tech:role/portability-method-steward"]
-        - name: "Building of the change tooling and its completion evidence"
-          roles: ["tech:role/pipeline-tooling-engineer"]
-          gap: "What counts as evidence that a team is done, and how it reaches Shared services management, is not defined."
-        - name: "Planning of the change in each Product Team"
-          roles: ["pt:role/work-coordinator"]
-        - name: "Making of the change in each product"
-          roles: ["pt:role/delivery-engineer", "pt:role/product-engineer"]
-        - name: "Help for teams that are stuck"
-          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/portability-method-steward"]
-          gap: "The domain map says the Management Team arranges cover when a team cannot do the work; the Technical Team still runs nothing in production."
-        - name: "Tracking to the fixed date"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
+      - name: Declaration of the mandatory change
+        roles:
+        - mgmt:role/shared-services-agreement-owner
+      - name: Supply of the change method
+        roles:
+        - tech:role/portability-method-steward
+      - name: Building of the change tooling and its completion evidence
+        roles:
+        - tech:role/pipeline-tooling-engineer
+      - name: Planning of the change in each Product Team
+        roles:
+        - pt:role/work-coordinator
+      - name: Making of the change in each product
+        roles:
+        - pt:role/delivery-engineer
+        - pt:role/product-engineer
+      - name: Help for teams that are stuck
+        roles:
+        - tech:role/pipeline-tooling-engineer
+        - tech:role/portability-method-steward
+        gap: The domain map says the Management Team arranges cover when a team cannot do the work; the Technical Team still runs nothing in production.
+      - name: Tracking to the fixed date
+        roles:
+        - mgmt:role/shared-services-agreement-owner
   - id: tech:journey/api-documentation-standard-revision
     type: Journey
     label: "Revising the API documentation standards"
@@ -3340,27 +3506,34 @@ nodes:
           gap: "No capability covers retiring delivery or monitoring tooling and moving adopters off it."
   - id: tech:journey/incident-practice-learning
     type: Journey
-    label: "Improving practice from reliability incidents"
-    description: "Feeds what Product Teams learn from their own reliability incidents back into the shared incident, reliability and pipeline practices."
+    label: Improving practice from reliability incidents
+    description: Feeds what Product Teams learn from their own reliability incidents back into the shared incident, reliability and pipeline practices.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A Product Team completes a post-incident review that points to a gap in shared practice or tooling"
-      outcome: "The shared practice or tooling is improved and offered back to every team"
-      hands_from: ["Product incident from report to review (Product Team, SRE)"]
+      trigger: A Product Team completes a post-incident review that points to a gap in shared practice or tooling
+      outcome: The shared practice or tooling is improved and offered back to every team
+      hands_from:
+      - Product incident from report to review (Product Team, SRE)
       stages:
-        - name: "Incident handling in the Product Team"
-          roles: ["pt:role/incident-coordinator", "pt:role/site-reliability-engineer"]
-        - name: "Hand-off of security aspects"
-          roles: ["bss:role/security-incident-responder"]
-        - name: "Intake of the lesson"
-          roles: ["tech:role/reliability-practice-engineer"]
-          gap: "No agreed message carries post-incident findings from a Product Team to the Technical Team; sharing is voluntary."
-        - name: "Revision of practice or tooling"
-          roles: ["tech:role/reliability-practice-engineer", "tech:role/observability-tooling-engineer"]
-        - name: "Offering of the revision to teams"
-          roles: ["tech:role/innovation-disseminator"]
+      - name: Incident handling in the Product Team
+        roles:
+        - pt:role/incident-coordinator
+        - pt:role/site-reliability-engineer
+      - name: Hand-off of security aspects
+        roles:
+        - bss:role/security-incident-responder
+      - name: Intake of the lesson
+        roles:
+        - tech:role/reliability-practice-engineer
+      - name: Revision of practice or tooling
+        roles:
+        - tech:role/reliability-practice-engineer
+        - tech:role/observability-tooling-engineer
+      - name: Offering of the revision to teams
+        roles:
+        - tech:role/innovation-disseminator
   - id: tech:journey/capacity-planning-practice-adoption
     type: Journey
     label: "Adopting capacity planning practice"
@@ -3381,26 +3554,32 @@ nodes:
           roles: ["pt:role/team-finance-steward"]
   - id: tech:journey/agent-action-observability-provision
     type: Journey
-    label: "Providing observability for product AI agents"
-    description: "Gives Product Teams practice and tooling to keep a trail of their AI agent's actions and observe them in production within the approved agent requirements."
+    label: Providing observability for product AI agents
+    description: Gives Product Teams practice and tooling to keep a trail of their AI agent's actions and observe them in production within the approved agent requirements.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Standards approves AI agent requirements, or a Product Team puts an agent into production"
-      outcome: "Product Teams keep and review a trail of their agents' actions with shared tooling"
-      hands_from: ["Approval of AI agent standards (Management Team, Standards)"]
+      trigger: Standards approves AI agent requirements, or a Product Team puts an agent into production
+      outcome: Product Teams keep and review a trail of their agents' actions with shared tooling
+      hands_from:
+      - Approval of AI agent standards (Management Team, Standards)
       stages:
-        - name: "Intake of agent requirements and frameworks"
-          roles: ["tech:role/standards-proposer", "mgmt:role/standards-steward"]
-        - name: "Building of the trail and observability tooling"
-          roles: ["tech:role/observability-tooling-engineer", "tech:role/agent-tooling-engineer"]
-          gap: "The split between agent-action-observability (Reliability & observability) and agent-action-trail-tooling (Automation & agent tooling) is not settled."
-        - name: "Allowance for retention and legal holds"
-          roles: ["bss:role/data-steward"]
-          gap: "No Business Support records-retention capability id was confirmed for this stage; Records management & retention sets the rules."
-        - name: "Operation and oversight by the team"
-          roles: ["pt:role/site-reliability-engineer"]
+      - name: Intake of agent requirements and frameworks
+        roles:
+        - tech:role/standards-proposer
+        - mgmt:role/standards-steward
+      - name: Building of the trail and observability tooling
+        roles:
+        - tech:role/observability-tooling-engineer
+        - tech:role/agent-tooling-engineer
+      - name: Allowance for retention and legal holds
+        roles:
+        - bss:role/data-steward
+        gap: No Business Support records-retention capability id was confirmed for this stage; Records management & retention sets the rules.
+      - name: Operation and oversight by the team
+        roles:
+        - pt:role/site-reliability-engineer
   - id: tech:journey/component-inventory-and-dependency-watch
     type: Journey
     label: "Tracking shipped components and their risks"
@@ -3454,7 +3633,7 @@ nodes:
       stages:
         - name: "Confirmation of the fault"
           roles: ["tech:role/pipeline-tooling-engineer", "tech:role/observability-tooling-engineer", "tech:role/api-contract-steward"]
-          gap: "No fault-notification capability exists for delivery tooling, unlike components, generators and agent tooling."
+          gap: "A fault in delivery tooling is warned about by the subdomain that supplied it, through the one register, not through Adopter fault notification (Experimentation & Innovation 4)"
         - name: "Identification of adopters"
           roles: ["tech:role/component-maintainer"]
         - name: "Warning of adopters"
@@ -3561,7 +3740,6 @@ nodes:
           gap: "The evidence that counts as 'ready' is not defined."
         - name: "Report to the origin team"
           roles: ["tech:role/innovation-generalizer", "pt:role/innovation-liaison"]
-          gap: "No capability covers telling the origin team the outcome and crediting its discovery."
   - id: tech:journey/innovation-packaging-and-release
     type: Journey
     label: "Packaging and releasing a validated innovation"
@@ -3708,7 +3886,7 @@ nodes:
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
         - name: "Support during the transfer"
           roles: ["tech:role/portability-method-steward"]
-        - name: "Check of the product ontology after the transfer"
+        - name: "Check of the product ontology after the transfer is released"
           roles: ["tech:role/ontology-quality-toolsmith", "pt:role/catalog-steward"]
         - name: "Capture of lessons"
           roles: ["tech:role/portability-method-steward", "tech:role/innovation-disseminator"]
@@ -3817,36 +3995,56 @@ nodes:
           roles: ["tech:role/technology-researcher"]
   - id: tech:journey/ontology-method-development
     type: Journey
-    label: "Developing an ontology engineering method"
-    description: "Takes a need or a promising practice from discovery to a tested, documented ontology engineering method that Product Teams can adopt by choice."
+    label: Developing an ontology engineering method
+    description: Takes a need or a promising practice from discovery to a tested, documented ontology engineering method that Product Teams can adopt by choice.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A gap in the ontology methods is found (from practice assessment, a Product Team's stated need or a Product Team's local innovation)"
-      outcome: "A new or revised method for domain modeling, context mapping, or moving meaning into the graph and catalog is documented and offered to Product Teams"
-      hands_from: ["Product Team local innovation capture and sharing (pt-product-evolution)"]
-      hands_to: ["Revision of the product-ontology guidelines (this domain), when the method should become a rule", "Domain agent method updates (tech-ai-agent-engineering)"]
+      trigger: A gap in the ontology methods is found (from practice assessment, a Product Team's stated need or a Product Team's local innovation)
+      outcome: A new or revised method for domain modeling, context mapping, or moving meaning into the graph and catalog is documented and offered to Product Teams
+      hands_from:
+      - Product Team local innovation capture and sharing (pt-product-evolution)
+      hands_to:
+      - Revision of the product-ontology guidelines (this domain), when the method should become a rule
+      - Domain agent method updates (tech-ai-agent-engineering)
       stages:
-        - name: "Identification of the method gap"
-          roles: ["tech:role/ontology-methodologist", "tech:role/innovation-disseminator", "pt:role/innovation-liaison"]
-        - name: "Experimentation with candidate practices"
-          roles: ["tech:role/ontology-methodologist", "tech:role/technology-researcher", "tech:role/sandbox-steward"]
-        - name: "Drafting of the method and templates"
-          roles: ["tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith"]
-        - name: "Alignment with domain agent methods"
-          roles: ["tech:role/agent-methods-engineer", "tech:role/ontology-methodologist"]
-          gap: "Needs agreement from tech-ai-agent-engineering on how a method change reaches the agent methods; the partnership exists in the context map but no hand-off step is defined."
-        - name: "Validation of the method beyond its origin"
-          roles: ["tech:role/innovation-generalizer", "tech:role/ontology-methodologist", "pt:role/domain-modeler"]
-          gap: "No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only."
-        - name: "Packaging and documentation of the method"
-          roles: ["tech:role/innovation-disseminator", "tech:role/ontology-methodologist"]
-        - name: "Offer of the method with coaching"
-          roles: ["tech:role/ontology-methodologist", "tech:role/innovation-disseminator"]
-        - name: "Retirement of a superseded method"
-          roles: ["tech:role/ontology-methodologist"]
-          gap: "No capability covers retiring a superseded ontology method or telling teams that still use it."
+      - name: Identification of the method gap
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/innovation-disseminator
+        - pt:role/innovation-liaison
+      - name: Experimentation with candidate practices
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/technology-researcher
+        - tech:role/sandbox-steward
+      - name: Drafting of the method and templates
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/ontology-quality-toolsmith
+      - name: Alignment with domain agent methods
+        roles:
+        - tech:role/agent-methods-engineer
+        - tech:role/ontology-methodologist
+      - name: Validation of the method beyond its origin
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/ontology-methodologist
+        - pt:role/domain-modeler
+        gap: No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only.
+      - name: Packaging and documentation of the method
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/ontology-methodologist
+      - name: Offer of the method with coaching
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/innovation-disseminator
+      - name: Retirement of a superseded method
+        roles:
+        - tech:role/ontology-methodologist
+        gap: No capability covers retiring a superseded ontology method or telling teams that still use it.
   - id: tech:journey/product-ontology-guideline-revision
     type: Journey
     label: "Revising the product-ontology guidelines"
@@ -4038,46 +4236,64 @@ nodes:
           roles: ["tech:role/semantic-registry-curator"]
   - id: tech:journey/registry-data-catalog-alignment
     type: Journey
-    label: "Aligning the registry with the data catalog"
-    description: "Keeps the shared semantic model registry and Business Support's data catalog consistent in entries and knowledge formats."
+    label: Aligning the registry with the data catalog
+    description: Keeps the shared semantic model registry and Business Support's data catalog consistent in entries and knowledge formats.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A review point is reached, or either the registry or the data catalog changes"
-      outcome: "Registry entries and data catalog entries agree, and differences are resolved or listed"
+      trigger: A review point is reached, or either the registry or the data catalog changes
+      outcome: Registry entries and data catalog entries agree, and differences are resolved or listed
       stages:
-        - name: "Comparison of registry and data catalog entries"
-          roles: ["tech:role/semantic-registry-curator", "bss:role/data-steward"]
-        - name: "Check of data classification and ownership"
-          roles: ["bss:role/data-steward"]
-        - name: "Resolution of differences"
-          roles: ["tech:role/semantic-registry-curator", "bss:role/data-steward", "tech:role/ontology-methodologist"]
-          gap: "Which side changes when they disagree is not decided; the context map has no agreed message for this."
+      - name: Comparison of registry and data catalog entries
+        roles:
+        - tech:role/semantic-registry-curator
+        - bss:role/data-steward
+      - name: Check of data classification and ownership
+        roles:
+        - bss:role/data-steward
+      - name: Resolution of differences
+        roles:
+        - tech:role/semantic-registry-curator
+        - bss:role/data-steward
+        - tech:role/ontology-methodologist
   - id: tech:journey/practitioner-research-method-release
     type: Journey
-    label: "Releasing a practitioner research method"
-    description: "Takes an AI-assisted interview or observation method from design through privacy safeguards and piloting to an offered method."
+    label: Releasing a practitioner research method
+    description: Takes an AI-assisted interview or observation method from design through privacy safeguards and piloting to an offered method.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A need for a new or improved interview or observation method is found"
-      outcome: "The method and its safeguards are piloted, documented and offered for Product Teams and agents to run"
+      trigger: A need for a new or improved interview or observation method is found
+      outcome: The method and its safeguards are piloted, documented and offered for Product Teams and agents to run
       stages:
-        - name: "Design of the interview or observation method"
-          roles: ["tech:role/practitioner-research-methodologist", "tech:role/ontology-methodologist"]
-        - name: "Definition of safeguards"
-          roles: ["tech:role/practitioner-research-methodologist", "bss:role/privacy-officer", "bss:role/records-manager"]
-          gap: "Which US states' privacy and recording-consent rules apply depends on where practitioners are; the states are not listed. Canada would differ if practitioners there are interviewed."
-        - name: "Adaptation for agent-run sessions"
-          roles: ["tech:role/agent-methods-engineer", "tech:role/practitioner-research-methodologist"]
-        - name: "Pilot with domain practitioners"
-          roles: ["tech:role/practitioner-research-methodologist", "tech:role/agent-methods-engineer"]
-        - name: "Documentation and offer to Product Teams"
-          roles: ["tech:role/practitioner-research-methodologist", "tech:role/innovation-disseminator"]
-        - name: "Use by Product Teams"
-          roles: ["pt:role/practitioner-researcher"]
+      - name: Design of the interview or observation method
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - tech:role/ontology-methodologist
+      - name: Definition of safeguards
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - bss:role/privacy-officer
+        - bss:role/records-manager
+        gap: Which US states' privacy and recording-consent rules apply depends on where practitioners are; the states are not listed. Canada would differ if practitioners there are interviewed.
+      - name: Adaptation for agent-run sessions
+        roles:
+        - tech:role/agent-methods-engineer
+        - tech:role/practitioner-research-methodologist
+      - name: Pilot with domain practitioners
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - tech:role/agent-methods-engineer
+        - pt:role/practitioner-researcher
+      - name: Documentation and offer to Product Teams
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - tech:role/innovation-disseminator
+      - name: Use by Product Teams
+        roles:
+        - pt:role/practitioner-researcher
   - id: tech:journey/practitioner-safeguard-update
     type: Journey
     label: "Updating practitioner research safeguards after an outside change"
@@ -4124,29 +4340,41 @@ nodes:
           roles: ["tech:role/specification-practice-coach", "pt:role/contract-and-tool-curator"]
   - id: tech:journey/ontology-quality-tool-release
     type: Journey
-    label: "Releasing ontology quality and validation tooling"
-    description: "Takes a coverage, freshness or consistency measurement from quality criteria to tooling that Product Teams run in their own pipelines."
+    label: Releasing ontology quality and validation tooling
+    description: Takes a coverage, freshness or consistency measurement from quality criteria to tooling that Product Teams run in their own pipelines.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A new quality criterion is set by the methods, or teams ask for a measurement they lack"
-      outcome: "Validated quality tooling is packaged as pipeline checks that Product Teams can adopt and run on their own ontologies"
-      hands_to: ["Pipeline tooling provision (tech-delivery-practices-tooling)"]
+      trigger: A new quality criterion is set by the methods, or teams ask for a measurement they lack
+      outcome: Validated quality tooling is packaged as pipeline checks that Product Teams can adopt and run on their own ontologies
+      hands_to:
+      - Pipeline tooling provision (tech-delivery-practices-tooling)
       stages:
-        - name: "Definition of the quality criteria"
-          roles: ["tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith"]
-        - name: "Development in the tools sandbox"
-          roles: ["tech:role/ontology-quality-toolsmith", "tech:role/sandbox-steward"]
-        - name: "Validation on more than one ontology"
-          roles: ["tech:role/innovation-generalizer", "tech:role/ontology-quality-toolsmith"]
-        - name: "Packaging as pipeline checks"
-          roles: ["tech:role/ontology-quality-toolsmith", "tech:role/pipeline-tooling-engineer"]
-        - name: "Adoption and running by Product Teams"
-          roles: ["pt:role/catalog-steward", "pt:role/delivery-engineer"]
-        - name: "Recording of the recommendation and adopters"
-          roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
-          gap: "Whether validation tooling is listed in the one register in Reusable frameworks & components is not stated; needs agreement from tech-architecture-standards."
+      - name: Definition of the quality criteria
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/ontology-quality-toolsmith
+      - name: Development in the tools sandbox
+        roles:
+        - tech:role/ontology-quality-toolsmith
+        - tech:role/sandbox-steward
+      - name: Validation on more than one ontology
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/ontology-quality-toolsmith
+      - name: Packaging as pipeline checks
+        roles:
+        - tech:role/ontology-quality-toolsmith
+        - tech:role/pipeline-tooling-engineer
+      - name: Adoption and running by Product Teams
+        roles:
+        - pt:role/catalog-steward
+        - pt:role/delivery-engineer
+      - name: Recording of the recommendation and adopters
+        roles:
+        - tech:role/component-maintainer
+        - tech:role/innovation-disseminator
   - id: tech:journey/ontology-quality-tool-fault
     type: Journey
     label: "Correcting faulty ontology validation tooling"
@@ -4169,25 +4397,33 @@ nodes:
           roles: ["pt:role/catalog-steward"]
   - id: tech:journey/ontology-practice-assessment
     type: Journey
-    label: "Assessing the ontology practice across products"
-    description: "Reviews how well the methods and tooling are working across product ontologies and turns findings into method changes."
+    label: Assessing the ontology practice across products
+    description: Reviews how well the methods and tooling are working across product ontologies and turns findings into method changes.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A review point in the Technical Team's work plan is reached"
-      outcome: "An assessment of the practice, with method, tooling or guideline changes put on the team's plan"
-      hands_to: ["Ontology method development (this domain)", "Product-ontology guideline revision (this domain)"]
+      trigger: A review point in the Technical Team's work plan is reached
+      outcome: An assessment of the practice, with method, tooling or guideline changes put on the team's plan
+      hands_to:
+      - Ontology method development (this domain)
+      - Product-ontology guideline revision (this domain)
       stages:
-        - name: "Gathering of quality measurements"
-          roles: ["tech:role/ontology-quality-toolsmith"]
-          gap: "Product Teams run the tooling themselves; how results are shared back is not defined, and sharing would be by consent, not a gate."
-        - name: "Gathering of teams' experience with the methods"
-          roles: ["tech:role/innovation-disseminator", "pt:role/domain-modeler"]
-        - name: "Assessment of the practice"
-          roles: ["tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith"]
-        - name: "Planning of method and tooling changes"
-          roles: ["tech:role/work-coordinator", "tech:role/technology-researcher"]
+      - name: Gathering of quality measurements
+        roles:
+        - tech:role/ontology-quality-toolsmith
+      - name: Gathering of teams' experience with the methods
+        roles:
+        - tech:role/innovation-disseminator
+        - pt:role/domain-modeler
+      - name: Assessment of the practice
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/ontology-quality-toolsmith
+      - name: Planning of method and tooling changes
+        roles:
+        - tech:role/work-coordinator
+        - tech:role/technology-researcher
   - id: tech:journey/wrong-rule-lesson-feedback
     type: Journey
     label: "Learning from a rule found wrong"
@@ -4233,33 +4469,48 @@ nodes:
           gap: "Whether KE services have their own service agreement or sit in a Technical Team-wide agreement is not decided."
   - id: tech:journey/new-hire-onboarding-and-assessment
     type: Journey
-    label: "Onboarding and assessing a new hire placed in the Technical Team"
-    description: "Takes a new hire placed in the Technical Team from arrival to a working member with an assessed starting point, a development plan and a mentor."
+    label: Onboarding and assessing a new hire placed in the Technical Team
+    description: Takes a new hire placed in the Technical Team from arrival to a working member with an assessed starting point, a development plan and a mentor.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "The Management Team places a new hire in the Technical Team"
-      outcome: "The new hire works in the lab environment with an assessed capability profile, a development plan and a matched mentor"
-      hands_from: ["Management Team: hiring and placement of new hires (Talent acquisition)"]
-      hands_to: ["Technical Team Team Management: responsibilities and TMLU journey", "Mentoring cycle (this domain)"]
+      trigger: The Management Team places a new hire in the Technical Team
+      outcome: The new hire works in the lab environment with an assessed capability profile, a development plan and a matched mentor
+      hands_from:
+      - 'Management Team: hiring and placement of new hires (Talent acquisition)'
+      hands_to:
+      - 'Technical Team Team Management: responsibilities and TMLU journey'
+      - Mentoring cycle (this domain)
       stages:
-        - name: "Placement of the new hire with the team"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
-          gap: "The domain map does not say whether a new hire placed by the Management Team also needs the Technical Team's own selection (Membership & hiring) or arrives by placement alone."
-        - name: "Set-up of workplace equipment and access"
-          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
-        - name: "Welcome and introduction to the lab environment"
-          roles: ["tech:role/onboarding-guide", "tech:role/sandbox-steward", "bss:role/people-practice-trainer"]
-        - name: "Initial capability assessment"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Drafting of the development plan with the new hire"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Matching of a mentor"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "First responsibilities and TMLU"
-          roles: ["tech:role/tmlu-steward", "bss:role/tmlu-facilitator"]
-          gap: "Owned by Team Management; how the development plan and the first TMLU relate is not decided."
+      - name: Placement of the new hire with the team
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+      - name: Set-up of workplace equipment and access
+        roles:
+        - mgmt:role/workplace-technology-administrator
+        - bss:role/access-administrator
+      - name: Welcome and introduction to the lab environment
+        roles:
+        - tech:role/onboarding-guide
+        - tech:role/sandbox-steward
+        - bss:role/people-practice-trainer
+      - name: Initial capability assessment
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: Matching of a mentor
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Drafting of the development plan with the new hire
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: First responsibilities and TMLU
+        roles:
+        - tech:role/tmlu-steward
+        - bss:role/tmlu-facilitator
   - id: tech:journey/graduate-intake
     type: Journey
     label: "Bringing graduate hires into the Technical Team"
@@ -4282,7 +4533,7 @@ nodes:
           roles: ["tech:role/onboarding-guide", "tech:role/capability-assessor"]
         - name: "Feedback to the university or research partner"
           roles: ["tech:role/technology-researcher"]
-          gap: "No capability covers telling graduate sources how their graduates fared; whether to do so, and what may be shared without personal data, is undecided."
+          note: "Research partnership coordination is used here only where a recorded research partnership exists; feedback to that partner needs Management agreement and a research agreement (steward survey, Talent Development 11; conflict 17)."
   - id: tech:journey/developing-employee-placement
     type: Journey
     label: "Taking in a developing employee from elsewhere in Durion"
@@ -4333,30 +4584,39 @@ nodes:
           roles: ["tech:role/capability-assessor", "tech:role/mentor"]
   - id: tech:journey/external-training-and-certification
     type: Journey
-    label: "Arranging external training or certification for a member"
-    description: "Fills a skill gap that mentoring and experiments do not cover with a course or certification from a training provider."
+    label: Arranging external training or certification for a member
+    description: Fills a skill gap that mentoring and experiments do not cover with a course or certification from a training provider.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "A member or mentor finds a skill in the development plan that mentoring and experiments do not cover"
-      outcome: "The member has completed the training or certification and applies it in experiments"
-      hands_to: ["Mentoring cycle (this domain)"]
+      trigger: A member or mentor finds a skill in the development plan that mentoring and experiments do not cover
+      outcome: The member has completed the training or certification and applies it in experiments
+      hands_to:
+      - Mentoring cycle (this domain)
       stages:
-        - name: "Identification of the uncovered skill"
-          roles: ["tech:role/mentor", "tech:role/capability-assessor"]
-        - name: "Check of programmes Business Support already offers"
-          roles: ["bss:role/people-practice-trainer"]
-        - name: "Choice of training provider and course"
-          roles: ["tech:role/mentor", "bss:role/sourcing-advisor"]
-          gap: "Whether a training purchase needs the Management Team's procurement, and under what limit, is not defined (outside-buying limits are a known gap)."
-        - name: "Confirmation of budget and payment"
-          roles: ["tech:role/team-budget-steward", "mgmt:role/payables-specialist"]
-        - name: "Completion and recording of the certification"
-          roles: ["tech:role/mentor"]
-          gap: "Where a certification is recorded (team record or Management's employee record) is undecided; it is personal data and does not belong in this repository."
-        - name: "Application of the new skill in experiments"
-          roles: ["tech:role/mentor"]
+      - name: Identification of the uncovered skill
+        roles:
+        - tech:role/mentor
+        - tech:role/capability-assessor
+      - name: Check of programmes Business Support already offers
+        roles:
+        - bss:role/people-practice-trainer
+      - name: Choice of training provider and course
+        roles:
+        - tech:role/mentor
+        - bss:role/sourcing-advisor
+        gap: Whether a training purchase needs the Management Team's procurement, and under what limit, is not defined (outside-buying limits are a known gap).
+      - name: Budget check
+        roles:
+        - tech:role/team-budget-steward
+        - mgmt:role/payables-specialist
+      - name: Completion and recording of the certification
+        roles:
+        - tech:role/mentor
+      - name: Application of the new skill in experiments
+        roles:
+        - tech:role/mentor
   - id: tech:journey/mentor-capacity
     type: Journey
     label: "Keeping enough experienced mentors"
@@ -4400,131 +4660,178 @@ nodes:
           roles: ["tech:role/talent-pathway-steward"]
   - id: tech:journey/technical-skills-framework-upkeep
     type: Journey
-    label: "Keeping the technical skills framework current"
-    description: "Maintains the technical skills and levels that assessments, development plans and advancement criteria are measured against."
+    label: Keeping the technical skills framework current
+    description: Maintains the technical skills and levels that assessments, development plans and advancement criteria are measured against.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A change in the Management Team's role frameworks or competencies, or new technical practices from the lab"
-      outcome: "A current technical skills framework, consistent with the published role frameworks, is in use"
-      hands_to: ["Setting the advancement and transfer criteria (this domain)"]
+      trigger: A change in the Management Team's role frameworks or competencies, or new technical practices from the lab
+      outcome: A current technical skills framework, consistent with the published role frameworks, is in use
+      hands_to:
+      - Setting the advancement and transfer criteria (this domain)
       stages:
-        - name: "Intake of role frameworks and competencies"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
-        - name: "Intake of new practices from experiments and standards"
-          roles: ["tech:role/innovation-disseminator", "tech:role/standards-proposer"]
-        - name: "Revision of skills and levels"
-          roles: ["tech:role/capability-assessor", "tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "Team agreement on the revised framework"
-          roles: ["tech:role/consensus-facilitator"]
-        - name: "Alignment check with the Management Team"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
-          gap: "Whether the Management Team must agree the framework, or only be informed, is not decided."
+      - name: Intake of role frameworks and competencies
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+      - name: Intake of new practices from experiments and standards
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/standards-proposer
+      - name: Revision of skills and levels
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Team agreement on the revised framework
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Alignment check with the Management Team
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
   - id: tech:journey/advancement-criteria-setting
     type: Journey
-    label: "Setting and revising the advancement and transfer criteria"
-    description: "Defines, agrees and publishes clear criteria and paths by which a member advances or becomes available for transfer."
+    label: Setting and revising the advancement and transfer criteria
+    description: Defines, agrees and publishes clear criteria and paths by which a member advances or becomes available for transfer.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Criteria are needed for the first time, or the skills framework, role frameworks or reporting show they need to change"
-      outcome: "Published advancement and transfer criteria that members, Product Teams and Business Support can see"
-      hands_to: ["Advancement and transfer journeys (this domain)"]
+      trigger: Criteria are needed for the first time, or the skills framework, role frameworks or reporting show they need to change
+      outcome: Published advancement and transfer criteria that members, Product Teams and Business Support can see
+      hands_to:
+      - Advancement and transfer journeys (this domain)
       stages:
-        - name: "Drafting of criteria from the skills framework"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/capability-assessor"]
-        - name: "Consultation with selecting teams"
-          roles: ["pt:role/membership-coordinator", "bss:role/bss-membership-coordinator"]
-          gap: "No capability covers asking Product Teams and Business Support what they look for; consultation is a proposal."
-        - name: "Check against pay and reward frameworks"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist"]
-        - name: "Team agreement on the criteria"
-          roles: ["tech:role/consensus-facilitator"]
-          gap: "Whether the criteria need Management Team approval is not decided."
-        - name: "Publication of the criteria and paths"
-          roles: ["tech:role/talent-pathway-steward"]
-          gap: "Where the criteria are published (knowledge catalog entry proposed in context-map.md next steps) is not yet decided."
+      - name: Drafting of criteria from the skills framework
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/capability-assessor
+      - name: Consultation with selecting teams
+        roles:
+        - pt:role/membership-coordinator
+        - bss:role/bss-membership-coordinator
+        gap: No capability covers asking Product Teams and Business Support what they look for; consultation is a proposal.
+      - name: Check against pay and reward frameworks
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+        - mgmt:role/reward-and-retention-specialist
+      - name: Team agreement on the criteria
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Publication of the criteria and paths
+        roles:
+        - tech:role/talent-pathway-steward
+        gap: Where the criteria are published (knowledge catalog entry proposed in context-map.md next steps) is not yet decided.
   - id: tech:journey/member-advancement
     type: Journey
-    label: "Advancing a member within the Technical Team"
-    description: "Recognises a member who meets the published criteria for a higher level and passes the outcome to the Management Team for pay and reward."
+    label: Advancing a member within the Technical Team
+    description: Recognises a member who meets the published criteria for a higher level and passes the outcome to the Management Team for pay and reward.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Mentoring evidence suggests a member meets the criteria for the next level"
-      outcome: "The member's advancement is recognised, reported to the Management Team and reflected in their responsibilities"
-      hands_to: ["Management Team: pay and reward decisions (Talent retention)"]
+      trigger: Mentoring evidence suggests a member meets the criteria for the next level
+      outcome: The member's advancement is recognised, reported to the Management Team and reflected in their responsibilities
+      hands_to:
+      - 'Management Team: pay and reward decisions (Talent retention)'
       stages:
-        - name: "Readiness review against the criteria"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Advancement decision"
-          roles: ["tech:role/consensus-facilitator", "tech:role/talent-pathway-steward"]
-          gap: "Who decides an advancement (the team by consensus, or the Management Team) is not recorded."
-        - name: "Report of the outcome to the Management Team"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
-        - name: "Pay and reward decision"
-          roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/payroll-and-benefits-administrator"]
-        - name: "Update of responsibilities and TMLU"
-          roles: ["tech:role/tmlu-steward"]
-        - name: "New development plan for the next level"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
+      - name: Readiness review against the criteria
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: Advancement decision
+        roles:
+        - tech:role/consensus-facilitator
+        - tech:role/talent-pathway-steward
+      - name: Report of the outcome to the Management Team
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
+      - name: Pay and reward decision
+        roles:
+        - mgmt:role/reward-and-retention-specialist
+        - mgmt:role/payroll-and-benefits-administrator
+      - name: Update of responsibilities and TMLU
+        roles:
+        - tech:role/tmlu-steward
+      - name: New development plan for the next level
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
   - id: tech:journey/transfer-to-product-team
     type: Journey
-    label: "Transferring a member to a Product Team"
-    description: "Takes a member who is ready from the Technical Team into a Product Team that selects them."
+    label: Transferring a member to a Product Team
+    description: Takes a member who is ready from the Technical Team into a Product Team that selects them.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A readiness review finds a member ready to transfer"
-      outcome: "A Product Team has selected the member, and the member has moved with a handover"
-      hands_to: ["Product Team: new member onboarding", "Management Team: advancement outcome intake"]
+      trigger: A readiness review finds a member ready to transfer
+      outcome: A Product Team has selected the member, and the member has moved with a handover
+      hands_to:
+      - 'Product Team: new member onboarding'
+      - 'Management Team: advancement outcome intake'
       stages:
-        - name: "Readiness review for transfer"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Making the member available for selection"
-          roles: ["tech:role/talent-pathway-steward"]
-        - name: "Selection by the Product Team"
-          roles: ["pt:role/membership-coordinator"]
-        - name: "Handover to the receiving team"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "Adjustment of Technical Team membership and responsibilities"
-          roles: ["tech:role/membership-coordinator", "tech:role/tmlu-steward"]
-        - name: "Onboarding into the Product Team"
-          roles: ["pt:role/membership-coordinator", "pt:role/tmlu-steward"]
-        - name: "Report of the transfer outcome"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
-          gap: "Whether a transfer changes the member's role and pay, and how the Management Team records the change of team, is not stated."
+      - name: Making the member available for selection
+        roles:
+        - tech:role/talent-pathway-steward
+      - name: Selection by the Product Team
+        roles:
+        - pt:role/membership-coordinator
+      - name: Handover to the receiving team
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Adjustment of Technical Team membership and responsibilities
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/tmlu-steward
+      - name: Onboarding into the Product Team
+        roles:
+        - pt:role/membership-coordinator
+        - pt:role/tmlu-steward
+      - name: Report of the transfer outcome
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
+        gap: Whether a transfer changes the member's role and pay, and how the Management Team records the change of team, is not stated.
   - id: tech:journey/transfer-to-business-support
     type: Journey
-    label: "Transferring a member to the Business Support Team"
-    description: "Takes a member who is ready from the Technical Team into the Business Support Team when it selects them."
+    label: Transferring a member to the Business Support Team
+    description: Takes a member who is ready from the Technical Team into the Business Support Team when it selects them.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A readiness review finds a member ready to transfer, with skills suited to Business Support"
-      outcome: "The Business Support Team has selected the member, and the member has moved with a handover"
-      hands_to: ["Business Support Team: new member onboarding", "Management Team: advancement outcome intake"]
+      trigger: A readiness review finds a member ready to transfer, with skills suited to Business Support
+      outcome: The Business Support Team has selected the member, and the member has moved with a handover
+      hands_to:
+      - 'Business Support Team: new member onboarding'
+      - 'Management Team: advancement outcome intake'
       stages:
-        - name: "Readiness review for transfer"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Making the member available for selection"
-          roles: ["tech:role/talent-pathway-steward"]
-        - name: "Selection by the Business Support Team"
-          roles: ["bss:role/bss-membership-coordinator"]
-          gap: "bss:capability/member-selection does not mention members made available by the Technical Team; the Business Support side needs confirming with bss-team-management."
-        - name: "Handover to the receiving team"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "Adjustment of Technical Team membership and responsibilities"
-          roles: ["tech:role/membership-coordinator", "tech:role/tmlu-steward"]
-        - name: "Onboarding into the Business Support Team"
-          roles: ["bss:role/bss-membership-coordinator", "bss:role/bss-tmlu-record-keeper"]
-        - name: "Report of the transfer outcome"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
+      - name: Making the member available for selection
+        roles:
+        - tech:role/talent-pathway-steward
+      - name: Selection by the Business Support Team
+        roles:
+        - bss:role/bss-membership-coordinator
+        gap: bss:capability/member-selection does not mention members made available by the Technical Team; the Business Support side needs confirming with bss-team-management.
+      - name: Handover to the receiving team
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Adjustment of Technical Team membership and responsibilities
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/tmlu-steward
+      - name: Onboarding into the Business Support Team
+        roles:
+        - bss:role/bss-membership-coordinator
+        - bss:role/bss-tmlu-record-keeper
+      - name: Report of the transfer outcome
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
   - id: tech:journey/candidate-request-from-receiving-team
     type: Journey
     label: "Answering a team's request for Technical Team candidates"
@@ -4550,29 +4857,36 @@ nodes:
           roles: ["tech:role/capability-assessor", "tech:role/mentor"]
   - id: tech:journey/unselected-ready-member
     type: Journey
-    label: "Responding to a ready member who stays unselected"
-    description: "Keeps a member who is ready but not selected by any team from becoming stuck, so the Technical Team does not turn into a holding area."
+    label: Responding to a ready member who stays unselected
+    description: Keeps a member who is ready but not selected by any team from becoming stuck, so the Technical Team does not turn into a holding area.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A member found ready has remained unselected for a long time"
-      outcome: "The member's path has been reviewed and the situation reported, with a renewed plan or a decision by the group that holds it"
-      hands_to: ["Management Team: retention risk review"]
+      trigger: A member found ready has remained unselected for a long time
+      outcome: The member's path has been reviewed and the situation reported, with a renewed plan or a decision by the group that holds it
+      hands_to:
+      - 'Management Team: retention risk review'
       stages:
-        - name: "Detection of the unselected member"
-          roles: ["tech:role/talent-pathway-steward"]
-          gap: "What counts as a long time is not defined, and should not be set here."
-        - name: "Review with the member and mentor"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Advancement within the Technical Team as an alternative"
-          roles: ["tech:role/talent-pathway-steward"]
-          gap: "Whether a valued specialist career inside the Technical Team (operating model, risk table) is an agreed path is undecided."
-        - name: "Coaching support for the member"
-          roles: ["bss:role/self-management-coach"]
-        - name: "Report to the Management Team"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
-          gap: "What the Management Team may then do is not decided; no team can be required to select a member."
+      - name: Detection of the unselected member
+        roles:
+        - tech:role/talent-pathway-steward
+        gap: What counts as a long time is not defined, and should not be set here.
+      - name: Review with the member and mentor
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: Advancement within the Technical Team as an alternative
+        roles:
+        - tech:role/talent-pathway-steward
+        gap: Whether a valued specialist career inside the Technical Team (operating model, risk table) is an agreed path is undecided.
+      - name: Coaching support for the member
+        roles:
+        - bss:role/self-management-coach
+      - name: Report to the Management Team
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
   - id: tech:journey/advancement-and-transfer-reporting
     type: Journey
     label: "Reporting advancement and transfer outcomes"
@@ -4611,7 +4925,6 @@ nodes:
           roles: ["tech:role/capability-assessor", "tech:role/mentor", "tech:role/talent-pathway-steward"]
         - name: "Collection of member feedback"
           roles: ["bss:role/people-practice-trainer", "mgmt:role/reward-and-retention-specialist"]
-          gap: "No Technical Team capability covers collecting members' feedback on their development."
         - name: "Agreement on changes to the approach"
           roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
         - name: "Sharing of improvements with other teams"
@@ -4693,49 +5006,72 @@ nodes:
           roles: ["bss:role/candidate-screener", "tech:role/membership-coordinator"]
   - id: tech:journey/graduate-and-developing-employee-placement
     type: Journey
-    label: "Taking in a placed graduate or developing employee"
-    description: "Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team."
+    label: Taking in a placed graduate or developing employee
+    description: "Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team. Stage 3 (Admission to the team): if the team declines, nothing starts; the matter returns to Talent acquisition, and any further ask must state what has changed."
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "The Management Team's Talent acquisition places a new hire or developing employee with the Technical Team"
-      outcome: "The placed person is accepted as a Technical Team member with a mentor-ready place in the team's work"
-      hands_from: ["Graduate and new-hire hiring (mgmt-human-resources, Talent acquisition)"]
-      hands_to: ["Graduate intake and onboarding (tech-talent-development)", "First TMLU agreement (this domain)"]
+      trigger: The Management Team's Talent acquisition places a new hire or developing employee with the Technical Team
+      outcome: The placed person is accepted as a Technical Team member with a mentor-ready place in the team's work
+      hands_from:
+      - Graduate and new-hire hiring (mgmt-human-resources, Talent acquisition)
+      hands_to:
+      - Graduate intake and onboarding (tech-talent-development)
+      - First TMLU agreement (this domain)
       stages:
-        - name: "Notice of the placement"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator"]
-        - name: "Check of mentor capacity and staffing fit"
-          roles: ["tech:role/membership-coordinator", "tech:role/talent-pathway-steward"]
-          gap: "Whether the Technical Team selects people Talent acquisition places with it, or accepts every placement, is not decided. The domain map says the team selects its own members; the Management capability 'Technical Team placement' suggests placement by Management."
-        - name: "Admission to membership"
-          roles: ["tech:role/membership-coordinator", "tech:role/consensus-facilitator"]
-        - name: "Allocation of initial responsibilities"
-          roles: ["tech:role/tmlu-steward", "tech:role/work-coordinator"]
+      - name: Notice of the placement
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+        - tech:role/membership-coordinator
+      - name: Check of mentor capacity and staffing fit
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/talent-pathway-steward
+      - name: Admission to the team
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/consensus-facilitator
+      - name: Allocation of initial responsibilities
+        roles:
+        - tech:role/tmlu-steward
+        - tech:role/work-coordinator
   - id: tech:journey/first-tmlu-agreement
     type: Journey
-    label: "Agreeing a new member's first TMLU"
-    description: "Gives a new Technical Team member an agreed and recorded Team Member Letter of Understanding."
+    label: Agreeing a new member's first TMLU
+    description: Gives a new Technical Team member an agreed and recorded Team Member Letter of Understanding.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A person joins the Technical Team as a member"
-      outcome: "The member's first TMLU is agreed by the team and held in the team's own TMLU records"
-      hands_from: ["Hiring a Technical Team member (this domain)", "Taking in a placed graduate or developing employee (this domain)"]
-      hands_to: ["TMLU review cycle (this domain)"]
+      trigger: A person joins the Technical Team as a member
+      outcome: The member's first TMLU is agreed by the team and held in the team's own TMLU records
+      hands_from:
+      - Hiring a Technical Team member (this domain)
+      - Taking in a placed graduate or developing employee (this domain)
+      hands_to:
+      - TMLU review cycle (this domain)
       stages:
-        - name: "Identification of the responsibilities to offer"
-          roles: ["tech:role/tmlu-steward", "tech:role/work-coordinator", "bss:role/tmlu-facilitator"]
-        - name: "Negotiation of the TMLU"
-          roles: ["tech:role/tmlu-steward", "tech:role/consensus-facilitator", "bss:role/tmlu-facilitator"]
-        - name: "Team agreement of the TMLU"
-          roles: ["tech:role/consensus-facilitator"]
-        - name: "Recording of the TMLU"
-          roles: ["tech:role/tmlu-steward"]
-        - name: "Matching of the member's commitments to planned work"
-          roles: ["tech:role/work-coordinator", "tech:role/tmlu-steward"]
+      - name: Identification of the responsibilities to offer
+        roles:
+        - tech:role/tmlu-steward
+        - tech:role/work-coordinator
+        - bss:role/tmlu-facilitator
+      - name: Negotiation of the TMLU
+        roles:
+        - tech:role/tmlu-steward
+        - tech:role/consensus-facilitator
+        - bss:role/tmlu-facilitator
+      - name: Agreement of those affected
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Recording of the TMLU
+        roles:
+        - tech:role/tmlu-steward
+      - name: Matching of the member's commitments to planned work
+        roles:
+        - tech:role/work-coordinator
+        - tech:role/tmlu-steward
   - id: tech:journey/tmlu-review-cycle
     type: Journey
     label: "Reviewing and revising TMLUs"
@@ -4809,25 +5145,34 @@ nodes:
           roles: ["tech:role/work-coordinator"]
   - id: tech:journey/unresolved-issue-escalation
     type: Journey
-    label: "Escalation of an unresolved team issue"
-    description: "Takes an issue the Technical Team cannot resolve by consensus to the Management Team and carries out the resolution."
+    label: Escalation of an unresolved team issue
+    description: Takes an issue the Technical Team cannot resolve by consensus to the Management Team and carries out the resolution.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "The team cannot reach consensus on an issue after the steps available to it"
-      outcome: "The Management Team has resolved the issue and the team has recorded and carried out the resolution"
-      hands_from: ["Making a team decision by consensus (this domain)", "Resolving a TMLU commitment shortfall (this domain)"]
+      trigger: The team cannot reach consensus on an issue after the steps available to it
+      outcome: The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution
+      hands_from:
+      - Making a team decision by consensus (this domain)
+      - Resolving a TMLU commitment shortfall (this domain)
       stages:
-        - name: "Confirmation that consensus has failed"
-          roles: ["tech:role/consensus-facilitator", "bss:role/consensus-facilitator"]
-        - name: "Preparation of the escalation"
-          roles: ["tech:role/consensus-facilitator"]
-        - name: "Resolution by the Management Team"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/governance-rules-steward"]
-          gap: "Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before it decides."
-        - name: "Recording and carrying out of the resolution"
-          roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
+      - name: Confirmation that consensus has failed
+        roles:
+        - tech:role/consensus-facilitator
+        - bss:role/consensus-facilitator
+      - name: Preparation of the escalation
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Resolution by the Management Team
+        roles:
+        - mgmt:role/chief-executive-officer
+        - mgmt:role/governance-rules-steward
+        gap: Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before it decides.
+      - name: Recording and carrying out of the resolution
+        roles:
+        - tech:role/consensus-facilitator
+        - tech:role/work-coordinator
   - id: tech:journey/conflict-of-interest-declaration
     type: Journey
     label: "Handling a declared conflict of interest or conduct concern in a team decision"
@@ -10527,6 +10872,41 @@ nodes:
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
 
+  - id: tech:capability/ambiguity-criteria-writing
+    type: Capability
+    label: "Ambiguity criteria writing"
+    description: "Writes the criteria by which a domain agent recognizes a term or rule as ambiguous or as conflicting with another, before a version of the ambiguity-detection method is designed."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the criteria; a role holder approves them before Domain agent methods uses them."
+    sources: ["tech:catalog/capability/ambiguity-criteria-writing", "tech:catalog/contract/ambiguity-criteria-writing", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)"]
+  - id: tech:specification/ambiguity-criteria-writing
+    type: Document
+    label: "Ambiguity criteria writing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ambiguity-criteria-writing"]
+  - id: tech:contract/ambiguity-criteria-writing
+    type: Document
+    label: "Ambiguity criteria writing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ambiguity-criteria-writing"]
+  - id: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
+    type: Document
+    label: "Data governance & stewardship to Shared semantic model registry, data catalog and stewardship: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"]
+
 edges:
   - from: tech:domain/experimentation-innovation
     to: tech:team
@@ -12079,7 +12459,7 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "running of the tooling in the team's pipeline and keeping of its product's component record"
+      role: running of the tooling in the team's pipeline and use of the shipped component inventory that sits in Product engineering
   - from: tech:capability/component-inventory-tooling
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
@@ -13956,37 +14336,37 @@ edges:
     to: tech:capability/rule-proposal-for-stewards
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/meaning-approval
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/domain-agent-method-release
     to: tech:capability/adoption-documentation
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: tech:journey/domain-agent-method-release
     to: tech:capability/adoption-support
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/rag-source-curation
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/strategic-domain-modeling
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/meaning-approval
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: tech:journey/domain-agent-method-release
     to: tech:domain/ai-agent-engineering
     type: relates_to
@@ -14103,16 +14483,6 @@ edges:
     props:
       stage: 5
   - from: tech:journey/domain-agent-tooling-release
-    to: tech:capability/adoption-support
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/domain-agent-tooling-release
-    to: pt:capability/rag-source-curation
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/domain-agent-tooling-release
     to: tech:domain/ai-agent-engineering
     type: relates_to
     props:
@@ -14152,11 +14522,6 @@ edges:
     type: uses
     props:
       stage: 4
-  - from: tech:journey/mcp-generator-release
-    to: tech:capability/component-maintenance-and-release
-    type: uses
-    props:
-      stage: 5
   - from: tech:journey/mcp-generator-release
     to: tech:capability/recommendation-and-adoption-register
     type: uses
@@ -14442,6 +14807,7 @@ edges:
     type: uses
     props:
       stage: 5
+      optional: true
   - from: tech:journey/model-integration-provision
     to: tech:capability/recommendation-and-adoption-register
     type: uses
@@ -14618,11 +14984,6 @@ edges:
     props:
       stage: 5
   - from: tech:journey/agent-requirements-proposal
-    to: mgmt:capability/ai-agent-standards-approval
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/agent-requirements-proposal
     to: tech:capability/standards-publication-and-guidance
     type: uses
     props:
@@ -14637,11 +14998,6 @@ edges:
     type: relates_to
     props:
       home: true
-  - from: tech:journey/agent-evaluation-tooling-release
-    to: tech:capability/agent-requirements-drafting
-    type: uses
-    props:
-      stage: 1
   - from: tech:journey/agent-evaluation-tooling-release
     to: tech:capability/standards-check-definition
     type: uses
@@ -14768,11 +15124,6 @@ edges:
     props:
       stage: 4
   - from: tech:journey/agent-action-trail-tooling-release
-    to: tech:capability/component-maintenance-and-release
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/agent-action-trail-tooling-release
     to: pt:capability/production-ai-agent-oversight
     type: uses
     props:
@@ -14823,25 +15174,20 @@ edges:
     props:
       stage: 4
   - from: tech:journey/off-boarding-automation-release
-    to: tech:capability/component-maintenance-and-release
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/off-boarding-automation-release
     to: tech:capability/adoption-documentation
     type: uses
     props:
-      stage: 5
+      stage: 7
   - from: tech:journey/off-boarding-automation-release
     to: pt:capability/customer-off-boarding
     type: uses
     props:
-      stage: 6
+      stage: 9
   - from: tech:journey/off-boarding-automation-release
     to: pt:capability/customer-environment-closure
     type: uses
     props:
-      stage: 6
+      stage: 9
   - from: tech:journey/off-boarding-automation-release
     to: tech:domain/ai-agent-engineering
     type: relates_to
@@ -14932,16 +15278,6 @@ edges:
     type: uses
     props:
       stage: 1
-  - from: tech:journey/agent-incident-learning
-    to: pt:capability/innovation-sharing
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/agent-incident-learning
-    to: tech:capability/product-team-innovation-intake
-    type: uses
-    props:
-      stage: 2
   - from: tech:journey/agent-incident-learning
     to: tech:capability/agent-evaluation-tooling
     type: uses
@@ -15063,11 +15399,6 @@ edges:
     props:
       stage: 6
   - from: tech:journey/technical-standard-proposal
-    to: tech:capability/standards-publication-and-guidance
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/technical-standard-proposal
     to: tech:capability/standards-check-definition
     type: uses
     props:
@@ -15168,11 +15499,6 @@ edges:
     props:
       stage: 1
   - from: tech:journey/ai-agent-requirements-proposal
-    to: tech:capability/ai-agent-standards-proposal
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/ai-agent-requirements-proposal
     to: tech:capability/security-policy-incorporation
     type: uses
     props:
@@ -15182,11 +15508,6 @@ edges:
     type: uses
     props:
       stage: 2
-  - from: tech:journey/ai-agent-requirements-proposal
-    to: mgmt:capability/ai-agent-standards-approval
-    type: uses
-    props:
-      stage: 3
   - from: tech:journey/ai-agent-requirements-proposal
     to: tech:capability/standards-check-definition
     type: uses
@@ -15501,42 +15822,42 @@ edges:
     to: mgmt:capability/shared-vendor-contract-ownership
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/shared-vendor-reselection
     to: bss:capability/contract-drafting
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/component-maintenance-and-release
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/standard-billing-integration
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: tech:journey/shared-vendor-reselection
     to: mgmt:capability/mandatory-cross-team-change-coordination
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/cross-team-migration-method
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/mandatory-change-tooling
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/shared-vendor-reselection
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: tech:journey/shared-vendor-reselection
     to: tech:domain/architecture-standards
     type: relates_to
@@ -15832,16 +16153,6 @@ edges:
     type: uses
     props:
       stage: 3
-  - from: tech:journey/pipeline-tooling-development
-    to: tech:capability/cross-context-validation
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/pipeline-tooling-development
-    to: tech:capability/innovation-packaging
-    type: uses
-    props:
-      stage: 5
   - from: tech:journey/pipeline-tooling-development
     to: tech:capability/adoption-documentation
     type: uses
@@ -16258,11 +16569,6 @@ edges:
     props:
       stage: 3
   - from: tech:journey/incident-practice-learning
-    to: tech:capability/product-team-innovation-intake
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/incident-practice-learning
     to: tech:capability/incident-practice-guidance
     type: uses
     props:
@@ -16418,11 +16724,6 @@ edges:
     props:
       stage: 2
   - from: tech:journey/delivery-tooling-fault-response
-    to: tech:capability/adopter-fault-notification
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/delivery-tooling-fault-response
     to: tech:capability/pipeline-tooling-provision
     type: uses
     props:
@@ -16509,11 +16810,6 @@ edges:
       stage: 1
   - from: tech:journey/technology-scouting-to-experiment
     to: tech:capability/model-provider-watch
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/technology-scouting-to-experiment
-    to: tech:capability/mcp-specification-tracking
     type: uses
     props:
       stage: 1
@@ -17968,11 +18264,6 @@ edges:
     props:
       stage: 2
   - from: tech:journey/ontology-quality-tool-fault
-    to: tech:capability/adopter-fault-notification
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/ontology-quality-tool-fault
     to: pt:capability/catalog-change-control
     type: uses
     props:
@@ -18161,12 +18452,12 @@ edges:
     to: tech:capability/development-planning
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/new-hire-onboarding-and-assessment
     to: tech:capability/mentor-matching
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/new-hire-onboarding-and-assessment
     to: tech:capability/responsibility-allocation
     type: uses
@@ -18518,16 +18809,6 @@ edges:
     props:
       stage: 1
   - from: tech:journey/advancement-criteria-setting
-    to: pt:capability/technical-team-member-selection
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/advancement-criteria-setting
-    to: bss:capability/member-selection
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/advancement-criteria-setting
     to: mgmt:capability/role-and-pay-frameworks
     type: uses
     props:
@@ -18608,115 +18889,105 @@ edges:
     props:
       home: true
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/readiness-review
+    to: tech:capability/transfer-candidate-availability
     type: uses
     props:
       stage: 1
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/transfer-candidate-availability
+    to: pt:capability/technical-team-member-selection
     type: uses
     props:
       stage: 2
   - from: tech:journey/transfer-to-product-team
-    to: pt:capability/technical-team-member-selection
+    to: tech:capability/member-transfer-handover
     type: uses
     props:
       stage: 3
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/member-transfer-handover
+    to: tech:capability/membership-change-handling
     type: uses
     props:
       stage: 4
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/membership-change-handling
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/transfer-to-product-team
     to: tech:capability/responsibility-cover-planning
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: tech:journey/transfer-to-product-team
     to: tech:capability/tmlu-record-keeping
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: tech:journey/transfer-to-product-team
     to: pt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-product-team
     to: pt:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-product-team
     to: tech:capability/advancement-and-transfer-reporting
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-product-team
     to: mgmt:capability/advancement-outcome-intake
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-product-team
     to: tech:domain/talent-development
     type: relates_to
     props:
       home: true
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/readiness-review
+    to: tech:capability/transfer-candidate-availability
     type: uses
     props:
       stage: 1
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/transfer-candidate-availability
+    to: bss:capability/member-selection
     type: uses
     props:
       stage: 2
   - from: tech:journey/transfer-to-business-support
-    to: bss:capability/member-selection
+    to: tech:capability/member-transfer-handover
     type: uses
     props:
       stage: 3
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/member-transfer-handover
+    to: tech:capability/membership-change-handling
     type: uses
     props:
       stage: 4
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/membership-change-handling
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/transfer-to-business-support
     to: tech:capability/responsibility-cover-planning
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: tech:journey/transfer-to-business-support
     to: bss:capability/new-member-onboarding
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-business-support
     to: bss:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-business-support
     to: tech:capability/advancement-and-transfer-reporting
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-business-support
     to: mgmt:capability/advancement-outcome-intake
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-business-support
     to: tech:domain/talent-development
     type: relates_to
@@ -18852,11 +19123,6 @@ edges:
     type: uses
     props:
       stage: 1
-  - from: tech:journey/talent-practice-review
-    to: bss:capability/onboarding-and-feedback-materials
-    type: uses
-    props:
-      stage: 2
   - from: tech:journey/talent-practice-review
     to: mgmt:capability/engagement-measurement
     type: uses
@@ -19076,11 +19342,6 @@ edges:
     props:
       stage: 2
   - from: tech:journey/graduate-and-developing-employee-placement
-    to: tech:capability/member-selection
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/graduate-and-developing-employee-placement
     to: tech:capability/consensus-decision-making
     type: uses
     props:
@@ -19232,11 +19493,6 @@ edges:
       stage: 2
   - from: tech:journey/tmlu-commitment-shortfall
     to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/tmlu-commitment-shortfall
-    to: bss:capability/tmlu-commitment-mediation
     type: uses
     props:
       stage: 3
@@ -20401,12 +20657,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (transfer to a Product Team, stages 4 and 7); ontologies/management/domain-models/journey-map.md (employee-transfer-between-teams, stages 1 and 2)"
       note: "The handover to the receiving team comes before the transfer outcome is reported and taken in; mere order."
-  - from: tech:capability/member-transfer-handover
-    to: tech:capability/membership-change-handling
-    type: parallel_with
-    props:
-      basis: "mgmt:journey/employee-transfer-between-teams stage 1; tech:journey/membership-adjustment-after-transfer stage 2. Note: tech:journey/transfer-to-product-team orders them as stages 4 and 5."
-      note: "Both are used in stage 1 of the journey and in one stage of the Technical Team's own journey ('Agreement of the move date and handover'); neither produces a precondition of the other."
   - from: tech:capability/membership-change-handling
     to: pt:capability/technical-team-member-selection
     type: requires
@@ -20466,19 +20716,7 @@ edges:
       basis: "contracts/development-planning.md precondition 2; graph mode reason of tech:capability/development-planning"
       note: "Precondition 2: the plan is drawn from the approved framework."
   - from: tech:capability/mentor-matching
-    to: tech:capability/development-planning
-    type: requires
-    props:
-      basis: "contracts/mentor-matching.md precondition 1; Technical context map row 'development plans'"
-      note: "Precondition 1: a pairing is proposed only from an agreed plan passed to Mentoring & skill growth."
-  - from: tech:capability/mentor-matching
     to: tech:capability/responsibility-allocation
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md"
-      note: "Order only: stage 6 before stage 7."
-  - from: tech:capability/mentor-matching
-    to: tech:capability/tmlu-negotiation
     type: precedes
     props:
       basis: "ontologies/technical/domain-models/journey-map.md"
@@ -20600,18 +20838,12 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/graduate-intake.md (guarantee 2); tech:journey/graduate-intake outcome"
       note: "Order only: intake schedules the initial assessment that stage 4 makes; the assessment's precondition is an onboarded person, not a schedule."
-  - from: tech:capability/advancement-and-transfer-reporting
-    to: tech:capability/escalation-to-management
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md; ontologies/technical/knowledge-catalog/contracts/advancement-and-transfer-reporting.md"
-      note: "Both are used in stage 5 of tech:journey/mentor-capacity, 'Report of a persistent shortfall to the Management Team'; no source shows either producing a precondition of the other, and which carries a persistent shortfall is open."
   - from: tech:capability/mentor-capacity-monitoring
     to: tech:capability/advancement-and-transfer-reporting
-    type: precedes
+    type: triggers
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md"
-      note: "Order only: stage 1 before stage 5 of tech:journey/mentor-capacity. Not requires: whether a shortfall is an input to reporting is open."
+      basis: ontologies/technical/domain-models/journey-map.md
+      note: 'Order only: stage 1 before stage 5 of tech:journey/mentor-capacity. Not requires: whether a shortfall is an input to reporting is open.'
   - from: tech:capability/consensus-decision-making
     to: tech:capability/escalation-to-management
     type: precedes
@@ -20693,12 +20925,6 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/commitment-matching.md (Related capabilities); tech:journey/first-tmlu-agreement stages 1 and 5"
       note: "Both in stage 4 of the placement journey; first-tmlu-agreement puts the allocation (stage 1) before the matching (stage 5). Order only; no output of the allocation is a settled precondition of the matching."
-  - from: tech:capability/responsibility-allocation
-    to: tech:capability/team-work-planning
-    type: precedes
-    props:
-      basis: "ontologies/technical/knowledge-catalog/contracts/team-work-planning.md (Related capabilities); tech:catalog/contract/responsibility-allocation guarantee 2"
-      note: "Stage 3 (reallocation of the member's responsibilities) comes before stage 5; the allocation's guarantee 2 makes the allocated commitments available to the Work coordinator for planning. Order only."
   - from: tech:capability/team-work-planning
     to: tech:capability/staffing-needs-planning
     type: parallel_with
@@ -20744,12 +20970,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stage 5; tmlu-review-cycle); tech:catalog/contract/tmlu-review"
       note: "Both in stage 5 'Update of responsibilities and TMLU'; the review is against the responsibilities the member now holds, and the graph says the TMLU is revised 'when responsibilities change'. Not requires: a scheduled review needs no new allocation."
-  - from: tech:capability/tmlu-review
-    to: tech:capability/development-planning
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stages 5 and 6)"
-      note: "Stage 5 before stage 6; order only, how the new development plan and the revised TMLU relate is not recorded."
   - from: tech:capability/profit-share-allocation
     to: mgmt:policy/profit-sharing-follows-team-membership
     type: governed_by
@@ -21098,18 +21318,6 @@ edges:
     to: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
     type: documented_by
   - from: tech:capability/component-maintenance-and-release
-    to: tech:capability/standard-billing-integration
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service, stage 5"
-      note: "Same stage (5); no source makes one wait for the other, and how they divide the work is open."
-  - from: tech:capability/component-maintenance-and-release
-    to: tech:capability/recommendation-and-adoption-register
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
-      note: "Order only: stage 5 before stage 7."
-  - from: tech:capability/component-maintenance-and-release
     to: pt:capability/billing-integration-operation
     type: precedes
     props:
@@ -21334,24 +21542,6 @@ edges:
     props:
       basis: "tech:catalog/contract/licence-clearance-record-keeping precondition 1; graph mode reason"
       note: "A licence record is kept only for an assessment the Sourcing analyst approved; that capability produces it."
-  - from: tech:capability/licence-clearance-record-keeping
-    to: bss:capability/licence-clearance-recording
-    type: parallel_with
-    props:
-      basis: "tech:journey/build-or-buy-decision stage 5 gap"
-      note: "Same stage (5); no source orders them; whether they are one record is open."
-  - from: tech:capability/licence-clearance-record-keeping
-    to: tech:capability/component-intake
-    type: precedes
-    props:
-      basis: "tech:journey/build-or-buy-decision"
-      note: "Order only: stage 5 before stage 6; no source makes a licence record a condition of intake."
-  - from: tech:capability/build-or-buy-evaluation
-    to: tech:capability/component-intake
-    type: precedes
-    props:
-      basis: "tech:journey/build-or-buy-decision; tech:catalog/contract/component-intake"
-      note: "Order only: stage 3 before stage 6; packaged innovations are taken in with no build-or-buy outcome."
   - from: tech:capability/component-intake
     to: tech:capability/recommendation-and-adoption-register
     type: precedes
@@ -21508,12 +21698,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component, stage 1)"
       note: "Same stage 1 of tech:journey/shared-vendor-reselection; no source says either waits for or gives the other anything."
-  - from: tech:capability/recommended-component-watch
-    to: tech:capability/shared-vendor-selection
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/shared-vendor-selection precondition 2 (open)"
-      note: "Order only: stage 1 before stage 2; not requires or triggers because who decides that a vendor must be replaced is not set."
   - from: tech:capability/cross-team-migration-method
     to: tech:capability/mandatory-change-tooling
     type: precedes
@@ -21614,12 +21798,6 @@ edges:
     props:
       basis: "journey-map"
       note: "Stage 4 before stage 5; no context-map row carries the integration to the register."
-  - from: tech:capability/vendor-and-licence-assessment
-    to: tech:capability/agent-framework-evaluation
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Recommending an agent framework or automation tool)"
-      note: "Stage 2 before stage 3. Not requires: whether a trial waits for the assessment is not recorded."
   - from: tech:capability/agent-framework-evaluation
     to: tech:capability/practical-experimentation
     type: parallel_with
@@ -21822,10 +22000,9 @@ edges:
       note: "The watch matches only what the team's inventory lists (contract precondition 2)."
   - from: tech:capability/dependency-watch-tooling
     to: bss:capability/vulnerability-tracking
-    type: parallel_with
+    type: triggers
     props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Remediating a known vulnerability, stage 1)"
-      note: "Same stage (1, Intake of the advisory); no row carries anything between them."
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (DMS 6)
   - from: tech:capability/dependency-watch-tooling
     to: tech:capability/recommended-component-watch
     type: parallel_with
@@ -22137,12 +22314,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/cross-team-migration-method"
       note: "Stage 5 (publication of the method) before stage 6; mere order, whether the method binds is undecided"
-  - from: tech:capability/technology-transfer-experiments
-    to: tech:capability/cross-team-migration-method
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/knowledge-catalog/contracts/technology-transfer-experiments.md; tech:journey/mandatory-change-method-supply stage 3"
-      note: "Both in stage 3, 'Development and trial of the method'; not requires because whether a method for a mandatory change must be tried before it is supplied is open"
   - from: tech:capability/shared-vendor-selection
     to: tech:capability/technology-transfer-experiments
     type: precedes
@@ -22532,8 +22703,8 @@ edges:
     to: tech:capability/work-coordination
     type: precedes
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md (team-work-planning-cycle); tech.undecided.work-plan-agreement-not-defined"
-      note: "Stage 4 ('Team agreement of the plan') before stage 5; order only, because whether a plan needs consensus is undecided."
+      basis: "ontologies/technical/domain-models/journey-map.md (team-work-planning-cycle); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)"
+      note: "Stage 4 ('Team agreement of the plan') before stage 5; order only."
   - from: tech:capability/work-coordination
     to: tech:capability/progress-tracking
     type: precedes
@@ -23794,12 +23965,6 @@ edges:
     props:
       basis: "tech:catalog/contract/non-production-isolation"
       note: "Precondition 2 holds only because Non-production isolation keeps the sandbox separate from production (its guarantees 1 and 2)."
-  - from: tech:capability/pipeline-tooling-provision
-    to: tech:capability/cross-context-validation
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Developing and releasing pipeline tooling)"
-      note: "Stage 3 before stage 4; the release built here is what is validated. Not requires: no row carries the release to Generalization & validation."
   - from: tech:capability/semantic-model-registration
     to: pt:capability/shared-model-registration
     type: requires
@@ -24029,12 +24194,6 @@ edges:
     props:
       basis: "Technical context map row 'Reference architectures & patterns | Technical standards | proven patterns'; tech:catalog/contract/pattern-catalog-curation, Outputs"
       note: "Both in stage 7; a catalogued pattern is offered to Technical standards as a candidate for a proposed standard. Not requires: a draft may start from other candidates."
-  - from: tech:capability/adoption-support
-    to: tech:capability/standards-proposal-drafting
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md, Packaging and releasing a validated innovation"
-      note: "Order only: stage 6 before stage 7 of tech:journey/innovation-packaging-and-release."
   - from: tech:contract/technical-standards-to-standards-proposed-and-approved-standards
     to: pt:term/approved-standard
     type: relates_to
@@ -24057,12 +24216,6 @@ edges:
     props:
       basis: "tech:catalog/contract/agent-action-trail-tooling, Related capabilities"
       note: "Both in stage 3; the graph relates the tooling to SRE's keeping and review of the trail, but no context-map row carries the tooling to the team, so not requires."
-  - from: tech:capability/agent-action-trail-tooling
-    to: tech:capability/agent-action-observability
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Providing agent action trail tooling, Leads to); tech:catalog/contract/agent-action-trail-tooling"
-      note: "Stage 3 before stage 5; tech:journey/agent-action-trail-tooling-release leads to agent action observability. Not requires: the split is not settled."
   - from: tech:capability/agent-confirmation-and-halt-controls
     to: pt:capability/production-ai-agent-oversight
     type: parallel_with
@@ -24794,10 +24947,10 @@ edges:
       note: "The reference generator version compared with exists only because MCP tool catalog generation released it (precondition 2); both in stage 3."
   - from: tech:capability/mcp-specification-tracking
     to: tech:capability/generator-validation-for-other-languages
-    type: precedes
+    type: triggers
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)"
-      note: "Order only, stage 2 then stage 3; whether the effect assessment names generators in other languages is not recorded."
+      basis: ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)
+      note: Order only, stage 2 then stage 3; whether the effect assessment names generators in other languages is not recorded.
   - from: tech:capability/generator-validation-for-other-languages
     to: tech:capability/component-adoption-support
     type: precedes
@@ -24811,23 +24964,11 @@ edges:
       basis: "ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)"
       note: "Order only, stage 3 then stage 4; no context-map row carries a finding to Reusable frameworks & components."
   - from: tech:capability/reliability-practice-guidance
-    to: tech:capability/incident-practice-guidance
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/knowledge-catalog/contracts/reliability-practice-guidance.md (Related capabilities)"
-      note: "Both in stage 4 of tech:journey/incident-practice-learning, same subdomain; neither contract names an input from the other; the runbook line is open."
-  - from: tech:capability/reliability-practice-guidance
     to: tech:capability/monitoring-tooling-provision
     type: parallel_with
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/monitoring-tooling-provision.md (Inputs); journey-map stage 4"
       note: "Both in stage 4; Monitoring tooling provision's input 'Alerting needs derived from the service-level targets' has its need Open, so not requires."
-  - from: tech:capability/product-team-innovation-intake
-    to: tech:capability/reliability-practice-guidance
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Improving practice from reliability incidents)"
-      note: "Stage 3 (intake of the lesson) before stage 4 (revision); no row carries the lesson, so not requires."
   - from: tech:capability/reliability-practice-guidance
     to: tech:capability/adoption-documentation
     type: precedes
@@ -25057,16 +25198,16 @@ edges:
       note: "Stage 5 before stage 6; the noted completion is given to the Mentor for application in experiments (guarantee 4)."
   - from: tech:capability/cross-team-improvement-sharing
     to: bss:capability/kaizen-and-gemba-walk-organization
-    type: requires
+    type: triggers
     props:
-      basis: "Technical domain map, Decisions from review 'Who organizes the kaizen and gemba walks'; tech:catalog/contract/cross-team-improvement-sharing"
-      note: "Precondition 1: the walk at which the team shows and learns exists only because it was organized and planned there (stage 2 before 3)."
+      basis: Technical domain map, Decisions from review 'Who organizes the kaizen and gemba walks'; tech:catalog/contract/cross-team-improvement-sharing
+      note: 'Precondition 1: the walk at which the team shows and learns exists only because it was organized and planned there (stage 2 before 3).'
   - from: tech:capability/cross-team-improvement-sharing
     to: tech:capability/team-process-improvement
-    type: requires
+    type: triggers
     props:
-      basis: "tech:catalog/contract/team-process-improvement guarantee 4"
-      note: "Precondition 2: only an agreed change Team process improvement made available is shown (journey stage 1)."
+      basis: tech:catalog/contract/team-process-improvement guarantee 4
+      note: 'Precondition 2: only an agreed change Team process improvement made available is shown (journey stage 1).'
   - from: tech:capability/cross-team-improvement-sharing
     to: pt:capability/cross-team-improvement-sharing
     type: parallel_with
@@ -25085,12 +25226,6 @@ edges:
     props:
       basis: "bss graph journey kaizen-gemba-walk stage 3; tech graph relates_to bss:subdomain/project-management"
       note: "Same stage 3; each team's own side of the walk."
-  - from: tech:capability/cross-team-improvement-sharing
-    to: tech:capability/consensus-decision-making
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, Kaizen and gemba walk"
-      note: "Stage 3 before stage 4, each team's decision on what to adopt. Order only."
   - from: tech:capability/model-adoption-record
     to: pt:capability/shared-model-registration
     type: requires
@@ -25151,3 +25286,488 @@ edges:
     props:
       basis: "pt:catalog/contract/product-design-system-upkeep, Related capabilities; graph journey stages"
       note: "Stage 1 before stage 2; order only"
+  - from: tech:capability/ai-agent-standards-proposal
+    to: tech:capability/agent-requirements-drafting
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE5)
+  - from: tech:capability/agent-action-observability
+    to: tech:capability/agent-action-trail-tooling
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE6)
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/vendor-and-licence-assessment
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE9)
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE9)
+  - from: tech:capability/agent-framework-evaluation
+    to: tech:capability/adoption-support
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (AAE9)
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/reuse-readiness-assessment
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/vendor-and-licence-assessment
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/component-intake
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/domain-agent-tooling-release
+    to: tech:capability/component-adoption-support
+    type: uses
+    props:
+      stage: 6
+  - from: tech:capability/standards-check-definition
+    to: tech:capability/standards-publication-and-guidance
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 5)
+  - from: tech:capability/component-intake
+    to: tech:capability/licence-clearance-record-keeping
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 8)
+  - from: tech:capability/component-intake
+    to: tech:capability/build-or-buy-evaluation
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 8)
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:capability/build-or-buy-evaluation
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 8)
+  - from: tech:journey/billing-service-sourcing-and-integration
+    to: pt:capability/shipped-component-inventory
+    type: uses
+    props:
+      stage: 7
+  - from: tech:capability/standard-billing-integration
+    to: tech:capability/component-maintenance-and-release
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 10)
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/recommendation-and-adoption-register
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 10)
+  - from: tech:role/observability-tooling-engineer
+    to: tech:capability/observability-pattern-design
+    type: relates_to
+    props:
+      role: Consulted on the pattern before the Reference architect approves it
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/observability-pattern-design
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 12)
+  - from: tech:capability/recommended-component-watch
+    to: tech:capability/build-or-buy-evaluation
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 13)
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:capability/shared-vendor-selection
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 13)
+  - from: tech:journey/shared-vendor-reselection
+    to: tech:capability/build-or-buy-evaluation
+    type: uses
+    props:
+      stage: 1
+  - from: tech:journey/agent-incident-learning
+    to: tech:capability/incident-practice-guidance
+    type: uses
+    props:
+      stage: 2
+  - from: tech:capability/incident-practice-guidance
+    to: tech:capability/reliability-practice-guidance
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (DPT 2, 3)
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (DPT 4)
+  - from: tech:capability/cross-team-migration-method
+    to: tech:capability/technology-transfer-experiments
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 8)
+  - from: tech:capability/adoption-support
+    to: tech:capability/pattern-catalog-curation
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 7)
+  - from: tech:capability/portability-pattern-capture
+    to: tech:capability/innovation-generalization
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 10)
+  - from: tech:journey/research-agenda-cycle
+    to: bss:capability/consensus-facilitation
+    type: uses
+    props:
+      stage: 4
+      optional: true
+  - from: tech:journey/research-agenda-cycle
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: uses
+    props:
+      stage: 4
+      optional: true
+  - from: tech:capability/adopter-fault-notification
+    to: bss:subdomain/security-operations-incident-response
+    type: relates_to
+    props:
+      role: destination of security-relevant findings, once, to Vulnerability tracking
+  - from: tech:capability/innovation-adoption-register
+    to: pt:subdomain/local-innovation
+    type: relates_to
+    props:
+      role: destination of the adoption report to the origin team
+  - from: tech:capability/innovation-adoption-register
+    to: pt:capability/innovation-sharing
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 2, 14)
+  - from: tech:journey/product-technology-transfer-support
+    to: tech:capability/ontology-coverage-measurement
+    type: uses
+    props:
+      stage: 5
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:capability/ontology-coverage-measurement
+    type: parallel_with
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (KE12)
+  - from: tech:capability/ontology-practice-assessment
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: quality results and method experience, shared when the Product Team chooses
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:capability/adr-method-and-templates
+    type: relates_to
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (KE10)
+  - from: tech:capability/advancement-criteria-definition
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD2)
+  - from: tech:capability/readiness-review
+    to: tech:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD1)
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD4)
+  - from: tech:capability/mentor-matching
+    to: tech:capability/capability-assessment
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD8)
+  - from: tech:capability/development-planning
+    to: tech:capability/mentor-matching
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD8)
+  - from: tech:capability/tmlu-negotiation
+    to: tech:capability/mentor-matching
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD9)
+  - from: tech:capability/tmlu-negotiation
+    to: tech:capability/development-planning
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD9)
+  - from: tech:capability/external-training-and-certification
+    to: tech:capability/budget-tracking
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD8)
+  - from: tech:capability/membership-change-handling
+    to: tech:capability/member-transfer-handover
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM6)
+  - from: tech:capability/team-work-planning
+    to: tech:capability/responsibility-allocation
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM6)
+  - from: tech:capability/development-planning
+    to: tech:capability/tmlu-review
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM12)
+  - from: tech:capability/profit-share-allocation
+    to: tech:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM2, TM3)
+  - from: tech:journey/membership-adjustment-after-transfer
+    to: tech:capability/mentor-capacity-monitoring
+    type: uses
+    props:
+      stage: 5
+  - from: tech:capability/team-work-planning
+    to: tech:capability/team-risk-reporting
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM14)
+  - from: tech:capability/budget-tracking
+    to: tech:capability/escalation-to-management
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM3)
+  - from: tech:journey/tmlu-commitment-shortfall
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/transfer-to-business-support
+    to: bss:capability/responsibility-allocation
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/ai-agent-requirements-proposal
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/agent-requirements-proposal
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 6
+  - from: tech:journey/shared-vendor-reselection
+    to: pt:capability/mandatory-change-planning
+    type: uses
+    props:
+      stage: 7
+  - from: tech:capability/placed-person-admission
+    to: tech:subdomain/membership-hiring
+    type: part_of
+  - from: tech:capability/placed-person-admission
+    to: tech:role/membership-coordinator
+    type: owned_by
+  - from: tech:role/consensus-facilitator
+    to: tech:capability/placed-person-admission
+    type: relates_to
+    props:
+      role: "Support for the team's consensus on an admission"
+  - from: tech:role/talent-pathway-steward
+    to: tech:capability/placed-person-admission
+    type: relates_to
+    props:
+      role: "Check of mentor capacity and staffing fit before the admission"
+  - from: tech:capability/placed-person-admission
+    to: mgmt:subdomain/talent-acquisition
+    type: relates_to
+    props:
+      role: "destination of a decline; source of the placement"
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/consensus-decision-making
+    type: requires
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/graduate-intake
+    type: precedes
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/graduate-intake
+    type: relates_to
+  - from: tech:capability/placed-person-admission
+    to: tech:capability/new-hire-onboarding
+    type: relates_to
+  - from: tech:capability/placed-person-admission
+    to: mgmt:capability/technical-team-placement
+    type: triggers
+  - from: tech:journey/graduate-and-developing-employee-placement
+    to: tech:capability/placed-person-admission
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/domain-agent-method-release
+    to: tech:capability/ambiguity-criteria-writing
+    type: uses
+    props:
+      stage: 2
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)"
+  - from: tech:journey/domain-agent-method-release
+    to: tech:capability/ambiguity-detection
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/cross-context-validation
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/reuse-readiness-assessment
+    type: uses
+    props:
+      stage: 6
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/vendor-and-licence-assessment
+    type: uses
+    props:
+      stage: 6
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/component-intake
+    type: uses
+    props:
+      stage: 6
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/adoption-documentation
+    type: uses
+    props:
+      stage: 8
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/component-adoption-support
+    type: uses
+    props:
+      stage: 8
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/delivery-tooling-fault-response
+    to: tech:capability/pipeline-tooling-provision
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/delivery-tooling-fault-response
+    to: tech:capability/monitoring-tooling-provision
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/reference-architecture-lifecycle
+    to: tech:capability/pattern-catalog-curation
+    type: uses
+    props:
+      stage: 6
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/recommendation-and-adoption-register
+    type: uses
+    props:
+      note: "Reads the adopting teams at retirement (stage 6 of tech:journey/reference-architecture-lifecycle)"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)"
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/pattern-catalog-curation
+    type: triggers
+    props:
+      note: "Notice of retirement of an architecture; pattern catalog curation decides to revise or withdraw the matching pattern"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)"
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: tech:capability/standards-proposal-drafting
+    type: precedes
+    props:
+      note: "The draft is handed to Standards proposal drafting, which submits it"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)"
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:capability/backup-and-recovery-requirements-proposal
+    type: precedes
+    props:
+      note: "The draft is submitted by the proposal capability"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)"
+  - from: tech:capability/design-system-maintenance
+    to: tech:capability/component-maintenance-and-release
+    type: precedes
+    props:
+      note: "Design quality is checked before the release approval"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)"
+  - from: tech:capability/adopter-fault-notification
+    to: tech:capability/innovation-packaging
+    type: precedes
+    props:
+      note: "For a packaged innovation outside the maintained reusable set"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046)"
+  - from: tech:capability/portability-pattern-capture
+    to: tech:capability/innovation-adoption-register
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)"
+  - from: tech:journey/shared-vendor-reselection
+    to: tech:capability/technology-transfer-experiments
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-073)"
+  - from: tech:journey/innovation-generalization-and-validation
+    to: tech:capability/product-team-innovation-intake
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)"
+  - from: tech:journey/talent-practice-review
+    to: tech:capability/learning-effectiveness-review
+    type: uses
+    props:
+      stage: 2
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)"
+  - from: tech:capability/team-work-planning
+    to: tech:capability/commitment-matching
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)"
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/ambiguity-criteria-writing
+    type: relates_to
+    props:
+      role: "Contributing to the ambiguity criteria (Proposal)"
+  - from: tech:capability/ambiguity-detection
+    to: tech:capability/ambiguity-criteria-writing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)"
+      note: "The detection method is tested against these criteria and cannot be approved without them"
+  - from: tech:capability/ambiguity-criteria-writing
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:specification/ambiguity-criteria-writing
+    type: documented_by
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:contract/ambiguity-criteria-writing
+    type: documented_by
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
+    type: documented_by
+  - from: bss:subdomain/data-governance-stewardship
+    to: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
+    type: documented_by

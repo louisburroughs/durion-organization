@@ -47,10 +47,10 @@ operations:
         to: "mgmt:role/standards-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [4, 5, 6]
+    guarantees: [4, 5, 6, 8]
     errors:
       - "mgmt.not-found.obligation-not-in-register"
-      - "mgmt.undecided.translation-before-obligation-publication"
+      - "mgmt.not-ready.obligations-version-not-approved"
       - "mgmt.undecided.working-standard-drafting-route"
       - "mgmt.undecided.requirement-route-from-business-support"
       - "mgmt.undecided.jurisdictions-not-listed"
@@ -67,13 +67,13 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted working standard, or the finding that existing standards meet the requirement, before anything passes to publication or is recorded."
     open: true
-    open_note: "When translation starts relative to publication of the obligation, and whether Standards drafts or the Technical Team proposes, are open (contract open questions 1 and 2)."
+    open_note: "Translation starts only after the obligation is published (Risk & Compliance 12). Whether Standards drafts or the Technical Team proposes is open (contract open question 2)."
 
   - id: "mgmt:operation/regulatory-requirements-translation/approve-working-standard"
     purpose: "Approve a drafted working standard, passing it to publication, or approve a finding that existing standards already meet the requirement, recording it."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role has read the draft against the requirement Compliance handed over.
+      Use it to record that the Management Team, by consensus with the CTO's agreement, has approved the draft against the requirement Compliance handed over.
     when_not_to_use: >-
       Never called by an AI agent. It publishes nothing itself and does not change the obligation.
       A draft that is not accepted is changed and put forward again.
@@ -82,11 +82,11 @@ operations:
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
-      - fact: "Technical judgement"
+      - fact: "The CTO's agreement"
         from: "mgmt:role/chief-technology-officer"
         personal_data: false
-        required: open
-        note: "Whether the CTO's agreement is a condition of approval is open (contract, open question 3)."
+        required: always
+        note: "A condition of approval, with the Management Team's consensus (Shared Operations 1)."
     outputs:
       - fact: "The approved working standard"
         to: "mgmt:subdomain/standards"
@@ -94,12 +94,12 @@ operations:
       - fact: "The coverage finding"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "mgmt.not-ready.standard-not-approved"
       - "mgmt.declined.working-standard-draft-not-accepted"
-      - "mgmt.undecided.translation-before-obligation-publication"
+      - "mgmt.not-ready.obligations-version-not-approved"
       - "mgmt.undecided.working-standard-drafting-route"
     permission: "mgmt:permission/regulatory-requirements-translation/approve-working-standard"
     callers:
@@ -111,9 +111,9 @@ operations:
       required: true
       approver_role: "mgmt:role/standards-steward"
       moment: before_effect
-      what_is_approved: "That the working standard meets the requirement and may pass to publication, or that existing standards already meet it."
+      what_is_approved: "That the Management Team, by consensus with the CTO's agreement, found that the working standard meets the requirement and may pass to publication, or that existing standards already meet it."
     open: true
-    open_note: "What the approval covers and whether the CTO must agree are open (entry, open questions 3 and 9)."
+    open_note: "The CTO's agreement is required (Shared Operations 1). What the approval covers, and whether the approval stays here if the Technical Team proposes the working standard, are open (entry, open questions 2 and 9)."
 
   - id: "mgmt:operation/regulatory-requirements-translation/check-requirement-coverage"
     purpose: "Show which approved working standards or existing standards meet a given regulatory requirement."

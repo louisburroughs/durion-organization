@@ -10,6 +10,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 11)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 ---
 
 # Role and pay frameworks
@@ -20,7 +22,7 @@ Here "role" means a published role with a pay rate that a person is hired into. 
 
 ## Where it sits
 
-Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) Pay and reward decisions within the published rates, including the yearly inflation adjustment, sit in Talent retention.
+Talent acquisition subdomain, Human Resources domain, Management Team. (A subdomain says where the responsibility lives; it does not act.) The yearly inflation adjustment changes the frameworks here, agreed by Management Team consensus once costed (steward survey Human Resources 11); applying the rates to employees' pay sits in Talent retention (Pay and reward decisions).
 
 ## Roles
 
@@ -46,7 +48,18 @@ Every role has a known base pay rate, published on the company intranet, that te
 
 ## Exceptions
 
-- The role a team wants to hire for is not in the published frameworks. The Management journey map proposes a request journey ("Adding a role a team needs"), but whether a team may request a new role, and how fast it is answered, is not decided (open question).
+Settled by recorded decisions:
+
+- Each role has one published rate, applied by rule without case approval (steward survey Human Resources 11).
+- The yearly adjustment is a change to the frameworks, agreed by Management Team consensus once it is costed (steward survey Human Resources 11).
+- Competencies are published with each role (steward survey Human Resources 12; [Role competency definition](role-competency-definition.md)).
+- A team may request a role that is not published; the Management Team decides (steward survey Human Resources 12). How fast it is answered is not decided.
+- The Technical Team's skills framework is read here and must fit the published competencies (steward survey Human Resources 12).
+- Announcements of the frameworks follow publication and name nobody (steward survey Human Resources 12).
+
+Other cases:
+
+- The role a team wants to hire for is not in the published frameworks: the team may request it (above); what the team does while it waits is open.
 - The person will work in a high-wage area of the US. The published rate is still the South Carolina benchmark; whether adjustment bands exist is undecided (Management domain map, open question 4).
 - The hire is in another country or region. The rate is based on the market of Durion's corporate headquarters there; the South Carolina rates do not carry over.
 
@@ -75,8 +88,8 @@ Every role has a known base pay rate, published on the company intranet, that te
 1. Whether there are pay adjustment bands for employees in high-wage areas of the US (Management domain map, open question 4).
 2. Which pay data sources the benchmark uses, and which inflation measure the yearly adjustment uses and when.
 3. Which corporate headquarters applies in each country or region outside the US; none is named.
-4. Whether a team may request a role that is not published, and what a team does while it waits.
-5. Whether a published rate is a single figure or a range for a role. The domain map says "a known, published pay rate" and also "pay and reward decisions within the published pay rates"; the two readings differ and no scenario assumes either.
+4. Partly closed (steward survey Human Resources 12): a team may request a role and the Management Team decides. What a team does while it waits is open.
+5. Partly closed (steward survey Human Resources 11): each role has one published rate. Whether that rate is a yearly or an hourly figure is still not recorded.
 6. Who may see the published rates: the domain map says "the company intranet", and does not say whether candidates or the public see them. The answer may also depend on US state pay-transparency rules.
 7. Glossary: "role" is used in two senses (published role with a pay rate; role as a set of responsibilities in the role maps). A term is proposed in the phase 5 notes.
 8. Outside evidence is missing for pay-transparency, equal-pay and minimum-pay and overtime-classification rules (US federal and state first, then Canada): see the phase 5 notes.

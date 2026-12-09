@@ -4,7 +4,8 @@
 # capability: pt:capability/usage-analysis
 # sources: ontologies/product-team/domain-models/domain-map.md (Business analytics),
 #          ontologies/product-team/domain-models/context-map.md (section 1: "usage insights"),
-#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason)
+#          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8 and 9)
 # rules: pt:catalog/invariant/consensus-not-voting
 # Not covered, because undecided: what usage data may be analysed and whether an insight may name a person;
 # insights found wrong after use; insights passed to subdomains other than Product roadmap & improvement.
@@ -27,3 +28,19 @@ Feature: Usage analysis
     When the team decides its roadmap
     Then the insights are evidence for the decision
     And the roadmap remains the team's decision by consensus
+
+  Scenario: Usage insights record the method and version used
+    Given usage data has been prepared for analysis
+    When usage insights are recorded
+    Then each insight states the analytics method and the version used
+
+  Scenario: Routine usage insights are reviewed afterwards
+    Given usage insights have been recorded in the continuous analysis
+    When the Business analyst role reviews them
+    Then the review takes place after they are reported
+
+  Scenario: Insights that inform a decision are approved before use
+    Given usage insights are to inform a decision on a price or a plan
+    And the Business analyst role has not approved them
+    When they are offered as the basis of that decision
+    Then they are not used for it until the Business analyst role approves them

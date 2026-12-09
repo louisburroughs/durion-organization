@@ -77,8 +77,8 @@ operations:
       - fact: "Incident and reliability practices"
         from: "tech:subdomain/reliability-observability-practices"
         personal_data: false
-        required: open
-        note: "Offered, not imposed."
+        required: conditional
+        note: "Offered, not imposed: when the team chooses. The runbook practice comes from Reliability practice guidance (Delivery Practices & Tooling 2), on the row renamed 'reliability and observability practices & tooling' (Delivery Practices & Tooling 1)."
     outputs:
       - fact: "The drafted runbook, awaiting approval"
         to: "pt:role/site-reliability-engineer"

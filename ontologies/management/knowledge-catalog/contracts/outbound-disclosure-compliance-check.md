@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
 ---
 
 # Outbound disclosure compliance check: capability contract
@@ -27,7 +29,7 @@ Promises every subdomain that prepares material for an outside audience one answ
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The material for an outside audience | What is to leave the company, and for which audience | The subdomain that prepared it. In `mgmt:journey/capital-raise`: New investor relations (the pitch and its materials). Open: which material must come (entry, open question 2) | Open: depends on the material (entry, open question 7) | always |
+| The material for an outside audience | What is to leave the company, and for which audience | The subdomain that prepared it. In `mgmt:journey/capital-raise`: New investor relations (the pitch and its materials). Every outward raise document comes, including offering filings from New investor relations and periodic disclosures from Existing investor relations, after outside counsel has prepared them (steward survey Finance & Investor Relations 14). Open: which other material must come (entry, open question 2) | Open: depends on the material (entry, open question 7) | always |
 | The published obligations that apply | The published version of the obligations register, for the subject and place of the material | Compliance (`mgmt:capability/obligations-register-publication`) | no | always |
 | Where the audience is | Which US states, and Canadian provinces, are involved | Open: not listed anywhere | no | when an obligation depends on the place |
 | The approval of the result | That the accountable role holder has approved the result of the check | Compliance officer | no | always, before a result is given out |
@@ -52,6 +54,8 @@ Promises every subdomain that prepares material for an outside audience one answ
 4. The outcome is Compliance's half of the gate only: material is never shown as having passed the disclosure gate on this outcome alone ("Compliance's result is one half of the disclosure gate"; policy, point 2).
 5. The check changes nothing in the material and releases nothing: the material stays with the subdomain that prepared it, which releases it. No scenario; it mirrors guarantee 6 of the disclosure policy contract.
 6. The outcome names an obligation and gives no advice on how to meet it: explanation and help sit in Business Support (obligations policy, point 4). No scenario.
+7. The outcome rests on legal obligations, so the step that relies on it waits for it. In a product's sale or spin-off (`mgmt:journey/product-sale-or-spin-off`), the check is a step of stage 7, and material for the buyer or the public does not leave before it ("In a product's sale, the check is a step of stage 7 and release waits for it"; steward survey Risk & Compliance 12).
+8. Every outward document of a capital raise passes this check before it leaves: offering filings, which New investor relations submits, and periodic disclosures, which Existing investor relations submits, are submitted only after outside counsel has prepared them and this check has cleared them ("Every outward raise document passes the check before it is submitted"; steward survey Finance & Investor Relations 14). A securities regulator's inquiry on them is led in Government inquiry response.
 
 ## Error behaviour
 
@@ -91,7 +95,7 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 - Capability entry: [`../capabilities/outbound-disclosure-compliance-check.md`](../capabilities/outbound-disclosure-compliance-check.md)
 - Specification: [`../specifications/outbound-disclosure-compliance-check.feature`](../specifications/outbound-disclosure-compliance-check.feature)
 - Rules: [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md), [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
-- Decisions: none in a "Decisions from review" table names the gate or this check; it rests on the context map's design text and the graph's candidate capability.
+- Decisions: steward survey Risk & Compliance 12 (`ontologies/management/domain-models/decisions-steward-survey.md`): the check is a step of a sale's stage 7, and a step that relies on a Compliance result resting on a legal obligation waits for it. Otherwise the gate rests on the context map's design text and the graph's candidate capability.
 - Cross-domain contracts it relies on: none written. The row "Compliance to New investor relations, Securities and offering rules" carries rules, not material or a check result; it belongs with the obligations register's outputs and no contract for it exists yet.
 
 ## Open questions

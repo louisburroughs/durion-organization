@@ -12,6 +12,11 @@ sources:
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/non-production-isolation
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 15)
+  - guidelines/product-ontology/README.md (rule 5, "Domain agents propose; human stewards decide meaning")
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)
 ---
 
 # Cross-context validation
@@ -51,13 +56,17 @@ Settled by a recorded decision or a catalog rule:
 - **A prepared result is not a validation.** No result stands until a role holder approves it (graph mode reason; candidate).
 - **Only what holds up passes on.** Only validated innovations are packaged for others (context-map row "validated innovations", "Validated innovations are packaged for others"); an item not shown to work beyond its origin is not handed on as one.
 - **Validation binds no team.** Adoption is driven by demonstrated value; only Standards-approved standards bind (Technical domain map, purpose).
+- **Agent tooling leaves meaning to human stewards.** When the item is agent tooling, one of the checks beyond its origin context is that the tooling still leaves meaning to human stewards in other teams' contexts (steward survey decision, Experimentation & Innovation 15; product ontology guidelines, rule 5, "Domain agents propose; human stewards decide meaning", Established). Needs agreement from `tech-ai-agent-engineering`.
+- **Agent tooling follows the full innovation path.** Tooling built from a domain agent method or from another team's process is validated in use beyond its origin team, in at least one product; tooling not shown to work is returned to Automation & agent tooling; tooling that holds up goes on to Reuse readiness assessment (steward survey decision, AI & Agent Engineering 11, as amended in review; the number of teams is parked as policy content).
+- **Pipeline tooling is not validated here.** CI/CD practices & pipeline tooling releases it directly to the Product Teams (steward survey decision, Delivery Practices & Tooling 4).
+- **No customer or personal data unless Business Support's policy allows it** (steward survey decision, AI & Agent Engineering 12).
 
 Not settled; each is an open question:
 
-- Which contexts count as "beyond the originating team" for tooling the Technical Team built from a published method, and how many must be tried (Open questions, 2).
+- How many teams or contexts must be tried (Open questions, 2; parked as policy content).
 - Whether a validation may use a willing Product Team's own product-development sandbox (Open questions, 3).
-- What happens to an item that is not shown to work (Open questions, 4).
-- Which data may be used in a validation run (Open questions, 5).
+- What happens to an item other than agent tooling that is not shown to work (Open questions, 4).
+- What Business Support's policy allows into a validation run (Open questions, 5).
 
 ## Rules it depends on
 
@@ -68,7 +77,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/domain-agent-tooling-release`, "Turning agent methods into reusable tooling", stage 4, "Validation beyond the originating team". The specification and contract are written for this journey.
-- Also, in the graph, not taken through phase 5 here: `tech:journey/innovation-generalization-and-validation` (stage 3), `tech:journey/mcp-generator-release` (stage 4), `tech:journey/agent-tooling-fault-correction` (stage 1), `tech:journey/pipeline-tooling-development` (stage 4), `tech:journey/adopter-fault-notification` (stage 2), `tech:journey/ontology-method-development` (stage 5), `tech:journey/ontology-quality-tool-release` (stage 3) and `tech:journey/ontology-quality-tool-fault` (stage 1).
+- Also, in the graph, not taken through phase 5 here: `tech:journey/innovation-generalization-and-validation` (stage 3), `tech:journey/mcp-generator-release` (stage 4), `tech:journey/agent-tooling-fault-correction` (stage 1), `tech:journey/pipeline-tooling-development` (stage 4; to be removed, as pipeline tooling is released directly, Delivery Practices & Tooling 4), `tech:journey/adopter-fault-notification` (stage 2), `tech:journey/ontology-method-development` (stage 5), `tech:journey/ontology-quality-tool-release` (stage 3) and `tech:journey/ontology-quality-tool-fault` (stage 1).
 
 ## Specification
 
@@ -85,10 +94,10 @@ None is described. A validation result describes an item and where it works; it 
 ## Open questions
 
 1. **From Automation & agent tooling to Generalization & validation.** No context-map row carries agent tooling from Automation & agent tooling (AI & Agent Engineering) to this subdomain; the only rows into it are "promising results" from Technology research & experiments. The tooling is not shown to pass through Innovation generalization in this journey. Needs agreement from `tech-ai-agent-engineering` (run notes, `handovers_without_row`).
-2. **What "beyond its origin" means here.** The journey's trigger is that teams ask for tooling to run a published method; which team is the "originating team", which other teams or products are tried, and how many, is not recorded.
+2. **What "beyond its origin" means here. Decided in part** (AI & Agent Engineering 11): in use beyond its origin team, in at least one product, as in Experimentation & Innovation 10. How many teams count is parked as policy content (I-2); which record shows the use is not said.
 3. **Product Teams' sandboxes.** "Whether validation may use a willing Product Team's own product-development sandbox, besides the Technical Team's, is not decided" (Technical journey map, *Generalizing and validating an innovation*, stage 3, gap). No scenario covers it.
-4. **An item that does not hold up.** Whether it returns to Automation & agent tooling for change, ends, or is recorded somewhere, is not recorded.
-5. **Data in validation runs.** Which data may enter a sandbox belongs to Business Support's security and privacy policies and is not stated (`tech:catalog/policy/tools-development-sandboxes-are-non-production`, "Not settled"). Needs agreement from `bss-data-management-security`.
-6. **Readiness before packaging.** In this journey packaging (stage 5) follows validation directly; Reuse readiness assessment, which in *Generalizing and validating an innovation* judges readiness from the validation evidence, is not a stage here. Whether it should be is not recorded.
+4. **An item that does not hold up. Settled for agent tooling** (AI & Agent Engineering 11): it returns to Automation & agent tooling. For other items, whether it returns, ends or is recorded somewhere is not recorded.
+5. **Data in validation runs. Decided in part** (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it; what that policy allows is not stated. Needs agreement from `bss-data-management-security`.
+6. **Readiness before packaging. Settled for agent tooling** (AI & Agent Engineering 11): Reuse readiness assessment follows validation. The journey's stages still need the change (graph changes listed by `tech-ai-agent-engineering`).
 7. **Ontology validation tooling.** The graph has the Ontology quality toolsmith contribute validation tooling for innovations that touch product ontologies, as domain agent tooling does; no context-map row links Ontology quality & validation tooling to Generalization & validation. Needs agreement from `tech-knowledge-engineering`.
 8. **Role question, parked:** who holds the Innovation generalizer role belongs in the Management domain map's open questions.

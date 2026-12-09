@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
 # Regulatory filings and inspections: capability contract
@@ -31,7 +32,8 @@ Promises the corporation that a routine compliance filing is submitted only with
 | The content of the filing | The facts the filing states | The subdomain that holds them. `mgmt:journey/regulatory-filing`, stage 2, names Organizational well-being (health and safety), Employment & separation (employee records) and Governance (corporate records). Open: only the first has a context-map row | Open: employee records are named (entry, open question 8) | for a filing |
 | That the filing has passed the disclosure gate | The outcome of both halves of the gate | Compliance (`mgmt:capability/outbound-disclosure-compliance-check`); Governance (`mgmt:capability/disclosure-policy`). Open: how the halves combine | no | for a filing, before it is submitted |
 | A notice or the announcement of an inspection | What a regulator or government agency has sent or announced | Regulators & government agencies (external party, through Compliance's anti-corruption layer). Open: how official mail received in Governance reaches Compliance | Open: depends on the notice | for an inspection or a notice |
-| The approval | That the accountable role holder has approved the filing, the triage of a notice, or the record of an inspection | Compliance officer | no | always |
+| The approval | That the accountable role holder has approved the whole filing (one approval, health and safety reports included), the triage of a notice, or the record of an inspection | Compliance officer | no | always |
+| A health and safety report due | The report the obligations require, drawn from day-to-day records, identifying no person | Compliance (`mgmt:capability/health-and-safety-obligation-tracking`; same domain), from Organizational well-being (context-map row "Compliance to Organizational well-being, Health and safety obligations; reporting back") | no: named records stay inside Human Resources (steward survey Risk & Compliance 7) | when a health and safety report falls due |
 | The signature | That an authorized signatory has signed the filing | Open: who signs is not recorded (entry, open question 3) | yes: the signatory's identity; the list is held in Governance | when a filing must be signed |
 | The request for Compliance's part in an offering filing | Open: what is asked of this capability in `mgmt:journey/capital-raise`, stage 6 (entry, open question 1) | New investor relations | Open | Open |
 
@@ -60,6 +62,8 @@ Promises the corporation that a routine compliance filing is submitted only with
 5. The findings of a routine inspection are passed on for control remediation follow-up ("The findings of a routine inspection are passed on for follow-up").
 6. Every filing submitted, notice received and inspection held is recorded in the history of dealings with the regulator (first and last scenarios, last Then).
 7. No content is made up to complete a filing: what an owning subdomain has not supplied is not stated. No scenario; it follows from precondition 2.
+8. Every routine compliance filing, a health and safety report included, is submitted to the authority from here, with one approval of the whole filing; Health and safety obligation tracking supplies the report and submits nothing itself, and Regulator relationship management only keeps the record ("A health and safety report is submitted here with one approval of the whole filing"; steward survey Risk & Compliance 10).
+9. A routine question on a filed tax return is not answered here: it stays in Tax & statutory filings. A tax authority's assessment, enquiry or audit is passed to the government inquiry response, as any other inquiry ("A routine question on a filed tax return stays in Tax & statutory filings"; steward survey Risk & Compliance 10).
 
 ## Error behaviour
 
@@ -112,7 +116,8 @@ No edge is reported to Outbound disclosure compliance check or Disclosure policy
 ## Open questions
 
 1. What this capability does beside Offering filings in the capital raise (entry, open question 1). Every operation stops on `mgmt.undecided.compliance-part-in-offering-filing` for such a call until it is decided.
-2. The line between routine and inquiry (entry, open question 2): guarantee 3 holds only once a notice is known to open an inquiry or audit.
+2. The line between routine and inquiry (entry, open question 2): guarantee 3 holds only once a notice is known to open an inquiry or audit. Decided for tax (steward survey Risk & Compliance 10): a routine question on a filed return stays in Tax & statutory filings, and an assessment, enquiry or audit runs the inquiry journey (guarantee 9). The line for other authorities stays open.
+8. *Decided (steward survey Risk & Compliance 10):* health and safety reports are submitted here with one approval of the whole filing (guarantee 8). No context-map row is needed inside Compliance.
 3. "On time" is in the journey's outcome and in no rule; no deadline is stated and nothing is promised for a late or rejected filing.
 4. Who signs (entry, open question 3). The signature input stays open, and no operation records a signature.
 5. Whether the disclosure gate applies to every routine filing: the routine-filing journey puts it at stage 3 and the policy says "anything leaving the company", but the gate's scope is itself open (`mgmt.undecided.disclosure-gate-scope`).

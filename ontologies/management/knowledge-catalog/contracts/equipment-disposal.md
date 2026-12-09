@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 ---
 
 # Equipment disposal: capability contract
@@ -51,6 +52,7 @@ Promises the corporation, and Records management & retention as the setter of th
 3. No legal hold covers company data on the equipment (`bss:capability/legal-hold-handling`, contract guarantee 5; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; scenario "Company data under a legal hold is not removed").
 4. The security policies data removal works within are published (`mgmt:catalog/policy/workplace-technology-within-security-and-access-policies`). Not yet true: their content is not in the repository.
 5. Where an outside vendor is used, Procurement has arranged it (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`; scenario "An outside disposal vendor is one arranged through Procurement").
+6. The records on the equipment have been preserved; wiping it is then the disposal of copies, started by the retirement schedule (Data Management & Security 14; scenario "Equipment is wiped only once its records are preserved").
 
 ## Guarantees
 
@@ -60,6 +62,7 @@ Promises the corporation, and Records management & retention as the setter of th
 4. Company data a legal hold covers is not removed while the hold applies, and the equipment that holds it is not disposed of ("Company data under a legal hold is not removed").
 5. An outside disposal vendor is one arranged through Procurement; no vendor is engaged and nothing is bought from Workplace technology & support ("An outside disposal vendor is one arranged through Procurement").
 6. It sets no retention period, places or lifts no legal hold and records nothing in the books (entry, Where it sits).
+7. The check for legal holds is made again when the disposal takes effect; a hold found then stops it as under guarantee 4 (Data Management & Security 14; scenario "Holds are checked again when the disposal takes effect").
 
 ## Error behaviour
 
@@ -71,7 +74,7 @@ Promises the corporation, and Records management & retention as the setter of th
 | Disposal is asked for and no role holder has confirmed that company data is removed | `mgmt.not-ready.data-removal-not-confirmed` (new) | Nothing is disposed of (guarantee 2) | Takes the removal to the Workplace technology administrator |
 | The role holder does not accept that company data has been removed | `mgmt.declined.data-removal-not-accepted` (new) | Nothing is disposed of; the equipment stays out of use. Open: what follows (entry, open question 6) | Removes the data again and puts it forward |
 | The security policies for data removal are not published | `mgmt.undecided.security-and-access-policies-not-defined` (existing) | Open | Stops and raises the open question (entry, open question 5) |
-| The equipment may hold the only copy of a record whose retention period has not passed | `mgmt.undecided.retention-of-data-on-equipment` (new) | Nothing is removed on an assumption | Stops and raises the open question (entry, open question 1) |
+| The records on the equipment are not yet preserved | `mgmt.undecided.retention-of-data-on-equipment` (existing; decided by Data Management & Security 14 that preservation comes first, so to be reworded) | Nothing is wiped until the records are preserved (precondition 6) | Has the records preserved; how preservation is confirmed is open (entry, open question 1) |
 | An outside vendor is to be used and Procurement has arranged none | `mgmt.not-ready.disposal-vendor-not-arranged` (new) | Nothing goes to a vendor (guarantee 5) | Asks Procurement to arrange one |
 | The outside vendor does not take the equipment or does not confirm the disposal | `mgmt.provider-unavailable.disposal-vendor-not-delivering` (new) | The disposal is not recorded as done. Open: what follows | Takes it to the Corporate buyer; handling is open |
 | Which disposal rules of the states involved apply is needed | `mgmt.undecided.equipment-disposal-rules-by-state` (new) | Open | Stops and raises the open question (entry, open question 8) |
@@ -105,7 +108,7 @@ Only edges to capabilities of `bss:journey/retention-and-disposal-cycle`.
 
 ## Open questions
 
-1. Whether removing company data from equipment needs the retention period of the records on it to have passed (entry, open question 1).
+1. Decided (Data Management & Security 14): wiping is the disposal of copies once the records are preserved; no retention period has to pass. How preservation is confirmed is open (entry, open question 1).
 2. No context-map row carries the hold notice or check, or evidence of disposal, between Records management & retention and Workplace technology & support (entry, open questions 2 and 3).
 3. No context-map row carries the disposal report to Accounting & financial reporting (entry, open question 4).
 4. The data-removal method and the security policies behind it (entry, open question 5).

@@ -15,6 +15,7 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - pt:catalog/capability/strategic-domain-modeling
   - pt:catalog/capability/team-decision-record
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
 ---
 
 # Model decision record
@@ -57,10 +58,10 @@ Settled by the graph or a catalog entry:
 - A drafted record the people who decided have not confirmed is not the record, whoever or whatever drafted it (graph mode reason).
 - Recording the reasons makes or changes no choice and approves no meaning: the model reaches the catalog only through Catalog stewardship & change control (context map, "agreed model"; guidelines rule 2, *Established*; [`strategic-domain-modeling`](strategic-domain-modeling.md), Exceptions).
 
+- The record holds modeling and context-boundary choices and each business rule's decision, as a Domain Decision Record; architecture decisions (ADRs) stay in Product engineering's ADR set and link to the records both ways (steward survey, Product Ontology 3, decided 7 December 2026).
+
 Not settled (open questions):
 
-- Whether the record also holds the decision behind each business rule, or only modeling and context-boundary choices (gap on stage 13 of `pt:journey/existing-product-ontology-build`).
-- Whether it records architecture decisions (ADRs) as well as model decisions (gap in the Technical Team's journey *Recording an architecture decision*, stage 2).
 - How a record is revisited or superseded when a choice changes.
 - Who confirms a record when the people who made the choice are no longer in the team.
 
@@ -85,9 +86,9 @@ Not settled (open questions):
 
 ## Open questions
 
-1. Whether the record holds the decision behind each business rule as well as modeling and context-boundary choices (journey gap, stage 13). The answer changes which choices this capability starts on and its relation to Rule classification and state modeling.
-2. Whether it also records architecture decisions (Technical Team journey gap); guidelines rule 10 keeps ADRs apart, linked to the business decisions they implement.
-3. Whether a model decision record is a DDR in `knowledge-catalog/decisions/` (guide 1 and guide 8, *Proposed*) and whether DDRs are mandated (rule 12, *Proposed*).
+1. *Decided 7 December 2026 (Product Ontology 3):* each business rule's decision is recorded here, as a DDR.
+2. *Decided (Product Ontology 3):* ADRs stay in Product engineering's ADR set and link to the records both ways (guidelines rule 10).
+3. Where DDRs are filed (`knowledge-catalog/decisions/`, guide 1 and guide 8, *Proposed*) and whether DDRs are mandated beyond this product's practice (rule 12, *Proposed*) are still open; the decision makes them this capability's form but changes no guideline.
 4. How a record is revisited or superseded, and who confirms it once its authors have left the team. The graph's purpose ("without its original authors") makes this the main use; no rule covers it.
 5. No context-map row carries the record from Domain modeling & context mapping to Product succession & continuity, although the graph relates them.
 6. Whether a record names the person who confirmed it (guide 8, step 16, names "the approving steward"), which would be personal data; this entry names roles only.

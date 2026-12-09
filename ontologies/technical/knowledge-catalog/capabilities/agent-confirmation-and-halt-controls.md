@@ -15,6 +15,7 @@ sources:
   - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
   - pt:catalog/capability/production-ai-agent-oversight
   - pt:catalog/capability/agent-tool-exposure
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
 ---
 
 # Agent confirmation and halt controls
@@ -60,16 +61,17 @@ Settled by a recorded decision, a domain or context map, the graph (candidate) o
 - **The Product Team applies and operates them.** "Each Product Team owns and oversees its own agent" (Technical domain map, Decisions from review; [Product Team policy](../../../product-team/knowledge-catalog/policies/team-owns-and-oversees-its-own-ai-agent.md)). Setting the autonomy level, confirming an action, halting the agent and restricting or restoring it are the team's ([Production AI agent oversight](../../../product-team/knowledge-catalog/capabilities/production-ai-agent-oversight.md); [Agent tool exposure](../../../product-team/knowledge-catalog/capabilities/agent-tool-exposure.md)).
 - **Built and tested only in the Technical Team's tools-development sandboxes; operated by the Technical Team on no product** ([policy](../policies/tools-development-sandboxes-are-non-production.md); Technical domain map, scope decision "Production operations").
 - **The controls carry no rule of their own.** What autonomy an agent may have and which checks apply follow the standards path: the Technical Team proposes the requirements and the Management Team's Standards subdomain approves them (Technical domain map, Decisions from review). The controls fix no autonomy level, no confirmation requirement and no automatic halt on a team's behalf.
-- **Halting an agent is not retiring its identity.** The agent's identity and access are created, scoped and revoked in Business Support's Identity & access management (journey stages 1, 2 and 6). The controls grant or revoke no identity or access.
+- **Halting an agent is not retiring its identity.** The agent's identity and access are created, scoped and revoked in Business Support's Identity & access management (journey stages 1, 2 and 6). The controls grant, suspend or revoke no identity or access.
+- **In an incident the team halts first.** The owning team's halt control stops the agent first; Identity & access management suspends its identity once triage confirms an incident; the owning team restores the agent once the Security incident responder role agrees (Business Support decisions-steward-survey, Data Management & Security 3).
+- **Confirmation needs are declared in `permissions.yaml`**, and the controls read them from there (Data Management & Security 3).
+- **Corporate agents get the same controls** (Data Management & Security 3).
 - **They bind no team.** Only standards approved by the Standards subdomain are binding (Technical domain map, purpose); controls the Technical Team offers are a candidate recommendation, recorded in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md)).
 
 Not settled; each is an open question:
 
-- How the controls reach a Product Team (Open questions 1).
-- How a tool's confirmation requirement is declared (Open questions 2).
+- How the controls reach a Product Team, or another team for its corporate agents (Open questions 1).
 - Which wrong actions halt an agent automatically (Open questions 3).
 - What autonomy levels exist while no AI agent requirement is approved (Open questions 4).
-- Whether the controls also serve agents and services in corporate systems (Open questions 5).
 
 ## Rules it depends on
 
@@ -99,10 +101,10 @@ None is needed to build the controls. A confirmation recorded in a product may n
 ## Open questions
 
 1. **Route to the Product Team.** The graph relates the capability to the Product Team's SRE and Contracts & MCP tool catalog, but no context-map row in either team carries the controls to a Product Team, nor a team's need into Automation & agent tooling. Needs agreement from `pt-product-development` and `pt-product-ontology`.
-2. **Declaring a tool's confirmation requirement.** "How a tool's confirmation requirement is declared (in permissions.yaml or elsewhere) is not decided" (gap, `tech:journey/agent-control-tooling-release`, stage 3). Which tool actions need confirmation is also open on the Product Team's side ([Agent tool exposure](../../../product-team/knowledge-catalog/capabilities/agent-tool-exposure.md), open question 3). Touches MCP tool generation (this domain) and Permissions file tooling (`tech-delivery-practices-tooling`).
+2. **Declaring a tool's confirmation requirement.** Decided: confirmation needs are declared in `permissions.yaml` (Data Management & Security 3), which closes the gap at `tech:journey/agent-control-tooling-release`, stage 3. Which tool actions need confirmation is still open on the Product Team's side ([Agent tool exposure](../../../product-team/knowledge-catalog/capabilities/agent-tool-exposure.md), open question 3). Touches MCP tool generation (this domain) and Permissions file tooling (`tech-delivery-practices-tooling`).
 3. **Automatic halts.** Which wrong actions halt an agent with no person's approval is not written; the Product Team's oversight asks this domain for a proposal ([Production AI agent oversight](../../../product-team/knowledge-catalog/capabilities/production-ai-agent-oversight.md), open question 2). It is a standards-path matter (`tech-architecture-standards`, `mgmt-shared-operations`).
 4. **Autonomy levels.** No AI agent requirement is approved, so no set of autonomy levels is defined; whether controls may be offered against proposed requirements is not recorded.
-5. **Agents in corporate systems.** The journey covers agents and services "in a product or in corporate systems"; the graph describes the controls for "a Product Team". Whether they also serve agents the Management or Business Support Team runs is not recorded.
+5. **Agents in corporate systems.** Decided: corporate agents get the same controls (Data Management & Security 3). The graph description still says "a Product Team"; how the controls reach the Management or Business Support Team has no context-map row (Open questions 1).
 6. **Verifier.** The mode reason says "a person"; this entry takes the accountable role.
-7. **Emergency stop across teams.** Whether, in a security incident, an agent is stopped by its team's halt control or by revoking its access in Identity & access management is not recorded. Needs agreement from `bss-data-management-security`.
+7. **Emergency stop across teams.** Decided: the owning team's halt control stops the agent first; Identity & access management suspends its identity once triage confirms an incident; the owning team restores it once the Security incident responder agrees (Data Management & Security 3).
 8. **Role question, parked:** who holds the Agent tooling engineer role is a role question for the Management domain map's open questions.

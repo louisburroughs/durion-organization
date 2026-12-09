@@ -7,13 +7,31 @@
 #          ontologies/management/domain-models/context-map.md (Governance to Capital planning, "Signing
 #          authority and the bank mandate"), ontologies/management/domain-models/journey-map.md (Raising
 #          capital from new investors, stage 7), ontologies/management/knowledge-graph/graph.yaml
-#          (candidate mode)
+#          (candidate mode),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4, 15)
 # rules: mgmt:catalog/policy/signing-authority-kept-in-governance
-# Not covered, because undecided: what the treasury procedures and release controls are; who may release a
-# payment run and whether two authorizations are needed; a removal of authority before approval; the
-# bank not acting on a change; capital that does not arrive or cannot be matched; payroll release; the
-# testing of the controls. See Open questions in capabilities/treasury-controls-administration.md.
+# Not covered, because undecided: what the treasury procedures and release controls are; whether the bank
+# mandate needs two authorizations for a release; a removal of authority before approval; the bank not
+# acting on a change; capital that cannot be matched to an investor; payroll release; the testing of the
+# controls. See Open questions in capabilities/treasury-controls-administration.md.
 Feature: Treasury controls administration
+
+  Scenario: An approved payment run is released by a separate role under the bank mandate
+    Given payment run planning has scheduled a payment run and a role holder has approved it within the cash plan
+    When a role holder the bank mandate shows may release it releases the run
+    Then the run is released at the bank
+    And Payables has it as a released run to pay from
+
+  Scenario: A run is not released by the role that scheduled or pays it
+    Given an approved payment run
+    When the role holder who scheduled it, or the one who pays from it, would release it
+    Then the run is not released
+
+  Scenario: An investor whose capital falls short stays with New investor relations
+    Given an investor has signed the financing documents
+    When the capital the investor committed does not arrive in full
+    Then the receipt records only what the bank has confirmed
+    And the investor is not handed to Existing investor relations
 
   Scenario: The bank controls are operated under the authority Governance records
     Given the signing authority and the bank mandate are in the list Governance keeps

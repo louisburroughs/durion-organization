@@ -24,6 +24,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 2)
 ---
 
 # Incident response: capability contract
@@ -39,7 +41,7 @@ Promises the Product Team, its customers and the teams it works with that the pr
 | Operational signals | How the product is running | DevOps (row "DevOps \| SRE \| operational signals"; same domain) | no | while the incident is handled |
 | The approved runbooks | The steps for handling an incident | On-call and operating procedures, SRE (`pt:catalog/contract/on-call-and-operating-procedures`, guarantee 3) | no | when a runbook fix is applied |
 | Security operations' coordination and decisions | The Security incident responder's coordination, and the containment and recovery decisions | Security operations & incident response, Business Support Team (cross-domain contract, Exposed) | no | when security is involved |
-| What comes back from a referral | The declaration, or the decision not to declare, and any binding decisions that bind the team | Enterprise risk, Management Team, through Consensus decisions & escalation (Management cross-domain contract, Exposed) | Open | after a referral |
+| What comes back from a referral | The declaration, or the decision not to declare, and any binding decisions that bind the team; binding decisions reach the Incident coordinator and prevail (Product Development 1) | Enterprise risk, Management Team, through Consensus decisions & escalation (Management cross-domain contract, Exposed) | Open | after a referral |
 
 ## Outputs
 
@@ -49,6 +51,8 @@ Promises the Product Team, its customers and the teams it works with that the pr
 | The report of a suspected security incident, and the product's incident facts | That something suggests a security incident; what is affected and what the team has done | Security operations & incident response, Business Support Team (cross-domain contract, Required) | Open (as that contract) |
 | The incident passed on for referral | That the incident crosses teams or cannot wait for consensus, and what is known of it | Consensus decisions & escalation, Product Team (graph edge). Open: no context-map row from SRE (open question 2) | Open |
 | Fixes needed during the incident | Code changes the incident calls for | Product engineering (row "SRE \| Product engineering \| fixes, sandbox environments") | no |
+| A confirmed security report, carried into triage | That a reported security incident is confirmed and in triage; it starts Security incident response | Security incident response, Security operations & incident response, Business Support Team (Product Development 2; row "SRE \| incident handling \| Two-way") | Open (as the cross-domain contract) |
+| A roll-back decision | That the Incident coordinator has decided to roll back a release during the incident | Delivery engineer, through Release planning and rollback, DevOps (same domain; Product Development 1) | no |
 | Incident status for customers | What customers should be told about the incident | Customer support. Open: no context-map row from SRE (open question 3) | no |
 
 ## Preconditions
@@ -64,6 +68,8 @@ Promises the Product Team, its customers and the teams it works with that the pr
 4. A referred incident that is not declared an emergency stays with the team below that level (scenario "A referred incident that is not declared an emergency stays with the team"; `mgmt:catalog/contract/emergency-declaration-and-coordination`, guarantee 3).
 5. A person commands a serious incident, decides its trade-offs and passes it on for referral; an AI agent applies only fixes from approved runbooks (scenario "A person commands a serious incident and AI applies only approved runbook fixes"; graph mode reason).
 6. It never declares an emergency, makes a binding emergency decision, approves an outside message, holds or uses break-glass access, or decides a notification duty (capability entry, Exceptions; Management policy, points 1, 4 and 5; `bss:catalog/policy/emergency-access-not-held-in-identity-access-management`; scenarios "A security incident in the product is handled jointly with security operations" and "An incident that crosses teams or cannot wait for consensus is passed on for referral", in part).
+7. A confirmed report of a security incident is carried into triage and starts Security incident response in Business Support (scenario "A confirmed report of a security incident is carried into triage and starts Security incident response"; Product Development 2).
+8. During a product incident, a roll-back is decided by the Incident coordinator and carried out by the Delivery engineer; a declared emergency's binding decisions reach the Incident coordinator through Consensus decisions & escalation and prevail over the team's own handling (scenarios "The Incident coordinator decides a roll-back during an incident and the Delivery engineer carries it out" and "A declared emergency's binding decisions reach the Incident coordinator and prevail"; Product Development 1).
 
 It promises nothing about how an incident is classified or rated, how fast it is answered or resolved, which side decides containment that takes the product offline, or what the team does while a declaration is awaited.
 
@@ -103,6 +109,8 @@ Edges within `mgmt:journey/cross-team-emergency` only. The edge from Post-incide
 | --- | --- | --- | --- |
 | `pt:capability/incident-response` | triggers | `pt:capability/emergency-referral-and-response` | Passing on an incident that crosses teams or cannot wait for consensus starts the referral (graph description; `pt:journey/emergency-referral`, "Comes from: Incident response"; both stage 1) |
 | `pt:capability/incident-response` | precedes | `mgmt:capability/emergency-declaration-and-coordination` | Stage 1 before stage 2. Mere order: the declaration's precondition is the referral, which Emergency referral and response makes |
+
+Not yet in the graph (Product Development 2): `pt:capability/incident-response` triggers `bss:capability/security-incident-response` (guarantee 7).
 
 Not reported: an edge with `bss:capability/security-incident-escalation` (stage 1). Both lead to a referral, but no source shows either using the other's output.
 

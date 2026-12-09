@@ -8,9 +8,10 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: break-glass access is held by the
 #          Management Team, in Workplace technology & support);
 #          ontologies/product-team/domain-models/journey-map.md ("Reducing a key-person dependency");
-#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode)
+#          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
 # Not specified because undecided: what the Portfolio steward is given in a rebuild and how it reaches Product portfolio
-#          management; who holds the team's side when most members have left; what makes an account critical and when a
+#          management; who agrees findings when nobody holds the Continuity steward role; what makes an account critical and when a
 #          dependency threatens support of the product; whether the team agrees findings by consensus; how the critical
 #          accounts reach break-glass custody and how the continuity risk reaches Enterprise risk; vendor dependencies.
 Feature: Key dependency tracking
@@ -50,3 +51,9 @@ Feature: Key dependency tracking
     When the Continuity steward agrees that the remedy has been carried out
     Then the dependency is recorded as reduced
     And Key dependency tracking has reallocated no responsibility, changed no TMLU and changed no access
+
+  Scenario: A team that has lost most of its people is still spoken for
+    Given the team has lost most of its people
+    When the team's side is needed in assessing its key dependencies
+    Then the remaining members speak for the team
+    And if none remain, the role in Product portfolio management that holds the rebuild speaks for it, with the people arranged as cover

@@ -62,7 +62,6 @@ operations:
     errors:
       - "mgmt.not-ready.fraud-suspicion-not-recorded"
       - "mgmt.undecided.fraud-investigation-outside-named-areas"
-      - "mgmt.undecided.fraud-investigation-about-investigator"
       - "mgmt.undecided.fraud-investigation-employee-joining-hr"
       - "mgmt.undecided.fraud-records-preservation-route"
     permission: "mgmt:permission/financial-fraud-investigation/record-investigation"
@@ -72,7 +71,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Who investigates a suspicion about the investigator, how an employee case joins HR's investigation and how records are preserved are open (contract open questions 2, 3 and 4)."
+    open_note: "Settled: a suspicion implicating someone in Accounting & financial reporting is not investigated here but handed to Compliance by name (Finance & Investor Relations 9); its code is to be added (knock-on notes). How an employee case joins HR's investigation and how records are preserved are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/financial-fraud-investigation/record-findings"
     purpose: "Record the facts and the loss the investigation has established."
@@ -93,9 +92,8 @@ operations:
         to: "mgmt:role/financial-controller"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 5, 6]
+    guarantees: [1, 2, 5, 6, 8]
     errors:
-      - "mgmt.undecided.fraud-investigation-about-investigator"
       - "mgmt.not-permitted.conduct-outcome-by-fraud-investigation"
       - "mgmt.undecided.fraud-report-to-authorities"
     permission: "mgmt:permission/financial-fraud-investigation/record-findings"
@@ -129,6 +127,9 @@ operations:
         personal_data: true
       - fact: "The findings"
         to: "mgmt:subdomain/compliance"
+        personal_data: false
+      - fact: "A suspicion implicating someone in Accounting & financial reporting"
+        to: "mgmt:subdomain/compliance"
         personal_data: true
       - fact: "The findings"
         to: "mgmt:subdomain/employment-separation"
@@ -137,7 +138,7 @@ operations:
         to: "mgmt:subdomain/enterprise-risk"
         personal_data: true
     preconditions: [3]
-    guarantees: [4, 5, 7]
+    guarantees: [4, 5, 7, 8]
     errors:
       - "mgmt.not-ready.fraud-findings-not-established"
       - "mgmt.undecided.fraud-findings-handover-not-agreed"
@@ -151,7 +152,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row carries the findings to any of the four destinations, and when a finding becomes a claim is undecided (contract open questions 1 and 5)."
+    open_note: "A row runs straight from Accounting & financial reporting to Disputes & claims (Risk & Compliance 15), not yet drawn in the context map; no row carries findings to Employment & separation or Enterprise risk, and when a finding becomes a claim is undecided (contract open questions 1 and 5). Settled: findings reach Compliance without names, except a named hand-over of a suspicion implicating someone in Accounting & financial reporting (Finance & Investor Relations 9)."
 
   - id: "mgmt:operation/financial-fraud-investigation/read-findings"
     purpose: "Read an investigation's record and findings."

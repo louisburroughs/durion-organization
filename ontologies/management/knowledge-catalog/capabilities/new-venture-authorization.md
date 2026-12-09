@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/new-venture-authorization]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Product portfolio management; Team Management, Consensus decisions & escalation; Decisions from review, "How do the executives fit a Management Team that decides by consensus?" and "How are the Management Team's own deadlocks resolved?"; open question 6)
   - ontologies/management/domain-models/context-map.md (section 1, Strategy to Product portfolio management, Product portfolio management to Talent acquisition; section 3, Product Teams and Product portfolio management)
   - ontologies/management/domain-models/journey-map.md (Authorizing and establishing a new venture)
@@ -87,13 +88,13 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Whose decision the authorization is.** This entry reads it as the Management Team's consensus decision (see "How it is done"). The alternatives nothing rules out: it belongs to the CEO or the CTO (Governance's list, Management domain map open question 6, tabled), to the holder of the accountable role, or needs the board or the investors because capital is committed. For the steward: it changes the specification's outcome and stage 3 of the journey.
+1. Settled (Strategy & Governance 1, 12): the authorization is the Management Team's consensus decision.
 2. **What a proposal is judged on.** No criteria are recorded. The Product Team graph marks the venture decision with the gap "Incubation criteria for new products are open". The CEO contributes strategic fit and the CTO technical feasibility (graph); how either weighs is not recorded.
-3. **The investment case and the order with funding.** The journey puts "Investment case and strategic fit" (stage 2) before the decision and "Funding envelope" (stage 4) after it. Whether an approved investment case is a condition of the decision, and whether an authorization stands if no funding envelope follows, is not recorded. The capital allocation contract requires an investment case, not an authorization.
-4. **Who may propose.** The journey's trigger names a Product Team, the Technical Team or the Management Team; both context maps carry proposals from Product Teams only.
+3. Settled (Strategy & Governance 12): venture authorization requires an approved investment case; a funding envelope requires the authorization, and the authorization lapses without one.
+4. Settled (Strategy & Governance 12): a proposal from any team carries all three parts, a proposed ontology included. No context-map row carries a proposal from the Technical or Management Team.
 5. **Team capacity needs.** The graph relates this capability to Talent acquisition as "destination of team capacity needs", and the context map has a row "Team capacity needs" from Product portfolio management to Talent acquisition. The journey first uses Human Resources capabilities at stage 5, with Venture establishment. Whether the authorization itself sends capacity needs, or only the establishment does, is not recorded; no such output is written here.
 6. **Conditions, partial authorization and return for rework.** Only "authorized" and "declined with reasons" are recorded.
 7. **A personal stake.** How a Management Team member's stake in a proposal (for example a member who proposed it) changes the decision depends on Governance's conflict-of-interest rule, which is not recorded.
-8. **What happens after a decline.** Whether a declined proposal may be submitted again, and whether the proposing team can contest the decision, is not recorded. The decision must not become a routine gate on a team's own product: it concerns a new venture only.
+8. **What happens after a decline.** A declined proposal ends "declined" (Strategy & Governance 12). Whether it may be submitted again, and whether the proposing team can contest the decision, is not recorded. The decision must not become a routine gate on a team's own product: it concerns a new venture only.
 9. **What "venture" and "venture proposal" mean** and what a proposal must contain. Neither term is in a glossary.
 10. Role question, parked: who holds the Portfolio steward role (Management domain map, open question 7).

@@ -44,7 +44,7 @@ operations:
         to: "bss:role/self-management-coach"
         personal_data: true
     preconditions: [2]
-    guarantees: [4]
+    guarantees: [4, 6]
     errors:
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
@@ -102,8 +102,7 @@ operations:
     when_to_use: >-
       Use it when the Self-management coach has coached the team that asked.
     when_not_to_use: >-
-      Do not use it to record anything that was said, a way of working, or an outcome. Do not
-      use it to say that an engagement has ended: when it ends is open.
+      Do not use it to record anything that was said, a way of working, or an outcome.
     inputs:
       - fact: "Request for team coaching"
         from: "bss:subdomain/membership-hiring"
@@ -126,7 +125,38 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "When an engagement ends and what may be kept of it are open (contract open question 3)."
+    open_note: "What may be kept of an engagement beyond that it was given and that help has ended is open (contract open question 3)."
+
+  - id: "bss:operation/team-coaching/record-help-ended"
+    purpose: "Report to the team that Business Support's help with its coaching request has ended, so that the record of the request closes."
+    kind: command
+    when_to_use: >-
+      Use it when the Self-management coach's help with a team's request has ended.
+    when_not_to_use: >-
+      Do not use it to record anything that was said, a way of working, or an outcome.
+    inputs:
+      - fact: "Request for team coaching"
+        from: "bss:subdomain/membership-hiring"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "That the help has ended"
+        to: "bss:subdomain/membership-hiring"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [3, 7]
+    errors:
+      - "bss.not-ready.team-coaching-not-requested"
+      - "bss.not-permitted.coaching-content-behind-confidentiality-wall"
+    permission: "bss:permission/team-coaching/record-help-ended"
+    callers:
+      roles:
+        - "bss:role/self-management-coach"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
   - id: "bss:operation/team-coaching/read-coaching-status"
     purpose: "See whether coaching a team asked for has been received or given."
@@ -167,6 +197,7 @@ events: []
 open_questions:
   - "No context-map row carries coaching to the Business Support Team's own Team Management, so no cross-domain contract and no event exist (contract open question 1)."
   - "What intake, service usage and usage reports may record of a confidential service is not decided (contract open question 4)."
-  - "When a coaching engagement ends and what may be kept of it is not decided; no operation stores anything said (contract open question 3)."
+  - "What may be kept of a coaching engagement is not decided; Business Support reports when help ends (steward survey, Coaching & Advice 4), and no operation stores anything said (contract open question 3)."
+  - "The Business Support Team's own coaching is given by a Coaching & Advice member not party to the matter, or by an outside coach the team buys (steward survey, Coaching & Advice 6); no operation checks who is party to the matter."
   - "What AI may be given of what a team says is not decided (contract open question 5)."
   - "Callers in Product Teams and the Technical Team are not defined; their journeys are not covered (contract open question 7)."

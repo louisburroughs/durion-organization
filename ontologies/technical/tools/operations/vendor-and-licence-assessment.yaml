@@ -37,7 +37,7 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: always
-        note: "A sole trader as vendor would make this personal data, held in Component sourcing. Open: how a request from another team arrives (contract open question 6)."
+        note: "A sole trader as vendor would make this personal data, held in Component sourcing. A request from a Product Team or Business Support arrives by service request (Procurement Advisory 4)."
       - fact: "The vendor's material"
         from: "external party: technology vendor or open-source community"
         personal_data: false
@@ -53,7 +53,7 @@ operations:
         to: "tech:role/sourcing-analyst"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4, 5]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "tech.not-ready.assessment-subject-not-stated"
       - "tech.declined.assessment-is-technical-fit-only"
@@ -99,7 +99,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 4, 5]
+    guarantees: [1, 4, 5, 7]
     errors:
       - "tech.not-found.vendor-assessment-not-found"
       - "tech.declined.assessment-is-technical-fit-only"
@@ -191,10 +191,10 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How long an assessment stands, and whether a Product Team or Business Support role may read one, are open (contract open questions 4 and 6); none is a caller."
+    open_note: "How long an assessment stands is open (contract open question 4). Teams reach the capability by service request (Procurement Advisory 4), but which of their roles may read an assessment is not named; none is a caller yet."
 
 open_questions:
   - "No operation hands a legal doubt to Business Support: the graph says doubts are referred on and no context-map row carries the referral (contract open question 1)."
-  - "No operation serves a Product Team or Business Support: three of their journeys use the capability and no context-map row carries a request or an assessment (contract open question 6)."
+  - "Teams reach this capability by service request (Procurement Advisory 4), but no context-map row yet carries the request or the assessment, and no operation takes a service request (contract open question 6)."
   - "No events: no cross-domain contract carries anything out of Component sourcing for this capability."
   - "No review of the personal-data flags by Data Management & Security has been done; a sole trader or a named maintainer would make several flags true."

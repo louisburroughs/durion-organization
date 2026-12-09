@@ -36,17 +36,32 @@ operations:
         personal_data: true
         required: conditional
         note: "From a Product Team, Procurement or Revenue collection & billing operations; an input fact, not a request that is approved."
+      - fact: "A customer dispute that has become a claim"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: conditional
+        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+      - fact: "A claim by an employee or former employee"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: conditional
+        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
+      - fact: "A fraud finding that caused a loss"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: conditional
+        note: "Straight to Disputes & claims (steward survey Risk & Compliance 15). No context-map row yet."
       - fact: "A first legal reading of the claim"
         from: "bss:subdomain/regulatory-compliance-advisory"
         personal_data: false
-        required: open
-        note: "Open: whether intake waits for it (contract open question 6)."
+        required: conditional
+        note: "When it comes; intake runs beside it and does not wait (steward survey Risk & Compliance 15)."
     outputs:
       - fact: "The prepared claim record, for confirmation"
         to: "mgmt:role/disputes-and-claims-coordinator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 4, 5, 7]
+    guarantees: [2, 4, 5, 7, 8, 9]
     errors:
       - "mgmt.declined.chargeback-not-handed-back"
       - "mgmt.declined.matter-is-a-government-inquiry"
@@ -113,7 +128,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this is a claim by or against the corporation and is recorded as prepared."
     open: true
-    open_note: "No context-map row carries the claim to Accounting & financial reporting, and a claim by an employee or former employee is open (contract open questions 2 and 3)."
+    open_note: "No context-map row carries the claim to Accounting & financial reporting, and what passes back to Employment & separation for a claim by an employee or former employee is open (contract open questions 2 and 3)."
 
   - id: "mgmt:operation/lawsuit-and-claim-intake/propose-legal-hold-request"
     purpose: "Prepare the legal hold request for a recorded claim, for a role holder to confirm."

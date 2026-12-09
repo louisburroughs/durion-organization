@@ -3,9 +3,10 @@
 # Written from pt:catalog/contract/product-launch-coordination, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Kept visible: the launch decision is a person's. AI tracks the readiness
-# checklists and drafts the review; no operation lets an AI agent decide that
-# a launch goes, confirm an area's readiness, or record the review.
+# Kept visible: the launch decision is the team's, by consensus (steward survey,
+# Go-to-Market 10). AI tracks the readiness checklists and drafts the review; no
+# operation lets an AI agent decide that a launch goes, confirm an area's
+# readiness, or record the review.
 
 id: "pt:tools/operations/product-launch-coordination"
 status: draft
@@ -129,9 +130,9 @@ operations:
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: always
-        note: "Whether the billing setup is a condition is open (contract open question 2)."
+        note: "The billing setup is a condition of sales readiness for a launch that sells, not of the launch itself (open register pt-109)."
       - fact: "Sales readiness"
-        from: "pt:role/account-executive"
+        from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
         required: always
         note: ""
@@ -152,7 +153,6 @@ operations:
       - "pt.not-ready.marketing-material-not-approved"
       - "pt.not-ready.prices-and-plans-not-agreed"
       - "pt.not-ready.launch-area-readiness-not-confirmed"
-      - "pt.undecided.launch-readiness-criteria"
     permission: "pt:permission/product-launch-coordination/check-launch-readiness"
     callers:
       roles:
@@ -163,15 +163,16 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: what counts as ready for each area."
+    open_note: "Settled: each area confirms its own readiness explicitly (steward survey, Go-to-Market 10); sales readiness is given by `pt:capability/sales-readiness-confirmation`, and the billing setup is a condition of it for a launch that sells (open register pt-109). Still open, contract open question 4: how support and education readiness reach Marketing."
 
   - id: "pt:operation/product-launch-coordination/record-launch-decision"
-    purpose: "Record a person's judgement that the launch goes, or does not."
+    purpose: "Record the team's consensus that the launch goes, waits, or goes without an area that is not ready."
     kind: command
     when_to_use: >-
-      Use it once every area has confirmed its readiness and a person has judged the launch.
+      Use it once the team has reached consensus on the launch and the consensus is in the Team decision record.
+      Where an area is not ready, use it to record the team's choice to wait or to go without that area.
     when_not_to_use: >-
-      Never called by an AI agent: the go or no-go judgement is a person's.
+      Never called by an AI agent: the go or no-go is the team's, by consensus.
       It deploys nothing and rolls nothing back, and it sends nothing outside the company.
     inputs:
       - fact: "The launch readiness"
@@ -180,20 +181,19 @@ operations:
         required: always
         note: ""
       - fact: "The launch decision"
-        from: "open"
+        from: "pt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Who makes it is open (contract open question 1)."
+        note: "The team's consensus, recorded in the Team decision record (steward survey, Go-to-Market 10)."
     outputs:
       - fact: "The launch decision, recorded"
         to: "pt:subdomain/marketing"
         personal_data: false
-    preconditions: [2, 3]
-    guarantees: [3, 5]
+    preconditions: [2, 3, 5]
+    guarantees: [3, 5, 6]
     errors:
       - "pt.not-ready.launch-area-readiness-not-confirmed"
-      - "pt.undecided.launch-decision-holder"
-      - "pt.undecided.launch-readiness-criteria"
+      - "pt.not-ready.launch-decision-not-agreed"
       - "pt.undecided.launch-before-deployment"
       - "pt.not-permitted.deployment-sits-in-devops"
       - "pt.undecided.product-marketing-disclosure-gate"
@@ -204,7 +204,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: who decides, what follows when an area is not ready, order with deployment, disclosure gate."
+    open_note: "Settled: the team decides by consensus, and decides to wait or go without an area (Go-to-Market 10). Still open, contract open questions 5 and 6: order with deployment, disclosure gate."
 
   - id: "pt:operation/product-launch-coordination/record-launch-review"
     purpose: "Record the launch review, from a draft AI prepared and the post-launch results."
@@ -242,7 +242,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 and 4: the review's place on stage 6 and its route to Product roadmap & improvement."
+    open_note: "Settled: the review is run by this capability on stage 6 (Go-to-Market 10). Still open, contract open question 4: its route to Product roadmap & improvement."
 
   - id: "pt:operation/product-launch-coordination/read-launch"
     purpose: "Read a launch: what is released and when, its readiness, the launch decision and the launch review."
@@ -283,5 +283,5 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row carries a launch hand-over between Marketing and Product roadmap & improvement, Customer support or Customer onboarding & education (contract open question 4)."
-  - "Who makes the launch decision is open; record-launch-decision names the Product marketer as caller only because it is the accountable role."
+  - "The launch decision is the team's by consensus (Go-to-Market 10); record-launch-decision names the Product marketer as the caller who records it, as the accountable role."
   - "The Support specialist and the Education content author are given check-launch-readiness from journey stage 4, not from a graph edge to this capability."

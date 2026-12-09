@@ -16,6 +16,9 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - pt:catalog/policy/team-keeps-its-customer-contract-register
   - pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-092)
 ---
 
 # Support service design
@@ -63,13 +66,13 @@ Settled by the sources:
 - **A tool the design names is to be bought.** Buying sits in Purchasing & outside services, within the team's limits (domain map, Finance); the design names the tool and buys nothing.
 - **A reported incident in the escalation procedure.** Customer reports that point to an incident pass to SRE through the existing row and contract (`pt:catalog/contract/customer-support-to-sre-reported-incidents`); incident handling sits in SRE, and out-of-hours answering for the product is on-call in SRE (`pt:catalog/capability/on-call-and-operating-procedures`), not part of this design.
 - **AI answering in support.** The product's AI agent is overseen by the team within approved AI standards ([team owns and oversees its own AI agent](../policies/team-owns-and-oversees-its-own-ai-agent.md)); no standard is written.
+- **The agreed design governs request handling.** It is an input to Support request handling: it sets the limits within which AI answers and what makes a case escalated, disputed or sensitive; until the first design is agreed, a person handles every request (Decisions from review, steward survey, Customer Experience 6).
+- **Promised service levels.** The design is made against the service levels promised to each customer in the contract register, read from Sales & customer contracts (Customer Experience 6; the context-map row "service levels promised (read)" is to be drawn, open register pt-092; `pt-go-to-market`'s agreement is not recorded).
+- **Self-service channel.** Approved help content reaches customers from one source, through the support desk's help centre and as in-product help (steward survey, Shared Operations other 19, answered by Customer Experience).
 
 Not settled; each is an open question:
 
-- Whether the design must meet the service levels promised to customers (contract register, Sales & customer contracts); no row reaches Customer support.
 - How escalation procedures are aligned with incident handling beyond reported incidents (no row).
-- Whether this design sets the limits within which AI answers support requests (`pt:catalog/contract/support-request-handling`, open question 4).
-- How published help content reaches customers as the self-service channel (`pt.undecided.help-content-channel-to-customers`).
 - How support hours relate to on-call cover.
 - What a support service design must contain.
 
@@ -102,11 +105,11 @@ This entry was written for the first journey; the others were read for inputs an
 
 ## Open questions
 
-1. **Promised service levels.** Whether the design must meet the service levels promised to each customer in the contract register (Sales & customer contracts); no context-map row runs from that subdomain to Customer support.
-2. **AI answering limits.** Whether the limits within which AI answers support requests, and what makes a case escalated, disputed or sensitive, are set in this design (`pt:catalog/contract/support-request-handling`, open question 4). If so, Support request handling's outcomes depend on it.
+1. **Promised service levels.** Settled that the design is made against them (steward survey, Customer Experience 6). The read link from Sales & customer contracts to Customer support is to be drawn as a context-map row (open register, pt-092); `pt-go-to-market`'s agreement is not recorded.
+2. **AI answering limits.** Settled (Customer Experience 6): set in this design, which Support request handling takes as an input; until a design is agreed, a person handles every request.
 3. **The team's agreement.** No context-map row carries a proposed design from Customer support to Consensus decisions & escalation, or the team's decision back; the journey goes from stage 3 to the team's agreement at stage 5.
 4. **Escalation alignment with SRE.** The graph relates the design to SRE for "alignment of support escalation procedures with incident handling"; only reported incidents have a row.
-5. **Self-service channel.** How published help content reaches customers as a channel is undecided (Customer onboarding & education).
+5. **Self-service channel.** Settled (steward survey, Shared Operations other 19, answered by Customer Experience): one source, published to the help centre and as in-product help.
 6. **Support hours and on-call.** How the hours support covers relate to on-call cover for the product (SRE); none is recorded.
 7. **What a design must contain**, and how often it is reviewed. None is recorded.
 8. **Accessibility and channel law.** No source in the RAG for the US (federal and state) or Canadian rules on support channels.

@@ -1,0 +1,186 @@
+# Tool design for the capability "Vendor data recovery". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/vendor-data-recovery, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Kept visible: the export and transfer are scripted and AI maps the data; the
+# role approves the result before the team leaves the vendor. No operation
+# reads the vendor contract or disposes of the vendor's copies.
+# The approver role is a Proposal (accountable role: a role question, parked).
+
+id: "pt:tools/operations/vendor-data-recovery"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/vendor-data-recovery"
+contract: "pt:catalog/contract/vendor-data-recovery"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Component sourcing gives the proposal (open register, pt-046); none made yet."
+
+operations:
+  - id: "pt:operation/vendor-data-recovery/propose-vendor-data-recovery"
+    purpose: "Run the scripted export and transfer of the product's data from a leaving vendor, map the data, and draft the result for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the team is leaving a vendor and Contract ending and transfer
+      support has passed what the vendor's contract obliges on the return of
+      data. The drafted result is not taken as recovered until it is approved.
+    when_not_to_use: >-
+      Never on an assumed obligation. It does not set up a customer's
+      environment, read the vendor contract or dispose of the vendor's copies.
+    inputs:
+      - fact: "What the vendor contract obliges on data return"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+        note: "Legal 11 row to DevOps, from Contract ending and transfer support (bss:capability/contract-ending-and-transfer-support, in Contract support)."
+      - fact: "The decision to leave the vendor"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "The product's data held by the vendor"
+        from: "open"
+        personal_data: true
+        required: always
+        note: "May include personal data; the flag is not reviewed by Data Management & Security."
+    outputs:
+      - fact: "A drafted recovery result, awaiting approval"
+        to: "pt:role/delivery-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1, 2, 4]
+    errors:
+      - "pt.not-ready.vendor-data-return-terms-not-received"
+    permission: "pt:permission/vendor-data-recovery/propose-vendor-data-recovery"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted recovery result, before the data is taken as recovered and the team leaves the vendor."
+    open: true
+    open_note: "Approver role is a Proposal (open register, pt-047, parked). Running the scripted export is not gated; only the result is."
+
+  - id: "pt:operation/vendor-data-recovery/approve-vendor-data-recovery"
+    purpose: "Approve a drafted recovery result so that the data is taken as recovered."
+    kind: command
+    when_to_use: >-
+      Use it when the approving role has read the drafted result and accepts
+      that the team may leave the vendor on it.
+    when_not_to_use: >-
+      Never called by an AI agent. It disposes of nothing.
+    inputs:
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A recovery, approved"
+        to: "pt:subdomain/devops"
+        personal_data: false
+      - fact: "A recovery, approved"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3]
+    errors:
+      - "pt.not-ready.vendor-data-recovery-not-approved"
+      - "pt.not-found.vendor-data-recovery-not-found"
+    permission: "pt:permission/vendor-data-recovery/approve-vendor-data-recovery"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "The drafted recovery result."
+    open: true
+    open_note: "Approver role is a Proposal (open register, pt-047, parked)."
+
+  - id: "pt:operation/vendor-data-recovery/decline-vendor-data-recovery"
+    purpose: "Decline a drafted recovery result so that it does not stand."
+    kind: command
+    when_to_use: >-
+      Use it when the approving role does not accept the drafted result.
+    when_not_to_use: >-
+      Never called by an AI agent. It undoes no export already made.
+    inputs:
+      - fact: "The approval"
+        from: "pt:role/delivery-engineer"
+        personal_data: false
+        required: always
+        note: "Here, a decline."
+    outputs:
+      - fact: "That the drafted result does not stand"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [3]
+    errors:
+      - "pt.declined.vendor-data-recovery-not-accepted"
+      - "pt.not-found.vendor-data-recovery-not-found"
+    permission: "pt:permission/vendor-data-recovery/decline-vendor-data-recovery"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/delivery-engineer"
+      moment: before_effect
+      what_is_approved: "That the drafted result is declined."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/vendor-data-recovery/read-vendor-data-recovery"
+    purpose: "Read the drafted, approved and declined recovery results for a vendor exit."
+    kind: query
+    when_to_use: >-
+      Use it before the team leaves a vendor, to see whether its data is taken
+      as recovered.
+    when_not_to_use: >-
+      It changes nothing and returns none of the recovered data.
+    inputs:
+      - fact: "The vendor asked about"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "A drafted recovery result"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: []
+    guarantees: [2, 3]
+    errors:
+      - "pt.not-found.vendor-data-recovery-not-found"
+    permission: "pt:permission/vendor-data-recovery/read-vendor-data-recovery"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: the Legal 11 row has no cross-domain contract on the Product Team side yet."
+  - "The accountable and approving roles are role questions (open register, pt-047), parked."
+  - "The recovered data may include personal data; the flag is not reviewed by Data Management & Security."

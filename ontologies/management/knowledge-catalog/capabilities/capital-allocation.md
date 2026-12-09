@@ -10,6 +10,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 16)
 ---
 
 # Capital allocation
@@ -32,13 +35,15 @@ Candidates from the graph; none is agreed.
 
 Candidate. Mode: AI-assisted. Provider: in-house. Reason given in the graph: deciding where capital goes is a judgement a role holder is accountable for; AI supplies the scenarios and figures.
 
+Decided 7 December 2026 (Finance & Investor Relations 2): the capital allocation is agreed by the Management Team's consensus and then approved by the board through Board reporting (Governance). The Treasurer prepares and records it; neither the Treasurer nor the scenarios decide it.
+
 ## Starts when
 
 A capital planning round opens, or the strategy, the cash position or the portfolio changes materially (trigger of `mgmt:journey/portfolio-capital-allocation`, candidate). What counts as "materially" is not defined.
 
 ## Ends when
 
-Each product and team has a funding envelope and the funding envelopes have passed to Product portfolio management ("The portfolio is shaped within the money available", Management context map). Recording the envelopes in the books and telling the teams follow in other capabilities (`mgmt:journey/portfolio-capital-allocation`, stage 6).
+The board has approved the allocation, each product and team has a funding envelope and the funding envelopes have passed to Product portfolio management ("The portfolio is shaped within the money available", Management context map). The envelope travels to teams and Financial Advisory through Product portfolio management, and it is a precondition of a venture's first-member choice and of a new product's first budget (Finance & Investor Relations 1). Recording the envelopes in the books and telling the teams follow in other capabilities (`mgmt:journey/portfolio-capital-allocation`, stage 6).
 
 ## Exceptions
 
@@ -46,13 +51,13 @@ Settled by a recorded decision or a map:
 
 - The corporation's own capital spending is put forward for allocation: it is not allocated here. It is planned in Team budget & profit-share allocation (Management domain map, Decisions from review, "Who plans the corporation's own capital spending?").
 - Funding is asked for a product by any route other than the investment case: nothing is allocated on it. The one published investment case is the only message from Product portfolio management (Management context map, section 2).
+- The Management Team does not reach consensus, or the board does not approve: no funding envelope is set and nothing passes to Product portfolio management (Finance & Investor Relations 2).
 
 Not settled; each is an open question:
 
 - The capital available does not cover the investment cases received.
 - An envelope has to change between planning rounds (several journeys use this capability to adjust, release or transfer an envelope).
 - A product is not yet profitable (gap in the Product Team journey map; Product Team domain map, open question 4).
-- The allocation is not approved (where approval sits is not recorded).
 
 ## Rules it depends on
 
@@ -65,7 +70,7 @@ Not settled; each is an open question:
 
 - `mgmt:journey/people-strategy-and-workforce-planning`, stage 1, "Intake of corporate themes, portfolio plans and funding envelopes".
 - `mgmt:journey/portfolio-capital-allocation`, stage 4, "Drafting of the capital allocation and envelopes" (its home journey).
-- Also, in the graphs, not taken through phase 5: `mgmt:journey/capital-raise` (stage 1), `mgmt:journey/venture-financial-setup` (stage 2), `mgmt:journey/product-financial-wind-down` (stage 6), `mgmt:journey/corporate-strategy-cycle` (stage 8), `mgmt:journey/company-restructuring-or-transaction` (stage 2), `mgmt:journey/delegated-limit-setting` (stage 2), `mgmt:journey/portfolio-review-cycle` (stage 4), `mgmt:journey/new-venture-to-running-team` (stage 4), `mgmt:journey/product-succession-or-retirement` (stage 6), `mgmt:journey/product-sale-or-spin-off` (stage 6), `mgmt:journey/mgmt-corporate-capital-spending` (stage 2, a check against funding and cash, not an allocation); and in the Product Team graph `pt:journey/new-product-initial-budget` (stage 2), `pt:journey/budget-revision` (stage 4), `pt:journey/product-results-and-portfolio-exchange` (stage 5) and `pt:journey/authorized-venture-handover` (stage 1).
+- Also, in the graphs, not taken through phase 5: `mgmt:journey/capital-raise` (stage 1), `mgmt:journey/venture-financial-setup` (stage 2), `mgmt:journey/product-financial-wind-down` (stage 6), `mgmt:journey/corporate-strategy-cycle` (stage 8), `mgmt:journey/company-restructuring-or-transaction` (stage 2), `mgmt:journey/delegated-limit-setting` (stage 2), `mgmt:journey/portfolio-review-cycle` (stage 4), `mgmt:journey/new-venture-to-running-team` (stage 4), `mgmt:journey/product-succession-or-retirement` (stage 6), `mgmt:journey/product-sale-or-spin-off` (stage 6), `mgmt:journey/mgmt-corporate-capital-spending` (stage 2, a check against funding and cash, not an allocation); and in the Product Team graph `pt:journey/new-product-initial-budget` (stage 2), `pt:journey/budget-revision` (stage 4, removed by conflict 16: the stage is dropped and a request for extra funding is handed to Product portfolio management, decided with Capital planning; the graph edge is still to be removed), `pt:journey/product-results-and-portfolio-exchange` (stage 5) and `pt:journey/authorized-venture-handover` (stage 1).
 
 ## Specification
 
@@ -85,9 +90,9 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **Where approval of the allocation sits.** The domain map does not say whether the allocation is a Management Team consensus decision, a CEO decision or a board decision (gap in `mgmt:journey/portfolio-capital-allocation`, stage 5). Until it is decided, the specification says only that no envelope is set without a role holder's decision.
+1. **Where approval of the allocation sits: settled.** Management Team consensus, then the board's approval through Board reporting (Finance & Investor Relations 2). The journey `mgmt:journey/portfolio-capital-allocation`, stage 5, still needs its consensus and board stages; what follows a board refusal is not recorded.
 2. **How a funding envelope reaches Human Resources.** The people strategy journey takes in funding envelopes at stage 1 and names "Capital planning: funding envelopes" as where it comes from, but no context-map row runs from Capital planning to Talent acquisition. The only row out of Capital planning to another domain's planning is to Product portfolio management, which in turn sends "Team capacity needs" to Talent acquisition. Whether Human Resources reads the envelopes directly or through the portfolio is not recorded.
-3. **How a funding envelope reaches a team.** The Product Team journeys use this capability directly, but the context maps carry funding to Product Teams through Product portfolio management ("Portfolio decisions, funding, capacity"). No row runs from Capital planning to a Product Team, to Business Support or to the Technical Team.
+3. **How a funding envelope reaches a team: settled.** Through Product portfolio management (Finance & Investor Relations 1), as the context maps already have it ("Portfolio decisions, funding, capacity"). No row runs from Capital planning to a team or to Financial Advisory, and none is needed.
 4. **What a funding envelope contains** (an amount, a period, conditions, phasing) and whether one is set for the Business Support, Technical and Management Teams as well as for products and Product Teams. The graph says "each product and team"; the domain map says "for the portfolio".
 5. What happens when the capital available does not cover the investment cases, and how cases are ranked. The context map says only that capital follows the strategic priorities.
 6. How and when an envelope is changed, released or transferred between planning rounds, and whether that is this capability or one of its own.

@@ -92,7 +92,7 @@ operations:
         to: "bss:subdomain/privacy-data-protection"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "bss.declined.data-classification-not-accepted"
       - "bss.declined.vendor-check-is-not-a-purchase-decision"
@@ -130,7 +130,7 @@ operations:
         to: "bss:role/vendor-security-liaison"
         personal_data: false
     preconditions: [3]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "bss.not-ready.data-classification-not-approved"
     permission: "bss:permission/data-classification/read-classification"

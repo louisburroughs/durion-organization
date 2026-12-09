@@ -15,6 +15,9 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
 ---
 
 # Usability testing: capability contract
@@ -27,9 +30,10 @@ Promises the Product designer that usability findings rest on sessions with user
 | --- | --- | --- | --- | --- |
 | The design, prototype or feature to try | What users are to try | Product design & UX (User experience design); for a feature in production, the product | no | always |
 | The prototype or test build | A buildable version for sessions | Product engineer (graph contributing role) | no | when the design needs one |
-| What participants said and were observed doing | Session material | External party: the product's users. Open: no external-party row (open question 3). Held in Product design & UX | yes | always |
+| What participants said and were observed doing | Session material, with the participant's consent | External party: the product's users. Open: no external-party row (open question 3). Kept in the product research repository held by Product design & UX, with restricted access and retention under Records management & retention's schedule, never in a sandbox or a shared, central or Technical Team store (Product Development 15; conflict 24) | yes | always |
 | Customer needs and signals | What is known of customers' needs | Customer feedback & discovery (graph relation). Open: no context-map row (open question 2) | no | open |
-| The privacy safeguards for sessions | What may be recorded and kept | Open: no row brings privacy requirements to Product design & UX (open question 4) | no | open |
+| The privacy safeguards for sessions | What may be recorded and kept, and for how long | Research privacy safeguards (`pt:capability/research-privacy-safeguards`, Knowledge acquisition & practitioner research) under Business Support's privacy policy (Product Development 15; needs agreement from `bss-data-management-security`). The safeguards' content and the retention period are not recorded (open question 4) | no | always |
+| Whether the design changes a user workflow | Whether testing before build is required | User experience design (Product Development 14) | no | always |
 
 ## Outputs
 
@@ -47,7 +51,8 @@ Promises the Product designer that usability findings rest on sessions with user
 1. Usability problems found are recorded against what was tried, as usability findings (scenarios "A design is tried with users and the problems found are recorded against it", "A feature in production can be tried with users after release").
 2. A summary drafted by AI is not a finding until the Product designer records it (scenario "A summary drafted by AI is not a finding until the Product designer records it"; graph mode reason).
 3. Findings change no design by themselves; a design changes only through user experience design (scenario "Usability findings are design input and change no design by themselves").
-4. It sets no rule on whether a design must be tested before build (open question 1). No scenario.
+4. A design that changes a user workflow is usability-tested before it is built; for any other design, testing before build is the team's choice (scenarios "A design that changes a user workflow is usability-tested before build" and "Testing a design that changes no user workflow is the team's choice"; Product Development 14).
+5. Session material is kept only in the Product Team's product research repository, held by Product design & UX, with restricted access and the participant's consent, only aggregates leaving it, under Research privacy safeguards; its retention is set under Records management & retention's schedule (Data Management & Security's rule). It never goes into a sandbox, another development store, or a shared, central or Technical Team store, and any other use needs an exception in Security policy & risk (scenarios "Session material is kept in the product research repository under its safeguards", "Only aggregates leave the product research repository", "Session material is never kept in a shared, central or Technical Team store" and "Session material never goes into a sandbox"; Product Development 15; conflict 24).
 
 ## Error behaviour
 
@@ -56,8 +61,9 @@ Promises the Product designer that usability findings rest on sessions with user
 | A session is planned and there is nothing to try | `pt.not-found.design-not-found` | Nothing is tried | Have a design drafted, or a prototype provided |
 | Findings are to be used and the Product designer has not recorded them | `pt.not-ready.usability-findings-not-recorded` | The summary is not a finding (guarantee 2) | Take it to the Product designer |
 | Findings are looked for and none are recorded | `pt.not-found.usability-findings-not-found` | Nothing changes | Check what was tried, or have it tried |
-| It must be known whether the design is to be tested before build | `pt.undecided.usability-test-before-build` | Nothing is assumed | Stop and raise the open question (open question 1) |
-| A safeguard for sessions with users is needed and none is recorded | `pt.undecided.usability-session-privacy-safeguards` | No session material is recorded on an assumption | Stop and raise the open question with Data Management & Security (open question 4) |
+| A design that changes a user workflow is to be built and has not been usability-tested | `pt.not-ready.workflow-change-not-usability-tested` | It is not built (guarantee 4) | Have it tested |
+| Session material is to be placed in a sandbox or another development store | `pt.not-permitted.production-data-in-development-store` | It is not placed there (guarantee 5) | Keep it in the product research repository, or ask Security policy & risk for an exception |
+| A safeguard for sessions with users is needed and none is recorded | `pt.undecided.usability-session-privacy-safeguards` | No session material is recorded on an assumption | Stop and ask Research privacy safeguards (open question 4) |
 | It must be known who may take part, or how they are recruited | `pt.undecided.usability-participant-recruitment` | Nobody is recruited on an assumption | Stop and raise the open question (open question 5) |
 | Too few users take part, or a participant withdraws | `pt.undecided.research-participation-shortfall-or-withdrawal` (existing) | Nothing further is assumed | Stop and raise the open question |
 
@@ -72,7 +78,9 @@ Edges within `pt:journey/feature-delivery`. The edges from User experience desig
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/usability-testing` | precedes | `pt:capability/feature-implementation` | Stage 4 before stage 5. Mere order: whether testing is required before build is undecided |
+| `pt:capability/usability-testing` | precedes | `pt:capability/feature-implementation` | Stage 4 before stage 5. Required order for a design that changes a user workflow (guarantee 4) |
+
+Not yet in the graph (Product Development 15): Usability testing `requires` Research privacy safeguards (`pt:capability/research-privacy-safeguards`) for keeping session material.
 
 ## Links
 
@@ -84,8 +92,8 @@ Edges within `pt:journey/feature-delivery`. The edges from User experience desig
 
 ## Open questions
 
-1. When a design must be usability-tested before build (journey-map gap, stage 4).
+1. Settled on 7 December 2026 (Product Development 14): any change to a user workflow is tested before build; otherwise at the team's choice.
 2. No context-map row between Customer feedback & discovery and Product design & UX, although the graph relates them.
 3. No external-party row connects the product's users to Product design & UX.
-4. Privacy safeguards, recording and retention of session material; the law depends on the participants' states (and provinces), which are not listed.
+4. Where session material is kept is settled (Product Development 15: the product research repository, restricted access, its own retention; needs agreement from `bss-data-management-security`). What the safeguards and the retention period are is not recorded; the law depends on the participants' states (and provinces), which are not listed.
 5. Who may take part and how they are recruited.

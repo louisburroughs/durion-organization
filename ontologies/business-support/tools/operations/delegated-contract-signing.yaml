@@ -1,0 +1,142 @@
+# Tool design for one capability. Draft; nothing here is implemented or deployed.
+# Written from bss:catalog/contract/delegated-contract-signing (open register, bss-013).
+#
+# Kept visible: the mode is human-only, so no AI agent may call any operation here.
+# No operation makes the limit check or signs above the limit.
+
+id: "bss:tools/operations/delegated-contract-signing"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "bss:capability/delegated-contract-signing"
+contract: "bss:catalog/contract/delegated-contract-signing"
+
+mode: "human-only"
+provider: "in-house"
+
+realization: buy
+realization_note: "Proposed by the Technical Team (Component sourcing) for Signature routing, not decided for this capability: a corporate records and signing application."
+
+operations:
+  - id: "bss:operation/delegated-contract-signing/record-within-limit-signature"
+    purpose: "Record that a person on Governance's list of signatories signed a final contract within the delegated signature limit."
+    kind: command
+    when_to_use: >-
+      Use it when the check has recorded that a final contract is within the limit, each
+      required result is on record, and a person holding a Contract support role on
+      Governance's list has signed it under the delegated authority.
+    when_not_to_use: >-
+      Never for a contract found above the limit, and never for a sale's termination or
+      assignment. It does not make the check and does not decide who may sign: that is
+      Governance's list.
+    inputs:
+      - fact: "The routing result"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+      - fact: "The final contract"
+        from: "bss:role/contract-counsel"
+        personal_data: true
+        required: always
+        note: "Personal data where the counterparty or a named signatory is a person."
+      - fact: "Governance's list of signatories"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: always
+        note: "Read, not kept."
+    outputs:
+      - fact: "The signed contract"
+        to: "bss:subdomain/contract-support"
+        personal_data: true
+      - fact: "The record of the signing"
+        to: "bss:subdomain/contract-support"
+        personal_data: false
+    preconditions: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 5]
+    errors:
+      - "bss.not-found.no-signature-routing-result"
+      - "bss.not-ready.required-signature-result-not-on-record"
+      - "bss.not-permitted.signing-outside-signature-authority"
+      - "bss.declined.above-limit-contract-not-signed-in-contract-support"
+      - "bss.undecided.delegated-limit-values"
+    permission: "bss:permission/delegated-contract-signing/record-within-limit-signature"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Which role signs is parked (bss-014). The limit has no value, so nothing can be signed under it yet."
+
+  - id: "bss:operation/delegated-contract-signing/hand-over-signed-contract"
+    purpose: "Hand the signed contract within the limit to the team that asked."
+    kind: command
+    when_to_use: >-
+      Use it once the signing is recorded, to give the team that asked the signed result.
+    when_not_to_use: >-
+      Do not use it for a contract that is not signed, or for one signed in Governance:
+      what comes back from Governance is recorded by Signature routing.
+    inputs:
+      - fact: "The signed contract"
+        from: "bss:subdomain/contract-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The signed contract"
+        to: "pt:subdomain/sales-customer-contracts"
+        personal_data: true
+        note: "For a customer contract (conflict 10). Other requesters have no context-map row for it."
+    preconditions: [1]
+    guarantees: [4]
+    errors:
+      - "bss.not-found.no-signature-routing-result"
+      - "bss.undecided.contract-support-handover-message"
+    permission: "bss:permission/delegated-contract-signing/hand-over-signed-contract"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Only Sales & customer contracts is named as receiver (conflict 10); no cross-domain contract is written for it, and other requesting teams have no row."
+
+  - id: "bss:operation/delegated-contract-signing/read-signing-record"
+    purpose: "Read the record that a contract was signed within the limit."
+    kind: query
+    when_to_use: >-
+      Use it when the team that asked, the Contract counsel or the signatory needs to know
+      whether a contract was signed under the delegated authority.
+    when_not_to_use: >-
+      It never returns the signed contract and is not proof of signature. Who signed is read
+      from Governance's list, not from here.
+    inputs:
+      - fact: "The record of the signing"
+        from: "bss:subdomain/contract-support"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The record of the signing"
+        to: "bss:role/contract-counsel"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1]
+    errors:
+      - "bss.not-found.no-signature-routing-result"
+    permission: "bss:permission/delegated-contract-signing/read-signing-record"
+    callers:
+      roles:
+        - "bss:role/delegated-contract-signatory"
+        - "bss:role/contract-counsel"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Which roles of the requesting teams may read the record is not designed."
+
+events: []
+
+open_questions:
+  - "Whether the record of the signing is kept here, and for how long."
+  - "The signed result reaches only Sales & customer contracts by a decided row; other requesting teams are open."
+  - "Facts are marked personal data because a final contract may name a person; to be reviewed by Data Management & Security."

@@ -24,12 +24,12 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "pt:operation/scope-change-modeling/propose-reworked-model"
-    purpose: "Puts forward a drafted reworked model: the product's domain model and its division into subdomains, revised for one confirmed scope change or one approved proposed ontology."
+    purpose: "Puts forward a drafted reworked model: the product's domain model and its division into subdomains, revised for one confirmed scope change of an existing product."
     kind: command
     when_to_use: >-
-      Use it when a scope change has been confirmed in Scope change initiation,
-      or an approved proposed ontology is available, to put the drafted rework
-      before the Domain modeler.
+      Use it when a scope change has been confirmed in Scope change initiation
+      to put the drafted rework before the Domain modeler (a proposed ontology
+      for a new product is drafted in Strategic domain modeling; open register pt-078).
     when_not_to_use: >-
       A draft agrees nothing and is not the agreed model. It does not decide
       whether the change stays within the product mandate and records nothing
@@ -40,16 +40,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the roadmap changes scope; no cross-domain contract carries the 'scope changes' row yet."
-      - fact: "The proposed ontology"
-        from: "pt:subdomain/new-product-ontology-proposals"
-        personal_data: false
-        required: open
-        note: "Whether this capability receives it is open (contract open question 2)."
       - fact: "The model of the product's domain"
         from: "pt:subdomain/domain-modeling-context-mapping"
         personal_data: false
-        required: conditional
-        note: "Always for a scope change; open for a new product."
+        required: always
+        note: "For a scope change of an existing product."
       - fact: "Impact on catalog entries"
         from: "pt:role/catalog-steward"
         personal_data: false
@@ -63,7 +58,6 @@ operations:
     guarantees: [2, 3, 5]
     errors:
       - "pt.not-ready.scope-change-not-confirmed"
-      - "pt.not-ready.proposed-ontology-not-approved"
       - "pt.not-found.domain-model-not-found"
       - "pt.not-permitted.model-rework-decides-no-mandate"
       - "pt.not-permitted.catalog-record-outside-change-control"
@@ -75,7 +69,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2 and 6: the mandate boundary, which capability takes the proposed ontology, and no contract for the 'scope changes' row."
+    open_note: "Contract open questions 1 and 6: the mandate boundary, and no contract for the 'scope changes' row. The proposed-ontology input was removed (open register pt-078)."
 
   - id: "pt:operation/scope-change-modeling/record-reworked-model-agreed"
     purpose: "Records that the team has agreed the reworked model, which makes it the product's agreed model for Catalog stewardship & change control."
@@ -119,7 +113,7 @@ operations:
     open_note: "Contract open questions 3 to 5: what agreement is needed, a declined reserved change, and no row carries the team's agreement in."
 
   - id: "pt:operation/scope-change-modeling/read-reworked-model"
-    purpose: "Gives the reworked model for a scope change or a proposed ontology and says whether it is agreed or a draft."
+    purpose: "Gives the reworked model for a scope change and says whether it is agreed or a draft."
     kind: query
     when_to_use: >-
       Use it to take the agreed rework into change control, to check the
@@ -132,7 +126,7 @@ operations:
         from: "pt:subdomain/product-roadmap-improvement"
         personal_data: false
         required: conditional
-        note: "Which change is meant; or the proposed ontology."
+        note: "Which change is meant."
     outputs:
       - fact: "The agreed reworked model"
         to: "pt:subdomain/catalog-stewardship-change-control"
@@ -151,7 +145,6 @@ operations:
         - "pt:role/domain-modeler"
         - "pt:role/catalog-steward"
         - "pt:role/roadmap-steward"
-        - "pt:role/venture-proposer"
       ai_agent: with_person
       on_behalf_of: required
     open: false
@@ -160,4 +153,4 @@ operations:
 open_questions:
   - "The team's consensus is not a role's approval, so record-reworked-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
   - "No event is declared: the confirmed scope change and the proposed ontology are consumed as input facts, and the agreed model stays inside the Product Ontology domain."
-  - "Whether this capability or Strategic domain modeling receives the proposed ontology (contract open question 2); if Strategic domain modeling, the proposed-ontology input is removed."
+  - "Decided 9 December 2026 (open register pt-078): Strategic domain modeling receives the proposed ontology; the input is removed here."

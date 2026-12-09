@@ -14,6 +14,9 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - guidelines/product-ontology/README.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
 ---
 
 # Existing knowledge inventory
@@ -54,9 +57,14 @@ Settled by a catalog rule, the graph or the guidelines:
 - An artifact that is not current is not brought into the bundle as current (guide 8, step 3: "Everything you bring in that is not current gets `status: deprecated` or stays out"; a how-to guide, not a ratified rule).
 - A generated artifact is recorded with its source and generator; the source is what is curated (guide 8, step 3: "you curate the source, never the output"; graph contributing role of the Product engineer).
 
+Decided 7 December 2026 (steward survey):
+
+- An existing artifact holding personal data (for example old research notes or interview transcripts) is listed by kind only and passed to Research privacy safeguards (Product Ontology 4; needs agreement from `tech-knowledge-engineering`).
+- At the team's request, the Technical Team may produce drafts from the running product's code and stories, as labelled proposals the team reviews; screen and endpoint stories become evidence, and conflicts with code are listed as gaps for the steward (Product Ontology 17; needs agreement from `tech-knowledge-engineering`).
+- The product's ontology bundle is recorded as Durion IP by notice after the inventory, and the notice is updated when its origin changes (Product Ontology 15; the recording is Business Support's Intellectual property support; needs agreement from `bss-legal`).
+
 Not settled (open questions):
 
-- An existing artifact that holds personal data (for example old research notes or interview transcripts): whether and how it is listed, and where it goes.
 - How the product's existing artifacts reach this subdomain: no context-map row carries them from Product engineering.
 
 ## Rules it depends on
@@ -84,7 +92,7 @@ Not settled (open questions):
 
 1. No context-map row carries the product's existing code, architecture decisions, stories and business-rule documents from Product engineering to Knowledge acquisition & practitioner research. The journey's "Comes from" names the hand-over and the graph has the relation; the domain coupling is a Partnership between Product Ontology and Product Development.
 2. For a new venture, the row "proposed ontology" lands in Domain modeling & context mapping, not in this subdomain; whether the inventory reads it there is not recorded.
-3. What happens to an existing artifact that holds personal data: whether it is listed by kind only, left where it is, or passed to Research privacy safeguards. Guide 4 (*Proposed*) keeps personal details out of the catalog and the graph; no rule covers the inventory.
+3. *Decided 7 December 2026 (Product Ontology 4):* listed by kind and passed to Research privacy safeguards.
 4. Where the inventory, a working note outside the bundle (guide 8, step 3), is kept and for how long, and whether it is redone when the product keeps changing during the build (journey gap, stage 24).
 5. Who confirms an artifact's target concept kind: the graph names the Domain modeler as contributing, but the mode reason asks only for authority and currency to be confirmed by a person.
 6. The Technical Team's row "ontology methods, coaching" lands in Domain modeling & context mapping; the graph relates this capability, in Knowledge acquisition & practitioner research, to Ontology engineering methods for the concept-kind definitions. No row lands here.

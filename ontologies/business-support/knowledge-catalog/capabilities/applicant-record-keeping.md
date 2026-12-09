@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/applicant-record-keeping]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:rag/research-note-selection-and-applicant-records, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2), ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1), ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)]
 ---
 
 # Applicant record keeping
@@ -15,7 +15,7 @@ This capability is `basis: proposal` in the graph: no domain map names it.
 
 ## Where it sits
 
-Candidate screening support, in the People Enablement domain of the Business Support Team. The privacy requirements the record must meet come from Privacy & data protection; control of who can see applicant records sits in Identity & access management; the retention schedule and legal holds sit in Records management & retention (all three in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
+Candidate screening support, in the People Enablement domain of the Business Support Team. Candidate screening support holds the applicant record during screening, not a restricted repository with Records management & retention as its holder, and carries out Records management & retention's rules on it, disposal of a non-hire record included (decided 7 December 2026, steward survey People Enablement 2). The privacy requirements the record must meet come from Privacy & data protection; control of who can see applicant records sits in Identity & access management; the retention schedule and legal holds sit in Records management & retention (all three in Data Management & Security). (A subdomain says where the responsibility lives; it does not act.)
 
 ## Roles
 
@@ -31,11 +31,11 @@ Candidate, from the graph: **deterministic**, **in-house**. "Applications, scree
 
 ## Starts when
 
-Applications for a role a team has asked to have screened are received ([application intake](application-intake.md); `bss:journey/applicant-record-lifecycle`, trigger).
+Applications for a role a team has asked to have screened are received ([application intake](application-intake.md); `bss:journey/applicant-record-lifecycle`, trigger). For every open role of the Business Support Team the record starts at the first application, whether or not the team has asked for screening (decided 7 December 2026, steward survey Team Management 1).
 
 ## Ends when
 
-The hiring for the role has ended and the record has passed on: the records of candidates who were not hired to retention and disposal ([non-hire record disposal](non-hire-record-disposal.md)). What happens to the record of the person who was hired is not decided (see Open questions).
+The hiring for the role has ended and the record has passed on: the records of candidates who were not hired to retention and disposal ([non-hire record disposal](non-hire-record-disposal.md)), and the selected person's applicant record directly to Human Resources (Management Team), transferred from Candidate screening support when the team's notice of its hand-over arrives. The team's hand-over carries no applicant record (decided 7 December 2026, Product Team steward survey Management 3).
 
 ## Exceptions
 
@@ -43,13 +43,14 @@ The hiring for the role has ended and the record has passed on: the records of c
 - Records the team keeps itself (for example its own interview notes) are not kept here: "whoever holds the record carries out the rule" (domain map, Decisions from review, on retention and legal holds).
 - A legal hold that reaches applicant records suspends their disposal; the record is still kept and can be produced (`bss:journey/applicant-record-legal-hold`). Holds sit in Records management & retention.
 - The result of a background check is never in this record: screening never includes one (decision of 4 December 2026); it sits in Human Resources.
-- Not decided, so not specified: the hand-over of the selected candidate's details to new-hire intake; a candidate's request for a copy, a correction or deletion; who may see the record besides the requesting team for its own role.
+- The selected person's applicant record goes from Candidate screening support straight to Human Resources on the team's hand-over notice, not through the team (Management 3). Which Human Resources subdomain receives it (Talent acquisition is the graph's destination) is still to be confirmed.
+- Not decided, so not specified: a candidate's request for a copy, a correction or deletion; who may see the record besides the requesting team for its own role.
 
 ## Rules it depends on
 
 No rule entry of People Enablement's own. The rules belong to the Data Management & Security domain and are recorded in the domain map but not yet written as catalog entries:
 
-- "The retention schedule and legal holds reach everything Durion holds ...; whoever holds the record carries out the rule." (domain map, Records management & retention; Decisions from review)
+- "The retention schedule and legal holds reach everything Durion holds ...; whoever holds the record carries out the rule." (domain map, Records management & retention; Decisions from review). For applicant records the holder is Candidate screening support (steward survey People Enablement 2).
 - "Restricted records need controlled access" (context map, section 1, Identity & access management → Records management & retention)
 - [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md) (bss, draft): access to the record is granted under the access policy, whose content is not yet written.
 - [`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md) (bss, draft): the record evidences a filter, not a decision.
@@ -85,9 +86,9 @@ Still missing: the US states and Canadian provinces involved; the detail of the 
 ## Open questions
 
 1. **The stage in `bss:journey/member-hiring`.** The journey uses this capability at stage 8 only, but the record starts when applications are received (stage 4) and grows through screening (stage 5). The answer would change the journey's stages.
-2. Is a record kept only for a role the team asked to have screened (the graph's description), so that a team running its own hiring keeps its own? This follows the same answer as application intake, open question 1.
-3. No capability and no context-map row hands the selected candidate's details from Candidate screening support to Talent acquisition for new-hire intake, though the graph names that destination and `bss:journey/applicant-record-lifecycle` has it as stage 4. Needs agreement from `mgmt-human-resources`; runs into the Management domain map, open question 8, second point.
-4. Which system holds applicant records is not decided (gap in `bss:journey/applicant-record-lifecycle`, stage 1).
+2. Is a record kept only for a role the team asked to have screened (the graph's description), so that a team running its own hiring keeps its own? *Decided for the Business Support Team's own roles (Team Management 1):* the record starts at the first application for every open role. For other teams' roles it follows application intake, open question 1; the graph's description now trails the decision for the Business Support Team.
+3. *Decided 7 December 2026 (Product Team steward survey Management 3):* the team's hand-over triggers a direct transfer of the selected person's applicant record from Candidate screening support to Human Resources, on a new context-map link. Still open: which Human Resources subdomain receives it (the graph names Talent acquisition; to confirm with `mgmt-human-resources`), and how it fits the Management domain map, open question 8, second point.
+4. Which system holds applicant records is not decided (gap in `bss:journey/applicant-record-lifecycle`, stage 1). Which subdomain holds them is decided: Candidate screening support, not a restricted repository held by Records management & retention (People Enablement 2).
 5. What the record contains: the criteria, the reasons each candidate passed, reasons a candidate did not pass, a partner's shortlist. The evidence (finding 15) covers what is made or kept; what Durion chooses to make is not decided.
 6. Whether records of the impact of screening by group are kept (evidence, finding 10; US federal), which would mean holding protected characteristics apart from the screening itself. Not decided; for `bss-legal` and `bss-data-management-security`.
 7. The privacy requirements the record must meet are not written (Privacy & data protection); a candidate's request for a copy, a correction or deletion goes to `bss:journey/privacy-request-handling`. US federal and the states involved, which are not listed; Canada after.

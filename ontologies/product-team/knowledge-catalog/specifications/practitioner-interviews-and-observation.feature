@@ -4,11 +4,16 @@
 # capability: pt:capability/practitioner-interviews-and-observation
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, relations);
 #          ontologies/product-team/domain-models/journey-map.md (Running a round of practitioner research;
-#          Building the ontology of an existing product, stage 14); guidelines/product-ontology/04-practitioner-research.md
+#          Building the ontology of an existing product, stage 14); guidelines/product-ontology/04-practitioner-research.md;
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4, 5 and 6)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog,
 #        tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention
-# Not covered, because undecided: how consent is obtained and recorded; how practitioners are recruited;
-# which US state or Canadian law applies; too few participants or a withdrawal; what attributed evidence names.
+# Decided 7 December 2026: attributed evidence names a pseudonymous research record (Product Ontology 4); consent is
+# recorded in Research privacy safeguards before the method choice, and recruitment and any incentive sit here
+# (Product Ontology 5); a person is always present in an AI-run session, only a piloted method version is offered, and
+# a round finishes on its chosen version unless the safeguards change, with the team told (Product Ontology 6).
+# Not covered, because undecided: in what form consent is obtained; the rules for any incentive; which US state or
+# Canadian law applies; too few participants or a withdrawal.
 # See Open questions in capabilities/practitioner-interviews-and-observation.md.
 Feature: Practitioner interviews and observation
 
@@ -43,3 +48,38 @@ Feature: Practitioner interviews and observation
     When the findings are passed on as evidence
     Then they carry no practitioner's personal details
     And the research records stay in Knowledge acquisition & practitioner research
+
+  Scenario: Findings are attributed to a pseudonymous research record
+    Given findings are recorded from a practitioner's session
+    When their provenance is recorded
+    Then it names a pseudonymous research record in the RAG
+    And the practitioner's name stays in the restricted research store
+
+  Scenario: Practitioners are recruited here, after the safeguards and with consent recorded
+    Given the safeguards applied to the research have been recorded
+    When practitioners are found and recruited, with any incentive offered
+    Then the recruitment is part of this round of interviews and observation
+    And no recruited practitioner is recorded before the practitioner's consent is recorded in Research privacy safeguards
+
+  Scenario: An AI-run session always has a person present
+    Given a session is to be run with an AI interviewer or observer
+    When no person from the team is present
+    Then the session is not held
+
+  Scenario: Only a piloted method version is used
+    Given a version of a research method has not been piloted
+    When the team chooses a method for a round
+    Then that version is not offered for the round
+
+  Scenario: A round finishes on the method version it chose
+    Given a round of research has chosen a method version
+    And a new version of the method is released during the round
+    When the safeguards have not changed
+    Then the round finishes on the version it chose
+    And the team is told of the new version
+
+  Scenario: A change of safeguards moves the round to a new version
+    Given a round of research has chosen a method version
+    When a new version is released because the safeguards changed
+    Then the round moves to the new version
+    And the team is told

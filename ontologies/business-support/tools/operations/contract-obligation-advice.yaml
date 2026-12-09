@@ -48,14 +48,13 @@ operations:
         to: "external party: third-party legal expert service"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 6, 7, 8]
     errors:
       - "bss.not-ready.contract-question-not-stated"
       - "bss.not-ready.signed-contract-not-provided"
       - "bss.not-ready.affected-contracts-not-listed"
       - "bss.undecided.contract-support-handover-message"
       - "bss.undecided.personal-data-to-legal-expert-service"
-      - "bss.undecided.obligation-question-turned-dispute"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
     permission: "bss:permission/contract-obligation-advice/hand-over-contract-question"
     callers:
@@ -126,12 +125,17 @@ operations:
         from: "bss:subdomain/contract-support"
         personal_data: true
         required: always
+      - fact: "The incident summary"
+        from: "bss:subdomain/security-operations-incident-response"
+        personal_data: false
+        required: conditional
+        note: "At stage 3 of vendor failure advice, where the failure involved a security incident: the outcome and the notification decision, never the incident record (Procurement Advisory 10)."
     outputs:
       - fact: "The proposed written advice, awaiting the Contract counsel's approval"
         to: "bss:role/contract-counsel"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 9]
     errors:
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
       - "bss.declined.obligation-advice-decides-nothing"

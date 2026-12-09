@@ -9,11 +9,14 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode, mode reason, roles and relations of
 #          the capability; tech:journey/profit-share-allocation-cycle),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/profit-share-bonus-payout, stage 2),
-#          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review on profit sharing)
+#          ontologies/management/domain-models/domain-map.md (Payroll & benefits; Decisions from review on profit sharing),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 2 and 3),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 13)
 # Not specified because undecided: the basis for allocating among members; whether part of the share may go to
-# something other than the members; what follows when the team cannot reach consensus; how a personal stake that
+# something other than the members; how a personal stake that
 # every member has is handled; whom the allocation covers when membership changed within the period; whether the
-# allocation must add up to the calculated share; how the agreed allocation reaches Payroll & benefits.
+# allocation must add up to the calculated share; how the agreed allocation crosses to Payroll & benefits (no
+# context-map row yet).
 # See Open questions in capabilities/profit-share-allocation.md.
 Feature: Profit-share allocation
   Allocating the Technical Team's agreed percentage of total company profits among its members.
@@ -33,6 +36,13 @@ Feature: Profit-share allocation
     And nothing is passed on to be paid
     And no vote or tie-breaker settles the allocation
 
+  Scenario: An allocation the team cannot agree goes to facilitation, then Governance, and returns to the team
+    Given the team's members cannot reach consensus on the allocation
+    When the matter is taken further
+    Then it goes to Business Support's consensus facilitation, then to Governance
+    And the outcome returns the matter to the team, which must then agree the allocation itself
+    And nothing is passed on to be paid on the outcome of the escalation alone
+
   Scenario: The team allocates the share it is given and does not set it
     Given the team's share has been calculated under the Management Team's profit participation rules
     When the team allocates the share among its members
@@ -51,3 +61,10 @@ Feature: Profit-share allocation
     Then nothing has been paid by the team
     And paying what the team allocated sits in Payroll & benefits
     And each member's base pay stays the published rate for the member's role
+
+  Scenario: The agreed allocation goes to Bonus payout by the one route, with the recorded decision
+    Given the team has agreed its allocation by consensus and recorded the decision
+    When the allocation is passed on to be paid
+    Then it goes to Bonus payout in Payroll & benefits by the route every team's allocation takes
+    And the team's recorded decision goes with it
+    And the allocation stays the team's

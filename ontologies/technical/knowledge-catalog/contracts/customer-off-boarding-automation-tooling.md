@@ -21,6 +21,11 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 11)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)
 ---
 
 # Customer off-boarding automation tooling: capability contract
@@ -32,8 +37,8 @@ Promises a Product Team that the off-boarding tools it is offered were built to 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The off-boarding process | The process the tools automate | Contract support, Business Support Team (context-map row "The customer off-boarding process the tools automate") | no | always |
-| The data rules | What is returned, kept or deleted | Records management & retention, Business Support Team. Open: no context-map row carries them to this subdomain (entry, open question 3) | no | Open |
-| The privacy requirements for data return and deletion | What Business Support's privacy check asks of the tools | Open: no context-map row (entry, open question 3) | no | Open |
+| The data rules | What is returned, kept or deleted, once approved | Records management & retention, Business Support Team, carried inside the process Contract support supplies, on the row "The customer off-boarding process the tools automate" (Business Support decisions-steward-survey, Data Management & Security 15) | no | to build the data steps |
+| The privacy requirements for data return and deletion | What Business Support's privacy check asks of the tools | Business Support, carried inside the process Contract support supplies, as for the data rules (Data Management & Security 15) | no | to build the data steps |
 | Which steps are to be automated | The steps of the process the tools carry out, and those left with a person | Open: not decided (entry, open question 2) | no | Open |
 | Automation tools and frameworks to build on | What the off-boarding tools are built from | Agent tooling engineer (`tech:role/agent-tooling-engineer`); same subdomain | no | always |
 | A ready sandbox | That a tools-development sandbox is set up for building and testing | Tools-development sandboxes (Technical Team; Sandbox provisioning). Open: no context-map row from that subdomain to this one | no | to test |
@@ -47,6 +52,8 @@ Promises a Product Team that the off-boarding tools it is offered were built to 
 | Built off-boarding tools, awaiting approval | The tools as built and tested; available to no team | Off-boarding automation engineer | no |
 | The approved off-boarding tools | Tools a Product Team can run on its own product, built to the supplied process | Customer success & accounts (Product Team), by the context-map row "Tools that automate customer off-boarding". Open: whether they pass through the Technical Team's component release and documentation first (entry, open question 5) | no |
 | That nothing was built or approved | That no tools exist for the process, or that the build was declined | Whoever asked | no |
+| The withdrawal of the approval | That a failed validation or packaging has withdrawn the approval and the tools return for change (AI & Agent Engineering 8 and 11) | Automation & agent tooling; Agent tooling engineer | no |
+| The released version for the register | The released version of the tools, for the one register with the teams that adopt it (AI & Agent Engineering 1) | Reusable frameworks & components (Recommendation and adoption register). Open: no context-map row | no |
 
 ## Preconditions
 
@@ -62,10 +69,14 @@ Promises a Product Team that the off-boarding tools it is offered were built to 
 4. The Technical Team runs none of the tools on any product and returns, keeps or deletes no customer's data ("The Technical Team does not run the tools on any product").
 5. The tools are developed and tested in the Technical Team's tools-development sandboxes, never in a production environment ("The tools are developed and tested outside production").
 6. The capability supplies tools only: it develops no off-boarding process, sets no data rule, approves no off-boarding case and lifts no legal hold or retention rule; each stays where it sits (entry, Exceptions; `pt:catalog/contract/customer-off-boarding`, guarantees 2 and 3; no scenario of its own).
+7. No customer or personal data is used to test the tools in a sandbox unless Business Support's policy allows; tools tested in a sandbox that held forbidden data are tested again ("No customer or personal data is used ..."; "Tools tested in a sandbox that held forbidden data are retested"; AI & Agent Engineering 12).
+8. Approved tools go on only along the full innovation path, and a failed validation or packaging withdraws the approval and returns them for change ("Approved tools follow the full innovation path"; "A failed validation or packaging withdraws the approval"; AI & Agent Engineering 8 and 11).
+9. Every released version is entered in the one register, with the teams that adopt it ("A released version is entered in the one register"; AI & Agent Engineering 1).
+10. The data rules and the privacy requirements are taken only as they arrive inside the process Contract support supplies; the tools' steps that return, keep or delete data wait for approved rules, and the other steps do not wait for them ("The data steps wait for approved rules; the other steps do not"; Data Management & Security 15).
 
 ## Error behaviour
 
-`tech.undecided.sandbox-data-rules-not-stated` exists; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`tech.undecided.sandbox-data-rules-not-stated` exists; the other codes are new with this contract and are proposed in the notes. `tech.not-ready.retest-after-sandbox-breach` and `tech.withdrawn.agent-tooling-approval-withdrawn` follow from the steward survey (AI & Agent Engineering 8, 11 and 12), and `tech.not-ready.off-boarding-data-rules-not-approved` from Data Management & Security 15; they are listed for the error vocabulary in the survey knock-on notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -76,8 +87,10 @@ Promises a Product Team that the off-boarding tools it is offered were built to 
 | Approved tools are asked for and none exist | `tech.not-found.no-off-boarding-tools-available` | Nothing is returned; unapproved tools are not returned in their place | Checks whether the process has been supplied and a build proposed |
 | The capability is asked to run the tools on a product, carry out an off-boarding, return, keep or delete a customer's data, develop the process, set a data rule or approve a case | `tech.declined.outside-off-boarding-tooling` | None of it is done here (guarantees 4 and 6) | The Product Team for its own off-boarding; Contract support for the process; Records management & retention for the data rules |
 | It must be said which steps the tools automate and which stay with a person | `tech.undecided.off-boarding-steps-to-automate` | No step is automated on an assumption | Stops and raises the open question (entry, open question 2) |
-| The data rules or the privacy requirements are needed to build or check the tools, and no agreed link brings them to this subdomain | `tech.undecided.off-boarding-data-rules-to-tooling` | Nothing about returning, keeping or deleting data is built on an assumed rule | Stops and raises the open question (entry, open question 3) |
-| Data is to be used to test the tools in a sandbox and the rules for which data may enter are not stated | `tech.undecided.sandbox-data-rules-not-stated` | No customer data is used on an assumption | Stops and raises the open question (entry, open question 4) |
+| The tools' data steps are to be built or checked and approved data rules or the privacy requirements have not arrived inside the process Contract support supplies | `tech.not-ready.off-boarding-data-rules-not-approved` | Nothing about returning, keeping or deleting data is built on an assumed rule; the other steps go on (guarantee 10) | Waits for the approved rules inside Contract support's process |
+| Customer or personal data is to be used to test the tools in a sandbox and what Business Support's policy allows is not stated | `tech.undecided.sandbox-data-rules-not-stated` | No customer or personal data is used (guarantee 7) | Stops and raises the open question (entry, open question 4) |
+| The sandbox the tools were tested in is found to have held data Business Support's policy does not allow | `tech.not-ready.retest-after-sandbox-breach` | The tools are not approved, or not kept approved, until tested again (guarantee 7) | Tests the tools again in a sandbox that holds no forbidden data |
+| The tools' validation or packaging has failed | `tech.withdrawn.agent-tooling-approval-withdrawn` | The approval is withdrawn; the tools are available to no team as released (guarantee 8) | Changes the tools and proposes them again |
 | Approved tools are to be released and documented through another domain of the Technical Team, a fault report is to come back from a Product Team, or teams using an older version are to be told, and no agreed link carries it | `tech.undecided.off-boarding-tools-release-and-fault-route` | The approved tools stay available by the recorded row; nothing else crosses on an unrecorded link | Stops and raises the open question (entry, open questions 5 and 6) |
 | A Technical Team role is asked to take part in a live return of a customer's data | `tech.undecided.technical-role-in-live-data-return` | Nothing is run by the Technical Team (guarantee 4) | Stops and raises the open question (entry, open question 1) |
 
@@ -98,7 +111,7 @@ Edges to other capabilities of `bss:journey/subscription-end-data-disposition` o
 | Customer off-boarding automation tooling | precedes | Customer off-boarding (`pt:capability/customer-off-boarding`) | Both are stage 3; the approved tools are what the team runs when it carries the off-boarding out (context-map row "Tools that automate customer off-boarding"). Not `requires`: that contract leaves open whether the tools are a condition of off-boarding |
 | Customer off-boarding automation tooling | parallel_with | Customer environment and data migration (`pt:capability/customer-environment-and-data-migration`) | Both are stage 3; no source shows either using the other's output. Its contract is being written in the same run and may show more |
 
-Not reported: an edge with Subscription-end data handling (`bss:capability/subscription-end-data-handling`). The data rules it supplies would bear on the tools, and no context-map row carries them to this subdomain (open question 3). No edge to the capabilities of stages 2, 4, 5 and 6: no source shows the tooling handing anything to them.
+Not reported: an edge with Subscription-end data handling (`bss:capability/subscription-end-data-handling`). The data rules it supplies reach the tools only inside the process Contract support supplies (Data Management & Security 15), so the `requires` edge to Off-boarding process development carries them. No edge to the capabilities of stages 2, 4, 5 and 6: no source shows the tooling handing anything to them.
 
 ## Links
 
@@ -112,9 +125,9 @@ Not reported: an edge with Subscription-end data handling (`bss:capability/subsc
 
 1. What the capability does at the moment a customer's data is returned; guarantee 4 is written on the footing that the team runs tools already built (entry, open question 1).
 2. Which steps are automated; the fourth input is open (entry, open question 2).
-3. How the data rules and privacy requirements reach the tooling; the second and third inputs are open (entry, open question 3).
-4. Which data may be used to test the tools (entry, open question 4).
-5. How approved tools are released and documented; the second output is open there (entry, open question 5).
-6. Faults, revisions and teams on an older version (entry, open question 6).
+3. Decided: the data rules and the privacy check reach the tooling inside the process Contract support supplies, and only the data steps wait for approved rules (Data Management & Security 15; entry, open question 3).
+4. Decided: no customer or personal data unless Business Support's policy allows, with retesting after a breach (AI & Agent Engineering 12); what that policy allows is not stated (entry, open question 4).
+5. Decided: this capability approves the release, the full innovation path applies and every released version goes in the one register (AI & Agent Engineering 1, 8 and 11); the context-map rows to Reusable frameworks & components and Experimentation & Innovation are missing (entry, open question 5).
+6. How a fault report comes back and what teams on an older version do (entry, open question 6).
 7. Whether drafting and approval are steps of different role holders; the graph names one accountable role.
 8. Guarantee 6 has no scenario of its own.

@@ -10,12 +10,21 @@
 #          Team and Procurement; Technical Team and Procurement),
 #          ontologies/business-support/domain-models/journey-map.md (Contract from request to signature,
 #          stage 8), ontologies/management/domain-models/journey-map.md (Contracting a vendor every product
-#          depends on, stage 5)
+#          depends on, stage 5),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, 6 and 8),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4;
+#          Coaching & Advice 19),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7;
+#          Architecture & Standards 15),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-055),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; which register holds the
 # signed copy when Corporate records keeping is also named; who signs and whether delegated limits apply; what
 # the Product Teams receive of the contract; a vendor's failure to perform and the point at which it becomes a
-# claim; who decides to exit a shared vendor; the return of Durion's data at exit.
+# claim; the return of Durion's data at exit.
 # See Open questions in capabilities/shared-vendor-contract-ownership.md.
 Feature: Shared vendor contract ownership
 
@@ -48,8 +57,64 @@ Feature: Shared vendor contract ownership
     And staff accounts and access to the provider's console stay in Workplace technology & support
     And the vendor relationship stays in Procurement
 
+  Scenario: The billing provider's performance matters pass to Procurement
+    Given the contract with the billing provider is held in Procurement
+    When Revenue collection & billing operations meets a matter of the provider's performance
+    Then the matter passes to Procurement, which owns the vendor relationship
+
+  Scenario: A vendor whose checks failed is not contracted
+    Given a vendor's security, privacy, supplier-risk or sanctions check has failed, or its contract is unsigned
+    When the contract is to be held as signed
+    Then it is not held as contracted
+    And the matter returns to the Technical Team with the failed check and why
+    And nothing is contracted meanwhile
+
+  Scenario: A vendor that will not sign on acceptable terms is returned, not failed
+    Given a vendor every product depends on has passed the vendor checks
+    And the vendor will not sign on terms the corporation can accept
+    When Procurement cannot sign the contract
+    Then Procurement records "returned: terms not agreed"
+    And the matter returns to the Technical Team on the same existing row as a failed check
+    And nothing is contracted meanwhile
+    And the recommendation stands as "returned" until Build-or-buy evaluation confirms or changes it
+    And it is not recorded as a failed check
+
+  Scenario: A team orders under the shared contract and holds no separate contract for what it covers
+    Given Procurement holds a shared contract with a vendor
+    When a team wants what the shared contract covers
+    Then the team orders under the shared contract through Procurement
+    And no approval gate is added on the team's purchase
+    And the team holds no separate contract with that vendor for what the shared contract covers
+    But a purchase from another vendor, or of what the shared contract does not cover, stays the team's own within its limits
+
+  Scenario: The contract stays held until an exit is decided
+    Given a contract with a vendor every product depends on is held in Procurement
+    And an exit plan for the vendor has been accepted
+    When the Management Team has not decided the exit by consensus after Enterprise risk checked the continuity plan
+    Then the contract stays held and the vendor is not exited
+
   Scenario: A Product Team's own vendor contract is not held in Procurement
     Given a Product Team has contracted a vendor for its own product, within its limits
     When the signed contract is put to Procurement to hold
     Then it is not held in Procurement
     And the Product Team manages its own vendor
+
+  Scenario: An AI model provider is held under one shared contract with an account per team
+    Given the Technical Team has selected an AI model provider that more than one team uses
+    When the provider is contracted
+    Then Procurement holds one shared contract with the provider
+    And each team that uses it, the Technical Team included, has its own account under that contract
+    And which products depend on which model is recorded in the Technical Team's recommendation and adoption register
+
+  Scenario: A product's end leaves a shared vendor's contract untouched
+    Given a product that uses a shared vendor ends
+    When the product's vendors are wound down
+    Then the shared vendor's contract stays held in Procurement
+
+  Scenario: The old contract ends only when every product has switched
+    Given a shared vendor is being replaced
+    And the new contract has been signed
+    And a product has neither switched to the new vendor nor an agreed fallback
+    When the old contract is to end
+    Then the old contract stays held
+    And it ends only when every product has switched or has an agreed fallback

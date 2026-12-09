@@ -27,7 +27,7 @@ operations:
     kind: command
     when_to_use: >-
       Use it when a view of expected demand and the team's available capacity are both at hand and the team needs to know whether it can carry the work.
-      The draft does not stand until it is approved.
+      The draft does not stand until the team has agreed it by consensus.
     when_not_to_use: >-
       Do not use it to decide what to do about a shortfall, or to open a vacancy.
       It never changes a member's commitments or workload.
@@ -62,29 +62,30 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "The capacity balance, before it stands and before any shortfall is made known as a possible staffing need."
+      what_is_approved: "That the drafted capacity balance is the one to put to the team; the balance stands only by the team's consensus (steward survey, Team Management 4)."
     open: true
-    open_note: "Contract open questions 2 and 3: what capacity is measured from, and when a difference is a shortfall. Open question 4: the approver is the capability's candidate owner."
+    open_note: "Contract open questions 2 and 3: what capacity is measured from, and when a difference is a shortfall. Open question 4 is settled (steward survey, Team Management 4): the team agrees the balance by consensus."
 
   - id: "bss:operation/team-capacity-planning/approve-capacity-balance"
-    purpose: "Approve a drafted capacity balance so that it stands and any shortfall is made known as a possible staffing need."
+    purpose: "Record the capacity balance the team agreed by consensus, so that it stands and any shortfall is made known as a possible staffing need."
     kind: command
     when_to_use: >-
-      Use it when a person holding the approving role has read the drafted balance and agrees that it shows the team's capacity against demand.
+      Use it once the team has agreed the drafted balance by consensus; the work coordinator confirms that the record matches what the team agreed.
     when_not_to_use: >-
       Never called by an AI agent.
-      It does not approve a hire, a vacancy or a change to any member's commitments.
+      Never use it to make a balance stand on the work coordinator's word alone, without the team's consensus.
+      It does not approve a hire, a vacancy, outside help or a change to any member's commitments; a shortfall is met only by the team's consensus choice, after its own budget check.
     inputs:
       - fact: "The drafted capacity balance"
         from: "bss:subdomain/project-management"
         personal_data: false
         required: always
         note: ""
-      - fact: "That the drafted capacity balance is approved"
-        from: "bss:role/bss-work-coordinator"
+      - fact: "That the team has agreed the drafted capacity balance by consensus"
+        from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: whether one role's approval or the team's by consensus."
+        note: "Steward survey, Team Management 4: the balance binds the team, so it is agreed by consensus."
     outputs:
       - fact: "Whether available capacity covers expected demand, and where it falls short"
         to: "bss:subdomain/project-management"
@@ -93,10 +94,9 @@ operations:
         to: "bss:role/bss-membership-coordinator"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 5]
     errors:
       - "bss.declined.capacity-balance-not-accepted"
-      - "bss.undecided.capacity-balance-approver"
       - "bss.undecided.capacity-shortfall-measure"
     permission: "bss:permission/team-capacity-planning/approve-capacity-balance"
     callers:
@@ -108,9 +108,9 @@ operations:
       required: true
       approver_role: "bss:role/bss-work-coordinator"
       moment: before_effect
-      what_is_approved: "The capacity balance, before it stands and before any shortfall is made known as a possible staffing need."
+      what_is_approved: "That the record matches the capacity balance the team agreed by consensus (steward survey, Team Management 4)."
     open: true
-    open_note: "Contract open question 4: whether the approval is the work coordinator's or the team's by consensus."
+    open_note: "Closed in part by the steward survey, Team Management 4: the team agrees the balance by consensus and the work coordinator confirms the record. Still open: how capacity and demand are measured (contract open question 3)."
 
   - id: "bss:operation/team-capacity-planning/read-capacity-balance"
     purpose: "Read the approved capacity balance and any shortfall it shows."
@@ -155,4 +155,4 @@ open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the view of expected demand from Service usage & demand reporting to Project management (contract open question 1). It is named here as an input fact."
   - "The shortfall passes to Membership & hiring inside Team Management, where subdomains may share a model; no event is defined."
   - "No operation sets out the team's available capacity: which capability does so is open (contract open question 2)."
-  - "The graph's mode reason says the team approves the balance; callers.roles and approver_role can name only a role, and the graph has no role id for the team's members as such."
+  - "The team agrees the balance by consensus (steward survey, Team Management 4); approver_role names the work coordinator, who confirms that the record matches, because the graph has no role id for the team's members as such."

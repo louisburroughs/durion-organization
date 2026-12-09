@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/03-knowledge-authority.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
 ---
 
 # Model decision record: capability contract
@@ -27,7 +28,8 @@ Promises the team, Catalog stewardship & change control and later members that a
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The modeling choice | A modeling or context-boundary choice that has been made: a division of the domain, a context boundary, a relationship between contexts | Domain modeling & context mapping (Strategic domain modeling, Bounded context mapping); at stage 13, Catalog stewardship & change control (Rule classification and state modeling). Open: whether business-rule choices are in scope (open question 1) | no | always |
+| The modeling choice | A modeling or context-boundary choice that has been made: a division of the domain, a context boundary, a relationship between contexts | Domain modeling & context mapping (Strategic domain modeling, Bounded context mapping); at stage 13, Catalog stewardship & change control (Rule classification and state modeling), for each business rule's decision (Product Ontology 3) | no | always |
+| A linked ADR | An architecture decision record that implements the choice, held in Product engineering's ADR set | Product engineering (Product Development domain). Open: no context-map row names the link | no | when an architecture decision implements the choice |
 | The modeling discussion | The context of the choice and the options considered, as discussed | Domain modeler (`pt:role/domain-modeler`) and the members who made the choice | no | always |
 | The confirmation | That the people who made the choice confirm the record states their reasons correctly | The people who made the choice, through the Domain modeler. Open: whether the record names who confirmed (open question 5) | no | always, before a record stands |
 
@@ -40,7 +42,7 @@ Promises the team, Catalog stewardship & change control and later members that a
 
 ## Preconditions
 
-1. A modeling or context-boundary choice has been made (scenario "A record of a modeling choice stands once the people who made the choice confirm it", first Given; entry, "Starts when").
+1. A modeling or context-boundary choice, or a business rule's decision, has been made (scenarios "A record of a modeling choice stands once the people who made the choice confirm it", first Given, and "A business rule's decision is recorded as a Domain Decision Record"; entry, "Starts when"; Product Ontology 3).
 2. Before a record stands: the people who made the choice have confirmed it states their reasons (graph mode reason; scenarios "A record of a modeling choice stands once the people who made the choice confirm it" and "A drafted record that has not been confirmed is not the record").
 
 ## Guarantees
@@ -49,6 +51,7 @@ Promises the team, Catalog stewardship & change control and later members that a
 2. A drafted record that has not been confirmed is never the record, whoever or whatever drafted it, and nothing is filed from it (scenario "A drafted record that has not been confirmed is not the record").
 3. A record makes or changes no modeling choice and approves no meaning into the catalog (scenario "Recording the reasons changes no choice and approves no meaning").
 4. Every record states the context, the options considered, the choice and the reasons (scenario "A record of a modeling choice stands once the people who made the choice confirm it", second Given). *Proposed* shape (guide 3).
+5. A business rule's decision is recorded as a Domain Decision Record; an architecture decision is not recorded here: it stays in Product engineering's ADR set, and the record and the ADR link to each other (scenarios "A business rule's decision is recorded as a Domain Decision Record" and "An architecture decision is linked, not recorded here"; Product Ontology 3).
 
 ## Error behaviour
 
@@ -61,7 +64,7 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; t
 | A drafted record is to stand, or be filed, and has not been confirmed | `pt.not-ready.model-decision-record-not-confirmed` (*new*) | Nothing stands or is filed (guarantee 2) | Have the people who made the choice confirm it |
 | The people who made the choice say the draft does not state their reasons | `pt.declined.model-decision-record-wording-not-accepted` (*new*) | The draft does not stand (guarantee 2) | Correct the draft and propose it again |
 | The record is to be treated as approved meaning, or to record a model in the catalog | `pt.not-permitted.catalog-record-outside-change-control` | Nothing in the catalog changes (guarantee 3) | Take the agreed model to Catalog stewardship & change control |
-| The choice is a business-rule or architecture decision and whether it is recorded here is not decided | `pt.undecided.model-decision-record-scope` (*new*) | Nothing is recorded on an assumed scope | Stop and raise the open question (open questions 1 and 2) |
+| An architecture decision is offered to be recorded here | `pt.not-permitted.adr-recorded-outside-adr-set` | Nothing is recorded here; a link to the ADR may be added (guarantee 5) | Record it in Product engineering's ADR set and link it |
 | A record is to be revisited, superseded or confirmed by someone other than the people who made the choice | `pt.undecided.model-decision-record-superseding` (*new*) | The record stands as it is | Stop and raise the open question (open question 3) |
 
 ## Rules enforced
@@ -79,20 +82,20 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 | --- | --- | --- | --- |
 | `pt:capability/model-decision-record` | parallel_with | `pt:capability/strategic-domain-modeling` | Both at stage 7 with no order given; precondition 1 needs a choice, but the journey does not say the record waits for the whole domain map |
 | `pt:capability/model-decision-record` | parallel_with | `pt:capability/bounded-context-mapping` | Both at stage 8 with no order given |
-| `pt:capability/model-decision-record` | parallel_with | `pt:capability/rule-classification-and-state-modeling` | Both at stage 13 with no order given; whether business-rule decisions are recorded here is open (open question 1) |
+| `pt:capability/model-decision-record` | parallel_with | `pt:capability/rule-classification-and-state-modeling` | Both at stage 13 with no order given; each business rule's decision is recorded here as a DDR (Product Ontology 3), but the journey does not say the record waits for the whole classification |
 
 ## Links
 
 - Capability entry: [`../capabilities/model-decision-record.md`](../capabilities/model-decision-record.md)
 - Specification: [`../specifications/model-decision-record.feature`](../specifications/model-decision-record.feature)
 - Rules: [`../policies/evidence-becomes-knowledge-only-through-the-catalog.md`](../policies/evidence-becomes-knowledge-only-through-the-catalog.md); [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
-- Decisions: none recorded.
+- Decisions: steward survey, Product Ontology 3 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: none. The record passes inside the Product Ontology domain (row "agreed model"). No row carries it to Product succession & continuity.
 
 ## Open questions
 
-1. Whether business-rule decisions are recorded here (journey gap, stage 13). If they are, precondition 1 widens and an edge to Rule classification and state modeling may become `requires`.
-2. Whether architecture decisions (ADRs) are recorded here (Technical Team journey *Recording an architecture decision*, stage 2, gap).
+1. *Decided* (Product Ontology 3): business-rule decisions are recorded here as DDRs (precondition 1, guarantee 5).
+2. *Decided* (Product Ontology 3): ADRs stay in Product engineering's ADR set and are linked both ways (guarantee 5). No context-map row names the link.
 3. How a record is revisited or superseded, and who confirms it once the people who made the choice have left the team.
 4. No context-map row carries the record to Product succession & continuity (graph: "use of the record when the product and its knowledge are handed over").
 5. Whether a record names the person who confirmed it (guide 8, step 16); that would be personal data held in Catalog stewardship & change control.

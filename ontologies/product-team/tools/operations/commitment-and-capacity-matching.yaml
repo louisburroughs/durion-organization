@@ -7,6 +7,7 @@
 # work, states a cost or decides what follows for unmatched work. A match stands only
 # once the member whose commitment it is has accepted it.
 
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-039)
 id: "pt:tools/operations/commitment-and-capacity-matching"
 status: draft
 steward: TBD
@@ -59,7 +60,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 7: what the operating budget takes from the matches, and where a match is recorded and for how long, are not stated."
+    open_note: "Contract open questions 1 and 7: what exactly passes to Revenue and cost forecasting (the matching feeds the forecast, never the budget directly: steward survey, Finance 6), and where a match is recorded and for how long, are not stated."
 
   - id: "pt:operation/commitment-and-capacity-matching/propose-commitment-match"
     purpose: "Compare the planned work with the members' recorded commitments and propose matches, showing the work no commitment covers."
@@ -147,7 +148,7 @@ operations:
         to: "pt:subdomain/project-management"
         personal_data: true
     preconditions: [3]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 8]
     errors:
       - "pt.not-ready.commitment-match-not-proposed"
       - "pt.not-ready.commitment-match-not-accepted-by-member"
@@ -161,15 +162,15 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/work-coordinator"
+      approver: "the member concerned"
       moment: before_effect
-      what_is_approved: "That the planned work is matched to the member's commitment as the member accepted it."
+      what_is_approved: "The agreement of the member whose commitment it is (and of the covering member, for a cover arrangement) is the approval before effect (conflict 9, OUTCOME.md; open register, pt-039). The approver is stated as 'the member concerned' with no role id: a role id for a team member as such is a role question (R), parked in Management open question 7. The Work coordinator may record the match; recording is optional, approves nothing and overrides no member. The mode stays ai-led-human-approved."
     open: true
-    open_note: "Contract open question 4: whether the member's acceptance is itself the approval, or the Work coordinator also approves, is not recorded."
+    open_note: "Settled by conflict 9 (ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md) and pt-039 (open register): the member's agreement is the approval, recorded with the approver 'the member concerned' and no role id. Which role records a match is still open (contract open question 7)."
 
 open_questions:
   - "No event is written: who does what comes from Responsibilities & TMLUs and the matches stay in Project management, both inside the Management domain; no cross-domain contract is involved."
-  - "No operation passes anything to Team budget & P&L for the operating budget: what stage 2 of pt:journey/operating-budget-setting takes from the matching is open, and no context-map row carries it (contract open question 1)."
+  - "No operation passes anything to Team budget & P&L: the matching feeds Revenue and cost forecasting, never Operating budget planning directly (steward survey, Finance 6), but what passes is open and no context-map row carries it (contract open question 1)."
   - "A member's acceptance must come from the member concerned, but the graph has no role id for a team member as such; callers and the approver are the candidate roles only."
   - "No operation takes unmatched work anywhere (a trade-off, a reallocation, a TMLU review, a membership need): what follows is open (contract open question 3)."
   - "No operation ends or redoes a match when a TMLU is revised or a member leaves: not in the contract (open question 8)."

@@ -5,12 +5,20 @@
 # sources: ontologies/management/knowledge-graph/graph.yaml (description, edges and mode; a proposal),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk and Compliance; All domains
 #          to Risk & Compliance), ontologies/management/domain-models/journey-map.md (Treating an
-#          enterprise risk)
+#          enterprise risk),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
 # rules: none in the catalog
-# Not covered, because undecided: the risk input to delegated limits; a residual risk above the risk
-# appetite; no agreement on a treatment; the scoring and ranking method; a risk with no clear owner.
+# Not covered, because undecided: the form of the risk input to delegated limits; a residual risk above the
+# risk appetite; no agreement on a treatment; the scoring and ranking method; a risk with no clear owner.
 # See Open questions in capabilities/risk-assessment-and-treatment.md.
 Feature: Risk assessment and treatment
+
+  Scenario: A risk not yet in the register is not assessed
+    Given a candidate limit, a revenue concentration or another risk is to be assessed
+    And it has not been entered in the enterprise risk register
+    When an assessment is asked for
+    Then nothing is assessed
+    And the risk is entered in the register first, and assessed before funding envelopes are set
 
   Scenario: A risk in the register is assessed and ranked against the risk appetite
     Given a risk is in the enterprise risk register

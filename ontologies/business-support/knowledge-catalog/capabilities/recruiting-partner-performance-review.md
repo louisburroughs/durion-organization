@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/recruiting-partner-performance-review]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 6 and 8), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)]
 ---
 
 # Recruiting partner performance review
@@ -23,7 +23,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: `bss:role/recruiting-partner-liaison`.
 - Contributing: `bss:role/candidate-screener` ("Screening outcomes of partner-sourced candidates as performance evidence").
-- The journeys that use it also list, at the stages concerned: `pt:role/team-purchasing-coordinator` and `bss:role/vendor-relationship-advisor` (`bss:journey/recruiting-partner-performance-cycle`, stages 1 and 2); `bss:role/people-practice-trainer` and `bss:role/service-demand-analyst` (`bss:journey/people-practice-materials-upkeep`, stage 1); `mgmt:role/people-and-pay-framework-steward` and `mgmt:role/compliance-officer` (`mgmt:journey/hiring-procedure-maintenance`, stage 1).
+- The journeys that use it also list, at the stages concerned: `pt:role/team-purchasing-coordinator` and `bss:role/vendor-relationship-advisor` (`bss:journey/recruiting-partner-performance-cycle`, stages 1 and 2); `mgmt:role/people-and-pay-framework-steward` and `mgmt:role/compliance-officer` (`mgmt:journey/hiring-procedure-maintenance`, stage 1).
 
 ## How it is done
 
@@ -31,7 +31,7 @@ Candidate, from the graph: **AI-autonomous** (also deterministic), **in-house**.
 
 ## Starts when
 
-A partner engagement ends, or a periodic review of recruiting partners falls due (`bss:journey/recruiting-partner-performance-cycle`, trigger). It is also used when a team ends or does not renew an engagement (`bss:journey/recruiting-partner-exit`, stage 4) and when a scheduled review of the people-practice materials falls due (`bss:journey/people-practice-materials-upkeep`, stage 1).
+A partner engagement ends, or a periodic review of recruiting partners falls due (`bss:journey/recruiting-partner-performance-cycle`, trigger). It is also used when a team ends or does not renew an engagement (`bss:journey/recruiting-partner-exit`, stage 4). It is not used for the scheduled review of the people-practice materials: it leaves stage 1 of `bss:journey/people-practice-materials-upkeep`, whose feedback on the materials sits in a new People-practice training & materials capability (decided 7 December 2026, steward survey People Enablement 6).
 
 ## Ends when
 
@@ -40,7 +40,7 @@ Recruiting partner sourcing holds an up-to-date view of the partner's results, w
 ## Exceptions
 
 - **The team decides.** An engaged partner is the team's vendor: "a Product Team places its own orders and manages its own vendors, with Business Support's advice" (domain map, Decisions from review, "Who buys, and who advises?"). The review informs recommendations and advice; it does not renew, end or choose a partner.
-- **The review is after the fact.** A summary is not held back for a person's approval: the accountable role reviews summaries periodically, not each case (graph, mode reason; candidate). What happens to a summary the review finds wrong is not decided.
+- **The review is after the fact.** A summary is not held back for a person's approval: the accountable role reviews summaries periodically, not each case (graph, mode reason; candidate). A summary the review finds wrong is corrected, and recommendations made from it are revisited (decided 7 December 2026, steward survey People Enablement 8). People-practice training & materials reviews its training providers in a capability that mirrors this one (same decision).
 - **Screening outcomes are evidence of a filter, not of a hiring decision** ([`../policies/screening-is-advisory.md`](../policies/screening-is-advisory.md)). A background-check result is never among them: screening never includes one (domain map, Decisions from review, 4 December 2026).
 - **No personal data here.** Screening outcomes of partner-sourced candidates concern candidates and are held in Candidate screening support's applicant record ([applicant record keeping](applicant-record-keeping.md)). Whether candidate-level outcomes or only results per partner pass to Recruiting partner sourcing is not decided.
 - Recruiting partners & agencies are an external party; they connect through an anti-corruption layer (context map, section 3 and the design rules).
@@ -56,11 +56,10 @@ No rule entry of People Enablement's own. It leans on:
 
 ## Used by
 
-- `bss:journey/people-practice-materials-upkeep`, stage 1, "Collection of feedback from teams and screeners"
 - `bss:journey/recruiting-partner-performance-cycle`, stage 1, "Collection of results from teams and screening", and stage 2, "Assessment of partner performance"
 - `bss:journey/recruiting-partner-engagement`, stage 2, "Search for suitable recruiting partners"
 - `bss:journey/recruiting-partner-exit`, stage 4, "Recording of the partner's results"
-- `mgmt:journey/hiring-procedure-maintenance`, stage 1, "Intake of rule changes and team feedback"
+- `mgmt:journey/hiring-procedure-maintenance`, stage 1, "Intake of rule changes and team feedback": **replaced** by [People-practice materials feedback](people-practice-materials-feedback.md) (open register bss-038; graph change listed)
 
 ## Specification
 
@@ -72,9 +71,9 @@ No rule entry of People Enablement's own. It leans on:
 
 ## Open questions
 
-1. **What this capability contributes to keeping the people-practice materials current.** Stage 1 of `bss:journey/people-practice-materials-upkeep` is "Collection of feedback from teams and screeners", but this capability tracks partners' results, not feedback on the materials; no capability collects teams' and screeners' feedback on the materials themselves (the Management journey `mgmt:journey/hiring-procedure-maintenance` records the same gap at its stage 1). The answer would change the journey's stages.
+1. *Decided 7 December 2026 (People Enablement 6):* this capability leaves stage 1 of `bss:journey/people-practice-materials-upkeep`; feedback on the materials sits in a new People-practice training & materials capability. The graph change is listed in the survey knock-on notes. *Decided 9 December 2026 (open register bss-038):* in stage 1 of `mgmt:journey/hiring-procedure-maintenance` the `uses` edge to this capability is replaced by one to `bss:capability/people-practice-materials-feedback`.
 2. The "set measures" and the "rule" by which results are collected are not defined in any source: what counts as a partner's result, over what period, and from which facts.
-3. How often the accountable role reviews the summaries, and what happens to a summary the review finds wrong (corrected, withdrawn, and whether recommendations already made from it are revisited), are not decided.
+3. How often the accountable role reviews the summaries is not decided. A summary the review finds wrong is corrected and recommendations made from it are revisited (People Enablement 8).
 4. No context-map row carries a team's results with its partner from Purchasing & outside services (Product Team) into Recruiting partner sourcing, nor partner results from Recruiting partner sourcing to Vendor management advice, nor to Talent acquisition (Management Team) for the hiring procedures. The graph's `relates_to` edge to Vendor management advice is a candidate, not a link.
 5. Whether screening outcomes of partner-sourced candidates may be used as performance evidence at all, and whether they cross as candidate-level facts or as results per partner, depends on the privacy requirements for candidate data, which are not written (Privacy & data protection; needs agreement from `bss-data-management-security`). US federal law and the states involved, which are not listed; Canada after. No source for this is in the RAG.
 6. Whether a partner sees, or may answer, what is recorded about its results is not stated; nor is what a partner contract says about it (Contract support).

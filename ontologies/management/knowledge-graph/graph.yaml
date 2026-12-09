@@ -250,21 +250,20 @@ nodes:
       basis: map
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI can model the numbers and kinds of roles needed; a role holder approves the plan and any framework changes."
+      mode_reason: "AI can model the numbers and kinds of roles needed; the Management Team agrees the plan by consensus, which is the only approval."
 
   # Capabilities of Talent retention
     sources: ["mgmt:catalog/capability/workforce-planning", "mgmt:catalog/contract/workforce-planning"]
   - id: mgmt:capability/pay-and-reward-decisions
     type: Capability
     label: "Pay and reward decisions"
-    description: "Decides pay and rewards for employees within the published pay rates, including the yearly inflation adjustment."
+    description: "Applies the one published rate of each role to employees by rule, with no case approval; pay moves when a loaded rate takes effect, and a move that keeps the role changes no pay."
     props:
       status: candidate
       basis: map
-      mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode: deterministic
       provider: in-house
-      mode_reason: "Published rates and the inflation adjustment are rule-based; each individual pay or reward decision still needs an accountable person's approval."
+      mode_reason: "Each role has one published rate applied by rule without case approval; the yearly adjustment is a change to the role and pay frameworks, agreed by Management Team consensus (Human Resources 11)."
     sources: ["mgmt:catalog/capability/pay-and-reward-decisions", "mgmt:catalog/contract/pay-and-reward-decisions"]
   - id: mgmt:capability/retention-risk-review
     type: Capability
@@ -280,7 +279,7 @@ nodes:
   - id: mgmt:capability/advancement-outcome-intake
     type: Capability
     label: "Advancement outcome intake"
-    description: "Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions."
+    description: "Receives every agreed move between teams (exchanges, rebuilds and moves to the Management Team included) and the Technical Team's advancement and transfer outcomes, records the role after the move and takes it into pay and reward decisions; pay changes only if the role does."
     props:
       status: candidate
       basis: map
@@ -321,8 +320,8 @@ nodes:
       status: candidate
       basis: map
       mode: ai-assisted
-      provider: in-house
-      mode_reason: "Programmes for a remote workforce depend on trust and human contact; AI helps with scheduling, content and follow-up."
+      provider: third-party
+      mode_reason: "Outside providers deliver well-being support; Organizational well-being chooses them and Procurement holds the contract; AI helps with scheduling, content and follow-up."
     sources: ["mgmt:catalog/capability/well-being-programmes", "mgmt:catalog/contract/well-being-programmes"]
   - id: mgmt:capability/engagement-measurement
     type: Capability
@@ -381,7 +380,7 @@ nodes:
       mode: deterministic
       mode_secondary: [ai-led-human-approved]
       provider: in-house
-      mode_reason: "Pay calculation and posting to the books are rule-based; a role holder approves each pay run before money moves."
+      mode_reason: "Pay calculation and posting to the books are rule-based; Capital planning approves and releases the payroll funding under the bank mandate and Payables pays (Human Resources 14)."
     sources: ["mgmt:catalog/capability/payroll-processing", "mgmt:catalog/contract/payroll-processing"]
   - id: mgmt:capability/benefits-administration
     type: Capability
@@ -513,7 +512,7 @@ nodes:
   - id: mgmt:capability/complaint-intake
     type: Capability
     label: "Complaint intake"
-    description: "Receives conduct and wage complaints from employees in any team, other than complaints about Management Team members, which go to Governance, and records them for handling."
+    description: "Receives conduct and wage complaints from employees in any team, former employees, applicants and contractors, other than complaints about Management Team members, which go to Governance, and records them for handling."
     props:
       status: candidate
       basis: map
@@ -547,7 +546,7 @@ nodes:
   - id: mgmt:capability/employee-record-keeping
     type: Capability
     label: "Employee record keeping"
-    description: "Keeps each employee's employment record, including where the person works, inside the Human Resources domain."
+    description: "Keeps each employee's employment record, including where the person works, in the HR/payroll system: Payroll & benefits owns its data and Employment & separation records the employment facts."
     props:
       status: candidate
       basis: proposal
@@ -1579,6 +1578,18 @@ nodes:
       provider: in-house
       mode_reason: "Most entries post by rule from billing, payables and payroll; AI codes the rest, reviewed at the close."
     sources: ["mgmt:catalog/capability/team-and-consolidated-bookkeeping", "mgmt:catalog/contract/team-and-consolidated-bookkeeping"]
+  - id: mgmt:capability/calculated-allocation-confirmation
+    type: Capability
+    label: "Calculated allocation confirmation"
+    description: "Confirms, against the books, each team's profit share as calculated by Business Support, before the figures are issued to the team."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      mode_secondary: [deterministic]
+      provider: in-house
+      mode_reason: "A person in Accounting & financial reporting confirms before the figures issue; the comparison with the books can run by rule."
+    sources: ["mgmt:catalog/capability/calculated-allocation-confirmation", "mgmt:catalog/contract/calculated-allocation-confirmation"]
   - id: mgmt:capability/period-close
     type: Capability
     label: "Period close"
@@ -1665,7 +1676,7 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary: [deterministic, ai-led-human-approved]
       provider: in-house
       mode_reason: "Rule-based blocks and AI anomaly detection run on every transaction; a role holder reviews alerts and outcomes afterwards."
     sources: ["mgmt:catalog/capability/financial-fraud-controls", "mgmt:catalog/contract/financial-fraud-controls"]
@@ -1805,7 +1816,7 @@ nodes:
       status: candidate
       basis: proposal
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary: [deterministic, ai-led-human-approved]
       provider: in-house
       mode_reason: "Reconciling the provider's sales tax figures to the books is a rule; AI flags differences for periodic review."
     sources: ["mgmt:catalog/capability/sales-tax-oversight", "mgmt:catalog/contract/sales-tax-oversight"]
@@ -1879,7 +1890,7 @@ nodes:
     sources: ["mgmt:catalog/capability/certification-and-external-audits", "mgmt:catalog/contract/certification-and-external-audits"]
   - id: mgmt:capability/ai-agent-standards-approval
     type: Capability
-    label: "AI agent standards approval"
+    label: "AI agent standards review"
     description: "Reviewing and approving the requirements the Technical Team proposes for how product AI agents behave, how much autonomy they have and how they are checked, as standards each Product Team's agent works within."
     props:
       status: candidate
@@ -1891,7 +1902,7 @@ nodes:
     sources: ["mgmt:catalog/capability/ai-agent-standards-approval", "mgmt:catalog/contract/ai-agent-standards-approval"]
   - id: mgmt:capability/backup-and-recovery-requirements-approval
     type: Capability
-    label: "Backup and recovery requirements approval"
+    label: "Backup and recovery requirements review"
     description: "Reviewing and approving the product backup and recovery requirements the Technical Team proposes, as standards each Product Team meets."
     props:
       status: candidate
@@ -1982,8 +1993,8 @@ nodes:
     props:
       status: candidate
       basis: map
-      mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "Routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval."
     sources: ["mgmt:catalog/capability/company-software-administration", "mgmt:catalog/contract/company-software-administration"]
@@ -1995,7 +2006,7 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
-      mode_secondary: [ai-assisted]
+      mode_secondary: [ai-assisted, ai-led-human-approved]
       provider: in-house
       mode_reason: "AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards."
     sources: ["mgmt:catalog/capability/workplace-user-support", "mgmt:catalog/contract/workplace-user-support"]
@@ -2168,13 +2179,14 @@ nodes:
   - id: mgmt:capability/team-decision-recording
     type: Capability
     label: "Team decision recording"
-    description: "Keeping a record of the Management Team's own decisions and the reasoning behind them so members and later work can rely on them."
+    description: "Keeping the Management Team's decision record: the store of its decisions and the reasoning behind them, so members and later work can rely on them."
     props:
       status: candidate
       basis: proposal
-      mode: ai-led-human-approved
+      mode: ai-assisted
+      mode_secondary: [deterministic]
       provider: in-house
-      mode_reason: "AI can draft the decision and its reasoning from the discussion; members confirm each record says what they decided."
+      mode_reason: "AI can help a person enter a binding decision received from outside the team and prepare a correction; a person enters or approves each; the team's own outcome is already the entry (Team Management 1) and is not drafted here."
     sources: ["mgmt:catalog/capability/team-decision-recording", "mgmt:catalog/contract/team-decision-recording"]
   - id: mgmt:capability/own-deadlock-handling
     type: Capability
@@ -2197,7 +2209,7 @@ nodes:
       mode: human-only
       mode_secondary: [ai-assisted]
       provider: in-house
-      mode_reason: "Judging a colleague's personal stake is confidential and accountable; AI can flag declared interests against agenda items."
+      mode_reason: "Judging a colleague's personal stake is confidential and accountable, and it is judged and recorded only if the stake is disputed; AI can flag declared interests against agenda items."
     sources: ["mgmt:catalog/capability/decision-conflict-handling", "mgmt:catalog/contract/decision-conflict-handling"]
   - id: mgmt:capability/code-of-conduct-application
     type: Capability
@@ -2320,7 +2332,7 @@ nodes:
   - id: mgmt:capability/member-departure-handover
     type: Capability
     label: "Member departure handover"
-    description: "Reallocating a departing or long-absent Management Team member's responsibilities, planning cover for a long absence, and handing over the knowledge and open commitments that go with them."
+    description: "Lists a departing or long-absent Management Team member's responsibilities and carries out their handover: planning cover for a long absence, and handing over the knowledge and open commitments that go with them."
     props:
       status: candidate
       basis: map
@@ -2805,8 +2817,7 @@ nodes:
         - name: "Drafting of the capital allocation and envelopes"
           roles: ["mgmt:role/treasurer", "mgmt:role/portfolio-steward"]
         - name: "Approval of the allocation"
-          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary"]
-          gap: "The domain map does not say whether the allocation is a Management Team consensus decision, a CEO decision or a board decision."
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Recording of envelopes in the books and notice to teams"
           roles: ["mgmt:role/financial-controller", "mgmt:role/treasurer"]
   - id: mgmt:journey/capital-raise
@@ -2832,8 +2843,8 @@ nodes:
         - name: "Due diligence by prospective investors"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/financial-controller", "mgmt:role/corporate-secretary"]
         - name: "Negotiation of the term sheet"
-          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/chief-executive-officer", "bss:role/contract-counsel"]
-          gap: "No capability covers Legal's support of financing documents; bss:capability/contract-drafting is framed for product contracts. Signature authority for financing documents is not recorded."
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-buyer", "bss:role/regulatory-advisor"]
+          gap: "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded."
         - name: "Offering filing with securities regulators"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/compliance-officer"]
         - name: "Receipt and recording of the capital"
@@ -2953,7 +2964,7 @@ nodes:
           roles: ["mgmt:role/billing-operations-specialist"]
         - name: "Gathering of evidence from the Product Team"
           roles: ["mgmt:role/billing-operations-specialist", "pt:role/customer-success-partner"]
-          gap: "Who in the Product Team supplies chargeback evidence is a parked role question (domain map open question 7)."
+          gap: "The evidence is supplied by a new evidence-supply step in Sales & customer contracts, drawn from the contract register (Go-to-Market 16); no capability names that step yet, and who supplies it is a parked role question (domain map open question 7)."
         - name: "Response through the billing provider"
           roles: ["mgmt:role/billing-operations-specialist"]
         - name: "Hand-over to Disputes & claims when the provider returns it as a legal claim"
@@ -3275,10 +3286,9 @@ nodes:
         - name: "Identification of the borrowing need"
           roles: ["mgmt:role/treasurer"]
         - name: "Approval to borrow"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
-          gap: "Who may approve borrowing is not recorded."
+          roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/corporate-secretary", "mgmt:role/board-member"]
         - name: "Arrangement with the lender"
-          roles: ["mgmt:role/treasurer", "bss:role/contract-counsel"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/corporate-buyer", "bss:role/regulatory-advisor"]
         - name: "Covenant reporting"
           roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Renewal or closure of the facility"
@@ -3324,8 +3334,7 @@ nodes:
         - name: "Assessment of the obligation"
           roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
         - name: "Registration with the tax authority"
-          roles: ["mgmt:role/financial-controller"]
-          gap: "No capability names tax registration as such."
+          roles: ["mgmt:role/financial-controller", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up of payroll withholding and sales tax collection"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/billing-operations-specialist"]
   - id: mgmt:journey/tax-assessment-or-audit
@@ -3371,11 +3380,13 @@ nodes:
           gap: "Accounting & financial reporting is not named among those who may request a legal hold; it would go through Compliance or Disputes & claims."
         - name: "Investigation of the facts and loss"
           roles: ["mgmt:role/financial-controller"]
-          gap: "Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated."
+          gap: "Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated. Where the suspected person is the Financial controller, mgmt:capability/controller-fraud-outside-investigation replaces financial-fraud-investigation here and mgmt:role/compliance-officer takes the stage's roles in place of mgmt:role/financial-controller (open register mgmt-065)."
         - name: "Reporting of findings and follow-on action"
           roles: ["mgmt:role/financial-controller", "mgmt:role/employment-and-separation-officer", "mgmt:role/disputes-and-claims-coordinator", "mgmt:role/enterprise-risk-officer"]
+          gap: "Where the suspected person is the Financial controller, the roles are mgmt:role/compliance-officer, mgmt:role/employment-and-separation-officer, mgmt:role/disputes-and-claims-coordinator and mgmt:role/enterprise-risk-officer (open register mgmt-065)."
         - name: "Correction of controls and booking of the loss"
           roles: ["mgmt:role/financial-controller", "mgmt:role/compliance-officer"]
+          gap: "Where the suspected person is the Financial controller, mgmt:role/compliance-officer alone takes the stage's roles (open register mgmt-065)."
   - id: mgmt:journey/finance-system-change
     type: Journey
     label: "Changing the finance system's configuration"
@@ -3404,13 +3415,13 @@ nodes:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "The corporate strategy, the product portfolio plan or the funding envelopes change, or the planning cycle comes round"
+      trigger: "The corporate strategy or the product portfolio plan changes, or the planning cycle comes round"
       outcome: "An agreed people strategy and workforce plan, carried into role frameworks, pay, benefits and, where needed, collective measures"
-      hands_from: ["Strategy: setting corporate themes (mgmt-strategy-governance)", "Capital planning: funding envelopes (mgmt-finance-investor-relations)"]
+      hands_from: ["Strategy: setting corporate themes (mgmt-strategy-governance)"]
       hands_to: ["collective-separation (this domain)", "role-and-pay-framework-publication (this domain)"]
       stages:
-        - name: "Intake of corporate themes, portfolio plans and funding envelopes"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/portfolio-steward", "mgmt:role/treasurer"]
+        - name: "Intake of corporate themes and the portfolio's team capacity needs"
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/portfolio-steward"]
         - name: "Collection of the teams' own staffing intentions"
           roles: ["mgmt:role/management-membership-steward", "pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator"]
           gap: "Hiring decisions stay with the teams; how their intentions are gathered without becoming an approval gate is not decided."
@@ -3470,7 +3481,7 @@ nodes:
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist"]
         - name: "Publication of the role"
           roles: ["mgmt:role/people-and-pay-framework-steward", "bss:role/people-practice-trainer"]
-          gap: "Whether a team may request a new role at all, and how fast a request is answered, is not decided."
+          gap: "How fast a team's request for a role is answered is not decided; the Management Team decides the request (Human Resources 12)."
   - id: mgmt:journey/hiring-procedure-maintenance
     type: Journey
     label: "Maintaining the hiring procedures"
@@ -3484,7 +3495,6 @@ nodes:
       stages:
         - name: "Intake of rule changes and team feedback"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/people-and-pay-framework-steward", "bss:role/recruiting-partner-liaison"]
-          gap: "No capability collects the teams' own feedback on the procedures."
         - name: "Revision of the procedures"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
         - name: "Privacy check of applicant data handling"
@@ -3506,23 +3516,21 @@ nodes:
       stages:
         - name: "Receipt of the selected hire from the team"
           roles: ["mgmt:role/people-and-pay-framework-steward", "pt:role/membership-coordinator", "bss:role/bss-membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/management-membership-steward"]
-        - name: "Offer of employment on the team's selection, and its acceptance"
+        - name: "Offer of employment on the team's selection, conditional on the published conditions, and its acceptance"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
-          gap: "To be decided: whether the offer comes before the checks and approval (as a conditional offer) or after them; its place here does not fix the order. Which role may make an offer that binds the corporation is not decided (the signing-authority list sits with Governance). Whether an accepted conditional offer is in law an agreement depends on the US state or Canadian province and is not in the RAG."
-        - name: "Checks and approval against the published conditions of employment"
-          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
-          gap: "The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
+          gap: "Which role may make an offer that binds the corporation is not decided (the signing-authority list sits with Governance). Whether an accepted conditional offer is in law an agreement depends on the US state or Canadian province and is not in the RAG."
+        - name: "Verification of employment eligibility and the background check where a published condition calls for one"
+          roles: ["mgmt:role/employment-and-separation-officer"]
+          gap: "If eligibility is not verified, intake declines the hire on that published condition; the conditional offer lapses; no agreement is prepared and nothing is handed to the team; the team's hiring journey returns to selection, then sourcing. The legal effect on an offer already accepted is evidence, not decided. The conditions of employment are not yet defined, and the law behind each check is not in the RAG (US federal and the states involved first, then Canada)."
+        - name: "Approval of the hire on the published conditions only"
+          roles: ["mgmt:role/people-and-pay-framework-steward"]
         - name: "Preparation and signature of the employment agreement"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/people-and-pay-framework-steward"]
           gap: "Who signs for the corporation is not decided; the signing-authority list sits with Governance."
-        - name: "Verification of employment eligibility, after the offer is accepted and before or at the start of work"
-          roles: ["mgmt:role/employment-and-separation-officer"]
-          gap: "What happens to the agreement and the hire when eligibility cannot be verified is not decided."
         - name: "Opening of the employee record, including work location"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator"]
         - name: "Set-up on payroll, tax withholding and benefits"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
-          gap: "State payroll tax registration where Durion has no employee yet in that state has no capability."
         - name: "Provision of devices and accounts"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Handover to the team for onboarding"
@@ -3544,7 +3552,7 @@ nodes:
           gap: "Who proposes a developing employee for placement, and with whose consent, is not decided."
         - name: "Agreement of the placement with the Technical Team"
           roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator"]
-          gap: "Whether the Technical Team decides membership by consensus for placed people as for its own hires is not decided."
+          gap: "A decline by the Technical Team starts nothing and returns the person to stage 1, where the role holder decides again; a further ask into the same team must state what has changed against the Technical Team's decline record (L2)."
         - name: "Update of the employment record and agreement"
           roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Onboarding and capability assessment in the Technical Team"
@@ -3562,8 +3570,7 @@ nodes:
       hands_from: ["Technical Team transfer pathways (tech-talent-development)"]
       stages:
         - name: "Receipt of the agreed move"
-          roles: ["tech:role/talent-pathway-steward", "pt:role/membership-coordinator", "tech:role/membership-coordinator"]
-          gap: "No HR capability receives a transfer explicitly; it falls between New-hire intake and Advancement outcome intake."
+          roles: ["tech:role/talent-pathway-steward", "pt:role/membership-coordinator", "tech:role/membership-coordinator", "mgmt:role/reward-and-retention-specialist"]
         - name: "Update of role, pay and agreement"
           roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/employment-and-separation-officer"]
         - name: "Change of profit-share eligibility (corporate to product, or the reverse)"
@@ -3611,8 +3618,8 @@ nodes:
         - name: "Costing of the adjustment against budgets and envelopes"
           roles: ["mgmt:role/treasurer", "bss:role/product-economics-analyst"]
           gap: "How the adjustment reaches each team's budget and P&L is not decided."
-        - name: "Agreement of the adjusted rates"
-          roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/management-consensus-facilitator"]
+        - name: "Agreement of the adjusted frameworks by Management Team consensus, once costed"
+          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Publication of the adjusted rates"
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/brand-communications-steward"]
         - name: "Application in payroll"
@@ -3695,9 +3702,8 @@ nodes:
         - name: "Allocation of bonuses by the team"
           roles: ["pt:role/profit-participation-steward", "bss:role/bss-budget-steward", "tech:role/team-budget-steward", "mgmt:role/management-budget-steward", "mgmt:role/board-member"]
           gap: "How the board's approval of the Management Team's allocation reaches payroll is not modelled."
-        - name: "Receipt and check of the allocation"
+        - name: "Receipt and check of the allocation (recorded decision, payroll status and total)"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
-          gap: "What payroll checks before paying (for example that the people are current employees) is not decided."
         - name: "Payment with withholding"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
         - name: "Charging of the cost to the team"
@@ -3791,7 +3797,7 @@ nodes:
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
         - name: "Return to work, including any adjustments"
           roles: ["mgmt:role/payroll-and-benefits-administrator", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/workplace-technology-administrator"]
-          gap: "No capability covers workplace accommodation requests (US federal and state disability rules); Well-being and Workplace technology would both be involved."
+          gap: "Accommodation sits in Organizational well-being (Human Resources 16), and no capability names it."
   - id: mgmt:journey/well-being-programme-cycle
     type: Journey
     label: "Running well-being programmes"
@@ -3848,7 +3854,6 @@ nodes:
       stages:
         - name: "Gathering of engagement signals"
           roles: ["mgmt:role/well-being-and-safety-coordinator"]
-          gap: "How engagement is measured while keeping individual data inside the domain is not decided."
         - name: "Gathering of exit feedback"
           roles: ["mgmt:role/reward-and-retention-specialist"]
         - name: "Use of anonymised coaching patterns"
@@ -3991,8 +3996,7 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "bss:role/regulatory-advisor"]
           gap: "Business Support's Legal advises Product Teams; whether it also advises the Management Team on terminations is not stated."
         - name: "Termination decision"
-          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/employee-relations-investigator"]
-          gap: "The decision is reserved to the Management Team, but which role or group decides is not named; the termination-decision capability has no accountable role."
+          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer", "mgmt:role/board-member", "mgmt:role/employment-and-separation-officer"]
         - name: "Execution of the termination"
           roles: ["mgmt:role/employment-and-separation-officer"]
         - name: "Offboarding"
@@ -4019,10 +4023,11 @@ nodes:
         - name: "Settlement of final pay, leave balance and benefits"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
           gap: "How profit share is treated for someone leaving mid-year is not decided."
-        - name: "Recovery of devices and removal of access"
-          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Exit feedback"
           roles: ["mgmt:role/reward-and-retention-specialist"]
+        - name: "Removal of access, then recovery of devices"
+          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
+          gap: "The hold is re-checked when the disposal takes effect (open register mgmt-032)."
         - name: "Closing and retention of the employee record"
           roles: ["mgmt:role/employment-and-separation-officer", "bss:role/records-manager"]
   - id: mgmt:journey/death-in-service
@@ -4070,16 +4075,16 @@ nodes:
         - name: "Determination of notice and consultation obligations"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/employment-and-separation-officer"]
           gap: "US federal and state notice rules depend on where people work, which is not listed."
-        - name: "Communication to the people affected and the company"
-          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/brand-communications-steward"]
+        - name: "Communication to the people affected and the company, and start of well-being support"
+          roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/brand-communications-steward", "mgmt:role/well-being-and-safety-coordinator"]
         - name: "Termination decisions and execution"
           roles: ["mgmt:role/employment-and-separation-officer"]
-        - name: "Settlement of final pay and benefits"
-          roles: ["mgmt:role/payroll-and-benefits-administrator"]
-        - name: "Outplacement and well-being support"
+        - name: "Outplacement support"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/well-being-and-safety-coordinator", "mgmt:role/corporate-buyer"]
         - name: "Offboarding of each person"
           roles: ["mgmt:role/employment-and-separation-officer", "mgmt:role/workplace-technology-administrator"]
+        - name: "Settlement of final pay and benefits"
+          roles: ["mgmt:role/payroll-and-benefits-administrator"]
   - id: mgmt:journey/employee-hr-enquiry
     type: Journey
     label: "Answering an employee's HR question"
@@ -4116,7 +4121,6 @@ nodes:
           roles: ["bss:role/privacy-officer", "bss:role/security-risk-architect"]
         - name: "Configuration, testing and release"
           roles: ["mgmt:role/payroll-and-benefits-administrator"]
-          gap: "No capability covers testing a payroll change before it pays anyone."
         - name: "Review of who can see personal data"
           roles: ["bss:role/access-administrator", "mgmt:role/payroll-and-benefits-administrator"]
   - id: mgmt:journey/enterprise-risk-reporting-cycle
@@ -4269,7 +4273,6 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "mgmt:role/enterprise-risk-officer"]
         - name: "Closure of the emergency and return to the teams"
           roles: ["mgmt:role/continuity-and-emergency-coordinator"]
-          gap: "How an emergency is closed and its decisions recorded is not defined."
         - name: "Review and feedback into the continuity plan and risk register"
           roles: ["mgmt:role/continuity-and-emergency-coordinator", "mgmt:role/enterprise-risk-officer", "pt:role/incident-coordinator", "bss:role/security-incident-responder"]
           gap: "No capability names a corporate review of a declared emergency; the post-incident reviews belong to the teams."
@@ -4281,14 +4284,14 @@ nodes:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A Product Team has lost or corrupted customer data without a security breach and has acted on it"
+      trigger: "A Product Team learns that customer data has been lost or corrupted without a security breach"
       outcome: "The event and the actions taken are in the enterprise risk register, any resulting obligation is handled, and insurers and regulators are told where required"
       hands_from: ["Product Team: customer data loss handling"]
-      hands_to: ["Disputes & claims: a customer claim arising from the loss (customer-dispute-claim)"]
+      hands_to: ["Disputes & claims: a customer claim arising from the loss (customer-dispute-claim)", "The security incident journey, when a security cause is found later; Enterprise risk is still told (Risk & Compliance 4)"]
       stages:
         - name: "Handling of the loss inside the Product Team"
           roles: ["pt:role/site-reliability-engineer", "pt:role/incident-coordinator", "bss:role/data-steward"]
-        - name: "Report of the actions taken to Enterprise risk"
+        - name: "First report to Enterprise risk as soon as the loss is known"
           roles: ["pt:role/site-reliability-engineer", "mgmt:role/enterprise-risk-officer"]
         - name: "Check for legal, contractual or notice obligations"
           roles: ["mgmt:role/compliance-officer", "bss:role/contract-counsel", "bss:role/regulatory-advisor"]
@@ -4297,6 +4300,8 @@ nodes:
           roles: ["mgmt:role/enterprise-risk-officer"]
         - name: "Escalation to an emergency where it crosses teams"
           roles: ["mgmt:role/continuity-and-emergency-coordinator"]
+        - name: "Final report of the actions taken to Enterprise risk"
+          roles: ["pt:role/site-reliability-engineer", "mgmt:role/enterprise-risk-officer"]
   - id: mgmt:journey/ai-agent-risk-reporting
     type: Journey
     label: "Reporting the risk from Product Teams' AI agents"
@@ -4338,11 +4343,11 @@ nodes:
           roles: ["bss:role/regulatory-advisor", "bss:role/privacy-officer", "mgmt:role/compliance-officer"]
         - name: "Definition of the required controls and their owners"
           roles: ["mgmt:role/compliance-officer"]
-        - name: "Translation into working standards"
-          roles: ["mgmt:role/standards-steward"]
         - name: "Publication of the obligation in versioned form"
           roles: ["mgmt:role/compliance-officer"]
           gap: "The published-language format for obligations is not yet a knowledge-catalog entry (context-map.md next steps)."
+        - name: "Translation into working standards"
+          roles: ["mgmt:role/standards-steward"]
         - name: "Planning of a mandatory change by every team where one is needed"
           roles: ["mgmt:role/shared-services-agreement-owner"]
         - name: "Advice to teams on meeting the obligation"
@@ -4368,7 +4373,7 @@ nodes:
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/treasurer"]
         - name: "Testing by the outside auditor"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/standards-steward", "mgmt:role/outside-auditor"]
-          gap: "The split between the outside financial audit (Governance), certification audits (Standards) and control testing (Compliance) is not spelled out."
+          gap: "Certification findings, a refusal or a loss reach Compliance from Standards as shortfalls that start remediation and a retest (Risk & Compliance 9); no capability edge carries them yet."
         - name: "Recording of shortfalls and agreement of fixes"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
         - name: "Reporting of control status to Enterprise risk"
@@ -4444,13 +4449,12 @@ nodes:
         - name: "Gathering of facts and records from the subject's owner"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller", "mgmt:role/employment-and-separation-officer", "mgmt:role/payroll-and-benefits-administrator", "bss:role/privacy-officer", "bss:role/records-manager"]
         - name: "Legal advice on the position"
-          roles: ["bss:role/regulatory-advisor"]
-          gap: "Whether outside counsel for an inquiry is instructed from Compliance or Disputes & claims is not recorded."
+          roles: ["bss:role/regulatory-advisor", "mgmt:role/disputes-and-claims-coordinator"]
         - name: "Responses to the agency"
           roles: ["mgmt:role/compliance-officer"]
         - name: "Carrying out of the outcome"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/financial-controller"]
-          gap: "Who agrees a penalty or settlement with an agency is not recorded."
+          gap: "An agency penalty is agreed in Disputes & claims within delegated limits and by the CEO above a limit, once Governance lists it (Risk & Compliance 13); the role that decides within limits (a Disputes and claims lead) is a parked role question."
         - name: "Report of the outcome and release of the hold"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/compliance-officer", "mgmt:role/enterprise-risk-officer"]
           gap: "No capability names the release of a legal hold."
@@ -4591,6 +4595,7 @@ nodes:
           gap: "Who in the Management Team decides to settle, and at what level the board is involved, is not recorded."
         - name: "Settlement, judgment or withdrawal"
           roles: ["mgmt:role/disputes-and-claims-coordinator", "mgmt:role/chief-executive-officer"]
+          gap: "The board decides material matters (Risk & Compliance 13); no stage or capability carries that decision yet."
         - name: "Payment, recording and reporting"
           roles: ["mgmt:role/payables-specialist", "mgmt:role/financial-controller", "mgmt:role/corporate-secretary", "mgmt:role/enterprise-risk-officer"]
           gap: "No capability names paying a settlement or judgment; supplier payment is the nearest fit."
@@ -4619,7 +4624,6 @@ nodes:
           roles: ["mgmt:role/disputes-and-claims-coordinator"]
         - name: "Resolution and return to the team"
           roles: ["mgmt:role/disputes-and-claims-coordinator", "pt:role/customer-success-partner", "mgmt:role/billing-operations-specialist"]
-          gap: "Whether a settlement credit to a customer falls under the team pricing limit or is a Management decision is not recorded."
         - name: "Recording in the books and register"
           roles: ["mgmt:role/financial-controller", "mgmt:role/enterprise-risk-officer"]
   - id: mgmt:journey/escalated-chargeback
@@ -4690,7 +4694,7 @@ nodes:
           gap: "How Standards reviews a proposal (who is consulted, whether Product Teams comment before approval) is not set in the domain map."
         - name: "Check against security policy and regulatory obligations"
           roles: ["bss:role/security-risk-architect", "mgmt:role/compliance-officer"]
-          gap: "No capability names this cross-check as a step of approval; it is inferred from the context-map constraint that Business Support's security policies and legal obligations bind as they are."
+          gap: "The check against Business Support's security policies and Compliance's obligations is required before Standards decides (Shared Operations 2); no capability names it as a step of approval."
         - name: "Approval decision"
           roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
           gap: "Whether approval is a Management Team consensus decision or sits on the CEO/CTO list is open (domain map open question 6)."
@@ -4852,6 +4856,7 @@ nodes:
         - name: "External audit"
           roles: ["mgmt:role/standards-steward", "bss:role/records-manager"]
           gap: "Whether Compliance acts as single point of contact for a certification body (as it does for regulators) is not set."
+        - name: "Advice on the technical effect of a standards exception"
         - name: "Correction of findings"
           roles: ["mgmt:role/compliance-officer", "mgmt:role/standards-steward"]
   - id: mgmt:journey/service-agreement-lifecycle
@@ -4925,6 +4930,8 @@ nodes:
         - name: "Declaration of the change as mandatory"
           roles: ["mgmt:role/shared-services-agreement-owner", "mgmt:role/chief-technology-officer"]
           gap: "Whether declaring a change mandatory is a consensus decision or on the CEO/CTO list is open (open question 6)."
+        - name: "Trial of the migration method"
+          roles: ["tech:role/portability-method-steward"]
         - name: "Supply of method and tooling"
           roles: ["tech:role/portability-method-steward", "tech:role/pipeline-tooling-engineer"]
         - name: "Planning and doing of the work in each product"
@@ -4981,11 +4988,13 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
         - name: "Preservation of mailbox and chat under retention rules or legal hold"
           roles: ["mgmt:role/workplace-technology-administrator", "bss:role/records-manager"]
+        - name: "Check for legal holds before any disposal"
         - name: "Recovery of devices from a remote location"
           roles: ["mgmt:role/workplace-technology-administrator", "mgmt:role/workplace-support-agent"]
-          gap: "What happens when a device is not returned is not set (who decides, whether a wipe is forced)."
+          gap: "What happens when a device is not returned is not set (who decides, whether a wipe is forced). The hold is re-checked when the disposal takes effect (open register mgmt-032)."
         - name: "Release of licences and update of the asset register"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/workplace-technology-administrator"]
+          gap: "The hold is re-checked when the disposal takes effect (open register mgmt-032)."
   - id: mgmt:journey/workplace-support-request
     type: Journey
     label: "Resolving a workplace support request"
@@ -5275,7 +5284,6 @@ nodes:
           roles: ["tech:role/sourcing-analyst"]
         - name: "Decision to exit"
           roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator"]
-          gap: "Who decides to exit a shared vendor is not set."
         - name: "Migration of every team"
           roles: ["mgmt:role/shared-services-agreement-owner"]
         - name: "Contract termination and data return"
@@ -5416,7 +5424,6 @@ nodes:
           roles: ["mgmt:role/treasurer"]
         - name: "Due diligence"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/investor-relations-officer", "bss:role/contract-counsel"]
-          gap: "No capability covers diligence Durion performs on a target (as acquirer), only support for diligence on Durion."
         - name: "Board approval"
           roles: ["mgmt:role/corporate-secretary", "mgmt:role/chief-executive-officer", "mgmt:role/board-member"]
           gap: "Which company-level transactions need board approval depends on Delaware law and the corporate documents, which are not yet in the RAG."
@@ -5783,7 +5790,7 @@ nodes:
         - name: "Authorization decision"
           roles: ["mgmt:role/portfolio-steward", "mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
         - name: "Funding envelope"
-          roles: ["mgmt:role/treasurer"]
+          roles: ["mgmt:role/treasurer", "mgmt:role/financial-controller"]
         - name: "Forming of the first members"
           roles: ["mgmt:role/portfolio-steward", "tech:role/talent-pathway-steward", "mgmt:role/people-and-pay-framework-steward"]
         - name: "Handover of the venture to its team"
@@ -5860,6 +5867,8 @@ nodes:
           roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/employment-and-separation-officer"]
         - name: "Transfer of product knowledge"
           roles: ["pt:role/continuity-steward"]
+        - name: "Identification of the rebuilt team's needs"
+          roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
         - name: "TMLUs for the rebuilt team"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
         - name: "Return of hiring to the team"
@@ -6047,6 +6056,11 @@ nodes:
           reason: "The team's own capability, used in this stage alongside the shape's."
           decision: "Deliberate difference: Management domain map, Decisions from review, 5 December 2026."
         - kind: add-capability
+          stage: need
+          capability: mgmt:capability/responsibility-allocation
+          reason: "The team considers how a new member's responsibilities would be allocated when it states the need; it informs the need and hands nothing on."
+          decision: "Open register mgmt-069, confirmed by The Board 9 December 2026."
+        - kind: add-capability
           stage: selection
           capability: mgmt:capability/decision-conflict-handling
           reason: "The team's own capability, used in this stage alongside the shape's."
@@ -6209,7 +6223,7 @@ nodes:
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
         - name: "Agreement and keeping of the TMLU"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/governance-rules-steward"]
-          gap: "How the Management Team keeps its own TMLU records is not modelled (Business Support has bss:capability/tmlu-record-keeping for itself; no Management equivalent)."
+          gap: "Whether Management Team members have TMLUs is not ratified; until it is nothing is recorded as established practice."
         - name: "Periodic review of the TMLU"
           roles: ["mgmt:role/management-responsibilities-steward", "bss:role/tmlu-facilitator"]
         - name: "Conflict coaching over a disputed commitment"
@@ -6224,7 +6238,7 @@ nodes:
       kind: request
       trigger: "A member, another team or an external party brings the Management Team a matter that is its own collective decision"
       outcome: "A consensus decision, with its reasoning, is recorded and turned into planned work"
-      hands_to: ["Deadlock in the Management Team (this domain), if consensus fails", "Board reporting (mgmt-strategy-governance), for decisions needing the board"]
+      hands_to: ["Deadlock in the Management Team (this domain), if consensus fails", "Board reporting (mgmt-strategy-governance), for decisions needing the board", "The executive the executive decision list names, for a matter found on the list (the journey ends for the team)"]
       stages:
         - name: "Check whether the matter is a consensus decision or a named executive decision"
           roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/governance-rules-steward"]
@@ -6232,14 +6246,14 @@ nodes:
           roles: ["mgmt:role/management-consensus-facilitator"]
         - name: "Facilitated discussion and consensus"
           roles: ["mgmt:role/management-consensus-facilitator", "bss:role/consensus-facilitator"]
-        - name: "Recording of the decision and its reasoning"
+        - name: "Entry of the decision in the record, as the consensus outcome"
           roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/management-work-coordinator"]
         - name: "Turning the decision into planned work"
           roles: ["mgmt:role/management-work-coordinator"]
   - id: mgmt:journey/mgmt-own-deadlock
     type: Journey
     label: "Resolving a deadlock in the Management Team"
-    description: "Takes a Management Team decision that cannot reach consensus to coaching from Business Support and, if still unresolved, to a decision by the CEO or the CTO, then records it and carries it out."
+    description: "Takes a Management Team decision that cannot reach consensus to coaching from Business Support and, if still unresolved, to the CEO or the CTO, whose answer depends on the matter's subject (Decisions from review, 7 December 2026; open register mgmt-085): on strategy and product direction the CEO's answer settles it, on technical matters the CTO's, on people and hiring and on finance and sales it is direction only and the team must then reach consensus itself, and a reserved matter needs both with no tie-breaker; a matter that fits no subject or two is direction only. The outcome is then recorded and carried out."
     props:
       status: candidate
       basis: proposal
@@ -6255,7 +6269,7 @@ nodes:
           roles: ["bss:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator"]
         - name: "Check of the steps taken and referral to the CEO or the CTO"
           roles: ["mgmt:role/management-consensus-facilitator", "bss:role/consensus-facilitator"]
-          gap: "Which domains' matters go to the CEO and which to the CTO is not set; the referral carries the steps taken only, never coaching content."
+          gap: "Which subject a matter falls under follows the classification of open register mgmt-085; which matters count as weighty enough is not set. The referral carries the steps taken only, never coaching content."
         - name: "Decision by the CEO or the CTO"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/chief-technology-officer"]
           gap: "Which matters count as weighty enough for the CEO or the CTO to decide is not set (Management domain map, Decisions from review)."
@@ -6429,14 +6443,13 @@ nodes:
       basis: proposal
       kind: event
       trigger: "A member raises, or the team notices, a conduct concern in its own work or decisions"
-      outcome: "The concern is handled within the team where the code allows, or referred to Governance as a complaint about a member"
+      outcome: "The concern is settled by the members in conversation, with only the closing recorded, or the complaint or unsettled concern is referred to Governance's intake (or, for someone in Governance, to complaint intake in Employment & separation)."
       hands_to: ["Complaint about a Management Team member (mgmt-strategy-governance intake; mgmt-human-resources investigation; outcome by C-level or board)"]
       stages:
         - name: "Recognition of the concern against the code"
           roles: ["mgmt:role/management-consensus-facilitator", "mgmt:role/management-membership-steward"]
-        - name: "Referral of a complaint about a member"
-          roles: ["mgmt:role/governance-rules-steward"]
-          gap: "What the team may handle itself, short of a complaint, is not defined."
+        - name: "Settling of the concern in conversation, or referral of a complaint to intake"
+          roles: ["mgmt:role/governance-rules-steward", "mgmt:role/management-consensus-facilitator"]
         - name: "Adjustment of the team's work while a complaint is open"
           roles: ["mgmt:role/management-responsibilities-steward", "mgmt:role/management-work-coordinator"]
           gap: "Whether and how responsibilities change during an investigation is not modelled."
@@ -14368,6 +14381,178 @@ nodes:
       glossary: mgmt:catalog/glossary
     sources: ["mgmt:catalog/glossary"]
 
+  - id: mgmt:capability/controller-fraud-outside-investigation
+    type: Capability
+    label: "Outside investigation of fraud implicating the Financial controller"
+    description: "Has fraud that implicates the Financial controller investigated by an outside investigator, instructed by Compliance, and the findings recorded and handed to those who must act."
+    props:
+      status: candidate
+      basis: proposal
+      mode: human-only
+      provider: third-party
+      mode_reason: "Who is investigated and whether the investigator is independent are matters of trust and judgement a person in Compliance decides; no AI agent instructs the investigator or records the findings."
+    sources: ["mgmt:catalog/capability/controller-fraud-outside-investigation", "mgmt:catalog/contract/controller-fraud-outside-investigation"]
+  - id: mgmt:capability/financing-counsel-instruction
+    type: Capability
+    label: "Financing counsel instruction"
+    description: "Instructs, and oversees the work of, the outside lawyers who prepare and advise on a financing: financing documents, term sheets, credit facility documents and offering filings."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "A person chooses, instructs and oversees financing counsel; AI helps compare firms, draft instructions and follow the work."
+    sources: ["mgmt:catalog/capability/financing-counsel-instruction", "mgmt:catalog/contract/financing-counsel-instruction"]
+  - id: mgmt:capability/risk-appetite-setting
+    type: Capability
+    label: "Risk appetite setting"
+    description: "Drafts the risk appetite from Enterprise risk's input, and again when a risk cannot be brought within appetite, and submits it for the board's approval."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "The board approves the appetite; people decide, AI models the effect of candidate values."
+    sources: ["mgmt:catalog/capability/risk-appetite-setting", "mgmt:catalog/contract/risk-appetite-setting"]
+  - id: mgmt:capability/above-limit-price-decision
+    type: Capability
+    label: "Above-limit price decision"
+    description: "Decides a team's request for a price, service credit or refund above the team pricing limit: approves that one case as a recorded exception or declines it, and never changes the limit."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI checks the request against the limit; an accountable person decides."
+    sources: ["mgmt:catalog/capability/above-limit-price-decision", "mgmt:catalog/contract/above-limit-price-decision"]
+  - id: mgmt:capability/corporate-bonus-rule-setting
+    type: Capability
+    label: "Corporate bonus rule setting"
+    description: "Sets and maintains the corporate bonus rules that Payroll & benefits checks (eligibility as a current employee and team member, the bonus portion of a team's allocation); the rules' content is policy."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "The rules decide what members earn, so people set them; AI models their effects."
+    sources: ["mgmt:catalog/capability/corporate-bonus-rule-setting", "mgmt:catalog/contract/corporate-bonus-rule-setting"]
+  - id: mgmt:capability/member-tmlu-record-keeping
+    type: Capability
+    label: "Member TMLU record keeping"
+    description: "Keeping the Management Team's own TMLU records current and held in the team, and carrying out the retention schedule and any legal hold on them."
+    props:
+      status: candidate
+      basis: proposal
+      mode: deterministic
+      mode_secondary: [ai-led-human-approved]
+      provider: in-house
+      mode_reason: "Storing, versioning, access, retention and legal hold are rule-driven; AI only prepares the list of records that may be disposed of, and a person approves each disposal."
+    sources: ["mgmt:catalog/capability/member-tmlu-record-keeping", "mgmt:catalog/contract/member-tmlu-record-keeping"]
+  - id: mgmt:specification/controller-fraud-outside-investigation
+    type: Document
+    label: "Outside investigation of fraud implicating the Financial controller (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/controller-fraud-outside-investigation"]
+  - id: mgmt:contract/controller-fraud-outside-investigation
+    type: Document
+    label: "Outside investigation of fraud implicating the Financial controller: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/controller-fraud-outside-investigation"]
+  - id: mgmt:specification/financing-counsel-instruction
+    type: Document
+    label: "Financing counsel instruction (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/financing-counsel-instruction"]
+  - id: mgmt:contract/financing-counsel-instruction
+    type: Document
+    label: "Financing counsel instruction: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/financing-counsel-instruction"]
+  - id: mgmt:specification/calculated-allocation-confirmation
+    type: Document
+    label: "Calculated allocation confirmation (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/calculated-allocation-confirmation"]
+  - id: mgmt:contract/calculated-allocation-confirmation
+    type: Document
+    label: "Calculated allocation confirmation: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/calculated-allocation-confirmation"]
+  - id: mgmt:specification/risk-appetite-setting
+    type: Document
+    label: "Risk appetite setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/risk-appetite-setting"]
+  - id: mgmt:contract/risk-appetite-setting
+    type: Document
+    label: "Risk appetite setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/risk-appetite-setting"]
+  - id: mgmt:specification/above-limit-price-decision
+    type: Document
+    label: "Above-limit price decision (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/above-limit-price-decision"]
+  - id: mgmt:contract/above-limit-price-decision
+    type: Document
+    label: "Above-limit price decision: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/above-limit-price-decision"]
+  - id: mgmt:specification/corporate-bonus-rule-setting
+    type: Document
+    label: "Corporate bonus rule setting (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/corporate-bonus-rule-setting"]
+  - id: mgmt:contract/corporate-bonus-rule-setting
+    type: Document
+    label: "Corporate bonus rule setting: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/corporate-bonus-rule-setting"]
+  - id: mgmt:specification/member-tmlu-record-keeping
+    type: Document
+    label: "Member TMLU record keeping (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["mgmt:catalog/specification/member-tmlu-record-keeping"]
+  - id: mgmt:contract/member-tmlu-record-keeping
+    type: Document
+    label: "Member TMLU record keeping: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["mgmt:catalog/contract/member-tmlu-record-keeping"]
 edges:
   - from: mgmt:domain/human-resources
     to: mgmt:team
@@ -16484,11 +16669,6 @@ edges:
     props:
       role: "source of what was paid to each supplier"
   - from: mgmt:capability/sourcing-strategy-and-spend-overview
-    to: pt:subdomain/purchasing-outside-services
-    type: relates_to
-    props:
-      role: "source of the team's own purchases and vendors for the overview"
-  - from: mgmt:capability/sourcing-strategy-and-spend-overview
     to: bss:subdomain/sourcing-purchasing
     type: relates_to
     props:
@@ -18127,11 +18307,6 @@ edges:
   - from: mgmt:capability/supplier-payment
     to: mgmt:role/payables-specialist
     type: owned_by
-  - from: mgmt:role/treasurer
-    to: mgmt:capability/supplier-payment
-    type: relates_to
-    props:
-      role: "Scheduling and release of the payment runs"
   - from: mgmt:role/corporate-buyer
     to: mgmt:capability/supplier-payment
     type: relates_to
@@ -18140,11 +18315,6 @@ edges:
   - from: mgmt:capability/team-purchase-payment
     to: mgmt:role/payables-specialist
     type: owned_by
-  - from: mgmt:role/treasurer
-    to: mgmt:capability/team-purchase-payment
-    type: relates_to
-    props:
-      role: "Scheduling and release of the payment runs"
   - from: mgmt:capability/employee-expense-reimbursement
     to: mgmt:role/payables-specialist
     type: owned_by
@@ -18524,9 +18694,6 @@ edges:
     type: relates_to
     props:
       role: "Pay and time records for wage complaints"
-  - from: mgmt:capability/corrective-outcome-decisions
-    to: mgmt:role/employee-relations-investigator
-    type: owned_by
   - from: mgmt:role/payroll-and-benefits-administrator
     to: mgmt:capability/corrective-outcome-decisions
     type: relates_to
@@ -19803,11 +19970,6 @@ edges:
     props:
       stage: 6
   - from: mgmt:journey/capital-raise
-    to: mgmt:capability/regulatory-filings-and-inspections
-    type: uses
-    props:
-      stage: 6
-  - from: mgmt:journey/capital-raise
     to: mgmt:capability/treasury-controls-administration
     type: uses
     props:
@@ -20164,11 +20326,6 @@ edges:
       stage: 4
   - from: mgmt:journey/product-billing-setup
     to: mgmt:capability/billing-provider-management
-    type: uses
-    props:
-      stage: 5
-  - from: mgmt:journey/product-billing-setup
-    to: mgmt:capability/sales-tax-oversight
     type: uses
     props:
       stage: 5
@@ -21108,11 +21265,6 @@ edges:
     props:
       stage: 1
   - from: mgmt:journey/people-strategy-and-workforce-planning
-    to: mgmt:capability/capital-allocation
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/people-strategy-and-workforce-planning
     to: mgmt:capability/membership-needs-assessment
     type: uses
     props:
@@ -21298,11 +21450,6 @@ edges:
     props:
       stage: 1
   - from: mgmt:journey/hiring-procedure-maintenance
-    to: bss:capability/recruiting-partner-performance-review
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/hiring-procedure-maintenance
     to: mgmt:capability/hiring-procedures
     type: uses
     props:
@@ -21366,7 +21513,7 @@ edges:
     to: mgmt:capability/employment-agreements
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/employee-record-keeping
     type: uses
@@ -21434,11 +21581,6 @@ edges:
       home: true
   - from: mgmt:journey/technical-team-placement
     to: mgmt:capability/technical-team-placement
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/technical-team-placement
-    to: tech:capability/graduate-intake
     type: uses
     props:
       stage: 1
@@ -21618,16 +21760,6 @@ edges:
     props:
       stage: 2
   - from: mgmt:journey/yearly-pay-rate-adjustment
-    to: bss:capability/cost-allocation
-    type: uses
-    props:
-      stage: 2
-  - from: mgmt:journey/yearly-pay-rate-adjustment
-    to: mgmt:capability/pay-and-reward-decisions
-    type: uses
-    props:
-      stage: 3
-  - from: mgmt:journey/yearly-pay-rate-adjustment
     to: mgmt:capability/consensus-decision-making
     type: uses
     props:
@@ -21664,11 +21796,6 @@ edges:
       stage: 1
   - from: mgmt:journey/pay-change-after-advancement
     to: tech:capability/advancement-and-transfer-reporting
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/pay-change-after-advancement
-    to: tech:capability/readiness-review
     type: uses
     props:
       stage: 1
@@ -22533,7 +22660,7 @@ edges:
     props:
       stage: 3
   - from: mgmt:journey/voluntary-separation
-    to: mgmt:capability/termination-execution
+    to: mgmt:capability/offboarding
     type: uses
     props:
       stage: 4
@@ -22556,22 +22683,22 @@ edges:
     to: mgmt:capability/joiner-and-leaver-setup
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/voluntary-separation
     to: bss:capability/access-revocation
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/voluntary-separation
     to: mgmt:capability/workplace-asset-register
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/voluntary-separation
     to: mgmt:capability/exit-feedback-collection
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: mgmt:journey/voluntary-separation
     to: mgmt:capability/employee-record-keeping
     type: uses
@@ -22598,7 +22725,7 @@ edges:
     props:
       stage: 2
   - from: mgmt:journey/death-in-service
-    to: mgmt:capability/termination-execution
+    to: mgmt:capability/offboarding
     type: uses
     props:
       stage: 3
@@ -22711,32 +22838,27 @@ edges:
     to: mgmt:capability/payroll-processing
     type: uses
     props:
-      stage: 6
+      stage: 8
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/benefits-administration
     type: uses
     props:
-      stage: 6
+      stage: 8
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/outplacement-support
     type: uses
     props:
-      stage: 7
-  - from: mgmt:journey/collective-separation
-    to: mgmt:capability/well-being-programmes
-    type: uses
-    props:
-      stage: 7
+      stage: 6
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/corporate-purchasing
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: mgmt:journey/collective-separation
     to: mgmt:capability/offboarding
     type: uses
     props:
-      stage: 8
+      stage: 7
   - from: mgmt:journey/collective-separation
     to: mgmt:domain/human-resources
     type: relates_to
@@ -22868,7 +22990,7 @@ edges:
     props:
       stage: 1
   - from: mgmt:journey/enterprise-risk-reporting-cycle
-    to: pt:capability/financial-risk-reporting
+    to: pt:capability/team-risk-reporting
     type: uses
     props:
       stage: 1
@@ -23356,17 +23478,17 @@ edges:
     to: mgmt:capability/regulatory-requirements-translation
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/obligation-adoption
     to: mgmt:capability/standards-publication-and-versioning
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/obligation-adoption
     to: mgmt:capability/obligations-register-publication
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: mgmt:journey/obligation-adoption
     to: mgmt:capability/mandatory-cross-team-change-coordination
     type: uses
@@ -24521,12 +24643,12 @@ edges:
     to: mgmt:capability/control-remediation-follow-up
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/certification-and-external-audit
     to: mgmt:capability/standards-exception-and-non-conformance-handling
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/certification-and-external-audit
     to: mgmt:domain/shared-operations
     type: relates_to
@@ -24561,47 +24683,47 @@ edges:
     to: tech:capability/cross-team-migration-method
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/migration-method-development
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/mandatory-change-tooling
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:journey/mandatory-cross-team-change
     to: pt:capability/mandatory-change-planning
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/mandatory-cross-team-change
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:capability/mandatory-cross-team-change-coordination
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/mandatory-cross-team-change
     to: tech:capability/mandatory-change-tooling
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:capability/standards-exception-and-non-conformance-handling
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:capability/enterprise-risk-register
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/mandatory-cross-team-change
     to: mgmt:domain/shared-operations
     type: relates_to
@@ -24711,17 +24833,17 @@ edges:
     to: mgmt:capability/device-provisioning-and-lifecycle
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/workplace-leaver-recovery
     to: mgmt:capability/renewal-and-licence-tracking
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/workplace-leaver-recovery
     to: mgmt:capability/workplace-asset-register
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/workplace-leaver-recovery
     to: mgmt:domain/shared-operations
     type: relates_to
@@ -26243,11 +26365,6 @@ edges:
     props:
       stage: 1
   - from: mgmt:journey/outside-audit-cycle
-    to: mgmt:capability/vendor-sourcing-and-selection
-    type: uses
-    props:
-      stage: 1
-  - from: mgmt:journey/outside-audit-cycle
     to: mgmt:capability/corporate-purchasing
     type: uses
     props:
@@ -26781,17 +26898,17 @@ edges:
     to: pt:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/product-team-rebuild
     to: bss:capability/tmlu-commitment-negotiation-support
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: mgmt:journey/product-team-rebuild
     to: pt:capability/member-selection-and-hiring
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: mgmt:journey/product-team-rebuild
     to: mgmt:domain/strategy-governance
     type: relates_to
@@ -27546,7 +27663,7 @@ edges:
     props:
       stage: 4
   - from: mgmt:journey/mgmt-member-tmlu
-    to: bss:capability/tmlu-commitment-mediation
+    to: bss:capability/disagreement-mediation
     type: uses
     props:
       stage: 5
@@ -28642,7 +28759,7 @@ edges:
     to: mgmt:capability/employment-eligibility-verification
     type: uses
     props:
-      stage: 5
+      stage: 3
   - from: mgmt:journey/new-hire-employment
     to: mgmt:capability/pre-employment-background-check
     type: uses
@@ -28652,7 +28769,7 @@ edges:
     to: mgmt:capability/new-hire-intake
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: mgmt:capability/new-hire-intake
     to: mgmt:policy/hire-approval-on-published-conditions
     type: governed_by
@@ -28895,12 +29012,6 @@ edges:
     props:
       basis: "Decisions from review, 4 December 2026; mgmt:journey/new-hire-employment stages 2 and 3"
       note: "The check and the approval come before the agreement."
-  - from: mgmt:capability/employment-agreements
-    to: mgmt:capability/employment-eligibility-verification
-    type: precedes
-    props:
-      basis: "mgmt:journey/new-hire-employment stages 3 and 4"
-      note: "Agreement is stage 4 and verification stage 5 of mgmt:journey/new-hire-employment; no source says the verification needs the signed agreement (the decision says \"after the offer is accepted\")."
   - from: mgmt:capability/employment-eligibility-verification
     to: mgmt:capability/new-hire-intake
     type: requires
@@ -30049,12 +30160,6 @@ edges:
     props:
       basis: "ontologies/management/knowledge-catalog/contracts/pay-and-reward-decisions.md precondition 1; mgmt:catalog/policy/published-roles-and-base-pay"
       note: "A decision stays within the published pay rates, which exist only because the frameworks publish them."
-  - from: mgmt:capability/workforce-planning
-    to: mgmt:capability/collective-separation-measures
-    type: precedes
-    props:
-      basis: "graph relates_to edge to mgmt:subdomain/talent-acquisition ('source of the workforce plan behind the measure'); contracts/collective-separation-measures.md precondition 1"
-      note: "The workforce plan is the cause behind a measure in this journey (stages 4 and 6); not requires, because a signal from Product portfolio management or Strategy can also be the cause. Inbound edge: workforce-planning is written by run mgmt-human-resources-2, which may report it too."
   - from: mgmt:capability/consensus-decision-making
     to: mgmt:capability/pay-and-reward-decisions
     type: precedes
@@ -30073,12 +30178,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (stages 5 and 6)"
       note: "The Management Team's agreement of the plan (stage 5) comes before any collective measure it calls for (stage 6). Mere order."
-  - from: mgmt:capability/workforce-planning
-    to: mgmt:capability/capital-allocation
-    type: requires
-    props:
-      basis: "ontologies/management/knowledge-graph/graph.yaml (workforce-planning relates_to capital-planning; capital-allocation description); contract precondition 2"
-      note: "The plan must fit the funding envelopes, which capital allocation sets."
   - from: mgmt:capability/investment-case-management
     to: mgmt:capability/workforce-planning
     type: precedes
@@ -30225,12 +30324,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: mgmt:capability/role-competency-definition
-    to: mgmt:capability/role-and-pay-frameworks
-    type: precedes
-    props:
-      basis: "mgmt:journey/role-and-pay-framework-publication stage 2 before stages 3 and 6; mgmt:journey/new-role-request stages 2 and 3 before stage 4"
-      note: "Competencies are defined before the role is priced and published; no precondition of the frameworks contract names the competencies, so not requires."
   - from: mgmt:capability/obligations-register-publication
     to: bss:capability/legal-constraint-explanation
     type: precedes
@@ -30866,18 +30959,6 @@ edges:
       basis: "mgmt:catalog/contract/termination-execution precondition 1; mgmt:catalog/invariant/only-management-ends-employment"
       note: "A termination is carried out only on a recorded decision of the Management Team."
   - from: mgmt:capability/termination-execution
-    to: mgmt:capability/payroll-processing
-    type: triggers
-    props:
-      basis: "graph edge termination-execution to mgmt:subdomain/payroll-benefits (settlement of final pay and benefits); mgmt:catalog/contract/termination-execution guarantee 3"
-      note: "Carrying out a termination passes the settlement of final pay to Payroll & benefits (stage 6)."
-  - from: mgmt:capability/termination-execution
-    to: mgmt:capability/benefits-administration
-    type: triggers
-    props:
-      basis: "same graph edge; mgmt:catalog/contract/termination-execution guarantee 3"
-      note: "Carrying out a termination passes the settlement of benefits to Payroll & benefits (stage 6)."
-  - from: mgmt:capability/termination-execution
     to: mgmt:capability/outplacement-support
     type: precedes
     props:
@@ -30907,18 +30988,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
       note: "Order of the journey only (stages 7 and 8)."
-  - from: mgmt:capability/payroll-processing
-    to: mgmt:capability/offboarding
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
-      note: "Order of the journey only (stages 6 and 8). Offboarding's own graph edge has it pass the ending of pay and benefits to Payroll & benefits, which points the other way: see for_steward."
-  - from: mgmt:capability/benefits-administration
-    to: mgmt:capability/offboarding
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, collective-separation"
-      note: "Order of the journey only (stages 6 and 8); same caveat."
   - from: mgmt:capability/well-being-programmes
     to: mgmt:capability/collective-separation-measures
     type: requires
@@ -30950,18 +31019,6 @@ edges:
       basis: "mgmt:journey/collective-separation trigger and hands_from; graph edge from the capability to mgmt:subdomain/employment-separation ('collective measures when a restructuring affects many people')"
       note: "A decided company restructuring that means many people leave is one of the causes the measure is planned from. Conditional; not requires."
   - from: mgmt:capability/product-succession-and-retirement
-    to: mgmt:capability/internal-corporate-announcements
-    type: precedes
-    props:
-      basis: "mgmt:journey/collective-separation stages 1 and 4"
-      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
-  - from: mgmt:capability/product-sale-and-spin-off
-    to: mgmt:capability/internal-corporate-announcements
-    type: precedes
-    props:
-      basis: "mgmt:journey/collective-separation stages 1 and 4"
-      note: "The change is signalled in stage 1 and communicated to the company in stage 4. Order only."
-  - from: mgmt:capability/corporate-restructuring-and-transactions
     to: mgmt:capability/internal-corporate-announcements
     type: precedes
     props:
@@ -31223,12 +31280,6 @@ edges:
     props:
       basis: "mgmt:catalog/contract/capital-allocation precondition 3; mgmt:catalog/contract/cash-flow-and-treasury-management guarantee 1; journey map stage 2"
       note: "Capital allocation's precondition 3 (a forecast of available cash and funding sources exists) holds only because cash flow and treasury management produced the approved forecast."
-  - from: mgmt:capability/cash-flow-and-treasury-management
-    to: mgmt:capability/credit-facility-management
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stage 2)"
-      note: "Both are used in stage 2; no source says how the one's result enters the other's."
   - from: mgmt:capability/investment-case-management
     to: mgmt:capability/cash-flow-and-treasury-management
     type: precedes
@@ -31247,18 +31298,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stage 6)"
       note: "Both are used in stage 6; whether recording an envelope always needs a configuration change first is open, so no requires is claimed."
-  - from: mgmt:capability/capital-allocation
-    to: mgmt:capability/finance-system-configuration
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (portfolio-capital-allocation, stages 4 and 6)"
-      note: "Order only: stage 4 comes before stage 6; configuration takes no envelope and sets none."
-  - from: mgmt:capability/capital-allocation
-    to: mgmt:capability/board-reporting
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/portfolio-capital-allocation, stages 4 and 5)"
-      note: "Order only: the allocation and envelopes are drafted at stage 4 and their approval is at stage 5. Not requires, because whether the allocation goes to the board is not decided."
   - from: mgmt:capability/board-reporting
     to: mgmt:capability/funding-envelope-accounting
     type: precedes
@@ -31329,12 +31368,6 @@ edges:
       note: "The remaining balance is stated before final pay is settled."
   - from: mgmt:capability/leave-administration
     to: mgmt:capability/benefits-administration
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/voluntary-separation stage 4"
-      note: "Both are in stage 4 of the journey; no source orders them."
-  - from: mgmt:capability/leave-administration
-    to: mgmt:capability/termination-execution
     type: parallel_with
     props:
       basis: "ontologies/management/domain-models/journey-map.md, mgmt:journey/voluntary-separation stage 4"
@@ -31902,36 +31935,18 @@ edges:
     props:
       basis: "mgmt:catalog/contract/product-sale-and-spin-off precondition 5"
       note: "The closing is recorded only when the transaction contracts are signed by someone who may bind the company."
-  - from: mgmt:capability/product-sale-and-spin-off
-    to: mgmt:capability/ip-ownership-and-assignment-approval
-    type: requires
-    props:
-      basis: "mgmt:catalog/contract/product-sale-and-spin-off precondition 5 and Related capabilities note"
-      note: "The closing is recorded only when the IP assignment is approved; that contract left the edge to this journey's run."
   - from: mgmt:capability/above-limit-contract-signature
     to: pt:capability/product-handover
     type: precedes
     props:
       basis: "mgmt:journey/product-sale-or-spin-off stages 4 and 5"
       note: "Signature is stage 4, transfer of the product stage 5; mere order."
-  - from: mgmt:capability/above-limit-contract-signature
-    to: mgmt:capability/corporate-communications
-    type: precedes
-    props:
-      basis: "mgmt:journey/product-sale-or-spin-off stages 4 and 7"
-      note: "Signature is stage 4, the announcement stage 7; whether a sale may be announced earlier is open."
   - from: mgmt:capability/corporate-communications
     to: mgmt:capability/disclosure-policy
     type: requires
     props:
       basis: "mgmt:catalog/contract/corporate-communications precondition 3; graph edge 'the disclosure policy communications must pass'"
       note: "A communication is released only when it has passed the disclosure gate, whose Governance half is the check against the disclosure policy."
-  - from: mgmt:capability/product-sale-and-spin-off
-    to: mgmt:capability/corporate-communications
-    type: precedes
-    props:
-      basis: "mgmt:journey/product-sale-or-spin-off stages 1 and 7"
-      note: "The sale is decided from stage 1 and announced in stage 7; what the announcement rests on is open."
   - from: mgmt:contract/governance-to-existing-investor-relations-disclosure-policy
     to: mgmt:term/disclosure-gate
     type: relates_to
@@ -32049,12 +32064,6 @@ edges:
     type: relates_to
     props:
       role: "shared-meaning"
-  - from: mgmt:capability/role-and-pay-frameworks
-    to: bss:capability/cost-allocation
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Adjusting published pay for inflation)"
-      note: "Stage 1 comes before stage 2; no source says what stage 1 hands over, so not requires."
   - from: mgmt:contract/governance-to-tmlu-facilitation-tmlu-procedures
     to: mgmt:term/tmlu-procedures
     type: relates_to
@@ -32516,18 +32525,6 @@ edges:
       basis: "ontologies/management/domain-models/journey-map.md"
       note: "Order only: stage 5 before stage 6; no source says a filing can only follow an agreed term sheet."
   - from: mgmt:capability/offering-filings
-    to: mgmt:capability/regulatory-filings-and-inspections
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md"
-      note: "Both in stage 6; how they divide the filing is not recorded."
-  - from: mgmt:capability/offering-filings
-    to: mgmt:capability/treasury-controls-administration
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md"
-      note: "Order only: stage 6 before stage 7."
-  - from: mgmt:capability/offering-filings
     to: mgmt:capability/investor-reporting
     type: precedes
     props:
@@ -32557,12 +32554,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise)"
       note: "Order only: stage 3 before stage 4. Whether the stage 3 clearance covers what is released in due diligence is not stated."
-  - from: mgmt:capability/regulatory-filings-and-inspections
-    to: mgmt:capability/offering-filings
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/capital-raise, stage 6)"
-      note: "Both in stage 6; no source makes one wait for the other or says what passes between them."
   - from: mgmt:capability/term-sheet-negotiation
     to: mgmt:capability/regulatory-filings-and-inspections
     type: precedes
@@ -32617,12 +32608,6 @@ edges:
     props:
       basis: "graph edge; Management context map, Payables to Accounting & financial reporting"
       note: "Settled and reconciled card spend is passed on for recording by team."
-  - from: mgmt:capability/team-purchase-payment
-    to: mgmt:capability/team-spend-reporting
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Order only: stage 3 before stage 4; whether supplier spend is in the spend report is open."
   - from: mgmt:capability/team-spend-reporting
     to: mgmt:capability/employee-expense-reimbursement
     type: requires
@@ -33046,12 +33031,6 @@ edges:
       basis: "mgmt:journey/portfolio-review-cycle stage 3; graph edge of company-benchmarking to Product portfolio management"
       note: "Both are used in stage 3; no source makes an approved comparison a condition of an investment case."
   - from: mgmt:capability/billing-service-configuration
-    to: pt:capability/billing-service-configuration
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (stage 6 and its gap)"
-      note: "Both in stage 6; the split between them is not drawn, so no source makes one wait for the other."
-  - from: mgmt:capability/billing-service-configuration
     to: pt:capability/billing-integration-operation
     type: parallel_with
     props:
@@ -33213,12 +33192,6 @@ edges:
       basis: "ontologies/management/domain-models/journey-map.md"
       note: "Stage 4 before stage 5."
   - from: mgmt:capability/workplace-technology-planning
-    to: mgmt:capability/vendor-sourcing-and-selection
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stages 1 and 2); mgmt:catalog/contract/vendor-sourcing-and-selection precondition 1"
-      note: "Requirements at stage 1, sourcing and contracting at stage 2. Whether approved system requirements are a condition of sourcing is not recorded, so not 'requires'."
-  - from: mgmt:capability/workplace-technology-planning
     to: mgmt:capability/hr-payroll-system-configuration
     type: parallel_with
     props:
@@ -33230,12 +33203,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stage 1)"
       note: "Same stage 1, 'Requirements with the owning function'."
-  - from: mgmt:capability/risk-assessment-and-treatment
-    to: mgmt:capability/delegated-limit-setting
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Setting and revising delegated limits, stages 2 and 3)"
-      note: "Stage 2 (risk and capital input) before stage 3 (drafting of the limits). No source says the drafting waits for the input, so not requires."
   - from: mgmt:capability/capital-allocation
     to: mgmt:capability/delegated-limit-setting
     type: precedes
@@ -33614,12 +33581,6 @@ edges:
       basis: "ontologies/management/knowledge-catalog/contracts/billing-provider-management.md; Management journey map, Contracting a vendor every product depends on"
       note: "Day-to-day work with the provider starts only once the signed contract is held in Procurement (precondition 1; that capability's guarantee 1); stage 5 to stage 6."
   - from: mgmt:capability/billing-provider-management
-    to: mgmt:capability/billing-service-configuration
-    type: parallel_with
-    props:
-      basis: "Management journey map, Contracting a vendor every product depends on, stage 6"
-      note: "Both in stage 6; no source makes one wait for the other."
-  - from: mgmt:capability/billing-provider-management
     to: mgmt:capability/company-software-administration
     type: parallel_with
     props:
@@ -33649,36 +33610,18 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
       note: "Order of the journey only (stage 2, then stage 3); whether drafting waits for an accepted assessment is open."
-  - from: mgmt:capability/supplier-risk-and-exit-planning
-    to: mgmt:capability/shared-vendor-contract-ownership
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
-      note: "Order of the journey only (stage 2, then stage 5)."
   - from: mgmt:capability/shared-vendor-contract-ownership
     to: tech:capability/standard-billing-integration
     type: precedes
     props:
       basis: "ontologies/management/domain-models/journey-map.md, Contracting a vendor every product depends on"
       note: "Order of the journey only (stage 5, then stage 6); whether a signed contract is a precondition is open."
-  - from: mgmt:capability/product-succession-and-retirement
-    to: mgmt:capability/refund-and-credit-issuance
-    type: precedes
-    props:
-      basis: "Management journey map, Financial wind-down of a retired, sold or transferred product"
-      note: "Order only: stage 1 before stage 2; the retirement decision is not the decision on a credit or refund."
   - from: mgmt:capability/product-sale-and-spin-off
     to: mgmt:capability/refund-and-credit-issuance
     type: precedes
     props:
       basis: "Management journey map, Financial wind-down of a retired, sold or transferred product"
       note: "Order only: stage 1 before stage 2."
-  - from: mgmt:capability/refund-and-credit-issuance
-    to: mgmt:capability/billing-service-configuration
-    type: parallel_with
-    props:
-      basis: "Management journey map, same journey, stage 2"
-      note: "Both in stage 2; no source says whether billing ends before or after the final credits and refunds."
   - from: mgmt:capability/refund-and-credit-issuance
     to: pt:capability/product-retirement-execution
     type: parallel_with
@@ -33746,29 +33689,11 @@ edges:
       basis: "Management journey map, same journey"
       note: "Order only: stage 5 before stage 6."
   - from: mgmt:capability/accounting-policy-maintenance
-    to: mgmt:capability/provision-and-liability-accounting
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 3)"
-      note: "Both are used in stage 3; whether a provision needs a published policy first is open, so no requires."
-  - from: mgmt:capability/accounting-policy-maintenance
-    to: mgmt:capability/fixed-asset-accounting
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 3)"
-      note: "Both are used in stage 3."
-  - from: mgmt:capability/accounting-policy-maintenance
     to: mgmt:capability/period-close
     type: precedes
     props:
       basis: "ontologies/management/domain-models/journey-map.md (period-close)"
       note: "Order only: stage 3 before stage 5."
-  - from: mgmt:capability/financial-fraud-controls
-    to: mgmt:capability/period-close
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (period-close, stage 5)"
-      note: "Both are used in stage 5; whether the lock waits on the controls is open."
   - from: mgmt:capability/team-and-consolidated-bookkeeping
     to: mgmt:capability/financial-fraud-controls
     type: precedes
@@ -33868,12 +33793,6 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/journey-map.md (self-service-subscription)"
       note: "Order only: stage 3 before stage 4."
-  - from: mgmt:capability/decision-conflict-handling
-    to: mgmt:capability/escalated-deadlock-resolution
-    type: precedes
-    props:
-      basis: "Management journey map, mgmt:journey/escalated-deadlock-resolution"
-      note: "Stage 5 before stage 6; mere order, whether the check is a condition is open."
   - from: mgmt:capability/escalated-deadlock-resolution
     to: mgmt:capability/team-decision-recording
     type: precedes
@@ -34301,12 +34220,6 @@ edges:
     props:
       basis: "graph relates_to edges (Enterprise risk officer on defence-direction); mgmt:catalog/contract/insurance-programme-management guarantee 3"
       note: "The insurance claim runs alongside the defence."
-  - from: mgmt:capability/insurance-programme-management
-    to: mgmt:capability/outside-counsel-instruction
-    type: precedes
-    props:
-      basis: "mgmt:journey/lawsuit-defence stages 4 and 5"
-      note: "Order only: stage 4 before stage 5; whether the insurer has a say in counsel is open."
   - from: mgmt:capability/defence-direction
     to: mgmt:capability/lawsuit-and-claim-intake
     type: requires
@@ -34374,12 +34287,6 @@ edges:
       basis: "mgmt:catalog/contract/outside-counsel-instruction precondition 1"
       note: "Precondition 1 (the claim is recorded) holds only because intake recorded it."
   - from: mgmt:capability/outside-counsel-instruction
-    to: mgmt:capability/corporate-purchasing
-    type: parallel_with
-    props:
-      basis: "mgmt:journey/lawsuit-defence stage 5; graph relates_to edge to mgmt:subdomain/procurement"
-      note: "Both are used at stage 5 and the graph names the engagement as handled as a corporate purchase; whether it is, and in which order, is open."
-  - from: mgmt:capability/outside-counsel-instruction
     to: mgmt:capability/supplier-invoice-processing
     type: precedes
     props:
@@ -34409,24 +34316,6 @@ edges:
     props:
       basis: "ontologies/management/knowledge-catalog/contracts/control-testing.md precondition 4"
       note: "Its precondition 4 (for the outside auditor's testing, Governance has arranged the outside auditor) holds only because of this capability."
-  - from: mgmt:capability/outside-auditor-arrangement
-    to: mgmt:capability/board-reporting
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Arranging the outside audit); ontologies/management/knowledge-catalog/contracts/board-reporting.md"
-      note: "Order of the journey (stage 1, then stage 3); board reporting takes the auditor's findings as an input when the auditor has reported, not as a numbered precondition."
-  - from: mgmt:capability/sales-tax-oversight
-    to: mgmt:capability/billing-provider-management
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Setting up a product or plan in central billing, stage 5)"
-      note: "Both are in stage 5 of the journey; no source says which waits for the other."
-  - from: mgmt:capability/finance-system-configuration
-    to: mgmt:capability/sales-tax-oversight
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Setting up a product or plan in central billing, stages 4 and 5)"
-      note: "Order only: stage 4 (mapping of the plan's revenue in the finance system) before stage 5."
   - from: mgmt:capability/budget-spend-tracking
     to: bss:capability/credit-and-refund-advice
     type: precedes
@@ -34814,12 +34703,6 @@ edges:
     props:
       basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor); mgmt:catalog/contract/mandatory-cross-team-change-coordination"
       note: "Journey order (stage 4, then stage 5); the accepted exit plan is an input. Not requires: an exit plan is not the decision to exit, whose owner is not set."
-  - from: mgmt:capability/consensus-decision-making
-    to: mgmt:capability/mandatory-cross-team-change-coordination
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md (Exiting or replacing a critical vendor, stage 4 gap)"
-      note: "Journey order only (stage 4, then stage 5); who decides the exit is a recorded gap."
   - from: mgmt:capability/mandatory-cross-team-change-coordination
     to: bss:capability/contract-ending-and-transfer-support
     type: precedes
@@ -35249,18 +35132,6 @@ edges:
     props:
       basis: "mgmt:journey/annual-financial-statements-and-audit stage 5"
       note: "Both in stage 5; no source orders them."
-  - from: mgmt:capability/certification-and-external-audits
-    to: mgmt:capability/standards-exception-and-non-conformance-handling
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
-      note: "Stage 4 (audit and findings recorded in Standards) before stage 5; no source says a finding starts this capability by itself"
-  - from: mgmt:capability/standards-exception-and-non-conformance-handling
-    to: mgmt:capability/control-remediation-follow-up
-    type: parallel_with
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md, Gaining and keeping a certification"
-      note: "Both in stage 5; no source orders them or splits the findings between them"
   - from: mgmt:contract/standards-to-product-engineering-exception-requests-and-decisions
     to: pt:term/approved-standard
     type: relates_to
@@ -35530,12 +35401,6 @@ edges:
     props:
       basis: "mgmt:journey/obligation-adoption; mgmt:catalog/contract/mandatory-cross-team-change-coordination (Inputs)"
       note: "Stage 4 before stage 6; coordination names Standards as the source of a forcing change from a standard or regulation, and only where one is needed."
-  - from: mgmt:capability/mandatory-cross-team-change-coordination
-    to: tech:capability/migration-method-development
-    type: precedes
-    props:
-      basis: "ontologies/management/domain-models/journey-map.md; tech:catalog/contract/migration-method-development precondition 1"
-      note: "Stage 2 (declaration) then stage 3 of the journey; not requires, because the capability also develops methods with no declared change, and whether it drafts the method of a declared change is open."
   - from: mgmt:capability/media-relations
     to: mgmt:capability/emergency-communications-coordination
     type: requires
@@ -35650,12 +35515,6 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/portability-pattern-capture.md; journey outcome"
       note: "Journey order, stage 8 then stage 9 ('lessons are captured once the change closes'); not triggers, because what closes a change is not recorded"
-  - from: mgmt:capability/service-standards-alignment
-    to: mgmt:capability/service-agreement-management
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md"
-      note: "Both at stage 5 of this journey; the Management lifecycle journey orders them (check at stage 3, agreement at stage 4), so the order for a new service is a question for the steward."
   - from: mgmt:capability/service-standards-alignment
     to: bss:capability/team-capacity-planning
     type: precedes
@@ -35779,24 +35638,12 @@ edges:
     props:
       basis: "mgmt:catalog/contract/ai-agent-standards-approval precondition 1"
       note: "There is nothing to decide without the proposal (precondition 1)."
-  - from: mgmt:capability/standards-publication-and-versioning
-    to: mgmt:capability/ai-agent-standards-approval
-    type: requires
-    props:
-      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/ai-agent-standards-approval guarantee 1"
-      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: tech:capability/backup-and-recovery-requirements-proposal
     type: requires
     props:
       basis: "mgmt:catalog/contract/backup-and-recovery-requirements-approval precondition 1"
       note: "There is nothing to decide without the proposal (precondition 1)."
-  - from: mgmt:capability/standards-publication-and-versioning
-    to: mgmt:capability/backup-and-recovery-requirements-approval
-    type: requires
-    props:
-      basis: "mgmt:catalog/contract/standards-publication-and-versioning precondition 1; mgmt:catalog/contract/backup-and-recovery-requirements-approval guarantee 1"
-      note: "Publication's precondition 1 is approval by an approving capability; approved requirements pass to it (guarantee 1)."
   - from: mgmt:capability/backup-and-recovery-requirements-approval
     to: tech:capability/standards-check-definition
     type: precedes
@@ -36222,12 +36069,6 @@ edges:
       basis: "ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change); tech:catalog/contract/design-system-maintenance"
       note: "The brand change is designed at stages 1 and 2 and published and rolled out at stage 5; order only, since whether a corporate change reaches the Technical Team's design systems is undecided."
   - from: mgmt:capability/cross-team-improvement-sharing
-    to: bss:capability/kaizen-and-gemba-walk-organization
-    type: requires
-    props:
-      basis: "graph description of mgmt:capability/cross-team-improvement-sharing; bss:catalog/contract/kaizen-and-gemba-walk-organization, Related capabilities"
-      note: "It shares 'through the kaizen and gemba walks organized in Business Support's Team & individual coaching'."
-  - from: mgmt:capability/cross-team-improvement-sharing
     to: bss:capability/cross-team-improvement-sharing
     type: parallel_with
     props:
@@ -36407,3 +36248,989 @@ edges:
     props:
       basis: "mgmt:catalog/contract/governance-report-handling guarantee 4; mgmt:catalog/contract/complainant-protection-and-support inputs; graph relates_to organizational-well-being; journey stage 3"
       note: "Handing the person reporting over starts protection and support; the protection contract's inputs name governance report handling."
+  - from: mgmt:journey/product-team-rebuild
+    to: bss:capability/tmlu-needs-identification
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:journey/product-team-rebuild
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/product-team-rebuild
+    to: pt:capability/tmlu-record-keeping
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: bss:capability/kaizen-and-gemba-walk-organization
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10)"
+      note: "A team's offer through cross-team improvement sharing starts a walk; a walk is optional and starts on a team's offer or request."
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Decision of a termination together with the CTO, by consensus, with no tie-breaker"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1); domain map, Decisions from review, \"Who decides a termination?\""
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Decision of a termination together with the CEO, by consensus, with no tie-breaker"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1); domain map, Decisions from review, \"Who decides a termination?\""
+  - from: mgmt:role/board-member
+    to: mgmt:capability/termination-decision
+    type: relates_to
+    props:
+      role: "Decision of a C-level executive's termination"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 1); domain map, Decisions from review, \"Who decides a termination?\""
+  - from: mgmt:capability/offboarding
+    to: mgmt:capability/payroll-processing
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
+      note: "Offboarding hands final pay to Payroll & benefits for every leaver."
+  - from: mgmt:capability/offboarding
+    to: mgmt:capability/joiner-and-leaver-setup
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
+      note: "Offboarding gives the leaver signal that starts joiner-and-leaver setup."
+  - from: mgmt:capability/offboarding
+    to: mgmt:capability/device-provisioning-and-lifecycle
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)"
+      note: "Offboarding starts the recovery of the leaver's devices."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: bss:capability/access-revocation
+    type: triggers
+    props:
+      basis: "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)"
+      note: "Joiner and leaver setup triggers access revocation for a leaver, a move and a hire that does not go ahead."
+  - from: mgmt:capability/exit-feedback-collection
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)"
+      note: "Exit feedback is asked before access is recovered."
+  - from: mgmt:journey/collective-separation
+    to: mgmt:capability/well-being-programmes
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:role/employee-relations-investigator
+    to: mgmt:capability/corrective-outcome-decisions
+    type: relates_to
+    props:
+      role: "Investigation findings behind the outcome; someone other than the investigator decides it"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)"
+  - from: mgmt:journey/tax-obligation-in-new-jurisdiction
+    to: mgmt:capability/payroll-tax-withholding
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/technical-team-placement
+    to: tech:capability/graduate-intake
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/employee-transfer-between-teams
+    to: tech:capability/advancement-and-transfer-reporting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/employee-transfer-between-teams
+    to: mgmt:capability/advancement-outcome-intake
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/yearly-pay-rate-adjustment
+    to: mgmt:capability/role-and-pay-frameworks
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/long-absence
+    to: pt:capability/long-absence-cover
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1, 2)"
+      note: "The capital allocation is agreed by the Management Team's consensus."
+  - from: mgmt:capability/capital-allocation
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "After consensus, the board approves the allocation through Board reporting."
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "Borrowing is agreed by the Management Team's consensus."
+  - from: mgmt:capability/credit-facility-management
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "After consensus, the board approves the borrowing through Board reporting."
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)"
+      note: "Capital-raise terms are agreed by consensus and then approved by the board through Board reporting."
+  - from: mgmt:capability/term-sheet-negotiation
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)"
+      note: "Every outward raise document passes the compliance gate."
+  - from: mgmt:capability/finance-system-configuration
+    to: mgmt:capability/capital-allocation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 3)"
+      note: "A finance-system configuration change is made only after the allocation is approved and an envelope needs new accounts or forms."
+  - from: mgmt:capability/cash-flow-and-treasury-management
+    to: mgmt:capability/credit-facility-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "Cash flow and treasury management tracks facility headroom."
+  - from: mgmt:capability/treasury-controls-administration
+    to: mgmt:capability/payment-run-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "Treasury controls administration releases a run that payment-run planning has scheduled."
+  - from: mgmt:capability/supplier-payment
+    to: mgmt:capability/treasury-controls-administration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "A payment is made only in a run released under the bank mandate."
+  - from: mgmt:capability/team-purchase-payment
+    to: mgmt:capability/treasury-controls-administration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4)"
+      note: "A payment is made only in a run released under the bank mandate."
+  - from: mgmt:capability/team-purchase-payment
+    to: pt:capability/product-retirement-execution
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
+      note: "At a product's end, product retirement execution hands the final invoices to Payables."
+  - from: mgmt:capability/team-spend-reporting
+    to: mgmt:capability/team-purchase-payment
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)"
+      note: "Payables sends one spend report, which includes the team's supplier spend."
+  - from: mgmt:capability/role-and-pay-frameworks
+    to: mgmt:capability/role-competency-definition
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)"
+      note: "Competencies are published with each role, so a role is published only with its competencies."
+  - from: mgmt:capability/company-card-administration
+    to: pt:capability/product-retirement-execution
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
+      note: "At a product's end, product retirement execution hands the paying cards to company card administration."
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:capability/customer-off-boarding
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)"
+      note: "A subscription stopped past a set period ends, and Customer success & accounts carries out off-boarding."
+  - from: mgmt:capability/non-payment-service-stop
+    to: pt:capability/billing-integration-operation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)"
+      note: "Revenue collection sets the stop or resumption, and the product's billing integration applies it automatically and reports back."
+  - from: mgmt:capability/billing-service-configuration
+    to: mgmt:capability/refund-and-credit-issuance
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)"
+      note: "At a wind-down, billing ends after refunds."
+  - from: mgmt:capability/refund-and-credit-issuance
+    to: mgmt:capability/product-succession-and-retirement
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)"
+      note: "At a wind-down, unused prepayments are refunded by rule under the retirement decision."
+  - from: mgmt:capability/period-close
+    to: mgmt:capability/financial-fraud-controls
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)"
+      note: "A period locks only when every alert is cleared or carried forward with a reason."
+  - from: mgmt:capability/company-card-administration
+    to: mgmt:capability/financial-fraud-controls
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)"
+      note: "A held payment or claim is released by a role other than the requester."
+  - from: mgmt:capability/employee-expense-reimbursement
+    to: mgmt:capability/financial-fraud-controls
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)"
+      note: "A held payment or claim is released by a role other than the requester."
+  - from: mgmt:capability/provision-and-liability-accounting
+    to: mgmt:capability/accounting-policy-maintenance
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)"
+      note: "Entries require a policy in force."
+  - from: mgmt:capability/fixed-asset-accounting
+    to: mgmt:capability/accounting-policy-maintenance
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)"
+      note: "Entries require a policy in force."
+  - from: mgmt:capability/accounting-policy-maintenance
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)"
+      note: "A material accounting policy needs the Management Team's consensus."
+  - from: mgmt:capability/statutory-financial-filing
+    to: mgmt:capability/financial-statement-preparation
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 12)"
+      note: "Filings that need final figures require board-approved statements from Financial statement preparation."
+  - from: mgmt:journey/product-billing-setup
+    to: mgmt:capability/billing-service-configuration
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:capability/offering-filings
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)"
+      note: "Offering filings are submitted after the compliance gate clears them."
+  - from: mgmt:capability/offering-filings
+    to: mgmt:capability/treasury-controls-administration
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)"
+      note: "New investor relations hands the investor to Existing investor relations after the capital is received; filing timing follows the law, not the receipt."
+  - from: mgmt:capability/billing-service-configuration
+    to: pt:capability/billing-service-configuration
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)"
+  - from: mgmt:journey/card-chargeback
+    to: pt:capability/customer-contract-register
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:role/chief-executive-officer
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: relates_to
+    props:
+      role: "Binding decisions in an emergency in the CEO's domain, for its duration only, reviewed afterwards; acts for the CTO if the CTO is unavailable"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1); domain map, Decisions from review, row on emergencies that cannot wait"
+  - from: mgmt:role/chief-technology-officer
+    to: mgmt:capability/emergency-declaration-and-coordination
+    type: relates_to
+    props:
+      role: "Binding decisions in an emergency in the CTO's domain, for its duration only, reviewed afterwards; acts for the CEO if the CEO is unavailable"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1); domain map, Decisions from review, row on emergencies that cannot wait"
+  - from: mgmt:journey/customer-data-loss-risk-report
+    to: pt:capability/customer-data-loss-handling
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:journey/customer-data-loss-risk-report
+    to: mgmt:capability/enterprise-risk-register
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:capability/risk-assessment-and-treatment
+    to: mgmt:capability/enterprise-risk-register
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)"
+      note: "A risk is entered in the register before it is assessed."
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:capability/risk-assessment-and-treatment
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)"
+      note: "Risk assessment and treatment supplies the conditions the risk position requires."
+  - from: mgmt:journey/product-sale-or-spin-off
+    to: mgmt:capability/outbound-disclosure-compliance-check
+    type: uses
+    props:
+      stage: 7
+  - from: mgmt:journey/government-inquiry-response
+    to: mgmt:capability/outside-counsel-instruction
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:journey/government-inquiry-response
+    to: mgmt:capability/dispute-settlement-and-resolution
+    type: uses
+    props:
+      stage: 6
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/above-limit-contract-signature
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)"
+      note: "A settlement above a delegated limit is signed in Governance."
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:capability/corporate-purchasing
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)"
+      note: "Counsel is engaged through Corporate purchasing in Procurement."
+  - from: mgmt:capability/outside-counsel-instruction
+    to: mgmt:capability/insurance-programme-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)"
+      note: "Where a claim is insured, counsel follows the policy's consent terms, checked through Insurance programme management."
+  - from: mgmt:capability/dispute-settlement-and-resolution
+    to: mgmt:capability/insurance-programme-management
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)"
+      note: "Where a claim is insured, settlement follows the policy's consent terms, checked through Insurance programme management."
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      role: "source of matters referred straight to Disputes & claims from Employment & separation"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: "source of matters referred straight to Disputes & claims from Accounting & financial reporting"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"
+  - from: mgmt:capability/lawsuit-and-claim-intake
+    to: pt:subdomain/customer-success-accounts
+    type: relates_to
+    props:
+      role: "source of matters referred straight to Disputes & claims from a Product Team's Customer success & accounts"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)"
+  - from: mgmt:capability/ai-agent-standards-approval
+    to: mgmt:capability/technical-standards-approval
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)"
+      note: "AI agent requirements are reviewed, then decided in Standards by consensus with the CTO's agreement."
+  - from: mgmt:capability/backup-and-recovery-requirements-approval
+    to: mgmt:capability/technical-standards-approval
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)"
+      note: "Backup and recovery requirements are reviewed, then decided in Standards by consensus with the CTO's agreement."
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: tech:capability/cross-team-migration-method
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)"
+      note: "The declaration that a change is mandatory triggers the Technical Team's method."
+  - from: mgmt:journey/supplier-exit
+    to: mgmt:capability/corporate-continuity-planning
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:capability/shared-vendor-contract-ownership
+    to: mgmt:capability/supplier-risk-and-exit-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, 6)"
+      note: "Procurement holds the contract once the risk assessment and exit plan are prepared and the CTO has agreed them."
+  - from: mgmt:capability/sourcing-strategy-and-spend-overview
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      role: "destination of a team vendor's risk"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)"
+  - from: mgmt:capability/service-performance-review
+    to: mgmt:capability/service-agreement-management
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)"
+      note: "A lasting shortfall feeds an agreement change."
+  - from: mgmt:capability/vendor-sourcing-and-selection
+    to: mgmt:capability/workplace-technology-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)"
+      note: "The owning function states and accepts an internal system's or device's requirements before sourcing."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:capability/corporate-purchasing
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)"
+      note: "A missing licence starts a corporate purchase, and set-up waits for it."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: mgmt:capability/break-glass-access-custody
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)"
+      note: "A sole-held account goes into break-glass custody first."
+  - from: mgmt:capability/joiner-and-leaver-setup
+    to: bss:capability/legal-hold-handling
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)"
+      note: "No account is closed, licence released or device wiped until the legal hold check clears."
+  - from: mgmt:journey/mandatory-cross-team-change
+    to: tech:capability/technology-transfer-experiments
+    type: uses
+    props:
+      stage: 3
+  - from: mgmt:journey/product-ontology-guideline-approval
+    to: tech:capability/standards-proposal-drafting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:capability/mandatory-cross-team-change-coordination
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4, 5)"
+      note: "The Management Team decides an exit, and declares a change mandatory, by consensus."
+  - from: mgmt:capability/standards-publication-and-versioning
+    to: tech:capability/standards-publication-and-guidance
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)"
+      note: "Standards publishes the approved text; Technical standards then publishes guidance naming the testable checks."
+  - from: mgmt:capability/supplier-risk-and-exit-planning
+    to: tech:capability/recommended-component-watch
+    type: precedes
+    props:
+      basis: "ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)"
+      note: "Supplier risk and exit planning feeds findings into the watch."
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: bss:capability/escalation-process-history
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7, other 17)"
+      note: "Escalated deadlock resolution asks Business Support for the steps already taken."
+  - from: mgmt:capability/escalated-deadlock-resolution
+    to: mgmt:capability/decision-conflict-handling
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)"
+      note: "The conflict-of-interest check is applied before an escalated deadlock is resolved."
+  - from: mgmt:capability/above-limit-contract-signature
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "A company-level transaction or product sale is signed only on the board's resolution."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "A company-level transaction or product sale is signed only on the board's resolution."
+  - from: mgmt:capability/product-sale-and-spin-off
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "A company-level transaction or product sale is signed only on the board's resolution."
+  - from: mgmt:capability/corporate-restructuring-and-transactions
+    to: mgmt:capability/due-diligence-support
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Counterparty diligence is led from Strategy with Due diligence support."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/corporate-restructuring-and-transactions
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Nothing is announced before signature."
+  - from: mgmt:capability/internal-corporate-announcements
+    to: mgmt:capability/product-sale-and-spin-off
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Nothing is announced before signature."
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:capability/product-sale-and-spin-off
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Nothing is announced before signature."
+  - from: mgmt:capability/corporate-communications
+    to: mgmt:capability/above-limit-contract-signature
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)"
+      note: "Notices are sent after signing; nothing is announced before signature."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:capability/corporate-purchasing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+      note: "The outside auditor is ordered through Procurement."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:capability/board-reporting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+      note: "The outside auditor reports to the board."
+  - from: mgmt:capability/outside-auditor-arrangement
+    to: mgmt:capability/control-remediation-follow-up
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+      note: "Governance passes the outside auditor's findings to Compliance."
+  - from: mgmt:role/board-member
+    to: mgmt:capability/signing-authority-register
+    type: relates_to
+    props:
+      role: "Approval of changes to the list of who may bind the corporation"
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)"
+  - from: mgmt:capability/ip-ownership-and-assignment-approval
+    to: mgmt:capability/product-sale-and-spin-off
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)"
+      note: "A sale's assignments wait for the decision to sell and the draft IP clauses."
+
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)"
+      note: "The signal goes to workforce planning, which sizes the measure in aggregate; the measure then names the people."
+  - from: mgmt:capability/corporate-purchasing
+    to: mgmt:capability/corporate-capital-spending-planning
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)"
+      note: "The recorded capital decision goes to Procurement and is what Corporate purchasing waits for."
+  - from: mgmt:capability/team-work-planning
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)"
+      note: "The work plan is approved by the members' consensus."
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:capability/member-departure-handover
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)"
+      note: "Responsibilities & TMLUs decides by consensus who takes each responsibility; the handover lists and carries out."
+  - from: mgmt:capability/responsibility-coverage-review
+    to: mgmt:capability/responsibility-allocation
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5, 6)"
+      note: "A coverage finding is proposed and confirmed before a gap is reallocated."
+  - from: mgmt:capability/responsibility-allocation
+    to: mgmt:capability/membership-needs-assessment
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5, 6)"
+      note: "Only a gap that reallocation has not closed goes to Membership & hiring."
+  - from: mgmt:capability/cross-team-improvement-sharing
+    to: mgmt:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4)"
+      note: "The team decides by consensus which of its improvements are shown."
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: part_of
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:capability/service-agreement-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Service Management 5)"
+      note: "Agreement of a new service waits for the check against the service standards."
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: bss:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: tech:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/service-performance-review
+    to: tech:capability/team-work-planning
+    type: uses
+    props:
+      stage: 4
+  - from: mgmt:capability/obligations-register-publication
+    to: mgmt:capability/mandatory-cross-team-change-coordination
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)"
+      note: "Compliance declares a change whose basis is a legal obligation; Shared services management then publishes and tracks it."
+  - from: mgmt:capability/consensus-decision-making
+    to: mgmt:capability/team-decision-recording
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)"
+      note: "The team's consensus outcome is itself the entry in the decision record; the existing requires edge from team-decision-recording stays."
+  - from: mgmt:capability/signing-authority-register
+    to: bss:role/delegated-contract-signatory
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)"
+      role: "Governance's list names the Contract support role that signs within the limit"
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:specification/controller-fraud-outside-investigation
+    type: documented_by
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:contract/controller-fraud-outside-investigation
+    type: documented_by
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:specification/financing-counsel-instruction
+    type: documented_by
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:contract/financing-counsel-instruction
+    type: documented_by
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:specification/calculated-allocation-confirmation
+    type: documented_by
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:contract/calculated-allocation-confirmation
+    type: documented_by
+  - from: mgmt:capability/risk-appetite-setting
+    to: mgmt:specification/risk-appetite-setting
+    type: documented_by
+  - from: mgmt:capability/risk-appetite-setting
+    to: mgmt:contract/risk-appetite-setting
+    type: documented_by
+  - from: mgmt:capability/above-limit-price-decision
+    to: mgmt:specification/above-limit-price-decision
+    type: documented_by
+  - from: mgmt:capability/above-limit-price-decision
+    to: mgmt:contract/above-limit-price-decision
+    type: documented_by
+  - from: mgmt:capability/corporate-bonus-rule-setting
+    to: mgmt:specification/corporate-bonus-rule-setting
+    type: documented_by
+  - from: mgmt:capability/corporate-bonus-rule-setting
+    to: mgmt:contract/corporate-bonus-rule-setting
+    type: documented_by
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: mgmt:specification/member-tmlu-record-keeping
+    type: documented_by
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: mgmt:contract/member-tmlu-record-keeping
+    type: documented_by
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:subdomain/compliance
+    type: part_of
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:role/compliance-officer
+    type: owned_by
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:capability/corporate-purchasing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
+      note: "The investigator is engaged before it is instructed (contract guarantee 2)."
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:capability/financial-fraud-investigation
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
+      role: "replaces it where the suspected person is the Financial controller"
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:subdomain/employment-separation
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
+      role: "handling of the conduct outcome"
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:subdomain/disputes-claims
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
+      role: "destination of a loss that becomes a claim"
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:subdomain/enterprise-risk
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
+      role: "destination of the loss for risk reporting and insurance"
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:policy/fraud-controls-operated-in-finance-under-compliance-strategy
+    type: governed_by
+  - from: mgmt:capability/controller-fraud-outside-investigation
+    to: mgmt:policy/disputes-and-claims-handled-in-disputes-claims
+    type: governed_by
+  - from: mgmt:journey/suspected-financial-fraud
+    to: mgmt:capability/controller-fraud-outside-investigation
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)"
+      stage: 4
+      branch: "the suspected person is the Financial controller"
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:subdomain/capital-planning
+    type: part_of
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:role/treasurer
+    type: owned_by
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:capability/corporate-purchasing
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)"
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:capability/term-sheet-negotiation
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)"
+      role: "counsel supports the financing documents"
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:capability/offering-filings
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)"
+      role: "counsel supports the financing documents"
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:capability/credit-facility-management
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)"
+      role: "counsel supports the financing documents"
+  - from: mgmt:journey/capital-raise
+    to: mgmt:capability/financing-counsel-instruction
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)"
+      stage: 5
+  - from: mgmt:journey/credit-facility-lifecycle
+    to: mgmt:capability/financing-counsel-instruction
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)"
+      stage: 3
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: bss:capability/profit-participation-calculation
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)"
+      role: "returns the calculated allocation; issues the figures only after the confirmation"
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:capability/profit-participation-rule-setting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)"
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:policy/profit-participation-rules-set-by-management-applied-by-business-support
+    type: governed_by
+  - from: mgmt:journey/profit-participation-determination
+    to: mgmt:capability/calculated-allocation-confirmation
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-077)"
+      stage: 3
+  - from: mgmt:capability/risk-appetite-setting
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/risk-appetite-setting
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:capability/delegated-limit-setting
+    to: mgmt:capability/risk-appetite-setting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)"
+  - from: mgmt:capability/risk-appetite-reporting
+    to: mgmt:capability/risk-appetite-setting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)"
+      note: "risk-appetite-reporting stays a report only"
+  - from: mgmt:capability/risk-appetite-setting
+    to: mgmt:capability/board-reporting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)"
+      role: "the draft goes to the board; its approval comes back"
+  - from: mgmt:capability/above-limit-price-decision
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/above-limit-price-decision
+    to: mgmt:role/chief-executive-officer
+    type: owned_by
+  - from: mgmt:capability/above-limit-price-decision
+    to: mgmt:capability/delegated-limit-setting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)"
+      role: "the limit it works within; changed only there"
+  - from: mgmt:capability/above-limit-price-decision
+    to: mgmt:capability/above-limit-contract-signature
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)"
+      role: "the counterpart for a contract"
+  - from: mgmt:capability/corporate-bonus-rule-setting
+    to: mgmt:subdomain/governance
+    type: part_of
+  - from: mgmt:capability/corporate-bonus-rule-setting
+    to: mgmt:role/governance-rules-steward
+    type: owned_by
+  - from: mgmt:capability/bonus-payout
+    to: mgmt:capability/corporate-bonus-rule-setting
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050)"
+  - from: mgmt:capability/corporate-bonus-rule-setting
+    to: mgmt:capability/profit-participation-rule-setting
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050)"
+      role: "kept distinct; that one holds the rules for each team's share"
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: mgmt:subdomain/responsibilities-tmlus
+    type: part_of
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: mgmt:role/management-responsibilities-steward
+    type: owned_by
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)"
+      role: "the TMLU procedures and termination-case originals"
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: bss:subdomain/records-management-retention
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)"
+      role: "the retention and legal-hold rules the team carries out on the records it keeps"
+  - from: mgmt:role/governance-rules-steward
+    to: mgmt:capability/member-tmlu-record-keeping
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)"
+  - from: mgmt:capability/member-tmlu-agreement
+    to: mgmt:capability/member-tmlu-record-keeping
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)"
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: mgmt:policy/tmlu-procedures-and-originals-sit-in-governance
+    type: governed_by
+  - from: mgmt:journey/mgmt-member-tmlu
+    to: mgmt:capability/member-tmlu-record-keeping
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)"
+      stage: 3
+  - from: mgmt:capability/technical-team-placement
+    to: tech:capability/placed-person-admission
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-063)"
+  - from: mgmt:capability/conditions-of-employment-publication
+    to: mgmt:capability/obligations-register-publication
+    type: relates_to
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)"
+      role: "source of a legally required condition"
+  - from: mgmt:journey/hiring-procedure-maintenance
+    to: bss:capability/people-practice-materials-feedback
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)"
+      stage: 1
+  - from: mgmt:journey/mgmt-member-hiring
+    to: mgmt:capability/responsibility-allocation
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-069)"
+      stage: 1
+  - from: mgmt:capability/offer-of-employment
+    to: mgmt:capability/pre-employment-background-check
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)"
+  - from: mgmt:capability/employment-eligibility-verification
+    to: mgmt:capability/employment-agreements
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)"
+  - from: mgmt:journey/new-venture-to-running-team
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)"
+      stage: 5
+  - from: mgmt:journey/new-venture-to-running-team
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)"
+      stage: 5
+  - from: mgmt:journey/product-team-rebuild
+    to: mgmt:capability/conditions-of-employment-publication
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)"
+      stage: 3
+  - from: mgmt:journey/product-team-rebuild
+    to: mgmt:capability/employment-eligibility-verification
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)"
+      stage: 3
+  - from: mgmt:journey/certification-and-external-audit
+    to: tech:capability/standards-exception-advice
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-072)"
+      stage: 5
+  - from: mgmt:journey/workplace-leaver-recovery
+    to: bss:capability/legal-hold-handling
+    type: uses
+    props:
+      stage: 5
+  - from: mgmt:capability/financing-counsel-instruction
+    to: mgmt:policy/corporate-buying-sits-in-procurement
+    type: governed_by
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: pt:policy/team-keeps-its-own-tmlu-records
+    type: governed_by
+  - from: mgmt:capability/member-tmlu-record-keeping
+    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
+    type: governed_by

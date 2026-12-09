@@ -11,6 +11,13 @@ sources:
   - ontologies/management/knowledge-catalog/glossary.md (Investor record, Prospective investor)
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
 ---
 
 # Offering filings
@@ -77,7 +84,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/offering-filings.md`](../contracts/offering-filings.md) (draft). No cross-domain contract was written: the filing goes to an external party; the investor handover is inside the domain; the row "Compliance to New investor relations, Securities and offering rules" is for Compliance to write, as the owner of what is exposed; and no context-map row links External legal counsel to New investor relations (Open questions 3).
+[`../contracts/offering-filings.md`](../contracts/offering-filings.md) (draft). No cross-domain contract was written: the filing goes to an external party; the investor handover is inside the domain; the row "Compliance to New investor relations, Securities and offering rules" is for Compliance to write, as the owner of what is exposed; and the link between External legal counsel and New investor relations (instruction out, advice, drafts and filings back) is a two-way external-party link through the anti-corruption layer, not a cross-domain contract (leftover L5; Open questions 3).
 
 ## Personal data
 
@@ -89,10 +96,10 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **How an offering filing is divided between this capability and Compliance's Regulatory filings and inspections.** The context map connects securities regulators to New investor relations for offering filings and to Compliance for regulators and government agencies in general; the journey uses both capabilities in stage 6. Which one submits, and which one answers the regulator afterwards, is not recorded. See the run notes, conflicts.
+1. **Settled (Finance & Investor Relations 14, 7 December 2026):** New investor relations submits offering filings after outside counsel prepares them and the compliance gate clears them; every outward raise document passes the gate; Compliance takes over any regulator inquiry. Stage 6 drops Regulatory filings and inspections unless another notice falls due (a graph change, listed in the knock-on notes).
 2. Which filings an offering needs, with which regulators, and by when. No source in the RAG; the states where investors are located are not listed.
-3. How the outside legal service is engaged and instructed: the context map links External legal counsel to Governance, Compliance and Disputes & claims only.
-4. When an investor counts as committed (an agreed term sheet, signed financing documents, capital received). The handover rests on it; the journey places the handover at stage 8, after the capital is received.
+3. **Route settled (conflict 26, confirmed 9 December 2026):** counsel for financing documents and offering filings is engaged through Corporate purchasing (Procurement), instructed by Finance & Investor Relations, with the checks in proportion and urgent engagements not gated; Business Support's Legal supports the terms. Risk & Compliance's route for disputes and inquiries is unchanged; Compliance leads regulator inquiries; a financing that becomes a dispute passes to Disputes & claims. No role id is added. **Instructing subdomain settled (point 5, confirmed 9 December 2026):** by the matter, one instructing subdomain is named and recorded for each engagement, and Finance & Investor Relations decides which applies. For an offering to new investors it is New investor relations; a matter spanning two subdomains still has one named. Legal advises and does not instruct. **Leftover L5 (confirmed 9 December 2026):** the context map draws a two-way link through the anti-corruption layer from New investor relations, Capital planning and Existing investor relations to External legal counsel (instruction from the one named instructing subdomain; advice, drafts and filings back), replacing the one-way row from counsel to New investor relations; the engagement stays on Procurement's Suppliers row. **Decided (open register items mgmt-056 and mgmt-057, confirmed 9 December 2026):** `mgmt:capability/outside-counsel-instruction` is not widened; the instructing is done in the new capability `mgmt:capability/financing-counsel-instruction` in Capital planning (candidate), and Governance's transaction row excludes financings, which the one named Finance & Investor Relations subdomain instructs. Which role instructs stays a parked role question (open register item mgmt-111).
+4. **Settled (Finance & Investor Relations 15):** an investor is committed once the financing documents are signed; the handover follows the receipt of the capital (stage 8 after 7); filing timing follows the law, not the receipt; if capital falls short the investor stays with New investor relations.
 5. What is handed over, and what the investor record holds.
 6. Whether a filing names persons, and which safeguards then apply.
 7. Whether anyone beyond the accountable role holder approves a filing (the board, the CEO, a person on the signing list), and who signs it for the company.

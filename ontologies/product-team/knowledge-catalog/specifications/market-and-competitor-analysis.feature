@@ -9,9 +9,10 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Proposing a new product or ontology", stage 2;
 #          "Study of the market and competitors"; "Gathering of market, usage and cost evidence");
 #          ontologies/product-team/knowledge-graph/graph.yaml (the capability, its mode and mode reason, its role edges);
-#          ontologies/business-support/knowledge-graph/graph.yaml (bss:capability/market-and-competitor-research-methods, mode reason)
-# Not specified because undecided: whether the capability covers the market of a new product idea and how its study
-#          reaches the opportunity assessment; what a study must contain and whether it must follow a published method;
+#          ontologies/business-support/knowledge-graph/graph.yaml (bss:capability/market-and-competitor-research-methods, mode reason);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8 and 9; Product Evolution 9)
+# Not specified because undecided: the context-map row by which a study reaches the opportunity assessment;
+#          what a study must contain and whether it must follow a published method;
 #          which sources of evidence about competitors may be used; whether a study may name a person; when a study is
 #          too old to rely on; whether the team agrees a study by consensus.
 #          See Open questions in capabilities/market-and-competitor-analysis.md.
@@ -44,3 +45,21 @@ Feature: Market and competitor analysis
     When the Product Team considers its positioning, its prices or a new product
     Then no positioning and no price is set by the market study
     And no venture is authorized by the market study
+
+  Scenario: A study not approved does not inform an opportunity assessment
+    Given a market study has been prepared for a new product idea
+    And the Business analyst has not approved the market study
+    When the market study is asked for to inform the assessment of the opportunity
+    Then the market study does not inform the assessment
+
+  Scenario: A market study for a new product idea is used where it exists
+    Given a new product idea is being assessed
+    When Marketing has studied the new market and the Business analyst has approved the study
+    Then the assessment of the opportunity uses the study
+    And where no approved study exists the assessment goes ahead without one
+
+  Scenario: A market study records its method and version
+    Given a market study is prepared for a new product with no history
+    When the market study is recorded
+    Then it states the method and the version used
+    And it gives market evidence and baselines recorded as starting values without judgement

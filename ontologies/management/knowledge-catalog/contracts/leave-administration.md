@@ -20,6 +20,10 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079)
 ---
 
 # Leave administration: capability contract
@@ -35,7 +39,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | The leave benefits that are administered | Which leave Durion offers. Open: none is recorded (entry, open question 3) | Organizational well-being | no | when an entitlement is worked out |
 | A request for leave, or leave taken | A fact about the employee's leave. Open: whether anyone agrees the timing (entry, open question 5) | The employee; held in Payroll & benefits | yes | when leave is recorded |
 | That an employee will be or has been away for a long period | A fact about the employee. Open: what makes an absence long, and from whom the notice comes | Open; held in Payroll & benefits | yes | in a long absence |
-| That the person is leaving, and when the employment ends | The ending of the person's pay and benefits. Open: the date, and whether it comes from offboarding or termination execution (entry, open question 2) | Employment & separation (offboarding) | yes | at separation |
+| That the person is leaving, and when the employment ends | The ending of the person's pay and benefits, for every leaver (steward survey Human Resources 2). Open: the date | Employment & separation (offboarding) | yes | at separation |
 
 ## Outputs
 
@@ -44,7 +48,10 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | The leave record | Leave requested, taken and remaining for the employee | Payroll & benefits; held there | yes |
 | What the leave means for pay and benefits | Leave taken in a pay period, for application to pay and benefits. Open: its content (entry, open question 8) | Payroll processing and benefits administration (Payroll & benefits) | yes |
 | The remaining leave balance at separation | The balance up to the end of employment, for the settlement of final pay. Open: whether it is paid (entry, open question 1) | Payroll processing (Payroll & benefits); Employment & separation (graph: "settlement of leave balances at separation") | yes |
-| Notice of an absence to the member's team | Open: no context-map row carries it; never the reason is the teams' own wording, not decided here (entry, open question 6) | Open (Responsibilities & TMLUs and Project management of the member's own team) | Open |
+| Notice of a long absence, of the return and of a non-return to the member's team | That the member is away from a date, that the member has returned, and that the member has not returned; fact only, never the reason (steward survey Human Resources 16; open register mgmt-079: Payroll & benefits (leave administration) sends the non-return notice, and Employment & separation only records the non-return). No context-map row carries it | Responsibilities & TMLUs of the member's own team | yes |
+| The facts of an incident, for Compliance | De-identified facts (steward survey Human Resources 16) | Compliance | no |
+| A request for an accommodation on return | That an accommodation is needed | Organizational well-being (steward survey Human Resources 16) | yes |
+| That the person has not returned from a long absence | A fact about the employee | Employment & separation, which records the non-return (steward survey Human Resources 16) | yes |
 
 ## Preconditions
 
@@ -60,6 +67,9 @@ Promises an employee that their leave requested, taken and remaining is recorded
 4. In a long absence the leave is administered in Payroll & benefits; the reallocation of the absent member's responsibilities and the planning of cover stay in the member's own team, and leave administration allocates no responsibility ("In a long absence the leave is administered here and the cover is planned in the member's team"; Decisions from review, "Where does a team member's long absence sit?").
 5. The leave record, and the reason for a leave, stay inside Human Resources (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario; what a team is told is open).
 6. A leave balance is settled for a departure only; a team's removal of a member alone settles nothing (entry, Rules it depends on; offboarding contract, guarantee 4; no scenario of its own).
+7. At the start of a long absence and at the return, Payroll & benefits tells the member's team the fact only, never the reason ("The team is told the fact of a long absence and of the return"; steward survey Human Resources 16).
+8. An enquiry about health or leave is put to a person first; facts of an incident that go to Compliance are de-identified ("A health or leave enquiry goes to a person first"; steward survey Human Resources 16).
+9. A need for an accommodation on return is passed to Organizational well-being, and a non-return is passed to Employment & separation to be recorded; leave administration ends no employment ("A non-return is recorded in Employment & separation"; steward survey Human Resources 16).
 
 ## Error behaviour
 
@@ -75,8 +85,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | Leave is requested that the person is not entitled to | `mgmt.undecided.leave-outside-entitlement` | The request is recorded as requested; nothing is granted or refused on this contract | Stops and raises the open question (entry, open question 5) |
 | Whether anyone must agree the timing of a leave is asked | `mgmt.undecided.leave-timing-agreement` | The request is recorded as requested | Stops and raises the open question (journey gap) |
 | Whether an absence is a long absence is asked | `mgmt.undecided.long-absence-not-defined` | No length is assumed | Stops and raises the open question (entry, open question 7) |
-| What the member's team is told of a leave or a long absence, by whom or when, is asked | `mgmt.undecided.absence-notice-to-team` | Nothing about the person's leave is passed to the team (guarantee 5) | Stops and raises the open question (entry, open question 6) |
-| The person does not return from a long absence | `mgmt.undecided.no-return-from-long-absence` | The employment is not ended by leave administration | Stops and raises the open question; a resignation starts in the member's team, and only the Management Team ends employment |
+| What the member's team is told of ordinary leave is asked | `mgmt.undecided.absence-notice-to-team` | Nothing about the person's leave is passed to the team beyond guarantee 7 | Stops and raises the open question (entry, open question 6) |
 
 ## Rules enforced
 
@@ -95,7 +104,7 @@ Promises an employee that their leave requested, taken and remaining is recorded
 | Leave administration | requires | Offboarding (`mgmt:capability/offboarding`) | Precondition 3: the balance is stated for settlement only once offboarding has passed on the ending of pay and benefits (offboarding contract, guarantee 2; journey stages 2 and 4) |
 | Leave administration | precedes | Payroll processing (`mgmt:capability/payroll-processing`) | The balance is stated before final pay is settled (graph description, "applies it to pay"; in `mgmt:journey/payroll-run` the collection of leave is stage 1 and the calculation of pay stage 3). Both are in stage 4 of this journey |
 | Leave administration | parallel_with | Benefits administration (`mgmt:capability/benefits-administration`) | Both are in stage 4 of `mgmt:journey/voluntary-separation`; no source orders them |
-| Leave administration | parallel_with | Termination execution (`mgmt:capability/termination-execution`) | Same stage; no source orders them, and what termination execution does after a resignation is itself open |
+| Leave administration | parallel_with | Termination execution (`mgmt:capability/termination-execution`) | Same stage in the graph. To be removed: termination execution does nothing after a resignation (steward survey Human Resources 2) |
 
 ## Links
 
@@ -108,8 +117,9 @@ Promises an employee that their leave requested, taken and remaining is recorded
 ## Open questions
 
 1. Guarantee 3 stops at stating the balance. What is owed for unused leave, and by when, is entry open question 1; the existing code `mgmt.undecided.separation-obligations-by-work-location` is reused for it.
-2. The input "That the person is leaving" has two possible sources (offboarding, termination execution); the `requires` edge follows offboarding's guarantee 2. See entry open question 2.
+2. Settled (steward survey Human Resources 2): the departure comes from offboarding for every leaver. `mgmt.undecided.no-return-from-long-absence` is no longer used here; no code covers a non-return passed to Employment & separation.
 3. Whether the row "Payroll tax and employment rules" carries leave rules (entry, open question 4). Precondition 2 names the obligations register, as the journeys do.
 4. Five hand-overs cross a team boundary with no context-map row: the notice of a long absence to Responsibilities & TMLUs in each of the four teams, and the notice of leave for planning to each team's work coordination (`mgmt:journey/leave-request`, stage 3). Reported, not invented.
 5. Payroll processing's contract covers only the set-up of a new employee, so it has no input for leave taken or for the balance at separation; the `precedes` edge is reported from this side only.
 6. The Technical Team's contract for responsibility cover planning names its input as "never the reason"; nothing on the Management side decides what the notice holds.
+7. Settled (open register mgmt-079, Option A): the team is told when a member does not return, fact only, never the reason, by Payroll & benefits (leave administration), at the start of a long absence and at return; Employment & separation only records the non-return. The row Employment & separation to Responsibilities & TMLUs that `pt-management` proposed is not drawn. On a non-return the team's cover stands until it reallocates by consensus (Product Team Management 16). A change to Human Resources 16 would need The Board's answer.

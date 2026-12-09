@@ -18,11 +18,13 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
 ---
 
 # Conflict of interest handling: capability contract
 
-Promises a Product Team that a member's personal stake in a matter is known to the team before it decides, that the rule applied to it is the one Governance sets and no other, and that nothing is recorded as a member's interest that the member has not declared. It promises nothing about what the rule requires: its content is not recorded. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `pt:journey/tmlu-agreement` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a Product Team that a member's personal stake in a matter is known to the team before it decides, that the rule applied to it is the one Governance sets and no other, and that nothing is recorded as a member's interest that the member has not declared. What the rule requires was decided on 7 December 2026 for a personal stake and for a stake every decider shares (steward survey, Management other 18; guarantees 6 and 7); the rest of its content is not recorded. It sits in **Consensus decisions & escalation** (Product Team, Management domain). `pt:journey/tmlu-agreement` uses it at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -40,7 +42,7 @@ Promises a Product Team that a member's personal stake in a matter is known to t
 | --- | --- | --- | --- |
 | The declared interests in the matter | That named members have declared a stake in the matter | Consensus decisions & escalation (Consensus facilitator; the team deciding) | yes |
 | A possible stake | That a check shows a member may have a stake the member has not declared | The member; Consensus facilitator | yes |
-| How the rule was applied | Open: what the rule required and what was done (open question 1) | Consensus decisions & escalation | yes |
+| How the rule was applied | That a member with a personal stake declared it and stood aside, or that a stake every decider shares was declared by each and the matter went ahead (steward survey, Management other 18) | Consensus decisions & escalation | yes |
 | That no stake is known | That no member has declared, and no check has shown, a stake in the matter | Consensus decisions & escalation | no |
 
 ## Preconditions
@@ -55,6 +57,9 @@ Promises a Product Team that a member's personal stake in a matter is known to t
 3. A possible stake found by a check is put to the member and to the Consensus facilitator, and is never recorded as the member's declared interest unless the member declares it ("A possible stake found by a check is not a declared interest"; graph mode reason, a candidate).
 4. Handling a stake decides nothing: the matter is a decision of the team only by consensus, never by a vote or tie-breaker ("Handling a stake does not replace consensus"; `pt:catalog/invariant/consensus-not-voting`).
 5. No AI agent declares an interest for a member or judges whether a decision stands (graph mode reason, a candidate). No scenario.
+6. A member with a personal stake in a matter declares it and stands aside from the decision; the team decides by consensus without that member (scenario "A member with a personal stake stands aside"; steward survey, Management other 18).
+7. A decision every decider shares in, such as a bonus allocation, goes ahead once every decider has declared the stake; nobody stands aside for a shared stake (scenario "A decision every decider shares in goes ahead with every stake declared"; steward survey, Management other 18).
+8. A candidate stands aside from the decision on their own selection; the member whose removal is decided declares the stake, stands aside and is heard first; a member's own TMLU is not a stake to stand aside from, because the member takes part as a party to it, and no member is barred from a TMLU they are party to (open register, pt-099; the TMLU part stays a *Proposal*).
 
 ## Error behaviour
 
@@ -66,10 +71,12 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | A possible stake is to be recorded as a declared interest and the member has not declared it | `pt.not-ready.interest-not-declared-by-member` | Nothing is recorded as the member's interest (guarantee 3) | Put the possible stake to the member |
 | Declared interests are looked for and none is recorded for the matter | `pt.not-found.declared-interest-not-found` | Nothing changes | Treat the matter as having no known stake, or run the check |
 | The team is asked to set or change the conflict-of-interest rule | `pt.not-permitted.conflict-of-interest-rule-set-in-governance` | No rule of the team's own stands (guarantee 2) | Take it to Governance (Management Team) |
-| It must be said what the rule requires of a member with a stake, or whether a matter can be decided or a decision stands | `pt.undecided.personal-stake-in-decision` (exists) | Open; the stake is known to the team and nothing else follows from this capability | Stop and raise the open question (open question 1) |
+| A member who has declared a personal stake is to take part in deciding the matter | `pt.not-permitted.member-with-stake-stands-aside` | The member stands aside; the team decides without the member (guarantee 6) | Seek consensus among the other members |
+| A shared-stake decision is to go ahead and a decider has not declared the stake | `pt.not-ready.interest-not-declared-by-member` (exists) | The decision does not go ahead yet (guarantee 7) | Each decider declares the stake |
 | A member does not declare a stake another has identified, or a stake comes to light after the decision | `pt.undecided.undeclared-or-late-stake` | Open; nothing is recorded as the member's interest and the decision is unchanged | Stop and raise the open question (open question 6) |
-| Every member, or nearly every member, has a stake in the matter (a bonus allocation, for example) | `pt.undecided.stake-shared-by-the-deciders` | Open | Stop and raise the open question (open question 2) |
 | The check against known stakes is asked for and no source says what known stakes are or where they are held | `pt.undecided.known-stakes-not-defined` | Open; no check result is given | Stop and raise the open question (open question 4) |
+
+The earlier rows for `pt.undecided.personal-stake-in-decision` and `pt.undecided.stake-shared-by-the-deciders` were removed by the steward survey decision Management other 18 (7 December 2026).
 
 ## Rules enforced
 
@@ -98,9 +105,9 @@ No edge to `pt:capability/tmlu-negotiation`: the graph names a TMLU review as a 
 
 ## Open questions
 
-1. The content of the conflict-of-interest rule is not recorded, so no guarantee says what happens to a member with a stake or to the decision. Needs agreement from `mgmt-strategy-governance`.
-2. Decisions in which every decider has a stake (bonus allocations).
-3. The member whose own TMLU or removal is being decided: whether and how they take part.
+1. Settled in part: a member with a personal stake declares it and stands aside (guarantee 6; steward survey, Management other 18). The rest of the rule's content (for example the code of conduct, open question 7) is not recorded; Governance's policy entry is `mgmt-strategy-governance`'s to update.
+2. Settled: a decision every decider shares in goes ahead with every stake declared (guarantee 7; steward survey, Management other 18).
+3. Settled (pt-099): see guarantee 8. Governance's conflict-of-interest rule is recorded; the earlier statement that it is "not recorded anywhere" is out of date.
 4. What "known stakes" are, where they are held and for how long.
 5. No context-map row brings bonus allocations to be decided from Profit participation allocation to Consensus decisions & escalation.
 6. An undeclared stake, a stake found after the decision, and too few members remaining.

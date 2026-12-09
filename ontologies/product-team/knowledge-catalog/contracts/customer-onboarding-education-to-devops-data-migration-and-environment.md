@@ -20,6 +20,8 @@ sources:
   - pt:catalog/contract/customer-onboarding
   - pt:catalog/contract/customer-environment-and-data-migration
   - bss:catalog/policy/access-follows-access-policy
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
 ---
 
 # Customer onboarding & education to DevOps, data migration and the environment: cross-domain contract
@@ -76,7 +78,7 @@ Kind of interface: an agreed message between two domains of one team. It is not 
 | DevOps is asked to lead the setup or record the customer's acceptance | `pt.not-permitted.customer-setup-step-done-where-it-sits` | Takes it to Customer onboarding & education |
 | Customer onboarding & education is asked to set up the environment or migrate the data itself | `pt.not-permitted.setup-part-done-in-devops-or-product-engineering` | Asks it of DevOps over this contract |
 | The customer's data is to pass and its handling rules must be known | `pt.undecided.migrated-customer-data-handling-rules` | Both sides stop and raise the open question |
-| A migration fails part-way, or the customer does not accept the setup | `pt.undecided.failed-migration-or-unaccepted-setup` | Both sides stop and raise the open question |
+| A migration fails part-way | `pt.undecided.failed-migration-or-unaccepted-setup` | Both sides stop and raise the open question. The unaccepted-setup half is settled (steward survey, Customer Experience 1): a first non-acceptance returns the setup with a defect list, and a second refusal goes to Customer success & accounts for a remedy (`pt:catalog/contract/customer-onboarding`, guarantee 8) |
 
 ## Links
 
@@ -91,4 +93,4 @@ Kind of interface: an agreed message between two domains of one team. It is not 
 2. How the customer's data reaches DevOps (through Customer onboarding & education, or straight from the customer), and which classification and privacy rules govern it. No law is stated; none is in the RAG (US federal and state first, then Canada).
 3. What the setup request must hold.
 4. The context map's section 2 names no between-domains pattern for Customer Experience and Product Development; this contract treats the row as an agreed message.
-5. The row speaks of "a new customer's setup"; whether it also carries the additional setup of an expanded account (`pt:journey/account-expansion`, stage 5) is not recorded.
+5. The row speaks of "a new customer's setup"; whether it also carries the additional setup of an expanded account (`pt:journey/account-expansion`, stage 5) is not recorded. An expansion goes through setup only when it needs it, and the setup is agreed before the subscription changes (steward survey, Customer Experience 2 and Go-to-Market 15).

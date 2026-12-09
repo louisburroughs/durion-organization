@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/production-infrastructure-operation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy; bss:catalog/policy/emergency-access-not-held-in-identity-access-management
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy; bss:catalog/policy/emergency-access-not-held-in-identity-access-management; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
 # Roles are candidates from the Product Team and Business Support graphs. No times or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: when the handing-over members' access is removed in a transfer and which team's
@@ -46,3 +46,30 @@ Feature: Production infrastructure operation
     When it is asked for from Production infrastructure operation
     Then no break-glass access is given there
     And the request is directed to the Management Team, which holds break-glass access
+
+  # Product Team decisions-steward-survey.md, Product Development 12; pt:journey/product-retirement, stage 7.
+  Scenario: A retired product is switched off only once every customer environment closure is settled
+    Given the Management Team has decided to retire the product
+    And a customer environment closure is neither confirmed nor recorded as an exception
+    When the product's switch-off is asked for
+    Then the product is not switched off
+
+  # Product Team decisions-steward-survey.md, Product Development 12; bss policy retention-schedule-and-legal-holds-reach-everything.
+  Scenario: Data under a legal hold is preserved before the product is switched off
+    Given every customer environment closure is confirmed or recorded as an exception
+    And a legal hold covers data held in the product
+    When the product's switch-off is asked for
+    Then the data under the hold is preserved first
+    And only then is the product switched off on the Delivery engineer's approval
+
+  # Product Team decisions-steward-survey.md, Product Evolution 13: Product retirement execution holds the plan and
+  # orders the switch-off; Production infrastructure operation carries it out.
+  Scenario: The switch-off is carried out on Product retirement execution's order
+    Given every customer environment closure is confirmed or recorded as an exception
+    And data under any legal hold is preserved
+    And Product retirement execution has not ordered the switch-off
+    When the product's switch-off is asked for
+    Then the product is not switched off
+    When Product retirement execution orders the switch-off
+    And the Delivery engineer approves it
+    Then the product is switched off

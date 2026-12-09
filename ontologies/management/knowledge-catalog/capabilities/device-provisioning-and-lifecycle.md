@@ -10,6 +10,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8; Equipping a new joiner, stage 2)
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
 ---
 
 # Device provisioning and lifecycle
@@ -47,12 +49,17 @@ None of these is settled by a recorded decision; each is an open question.
 
 - No device is available to allocate, and the purchase has not arrived.
 - The device has to reach a remote worker: delivery uses work-location data held in Employment & separation, and that data flow is not modelled (gap in *Equipping a new joiner*, stage 2).
-- The device is not with the new employee by the first day.
+- The device is not with the new employee by the first day: what follows for the device is open, but the team still receives the hire on the first day (below).
 - The hire does not go ahead after a device has been issued.
 
 Settled by the maps:
 
 - A device that has to be bought is bought through Procurement (Management context map).
+
+Settled by a recorded decision:
+
+- A device is usual for the first day, not a condition of it: the team receives the hire on the first day after eligibility is verified, whether or not the device has arrived (decisions-steward-survey.md, Human Resources 6). The joiner signal goes on signing.
+- Device recovery for a leaver is triggered by Offboarding's leaver signal, for every leaver (Human Resources 2).
 
 ## Rules it depends on
 
@@ -74,10 +81,10 @@ Settled by the maps:
 ## Open questions
 
 1. How a device reaches a remote worker: which work-location fact crosses from Employment & separation (Human Resources) to Workplace technology & support, and under which agreed message. No context-map row carries it, and "personal data stays inside this domain" (Human Resources) applies.
-2. What happens when the device is not with the new employee by the first day, and whether the hand-over to the team waits for it.
+2. What happens when the device is not with the new employee by the first day. Decided (Human Resources 6): the hand-over to the team does not wait for it.
 3. What happens to an issued device when the hire does not go ahead (the selected person withdraws, or employment eligibility is not verified). Recovery is the leaver side of this capability and is not covered here.
 4. Whether what is issued depends on the published role, and whether a person may work on a device the corporation does not own. No source says.
 5. The content of Business Support's security and access policies for workplace devices is not in the repository.
 6. Recording the device and its holder in the asset register (`mgmt:capability/workplace-asset-register`) is a stage of *Equipping a new joiner* but is not listed in stage 8 of this journey.
 7. Outside evidence is missing: no RAG source covers what an employer must provide or reimburse for remote work equipment (US federal and the states involved, which are not listed; then Canada), so no rule on it is stated.
-8. The maintaining, replacing and recovering parts of this capability have no specification or contract yet.
+8. The maintaining, replacing and recovering parts of this capability have no specification or contract yet. Recovery for a leaver starts on Offboarding's leaver signal (Human Resources 2).

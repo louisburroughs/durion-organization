@@ -20,7 +20,7 @@ How the Business Support Team's subdomains depend on each other, which domains a
 
 Arrows point from the subdomain that provides something to the one that relies on it.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 27 links between 29 subdomains in nine domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Business Support subdomain connections: 71 links between 29 subdomains in nine domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -37,10 +37,10 @@ Click the diagram to open it full size.
 | Conflict coaching & advice | Consensus facilitation & escalation support | unresolved collective issues | Collective issues that conflict coaching can't settle need consensus facilitation, then escalation |
 | Team & individual coaching | Conflict coaching & advice (both ways) | anonymised patterns | The two kinds of coaching learn from each other without naming people |
 | People-practice training & materials | Team & individual coaching (both ways) | people-practice coaching | People-practice training and coaching reinforce each other |
-| People-practice training & materials | Candidate screening support | screening guides | Screening follows the same practices teams are trained in |
+| People-practice training & materials | Candidate screening support (both ways) | screening guides; screeners' feedback on the materials and guides back | Screening follows the same practices teams are trained in, and screeners' feedback improves them |
 | Business analytics methods & training | Product economics & profit participation | reporting standards | Teams report the same way, so product economics compares like with like |
 | People-practice training & materials | Marketing methods & training (both ways) | training approach | Training is designed the same way across people and marketing practice |
-| Recruiting partner sourcing | Sourcing & purchasing advice | partner requirements | Recruiting partners are sourced with the same advice as any other service |
+| Recruiting partner sourcing | Sourcing & purchasing advice (both ways) | partner requirements; sourcing advice back, listing vendors Procurement already holds | Recruiting partners are sourced with the same advice as any other service |
 | Pricing, budgeting & expense advisory | Sourcing & purchasing advice | team budgets | Sourcing advice works within the team's budget |
 | Sourcing & purchasing advice | Vendor management advice | vendors chosen | Advice follows a vendor from selection into the relationship |
 | Sourcing & purchasing advice | Contract support (both ways) | vendor contracts | Vendor contracts are drafted with Legal |
@@ -51,10 +51,54 @@ Click the diagram to open it full size.
 | Security policy & risk | Identity & access management | access policies | Access follows policy |
 | Identity & access management | Records management & retention | access to restricted records | Restricted records need controlled access |
 | Security operations & incident response | Privacy & data protection | breach notification triggers | A breach may trigger notification duties |
-| Regulatory & compliance advisory | Records management & retention | Legal hold requests | Legal may request a hold directly |
-| Consensus decisions & escalation | Consensus facilitation & escalation support | the team's own failed hiring consensus, for consensus facilitation | When Business Support cannot reach consensus on one of its own hiring decisions, it follows the same route as a Product Team: consensus facilitation first, then escalation to the Management Team. Parked, not decided: whether Business Support can facilitate its own disagreement |
+| Regulatory & compliance advisory | Records management & retention | Legal hold requests, and requests to lift a hold (by the requester that placed it) | Legal may request a hold directly |
+| Consensus decisions & escalation | Consensus facilitation & escalation support | the team's own failed consensus on any matter, for consensus facilitation | When Business Support cannot reach consensus on one of its own decisions, it follows the same route as a Product Team: consensus facilitation first, then escalation to the Management Team. Decided 7 December 2026: a Coaching & Advice member steps outside the debate and mediates |
+| Service catalog & service levels | Consensus facilitation & escalation support | requests for consensus facilitation | Facilitation is requested through service request intake |
+| Service catalog & service levels | Conflict coaching & advice | requests for conflict coaching | Conflict coaching is requested through service request intake |
+| Service catalog & service levels | TMLU facilitation | requests for TMLU facilitation | TMLU facilitation is requested through service request intake |
+| Service catalog & service levels | Contract support | the published delegated signature limit | The one limit check in signature routing reads the published limit |
+| Marketing methods & training | Service catalog & service levels | review marks (keep, revise, retire) | Methods and training are reviewed like any other service |
+| Business analytics methods & training | Service catalog & service levels | review marks (keep, revise, retire) | Methods and training are reviewed like any other service |
+| Service usage & demand reporting | Marketing methods & training | usage evidence for the review | The review rests on usage |
+| Service usage & demand reporting | Business analytics methods & training | usage evidence for the review | The review rests on usage |
+| Candidate screening support | Service usage & demand reporting | screenings delivered, as usage only, no candidate data | Screening is recorded as usage without candidate data |
+| Product economics & profit participation | Team budget & profit-share allocation | the effect of a profit-rule or pricing-limit change, explained before the effective date | Business Support's own team budget hears of a change before it applies, as every team does |
+| Regulatory & compliance advisory | Marketing methods & training | confirmation of new or changed constraints | Methods follow the legal constraints |
+| Privacy & data protection | Marketing methods & training | confirmation of new or changed constraints | Methods follow the privacy constraints |
+| Marketing methods & training | Regulatory & compliance advisory | legal question referral | Legal questions go to Legal |
+| Business analytics methods & training | Regulatory & compliance advisory | legal question referral | Legal questions go to Legal |
+| People-practice training & materials | Regulatory & compliance advisory (both ways) | request for an explanation of a changed obligation, and the explanation back, on request only | Materials follow the obligations; Legal explains a change when asked |
+| Privacy & data protection | People-practice training & materials | published privacy requirements; the Privacy officer's help on request | Materials follow the privacy requirements |
+| Vendor management advice | People-practice training & materials | advice on training provider performance, renewal and exit, on request | Outside training providers are vendors |
+| Team budget & profit-share allocation | People-practice training & materials | the Business Support Team's agreed budget, from which outside programmes are bought | Outside programmes are bought within the team's own budget |
+| Privacy & data protection | Recruiting partner sourcing | privacy impact check result for a recruiting partner, a condition of engaging | A recruiting partner handles personal data |
+| Security policy & risk | Recruiting partner sourcing | vendor security check result for a recruiting partner, a condition of engaging; re-check on a changed requirement | A recruiting partner must pass the vendor security check before signature (open register decision bss-041) |
+| Records management & retention | Candidate screening support | retention schedule, disposal method and legal holds for applicant records, which the holder carries out | Applicant records are kept and disposed of under the retention rules |
+| Candidate screening support | Membership & hiring | applicants and the applicant record from the first application; the screened shortlist only on request | Business Support's own hires use the same screening |
+| Security policy & risk | Contract support | recommended vendor security terms | Vendor contracts carry the security terms |
+| Privacy & data protection | Contract support | recommended vendor privacy terms | Vendor contracts carry the privacy terms |
+| Records management & retention | Contract support | data rules for customer off-boarding | The off-boarding process carries the data rules |
+| Vendor management advice | Contract support (both ways) | exit and data-return terms with a team's vendor | A vendor's exit is advised together with Legal |
+| Security operations & incident response | Vendor management advice | summary of a vendor incident's outcome and the notification decision, without the incident record | Vendor advice learns of the incident without seeing its record |
+| Security operations & incident response | Sourcing & purchasing advice | summary of a vendor incident's outcome and the notification decision, without the incident record | Sourcing advice learns of the incident without seeing its record |
+| Security operations & incident response | Contract support | summary of a vendor incident's outcome and the notification decision, without the incident record | Vendor failure advice uses the outcome |
+| Security policy & risk | Consensus facilitation & escalation support | an unfollowed path | A path that is not followed goes to facilitation |
+| Data governance & stewardship | Consensus facilitation & escalation support | facilitation on an unfixed data problem, if the owner asks | The owner may ask for facilitation |
+| Team & individual coaching | Sourcing & purchasing advice | the need for an outside coach, for Business Support's own capacity or expertise | Outside help is bought with the same advice as any other service |
+| Team & individual coaching | Contract support | a contract with an outside coaching provider, routed for signature | Outside contracts are signed through Legal |
+| Regulatory & compliance advisory | Sourcing & purchasing advice | the choice of an outside law firm, for Business Support's own capacity | Outside help is bought with the same advice as any other service |
+| Team budget & profit-share allocation | Team & individual coaching | the team's own budget, within which outside help is bought | Outside help is bought within the team's own budget |
+| Team budget & profit-share allocation | Regulatory & compliance advisory | the team's own budget, within which outside help is bought | Outside help is bought within the team's own budget |
+| Team & individual coaching | Consensus decisions & escalation | an outside provider that did not deliver, returned to the choice of remedy | The team chooses the remedy |
+| Regulatory & compliance advisory | Consensus decisions & escalation | an outside provider that did not deliver, returned to the choice of remedy | The team chooses the remedy |
+| TMLU facilitation | Responsibilities & TMLUs | TMLU needs, negotiation and reviews for the team's own members, by a member not party | Business Support's own TMLUs are facilitated as a Product Team's are |
+| Responsibilities & TMLUs | Consensus facilitation & escalation support | a first TMLU not agreed, for mediation by a member outside the debate | A first TMLU that cannot be agreed is mediated |
+| Responsibilities & TMLUs | Conflict coaching & advice | an unmet commitment of the team's own member, for coaching by a member not party | Business Support's own commitments follow the same route |
+| Responsibilities & TMLUs | Identity & access management | the member's handover done | Access is revoked after the handover |
+| Team & individual coaching | Membership & hiring | coaching for a new member, on request | New members can ask for coaching |
+| Project management | Team & individual coaching | a process improvement to show at a walk, process only | Business Support shares its own improvements at walks |
 
-Four of the five Team Management subdomains have no recorded links yet (all but Consensus decisions & escalation).
+All five Team Management subdomains now have recorded links.
 
 ## 2. Domain coupling
 
@@ -111,13 +155,13 @@ Click the diagram to open it full size.
 | Recruiting partners & agencies | Candidate screening support | candidate shortlists | Into Business Support |
 | Candidates | Candidate screening support | applications | Into Business Support |
 | Training & coaching providers | People-practice training & materials | programmes, materials | Two-way |
-| Training & coaching providers | Team & individual coaching | external coaching | Two-way |
+| Training & coaching providers | Team & individual coaching | external coaching, including an outside coach the Business Support Team buys for its own case | Two-way |
 | Data protection authorities | Privacy & data protection | notifications, inquiries | Two-way |
 | Security vendors & incident responders | Security operations & incident response | monitoring, incident response | Two-way |
 
 ## 4. Other Durion teams
 
-<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with the Product Teams, the Technical Team and the Management Team" width="100%"></a>
+<a href="diagrams/context-map-teams.svg"><img src="diagrams/context-map-teams.svg" alt="Business Support interfaces with other Durion teams: 53 with the Product Teams, 26 with the Technical Team and 72 with the Management Team" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -129,29 +173,57 @@ Product Teams are Business Support's customers. Every interface is a service the
 | --- | --- | --- |
 | Service catalog & service levels | service catalog, service levels | Two-way |
 | Service usage & demand reporting | usage reports | Out to the team |
-| Security operations & incident response | incident handling | Two-way |
-| Marketing methods & training | marketing methods, training | Out to the team |
+| Security operations & incident response | incident handling, including confirmation to Product engineering that a hardening closes the cause while the incident is open | Two-way |
+| Marketing methods & training | marketing methods, templates, training | Out to the team |
 | Business analytics methods & training | analytics methods, training | Out to the team |
-| Product economics & profit participation | team P&L explained, profit participation | Out to the team |
+| Product economics & profit participation | team P&L explained, profit participation, to Team budget & P&L (Profit participation allocation and Pricing & subscriptions read it there) | Out to the team |
 | Pricing, budgeting & expense advisory | pricing, expense, budget and funding advice | Two-way |
-| Contract support | contract drafts for deals | Two-way |
+| Contract support | contract drafts for deals, and advice on customer renewals | Two-way |
 | Regulatory & compliance advisory | compliant-path design | Two-way |
-| People-practice training & materials | people-practice training | Out to the team |
+| People-practice training & materials | people-practice training; the team's feedback on the materials, and a new or rebuilding team's request for hiring readiness, back | Two-way |
 | Candidate screening support | screened candidates | Two-way |
 | Team & individual coaching | coaching | Two-way |
 | Conflict coaching & advice | conflict coaching | Two-way |
-| TMLU facilitation | TMLU negotiation & reviews | Two-way |
+| TMLU facilitation | TMLU negotiation & reviews; the fact "first TMLU recorded" from the team's Responsibilities & TMLUs | Two-way |
 | Sourcing & purchasing advice | sourcing and vendor advice | Out to the team |
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
 | Privacy & data protection | privacy requirements | Out to the team |
 | Contract support | The customer off-boarding process the team carries out | Out to the team |
 | Records management & retention | Data rules for customer off-boarding (what is returned, kept or deleted) | Out to the team |
-| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams; requests for a walk from the team's Project management | Two-way |
 | Data governance & stewardship | Help when customer data is lost or corrupted without a security breach | Out to the team |
 | Privacy & data protection | Help with a non-breach data loss when personal data is involved | Out to the team |
 | Contract support | Advice on what a contract obliges when a service credit or refund is considered | Out to the team |
 | Pricing, budgeting & expense advisory | Advice on the financial effect of a service credit or refund | Out to the team |
+| Consensus facilitation & escalation support | Consensus facilitation on every matter, at the request of the team's Consensus decisions & escalation, with a check of the remaining steps; "help has ended" back | Two-way |
+| Security operations & incident response | Agreed security events and agent activity, forwarded from the team's SRE through its observability | Into Business Support |
+| Security operations & incident response | Customer security reports out of hours, from the team's customer support | Into Business Support |
+| Security operations & incident response | Dependency-watch findings and the shipped-component inventory, from Product engineering | Into Business Support |
+| Security operations & incident response | A single vulnerability notice | Out to the team |
+| Privacy & data protection | The breach decision for customers, to Customer success & accounts | Out to the team |
+| Privacy & data protection | The privacy policy governing customer off-boarding, to Customer success & accounts | Out to the team |
+| Privacy & data protection | Privacy referral of research or assessment work | Into Business Support |
+| Identity & access management | Single-holder flags, to Membership & hiring | Out to the team |
+| Identity & access management | Receivers' access granted and the handing-over team's access revoked, for Product succession & continuity | Out to the team |
+| Records management & retention | Notice to suspend disposal and the hold check at disposal, to DevOps and Product design & UX (one list of holders per team), including legal holds to preserve before a product's switch-off | Out to the team |
+| Records management & retention | Approved data rules for a retirement, to Product succession & continuity | Out to the team |
+| Data governance & stewardship | Quality expectations (advice) and data-problem assessments, to DevOps for customer data inside the product | Out to the team |
+| Data governance & stewardship | The approved assessment of a wrong catalog entry, to Catalog stewardship & change control | Out to the team |
+| Security policy & risk | Requests from Product engineering for an exception to a security policy (among them data other than synthetic or masked data in a sandbox); the decision back | Two-way |
+| Product economics & profit participation | Dispute of a figure that feeds pay, from Team budget & P&L | Into Business Support |
+| Contract support | Sales and vendor contracts for the signature-limit check and signature within the limit; above the limit, the check's result is that the contract goes to Management Team signature (Governance); the signature result back. The check confirms only that the results that apply to the route are on record, without judging them; a Product Team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2) | Two-way |
+| Contract support | Support with a single team vendor's exit, requested by Purchasing & outside services | Two-way |
+| Contract support | Signed contract-ending notices, to Product succession & continuity | Out to the team |
+| Intellectual property support | The approved inventory from Catalog stewardship & change control, for recording the bundle as Durion IP by notice | Two-way |
+| Intellectual property support | Advice to Domain modeling & context mapping on authorizing reuse of a registered model | Two-way |
+| Candidate screening support | Notice of the hand-over from Membership & hiring, which triggers the applicant-record transfer | Into Business Support |
+| Recruiting partner sourcing | Recruiting-partner services, to Membership & hiring | Out to the team |
+| Security operations & incident response (with Privacy & data protection) | Summary of an incident's outcome and the notification decision, without the incident record, to Purchasing & outside services; a conditional input to a team's vendor management, never a precondition | Out to the team |
+| Contract support | What a vendor contract obliges on the return of data, to DevOps; Records management & retention supplies the retention and disposal rules | Out to the team |
+| Vendor management advice | Supplier-risk guidance and checklist, on request, for a team's own vendor contract, to Purchasing & outside services (advice only, no gate) | Out to the team |
+| Regulatory & compliance advisory | Compliant alternatives to a legal question raised in method help, delivered to the team subdomain that asked (named in the message) | Out to the team |
+| Intellectual property support | Licence advice, an optional input to a team's purchase, to Purchasing & outside services (advice only, never a gate) | Out to the team |
 
 ### Technical Team
 
@@ -163,11 +235,28 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Product economics & profit participation | profit participation | Out to the team |
 | Security policy & risk | security policies | Out to the team |
 | Identity & access management | access requests | Two-way |
-| Data governance & stewardship | data catalog, stewardship | Two-way |
+| Data governance & stewardship | data assets by reference to the catalog, stewardship, and "data asset retired", with the Shared semantic model registry | Two-way |
 | Team & individual coaching | coaching | Two-way |
 | Contract support | The customer off-boarding process the tools automate | Out to the team |
-| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
-| Consensus facilitation & escalation support | Consensus facilitation when the Technical Team's own hiring consensus fails | Two-way |
+| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams; requests for a walk from the team's Project management | Two-way |
+| Consensus facilitation & escalation support | Consensus facilitation when the Technical Team's own consensus fails on any matter (hiring, a research agenda and every other) | Two-way |
+| Consensus facilitation & escalation support | TMLU facilitation when negotiation or review stalls, for Responsibilities & TMLUs | Two-way |
+| Security operations & incident response | Dependency-watch findings | Into Business Support |
+| Security operations & incident response | Security-relevant findings from adopters' fault reports, once, from Packaging & dissemination | Into Business Support |
+| Security operations & incident response | A single vulnerability notice, to Reusable frameworks & components through component advisory and withdrawal; passed on inside the team | Out to the team |
+| Identity & access management | Single-holder flags, to Membership & hiring | Out to the team |
+| Identity & access management | Lab access granted to an existing sandbox, for Onboarding & capability assessment | Out to the team |
+| Records management & retention | Notice to suspend disposal and the hold check at disposal, to Tools-development sandboxes and Automation & agent tooling (one list of holders per team) | Out to the team |
+| Privacy & data protection | Privacy referral of research or assessment work | Into Business Support |
+| Product economics & profit participation | The effect of a profit-rule or pricing-limit change, explained before the effective date, to Team budget & profit-share allocation | Out to the team |
+| Intellectual property support | Licence advice and a pointer to the licence clearance record, for Component sourcing (build or buy) | Out to the team |
+| Responsibilities & TMLUs | A transfer reported with the first TMLU marked pending, to the transfer pathway | Out to the team |
+| Membership & hiring | Views on advancement and transfer criteria, to Advancement & transfer pathways | Out to the team |
+| TMLU facilitation | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support) for the team's Responsibilities & TMLUs; advice only and no approval | Out to the team |
+| Security operations & incident response | Referral of a mapping that grants more than permissions.yaml allows, from MCP tool generation | Into Business Support |
+| Identity & access management | permissions.yaml and the access capabilities, from MCP tool generation | Into Business Support |
+| Security operations & incident response | The security-event format, a published constraint (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations, for Reliability & observability practices; no run-time forwarding by Technical tooling | Out to the team |
+| Privacy & data protection | Privacy referral for the restricted stores of assessments, development plans and readiness findings, from Onboarding & capability assessment; runs alongside the assessment and does not stop it | Into Business Support |
 
 ### Management Team
 
@@ -177,30 +266,76 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | --- | --- | --- |
 | Service catalog & service levels | service agreements | Two-way |
 | Product economics & profit participation | team books & actuals | Into Business Support |
-| Product economics & profit participation | profit rules ⇄ allocations | Two-way |
-| Consensus facilitation & escalation support | escalation: steps already taken | Out to the team |
+| Product economics & profit participation | profit rules ⇄ allocations; calculated figures for confirmation against the books and the confirmation back; disputes on the rules passed on | Two-way |
+| Consensus facilitation & escalation support | escalation: steps already taken, also on Governance's request, with consensus facilitation required and direct discussion not verified by Business Support | Two-way |
 | Consensus facilitation & escalation support | Coaching through the Management Team's own deadlocks | Two-way |
 | Service catalog & service levels | limits: outside buying, signature, pricing | Into Business Support |
 | Contract support | contracts above delegated limits | Out to the team |
-| Marketing methods & training | marketing methods, training | Out to the team |
+| Marketing methods & training | marketing methods, templates, training | Out to the team |
 | Business analytics methods & training | analytics methods, training | Out to the team |
-| Intellectual property support | IP assignments for approval | Out to the team |
-| Regulatory & compliance advisory | obligations | Two-way |
+| Intellectual property support | IP assignments and registrations for approval; the decision back | Two-way |
+| Regulatory & compliance advisory | obligations: changes in the law passed to Compliance for the obligations register; the register, the single source, read for the template assessment and training | Two-way |
 | People-practice training & materials | role & pay frameworks | Into Business Support |
 | TMLU facilitation | TMLU procedures | Into Business Support |
 | Security policy & risk | security risk; risk insight back | Two-way |
 | Privacy & data protection | privacy obligations | Two-way |
 | Regulatory & compliance advisory | Legal advice and case support on disputes and litigation | Out to the team |
+| Regulatory & compliance advisory | Legal constraint explanation for a financing, on request, to Finance & Investor Relations (New investor relations, Capital planning or Existing investor relations, whichever is named as instructing); Legal does not instruct financing counsel (decided 9 December 2026, open point 5) | Out to the team |
 | Contract support | Contract drafting for vendors every product depends on | Out to the team |
-| Security operations & incident response | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
+| Security operations & incident response | Emergency referrals to the Management Team, including an unanswered alert escalated by the emergency route to Enterprise risk; its emergency declaration and coordination back | Two-way |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into Business Support |
-| Team budget & profit-share allocation | Expense and company-card spend reported against the team's budget | Into Business Support |
-| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams | Two-way |
+| Team budget & profit-share allocation | Supplier, expense and company-card spend reported against the team's budget | Into Business Support |
+| Team & individual coaching | Kaizen and gemba walks for sharing process improvements between teams; requests for a walk from the team's Project management | Two-way |
 | Membership & hiring | A team member's resignation, passed on for the employment side | Out to the team |
-| Records management & retention | Legal hold requests | Into Business Support |
+| Records management & retention | Legal hold requests, and requests from Compliance or Disputes & claims to widen or lift a hold | Into Business Support |
 | Records management & retention | Legal hold requests, also on behalf of Tax & statutory filings | Into Business Support |
-| Identity & access management | The joiner signal and the accounts created in the Management Team's Workplace technology & support, so that access is granted, reviewed and revoked under the access policy | Into Business Support |
+| Identity & access management | The joiner signal (the identity created at or before the accounts) and the accounts created in the Management Team's Workplace technology & support, its leaver, move and hire-not-going-ahead signal, and its request to revoke a leaver's access at once, so that access is granted, reviewed and revoked under the access policy | Into Business Support |
 | Consensus decisions & escalation | Business Support's own hiring decisions escalated when consensus is still not reached after facilitation | Out to the team |
+| Team & individual coaching | The aggregate-only policy for anonymised patterns (the owning Management subdomain to be confirmed) | Into Business Support |
+| Team & individual coaching | Coaching offered for a peer disagreement, from Employment & separation | Into Business Support |
+| Team & individual coaching | Coaching patterns after a privacy check, to Organizational well-being | Out to the team |
+| Security operations & incident response | Agreed security events from corporate systems, from Workplace technology & support | Into Business Support |
+| Identity & access management | Single-holder flags, to Membership & hiring | Out to the team |
+| Identity & access management | The privileged access register, read by Workplace technology & support | Out to the team |
+| Records management & retention | Notice to suspend disposal and the hold check at disposal, including the legal hold check cleared for a leaver, to Workplace technology & support and to Procurement (one list of holders per team) | Out to the team |
+| Data governance & stewardship | Quality expectations (advice) and assessment of HR/payroll data, to Payroll & benefits, to fix at source in the owning subdomain | Out to the team |
+| Data governance & stewardship | Quality expectations (advice) and assessment of financial records, to Accounting & financial reporting, to fix at source in the owning subdomain | Out to the team |
+| Privacy & data protection | Privacy referral of research or assessment work | Into Business Support |
+| Privacy & data protection | Privacy review when personal data is found in an inquiry, for Compliance | Out to the team |
+| Security policy & risk | Published security policies, for Standards' check before a decision | Out to the team |
+| Security policy & risk | Security and access policies, to Workplace technology & support | Out to the team |
+| Product economics & profit participation | The effect of a profit-rule or pricing-limit change, explained before the effective date, to Team budget & profit-share allocation | Out to the team |
+| Product economics & profit participation | Advice on the cost allocation method in, the method as set out back, with Accounting & financial reporting | Two-way |
+| Contract support | The list of signatories within the delegated limits, from Governance | Into Business Support |
+| Contract support | A sale's terminations and assignments, sent straight to Management Team signature in Governance | Out to the team |
+| Contract support | An obligation question that became a dispute, passed whole to Disputes & claims | Out to the team |
+| Regulatory & compliance advisory | The party's screening result, from Compliance | Into Business Support |
+| Intellectual property support | Durion's one IP record, kept for Product portfolio management (no second register) | Out to the team |
+| Marketing methods & training | Market and competitor research methods, for Strategy | Out to the team |
+| Business analytics methods & training | Reporting standards needed for company-wide reporting, for Standards' approval | Out to the team |
+| People-practice training & materials | The published obligations register (employment obligations), read directly from Compliance | Into Business Support |
+| People-practice training & materials | An outside training programme bought, to Payables for payment | Out to the team |
+| Service catalog & service levels | A service agreement change or withdrawal the agreement owner does not accept, escalated to Governance; Governance's perspective back to both sides | Two-way |
+| Service catalog & service levels | Technical Team services for the service catalog, from Shared services management | Into Business Support |
+| Candidate screening support | The selected person's applicant record, sent by the team after it has selected, to Talent acquisition through new-hire intake | Out to the team |
+| Membership & hiring | The team's selected hire, handed over by the team only, by the Product Team's route, to Talent acquisition | Out to the team |
+| Membership & hiring | A request for an unpublished role, to Talent acquisition | Out to the team |
+| Membership & hiring | Places offered to people affected by a collective measure, to Employment & separation | Out to the team |
+| Membership & hiring | An agreed move between teams, the member's agreement, or its withdrawal, to Talent retention | Out to the team |
+| Responsibilities & TMLUs | The fact of a long absence, of the return and of a non-return, from Payroll & benefits | Into Business Support |
+| Consensus decisions & escalation | A first TMLU still not agreed after mediation, to Governance; the outcome returns to the team | Two-way |
+| Consensus decisions & escalation | Referral of a possible emergency, to Enterprise risk | Out to the team |
+| Team budget & profit-share allocation | The agreed operating budget, as a fact the team owns, to Accounting & financial reporting | Out to the team |
+| Team budget & profit-share allocation | All the team's actuals from the books (payroll cost, supplier, expense and card spend), from Accounting & financial reporting | Into Business Support |
+| Team budget & profit-share allocation | Orders, claims and card spend the team has confirmed against its budget, to Payables for payment | Out to the team |
+| Team budget & profit-share allocation | Bonus allocations, to Payroll & benefits | Out to the team |
+| TMLU facilitation | TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support) for the team's Responsibilities & TMLUs; advice only and no approval | Out to the team |
+| Service catalog & service levels | Service review reports and proposed improvements from Shared services management; adoption or decline back, recorded for follow-up | Two-way |
+| Security policy & risk | Vendor security requirements and the assessment result before the buying choice, to Procurement, as advice and not an approval gate | Out to the team |
+| Privacy & data protection | The vendor privacy check result before the buying choice, to Procurement, as advice and not an approval gate | Out to the team |
+| Privacy & data protection | Privacy referral for the restricted store of the HR/payroll system, from Payroll & benefits (Employment & separation records employment facts); a named holder under the retention schedule | Into Business Support |
+| Regulatory & compliance advisory | Compliant alternatives to a legal question raised in method help, delivered to the team subdomain that asked (named in the message) | Out to the team |
+| Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into Business Support |
 
 ## Editing the diagrams
 

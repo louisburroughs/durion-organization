@@ -1,0 +1,126 @@
+# Tool design for the capability "Imposed change assessment". Draft.
+# Specification-first: NOTHING HERE IS IMPLEMENTED OR DEPLOYED.
+# Written from pt:catalog/contract/imposed-change-assessment, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+#
+# Mode is AI-assisted (open register, pt-053): AI helps, a person records. No
+# operation orders the roadmap or changes the product.
+
+id: "pt:tools/operations/imposed-change-assessment"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/imposed-change-assessment"
+contract: "pt:catalog/contract/imposed-change-assessment"
+
+mode: "ai-assisted"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Component sourcing gives the proposal; none made yet."
+
+operations:
+  - id: "pt:operation/imposed-change-assessment/propose-imposed-change-assessment"
+    purpose: "Draft, with AI's help, what an imposed change does to the product and any binding date it carries."
+    kind: command
+    when_to_use: >-
+      Use it when an imposed change has been received and its effect on the
+      product's code and dependencies is to be read. The draft is available to
+      nobody but the Product engineer until it is recorded.
+    when_not_to_use: >-
+      It orders nothing on the roadmap and does not trace a change of meaning;
+      that is Change impact tracing.
+    inputs:
+      - fact: "The imposed change"
+        from: "pt:subdomain/project-management"
+        personal_data: false
+        required: always
+        note: "A mandatory change, a retired standard or an AI model changing or ending."
+      - fact: "The effect on the meaning of catalog entries"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "When the change changes meaning."
+    outputs:
+      - fact: "A drafted assessment"
+        to: "pt:role/product-engineer"
+        personal_data: false
+    preconditions: [1, 2]
+    guarantees: [1]
+    errors:
+      - "pt.not-found.imposed-change-not-found"
+    permission: "pt:permission/imposed-change-assessment/propose-imposed-change-assessment"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/imposed-change-assessment/record-imposed-change-assessment"
+    purpose: "Record the Product engineer's assessment of an imposed change, so it is available to Roadmap prioritization."
+    kind: command
+    when_to_use: >-
+      Use it when the Product engineer has written or accepted the assessment.
+    when_not_to_use: >-
+      It puts the change in no order and does not change the product.
+    inputs:
+      - fact: "The assessment"
+        from: "pt:role/product-engineer"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The assessment"
+        to: "pt:subdomain/product-roadmap-improvement"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2, 3]
+    errors:
+      - "pt.not-found.imposed-change-not-found"
+    permission: "pt:permission/imposed-change-assessment/record-imposed-change-assessment"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Contract open question 1: the row that carries the assessment to Product roadmap & improvement is not recorded."
+
+  - id: "pt:operation/imposed-change-assessment/read-imposed-change-assessment"
+    purpose: "Read the recorded assessment of an imposed change."
+    kind: query
+    when_to_use: >-
+      Use it before an order is proposed for an imposed change.
+    when_not_to_use: >-
+      It changes nothing.
+    inputs:
+      - fact: "The imposed change asked about"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "The assessment"
+        to: "pt:subdomain/product-engineering"
+        personal_data: false
+    preconditions: []
+    guarantees: [1, 3]
+    errors:
+      - "pt.not-found.imposed-change-assessment-not-found"
+    permission: "pt:permission/imposed-change-assessment/read-imposed-change-assessment"
+    callers:
+      roles:
+        - "pt:role/product-engineer"
+        - "pt:role/roadmap-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row carries the assessment to Product roadmap & improvement."

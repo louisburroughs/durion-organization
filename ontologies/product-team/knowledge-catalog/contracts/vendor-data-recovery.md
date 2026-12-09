@@ -1,0 +1,86 @@
+---
+id: pt:catalog/contract/vendor-data-recovery
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/vendor-data-recovery
+graph_nodes: [pt:capability/vendor-data-recovery]
+sources:
+  - pt:catalog/capability/vendor-data-recovery
+  - pt:catalog/specification/vendor-data-recovery
+  - pt:catalog/contract/team-vendor-management
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-046)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
+---
+
+# Vendor data recovery: capability contract
+
+Promises the Product Team that the product's data held by a vendor it is leaving is exported and transferred to where the team keeps it against what the vendor's contract obliges, and that the team leaves the vendor only on a result a role has approved. It sits in **DevOps** (`pt:subdomain/devops`). A draft of a candidate capability; roles are candidates, the approver is a *Proposal*, and the grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| What the vendor contract obliges on data return | The vendor's duty to return data, and any period | Contract ending and transfer support, Business Support Team (Legal; row Legal 11 to DevOps) | no | always |
+| The decision to leave the vendor | That the team is leaving a vendor | Purchasing & outside services (Team vendor exit planning; `pt:journey/team-vendor-exit`) | no | always |
+| The product's data held by the vendor | The data to recover | The vendor | open: may include personal data | always |
+| The approval | That the role approves or declines the drafted result | The approving role (*Proposal*: Delivery engineer) | no | before the team leaves the vendor |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A drafted recovery result | What was exported and transferred, and where it is kept | The approving role | no (kinds of data only) |
+| A recovery, approved or declined | Whether the data is taken as recovered | DevOps; Purchasing & outside services for the exit | no |
+
+## Preconditions
+
+1. What the vendor's contract obliges on the return of data has been passed to DevOps (scenarios "Recovery rests on what the vendor's contract obliges on the return of data" and "Recovery without the contract's terms on data return is not drafted"; Legal 11).
+2. The team is leaving the vendor (same scenarios).
+3. The role has approved the result before the team leaves the vendor (scenario "The team leaves the vendor only on an approved result"; open register, pt-046).
+
+## Guarantees
+
+1. A recovery is drafted only against what the vendor's contract obliges; none on an assumed obligation (scenarios in precondition 1).
+2. The export and transfer run as scripted and the result is drafted for approval (scenario "The export and transfer run as scripted and the data is mapped"; mode decided in the open register, pt-046).
+3. The team does not leave the vendor on a result the role has not approved; a declined result does not stand (scenarios "The team leaves the vendor only on an approved result", "A declined result does not stand").
+4. Business Support's help ends nothing for the team: the recovery is done in DevOps (scenario "Business Support's help ends nothing for the team"; open register, bss-037).
+
+It promises nothing about how quickly the vendor returns data or what happens to the vendor's copies.
+
+## Error behaviour
+
+All codes are new and are listed in the notes of the open-register apply (`apply/pt-product-development.md`).
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| A recovery is drafted and the vendor's data-return terms have not been passed (precondition 1) | `pt.not-ready.vendor-data-return-terms-not-received` | No recovery is drafted | Asks Contract ending and transfer support for the terms |
+| The result is to be taken as recovered and the role has not approved it (precondition 3) | `pt.not-ready.vendor-data-recovery-not-approved` | The data is not taken as recovered | Takes the drafted result to the role |
+| The role declines the drafted result | `pt.declined.vendor-data-recovery-not-accepted` | The result does not stand | Changes the recovery and drafts it again |
+| A recovery or its result is looked for and none exists | `pt.not-found.vendor-data-recovery-not-found` | Nothing is changed | Has the recovery drafted |
+
+## Rules enforced
+
+None in the catalog.
+
+## Related capabilities
+
+Not in a graph: the capability has no `uses` edge from a journey stage yet (capability entry, open question 1). Related: `bss:capability/contract-ending-and-transfer-support` (passes the obligation), `pt:capability/team-vendor-exit-planning`.
+
+## Links
+
+- Capability entry: [`../capabilities/vendor-data-recovery.md`](../capabilities/vendor-data-recovery.md)
+- Specification: [`../specifications/vendor-data-recovery.feature`](../specifications/vendor-data-recovery.feature)
+- Related contract: [`team-vendor-management.md`](team-vendor-management.md) (guarantee 8)
+
+## Open questions
+
+1. **Stage 4 of `pt:journey/team-vendor-exit`** does not use this capability in the graph.
+2. **Accountable role and approver role** (open register, pt-047): parked.
+3. **Personal data** in the recovered data: flags not reviewed by Data Management & Security.

@@ -6,8 +6,9 @@
 # Scope: tech:journey/ontology-quality-tool-release, stage 4, and the capability contract only.
 # Kept visible: the packaged steps run in each Product Team's own pipeline; the Technical Team only
 # packages and offers them. No operation runs a team's pipeline, changes what a check tests, requires
-# a team to adopt a step or approves or blocks a team's release. No event is emitted: the row by which
-# the steps reach a Product Team is undecided (contract open question 1). No vendor or product is named.
+# a team to adopt a step, sets whether a failed step blocks a team's pipeline, or approves or blocks a
+# team's release. Approved steps reach DevOps on "pipeline tooling, CI checks" (decisions, Knowledge
+# Engineering 2 and 3; Product Development 8). No vendor or product is named.
 
 id: "tech:tools/operations/ontology-check-integration"
 status: draft
@@ -34,7 +35,7 @@ operations:
     when_not_to_use: >-
       Never use it to change what a check tests, to package checks that have not been released, or to
       run anything in a team's pipeline or in production. It does not decide whether a failed step stops
-      a pipeline.
+      a pipeline: the adopting team sets that (decision, Knowledge Engineering 2).
     inputs:
       - fact: "A release of the pipeline ontology checks"
         from: "tech:subdomain/ontology-quality-validation-tooling"
@@ -51,12 +52,12 @@ operations:
         to: "tech:role/pipeline-tooling-engineer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 7]
     errors:
       - "tech.not-ready.pipeline-ontology-checks-not-published"
       - "tech.not-ready.pipeline-automation-not-received"
       - "tech.declined.packaging-changes-no-check"
-      - "tech.undecided.ontology-check-failure-effect-not-defined"
+      - "tech.declined.outside-pipeline-ontology-checks"
     permission: "tech:permission/ontology-check-integration/propose-pipeline-steps"
     callers:
       roles:
@@ -69,7 +70,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the packaged pipeline steps run the released checks unchanged, before they stand."
     open: true
-    open_note: "Contract open questions 2 and 4: the effect of a failed step, and what makes automation ready to package."
+    open_note: "Contract open question 4: what makes automation ready to package. The effect of a failed step is set by the adopting team (Knowledge Engineering 2)."
 
   - id: "tech:operation/ontology-check-integration/approve-pipeline-steps"
     purpose: "Approve packaged pipeline steps, so that they are held in CI/CD practices & pipeline tooling ready to be offered to Product Teams."
@@ -157,11 +158,12 @@ operations:
     purpose: "Offer approved pipeline steps to the Product Teams, to run in their own pipelines by their own choice."
     kind: command
     when_to_use: >-
-      Use it when approved steps are to be offered to the Product Teams. It offers the steps; each team
-      chooses whether to run them.
+      Use it when approved steps are to be offered to the Product Teams' DevOps on the row "pipeline
+      tooling, CI checks" (decision, Knowledge Engineering 3). It offers the steps; each team chooses
+      whether to run them and whether a failed step blocks its pipeline.
     when_not_to_use: >-
-      Never use it while the row to the Product Teams is undecided, to run a team's pipeline, to require a
-      team to adopt the steps, or to approve or block a team's release.
+      Never use it to run a team's pipeline, to require a team to adopt the steps, to set whether a
+      failed step blocks a team's pipeline, or to approve or block a team's release.
     inputs:
       - fact: "Approved pipeline steps"
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
@@ -169,14 +171,15 @@ operations:
         required: always
     outputs:
       - fact: "Approved pipeline steps"
-        to: "open"
+        to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [4]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 6, 7, 8]
     errors:
       - "tech.not-ready.pipeline-steps-not-approved"
-      - "tech.undecided.pipeline-ontology-checks-route-to-teams"
       - "tech.declined.outside-pipeline-ontology-checks"
+      - "tech.not-ready.pipeline-tooling-release-not-versioned"
+      - "tech.declined.pipeline-tooling-release-approved-by-builder"
     permission: "tech:permission/ontology-check-integration/publish-pipeline-steps"
     callers:
       roles:
@@ -187,9 +190,9 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "That the approved steps are offered to the Product Teams."
-    open: true
-    open_note: "Contract open question 1: whether the steps go on 'pipeline tooling, CI checks' to DevOps or on 'ontology validation tooling' to Catalog stewardship & change control."
+      what_is_approved: "That the approved steps are offered to the Product Teams, directly, with a Semantic Versioning number; the approver is a Pipeline tooling engineer other than the builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/ontology-check-integration/read-pipeline-steps"
     purpose: "Find approved pipeline steps and the checks each runs."
@@ -226,10 +229,16 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/ontology-check-integration/pipeline-steps-available"
+    direction: emits
+    fact: "Approved pipeline steps"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks"
+    counterpart: "pt:subdomain/devops"
+    operation: "tech:operation/ontology-check-integration/publish-pipeline-steps"
 
 open_questions:
-  - "No event is emitted: the row by which approved steps reach a Product Team is undecided (contract open question 1); once decided, the event references that row's cross-domain contract."
-  - "No step is packaged to stop a team's pipeline on a failed check (contract open question 2)."
+  - "Whether a failed step blocks a team's pipeline is set by the team (Knowledge Engineering 2); no step carries a blocking effect set here."
   - "Automation from Automation & agent tooling has no cross-domain contract (contract open question 4)."
   - "Other journeys use this capability; those uses are outside this design."

@@ -7,11 +7,12 @@
 #          "Where is a team member's resignation handled?"),
 #          ontologies/management/domain-models/context-map.md (Membership & hiring to Employment & separation),
 #          ontologies/management/domain-models/journey-map.md (voluntary-separation stages 1 and 2;
-#          mgmt-member-departure-handover stages 1 and 2)
+#          mgmt-member-departure-handover stages 1 and 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
 # rules: mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: what a resignation holds beyond the fact; a retirement; a withdrawn resignation; any time
-# within which it is passed on; who takes it when the role holder is the one resigning; a C-level executive's resignation;
-# when and by whom the rest of the team is told. No law on resignation is stated: it is not in the RAG.
+# Not covered, because undecided: what a resignation holds beyond the fact; a withdrawn resignation; any time
+# within which it is passed on; who takes it when the role holder is the one resigning; how a founder-role resignation
+# reaches Governance; when and by whom the rest of the team is told. No law on resignation is stated: it is not in the RAG.
 # See Open questions in capabilities/member-resignation-intake.md.
 Feature: Member resignation intake
   Receiving a Management Team member's resignation and passing it to Employment & separation,
@@ -41,3 +42,21 @@ Feature: Member resignation intake
     When a resignation is to be passed to Employment & separation
     Then nothing is passed on as a resignation
     And the person is still an employee of Durion
+
+  Scenario: A retirement follows the resignation route
+    Given a Management Team member has told the team that the member is retiring
+    When the Management Team membership steward receives the retirement
+    Then it is passed to Employment & separation as a resignation is
+    And the Management Team responsibilities steward is told that the member's responsibilities need reallocating
+
+  Scenario: A C-suite member's resignation starts in the team
+    Given a Management Team member who holds a C-suite role has told the team that the member is resigning
+    When the Management Team membership steward receives the resignation
+    Then the resignation is passed to Employment & separation for the employment side
+    And the member's responsibilities are taken up in the team
+
+  Scenario: A founder role's resignation also goes to the board through Governance
+    Given the Management Team member who resigns holds the CEO or the CTO founder role
+    When the resignation has been received in the team and passed on
+    Then Governance takes the resignation to the board, which sets the C-level roles
+    And the intake in the team does not take it to the board itself

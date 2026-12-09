@@ -17,6 +17,8 @@ sources:
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/contract/subscription-end-data-handling
   - mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
 ---
 
 # Customer environment closure
@@ -58,7 +60,7 @@ Candidate, from the graph:
 ## Starts when
 
 - Customer success calls for a departing customer's environment to be closed (`pt:journey/customer-environment-closure`, trigger and stage 1; `pt:journey/customer-off-boarding`, stage 5). The call is made only once the Customer success partner has approved the off-boarding case (`pt:catalog/contract/customer-off-boarding`, guarantee 2 and output "The call to close the environment").
-- In "Retiring a product": the Management Team has decided the retirement and each customer is off-boarded (`pt:journey/product-retirement`, stage 4). Whether the call for each customer still comes through Customer off-boarding, or from Product retirement execution directly, is not recorded (open question 2).
+- In "Retiring a product": the Management Team has decided the retirement and each customer is off-boarded (`pt:journey/product-retirement`, stage 4). Product retirement execution opens one off-boarding case per customer in Customer success & accounts, and each closure is called for from that case and approved per customer (Customer Experience 9).
 
 ## Ends when
 
@@ -71,7 +73,7 @@ Settled by a recorded decision or a catalog rule:
 - **Data a legal hold or the retention schedule keeps is not deleted.** The retention schedule and legal holds reach customer data inside a product ([Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **The subscription is not ended here, and billing is not stopped here.** Pricing & subscriptions ends the subscription ([the team carries out customer off-boarding](../policies/team-carries-out-customer-off-boarding.md), statement 2).
 - **Off-boarding is not led here.** Customer success & accounts carries it out and deals with the customer (same rule).
-- **No retirement is decided here** ([reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)), and the product is not switched off here: that is stage 7 of "Retiring a product" (Product retirement execution, Production infrastructure operation).
+- **No retirement is decided here** ([reserved to the Management Team](../../../management/knowledge-catalog/policies/product-succession-and-retirement-reserved-to-the-management-team.md)), and the product is not switched off here: that is stage 7 of "Retiring a product" (Product retirement execution, Production infrastructure operation). The switch-off waits until every closure is confirmed or recorded as an exception, with data under a legal hold preserved first (decided 7 December 2026, Product Development 12).
 - **Members' access is not revoked here.** Identity & access management revokes access ([access follows access policy](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md)).
 
 Not settled; each is an open question:
@@ -109,7 +111,7 @@ No rule is recorded for what the data rules are, any retention period, or any la
 ## Open questions
 
 1. **No context-map row reaches DevOps for off-boarding.** The closure call from Customer success & accounts, the confirmation back, the data rules from Records management & retention and the tools from Automation & agent tooling all cross a domain boundary to or from DevOps with no row. The policy entry already records the gap inside the team.
-2. **Who calls for closure in a retirement.** Whether each customer's closure call still comes from Customer off-boarding with its approved case, or the Retirement coordinator calls for all environments at once; and whether the Delivery engineer approves each closure or the set. For the steward: it changes the specification's outcome for a retirement (`pt:catalog/contract/customer-off-boarding`, open questions 5 and 8).
+2. **Who calls for closure in a retirement.** Settled (Customer Experience 9): each customer's closure is called for from the off-boarding case opened for it in Customer success & accounts, and the Delivery engineer approves each closure on its own.
 3. **How deletion reaches backups** (journey gap), and the line with Backup and restore operation and with Business Support's Records disposal, both on that stage.
 4. **What is returned, in what form and by when; what evidence of deletion is kept.** No law is stated: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG.
 5. **Customer user accounts:** whether closing the customer's users' access is done here or asked of Identity & access management (Access revocation is on stage 4 of "Closing a departing customer's environment").

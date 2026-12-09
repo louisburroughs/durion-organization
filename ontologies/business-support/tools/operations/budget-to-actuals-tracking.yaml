@@ -38,6 +38,11 @@ operations:
         personal_data: true
         required: always
         note: "The spend report. Flagged until decided: whether it shows which person claimed or spent (contract open question 6)."
+      - fact: "The team's other actuals from the books: payroll cost and supplier spend"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: open
+        note: "All actuals come from the books (steward survey, Team Management 11); no context-map row carries these yet, and whether payroll cost is aggregated is open (contract open question 3)."
       - fact: "The budget the spend is compared with"
         from: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
@@ -53,7 +58,7 @@ operations:
         to: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4]
+    guarantees: [1, 2, 3, 4, 8]
     errors:
       - "bss.not-ready.own-operating-budget-missing"
       - "bss.not-ready.own-spend-report-not-received"
@@ -67,7 +72,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 3: the period compared, and whether anything beyond the spend report is compared, are not recorded. Open question 6: whether the comparison shows a person's spend."
+    open_note: "Contract open question 2: the period compared is not recorded. Open question 3: that all actuals from the books are compared is settled (steward survey, Team Management 11), but no context-map row carries payroll cost and supplier spend. Open question 6: whether the comparison shows a person's spend."
 
   - id: "bss:operation/budget-to-actuals-tracking/read-budget-comparison"
     purpose: "Read how the team's reported spend stands against its operating budget."
@@ -111,7 +116,7 @@ operations:
     when_to_use: >-
       Use it when a comparison shows a divergence, so that the Business Support work coordinator has it for a revision of the team's work plan.
     when_not_to_use: >-
-      It revises no plan and changes no budget: the work plan changes through Team work planning when a revision is approved, and the budget only by the team's consensus.
+      It revises no plan and changes no budget: the work plan changes through Team work planning under the team's usual planning agreement, and the budget only by the team's consensus in Operating budget management (steward survey, Team Management 10).
       Do not use it to report a matter to the Management Team; no rule says when a divergence becomes one.
     inputs:
       - fact: "How the team's reported spend stands against its operating budget for the period the report covers"
@@ -133,7 +138,6 @@ operations:
     errors:
       - "bss.not-found.own-budget-comparison-not-found"
       - "bss.undecided.own-spend-divergence-not-defined"
-      - "bss.undecided.own-plan-adjustment-after-divergence"
       - "bss.declined.own-tracking-changes-no-budget-or-plan"
     permission: "bss:permission/budget-to-actuals-tracking/record-spend-divergence"
     callers:
@@ -142,7 +146,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what counts as a divergence is not recorded, so the rule cannot be fixed. Open question 5: which plans are adjusted and who agrees."
+    open_note: "Contract open question 1: what counts as a divergence is not recorded, so the rule cannot be fixed. Open question 5 (which plans are adjusted and who agrees) is settled (steward survey, Team Management 10)."
 
 events: []
 
@@ -150,4 +154,4 @@ open_questions:
   - "No event is written. The spend report arrives on a context-map row (Management Team, Payables, into Team budget & profit-share allocation) that has no cross-domain contract; the Management Team owns what is exposed. It is named here as an input fact."
   - "The comparison and the divergence stay inside Team Management, where subdomains may share a model."
   - "The graph gives ai-led-human-approved as a secondary mode for adjusting plans. No operation here adjusts a plan: that is Team work planning's, whose commands carry the approval."
-  - "No operation sends the team's agreed budget to the Management Team for its spend report: no context-map row carries it (contract open question 4)."
+  - "No operation sends the team's agreed budget to the Management Team's books: that it goes there as a fact the team owns is settled (steward survey, Team Management 11), but no context-map row carries it (contract open question 4)."

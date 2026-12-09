@@ -6,7 +6,8 @@
 #          ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason),
 #          ontologies/product-team/domain-models/journey-map.md (Reporting commercial results; Setting sales and
 #          marketing goals, stage 1; Tracking spend against the budget and acting on variances, stage 1),
-#          pt:catalog/invariant/consensus-not-voting
+#          pt:catalog/invariant/consensus-not-voting,
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
 # Not covered, because undecided: which results the report holds and by which metric definitions; the reporting
 # period; where billing and revenue data comes from; whether the report is the source of revenue actuals for the
 # budget comparison; customer data in the report; figures found wrong after use.
@@ -43,3 +44,8 @@ Feature: Commercial results reporting
     When the team considers its budget, its targets, its prices or its roadmap
     Then the report is evidence for the decision
     And nothing changes until the role or the team that decides has decided
+
+  Scenario: The report records the method and version used
+    Given data about the product's commercial results has been prepared for analysis
+    When the commercial results report is recorded
+    Then it states the method and the version used

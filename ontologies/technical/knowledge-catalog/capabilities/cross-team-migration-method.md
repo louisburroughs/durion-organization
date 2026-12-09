@@ -13,6 +13,9 @@ sources:
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
   - mgmt:catalog/contract/mandatory-cross-team-change-coordination
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 8)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
 ---
 
 # Cross-team migration method
@@ -42,7 +45,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "A method every team must follow by a fixed date carries high stakes and accountability; a person leads with AI help." Whether teams must follow the method is not settled (Open questions 1).
+Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason given there: "A method every team must follow by a fixed date carries high stakes and accountability; a person leads with AI help." The reason's wording is older than the steward survey decision (Experimentation & Innovation 8): only the change by the fixed date binds a team; the method is offered, not followed by obligation.
 
 ## Starts when
 
@@ -62,13 +65,16 @@ Settled by a recorded decision or a catalog rule:
 - **The method is not the tooling and does not choose the vendor.** Tooling comes from CI/CD practices & pipeline tooling (decision); the replacement vendor is selected in Component sourcing and its contract held in Procurement ([policy](../policies/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement.md)).
 - **The method sets no date.** The fixed date is stated with the declaration in Shared services management (Management contract, precondition 2).
 - **A person leads.** The method is decided by a person holding the Portability method steward role; a draft prepared with AI help is not supplied (graph mode reason; candidate).
+- **The method is offered; only the change binds.** Only the change by the fixed date binds a Product Team; the method from Technology portability & migration methods is offered, and a team may make the change its own way (steward survey decision, Experimentation & Innovation 8). Method and tooling bind only if approved as a standard (Architecture & Standards 14).
+- **The declaration triggers the method.** A change is declared mandatory in Shared services management by Management Team consensus, only on a recorded decision (an approved standard that forces change, or a decision to exit a vendor), and the declaration triggers the method (steward survey decision, Shared Operations 4; needs agreement from this domain, given here).
+- **A late method is reported; the evidence is the team's.** If the method cannot be ready by the fixed date, Shared services management is told; the evidence that a team made the change is the team's own record, sent to Shared services management, and nothing here collects or judges it (steward survey decision, Architecture & Standards 14).
+- **Tried before it is supplied.** The method is supplied only after a trial in Technology transfer experiments; a method whose trial is declined is revised, not supplied (same decision).
 
 Not settled; each is an open question:
 
-- Whether teams must follow the method or may make the change their own way (Open questions 1).
 - Whether "every team" includes Business Support and the Technical Team (Open questions 2).
 - How the declaration reaches this subdomain, and how the method reaches the teams (Open questions 3 and 4).
-- Whether the method waits for the replacement vendor's selection, and whether it must be tried first (Open questions 5 and 6).
+- Whether the method waits for the replacement vendor's selection (Open questions 5).
 
 ## Rules it depends on
 
@@ -96,11 +102,11 @@ None. A method describes how a change is made in a product; it names no person a
 
 ## Open questions
 
-1. **Must teams follow the method?** The graph's mode reason says "A method every team must follow by a fixed date"; the repository's context-map rule lists only approved standards, Business Support's security and privacy policies and legal and financial obligations as constraints a team must accept as they are, and the Technical domain map says only Standards-approved standards bind. The change binds once declared (Management contract, guarantee 1); whether the *method* binds, or each team may make the change its own way, is not recorded. Needs agreement from `mgmt-shared-operations` and `mgmt-strategy-governance`.
+1. **Must teams follow the method? Settled** (steward survey decision, Experimentation & Innovation 8): only the change by the fixed date binds; the method is offered. Left: the graph's mode reason still says "a method every team must follow", which now states the old position (listed for the graph in the survey knock-on notes).
 2. **Every team or every Product Team.** The context-map rows say "every team"; the Management decision and glossary say "every Product Team" (Management policy, open question 3; error `mgmt.undecided.mandatory-change-team-scope`).
 3. **The declaration into the Technical Team.** The row to Shared services management runs one way, out of the Technical Team; no row carries the declared change and its fixed date back to Technology portability & migration methods (Management contract, open question 4).
 4. **The method to the teams.** Whether Shared services management passes the method on with the change, or the Technical Team publishes it to the teams itself (`tech:journey/mandatory-change-method-supply`, stage 5, "Publication of the method to every team", with Adoption documentation), is not recorded. The Product Team row "technology transfer support" is two-way but belongs to Technology transfer support. Needs agreement from `mgmt-shared-operations`.
 5. **Waiting for the replacement.** In this journey the replacement vendor is selected (stage 2) before the method (stage 5); no context-map row carries the selection from Component sourcing to this subdomain, and whether the method waits for it is not recorded. Needs agreement from `tech-architecture-standards`.
-6. **Tried before it is supplied.** `tech:journey/mandatory-change-method-supply` develops and tries the method (stage 3, with Technology transfer experiments) before publication; this journey has no trial stage. Whether a method must be tried first is not recorded.
+6. **Tried before it is supplied. Settled** (steward survey decision, Experimentation & Innovation 8): the method is supplied only after a trial, and a declined trial means it is revised, not supplied. Left: `tech:journey/shared-vendor-reselection` has no trial stage, so in that journey the method cannot be supplied until a trial in Technology transfer experiments has been added before stage 5 (a graph change listed in the survey knock-on notes).
 7. **Method and tooling together.** How this method and the tooling from CI/CD practices & pipeline tooling are matched, and whether the tooling waits for the method, is not recorded; no row links the two subdomains. Needs agreement from `tech-delivery-practices-tooling`.
 8. **Role question, parked:** who holds the Portability method steward role belongs in the Management domain map's open questions.

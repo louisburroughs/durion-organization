@@ -5,11 +5,11 @@
 # sources: ontologies/technical/knowledge-graph/graph.yaml (the capability's description, mode and relations),
 #          ontologies/technical/domain-models/journey-map.md (Keeping the technical skills framework current),
 #          ontologies/management/domain-models/journey-map.md (Defining and publishing roles and base pay, stage 2),
-#          ontologies/management/domain-models/domain-map.md (Decisions from review, "How are roles and base pay set?")
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, "How are roles and base pay set?"),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 12)
 # rules: mgmt:catalog/policy/published-roles-and-base-pay
 # The approval in these scenarios rests on the capability's candidate mode (AI-led and human-approved).
-# Not covered, because undecided: whether the Management Team must agree the framework and which prevails
-# where the framework and the role competencies differ; whether the team's consensus is needed before a
+# Not covered, because undecided: whether the Management Team must agree the framework; whether the team's consensus is needed before a
 # revision stands; whether the definition of role competencies starts a revision of the framework; what the
 # framework holds; what happens to assessments, plans and criteria resting on an earlier version.
 # See Open questions in capabilities/technical-skills-framework.md.
@@ -28,6 +28,14 @@ Feature: Technical skills framework
     When the framework is read
     Then the framework is given as it was last approved
     And the draft is not given as the framework
+
+  Scenario: A revision that does not fit the published role competencies is not approved
+    Given the Management Team has published the competencies of each role in Talent acquisition
+    And a drafted revision of the technical skills framework does not fit them
+    When the revision is to be approved
+    Then the revision is not approved
+    And the framework stays as it was last approved
+    And the published role competencies are unchanged
 
   Scenario: The approved framework can be read when role competencies are defined
     Given a technical skills framework has been approved

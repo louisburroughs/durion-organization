@@ -25,32 +25,33 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/tmlu-record-keeping/record-agreed-tmlu"
-    purpose: "Record a TMLU the team has agreed as the member's current TMLU in the team's own TMLU records."
+    purpose: "Record a TMLU those affected have agreed as the member's current TMLU in the team's own TMLU records."
     kind: command
     when_to_use: >-
-      Use it when the Technical Team has agreed a member's first TMLU or a revised one, so that it is held
-      as the member's current TMLU.
+      Use it when the member and the affected colleagues have agreed a member's first TMLU or a revised one,
+      so that it is held as the member's current TMLU. A first TMLU may be recorded before the TMLU
+      procedures are in force.
     when_not_to_use: >-
-      Never for negotiated commitments the team has not agreed, and never for a person who is not a member
-      of the team. It negotiates and agrees nothing, and it copies the TMLU nowhere outside the team's own
-      TMLU records.
+      Never for negotiated commitments those affected have not agreed, and never for a person who is not a
+      member of the team. It negotiates and agrees nothing, and it copies the TMLU nowhere outside the team's
+      own TMLU records.
     inputs:
-      - fact: "What the member and the team have negotiated as the member's commitments, and that the team has agreed it"
+      - fact: "What has been negotiated as the member's commitments, and that those affected have agreed it"
         from: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "The agreement comes from the team's consensus (Consensus decisions & escalation); who agrees a TMLU is open in the TMLU negotiation contract."
+        note: "The agreement of the member and affected colleagues; whole-team consensus only for a dispute (Team Management 1)."
       - fact: "The procedures a TMLU record follows"
         from: "mgmt:subdomain/governance"
         personal_data: false
-        required: open
-        note: "The TMLU procedures are not in a catalog and no context-map row brings them to the team (contract open question 4)."
+        required: conditional
+        note: "Once in force; Governance tells the team directly (Team Management 10). A TMLU agreed before then stands and is reviewed against them at its next review (Team Management 9). Their content is not in a catalog yet (contract open question 4)."
     outputs:
       - fact: "The content of the TMLU the team agreed, as the member's current TMLU"
         to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 8]
     errors:
       - "tech.not-ready.person-not-a-team-member"
       - "tech.not-ready.tmlu-not-agreed-by-team"
@@ -71,7 +72,8 @@ operations:
       prepare a TMLU review.
     when_not_to_use: >-
       Never from outside the team, and never to pass the content to another team or capability: use the
-      fact-only check instead. Who in the team may read another member's TMLU is not decided.
+      fact-only check instead. Only the member, the affected colleagues and whoever holds the TMLU record
+      read it (Talent Development other 12); no other member of the team does.
     inputs:
       - fact: "That the person is a member of the Technical Team"
         from: "tech:subdomain/responsibilities-tmlus"
@@ -95,7 +97,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who in the team may see what, the member's own reading of the record, and any restricted AI access for gap and dependency analysis are not decided (contract open question 3); the graph has no role id for a team member as such."
+    open_note: "Who reads is decided (the member, the affected colleagues and the record holder; Talent Development other 12), but the graph has no role id for a team member as such, so only the TMLU steward role is listed as a caller. Restricted AI access for gap and dependency analysis is not decided (contract open question 3). A reader outside those three has no error code yet."
 
   - id: "tech:operation/tmlu-record-keeping/check-tmlu-record"
     purpose: "Tell whether a member has a current TMLU in the team's records and when it was last agreed, never its content."
@@ -140,7 +142,8 @@ operations:
       because another team selected the member, once the membership change is recorded.
     when_not_to_use: >-
       Never for a member who is only available for selection. It disposes of nothing, hands nothing to the
-      receiving team or to the Management Team, and changes nothing of the member's employment.
+      receiving team or to the Management Team, and changes nothing of the member's employment. On a
+      transfer out the record stays closed in the team; the receiving team negotiates a new TMLU.
     inputs:
       - fact: "That the member is no longer, or will no longer be, a member of the Technical Team"
         from: "tech:subdomain/membership-hiring"
@@ -151,12 +154,15 @@ operations:
       - fact: "That a member has no longer a current TMLU in the team"
         to: "tech:subdomain/responsibilities-tmlus"
         personal_data: true
+      - fact: "That a member who transfers out no longer has a Technical Team TMLU, and that the record stays closed in the team"
+        to: "tech:subdomain/advancement-transfer-pathways"
+        personal_data: true
     preconditions: [2]
-    guarantees: [3]
+    guarantees: [3, 9]
     errors:
       - "tech.not-found.tmlu-record-not-found"
       - "tech.not-ready.membership-change-not-recorded"
-      - "tech.undecided.tmlu-record-on-transfer"
+      - "tech.not-permitted.tmlu-content-stays-in-the-team"
     permission: "tech:permission/tmlu-record-keeping/record-tmlu-record-closed"
     callers:
       roles:
@@ -164,7 +170,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether the record moves with a member who transfers or stays closed in the team, and what closing does to the record, are not decided (contract open question 5)."
+    open_note: "Closing on a transfer is decided (Talent Development 4: the record stays closed in the team and closing comes before the outcome report). What closing does on a resignation is not stated, and no context-map row inside the team carries the closure to Advancement & transfer pathways yet (contract open questions 1 and 5)."
 
   - id: "tech:operation/tmlu-record-keeping/record-legal-hold"
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
@@ -196,7 +202,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "How the hold reaches the team, and how the team confirms to Records management & retention that it has applied it, are not described (contract open questions 1 and 7)."
+    open_note: "No approval from the TMLU steward is needed for a hold (Coaching & Advice 12). How the hold reaches the team, and how the team confirms to Records management & retention that it has applied it, are not described (contract open questions 1 and 7)."
 
   - id: "tech:operation/tmlu-record-keeping/dispose-tmlu-record"
     purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."
@@ -243,8 +249,8 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs (Technical Team) with Records management & retention, with Governance or with Membership & hiring (contract open question 1). The retention schedule, a legal hold and the membership change are named as input facts only."
-  - "No operation hands an original to Governance for a termination case: when and how custody passes is not decided (contract open question 6); the contract stops on tech.undecided.original-tmlu-custody."
-  - "No operation passes a record to a receiving team when a member transfers: whether the record moves is not decided (contract open question 5)."
+  - "No operation hands an original to Governance for a termination case. When is decided (only when a termination case opens, the team keeps a copy; Team Management 10), but how it is handed over is not, and no context-map row or cross-domain contract carries it (contract open question 6). An operation for it waits on that."
+  - "No operation passes a record to a receiving team when a member transfers: the record stays closed in the team (Talent Development 4)."
   - "The mode is deterministic, yet every command is closed to AI agents and called by the TMLU steward role: the rules that would let it run by rule alone (retention period, access, the TMLU procedures) are not recorded. Whether disposal and holds run unattended once they are is not decided."
-  - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such, and who in the team may see what is open (contract open question 3)."
+  - "The member's own access, and that of affected colleagues, to the member's TMLU record is decided (Talent Development other 12) but not designed: the graph has no role id for a team member as such."
   - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

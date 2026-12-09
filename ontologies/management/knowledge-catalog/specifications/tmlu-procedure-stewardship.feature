@@ -5,12 +5,13 @@
 # sources: ontologies/management/domain-models/domain-map.md (Governance; Decisions from review, "Who owns the TMLU procedures?"),
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/technical/domain-models/journey-map.md (tech:journey/first-tmlu-agreement, stage 4),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 4)
 # rules: mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance,
 #        pt:catalog/policy/team-keeps-its-own-tmlu-records
-# Not covered, because undecided: the content of the procedures; who decides a change; when and how custody
-# of an original passes to Governance; a case that does not lead to termination; a Management Team member's
-# TMLU; retention of an original. See Open questions in capabilities/tmlu-procedure-stewardship.md.
+# Not covered, because undecided: the content of the procedures beyond the interim points; when and how
+# custody of an original passes to Governance; a case that does not lead to termination; a Management Team
+# member's TMLU; retention of an original. See Open questions in capabilities/tmlu-procedure-stewardship.md.
 Feature: TMLU procedure stewardship
 
   Scenario: Business Support's TMLU facilitation receives the TMLU procedures in force
@@ -18,9 +19,28 @@ Feature: TMLU procedure stewardship
     When Business Support's TMLU facilitation asks for the TMLU procedures
     Then it receives the TMLU procedures in force
 
-  Scenario: A drafted change to the TMLU procedures is not in force until it is approved
+  Scenario: Interim TMLU procedures are in force until the full procedures are published
+    Given the full TMLU procedures have not been published
+    When a team or Business Support's TMLU facilitation asks for the TMLU procedures
+    Then it receives the interim TMLU procedures Governance has issued
+    And the negotiation and facilitation of TMLUs are not held back for the full procedures
+
+  Scenario: The interim procedures say how a negotiated TMLU becomes agreed
+    Given the interim TMLU procedures are in force
+    When a team asks how a negotiated TMLU becomes agreed
+    Then the procedures say that the member and the colleagues affected agree it
+    And that the team confirms it by consensus
+    And that a facilitation without agreement ends as one, with conflict coaching as the next step
+
+  Scenario: In a rebuild, TMLUs are agreed before hiring returns to the team
+    Given a Product Team is being rebuilt and its first members have been formed
+    When the interim TMLU procedures are applied to it
+    Then the formed members hold the team's side of each TMLU
+    And the TMLUs are agreed before hiring returns to the team
+
+  Scenario: A drafted change to the TMLU procedures is not in force until it is agreed and published
     Given a change to the TMLU procedures has been drafted
-    And the Governance rules steward has not approved it
+    And the Management Team has not agreed it, or Operating procedure documentation has not published it
     When the TMLU procedures are asked for
     Then the TMLU procedures in force are given, without the drafted change
 

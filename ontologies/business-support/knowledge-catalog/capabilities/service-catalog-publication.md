@@ -11,11 +11,15 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/context-map.md
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
 ---
 
 # Service catalog publication
 
-Publishing and maintaining the single list of Business Support services that every team can find and use in its own terms. This entry is limited to what the journey *Keeping people-practice materials current* uses of it: bringing the catalog's listing of the people-practice service up to date once a revised set of materials has been released.
+Publishing and maintaining the single list of services that every team can find and use in its own terms. This entry was first written for the journey *Keeping people-practice materials current*. It was decided on 7 December 2026 that People-practice training & materials publishes and versions its own releases and tells teams and screeners, and that Service catalog publication lists the service and changes only if the service changes (steward survey, People Enablement 5). The entry now covers keeping a service's listing, with three decided cases: the people-practice service (People Enablement 5), the Coaching & Advice services and their request routes (Coaching & Advice 4), and the Technical Team's services under service agreements (Shared Operations 10).
 
 ## Where it sits
 
@@ -29,7 +33,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Service catalog owner (`bss:role/service-catalog-owner`).
 - **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Request routes for each listed service". Service demand analyst (`bss:role/service-demand-analyst`): "Usage evidence on which services teams find and use".
-- **In this journey, stage 5:** the People-practice trainer (`bss:role/people-practice-trainer`) is named beside the Service catalog owner. The graph has no edge from that role to this capability; the role approves each release of the materials in People-practice training & materials.
+- The People-practice trainer (`bss:role/people-practice-trainer`) no longer takes part: a release of the materials does not change the listing (People Enablement 5).
 
 ## How it is done
 
@@ -39,26 +43,27 @@ Candidate, from the graph: mode **AI-led and human-approved**; provider **in-hou
 
 ## Starts when
 
-In `bss:journey/people-practice-materials-upkeep`, stage 5, "Publication of the revised set to teams": the revised hiring, interviewing, onboarding and feedback materials and screening guides have been released (stage 4), and the listing of the people-practice service is to be brought up to date. The journey map gives no separate trigger for this capability inside the stage.
+A service, its request route or the service agreement behind it changes: a service is added, changed or withdrawn. A new release of a domain's materials, with the service itself unchanged, does not start it (People Enablement 5).
 
 ## Ends when
 
-A catalog change approved by the Service catalog owner is published in the one service catalog, and every team can find the people-practice service and how to request it there. Using the materials is then each team's own (journey outcome: "Every team's Membership & hiring: use of the current materials").
+A catalog change approved by the Service catalog owner is published in the one service catalog, and every team can find the service and how to request it there.
 
 ## Exceptions
 
 Settled by a recorded source:
 
-- **The materials themselves.** The catalog lists the service; it does not hold, publish or version the people-practice materials. The journey map says so at stage 5: "No capability covers publishing and versioning people-practice materials; the service catalog only lists the service." A release of the materials becomes current only when the People-practice trainer approves it (Business Support glossary, "Release (of people-practice materials)").
+- **The materials themselves.** The catalog lists the service; it does not hold, publish or version the people-practice materials. People-practice training & materials publishes and versions its releases, marks a release "under revision" when its obligation changes, and tells teams and screeners (People Enablement 5).
+- **A revised release of the materials with the service unchanged.** The listing does not change (People Enablement 5).
 - **A change that is not approved.** It is not published; the catalog teams see stays as it was (graph, reason for the mode).
 - **A charge.** No listing states a charge to a team: "Business Support is funded by an agreed percentage of total company profits, so teams are **not charged** for services" (domain map, Service Management; Scope decisions, "Funding").
 - **A gate.** Finding or using a listed service needs nobody's approval: every interface to a Product Team is "a service they request or a published constraint with help to meet it" (context map, section 4; design principle 2).
+- **A change or withdrawal of a service that the Management Team's agreement owner does not accept** (from `bss:journey/service-change-or-retirement`). The current agreement stays in force, so the listing stays as last published; the disagreement goes to escalation (Governance), which returns the matter to the two sides rather than deciding; and a change that would move a responsibility assigned by a decision from review goes to the steward first, with nothing withdrawn before the steward decides (Service Management 6).
+- **A Technical Team service.** It is listed in the same catalog, under a service agreement to which the Technical Team is a party; when its agreement is withdrawn, the offering is withdrawn and so is its listing (Shared Operations 10). Which Technical Team subdomain is the party is not recorded.
 
 Not settled; each is an open question:
 
-- Whether a revision of the materials changes the listing at all, when the service and its request route stay the same.
-- How a team gets from the listing to the released materials.
-- How teams are told that the catalog, or the materials, changed.
+- How teams are told that the catalog changed.
 - The Service catalog owner declines a catalog change: what happens next is not recorded.
 
 ## Rules it depends on
@@ -66,12 +71,11 @@ Not settled; each is an open question:
 - [Usage is not a basis for charging](../policies/usage-is-not-a-basis-for-charging.md) (Business Support Team, draft): it records that teams are not charged for Business Support's services. No separate entry states "no charge" for the catalog itself; the domain map does.
 - "One published catalog and set of service levels for every team. Each team uses it in its own terms." (context map, section 2, Service Management → Product Teams, open host service) and "Teams never have to adopt Business Support's internal model to use a service" (context map, design principle 1). Recorded, but no catalog entry exists.
 - "Enable, don't gate" (context map, design principle 2). Recorded, but no catalog entry exists.
-- For the materials the listing refers to: [People-practice materials follow the Management Team's frameworks](../policies/people-practice-materials-follow-management-frameworks.md) (Business Support Team, draft). It governs the materials, not the catalog; cited because the catalog must not restate what the materials say.
 
 ## Used by
 
-- `bss:journey/people-practice-materials-upkeep`, "Keeping people-practice materials current", stage 5, Publication of the revised set to teams.
-- Also, per the graphs (not taken through phase 5): `bss:journey/service-request-fulfilment` stage 1; `bss:journey/unlisted-request-handling` stage 2; `bss:journey/new-service-introduction` stages 3 and 7; `bss:journey/service-change-or-retirement` stage 5; `bss:journey/delegated-limits-publication` stage 3; `bss:journey/capacity-shortfall-response` stage 2; `bss:journey/service-satisfaction-feedback` stage 4; `bss:journey/new-team-service-onboarding` stage 2; `bss:journey/technical-offering-listing` stage 2; `bss:journey/contract-template-upkeep` stage 4; `bss:journey/customer-off-boarding-process-development` stage 4; `bss:journey/marketing-method-lifecycle` stage 5; `bss:journey/analytics-method-lifecycle` stage 4; `bss:journey/method-library-review` stage 4; `bss:journey/procurement-guidance-upkeep` stage 3; `bss:journey/buying-rule-change-propagation` stage 3; `bss:journey/responsibility-reallocation` stage 1; `mgmt:journey/delegated-limit-setting` stage 5; `mgmt:journey/service-agreement-lifecycle` stages 2 and 5; `pt:journey/price-and-plan-change` stage 4; `tech:journey/technical-service-offering-cycle` stage 3; `tech:journey/knowledge-engineering-service-description` stage 3. Their uses (a new or retired service, service levels, the delegated limits, the Technical Team's offerings) are outside this entry.
+- `bss:journey/people-practice-materials-upkeep` stage 5 no longer uses it (People Enablement 5; the graph change is listed in the People Enablement pass 1 notes). The people-practice service stays listed.
+- Per the graphs (not taken through phase 5): `bss:journey/service-request-fulfilment` stage 1; `bss:journey/unlisted-request-handling` stage 2; `bss:journey/new-service-introduction` stages 3 and 7; `bss:journey/service-change-or-retirement` stage 5; `bss:journey/delegated-limits-publication` stage 3; `bss:journey/capacity-shortfall-response` stage 2; `bss:journey/service-satisfaction-feedback` stage 4; `bss:journey/new-team-service-onboarding` stage 2; `bss:journey/technical-offering-listing` stage 2; `bss:journey/contract-template-upkeep` stage 4; `bss:journey/customer-off-boarding-process-development` stage 4; `bss:journey/marketing-method-lifecycle` stage 5; `bss:journey/analytics-method-lifecycle` stage 4; `bss:journey/method-library-review` stage 4; `bss:journey/procurement-guidance-upkeep` stage 3; `bss:journey/buying-rule-change-propagation` stage 3; `bss:journey/responsibility-reallocation` stage 1; `mgmt:journey/delegated-limit-setting` stage 5; `mgmt:journey/service-agreement-lifecycle` stages 2 and 5; `pt:journey/price-and-plan-change` stage 4; `tech:journey/technical-service-offering-cycle` stage 3; `tech:journey/knowledge-engineering-service-description` stage 3.
 
 ## Specification
 
@@ -87,13 +91,13 @@ The catalog describes services, request routes and service levels. No source has
 
 ## Open questions
 
-1. **Where publishing and versioning the people-practice materials sits.** The journey's stage 5 is "Publication of the revised set to teams" and names only this capability, yet its gap says the catalog "only lists the service". Whether that work belongs here, in People-practice training & materials (where each release is approved), or in a capability that does not exist yet is not decided. This entry and its specification take the narrow reading: the catalog lists the service. A wider reading would move work between two domains of the team.
-2. **Whether stage 5 changes the catalog when only the materials changed.** No source says what a listing holds beyond the service and how to request it, so it cannot be told whether a revised set of materials alters the listing.
-3. **How a team reaches the released materials from the listing** is not recorded.
-4. **Telling teams about a change.** "No capability covers announcing catalog changes to teams; publication is assumed to include it" (gap in `bss:journey/new-service-introduction`, stage 7); the People Enablement entries record the same gap for the materials.
-5. **No context-map row carries the notice of a revised release** from People-practice training & materials to Service catalog & service levels. Section 1 of the context map has no row between the two subdomains, and they are in different domains, where "only agreed messages cross".
-6. **Where the catalog lands in each team.** The journey hands on to "Every team's Membership & hiring". The context maps carry the service catalog to the Product Team's Purchasing & outside services and to the Technical Team's Packaging & dissemination; the row with the Management Team carries "service agreements", not the catalog. No row reaches any team's Membership & hiring from this subdomain.
-7. **Whether the catalog lists only Business Support services** or also points to Technical Team and Management Team services is not decided (gap in `bss:journey/unlisted-request-handling`, stage 2).
+1. *(Closed, People Enablement 5.)* Publishing and versioning the people-practice materials sits in People-practice training & materials, not here.
+2. *(Closed, People Enablement 5.)* A revision of the materials does not change the listing when the service stays the same.
+3. *(Closed, People Enablement 5.)* Teams reach the released materials through People-practice training & materials, which tells teams and screeners.
+4. **Telling teams about a change to the catalog.** "No capability covers announcing catalog changes to teams; publication is assumed to include it" (gap in `bss:journey/new-service-introduction`, stage 7). For the materials it is settled (People Enablement 5); for the catalog it is not.
+5. *(Closed, People Enablement 5.)* No notice of a revised release reaches this subdomain, so no context-map row is needed for one.
+6. **Where the catalog lands in each team.** The context maps carry the service catalog to the Product Team's Purchasing & outside services and to the Technical Team's Packaging & dissemination; the row with the Management Team carries "service agreements", not the catalog.
+7. *(Partly closed, Shared Operations 10.)* The catalog lists the Technical Team's services as well as Business Support's. Whether it also points to Management Team services is not decided (gap in `bss:journey/unlisted-request-handling`, stage 2). Shared Operations 10 needs agreement from `tech-experimentation-innovation`; which Technical Team subdomain is the party is not recorded.
 8. **What happens when a catalog change is declined** is not recorded.
-9. **Whether a listing change needs the service agreements to change first** (graph: "agreement of the service agreements behind the catalog") is not stated for a change that leaves the service itself as it was.
+9. **Whether a listing change needs the service agreements to change first** is not stated for a change that leaves the service itself as it was. A withdrawn agreement withdraws the listing (Shared Operations 10), and a change the agreement owner does not accept leaves it as it is (Service Management 6).
 10. **Role question, parked:** who holds the Service catalog owner role is a role question for the Management domain map's open questions.

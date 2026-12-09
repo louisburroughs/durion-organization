@@ -8,7 +8,9 @@
 #          mgmt:journey/product-sale-or-spin-off, stage 7), ontologies/management/knowledge-graph/graph.yaml (candidate)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
 #        mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: who approves which kind of message; when a sale may be announced;
+# Decided in Strategy & Governance 9 (decisions-steward-survey.md): notices are prepared during negotiation and sent
+# only after signature.
+# Not covered, because undecided: who approves which kind of message;
 # the channel; correction or withdrawal; a communication that names a person.
 # See Open questions in capabilities/corporate-communications.md.
 Feature: Corporate communications
@@ -35,6 +37,13 @@ Feature: Corporate communications
     Given a communication in the corporation's name has been drafted
     When the approving role holder decides it is not to be released
     Then the communication is withheld with reasons
+
+  Scenario: Nothing about a transaction or a product sale is announced before signature
+    Given a notice about a company-level transaction or a product sale has been prepared during negotiation
+    And the transaction or sale has not been signed
+    When the notice is asked to be sent
+    Then the notice does not leave the company
+    And it is sent after signature
 
   Scenario: In a declared emergency the Product Team delivers the approved outside message to its own customers
     Given Enterprise risk has declared an emergency

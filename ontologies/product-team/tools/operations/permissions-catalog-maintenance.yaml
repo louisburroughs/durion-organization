@@ -50,7 +50,6 @@ operations:
     errors:
       - "pt.not-ready.contract-not-approved"
       - "pt.not-found.api-operation-not-found"
-      - "pt.undecided.access-capabilities-placement"
     permission: "pt:permission/permissions-catalog-maintenance/propose-permissions-change"
     callers:
       roles:
@@ -64,7 +63,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the derived permissions, and their descriptions, are what the operations require."
     open: true
-    open_note: "Whether permissions are derived from the contracts or the implementation, and where access capabilities sit, are open (contract open questions 1 and 4)."
+    open_note: "Access capabilities sit here and permissions come before exposure (decided 7 December 2026, Product Ontology 7); no operation records an access capability yet. Still open: whether permissions are derived from the contracts or the implementation (contract open question 4)."
 
   - id: "pt:operation/permissions-catalog-maintenance/approve-permissions-change"
     purpose: "Approve a proposed permissions change, so that permissions.yaml records it."
@@ -90,7 +89,7 @@ operations:
         to: "pt:role/product-engineer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5]
+    guarantees: [1, 2, 4, 5, 6]
     errors:
       - "pt.not-ready.contract-not-approved"
       - "pt.not-ready.permissions-change-not-approved"
@@ -143,6 +142,43 @@ operations:
     open: false
     open_note: ""
 
+  - id: "pt:operation/permissions-catalog-maintenance/record-access-capability"
+    purpose: "Record an access capability: a named bundle of permissions the record already holds, kept with the permissions record."
+    kind: command
+    when_to_use: >-
+      Use it when permissions that belong together are bundled as an access capability (access capabilities sit
+      here, Product Ontology 7).
+    when_not_to_use: >-
+      It names only permissions the record holds, and it grants no access. An access capability naming a
+      permission that is not recorded is a finding, not a record.
+    inputs:
+      - fact: "The permissions record"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The access capability"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [7]
+    errors:
+      - "pt.not-ready.access-capability-permission-not-recorded"
+      - "pt.not-ready.permissions-change-not-approved"
+    permission: "pt:permission/permissions-catalog-maintenance/record-access-capability"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the access capability bundles only recorded permissions and stands in the record."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102)."
+
   - id: "pt:operation/permissions-catalog-maintenance/check-permission-entries"
     purpose: "List the operations of approved contracts that have no entry in permissions.yaml, or whose entry is out of step with a changed contract."
     kind: query
@@ -150,7 +186,8 @@ operations:
       Use it after contracts change, before the MCP tool catalog is generated, or when aligning an existing
       product's permissions.
     when_not_to_use: >-
-      It changes nothing and grants nothing; whether CI rejects a gap is not decided.
+      It changes nothing and grants nothing. A gap is a finding for the team's release decision, blocking
+      only under an approved standard or a check the team adopted (Product Ontology 10).
     inputs:
       - fact: "The approved contracts"
         from: "pt:subdomain/contracts-mcp-tool-catalog"
@@ -165,7 +202,7 @@ operations:
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: []
-    guarantees: [3, 4]
+    guarantees: [3, 4, 8]
     errors:
       - "pt.not-ready.operation-permission-entry-missing"
       - "pt.not-found.api-operation-not-found"

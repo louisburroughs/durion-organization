@@ -24,42 +24,45 @@ operations:
       feedback from training, or for a method marked to revise at the library's review.
       Nothing is published until a person approves it.
     when_not_to_use: >-
-      It runs no team's marketing and prepares no corporate communications. It does not
-      retire a method, state a corporate brand rule or take a team's product-specific or
-      sensitive practice into the library: no rule covers these, so stop and raise the
-      open question.
+      It runs no team's marketing and prepares no corporate communications. It states the
+      corporate brand's usage rules only as advice. It does not take a team's
+      product-specific or sensitive practice into the library: no rule covers that, so stop
+      and raise the open question.
     inputs:
       - fact: "Method need"
         from: "open"
         personal_data: false
         required: conditional
-        note: "From a Product Team's Marketing or the Management Team's Brand & corporate communications; no context-map row carries it from Service request intake to this subdomain (contract open question 6)."
+        note: "From a Product Team's Marketing or the Management Team's Brand & corporate communications; no context-map row carries it from Service request intake to this subdomain (contract open question 3)."
       - fact: "Feedback on how usable the methods are"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
         required: conditional
         note: "When there is any; nothing about an individual."
       - fact: "Marketing constraints to build in"
-        from: "bss:subdomain/regulatory-compliance-advisory"
+        from: "bss:subdomain/marketing-methods-training"
         personal_data: false
-        required: open
-        note: "Also from Privacy & data protection; whether it is a condition of publication is open (contract open question 5)."
+        required: always
+        note: "From Marketing compliance guidance, with the result of the check; a new or changed method is published only after the check passes (Marketing & Analytics Enablement 1)."
+      - fact: "Changed constraint"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When a built-in rule changes; the published method stays available, flagged as carrying a superseded constraint (Marketing & Analytics Enablement 3)."
       - fact: "A team's own practice"
         from: "open"
         personal_data: false
         required: open
-        note: "Whether a product-specific or competitively sensitive practice may be shared is not decided (contract open question 7)."
+        note: "Whether a product-specific or competitively sensitive practice may be shared is not decided (contract open question 4)."
     outputs:
       - fact: "Proposed release awaiting approval"
         to: "bss:role/marketing-methods-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 7, 8]
     errors:
       - "bss.declined.marketing-and-analysis-stay-with-team"
-      - "bss.undecided.method-revision-or-retirement"
-      - "bss.undecided.method-check-before-publication"
-      - "bss.undecided.corporate-brand-in-marketing-methods"
+      - "bss.not-ready.marketing-constraints-not-approved"
       - "bss.undecided.team-practice-sharing"
     permission: "bss:permission/marketing-method-library/propose-method-release"
     callers:
@@ -73,18 +76,19 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised marketing method, before any team can pick it up."
     open: true
-    open_note: "Whether the advertising, consent and privacy stage is a condition of publication (contract open question 5), retirement (open question 1), the corporate brand's usage rules (open question 4) and the sharing of a team's practice (open question 7) are open."
+    open_note: "The sharing of a team's product-specific or sensitive practice is open (contract open question 4). The check before publication, a superseded constraint and the corporate brand's rules are decided (Marketing & Analytics Enablement 1, 3 and 9)."
 
   - id: "bss:operation/marketing-method-library/approve-method-release"
     purpose: "Approve a proposed marketing method so that it is published in the shared library."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed method and
-      judges it sound. Declining leaves what was last published as it is.
+      judges it sound, and the method's advertising, consent and privacy check has passed.
+      Declining leaves what was last published as it is.
     when_not_to_use: >-
       An AI agent never calls it. It approves a method only, never a team's marketing,
       a campaign or a corporate communication, and it is not an approval a team needs
-      before using a published method.
+      before using a published method. It never publishes a method whose check has not passed.
     inputs:
       - fact: "Proposed release awaiting approval"
         from: "bss:subdomain/marketing-methods-training"
@@ -102,7 +106,7 @@ operations:
     guarantees: [1, 2]
     errors:
       - "bss.declined.marketing-method-draft-not-accepted"
-      - "bss.undecided.method-check-before-publication"
+      - "bss.not-ready.marketing-constraints-not-approved"
     permission: "bss:permission/marketing-method-library/approve-method-release"
     callers:
       roles:
@@ -115,7 +119,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised marketing method, before any team can pick it up."
     open: true
-    open_note: "How a published method is listed in the service catalog has no context-map row (contract open question 6)."
+    open_note: "How a published method is listed in the service catalog has no context-map row (contract open question 3)."
 
   - id: "bss:operation/marketing-method-library/read-published-method"
     purpose: "Pick up a published shared marketing method."
@@ -142,7 +146,7 @@ operations:
         to: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6, 7]
     errors:
       - "bss.not-found.no-marketing-method-published"
       - "bss.not-ready.marketing-method-not-approved"
@@ -159,22 +163,22 @@ operations:
     open_note: "No row carries marketing methods to the Technical Team, so none of its roles is a caller (entry, open question 10)."
 
   - id: "bss:operation/marketing-method-library/propose-review-outcome"
-    purpose: "At the library's scheduled review, mark each published marketing method to keep or to revise, for approval."
+    purpose: "At the library's scheduled review, mark each published marketing method to keep, to revise or to retire, for approval."
     kind: command
     when_to_use: >-
       Use it when the scheduled review point is reached and the usage and satisfaction
       evidence has been gathered. It proposes marks only; no mark stands until a person
-      approves it.
+      approves it. A method marked to retire stays readable, marked retired, for a notice period.
     when_not_to_use: >-
-      It does not retire a method: who decides that is not agreed, so stop and raise the
-      open question. It revises no method itself (a revision goes through a new release),
-      judges no team's marketing and does not change the service catalog.
+      It revises no method itself (a revision goes through a new release), judges no team's
+      marketing and does not change the service catalog. It does not review templates or
+      training: their own capabilities do that at the same stage.
     inputs:
       - fact: "Usage and satisfaction evidence"
         from: "bss:subdomain/service-usage-demand-reporting"
         personal_data: false
         required: always
-        note: "Counts and summaries only. No context-map row carries it to this subdomain (contract open question 3)."
+        note: "Counts and summaries only. No context-map row carries it to this subdomain (contract open question 2)."
       - fact: "Feedback on how usable the methods are"
         from: "bss:role/marketing-analytics-trainer"
         personal_data: false
@@ -185,10 +189,9 @@ operations:
         to: "bss:role/marketing-methods-steward"
         personal_data: false
     preconditions: [3]
-    guarantees: [3]
+    guarantees: [3, 6]
     errors:
       - "bss.not-ready.method-review-evidence-not-gathered"
-      - "bss.undecided.method-revision-or-retirement"
     permission: "bss:permission/marketing-method-library/propose-review-outcome"
     callers:
       roles:
@@ -200,9 +203,9 @@ operations:
       required: true
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
-      what_is_approved: "The marks to keep or to revise for each published marketing method at the scheduled review."
+      what_is_approved: "The marks to keep, to revise or to retire for each published marketing method at the scheduled review."
     open: true
-    open_note: "Retirement and who decides it (contract open question 1), whether templates and training are reviewed here (open question 2), the evidence's route (open question 3) and what the scheduled review point is (open question 8) are open."
+    open_note: "The notice period for a retired method and who marks a method to retire (contract open question 1), the evidence's route (open question 2) and what the scheduled review point is (open question 5) are open. Retirement itself is decided (Marketing & Analytics Enablement 4)."
 
   - id: "bss:operation/marketing-method-library/approve-review-outcome"
     purpose: "Approve the proposed marks of a scheduled review of the marketing method library."
@@ -210,10 +213,11 @@ operations:
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed marks and the
       evidence behind them. A method marked to revise stays published as last approved
-      until a revised release is approved.
+      until a revised release is approved; a method marked to retire stays readable, marked
+      retired, for a notice period.
     when_not_to_use: >-
-      An AI agent never calls it. It approves marks only; it does not retire a method and
-      does not update the service catalog, which no context-map row connects to this review.
+      An AI agent never calls it. It approves marks only; it does not update the service
+      catalog itself, which receives the marks.
     inputs:
       - fact: "Proposed review outcome"
         from: "bss:subdomain/marketing-methods-training"
@@ -225,10 +229,10 @@ operations:
         to: "bss:subdomain/marketing-methods-training"
         personal_data: false
       - fact: "Approved review outcome"
-        to: "open"
+        to: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
     preconditions: [3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 6]
     errors:
       - "bss.declined.marketing-method-review-not-accepted"
       - "bss.undecided.method-review-service-catalog-handover"
@@ -242,12 +246,14 @@ operations:
       required: true
       approver_role: "bss:role/marketing-methods-steward"
       moment: before_effect
-      what_is_approved: "The marks to keep or to revise for each published marketing method at the scheduled review."
+      what_is_approved: "The marks to keep, to revise or to retire for each published marketing method at the scheduled review."
     open: true
-    open_note: "The second output is the reflection of the review in the service catalog (journey stage 4); no context-map row carries it (contract open question 3)."
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet (contract open question 2), so no event is written."
 
 open_questions:
-  - "No operation retires a published method: no capability covers versioning, deprecation notice or retirement, and who decides it is not agreed (contract open question 1)."
+  - "Retirement is marked at review (Marketing & Analytics Enablement 4); no operation ends a retired method's readability, because the notice period is not recorded (contract open question 1)."
+  - "No operation tells teams that a method carries a superseded constraint (Marketing & Analytics Enablement 3): the route of the notice is not recorded (contract open question 6)."
+  - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); no context-map row carries the referral (contract open question 7)."
   - "The rows 'marketing methods, training', Out to the team, for Product Teams and for the Management Team have no cross-domain contract, so no event is written."
-  - "The usage and satisfaction evidence from Service usage & demand reporting and the review outcome to the service catalog cross to Service Management with no context-map row (contract open question 3)."
+  - "The usage and satisfaction evidence from Service usage & demand reporting and the review outcome to the service catalog cross to Service Management with no context-map row (contract open question 2)."
   - "No operation answers a team's question on applying a method: where that help stops is not defined (entry; gap in bss:journey/method-application-help, stage 2)."

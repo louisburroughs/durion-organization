@@ -12,6 +12,7 @@ sources:
   - guidelines/product-ontology/README.md (rules 2, 5 and 15, Established)
   - guidelines/product-ontology/03-knowledge-authority.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Approved knowledge publishing
@@ -65,6 +66,8 @@ Settled by the sources:
 - **Approved meaning has changed.** The published language follows the approved catalog (`pt:journey/catalog-first-behavior-change`, stage 8, "Update of help content and positioning").
 - **The published language is taken for a decision to make the catalog public.** It is not one. The curated catalog is "proprietary business intellectual capital by default, subject to rights, licensing and explicit publication decisions" (guidelines rule 15 and guide 3, Established). This capability makes the approved catalog available to three subdomains of the team.
 
+Decided 7 December 2026 (steward survey, Product Evolution 16): a change of meaning's version is recorded at approval, before publishing, in every journey, and the change is in force from release; publishing does not put it in force.
+
 Not settled; each is an open question:
 
 - What a receiving team or successors get by this capability in a product transfer (1).
@@ -102,7 +105,7 @@ The journey map also shows it in journeys of Go-to-Market, Customer Experience a
 
 1. **What the capability does in a product transfer.** `pt:journey/product-transfer` uses it at stage 2. The graph's description names three audiences (support, marketing and customer education), all in the team that holds the catalog; a receiving team or successors are not among them. Whether stage 2 means that the published language is made available to the receivers, that it is brought up to date before the ontology passes, or that this capability does not belong in the stage, is not recorded. The ontology itself passes by Product handover (`pt:catalog/contract/product-handover`, guarantee 2).
 2. **Publication outside the team.** Guidelines rule 15 speaks of "explicit publication decisions". Who makes one, and for what content, is not recorded; the operating model lists "ontology stewardship, approval and publication boundaries" among the decisions to ratify (guidelines README, Status).
-3. **Whether the version is recorded before publishing.** `pt:journey/meaning-approval` records the version (stage 5) before publication (stage 6); the contract takes this as a precondition. `pt:journey/product-transfer` uses both capabilities in one stage and states no order.
+3. **Whether the version is recorded before publishing.** *Decided* (Product Evolution 16): yes, at approval, before publishing, in every journey. `pt:journey/product-transfer` still uses both capabilities in one stage with no order.
 4. **Correction and retirement.** What becomes of answers, marketing material and guides already written from an entry that is later corrected or retired is the receiving subdomains' and Catalog error correction's to say; this entry states only that the published language follows the approved catalog.
 5. **Who approves meaning.** Whether the Catalog steward approves alone or the team decides by consensus is a gap on stage 4 of `pt:journey/meaning-approval`. Publishing takes "approved" as given and does not answer it.
 6. **The Support specialist has no graph edge to the capability,** although the context map carries "grounded answers" to Customer support and the journey map names the role. Reported in the run's notes.

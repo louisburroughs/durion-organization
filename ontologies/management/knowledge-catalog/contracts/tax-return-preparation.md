@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 11)
 ---
 
 # Tax return preparation: capability contract
@@ -53,7 +54,7 @@ Promises the corporation that a tax return prepared by the outside tax firm is f
 
 1. A tax return has fallen due (trigger of `mgmt:journey/tax-and-statutory-filing-cycle`; scenario "A tax return is filed once the Financial controller has approved it"). Open: what is due is not recorded.
 2. The period the return covers is closed, and its financial records come from the books ([Period close](../capabilities/period-close.md); journey description "from the closed books"; context map, "Filings come from the books"; scenarios "No return is prepared from books that are not closed" and "The figures in a return come from the books").
-3. For instructing the outside tax firm: that one is used, and how it is engaged, is recorded. Open: neither is (entry, open question 2).
+3. For instructing the outside tax firm: how it is engaged is recorded. That one outside tax firm prepares the returns, from the records Durion supplies, is settled (Finance & Investor Relations 11); how it is engaged is not recorded (entry, open question 2).
 4. For filing: the outside tax firm has handed back a prepared return and the Financial controller has approved it (scenarios "A tax return is filed once the Financial controller has approved it", "A prepared return is not filed until it is approved").
 5. For filing a return that must be signed: a signatory for the corporation is on Governance's list ([Signing authority is kept in Governance](../policies/signing-authority-kept-in-governance.md)). Open: who signs (entry, open question 3).
 6. For filing: where the disclosure policy reaches the return, it has passed the disclosure gate ([disclosure gate](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2). Open: whether it reaches a tax return.
@@ -75,7 +76,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Which tax returns are due, to which authorities or by when must be settled | `mgmt.undecided.tax-return-requirements` (*new*) | Nothing is filed or left unfiled on an assumption (guarantee 7) | Stops and raises the open question with Compliance (entry, open question 1) |
-| The outside tax firm is to be instructed and it is not decided whether one is used, or how it is engaged | `mgmt.undecided.outside-tax-firm-engagement` (*new*) | Nothing is handed over on an unrecorded link | Stops and raises the open question (entry, open question 2) |
+| The outside tax firm is to be instructed and how it is engaged is not recorded (that one is used is settled: Finance & Investor Relations 11) | `mgmt.undecided.outside-tax-firm-engagement` (*new*) | Nothing is handed over on an unrecorded link | Stops and raises the open question (entry, open question 2) |
 | The books of the period are not closed | `mgmt.not-ready.period-not-closed` | No return is prepared for the period (guarantee 4) | Waits for the period close |
 | The financial records for the return have not been supplied | `mgmt.not-ready.financial-records-for-filing-not-supplied` (*new*) | Nothing is made up to fill the gap (guarantee 3) | Asks Accounting & financial reporting for the records |
 | The outside tax firm has not handed back the prepared return | `mgmt.provider-unavailable.tax-return-not-prepared` (*new*) | Nothing is filed. Open: what follows when a date is at risk | Asks the firm again |
@@ -122,7 +123,7 @@ Outside this journey, in `mgmt:journey/tax-and-statutory-filing-cycle`: Sales ta
 ## Open questions
 
 1. Precondition 1 has no content: no source states which returns are due (entry, open question 1).
-2. Whether an outside tax firm is used, and how it is engaged (entry, open question 2). The graph's `provider: third-party` and the filing cycle's stage 4 gap read differently.
+2. Settled: one outside tax firm prepares the returns and advises on planning; Durion supplies the records and a Finance role approves (Finance & Investor Relations 11). The graph's `provider: third-party` stands; the filing cycle's stage 4 gap is closed. Still open: how the firm is engaged and the context-map row to it.
 3. Who signs, and whether anyone beyond the Financial controller approves (entry, open question 3).
 4. Whether a return waits for the audit report and the board stage (entry, open question 4).
 5. What follows a late, rejected, questioned or wrong return (entry, open questions 5 and 6).

@@ -10,6 +10,9 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 23)
 ---
 
 # Employee record keeping
@@ -43,7 +46,13 @@ In this journey: the record is open, states where the person works, and can be u
 
 ## Exceptions
 
-None is settled by a recorded decision; each is an open question.
+Settled by recorded decisions:
+
+- The employee record is held in the HR/payroll system: Payroll & benefits owns the system's data, and Employment & separation records the employment facts in it (steward survey Human Resources 9).
+- The Technical Team's assessments, plans and findings about a person stay with that team; the record holds employment facts and role-changing outcomes by name, and no assessment content is copied into it. Candidate screening results stay in the applicant record and move only if the team or Human Resources asks after a hire (steward survey Human Resources 9; conflict 23, B).
+- Headcount is read from the employee records here, for the sizing of a collective measure (steward survey Human Resources 3).
+
+Not settled; each is an open question:
 
 - Where the person will work is not known when the record is to be opened.
 - The person withdraws before employment starts, after the record is opened.
@@ -77,7 +86,7 @@ None is settled by a recorded decision; each is an open question.
 
 1. What the employment record holds beyond where the person works is not defined. *Proposed (shape only):* the person's identity, the published role, the team the person is a member of, the start of employment and the work location.
 2. What "where the person works" means for a remote workforce (a US state, a home address, more than one place) is not defined, and the US states where people work are not listed.
-3. The record sits in Employment & separation while Payroll & benefits owns the configuration and data of the HR/payroll system. Whether the record is held in that system, and where the line between "the record" and "the system's data" runs, is not decided. Both are in Human Resources (shared kernel).
+3. **Closed** (steward survey Human Resources 9): the record is held in the HR/payroll system; Payroll & benefits owns its data and Employment & separation records the employment facts. Which facts count as employment facts beyond the work location is open question 1.
 4. Whether the record needs the employment agreement to be in force, or the eligibility verification, before it is opened: the journey gives an order only.
 5. How the selected person's applicant record, held in Business Support during screening, reaches the employee record: no context-map row carries it (new-hire intake, open question 4; `bss:journey/applicant-record-lifecycle`).
 6. Which retention and privacy rules apply to the record, and who may see it: the rules sit in Business Support (Records management & retention; Privacy & data protection); no context-map row carries them to Employment & separation. Needs agreement from `bss-data-management-security`.

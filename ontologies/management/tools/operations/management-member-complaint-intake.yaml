@@ -50,7 +50,6 @@ operations:
     errors:
       - "mgmt.not-permitted.complaint-not-about-management-member"
       - "mgmt.not-permitted.report-about-governance-received-in-governance"
-      - "mgmt.undecided.management-member-complaint-recipient"
       - "mgmt.undecided.management-member-complaint-content"
     permission: "mgmt:permission/management-member-complaint-intake/record-complaint"
     callers:
@@ -59,7 +58,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 2: who receives a complaint and what it holds."
+    open_note: "The Corporate secretary role receives a complaint (Strategy & Governance 14). What a complaint holds is open (contract open question 2)."
 
   - id: "mgmt:operation/management-member-complaint-intake/check-complaint-route"
     purpose: "Check which route a received complaint takes: Employment & separation with the C-level executives as deciders, or the board."
@@ -95,7 +94,6 @@ operations:
     guarantees: [1, 2, 3, 6]
     errors:
       - "mgmt.not-found.management-member-complaint-not-found"
-      - "mgmt.undecided.complaint-about-members-at-several-levels"
       - "mgmt.undecided.listed-decider-party-to-matter"
     permission: "mgmt:permission/management-member-complaint-intake/check-complaint-route"
     callers:
@@ -104,7 +102,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: members at several levels, and a decider who is party to the matter."
+    open_note: "A complaint about members at several levels goes wholly to the board, and a coordinator or investigator who is party is replaced (Strategy & Governance 14); how a decider who is party steps out is open (contract open question 4)."
 
   - id: "mgmt:operation/management-member-complaint-intake/hand-over-complaint"
     purpose: "Pass a received complaint about a member below C-level to Employment & separation for investigation, naming the C-level executives as deciders."
@@ -138,7 +136,6 @@ operations:
       - "mgmt.not-permitted.c-level-complaint-outside-board"
       - "mgmt.undecided.management-member-complaint-withdrawn"
       - "mgmt.undecided.listed-decider-party-to-matter"
-      - "mgmt.undecided.complainant-protection-handover-not-agreed"
     permission: "mgmt:permission/management-member-complaint-intake/hand-over-complaint"
     callers:
       roles:
@@ -146,7 +143,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 4: what the complaint holds, protection of the complainant, a withdrawn complaint."
+    open_note: "Protection of the complainant starts at intake on a new Governance to Organizational well-being row (Strategy & Governance 14; row not yet in the maps). What the complaint holds and a withdrawn complaint are open (contract open questions 2 and 4)."
 
   - id: "mgmt:operation/management-member-complaint-intake/hand-over-complaint-to-board"
     purpose: "Take a received complaint about a C-level executive to the board, which manages an external investigator and decides the outcome."
@@ -168,11 +165,10 @@ operations:
         to: "mgmt:role/board-member"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 7]
+    guarantees: [2, 3, 7, 9, 10]
     errors:
       - "mgmt.not-ready.management-member-complaint-not-received"
       - "mgmt.undecided.management-member-complaint-withdrawn"
-      - "mgmt.undecided.complaint-about-members-at-several-levels"
     permission: "mgmt:permission/management-member-complaint-intake/hand-over-complaint-to-board"
     callers:
       roles:

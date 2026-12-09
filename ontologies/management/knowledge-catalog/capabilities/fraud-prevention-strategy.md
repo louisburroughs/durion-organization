@@ -12,6 +12,9 @@ sources:
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/capability/financial-fraud-controls
   - mgmt:catalog/contract/financial-fraud-controls
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
 ---
 
 # Fraud-prevention strategy
@@ -56,6 +59,7 @@ Settled by a recorded decision:
 
 - A control is to be operated or changed. That is done in Accounting & financial reporting, which operates the controls; setting the strategy operates none ([policy](../policies/fraud-controls-operated-in-finance-under-compliance-strategy.md), points 1 and 2). Who may change a control is still open (`mgmt.undecided.fraud-control-change-authority`, financial fraud controls contract).
 - Expenses and company cards: the strategy covers them, and their fraud controls still sit in Accounting & financial reporting (policy, point 4).
+- Findings reach Compliance without names. A finding that implicates someone in Accounting & financial reporting passes to Compliance by named hand-over, and Compliance has it investigated by an outside investigator (steward survey Finance & Investor Relations 9; Risk & Compliance 15).
 
 Following from the graph descriptions (not a decision):
 
@@ -96,3 +100,4 @@ Not settled; each is an open question:
 6. Whether the strategy is one of the obligations in the obligations register, or a document of its own.
 7. Whether any law or auditor requires an anti-fraud programme of a given form (US federal and the states involved, which are not listed; Canada). No source is in the RAG.
 8. The plan for this run listed `mgmt:capability/supplier-claim-pursuit` beside this capability; this run's block did not, so it was not written here.
+9. Fraud implicating the Financial controller is investigated under Compliance with an outside investigator (steward survey Risk & Compliance 15, 7 December 2026). *Decided 9 December 2026 (open register, mgmt-065):* the candidate capability `mgmt:capability/controller-fraud-outside-investigation` ("Outside investigation of fraud implicating the Financial controller") in Compliance runs that investigation; the Compliance officer instructs the outside investigator, who is engaged through Corporate purchasing. Closed here; see that entry for what stays open.

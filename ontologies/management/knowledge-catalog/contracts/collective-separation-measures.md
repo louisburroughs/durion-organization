@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 4)
 ---
 
 # Collective separation measures: capability contract
@@ -26,11 +29,12 @@ Promises the Management Team that, when many people leave at once, the measure i
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The cause of the measure | The agreed workforce plan that calls for it; or the signal of a product retirement, sale or team change; or the signal of a company-level restructuring | Workforce planning (Talent acquisition); Product portfolio management; Strategy. Open: no context-map row carries the two signals | no | always (one of them) |
-| Who is affected | The identity of each affected person. Open: how this is determined and by whom (entry, open question 3) | Open; held in Employment & separation | yes | always |
+| The cause of the measure, sized | The agreed workforce plan that calls for it, or the signal of a product retirement, sale, team change or company-level restructuring, sized in aggregate by workforce planning; no person named (steward survey Human Resources 3) | Workforce planning (Talent acquisition), which receives the signals from Product portfolio management and Strategy | no | always |
+| Who is affected | The identity of each affected person, named here after teams may offer places (steward survey Human Resources 3). Open: the criteria (entry, open question 3) | Named in Employment & separation; held there | yes | always |
 | Where each affected person works | Work location (Management glossary) | Employee record keeping (Employment & separation); held there | yes | always |
 | The notice and reporting obligations for each place people work | Obligations and required controls, as published | Compliance. Open: which capability, and by what message (entry, open question 7) | no | always |
-| Redeployment options | Places open in other teams. Open: whether they are offered first and who decides (entry, open question 4) | Open | Open | Open |
+| Places offered by teams | That a team offers an affected person a place; the team's own membership decision (steward survey Human Resources 3). Open: by what message and within what time | Membership & hiring of the offering team | yes | before the people are named |
+| Headcount | The number of employees | Employee record keeping (Employment & separation; steward survey Human Resources 3) | no | always |
 
 ## Outputs
 
@@ -39,15 +43,15 @@ Promises the Management Team that, when many people leave at once, the measure i
 | The plan of the measure | The cause, the roles and teams affected and the timing; no named person | Open: whoever must agree it (entry, open question 5) | no |
 | That the notices and consultation that apply are done | A fact about the measure, for each place an affected person works. Open: who gives a notice that goes outside the company (entry, open question 8) | Employment & separation (termination decision); Compliance, for reporting back. Open: no context-map row | no |
 | The people affected, passed on for the termination decision | The identity of each affected person | Termination decision (Employment & separation) | yes |
-| The people affected, passed on for final pay and benefits | The identity of each affected person | Payroll & benefits | yes |
 | What the company is told | A communication with no individual data. Open: its content | Brand & corporate communications. Open: no context-map row | no |
 
 ## Preconditions
 
-1. A cause is recorded: a workforce plan the Management Team has agreed that calls for the measure (`mgmt:capability/workforce-planning`), or a signal from Product portfolio management or Strategy ("A collective measure is planned from a recorded cause").
+1. A cause is recorded and sized in aggregate by workforce planning: a workforce plan the Management Team has agreed that calls for the measure (`mgmt:capability/workforce-planning`), or a signal from Product portfolio management or Strategy, which goes to workforce planning first ("A collective measure is planned from a recorded cause"; "The signal of a measure is sized in aggregate in workforce planning first"; steward survey Human Resources 3).
 2. For the notices and consultation to be determined: the employment record states where each affected person works (`mgmt:capability/employee-record-keeping`, guarantee 1; "Notice and consultation obligations are taken for each place an affected person works").
 3. For the notices and consultation to be determined: Compliance has published the notice and reporting obligations for each of those places (same scenario).
-4. For the people affected to be passed on for the termination decision: the notices and consultation that apply are done (same scenario; rests on the order of `mgmt:journey/collective-separation`, a candidate journey).
+4. For the people affected to be passed on for the termination decision: the advance notice, and the other notices and consultation that apply, are done (same scenario; "Advance notice is a condition of the separations"; steward survey Human Resources 3).
+5. For the people affected to be named: teams have had the chance to offer them other places ("The people affected are named only after teams may offer them other places"; steward survey Human Resources 3).
 
 ## Guarantees
 
@@ -56,8 +60,10 @@ Promises the Management Team that, when many people leave at once, the measure i
 3. No place of work is assumed for anyone, and the pay benchmark is never used as the place of work ("A place of work is never assumed").
 4. The notices and consultation that apply are done before the people affected are passed on to be separated ("Notice and consultation obligations are taken for each place an affected person works").
 5. The measure itself ends nobody's employment: each termination is a termination decision of the Management Team, and no team decides that a member's employment ends ("A collective measure does not itself end anyone's employment").
-6. The settlement of final pay and benefits is passed to Payroll & benefits; the measure itself pays nothing ("Final pay and benefits for the people affected are settled in Payroll & benefits").
+6. The measure pays nothing and hands nobody to Payroll & benefits: offboarding hands over each person's final pay ("The measure hands nobody to Payroll & benefits"; steward survey Human Resources 2).
 7. Who is affected stays inside Human Resources; the plan of the measure and what the company is told name no person (entry, Rules it depends on; no scenario).
+8. Nobody is named as affected before teams have had the chance to offer places; the measure decides no team's membership ("The people affected are named only after teams may offer them other places").
+9. Everyone the measure separates is offered outplacement ("Everyone the measure separates is offered outplacement"; steward survey Human Resources 4).
 
 ## Error behaviour
 
@@ -70,7 +76,7 @@ Promises the Management Team that, when many people leave at once, the measure i
 | A termination is asked of the measure itself, or of a team | `mgmt.not-permitted.termination-not-decided-in-measure` | Nobody's employment is ended by the measure (guarantee 5) | Takes each case to the termination decision |
 | Whether the number of people leaving counts as "many at once" is asked | `mgmt.undecided.collective-measure-threshold` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
 | How who is affected is determined, or by which criteria, is asked | `mgmt.undecided.affected-people-criteria` | Nobody is recorded as affected on an assumed criterion | Stops and raises the open question (entry, open question 3) |
-| Redeployment into other teams is asked for before separation, or a transfer of people to a buyer | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided by the measure | Stops and raises the open question (entry, open question 4) |
+| A transfer of people to a buyer is asked for, or how long teams have to offer places | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided by the measure (guarantee 8) | Stops and raises the open question (entry, Exceptions) |
 | With whom consultation is held, or who gives a notice outside the company, is asked | `mgmt.undecided.consultation-and-notice-parties` | Nothing is assumed | Stops and raises the open question (entry, open questions 6 and 8) |
 
 ## Rules enforced
@@ -99,7 +105,7 @@ Outside this journey (`mgmt:journey/collective-separation`): employee record kee
 
 1. No law is stated. Which notices, consultation and reporting apply, to whom and how long before, in the US (federal and each state where an affected person works) and in Canada (federal and provincial), has no source in the RAG. Guarantees 2 and 4 say only that what Compliance has published is followed and done first.
 2. Four hand-overs cross a domain boundary with no context-map row: obligations from Compliance, with reporting back; the signal from Product portfolio management; the signal from Strategy; the communication to Brand & corporate communications. Reported, not invented.
-3. Precondition 4 and guarantee 4 rest on the order of a candidate journey, not on a recorded decision or a legal source.
-4. Who is affected, and how that is determined (entry, open question 3): the Inputs table leaves the source open.
+3. Precondition 4 and guarantee 4 rest on steward survey Human Resources 3 (advance notice is a precondition); which notice applies still has no legal source.
+4. Who is affected is named here after teams may offer places (steward survey Human Resources 3); the criteria are open. No error code yet covers naming people before teams have had the chance to offer places (listed in the knock-on notes).
 5. Whether the plan of the measure needs the Management Team's consensus decision (entry, open question 5): the Outputs table leaves the recipient open.
 6. Whether the measure covers people who leave by agreement or by transfer to a buyer as well as by termination: the entry's Ends when follows the candidate journey, which names termination only.

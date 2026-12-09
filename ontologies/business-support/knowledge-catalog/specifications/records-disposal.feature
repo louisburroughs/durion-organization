@@ -6,7 +6,8 @@
 #          "How far do legal holds and the retention schedule reach?"),
 #          ontologies/business-support/domain-models/journey-map.md (Keeping and disposing of records under the retention schedule),
 #          ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal system, stage 6),
-#          ontologies/business-support/knowledge-graph/graph.yaml
+#          ontologies/business-support/knowledge-graph/graph.yaml,
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 # rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: the disposal method; what evidence a holder returns and whether it is checked;
@@ -49,3 +50,16 @@ Feature: Records disposal
     When the records fall due for disposal
     Then whoever holds the records carries out their disposal
     And Records management & retention disposes of nothing it does not hold
+
+  Scenario: A disposal checks for holds again when it takes effect
+    Given records were found free of any legal hold when their disposal was planned
+    And a legal hold covering them has been placed since
+    When the disposal is about to take effect
+    Then the holder checks again for holds
+    And the records are not disposed of while the hold applies
+
+  Scenario: Wiping equipment is disposal of copies, once the records are preserved
+    Given the retirement schedule says a piece of workplace equipment is to be wiped
+    When the records on it have been preserved where they are kept
+    Then the equipment is wiped as disposal of copies
+    And no equipment is wiped before its records are preserved

@@ -23,6 +23,8 @@ sources:
   - mgmt:catalog/capability/team-spend-reporting
   - mgmt:catalog/specification/team-spend-reporting
   - mgmt:catalog/policy/spend-reported-back-to-each-team
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
 ---
 
 # Spend against budget to a Product Team: cross-domain contract
@@ -53,7 +55,7 @@ The two ends are joined by the identical text and by the graph, which relates `m
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | Nothing on this row | The row is one-way ("Out to the team"; "Into the Product Team"). The team's purchases cross on the separate row "Purchases the team has made within its limits, for payment" | no | – |
-| The team's budget | Open: the report sets spend against the team's budget, but no context-map row carries the budget to the Management Team (gap in `pt:journey/operating-budget-setting`, stage 6) | no | Open |
+| The team's budget | The report sets spend against the budget the team has registered once in Accounting & financial reporting (conflict 6); Payables reads it there and holds no register. The row from Team budget & P&L is to the books, not to Payables; whether a context-map row is drawn for it is for `pt-finance` and the cartographers (gap in `pt:journey/operating-budget-setting`, stage 6) | no | When a report is issued |
 
 ## Permitted interactions
 
@@ -92,9 +94,9 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 
 ## Open questions
 
-1. How the team's agreed budget reaches Payables so that spend can be set against it. Needs agreement from `pt-finance`.
+1. *Settled (conflict 6):* the team registers its agreed budget once in Accounting & financial reporting; Payables reads it there. Still open: the message by which the Product Team registers it (the row is drawn to the books, for `pt-finance`).
 2. Whether supplier spend is part of the report: the row says "expense and company-card spend"; the graph description of the capability adds supplier spend.
 3. The schedule and the period of the report.
 4. Whether the report shows which person claimed or spent. If it does, Data Management & Security (Business Support) must review the personal-data cells.
-5. Whether Business Support's advisors may read a Product Team's spend report for budget advice (`bss:journey/budget-planning-advice`, stage 2), or receive it only from the team. No context-map row carries it to Financial Advisory. Needs agreement from `bss-financial-advisory` and `pt-finance`.
+5. *Settled (conflict 5):* Business Support's advisors receive a Product Team's spend report only from the team, with its request for advice; no standing row to Financial Advisory is drawn.
 6. The identically worded rows from Payables to the Business Support Team and to the Technical Team (each team's Team budget & profit-share allocation) have no cross-domain contract; this contract covers Product Teams only.

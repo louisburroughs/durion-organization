@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/marketing-training-delivery
 graph_nodes: [bss:capability/marketing-training-delivery]
-sources: [bss:catalog/capability/marketing-training-delivery, bss:catalog/specification/marketing-training-delivery, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/contract/marketing-method-library, bss:catalog/contract/external-training-programme-sourcing, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md]
+sources: [bss:catalog/capability/marketing-training-delivery, bss:catalog/specification/marketing-training-delivery, bss:catalog/policy/marketing-and-analytics-methods-and-training-only, bss:catalog/contract/marketing-method-library, bss:catalog/contract/external-training-programme-sourcing, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9), ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)]
 ---
 
 # Marketing training delivery: capability contract
@@ -20,7 +20,7 @@ Promises Product Teams and the Management Team that marketing training in the sh
 | --- | --- | --- | --- | --- |
 | Training request | That a team wants marketing training, for which methods, as the team worded it | Marketing (Product Team); Brand & corporate communications (Management Team). Through Service request intake: Open, no context-map row carries it to this subdomain (entry, open question 1) | no | when training is asked for |
 | Published marketing methods and templates | The shared marketing methods to be taught, each approved | Marketing methods & training (`bss:capability/marketing-method-library`, guarantee 1), same subdomain | no | always |
-| Method content for the training | What the methods and templates mean, for the training's content | Marketing methods steward (`bss:role/marketing-methods-steward`, graph contribution) | no | when training is designed or revised |
+| Method content for the training | What the methods and templates mean, for the training's content, and the steward's approval of that content | Marketing methods steward (`bss:role/marketing-methods-steward`, graph contribution; approval decided, Marketing & Analytics Enablement 7) | no | when training is designed or revised |
 | Shared training approach | How training is designed the same way across people and marketing practice | People-practice training & materials (context map, section 1, "training approach", both ways). Its content is Open (entry, open question 3) | no | Open |
 | Outside programme | A marketing programme or materials from a training provider | Training & coaching providers (external party, through an anti-corruption layer; context map, section 3) | no | when an outside programme is adapted (`bss:journey/external-programme-adoption`, stage 3) |
 
@@ -28,16 +28,18 @@ Promises Product Teams and the Management Team that marketing training in the sh
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Proposed training release | Drafted new or revised marketing training, self-paced or for a live session | Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`) | no |
-| Approved marketing training | Training whose release the Marketing and analytics trainer approved | Marketing (Product Team); Brand & corporate communications (Management Team) | no |
-| Training delivered | That the requesting team's members have received the training | The requesting team. Open: whether it names individuals and which subdomain holds it (entry, open question 5) | Open |
+| Proposed training release | Drafted new or revised marketing training, self-paced or for a live session | Marketing methods steward (method content), then Marketing and analytics trainer (`bss:role/marketing-analytics-trainer`, delivery) | no |
+| Approved marketing training | Training whose method content the Marketing methods steward approved and whose delivery the Marketing and analytics trainer approved | Marketing (Product Team); Brand & corporate communications (Management Team) | no |
+| Training delivered | That the requesting team's members have received the training, with a count of participants per team and session; no named participants | Held in Marketing methods & training; the requesting team is told its request is met (Marketing & Analytics Enablement 6) | no |
+| Review marks | Each training offer marked to keep, to revise or to retire at the library's scheduled review | Service catalog & service levels (Marketing & Analytics Enablement 4 and 5); no context-map row carries them yet | no |
 | Feedback on how usable the methods are | What the training showed about a method; nothing about an individual | Marketing methods steward, for `bss:capability/marketing-method-library` (graph contribution of the trainer to that capability) | no |
 
 ## Preconditions
 
 1. One of the entry's starting events has occurred (entry, "Starts when"). Taking approved training needs no approval; training is offered, never a condition of a team's marketing (Business Support context map, design principles 1 and 2; entry, Exceptions).
-2. For delivery: the Marketing and analytics trainer has approved the training release (scenario "Approved marketing training is delivered to the requesting team"; graph mode, candidate).
+2. For delivery: the Marketing methods steward has approved the training's method content and the Marketing and analytics trainer has approved the release for delivery (scenarios "Approved marketing training is delivered to the requesting team" and "Training whose method content is not approved is not delivered"; graph mode, candidate; Marketing & Analytics Enablement 7).
 3. What is taught as a shared marketing method has been approved and published by Marketing method library (scenario "Only approved shared marketing methods are taught as shared methods"; `bss:catalog/contract/marketing-method-library`, guarantee 2).
+4. For a review: the scheduled review point is reached and usage and satisfaction evidence has been gathered (scenario "At the scheduled review the training offer is marked to keep, revise or retire"; `bss:journey/method-library-review`, stage 2; Marketing & Analytics Enablement 4 and 5).
 
 ## Guarantees
 
@@ -46,19 +48,25 @@ Promises Product Teams and the Management Team that marketing training in the sh
 3. A draft method that is not approved is never taught as a shared marketing method (scenario "Only approved shared marketing methods are taught as shared methods").
 4. Management Team members who have received the training prepare their own corporate communications with the shared methods; the corporate brand and corporate communications stay with the Management Team (scenario "Management Team members are trained and produce their own corporate communications").
 5. Business Support produces no team's marketing and no corporate communications; asked to, it declines and the team still holds the training and the methods (scenario "Business Support trains and does not produce the team's marketing").
+6. Only a count of participants per team and session is recorded, in Marketing methods & training; no participant is named (scenario "Only a count of participants is recorded"; Marketing & Analytics Enablement 6).
+7. Training whose method content the Marketing methods steward has not approved is never delivered (scenario "Training whose method content is not approved is not delivered"; Marketing & Analytics Enablement 7).
+8. Training teaches the corporate brand's usage rules only as advice unless they are approved as a standard (scenario "The corporate brand's usage rules are taught as advice"; Marketing & Analytics Enablement 9).
+9. At a scheduled review, once the Marketing methods steward approves it, the marketing training offer is marked to keep, to revise or to retire; training marked to revise stays available as last approved until a revised release is approved; a retired offer stays readable, marked retired, for a notice period; Service catalog & service levels receives all three marks (scenario "At the scheduled review the training offer is marked to keep, revise or retire"; Marketing & Analytics Enablement 4 and 5).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
+| The Marketing methods steward declines the proposed review marks for the training offer | `bss.declined.marketing-training-review-not-accepted` | The marks do not stand; the last approved offer stays | Changes the marks and proposes them again |
+| The review marks are to be proposed and the usage and satisfaction evidence has not been gathered | `bss.not-ready.method-review-evidence-not-gathered` | No mark is proposed | Gathers the evidence, then proposes the marks |
 | Training is to be delivered and the Marketing and analytics trainer has not approved it | `bss.not-ready.marketing-training-not-approved` | Only approved training is delivered | Takes the release to approval, or uses the last approved training |
 | The Marketing and analytics trainer declines a proposed training release | `bss.declined.marketing-training-release-not-accepted` | The draft does not stand; the last approved release stays | Changes the draft and proposes it again |
 | Training is looked for and none is approved for the need | `bss.not-found.no-marketing-training-published` | Nothing is presented as approved training | Asks for training (a training request) |
 | A drafted method is to be taught as a shared method and has not been approved | `bss.not-ready.marketing-method-not-approved` | The draft is not taught as a shared method | Waits for the method's approval, or teaches a published method |
 | Business Support is asked to produce a team's marketing or the Management Team's corporate communications | `bss.declined.marketing-and-analysis-stay-with-team` | The team still holds the training and the methods | Produces its own with them |
 | A training request is to be handed from Service request intake to this subdomain as an agreed message | `bss.undecided.service-request-handover-message` | Open: no context-map row carries it | Stops and raises the open question (entry, open question 1) |
-| Something is to be recorded about the people who took part | `bss.undecided.training-participant-record` | Nothing about an individual is recorded | Stops and raises the open question (entry, open question 5) |
-| The training is to teach the corporate brand's usage rules | `bss.undecided.corporate-brand-in-marketing-methods` | The training states no corporate brand rule | Stops and raises the open question (entry, open question 7) |
+| Training is to be delivered and the Marketing methods steward has not approved its method content | `bss.not-ready.training-method-content-not-approved` | The training is not delivered; the last approved release stays | Takes the method content to the steward for approval |
+| A participant's name or other detail about an individual is to be recorded | `bss.not-permitted.named-training-participant` | Only the count per team and session is recorded | Records the count only (Marketing & Analytics Enablement 6) |
 | An outside programme is to be changed in adaptation and what the provider permits is not known | `bss.undecided.adaptation-rights-in-provider-materials` | The provider's material is not changed on a guess | Stops and raises the open question (entry, open question 6) |
 | An outside training provider cannot deliver a programme | `bss.undecided.outside-training-programme-not-delivered` | Open | Raises the open question (entry, open question 6) |
 | The provider's programme needs facts about the people who take part | `bss.undecided.participant-data-for-outside-programme` | Nothing about an individual is passed on | Stops and raises the open question (entry, open question 6) |
@@ -69,6 +77,7 @@ Promises Product Teams and the Management Team that marketing training in the sh
 - Precondition 1 (offered, not a condition) rests on the Business Support context map, design principles 1 and 2 and section 2 (open host service); no policy entry states them yet.
 - Guarantee 4 also restates the Management domain map: the corporate brand and corporate communications sit with the Management Team; product brands stay with Product Teams.
 - The anti-corruption layer with Training & coaching providers (context map, section 3): the input "Outside programme".
+- Business Support steward-survey decisions (`decisions-steward-survey.md`): Marketing & Analytics Enablement 6 (guarantee 6), 7 (precondition 2, guarantee 7) and 9 (guarantee 8); 5 (the output "Review marks").
 
 ## Related capabilities
 
@@ -94,10 +103,8 @@ Edges within `bss:journey/management-team-method-support`.
 ## Open questions
 
 1. The training request from Service request intake has no context-map row (entry, open question 1).
-2. Whether the Marketing methods steward must also approve the method content of a training (entry, open question 2). The tool design names the trainer as approver, from the graph's `owned_by`.
-3. The shared training approach with People-practice training & materials has no content and no capability (entry, open question 3).
-4. Accessibility of training material (entry, open question 4).
-5. What is recorded about participants, and where (entry, open question 5). If it is personal data, the Outputs table changes and Data Management & Security must review it.
-6. Outside programmes: adaptation rights, failure to deliver, buyer and participant data (entry, open question 6).
-7. The corporate brand's usage rules in training (entry, open question 7).
-8. Training in market and competitor research methods for Strategy (entry, open question 8).
+2. The shared training approach with People-practice training & materials has no content and no capability (entry, open question 3).
+3. Accessibility of training material (entry, open question 4).
+4. Outside programmes: adaptation rights, failure to deliver, buyer and participant data (entry, open question 6).
+5. Whether the new row to Strategy also carries training in market and competitor research methods (entry, open question 8).
+6. No context-map row carries the review marks to Service catalog & service levels.

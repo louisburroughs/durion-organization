@@ -29,42 +29,40 @@ operations:
     when_to_use: >-
       Use it when the cost drivers of a team's product are to be analysed; in this journey,
       after a team has asked for pricing advice and before pricing options are prepared. It
-      works from the team books and actuals as the Management Team keeps them. Nothing is
-      available as the analysis until the proposal is approved.
+      works from the product-level P&L view for a closed period. Until the method and the
+      definition of a cost driver are agreed, it states the interim method and labels the
+      analysis provisional. Nothing is available as the analysis until the proposal is approved.
     when_not_to_use: >-
       Do not use it to give anything to a team or to an advisor: that follows the approve
       operation. It never records or corrects anything in the books, and never says what a
-      team should spend, budget or charge. Where the product has no actual figures, the period
-      is not settled, or nothing defines a cost driver, it stops with the undecided error
-      instead of assuming one.
+      team should spend, budget or charge. Where no view exists for a closed period, or the
+      product has no actual figures, it stops instead of assuming one.
     inputs:
       - fact: "Team books and actuals: the team's books and actuals as the Management Team keeps them"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
         note: "Whether what is handed over shows one person's pay is not recorded (contract open question 6); if it does, this flag changes."
-      - fact: "Product-level P&L view: the product's results with costs assigned by the cost allocation method"
+      - fact: "Product-level P&L view for a closed period: the product's results with costs assigned by the cost allocation method"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
-        required: open
-        note: "The graph names only the books as the source (contract open question 2)."
-      - fact: "The product and the period analysed"
-        from: "open"
+        required: always
+        note: "The standing basis of the analysis (survey decision, Financial Advisory 1)."
+      - fact: "The product and the closed period analysed"
+        from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "Who states the period, and whether it must be closed, is open (contract open question 1)."
+        note: "The period is the view's (survey decision, Financial Advisory 1)."
     outputs:
       - fact: "Proposed cost driver analysis: the drivers found and their measured effect, awaiting review"
         to: "bss:role/product-economics-analyst"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [3, 4]
+    preconditions: [1, 2, 3]
+    guarantees: [3, 4, 6]
     errors:
       - "bss.not-ready.team-books-and-actuals-not-received"
+      - "bss.not-found.no-p-l-view-built"
       - "bss.undecided.no-product-results-baseline"
-      - "bss.undecided.cost-driver-analysis-period"
-      - "bss.undecided.cost-allocation-method-not-defined"
-      - "bss.undecided.cost-driver-definition"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/cost-driver-analysis/propose-cost-driver-analysis"
     callers:
@@ -77,8 +75,8 @@ operations:
       approver_role: "bss:role/product-economics-analyst"
       moment: before_effect
       what_is_approved: "The drivers found, their measured effect and the causal claims made about them, before any of it is available as the analysis."
-    open: true
-    open_note: "What the analysis is built from, the period it covers and what counts as a cost driver are open (contract open questions 1, 2 and 4)."
+    open: false
+    open_note: ""
 
   - id: "bss:operation/cost-driver-analysis/approve-cost-driver-analysis"
     purpose: "A person confirms the proposed cost driver analysis, and with that it is available to ground pricing, expense and budget advice."
@@ -90,8 +88,8 @@ operations:
       analysis is prepared again.
     when_not_to_use: >-
       It is never an approval or a refusal of a team's price, budget or spending. It does not
-      hand the analysis to a team: no recorded link carries it there. An AI agent may not
-      call it.
+      itself send the analysis to a team: the analysis reaches the team in Product results
+      explanation's message "team P&L explained". An AI agent may not call it.
     inputs:
       - fact: "Proposed cost driver analysis: the drivers found and their measured effect"
         from: "bss:subdomain/product-economics-profit-participation"
@@ -102,17 +100,16 @@ operations:
       - fact: "Cost driver analysis: what drives the product's costs and how much each driver moves them, as reviewed"
         to: "bss:subdomain/pricing-budgeting-expense-advisory"
         personal_data: false
-      - fact: "The analysis for the team (open: no context-map row carries it; contract open question 3)"
-        to: "open"
+      - fact: "Cost driver analysis, as reviewed, for the explanation to the team in 'team P&L explained'"
+        to: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
       - fact: "Record of the analysis (open: whether, where and for how long it is recorded is not decided; contract open question 7)"
         to: "open"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.declined.cost-driver-analysis-not-accepted"
-      - "bss.undecided.cost-driver-analysis-handover-to-team"
     permission: "bss:permission/cost-driver-analysis/approve-cost-driver-analysis"
     callers:
       roles:
@@ -125,7 +122,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the proposed cost driver analysis may be relied on to ground advice."
     open: true
-    open_note: "Whether the analysis also reaches the team, and its record, are open (contract open questions 3 and 7)."
+    open_note: "Only the record of the analysis is open (contract open question 7). The analysis reaches the team in 'team P&L explained' (survey decision, Financial Advisory 3)."
 
   - id: "bss:operation/cost-driver-analysis/read-cost-driver-analysis"
     purpose: "Reads the reviewed cost driver analysis of a product, to ground pricing, expense or budget advice."
@@ -137,7 +134,7 @@ operations:
     when_not_to_use: >-
       It changes nothing and returns no proposal that is still awaiting review. It is not the
       product-level P&L view; for the product's results use Product P&L reporting. It is not
-      designed for a team's own roles: no recorded link carries the analysis to a team.
+      for a team's own roles: the team receives the analysis in "team P&L explained".
     inputs:
       - fact: "The product and the period analysed"
         from: "open"
@@ -160,12 +157,12 @@ operations:
         - "bss:role/product-economics-analyst"
       ai_agent: unattended
       on_behalf_of: required
-    open: true
-    open_note: "Whether a team's own role may read the analysis is open (contract open question 3)."
+    open: false
+    open_note: ""
 
 open_questions:
-  - "No event: the analysis is used inside the Financial Advisory domain (a shared model), and no context-map row or cross-domain contract carries it to a team (contract open question 3)."
+  - "No event of its own: the analysis is used inside the Financial Advisory domain (a shared model) and reaches the team in Product results explanation's event 'team P&L explained' (survey decision, Financial Advisory 3)."
   - "The team books and actuals arrive over the row 'team books & actuals', which has no cross-domain contract; they are named as an input fact (contract open question 8)."
   - "No operation for a request: in this journey the analysis follows from the team's request for pricing advice, taken in at Service request intake."
-  - "What a cost driver is and how it is measured is not defined (contract open question 4), so the proposal cannot be checked against an agreed method."
+  - "What a cost driver is and how it is measured is not defined (contract open question 4); until it is, the proposal states the interim method and is labelled provisional (survey decision, Financial Advisory 2)."
   - "If the books can show one person's pay, the inputs and outputs carry personal data and the flags here change (contract open question 6)."

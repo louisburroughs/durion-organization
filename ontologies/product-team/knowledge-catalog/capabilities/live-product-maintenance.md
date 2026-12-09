@@ -11,15 +11,19 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/contract/records-disposal
   - bss:catalog/contract/legal-hold-handling
   - tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-054)
 ---
 
 # Live product maintenance
 
-Keeping the released product healthy by fixing defects, applying patches and upgrading its dependencies. In the journey *Keeping and disposing of records under the retention schedule* (`bss:journey/retention-and-disposal-cycle`) it is one of the places where records a product holds are disposed of by their holder (stage 5, "Disposal by each holder").
+Keeping the released product healthy by fixing defects, applying patches and upgrading its dependencies. It passes the model change notice on inside the team (confirmed, open register, pt-054). It does not dispose of records: the disposal of product records held in production sits in Backup and restore operation (decided, open register, bss-039); the graph still has this capability at stage 5 of `bss:journey/retention-and-disposal-cycle` ("Disposal by each holder") until the graph change in the notes is applied.
 
 This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -32,7 +36,7 @@ The graph relates the capability to:
 - **DevOps** (same domain): "deployment of the fixes and upgrades". Context-map row "Product engineering | DevOps | releases".
 - **Security operations & incident response** (Business Support Team): "notice to the team of which vulnerabilities to fix". No context-map row carries this notice into Product engineering; the only Business Support row on incidents lands in SRE ("SRE | incident handling | Two-way").
 - **Reusable frameworks & components** (Technical Team): "source of new releases of shared components". Rows "Product engineering | packaged reusable assets" and "frameworks, standard billing integration", into the Product Team.
-- **Automation & agent tooling** (Technical Team): "notice to the team when an AI model the product depends on changes or is ending". Row "Product engineering | Notice when an AI model provider changes a model or ends support", carried by `tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`.
+- **Automation & agent tooling** (Technical Team): "notice to the team when an AI model the product depends on changes or is ending". Row "Product engineering | Notice when an AI model provider changes a model or ends support", carried by `tech:catalog/contract/automation-agent-tooling-to-product-engineering-model-change-notice`. Product engineering passes the notice on to Purchasing & outside services and to SRE inside the team (Finance other 18).
 
 ## Roles
 
@@ -49,25 +53,22 @@ Candidate, from the graph: **mode** AI-led and human-approved, with deterministi
 ## Starts when
 
 - A defect is reported or found (`pt:journey/defect-resolution`, stages 2 and 4), a vulnerability is reported (`pt:journey/vulnerability-remediation`, stages 2 and 3), a component release, advisory or withdrawal calls for an upgrade (`pt:journey/component-and-dependency-upkeep`, stage 4), or an AI model the product uses changes or ends (`pt:journey/ai-model-change`, stages 1 and 2).
-- In the retention journey: records the product holds have reached the end of their retention period (journey trigger), and the check against legal holds has been made (stage 4).
 
 ## Ends when
 
 - A drafted change to the live product has been approved and passed to DevOps as a release, or declined.
-- In the retention journey: the records the product holds that are past their published period, and that no legal hold covers, are disposed of; records under a hold are kept. The journey's outcome is "records past their period are disposed of by their holders with evidence, except those under hold". What evidence the holder returns is not described (journey gap on stage 6).
 
 ## Exceptions
 
 Settled by a recorded decision or a catalog rule:
 
-- **Legal holds.** The retention schedule and legal holds reach "customer data inside a product" and the records each team keeps itself; Records management & retention sets the rules and whoever holds the record carries them out ([retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md); Product Team domain map, Decisions from review). A record under a hold is not disposed of.
+- **Disposal of product records is in Backup and restore operation.** It disposes of product records held in production, including backups, to the retention schedule and after a fresh check for legal holds; disposal of a closed customer's data stays in Customer environment closure (open register, bss-039; [retention schedule and legal holds reach everything](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
+- **Model change notice.** This capability passes it to Purchasing & outside services and SRE (open register, pt-054).
 - **Deployment is not done here.** Fixes and upgrades are deployed in DevOps (graph edge; context-map row "releases").
 
 Not settled; each is an open question:
 
-- No retention period is published for any kind of record, so no record the product holds can yet be disposed of.
-- Which capability of the Product Team carries out the disposal of records a product holds, beyond a departing customer's data (Customer environment closure) and backups (Backup and restore operation); the journey puts this capability at stage 5 without saying what it disposes of.
-- How the team learns the schedule and the holds: no context-map row carries either to the Product Team, beyond the data rules for customer off-boarding.
+- How the team learns the schedule and the holds is now Backup and restore operation's open question.
 
 ## Rules it depends on
 
@@ -102,10 +103,11 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Which Product Team capability disposes of records a product holds.** The retention journey names this capability and Production AI agent oversight at stage 5; the graph description of this capability says nothing about records. Whether disposal of customer data inside a product (outside off-boarding and retirement) sits here, in Customer environment closure, or in a capability not yet named is not recorded. For the steward.
-2. **How the schedule and holds reach the team.** No context-map row carries the retention schedule, a legal hold notice or the approved disposal method from Records management & retention to the Product Team, beyond "Data rules for customer off-boarding" (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.
-3. **Evidence of disposal.** What the team returns as evidence, and whether it is checked (journey gap on stage 6; `bss:catalog/contract/records-disposal`, open question 5).
-4. **No retention period is published** for customer data inside a product or for any other record the product holds.
+1. **Which Product Team capability disposes of records a product holds.** *Decided* (open register, bss-039; confirmed 9 December 2026): Backup and restore operation. Nothing is disposed of here. Stage 5 of `bss:journey/retention-and-disposal-cycle` still names this capability and Production AI agent oversight in the graph; the graph change is in the notes. Whether Production AI agent oversight's own disposal stays is not decided.
+2. (Moved to Backup and restore operation: how the schedule and holds reach the team.)
+3. (Moved to Backup and restore operation: evidence of disposal.)
+4. (Moved to Backup and restore operation: no retention period is published.)
 5. **Vulnerability notice.** The graph has Security operations & incident response give notice of which vulnerabilities to fix; no context-map row carries it into Product engineering. Needs agreement from `bss-data-management-security`.
 6. **Defect triage.** No capability covers triage and prioritization against planned work (journey gap, `pt:journey/defect-resolution`, stage 2).
-7. **Outside law** on how customer data must be deleted (US federal and the states involved, which are not listed; then Canada): no source in the RAG.
+7. (Moved to Backup and restore operation: outside law on how customer data must be deleted.)
+8. **Model change notice.** *Confirmed* (open register, pt-054): this capability passes it; "provisional" is dropped.

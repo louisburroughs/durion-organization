@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/venture-establishment]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 13)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Product portfolio management; Finance & Investor Relations, Capital planning; Human Resources; Decisions from review, "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people?")
   - ontologies/management/domain-models/context-map.md (section 1, Product portfolio management to Talent acquisition, Capital planning to Product portfolio management; section 2, Strategy & Governance to Human Resources; section 3, Product Teams)
   - ontologies/management/domain-models/journey-map.md
@@ -71,8 +73,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `bss:journey/new-team-hiring-readiness`, stage 1, "Notice of the new or rebuilding team".
-- Also, in the graphs, not taken through phase 5: `mgmt:journey/new-venture-to-running-team` (stages 5 and 7), `bss:journey/new-team-service-onboarding` (stage 1), `pt:journey/new-product-initial-budget` (stage 1), `pt:journey/authorized-venture-handover` (stage 1) and `pt:journey/initial-ontology-establishment` (stage 1).
+- Not used by `bss:journey/new-team-hiring-readiness`: Business Support People Enablement 13 removed this capability from that journey and no hand-over to Business Support is written.
+- In the graphs, not taken through phase 5: `mgmt:journey/new-venture-to-running-team` (stages 5 and 7), `bss:journey/new-team-service-onboarding` (stage 1), `pt:journey/new-product-initial-budget` (stage 1), `pt:journey/authorized-venture-handover` (stage 1) and `pt:journey/initial-ontology-establishment` (stage 1).
 
 ## Specification
 
@@ -84,11 +86,11 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Named people and the Human Resources boundary.** The context map says the portfolio asks Human Resources for capacity, "never for named people", and that no personal data flows back; the only row from Product portfolio management to Talent acquisition carries "Team capacity needs". Yet forming first members means choosing people, and the graph hands "the people selected" to intake. No context-map row carries a chosen person from Product portfolio management to Talent acquisition or to the new team. For the steward: it changes what the specification promises about the first members.
+1. **Named people and the Human Resources boundary.** Settled in part (Strategy & Governance 12): Product portfolio management selects in a forming team's place, by a named hand-over to Talent acquisition, until the team can reach consensus; the context-map row for it is not yet written. The context map says the portfolio asks Human Resources for capacity, "never for named people", and that no personal data flows back; the only row from Product portfolio management to Talent acquisition carries "Team capacity needs". Yet forming first members means choosing people, and the graph hands "the people selected" to intake. No context-map row carries a chosen person from Product portfolio management to Talent acquisition or to the new team. For the steward: it changes what the specification promises about the first members.
 2. **When the choice of members passes to the team.** Three wordings exist: the team takes over its own selection and hiring "once the first members are formed" (graph edge); the venture is followed "until the team runs itself" (graph description); the journey ends when the team "selects and hires for itself". In `bss:journey/new-team-hiring-readiness` the "founding members" are trained to hire and the team "makes its own hiring decisions" (stage 5). How many members are "first members", and what the follow-up still decides after they are formed, is not recorded. The specification follows the graph edge.
 3. What a venture's mandate holds, and who the mandate is given to. "Mandate" appears only in the graph description.
-4. What tells Business Support that a team is being established: no agreed message exists (gap at stage 1 of both Business Support journeys). Product Teams are customers of Business Support, so the notice could equally be the new team's own request.
-5. Whether members of the proposing team may join the new venture, and how (Product Team journey gap).
+4. Settled (Business Support People Enablement 13): this capability gives no notice to Business Support; the new team's own request is what reaches it.
+5. Settled (Strategy & Governance 12): the proposing team's members join by transfer.
 6. Members available for transfer: the graph names the Technical Team's Advancement & transfer pathways as their source, but the Technical context map sends "members available for selection" to Product Teams and Business Support only, and the Technical capability says the receiving team decides the transfer.
 7. Whether the hire approval against published conditions, the offer and the checks apply to a first member, and to a transfer (Management domain map, open question 8, fifth item).
 8. Whether the team capacity needs of an existing product come from this capability, from new venture authorization, from the investment case or from a capacity request no capability yet produces ([Investment case management](investment-case-management.md), open question 1). This entry covers only the needs of a venture being established.

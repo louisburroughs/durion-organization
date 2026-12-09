@@ -110,13 +110,14 @@ operations:
         to: "tech:subdomain/technical-standards"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.exception-advice-is-not-a-decision"
       - "tech.undecided.exception-advice-before-request"
       - "tech.undecided.exception-advice-on-shortfall"
-      - "mgmt.undecided.exception-to-policy-or-obligation-route"
+      - "mgmt.not-permitted.security-policy-exception-outside-standards"
+      - "mgmt.not-permitted.legal-obligation-not-excepted"
       - "mgmt.undecided.exception-request-route-for-team"
       - "tech.undecided.exception-to-imposed-change-not-a-standard"
     permission: "tech:permission/standards-exception-advice/issue-exception-advice"
@@ -126,7 +127,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What the advice holds and by when, whether the team also receives it, and how it is kept for later revision are open (contract open questions 6 to 8)."
+    open_note: "What the advice holds and by when, whether the team also receives it, and how it is kept for later revision are open (contract open questions 6 to 8). No advice is given on an exception to a security policy or a legal obligation (Shared Operations 3)."
 
   - id: "tech:operation/standards-exception-advice/read-exception-advice"
     purpose: "Read the advice the Technical Team gave on a team's requested exception to an approved standard."

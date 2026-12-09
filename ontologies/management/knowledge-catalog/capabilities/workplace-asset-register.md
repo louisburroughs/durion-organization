@@ -12,6 +12,8 @@ sources:
   - mgmt:catalog/capability/joiner-and-leaver-setup
   - mgmt:catalog/contract/offboarding
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 18)
 ---
 
 # Workplace asset register
@@ -48,7 +50,12 @@ The register shows each device recovered from the departing employee, and each p
 
 ## Exceptions
 
-None of these is settled by a recorded decision; each is an open question.
+Settled by a recorded decision:
+
+- A device's return is a routine confirmation of a fact: it stands on the confirmation of the role holder who received it, with no further agreement (decisions-steward-survey.md, Shared Operations other 18).
+- Company software is not released from a leaver, and so not shown as released, until the legal hold check clears (Shared Operations 14).
+
+Not settled; each is an open question.
 
 - A device is not returned (recorded as a gap in *Recovering technology from a leaver*, stage 5: who decides, and whether a wipe is forced, is not set).
 - The departing employee holds something the register does not show, or the register shows something the person does not hold.

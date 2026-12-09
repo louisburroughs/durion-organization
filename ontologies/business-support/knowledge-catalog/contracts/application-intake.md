@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/application-intake
 graph_nodes: [bss:capability/application-intake]
-sources: [bss:catalog/capability/application-intake, bss:catalog/specification/application-intake, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/application-intake, bss:catalog/specification/application-intake, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 1)]
 ---
 
 # Application intake: capability contract
@@ -39,6 +39,7 @@ Promises a team with an open role that the applications candidates send and the 
 1. An application received for the open role is filed against that role and held in Candidate screening support, not in this repository (scenario "A candidate's application is received for a team's open role").
 2. A partner's candidates are filed against the same role as the direct applications, and the shortlist is recorded as coming from that partner (scenario "A recruiting partner's shortlist is received for the same role").
 3. Intake filters out, selects and rejects nobody; the hiring decision remains the team's (scenario "Intake does not filter or decide").
+4. For every open role of the Business Support Team, intake runs and the applicant record starts at the first application, whether or not the team has asked for screening; screening is added only when the team asks (scenario "Intake runs for every open role of the Business Support Team"; steward survey Team Management 1).
 
 ## Error behaviour
 
@@ -46,7 +47,7 @@ Promises a team with an open role that the applications candidates send and the 
 | --- | --- | --- | --- |
 | The team has no open role | `bss.not-ready.role-not-open` | Nothing is filed against a role. Open: what happens to what was received | The team opens the vacancy within corporate hiring procedures |
 | A shortlist arrives from a partner the team has not engaged | `bss.undecided.shortlist-from-unengaged-partner` | Open | Stops and raises the open question |
-| The role is open but the team has not asked for screening | `bss.undecided.intake-without-screening-request` | Open: no rule says whether intake runs | Stops and raises the open question (entry, open question 1) |
+| The role is open, it is another team's role (not the Business Support Team's own), and the team has not asked for screening | `bss.undecided.intake-without-screening-request` | Open: no rule says whether intake runs. For the Business Support Team's own roles intake runs (guarantee 4) | Stops and raises the open question (entry, open question 1) |
 | A rule on what may be collected or what the candidate is told is needed | `bss.undecided.candidate-privacy-requirements` | No requirement is assumed | Raises the open question with Privacy & data protection |
 | Intake is asked to filter, select or reject | `bss.declined.selection-stays-with-team` | Nothing but receipt and filing is done | Filtering is preliminary screening; the decision is the team's |
 
@@ -78,7 +79,7 @@ Edges to capabilities of `bss:journey/member-hiring`.
 
 1. No cross-domain contract carries "applications" from Candidates or "candidate shortlists" from Recruiting partners & agencies into Candidate screening support. The context-map rows exist (section 3), but the external party owns what is sent, so none was written here.
 2. No context-map row links the Business Support Team's own Membership & hiring to Candidate screening support, so the open role has no agreed message to travel by in `bss:journey/member-hiring`.
-3. Whether intake runs without a screening request (entry, open question 1). The answer would change the journey's stages.
+3. Whether intake runs without a screening request: decided for the Business Support Team's own roles (guarantee 4; Team Management 1); still open for other teams' roles (entry, open question 1).
 4. An application or shortlist for a role that is not open, or from a partner not engaged (entry, open question 3).
 5. Privacy requirements for candidate data are not written (Privacy & data protection); US federal and the states involved, which are not listed; Canada after.
 6. Where job adverts are published is not placed in any domain map (entry, open question 2).

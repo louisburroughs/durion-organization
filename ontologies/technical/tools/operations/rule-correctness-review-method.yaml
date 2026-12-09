@@ -33,8 +33,9 @@ operations:
       toolsmith is driving.
     when_not_to_use: >-
       A draft is not the method and is offered to no team. Do not draw on a team's case the team has
-      not chosen to share, and do not draft a step that selects rules for review or names where an
-      outcome is recorded: both are open.
+      not chosen to share, and do not write selection criteria on an assumption or name where an
+      outcome is recorded: the method carries selection criteria (Product Ontology 12), but what they
+      say and where an outcome is recorded are open.
     inputs:
       - fact: "A method gap or a case for revision"
         from: "tech:role/ontology-quality-toolsmith"
@@ -60,7 +61,7 @@ operations:
         to: "tech:role/ontology-quality-toolsmith"
         personal_data: false
     preconditions: [2, 3, 4]
-    guarantees: [2, 3, 6]
+    guarantees: [2, 3, 6, 7, 8]
     errors:
       - "tech.undecided.correctness-case-sharing-not-defined"
       - "pt.undecided.rule-review-selection-not-defined"
@@ -76,7 +77,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: rule selection, where an outcome is recorded, shared cases, and the agent side."
+    open_note: "Contract open questions 1, 2, 5 and 6: what the selection criteria say, where an outcome is recorded, shared cases, and the agent side."
 
   - id: "tech:operation/rule-correctness-review-method/publish-method"
     purpose: "Set a drafted version as the method for checking that a rule is right and make it available to Product Teams."
@@ -198,5 +199,5 @@ events:
 open_questions:
   - "No operation tells a team that the method changed: no capability covers notice (contract open question 4)."
   - "No operation takes in a team's shared case: no route is defined (contract open question 5)."
-  - "No operation selects rules for review or records an outcome: both sit with the Product Team, and both are undecided (contract open questions 1 and 2)."
+  - "No operation selects rules for review or records an outcome: both sit with the Product Team. The team picks rules by the method's criteria and may review without the method, recording that it did (Product Ontology 12); what the criteria say and where an outcome is recorded are undecided (contract open questions 1 and 2)."
   - "Another journey (tech:journey/wrong-rule-lesson-feedback) uses this capability; that use is outside this design."

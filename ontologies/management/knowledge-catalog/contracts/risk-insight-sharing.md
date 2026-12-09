@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
 ---
 
 # Risk insight sharing: capability contract
@@ -34,14 +35,14 @@ Promises a domain or team that reported risk that it receives the insight from t
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| Risk insight | The part of the enterprise risk picture that concerns the recipient | The reporting domain or team. Open: no context-map row carries it, and the receiving role is not recorded (entry, open questions 1 and 4) | no |
+| Risk insight | The part of the enterprise risk picture that concerns the recipient | Every domain and team that reported, Product Teams included, over the agreed context-map rows ("risk insight back": Organizational well-being, Product portfolio management, Capital planning, Product Teams, Business Support Team, Technical Team; steward survey Risk & Compliance 6). Open: the rows still missing (for example to Procurement and Accounting & financial reporting) and the receiving role (entry, open questions 1 and 4) | no |
 | Insight awaiting review | What was shared and not yet reviewed | Enterprise risk officer | no |
 
 ## Preconditions
 
 1. The enterprise risk register holds the risks the domains and teams have reported (scenario "A domain or team that reported receives the insight that concerns it"; `mgmt:capability/enterprise-risk-register`).
 2. The limits the sharing runs within are set (graph mode reason, "within set limits"; entry, open question 2). Not set today, so sharing stops on `mgmt.undecided.risk-insight-limits-not-set`.
-3. An agreed link carries insight to the recipient (context-map design rule: between domains only agreed messages cross; entry, open question 1). None exists today, so sharing stops on `mgmt.undecided.risk-insight-link-not-agreed`.
+3. An agreed link carries insight to the recipient (context-map design rule: between domains only agreed messages cross; entry, open question 1). Insight goes back to every reporter over agreed rows (steward survey Risk & Compliance 6); the context maps now carry "risk insight back" on the rows from Organizational well-being, Product portfolio management, Capital planning, the Product Teams, the Business Support Team and the Technical Team. For a reporter with no such row, sharing stops on `mgmt.undecided.risk-insight-link-not-agreed`.
 
 ## Guarantees
 
@@ -50,6 +51,7 @@ Promises a domain or team that reported risk that it receives the insight from t
 3. Nothing about one person is shared ("Nothing about one person is shared").
 4. Insight is not an instruction or an approval: what the recipient does is its own decision ("Sharing insight directs nobody").
 5. Sharing changes nothing in the enterprise risk register and is not the risk appetite reporting ("Sharing insight changes nothing in the register"; risk appetite reporting contract).
+6. Insight goes back to every domain and team that reported, Product Teams included, directly over its own row and not through Product portfolio management ("Insight goes back to a Product Team over its own row"; steward survey Risk & Compliance 6).
 
 ## Error behaviour
 
@@ -57,7 +59,7 @@ Codes are new in this run and reported for `errors.md`, except where marked.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| Insight is to go to a domain or team and no context-map row carries it | `mgmt.undecided.risk-insight-link-not-agreed` | Nothing is shared on an assumed link | Stops and raises the open question (entry, open question 1) |
+| Insight is to go to a reporter whose row into Enterprise risk does not yet carry "risk insight back" | `mgmt.undecided.risk-insight-link-not-agreed` | Nothing is shared on an assumed link | Stops and raises the open question (entry, open question 1) |
 | The limits the sharing runs within are needed and not set | `mgmt.undecided.risk-insight-limits-not-set` | Nothing is shared within assumed limits | Stops and raises the open question (entry, open question 2) |
 | A risk one domain or team reported would be shown to another, and it must be known whether it may be | `mgmt.undecided.risk-insight-across-teams-not-decided` | The risk is not shown | Stops and raises the open question (entry, open question 3) |
 | The register holds no risks for the period to share from | `mgmt.not-ready.enterprise-risk-picture-missing` | Nothing is shared. *Proposed shape:* no scenario covers it | Waits for the register to hold the reported risks |
@@ -86,12 +88,12 @@ Only edges to capabilities of `mgmt:journey/enterprise-risk-reporting-cycle`.
 - Capability entry: [`../capabilities/risk-insight-sharing.md`](../capabilities/risk-insight-sharing.md)
 - Specification: [`../specifications/risk-insight-sharing.feature`](../specifications/risk-insight-sharing.feature)
 - Rules: none in the catalog; see Rules enforced.
-- Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: none, and none could be written: no context-map row carries risk insight out of Enterprise risk.
+- Decisions: Management domain map, Decisions from review, "Must a risk be in the register before it is assessed, and does risk insight go back to every reporter?" (7 December 2026; steward survey Risk & Compliance 6).
+- Cross-domain contracts it relies on: none yet. The context-map rows that now carry "risk insight back" have no cross-domain contract.
 
 ## Open questions
 
-1. The links that carry insight to each domain or team (entry, open question 1); until then precondition 3 cannot hold.
+1. The links that carry insight to each domain or team (entry, open question 1). *Decided 7 December 2026 (steward survey Risk & Compliance 6):* to every reporter over agreed rows; the rows for the teams' own approved reports (steward survey Risk & Compliance 5), Procurement, Accounting & financial reporting and other reporters are still to be added.
 2. The limits of sharing (entry, open question 2); until then precondition 2 cannot hold.
 3. Sharing one team's reported risk with another, and naming a customer or supplier (entry, open question 3).
 4. The receiving role, and recipients that did not report (entry, open questions 4 and 5).

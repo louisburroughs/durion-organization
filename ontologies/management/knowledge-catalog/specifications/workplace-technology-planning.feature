@@ -8,17 +8,18 @@
 #          ontologies/management/domain-models/context-map.md (Procurement to Workplace technology & support),
 #          ontologies/management/domain-models/journey-map.md (Introducing, running and retiring an internal
 #          system, trigger and stage 1),
-#          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and relates_to edges)
+#          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and relates_to edges),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 12)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies,
 #        mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Scope: stating the requirements for a new or replacement internal system the workplace technology plan calls
 # for (journey mgmt:journey/internal-system-lifecycle, stage 1).
 # "System requirements" is a proposed name for the result of the stage; no source names it.
-# The approval in these scenarios follows the graph's mode, a candidate.
-# Not covered, because undecided: whether the owning function must accept the requirements; which function
-# owns a system other than the HR/payroll system, the finance system and the billing service; needs that
-# conflict with each other or with the security policies; requirements that do not fit the funding; a plan
-# that changes after the requirements are stated; whether a security and data check belongs to this stage.
+# The Workplace technology planner's approval follows the graph's mode, a candidate; the owning function's
+# acceptance, the security and data check and the stop on a plan change rest on Shared Operations 12.
+# Not covered, because undecided: which function owns a system other than the HR/payroll system, the finance
+# system and the billing service; needs that conflict with each other or with the security policies;
+# requirements that do not fit the funding; where the security and data check is made.
 # See Open questions in capabilities/workplace-technology-planning.md.
 Feature: Workplace technology planning
 
@@ -47,3 +48,15 @@ Feature: Workplace technology planning
     When a need concerns how the system is configured or the data it holds
     Then that configuration and data are decided in the subdomain that owns them
     And workplace technology planning records the need without deciding it
+
+  Scenario: Requirements pass to sourcing only once the owning function accepts them, after a security and data check
+    Given system requirements for an internal system have been approved
+    And the owning function has not accepted them, or the security and data check has not been made
+    When the requirements are to pass to sourcing
+    Then nothing passes to sourcing
+    And once both are done, the check's result is recorded without the underlying personal data
+
+  Scenario: A plan change stops sourcing
+    Given system requirements for an internal system have passed to sourcing
+    When the workplace technology plan changes and no longer calls for the system
+    Then sourcing for the system stops

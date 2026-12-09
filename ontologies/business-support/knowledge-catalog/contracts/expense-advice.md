@@ -19,6 +19,10 @@ sources:
   - ontologies/business-support/domain-models/domain-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Expense advice: capability contract
@@ -32,8 +36,9 @@ Promises a team that asks for it a view of how a planned or recurring expense af
 | Request for advice | That a team asks for expense advice (entry, "Starts when") | Team budget & P&L (Product Team); candidate role Team finance steward | no | always |
 | The expense | The planned or recurring expense the team asks about (specification, Background) | Team budget & P&L (Product Team) | no. Whether a stated expense can be one person's expense is not recorded (Open question 6) | always |
 | The team's budget | In this journey, the team's draft operating budget (specification, Background). Outside it, which budget is Open (entry, open question 5) | Team budget & P&L (Product Team) | no. Whether a budget shows any member's own pay is not recorded (Open question 6) | always |
-| Product results | The product's actual figures (glossary, "Product results") | Product economics & profit participation (Business Support; same domain) | no | always; when none exist, see Error behaviour |
-| Recorded spend | Open: the journey assembles it at stage 2, and no context-map row brings it to Financial Advisory (Open question 3) | Open | no | Open |
+| Product results | The product's actual figures (glossary, "Product results"), as the team shares them with its request (Financial Advisory 7) | Team budget & P&L (Product Team), assembled by the team | no | when the team has them; without them partial advice goes out (Financial Advisory 5) |
+| Revenue and cost forecast | The team's forecast, as the team shares it with its request (Financial Advisory 7) | Team budget & P&L (Product Team), assembled by the team | no | when the team has one; not required (Financial Advisory 5) |
+| Recorded spend | The spend Payables reports against the team's budget, as the team shares it with its request; Financial Advisory reads no spend report directly (Financial Advisory 7) | Team budget & P&L (Product Team), assembled by the team | no | when the team has it |
 
 ## Outputs
 
@@ -50,7 +55,7 @@ Promises a team that asks for it a view of how a planned or recurring expense af
 1. The team has asked for the advice. Nothing requires a team to ask (policy `financial-advice-is-advisory`).
 2. The team has stated the expense (specification, Background).
 3. The team's budget is handed over; in this journey a draft operating budget exists and is held in Team budget & P&L, made true by the team's own Operating budget planning (`pt:capability/operating-budget-planning`; journey trigger "A team starts drafting or revising its operating budget").
-4. Product results for the team's product are available from Product economics & profit participation; made true by Product P&L reporting (`bss:capability/product-p-l-reporting`, guarantee 2 of its contract; context-map row "product results").
+4. *Removed by the decision of 7 December 2026 (Financial Advisory 5):* product results are no longer a precondition. They are used when the team shares them (Financial Advisory 7); without them partial advice goes out.
 
 ## Guarantees
 
@@ -60,8 +65,11 @@ Promises a team that asks for it a view of how a planned or recurring expense af
 4. An expense that does not fit is stated as such and comes with an offer of funding, phasing or cost alternatives; the choice among them stays with the team. Scenario: "An expense that does not fit leads to alternatives, not a refusal".
 5. It pays nothing, reimburses nothing and records nothing in the books, and the team is not charged for the advice. Scenario: "Advice pays nothing and records nothing in the books"; domain map, scope decision "Funding" and Decisions from review, "Who handles finance transactions?".
 6. It never goes beyond the Management Team's limits for outside buying, pricing and delegated signature (policy `financial-advice-is-advisory`, "What it does not change").
+7. Without product results or a forecast, the team still receives partial advice on the effect on its budget alone, naming the missing inputs. Scenario: "Without product results or a forecast, partial advice still goes out" (Financial Advisory 5).
+8. The advice rests only on what the team shared with its request; the Business Support Team reads no forecast or spend report of the team directly. Scenario: "The advisor works from what the team shares" (Financial Advisory 7).
+9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4). The tool design shows it as two operations, `propose-expense-advice` (AI prepares, nothing reaches the team) and `approve-expense-advice` (a Business Support role accepts and issues, approval before the effect), the same as Budget planning advice; `bss.declined.expense-advice-not-accepted` belongs to the approve operation (open register bss-080). The graph's mode is ai-led-human-approved.
 
-"Does not fit" is an output (guarantee 4), not an error.
+"Does not fit" is an output (guarantee 4), not an error; so is partial advice (guarantee 7), which replaces the error `bss.undecided.no-product-results-baseline` here.
 
 ## Error behaviour
 
@@ -71,10 +79,9 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | --- | --- | --- | --- |
 | No expense has been stated (precondition 2) | `bss.not-ready.expense-not-stated` | No advice is given; nothing is decided for the team | States the expense, then asks again |
 | No draft operating budget is handed over (precondition 3) | `bss.not-ready.draft-budget-missing` (existing) | No advice on the effect on the budget is given | Drafts the budget in Operating budget planning, then asks again |
-| No actual product results exist yet, for example a new product (precondition 4) | `bss.undecided.no-product-results-baseline` (existing) | No effect on product economics is given as if a baseline existed | Open: waits on the Budget planning advice entry, open question 5 |
 | The effect depends on a limit for outside buying | `bss.undecided.delegated-limit-values` (existing) | The expense is not presented as within the limits | Open: the limits have no values yet |
 | The request comes from a team that is not a Product Team, or concerns one employee's expense | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 6 |
-| The review afterwards finds advice already given to be wrong | `bss.undecided.expense-advice-found-wrong-at-review` | Open; the team's decision stays its own | Open: entry open question 2 |
+| The reviewing role does not accept the prepared advice (guarantee 9) | `bss.declined.expense-advice-not-accepted` (survey knock-on notes; replaces `bss.undecided.expense-advice-found-wrong-at-review` once the review comes before issue, Financial Advisory 4) | Nothing is given to the team | The advice is prepared again |
 | The team's budget is to be passed to Sourcing & purchasing advice | `bss.undecided.team-budget-handover-to-sourcing` | Nothing is passed on by an unrecorded rule | Open: cross-domain contract, open questions 2 and 3 |
 | Advice is looked for and none has been given | `bss.not-found.no-expense-advice-given` | Nothing is returned as advice | Asks for the advice |
 
@@ -90,12 +97,12 @@ Edges within `bss:journey/budget-planning-advice` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/expense-advice` | requires | `bss:capability/product-p-l-reporting` | Precondition 4: the product results exist only because the view was built |
-| `bss:capability/expense-advice` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 3, "Review of the draft budget"; neither is named as the other's input |
+| `bss:capability/expense-advice` | precedes (proposed; the graph has `requires`) | `bss:capability/product-p-l-reporting` | Product results are used when the team has them and are no longer a precondition (Financial Advisory 5) |
+| `bss:capability/expense-advice` | parallel_with | `bss:capability/budget-planning-advice` | Same stage 3, "Review of the draft budget"; two capabilities, one spend decision and the whole plan (Financial Advisory 4) |
 | `bss:capability/expense-advice` | precedes | `bss:capability/funding-and-phasing-options` | Stage 3 comes before stage 4. Not `triggers`: asking for alternatives is the team's choice (that contract's precondition 1) |
 | `bss:capability/expense-advice` | precedes | `pt:capability/operating-budget-planning` | Stage 3 comes before the team's decision at stage 5. The draft budget (precondition 3) comes from the same capability, which has started and not finished; not `requires`, to keep the stage order |
-| `mgmt:capability/team-spend-reporting` | precedes | `bss:capability/expense-advice` | Stage 2 comes before stage 3. Not `requires`: no source says recorded spend is this capability's input (Open question 3) |
-| `pt:capability/revenue-and-cost-forecasting` | precedes | `bss:capability/expense-advice` | Stage 2 comes before stage 3; no output of it is named as a precondition |
+| `mgmt:capability/team-spend-reporting` | precedes | `bss:capability/expense-advice` | Stage 2 comes before stage 3. Not `requires`: recorded spend reaches this capability only as the team shares it (Financial Advisory 7) |
+| `pt:capability/revenue-and-cost-forecasting` | precedes | `bss:capability/expense-advice` | Stage 2 comes before stage 3; the forecast is used when the team has one, not required (Financial Advisory 5) |
 
 No edge is reported to the Technical, Business Support or Management Team's own budget capabilities at stage 5: whether those teams may ask for this advice is open.
 
@@ -111,9 +118,9 @@ No edge is reported to the Technical, Business Support or Management Team's own 
 
 For the steward (the answer would change a stage or a specification outcome):
 
-1. What separates Expense advice from Budget planning advice at stage 3 (entry, open question 1). If they are one review, stage 3 needs one capability.
-2. Whether expense advice reaches a team before or after a role has reviewed it, given that Budget planning advice in the same stage is reviewed before (entry, open question 2). Would add a scenario and change the operations.
-3. Whether recorded spend is an input, and over which row it arrives (entry, open question 3). If it is, the edge from Team spend reporting becomes `requires` and a context-map row is missing.
+1. *Decided 7 December 2026 (Financial Advisory 4):* two capabilities; expense advice covers one spend decision.
+2. *Decided 7 December 2026 (Financial Advisory 4):* reviewed before issue (guarantee 9). The graph's mode and the operations are still to change.
+3. *Decided 7 December 2026 (Financial Advisory 7):* recorded spend is an input only as the team shares it with its request; no context-map row from Payables is added.
 
 Parked:
 

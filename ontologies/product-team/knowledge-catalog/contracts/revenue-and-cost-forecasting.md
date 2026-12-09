@@ -18,6 +18,11 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement other 18)
 ---
 
 # Revenue and cost forecasting: capability contract
@@ -28,10 +33,12 @@ Promises a Product Team, and whoever reviews its draft budget with it, that a fo
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Revenue expectations | What the product is expected to earn, from prices, plans and subscriptions | Pricing & subscriptions; Pricing steward (context-map row "revenue expectations"; `pt:capability/revenue-expectation-forecasting`) | no | always (spec scenario 1) |
+| Revenue expectations | What the product is expected to earn, from prices, plans and subscriptions | Pricing & subscriptions; Pricing steward (context-map row "revenue expectations"; `pt:capability/revenue-expectation-forecasting`). The single revenue expectation is the only commercial input; agreed sales targets never come here directly (Marketing & Analytics Enablement other 18) | no | always (spec scenario 1) |
 | Planned spend | What the team plans to spend, with the expected cost of outside goods and services | Team budget & P&L; Team purchasing coordinator (Purchasing & outside services, same domain) | no | always (spec scenario 1) |
 | Production and infrastructure cost forecast | The forecast cost of running the product in production | DevOps (graph edge; `pt:capability/capacity-and-cost-planning`). Open: no context-map row carries it | no | always: the forecast includes the cost of running the product in production (graph description) |
 | Usage and customer analysis | How customers use the product and how the customer base is changing | Business analytics (graph edge). Open: no context-map row carries it | no: the graph describes analysis of segments and patterns. Whether it can identify a customer or a person is not recorded | Open |
+| The agreed roadmap as it stands | The roadmap the team has agreed, as input to the forecast (Finance 6) | Product roadmap & improvement (`pt:capability/roadmap-prioritization`). Open: no context-map row carries it | no | always (Finance 6) |
+| The people the work needs | The people the planned work needs, for the forecast's people costs (Finance 6) | Membership & hiring; Membership coordinator. Open: no context-map row carries it, and whether it shows a member's own pay is not recorded | Open (question 3) | always (Finance 6) |
 | The approval of the forecast | That the accountable role approves or declines the drafted forecast and its assumptions | Team finance steward | no | always, before a draft is the forecast |
 | Advice on the forecast | Business Support's advice, defined by `bss:catalog/contract/budget-planning-advice` | Pricing, budgeting & expense advisory (Business Support Team) | no | when the team asks for it (entry, open question 5) |
 
@@ -39,8 +46,8 @@ Promises a Product Team, and whoever reviews its draft budget with it, that a fo
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The forecast | The product's projected revenue and costs for the coming periods, including the cost of running it in production, with the assumptions it rests on | Team budget & P&L (for Operating budget planning and Budget tracking and variance, same subdomain); the Team finance steward | no. Whether a forecast includes people costs in a form that shows a member's own pay is not recorded (open question 3) |
-| The forecast, for the review of the draft budget | The same fact, handed over with the team's request for budget advice | Pricing, budgeting & expense advisory (Business Support Team), over the row "pricing, expense, budget and funding advice". Open: the cross-domain contract for that row does not name the forecast (open question 5) | no |
+| The forecast | The product's projected revenue and costs for the coming periods, including the cost of running it in production, with the assumptions it rests on | Team budget & P&L (for Operating budget planning, whose only input to the draft it is (Finance 6), and Budget tracking and variance, same subdomain); the Team finance steward | no. Whether a forecast includes people costs in a form that shows a member's own pay is not recorded (open question 3) |
+| The forecast, for the review of the draft budget | The same fact, which the team assembles with its product results and recorded spend and shares with its request for budget or expense advice (Financial Advisory 7). Used when it exists; advice without it is partial advice naming it as missing (Financial Advisory 5) | Pricing, budgeting & expense advisory (Business Support Team), over the row "pricing, expense, budget and funding advice". Business Support reads nothing directly | no |
 
 The journeys also show the forecast used in Product succession & continuity, in Pricing & subscriptions and by the Management Team for capital allocation. No context-map row carries it to any of them, so none is an output here (open question 4).
 
@@ -48,7 +55,8 @@ The journeys also show the forecast used in Product succession & continuity, in 
 
 1. Revenue expectations are available from Pricing & subscriptions (spec scenario "A forecast is prepared from revenue expectations and planned spend and approved"; made true by `pt:capability/revenue-expectation-forecasting`; context-map row "revenue expectations").
 2. The planned spend, with the forecast of production and infrastructure costs, has been supplied (same scenario; graph description; the cost forecast is made true by `pt:capability/capacity-and-cost-planning`).
-3. Before a draft is the forecast: the Team finance steward has approved it and its assumptions (scenario "A drafted forecast is not the forecast until the Team finance steward has approved it"; rests on the candidate mode and its reason in the graph).
+3. Before a draft is the forecast: the Team finance steward has approved it and its assumptions (scenario "A drafted forecast is not the forecast until the Team finance steward has approved it"; rests on the candidate mode and its reason in the graph, and on Finance 7). No consensus decision of the team is needed.
+4. The agreed roadmap as it stands and the people the work needs have been supplied (scenario "A forecast is prepared from revenue expectations and planned spend and approved"; Finance 6).
 
 ## Guarantees
 
@@ -56,8 +64,11 @@ The journeys also show the forecast used in Product succession & continuity, in 
 2. A draft is never given as the forecast before the Team finance steward has approved it, and a declined draft does not stand; an earlier approved forecast is unchanged by a declined draft (scenarios "A drafted forecast is not the forecast until the Team finance steward has approved it" and "A draft the Team finance steward declines does not stand").
 3. A forecast decides nothing: it does not change the team's operating budget, which only the team's consensus agrees; it changes no price or plan; and it is not a record in the books the Management Team keeps (scenario "An approved forecast changes neither the budget nor the prices"; `pt:catalog/invariant/consensus-not-voting`; Product Team domain map, Team budget & P&L and Pricing & subscriptions).
 4. Advice on the forecast never approves or refuses it; the forecast changes only when a new draft is approved by the Team finance steward (scenario "Advice on the forecast leaves the forecast with the team"; `bss:catalog/policy/financial-advice-is-advisory`).
+5. The approved forecast stands on the Team finance steward's approval, without a consensus decision of the team, and is the one way the draft operating budget receives cost, roadmap and people inputs (scenarios "A forecast is prepared from revenue expectations and planned spend and approved" and "The approved forecast is the one input to the draft operating budget"; Finance 6 and 7).
+6. Commercial plans reach the forecast only as the revenue expectation; agreed sales targets are never taken in directly (scenario "Sales targets reach the forecast only as the revenue expectation"; Marketing & Analytics Enablement other 18).
+7. When the team asks for budget or expense advice, it shares the approved forecast, where one exists, with its product results and recorded spend; a missing forecast does not stop the request (scenario "The team shares its forecast with a request for advice when it has one"; Financial Advisory 5 and 7).
 
-It promises nothing about which periods a forecast covers, what else it contains, how close it comes to the actuals, or whether the team must also agree it by consensus (open questions 1 to 3).
+It promises nothing about which periods a forecast covers, what else it contains, or how close it comes to the actuals (open questions 2 and 3).
 
 ## Error behaviour
 
@@ -79,7 +90,7 @@ Failures of the advice itself are defined by `bss:catalog/contract/budget-planni
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantee 3 (a forecast is not an agreed budget).
 - `bss:catalog/policy/financial-advice-is-advisory` (Business Support's rule; honoured from the team's side): guarantee 4.
-- Precondition 3 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule.
+- Precondition 3 and guarantee 2 rest on the candidate mode in the graph and on Finance 7, not on a catalog rule. Precondition 4 and guarantee 5 rest on Finance 6 and 7.
 
 ## Related capabilities
 
@@ -93,7 +104,7 @@ Edges within `bss:journey/budget-planning-advice` only.
 | `pt:capability/revenue-and-cost-forecasting` | precedes | `bss:capability/budget-planning-advice` | Stage 2 before stage 3. Not `requires`: Business Support's contract names no forecast among its preconditions (open question 5) |
 | `pt:capability/revenue-and-cost-forecasting` | precedes | `bss:capability/expense-advice` | Stage 2 before stage 3 |
 
-Not reported: an edge to `pt:capability/operating-budget-planning` (stage 5). The journey map puts the forecast before the drafting of the budget in `pt:journey/operating-budget-setting`, but the stages are not adjacent here and that contract names no forecast among its preconditions.
+Outside this journey: `pt:capability/operating-budget-planning` `requires` `pt:capability/revenue-and-cost-forecasting` (Finance 6; that contract's precondition 4). Not yet in the graph.
 
 ## Links
 
@@ -107,13 +118,13 @@ Not reported: an edge to `pt:capability/operating-budget-planning` (stage 5). Th
 
 For the steward:
 
-1. **Whether a forecast stands on the Team finance steward's approval alone, or only once the team has agreed it by consensus.** The graph gives approval to a role holder; the journey "Forecasting the product's revenue and costs" ends in "an agreed forecast" through Consensus decision-making. The answer would change precondition 3, guarantee 2 and the scenarios on approval.
+1. Settled (Finance 7): a forecast stands on the Team finance steward's approval alone. The journey "Forecasting the product's revenue and costs" still uses Consensus decision-making at its last stage; its removal is listed for the graph.
 
 Parked:
 
 2. **The periods a forecast covers**, and their relation to the budget period (not recorded either).
-3. **What a forecast must contain**: people costs, Business Support usage, service credits and refunds, profit participation. If people costs are included in a form that shows a member's own pay, the output is personal data and the tables above change.
-4. **Hand-overs with no context-map row**: usage and customer analysis from Business analytics; production and infrastructure cost forecasts from DevOps; the forecast to Product succession & continuity, to Pricing & subscriptions and to the Management Team for capital allocation. Needs agreement from `pt-go-to-market`, `pt-product-development`, `pt-product-evolution` and `mgmt-finance-investor-relations`.
-5. **The forecast as something the team hands over for budget advice**: the row is two-way, but Business Support's cross-domain contract names only the request and the draft operating budget. Needs agreement from `bss-financial-advisory`.
+3. **What a forecast must contain** beyond capacity cost, the agreed roadmap and the people the work needs (Finance 6): Business Support usage, service credits and refunds, profit participation. If people costs are included in a form that shows a member's own pay, the output is personal data and the tables above change.
+4. **Hand-overs with no context-map row**: usage and customer analysis from Business analytics; production and infrastructure cost forecasts from DevOps; the agreed roadmap from Product roadmap & improvement and the people the work needs from Membership & hiring (Finance 6); the forecast to Product succession & continuity, to Pricing & subscriptions and to the Management Team for capital allocation. Needs agreement from `pt-go-to-market`, `pt-product-development`, `pt-product-evolution` and `mgmt-finance-investor-relations`.
+5. Settled (Financial Advisory 5 and 7): the team assembles its product results, forecast and recorded spend and shares them with its request for advice; the forecast is used when it exists and is not required. Business Support's cross-domain contract for the row is still to name it.
 6. **What happens to an approved forecast when a new one is approved**, and how long forecasts are kept (Records management & retention sets the rules; no period is recorded).
 7. **A forecast for a product with no revenue yet** (domain map, open question 4).

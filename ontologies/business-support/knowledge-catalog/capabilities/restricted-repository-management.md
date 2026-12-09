@@ -14,13 +14,14 @@ sources:
   - bss:catalog/capability/applicant-record-keeping
   - bss:catalog/capability/access-provisioning
   - bss:rag/research-note-selection-and-applicant-records
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 2)
 ---
 
 # Restricted repository management
 
 Provides restricted repositories for sensitive company records and keeps them organised and controlled.
 
-This entry is written for one journey only: keeping and disposing of applicant records (`bss:journey/applicant-record-lifecycle`, stage 1, "Opening of the applicant record with restricted access"). The other journeys that use the capability (custody of a sensitive record, production of records) are not covered here.
+This entry was written for one journey only: keeping and disposing of applicant records (`bss:journey/applicant-record-lifecycle`, stage 1, "Opening of the applicant record with restricted access"), which it now leaves (People Enablement 2). The other journeys that use the capability (custody of a sensitive record, production of records) are not covered here.
 
 A restricted repository is a place where records are held, outside this ontology repository. No record, and no personal data, is ever stored in this repository (`CLAUDE.md`, working agreements).
 
@@ -36,7 +37,6 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Records manager (`bss:role/records-manager`).
 - Contributing: Access administrator (`bss:role/access-administrator`), "Access control for the restricted repositories".
-- This journey's stage 1 names the Candidate screener (`bss:role/candidate-screener`, accountable for Applicant record keeping), the Access administrator and the Records manager.
 
 ## How it is done
 
@@ -46,11 +46,11 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: r
 
 In general: "A team or the Management Team has a sensitive company record that must be kept with restricted access" (trigger of `bss:journey/restricted-record-custody`).
 
-For this journey: applications for a screened role are received and the applicant record is opened with restricted access (stage 1). Open: whether the applicant record is kept in a restricted repository provided here at all. The journey records the gap "Which system holds applicant records is not decided", and the glossary and Applicant record keeping say the record is "held in Candidate screening support" (Open question 1).
+For this journey: decided 7 December 2026 (Business Support steward survey, People Enablement 2) that Candidate screening support holds the applicant record during screening and carries out Records management & retention's rules on it, disposal of a non-hire record included. The applicant record is **not** kept in a restricted repository provided here, so this capability does not start for it.
 
 ## Ends when
 
-A restricted repository is provided for the kind of record, organised under the rules the Records manager owns, and the records placed in it are held there with access controlled through Identity & access management. For this journey the outcome is open with Open question 1.
+A restricted repository is provided for the kind of record, organised under the rules the Records manager owns, and the records placed in it are held there with access controlled through Identity & access management. For applicant records nothing is provided here (People Enablement 2).
 
 ## Exceptions
 
@@ -60,10 +60,10 @@ Settled by a recorded decision, a context map or a catalog rule:
 - A record in a restricted repository stays under the retention schedule and within reach of any legal hold: both reach everything Durion holds ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). Keeping a record here disposes of nothing; disposal sits in Records disposal.
 - The repository's structure and controls follow rules the Records manager owns; what the rules do not cover goes to the Records manager (graph mode reason, candidate).
 - Original TMLUs for termination cases are held by the Management Team elsewhere, not in a restricted repository provided here (gap text of `bss:journey/restricted-record-custody`, stage 1; `CLAUDE.md`, working agreements).
+- Applicant records are not kept in a restricted repository provided here: Candidate screening support holds them and carries out Records management & retention's rules on them, disposal of a non-hire record included (Business Support steward survey, People Enablement 2).
 
 Not settled; each is an open question:
 
-- Whether applicant records are kept in a restricted repository, and who is then their holder.
 - Which records count as sensitive enough for a restricted repository (recorded gap).
 - What the repository rules are, and what the Records manager may decide for a case they do not cover.
 - How a record reaches a restricted repository from another domain or team: no context-map row carries it.
@@ -77,7 +77,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `bss:journey/applicant-record-lifecycle`, stage 1, "Opening of the applicant record with restricted access", beside Applicant record keeping (`bss:capability/applicant-record-keeping`) and Access provisioning (`bss:capability/access-provisioning`).
+- The graph still uses it at `bss:journey/applicant-record-lifecycle`, stage 1; that use is to be removed (People Enablement 2; a graph change for the Business Support knowledge steward, listed in `bss-people-enablement`'s notes).
 - Also, per the graph and not covered by this entry: `bss:journey/restricted-record-custody` (stage 1) and `bss:journey/records-production` (stage 3).
 
 ## Specification
@@ -90,7 +90,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Is the applicant record kept in a restricted repository provided here, and who is then its holder?** The journey uses this capability at stage 1; the glossary ("Applicant record") and Applicant record keeping (guarantee 2) say the record is held in Candidate screening support. Under the decision on how far the retention schedule reaches, the holder carries out retention and disposal. If Records management & retention becomes the holder, disposal at stage 6 falls to Records disposal; if Candidate screening support stays the holder, to Non-hire record disposal. Needs agreement from `bss-people-enablement`.
+1. **Is the applicant record kept in a restricted repository provided here?** Decided (People Enablement 2): no. Candidate screening support holds it and carries out Records management & retention's rules on it, so disposal of a non-hire record at stage 6 falls to Non-hire record disposal. Data Management & Security agrees.
 2. **Which records count as sensitive enough** for a restricted repository is not defined (gap in `bss:journey/restricted-record-custody`, stage 1). "Company record" is defined nowhere, and whether an applicant record is one is not recorded.
 3. **The repository rules are not written**: how a repository is organised, what is recorded about a deposit, and what the Records manager may decide for a case the rules do not cover.
 4. **No context-map row** links Records management & retention with Candidate screening support (People Enablement), or with any other team's subdomain, for placing a record in a restricted repository. Inside the domain, the row from Identity & access management carries access only.

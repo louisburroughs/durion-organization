@@ -6,9 +6,11 @@
 #          key-person dependency and long absence), ontologies/technical/domain-models/journey-map.md
 #          (member-hiring stage 1; single-holder-cover-review; long-absence-cover),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode reason and relations of the capability),
-#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026)
+#          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
 # rules: none in a catalog; the decisions are cited in capabilities/responsibility-cover-planning.md
-# Not covered, because undecided: a member who does not agree to cover when nobody else can; what counts
+# Not covered, because undecided: whether an unsettled refusal to cover is by itself a cover gap; what counts
 # as a long absence; how notice of a leave reaches the team; where the view of tool and sandbox access
 # comes from; what makes a cover gap one that needs a new member; the knowledge handover when a member leaves.
 # See Open questions in capabilities/responsibility-cover-planning.md.
@@ -16,10 +18,17 @@ Feature: Responsibility cover planning
 
   Scenario: A single-holder dependency gets a second member able to cover it
     Given a responsibility of the Technical Team is held by a single member
-    And another member is able to cover it and agrees to take the cover on
-    When the TMLU steward approves the proposed cover arrangement
+    And another member is able to cover it
+    When that member agrees to take the cover on
     Then the cover arrangement is recorded for that responsibility
+    And no role holder's approval is needed besides the members' agreement
     And the responsibility is no longer a single-holder dependency
+
+  Scenario: A disagreement over a proposed cover arrangement goes to the team
+    Given a cover arrangement has been proposed for a single-holder dependency
+    When a member it concerns disagrees with it
+    Then no cover arrangement is recorded
+    And the disagreement is referred to the team
 
   Scenario: No cover arrangement takes effect without the covering member's agreement
     Given a cover arrangement has been proposed for a single-holder dependency
@@ -30,8 +39,9 @@ Feature: Responsibility cover planning
 
   Scenario: A cover gap no present member can cover is passed on as one that needs a new member
     Given a single-holder dependency that no present member is able to cover
-    When the TMLU steward approves recording it as a cover gap
-    Then the cover gap is passed to the Membership coordinator as a cover gap that needs a new member
+    When it is recorded as a cover gap
+    Then the cover gap is recorded once and, in the same act, passed to Membership & hiring as a cover gap that needs a new member
+    And nobody confirms the cover gap first and no separate approval is needed before it reaches Membership & hiring
     And no vacancy is opened
     And the staffing need, the budget check and the decision to open a vacancy remain to be done
 

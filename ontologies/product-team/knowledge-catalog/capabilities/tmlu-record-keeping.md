@@ -17,13 +17,16 @@ sources:
   - mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
   - pt:catalog/contract/tmlu-negotiation
   - mgmt:rag/organizational-operating-model
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
 ---
 
 # TMLU record keeping
 
 Keeping the team's own TMLU records within the team and carrying out the retention rules and legal holds that apply to them.
 
-It is the keeping only: the commitments are negotiated in [TMLU negotiation](tmlu-negotiation.md), reviewed in TMLU review, and agreed by the team where the journey has it (Consensus decision-making). No individual TMLU is ever recorded in this repository.
+It is the keeping only: the commitments are negotiated in [TMLU negotiation](tmlu-negotiation.md), reviewed in TMLU review, and agreed by the team's consensus, with the member as a decider (Consensus decision-making; steward survey, Management 8). No individual TMLU is ever recorded in this repository.
 
 ## Where it sits
 
@@ -65,10 +68,11 @@ Settled by a source:
 - **The team sets no retention rule and no hold.** Records management & retention sets the rules "and whoever holds the record carries them out" (domain map, Decisions from review; [Business Support policy](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **The original for a termination case is the Management Team's to hold**, in Governance ([Management policy](../../../management/knowledge-catalog/policies/tmlu-procedures-and-originals-sit-in-governance.md); Management domain map, Decisions from review).
 - **Not in this repository.** No individual TMLU, and nothing of its content, is recorded here.
+- **Recorded only after agreement.** A first or revised TMLU is recorded only after the team has agreed it by consensus, with the member as a decider (steward survey, Management 8, 7 December 2026).
+- **Business Support is told the fact only.** When a first TMLU whose negotiation Business Support's TMLU facilitation supported is recorded, the facilitation is sent a fact-only event that it was recorded, never its content (steward survey, Management 9).
 
 Not settled; each is an open question:
 
-- Whether a TMLU must be agreed by the team's consensus before it is recorded.
 - How long a TMLU record is kept; who in the team may see its content.
 - What becomes of the record when a member leaves or is removed from the team, or transfers.
 - When and how an original passes to Governance in a termination case (journey gap, `pt:journey/member-removal`, stage 5).
@@ -106,9 +110,9 @@ A member's TMLU and everything in it are personal to the member and held in the 
 2. **How long a TMLU record is kept**, from when the period runs, and whether earlier versions follow it. No period is recorded.
 3. **Who in the team may see the content** of a member's TMLU, and whether an AI agent may read TMLU records at all.
 4. **What the TMLU procedures require of a record.** Governance owns them; their content is not recorded.
-5. **Whether the team agrees a TMLU by consensus before it is recorded.** `pt:journey/tmlu-agreement` has a consensus stage before recording; `bss:journey/tmlu-establishment-for-new-member` goes from negotiation to recording; the TMLU negotiation contract leaves it open (its open question 1).
+5. Settled; no longer open: **the team agrees a TMLU by consensus before it is recorded** (steward survey, Management 8). Still open: `bss:journey/tmlu-establishment-for-new-member` goes from negotiation to recording with no consensus stage (listed for the graph).
 6. **What becomes of a record when the member leaves the team** (resignation, removal, transfer, exchange), and whether closing is a step of its own.
 7. **Custody of the original in a termination case**: when and how it passes to Governance, and what stays with the team. No capability covers the passing (`pt:journey/member-removal`, stage 5, gap).
-8. **Whether the team's steward must approve applying a legal hold.** The Business Support Team's own TMLU record keeping carries such an approval from its graph mode reason; this team's graph node has none, so none is written here.
+8. **Settled: applying a legal hold needs no approval from the TMLU steward.** Records management & retention sets hold rules and the holder carries them out (Business Support steward survey, Coaching & Advice 12, 7 December 2026). A TMLU is recorded only after the team's consensus (same decision; Management 8).
 9. **Law on a TMLU as an employment record** (how long it must be kept, a member's right to see it): none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.
 10. **Role question, parked:** who holds the TMLU steward role, and whether "member" needs a role of its own, are role questions for the Management domain map's open questions.

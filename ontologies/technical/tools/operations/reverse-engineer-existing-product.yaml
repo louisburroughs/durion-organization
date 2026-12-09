@@ -146,7 +146,9 @@ operations:
     when_not_to_use: >-
       It approves no meaning, puts nothing in the catalog as accepted, marks no artifact's currency
       and changes nothing in the product's ontology or code. Do not run it on artifacts that may hold
-      personal data while their handling is open, and not for the Technical Team on a team's behalf.
+      personal data while their handling is open. The Technical Team runs it on a team's code and
+      stories only at the team's request, producing labelled proposals the team reviews (Product
+      Ontology 17); not on decision records or business-rule documents on a team's behalf, which is open.
     inputs:
       - fact: "The existing product artifacts"
         from: "pt:subdomain/product-engineering"
@@ -169,7 +171,7 @@ operations:
         to: "pt:role/product-engineer"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 5]
+    guarantees: [2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.reverse-engineering-method-not-approved"
       - "tech.not-found.product-artifacts-not-found"
@@ -183,6 +185,7 @@ operations:
         - "pt:role/domain-modeler"
         - "pt:role/product-engineer"
         - "pt:role/practitioner-researcher"
+        - "tech:role/ontology-methodologist"
       ai_agent: unattended
       on_behalf_of: required
     approval:
@@ -191,7 +194,7 @@ operations:
       moment: before_effect
       what_is_approved: "Which drafts enter the team's own working drafts; not their meaning."
     open: true
-    open_note: "Contract open questions 1 and 2: who reads the artifacts, and personal data in them."
+    open_note: "Contract open questions 1 and 2: who reads decision records and business-rule documents (code and stories are settled by Product Ontology 17), and personal data in the artifacts."
 
   - id: "tech:operation/reverse-engineer-existing-product/approve-ontology-drafts"
     purpose: "Accept or decline ontology drafts into the team's own working drafts."

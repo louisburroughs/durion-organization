@@ -18,11 +18,13 @@ sources:
   - pt:catalog/capability/bounded-context-mapping
   - pt:catalog/capability/change-impact-tracing
   - pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-078)
 ---
 
 # Scope change modeling
 
-Reworking the product's domain model first, when the roadmap changes the product's scope or a new ontology is proposed.
+Reworking the product's domain model first, when the roadmap changes the scope of an existing product. (Reworded 9 December 2026, open register pt-078, to Product Evolution 2: Scope change modeling stays for changes to an existing product; a new product idea's ontology outline is drafted in Strategic domain modeling. The graph description still says "or a new ontology is proposed" until the Product Team steward rewords it.)
 
 This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -33,7 +35,7 @@ Subdomain **Domain modeling & context mapping**, in the Product Team's **Product
 The graph relates the capability to two subdomains of the Product Evolution domain:
 
 - **Product roadmap & improvement** (`pt:subdomain/product-roadmap-improvement`): "source of scope changes". The context map carries the row "Product roadmap & improvement | Domain modeling & context mapping | scope changes | A change of scope starts with the model", and between domains "Product Evolution → Product Ontology | Customer–supplier | Scope changes and new proposals start with the model."
-- **New product & ontology proposals** (`pt:subdomain/new-product-ontology-proposals`): "source of the proposed ontology". The context map carries "New product & ontology proposals | Domain modeling & context mapping | proposed ontology | A new product starts with a proposed ontology", realized by the cross-domain contract [`proposed ontology`](../contracts/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology.md), owned by New product & ontology proposals.
+- **New product & ontology proposals** (`pt:subdomain/new-product-ontology-proposals`): "source of the proposed ontology". Under Product Evolution 2 (open register pt-078) a proposed ontology is modeled in Strategic domain modeling, not here, so the graph relation was removed. The context map carries "New product & ontology proposals | Domain modeling & context mapping | proposed ontology | A new product starts with a proposed ontology", realized by the cross-domain contract [`proposed ontology`](../contracts/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology.md), owned by New product & ontology proposals.
 
 Both rows cross between two domains of the team, so only agreed messages cross. The reworked model leaves on the row inside Product Ontology: "Domain modeling & context mapping | Catalog stewardship & change control | agreed model | Agreed models are recorded in the catalog".
 
@@ -42,7 +44,7 @@ Both rows cross between two domains of the team, so only agreed messages cross. 
 Candidates from the graph. None is agreed.
 
 - **Accountable:** Domain modeler (`pt:role/domain-modeler`): "Responsibility for the product's strategic domain model: its subdomains, bounded contexts and the relationships between them, kept consistent with the product ontology guidelines."
-- **Contributing:** Venture proposer (`pt:role/venture-proposer`): "Proposed ontology of a new product as a starting model". Catalog steward (`pt:role/catalog-steward`): "Impact of the reworked model on catalog entries".
+- **Contributing:** Venture proposer (`pt:role/venture-proposer`): "Proposed ontology of a new product as a starting model" (the edge was removed under Product Evolution 2, open register pt-078). Catalog steward (`pt:role/catalog-steward`): "Impact of the reworked model on catalog entries".
 - **In the journeys:** `pt:journey/product-scope-change`, stage 2, names the Domain modeler and the Catalog steward; `pt:journey/scope-change-remodeling`, stage 2, names the Domain modeler, the Contract and tool curator (`pt:role/contract-and-tool-curator`) and the Product engineer (`pt:role/product-engineer`). The last two have no graph edge to this capability; they contribute to Bounded context mapping, used at the same stage (open question 7).
 
 ## How it is done
@@ -59,12 +61,12 @@ Candidate, from the graph:
 
 ## Starts when
 
-One of the two triggers in the graph's description:
+The trigger below. The graph's description also names a second trigger, "a new ontology is proposed"; it is withdrawn here (Product Evolution 2; open register pt-078), because the outline of a new product idea's ontology is drafted in Strategic domain modeling (`pt:catalog/capability/strategic-domain-modeling`), kept as `status: draft` in the proposing team's product ontology repository.
 
 1. **The roadmap changes scope.** A scope change has been recognised and confirmed in Scope change initiation (`pt:capability/scope-change-initiation`; graph description "Recognising when an improvement changes the product's scope and starting that change with the domain model"; mode reason "a role holder confirms before the change starts") and reaches the subdomain on the "scope changes" row. In `pt:journey/product-scope-change` this is stage 1, "Recognition of a scope change", before stage 2, "Modelling of the change".
-2. **A new ontology is proposed.** A proposed ontology the Venture proposer has approved is available on the "proposed ontology" row (cross-domain contract, Exposed). Whether this capability or Strategic domain modeling receives it is not recorded (open question 2).
+2. ~~A new ontology is proposed.~~ *Decided (Product Evolution 2; open register pt-078):* not a trigger of this capability.
 
-A model of the product's domain, draft or agreed, exists to be reworked. For a new product, what is reworked is open (open question 2).
+A model of the product's domain, draft or agreed, exists to be reworked: the model of an existing product.
 
 ## Ends when
 
@@ -117,7 +119,7 @@ This entry, its specification and its contract were written for the first; the s
 ## Open questions
 
 1. **Where a scope change becomes a replacement of the product mandate.** Not defined (gap on stage 3 of `pt:journey/product-scope-change`; `pt.undecided.new-product-scope-boundary`). This capability models the change; it does not judge whether it is reserved. No scenario covers an unclear case.
-2. **Which capability models a proposed ontology, and which model it reworks.** The graph gives this capability the trigger "a new ontology is proposed" and the relation to New product & ontology proposals; `pt:journey/new-product-proposal` uses Strategic domain modeling instead (`pt:catalog/capability/strategic-domain-modeling`, open question 1). For a new product there may be no model of its own to rework; whether the proposing team's model is reworked, or a new one started, is not recorded.
+2. *Decided (Product Evolution 2; open register pt-078):* Strategic domain modeling drafts a new product idea's ontology outline; Scope change modeling stays for changes to an existing product. The graph description, the relation to New product & ontology proposals and the Venture proposer edge are reworded or removed by the Product Team steward.
 3. **What agreement a reworked model needs, and whether every rework needs the whole team's consensus** or only a change of the division (`pt:catalog/capability/strategic-domain-modeling`, open question 3). The specification follows the journeys, which put a team decision after the modelling.
 4. **A declined reserved change.** What becomes of a reworked model when the Management Team does not authorize a change referred at stage 4 is not recorded; no capability names that decision (gap on stage 4).
 5. **Order with Change impact tracing.** Both are at stage 2 of `pt:journey/product-scope-change`. Guide 3 orders tracing after the catalog is updated; whether a reworked model is traced before the team agrees it, to inform the decision, is that entry's open question 3. Not settled here.

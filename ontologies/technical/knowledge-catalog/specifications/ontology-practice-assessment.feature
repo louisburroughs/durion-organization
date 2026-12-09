@@ -7,9 +7,9 @@
 #          Assessing the ontology practice across products; Revising the product-ontology guidelines, trigger),
 #          ontologies/technical/domain-models/domain-map.md (Knowledge Engineering; purpose; Decisions from review on standards)
 # rules: tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 to 3)
+# decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 9)
 # "Practice assessment" is a proposed name.
-# Not covered, because undecided: whether and on whose consent a Product Team's results reach the assessment; what
-# coverage means and which quality criteria apply; what a method lesson may hold; how inputs and findings cross to
+# Not covered, because undecided: what coverage means and which quality criteria apply; what a method lesson may hold; how inputs and findings cross to
 # other Technical Team domains. See Open questions in capabilities/ontology-practice-assessment.md.
 Feature: Ontology practice assessment
 
@@ -36,3 +36,9 @@ Feature: Ontology practice assessment
     When the Ontology methodologist decides it should become a rule
     Then it is taken to the revision of the product-ontology guidelines
     And it binds no team until the Management Team's Standards subdomain has approved it
+
+  Scenario: A team's results are used only when the team shares them
+    Given a Product Team has ontology quality results and experience with the methods
+    When the team has chosen to share them on "ontology validation tooling"
+    Then they may feed the practice assessment
+    And the results of a team that has not chosen to share them are neither asked for nor used

@@ -11,6 +11,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/README.md
   - CLAUDE.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
 ---
 
 # Operating procedure documentation
@@ -41,14 +42,20 @@ Candidate. Mode: AI-led and human-approved. Provider: in-house. Reason given in 
 
 One of these (each from a candidate journey):
 
-- A need to change an operating rule is taken in (`mgmt:journey/operating-rule-revision`, stage 1, "Intake of the change need").
-- A rule or procedure has been decided and is to be documented and published (same journey, stage 5; `mgmt:journey/business-model-revision`, stage 5; `mgmt:journey/delegated-limit-setting`, stage 6; `mgmt:journey/board-reporting-cycle`, stage 6).
+- A rule or procedure has been decided and is to be documented and published (`mgmt:journey/operating-rule-revision`, stage 5; `mgmt:journey/business-model-revision`, stage 5; `mgmt:journey/delegated-limit-setting`, stage 6; `mgmt:journey/board-reporting-cycle`, stage 6).
+
+Taking in a need to change a rule does not sit here: the capability that sets the rule takes the change need and drafts the change (Strategy & Governance 3). The journey's stage 1 still stages intake on this capability.
 
 ## Ends when
 
-The rule or procedure is in the knowledge catalog with a named owner, its text approved by that owner, and published; or the text is declined and the catalog is unchanged. Announcing it to the teams is Internal corporate announcements (journey stage 5); updating what teaches it is Business Support's (stage 6).
+The rule or procedure, agreed by the Management Team, is in the knowledge catalog with a named owner and published; it comes into force with that publication, as one act (Strategy & Governance 3). Or the text is declined and the catalog is unchanged. Announcing it to the teams is Internal corporate announcements (journey stage 5); updating what teaches it is Business Support's (stage 6).
 
 ## Exceptions
+
+Settled by a recorded decision (Strategy & Governance 3):
+
+- **A rule change is drafted by the capability that sets the rule and agreed by the Management Team before it is documented.** This capability documents and publishes; it neither takes in the change need nor drafts the change.
+- **A rule comes into force when it is published here**, not when it is agreed: agreement and publication together put it in force.
 
 Settled by a source:
 
@@ -86,8 +93,8 @@ No new rule is written. The layer flow and the no-personal-data rule are reposit
 ## Open questions
 
 1. **Who the named owner of a rule is.** Roles are candidates and none is agreed; whether the owner is a role, and whether the steward named in a catalog entry's front matter is that owner, is not recorded (every entry has `steward: TBD`).
-2. **What makes a text authoritative**: the owner's approval (graph), the steward's approval of a catalog entry (`CLAUDE.md`: nothing is agreed until the steward approves it), or both. They may be the same act.
-3. **Intake of a change need** (journey stage 1) is staged on this capability. Whether taking in a change need is documentation or belongs to the capability that sets the rule is not recorded. *Proposed:* a change need is recorded against the rule it concerns and passed to that rule's capability.
+2. **What makes a text authoritative**: settled for operating rules (Strategy & Governance 3): the Management Team's agreement, with publication here putting the rule in force. Whether the named owner's approval of the wording (graph, mode reason) is a further step is not recorded.
+3. **Intake of a change need**: settled on 7 December 2026 (Strategy & Governance 3): it belongs to the capability that sets the rule. Stage 1 of `mgmt:journey/operating-rule-revision` still uses this capability (graph change listed in the survey knock-on notes).
 4. **Which rules count as operating rules.** The journey names reserved authority, the disclosure policy, the code of conduct, the conflict-of-interest rule and the TMLU procedures; the capability also serves delegated limits, the business model and board reporting procedures.
 5. **Publication.** The catalog is in a repository; what "published to every team" requires beyond the catalog and the announcement is not recorded.
 6. **The methods are proposals.** The catalog format this capability writes to is not an approved standard; a change by Standards would change the documents.

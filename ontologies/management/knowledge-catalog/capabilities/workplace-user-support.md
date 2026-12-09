@@ -11,6 +11,10 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/contract/joiner-and-leaver-setup
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-082)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Workplace user support
@@ -39,7 +43,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards. The limits are not set anywhere in the repository.
+Candidate. Mode: AI-autonomous, with AI-assisted and AI-led and human-approved secondary modes (confirmed 9 December 2026, mgmt-082). The rule that an AI-autonomous capability allows only review after effect is kept for reversible, inward effects; a person's confirmation before an irreversible or outward effect (disposal, payment, account closure, device wipe) is shown as the AI-led and human-approved secondary mode, with an approve operation before the effect. Provider: in-house. Reason given in the graph: AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards. The limits are not set anywhere in the repository.
 
 ## Starts when
 
@@ -53,7 +57,8 @@ The problem is resolved or the request fulfilled, and the person confirms (outco
 
 None of these is settled by a recorded decision; each is an open question.
 
-- The request cannot be resolved within the limits set for AI: a person takes it (graph mode reason, candidate). What the limits are is not set.
+- The request cannot be resolved within the limits set for AI: a person takes it (graph mode reason, candidate). The limits are those of the capability's approved offering (decisions-steward-survey.md, Shared Operations 15); what they are is not yet stated.
+- A resolution worked by AI with no person present would have an effect that cannot be undone or that reaches outside (such as wiping a device or ordering a replacement): a person confirms it first (Shared Operations 15; needs agreement from `mgmt-finance-investor-relations` and `bss-coaching-advice`). "Outward" is read as an effect Durion starts on its own authority; a charge the paying customer starts and confirms, within the approved offering, runs unattended (conflict 15). This capability keeps Shared Operations 15 as applied here; billing itself is Finance & Investor Relations'. No separate cap is required on a first fee within the approved offering; an optional cap is one value in `mgmt:capability/billing-service-configuration`, with a person confirming any charge above it, and this capability owns none (open point 3).
 - The request needs administrative access: it passes to the Workplace technology administrator (graph relation, candidate).
 - The person does not confirm, or withdraws the request.
 - The new employee cannot reach support at all because the device or the accounts do not work.
@@ -84,7 +89,7 @@ Settled by a recorded decision:
 
 ## Open questions
 
-1. **The limits within which AI resolves a request on its own** are not set, nor is who sets them (Workplace service management defines how support is "offered, requested and resolved", and has no entry). Until they are set, no rule says which requests a person must take.
+1. **The limits within which AI resolves a request on its own.** Decided (Shared Operations 15) that they are set in the capability's approved offering, read here as the support offering approved in Workplace service management, and that a person confirms each irreversible or outward effect. What the offering states is not yet recorded, so no rule yet says which requests a person must take.
 2. **What first-day support adds to an ordinary support request.** The stage lists the capability with no gap and no description: whether support reaches out to every new employee on the first day, or only answers when asked, is not recorded.
 3. **How a new employee asks for help when the device or the accounts do not work**, and whether support may talk to a person before the first day.
 4. **The hand-over of a suspected security incident** to Business Support's Security incident response has no context-map row; nor does the request for access to Identity & access management from support (the one row between Workplace technology & support and Identity & access management carries the joiner signal and the accounts created).

@@ -14,6 +14,7 @@ sources:
   - pt:catalog/contract/catalog-stewardship-change-control-to-marketing-accurate-positioning
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-110)
 ---
 
 # Marketing materials production
@@ -57,12 +58,12 @@ Settled by the graph and the maps:
 - A piece that has not been approved is not released (graph, mode reason; candidate).
 - A piece does not describe the product with meaning that is not in the approved catalog (cross-domain contract above).
 - Business Support is asked to produce the material: it supplies methods, templates and training only.
+- Corporate brand rules do not bind a product brand (Go-to-Market 12; open-register pt-110). **Proposal:** for material naming both brands, the corporate brand's rules apply to the corporate brand's own name and marks wherever they appear.
 
 Not settled; each is an open question:
 
 - Who checks a piece against advertising and marketing-consent rules before release (gap in `pt:journey/marketing-campaign`, stage 3) (open question 1).
 - Whether material passes Governance's disclosure gate before it leaves the company (open question 2).
-- How far the corporate brand's usage rules bind the material (open question 3).
 - How material in circulation is found and corrected after a change of meaning (open question 4).
 
 ## Rules it depends on
@@ -89,7 +90,7 @@ Not settled; each is an open question:
 
 1. Who checks material against advertising and marketing-consent rules before release, and whether the Product marketer's approval covers it. The marketing campaign journey records the gap; Business Support's Marketing compliance guidance (`bss:capability/marketing-compliance-guidance`) builds constraints into templates but is guidance, not a check. The rules themselves (US federal and state first, then Canada) are not in the RAG.
 2. Whether a Product Team's own marketing material passes Governance's disclosure gate (`mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company`, open question on which material must pass). Needs agreement from `mgmt-strategy-governance`.
-3. How far the corporate brand's usage rules bind product material (gap at stage 4 of `bss:journey/marketing-method-lifecycle`). Needs agreement from `mgmt-strategy-governance`.
+3. Settled (open-register pt-110, Go-to-Market 12): corporate brand rules do not bind product material that carries the product brand only; the undecided code on corporate brand rules for product marketing is retired. The Proposal for material naming both brands stays a Proposal.
 4. How material in circulation is kept track of, so that everything affected by a change of meaning can be found and corrected (gap in `pt:journey/catalog-change-to-market-material`, stage 2).
 5. Whether the agreed positioning is a condition of producing material, or only an input when there is one.
 6. Whether material may name or show a person (a customer reference, a testimonial, an image), and on what consent; no source.

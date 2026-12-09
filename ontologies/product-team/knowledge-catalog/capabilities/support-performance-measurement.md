@@ -16,6 +16,7 @@ sources:
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 5)
 ---
 
 # Support performance measurement
@@ -61,12 +62,12 @@ Settled by the sources:
 
 - The results are asked for as a decision on how support changes, or on the roadmap. They decide nothing: changes to channels, priorities and escalation are agreed by the team (*Designing and reviewing the support service*, stage 5, Consensus decision-making; [consensus, not voting](../invariants/consensus-not-voting.md)), and needs are stated in Customer need synthesis (Customer insight steward's graph role description).
 - Business Support is asked to measure the team's support. It does not: Business Support supplies analytics methods and training only, and the team measures its own support ([Marketing and analytics: methods and training only](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md)).
+- **Complaints are reported separately.** A complaint is a support request marked as a complaint in Customer support; this capability reports complaints apart from ordinary requests, including the remedy chosen or the dispute referral, and Customer feedback & discovery turns them into needs (Decisions from review, steward survey, Customer Experience 5).
 
 Not settled; each is an open question:
 
 - Which measures of handling and satisfaction, and by which rules they are computed.
 - How customers' satisfaction is gathered, and whether a response may be tied to a customer contact.
-- Whether a complaint is recorded apart from an ordinary support request, so that complaint handling can be measured on its own (journey gap at stage 1 of *Resolving a customer complaint*).
 - Support data passing to, or analysis coming back from, Business analytics (no context-map row).
 - Whether handling is measured against the service levels promised to a customer, which the contract register in Sales & customer contracts holds (domain map, Decisions from review); no row carries them to Customer support.
 
@@ -102,7 +103,7 @@ This entry was written for the first journey; the others were read for inputs an
 
 1. **Which measures.** No measure of handling (for example time to resolve, reopened requests) or of satisfaction is recorded, nor the rules that compute them, nor whether they must follow Business Support's analytics methods. None is set here.
 2. **How satisfaction is gathered.** Whether customers are asked through the support channel (context map, section 3, row "support requests") or another way, when, and whether a response may be tied to a customer contact. No privacy requirement is published for it.
-3. **Complaints apart from requests.** The journey map records as a gap at stage 1 that no capability distinguishes a complaint from an ordinary support request. Until that is decided, complaint handling cannot be measured on its own.
+3. **Complaints apart from requests.** Settled (steward survey, Customer Experience 5): a complaint is a support request marked as a complaint, and complaints are reported separately, with the remedy chosen or the dispute referral.
 4. **Business analytics.** The graph makes Business analytics the source of the team's analysis of support data; no context-map row carries support data to it or analysis back.
 5. **Promised service levels.** Whether support handling is measured against service levels promised to a customer in the contract register (Sales & customer contracts); no row runs from that subdomain to Customer support.
 6. **Satisfaction results as customer signals.** The row "questions & complaints" names questions and complaints; whether it also carries satisfaction results, or the shared model of the domain is enough, is not recorded.

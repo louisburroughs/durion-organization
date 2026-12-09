@@ -7,12 +7,14 @@
 #          ontologies/management/domain-models/domain-map.md (Enterprise risk),
 #          ontologies/management/domain-models/journey-map.md (Reporting the enterprise risk position),
 #          mgmt:catalog/contract/enterprise-risk-register (guarantees 2 and 4),
-#          tech:catalog/capability/technical-risk-reporting
+#          tech:catalog/capability/technical-risk-reporting,
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
 # rules: none in a catalog (see "Rules it depends on" in the entry)
 # Not covered, because undecided: how the report is carried to Enterprise risk (no context-map row);
-# what a team risk is and how it is described; when reporting happens and whether a report is given
-# when there is nothing to report; whether the team agrees the report by consensus; a breached
-# sandbox isolation; a fixed date that cannot be met; a dependency on a single member; one report or
+# what a team risk is and how it is described; when reporting happens;
+# (the team agrees the report by consensus first: decided, open register tech-068); a breached
+# sandbox isolation; a dependency on a single member; one report or
 # two with Technical risk reporting; what comes back from the Management Team.
 # See Open questions in capabilities/team-risk-reporting.md.
 Feature: Team risk reporting
@@ -23,6 +25,13 @@ Feature: Team risk reporting
     When the Work coordinator approves the report
     Then the team's risks are reported to the Management Team, in Enterprise risk
     And the report is in the Technical Team's own terms, not in the enterprise risk taxonomy
+
+  Scenario: The team agrees its risk report by consensus before it is sent
+    Given a team risk report has been drafted
+    And the Work coordinator has approved the draft
+    When the team has not agreed the report by consensus
+    Then nothing is reported to the Management Team
+    And once the team has agreed it, one approved report is sent for the cycle
 
   Scenario: A drafted report reports nothing until the Work coordinator has approved it
     Given a team risk report has been drafted
@@ -47,3 +56,18 @@ Feature: Team risk reporting
     When a team risk report is drafted
     Then the report names the work or the commitment at risk
     And the report names no member
+
+  Scenario: A gap replanning did not close is taken in as a team risk
+    Given something the team's plan counts on cannot be met in time
+    And Team work planning has replanned and a gap remains
+    When the gap is reported to Team risk reporting
+    Then it is taken in as a risk to the team's work
+    And Team risk reporting does not decide what gives way
+
+  Scenario: One approved report is given each cycle, saying no risk when there is none
+    Given a reporting period for enterprise risk has opened
+    And the team has found no risk to its work, commitments or budget
+    When the Work coordinator approves the report for the cycle
+    Then one approved report is given to the Management Team, in Enterprise risk
+    And it says "no risk"
+    And a report that finds risk carries the team's residual key-person dependency and continuity input, naming no member

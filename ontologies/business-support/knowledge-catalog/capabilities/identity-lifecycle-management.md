@@ -14,13 +14,18 @@ sources:
   - bss:catalog/capability/access-provisioning
   - bss:catalog/capability/access-revocation
   - mgmt:catalog/capability/joiner-and-leaver-setup
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-003)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
 ---
 
 # Identity lifecycle management
 
 Creates, maintains and retires the identities of people, services and agents that access is granted to.
 
-This entry is written for one journey only: a person who joins Durion and later leaves (`bss:journey/person-access-lifecycle`, stage 1, "Joiner signal and identity creation", and stage 6, "Retirement of the identity and handover of shared secrets"). The identities of services and AI agents (`bss:journey/agent-and-service-identity-lifecycle`) and what "maintains" means when a person's responsibilities change are not covered here.
+This entry was written for one journey: a person who joins Durion and later leaves (`bss:journey/person-access-lifecycle`, stage 1, "Joiner signal and identity creation", and stage 6, "Retirement of the identity and handover of shared secrets"). It was decided on 7 December 2026 (Data Management & Security 2) that an identity is the one durable record of who or what acts, a person, an AI agent or a service, under one specification; so the rules below hold for all three, and the suspension of an AI agent's identity in an incident (Data Management & Security 3) is added. The stages of `bss:journey/agent-and-service-identity-lifecycle` and what "maintains" means when a person's responsibilities change are not otherwise covered here.
 
 The capability is a proposal in the graph (`basis: proposal`); no domain map names it.
 
@@ -28,7 +33,7 @@ The capability is a proposal in the graph (`basis: proposal`); no domain map nam
 
 Identity & access management subdomain, Data Management & Security domain, Business Support Team: "Granting, reviewing and revoking access across Durion" (Business Support domain map). (A subdomain says where the responsibility lives; it does not act.) "Identity" is part of the model the domain's subdomains share (Business Support context map, domain coupling: "Data asset, classification, control, identity").
 
-The decision of 4 December 2026 (Business Support domain map, Decisions from review) splits a new employee's access: the Management Team's Workplace technology & support "creates the accounts and issues the device as part of joiner setup", and Identity & access management "grants, reviews and revokes access under the access policy". The decision does not use the word "identity". Whether an identity is something other than the accounts created in Workplace technology & support, and so whether creating it sits here at all, is not decided (Open question 1).
+The decision of 4 December 2026 (Business Support domain map, Decisions from review) splits a new employee's access: the Management Team's Workplace technology & support "creates the accounts and issues the device as part of joiner setup", and Identity & access management "grants, reviews and revokes access under the access policy". The decision does not use the word "identity". It was decided on 7 December 2026 (Business Support decisions from the steward survey, Data Management & Security 2) that an identity is something other than an account: the one durable record of who or what acts, a person, an AI agent or a service, under one specification. Identity & access management creates and retires it; Workplace technology & support creates the accounts linked to it, at or before the new-hire account stage (needs agreement from `mgmt-shared-operations`).
 
 ## Roles
 
@@ -44,13 +49,15 @@ Candidate. Mode: deterministic. Provider: in-house. Reason given in the graph: i
 
 ## Starts when
 
-- **Creation.** The joiner signal and the accounts created in Workplace technology & support reach Identity & access management (Business Support context map, Management Team: "The joiner signal and the accounts created in the Management Team's Workplace technology & support, so that access is granted, reviewed and revoked under the access policy", into Business Support). Which facts the signal carries is not decided (Management glossary, "Joiner signal").
-- **Retirement.** Open. The journey's trigger is that a person leaves, and stage 6 follows "Leaver signal and revocation" (stage 5). No context-map row carries a leaver signal to Identity & access management (Open question 2).
+- **Creation.** The joiner signal reaches Identity & access management from Workplace technology & support (Business Support context map, Management Team: "The joiner signal and the accounts created in the Management Team's Workplace technology & support, so that access is granted, reviewed and revoked under the access policy", into Business Support). The accounts are linked to the identity, so the identity is created at or before the new-hire account stage, not after the accounts (Data Management & Security 2); the row's wording, which has the accounts arrive with the signal, now states the old order. Which facts the signal carries is not decided (Management glossary, "Joiner signal").
+- **Retirement.** The person's access has been revoked: identity retirement requires access revocation (Data Management & Security 8). Revocation for a leaver is triggered by Joiner and leaver setup in Workplace technology & support, after the team's handover (same decision).
+- **Suspension of an AI agent's identity.** Triage in Security operations & incident response confirms a security incident involving the agent, after the owning team's halt control has already stopped it (Data Management & Security 3).
 
 ## Ends when
 
 - **Creation.** The person has an identity to which access can be granted; [Access provisioning](access-provisioning.md) needs it before it grants anything (its contract, precondition 3).
 - **Retirement.** The identity of the person who left is retired, and no access is granted to it again. The journey's outcome is that the person holds "none once they leave".
+- **Suspension.** The agent's identity is suspended and acts nowhere until the owning team restores the agent, once the Security incident responder agrees (Data Management & Security 3).
 
 ## Exceptions
 
@@ -60,11 +67,12 @@ Settled by a recorded decision or the graph:
 - No account is created or closed here. Accounts are created in Workplace technology & support as part of joiner setup (Decisions from review, 4 December 2026); the Management graph has Joiner and leaver setup "closing accounts when they leave".
 - Creation and retirement run by rule and wait for no role's approval (graph mode and reason, candidate).
 - No access is removed here. Access is removed in [Access revocation](access-revocation.md).
+- An identity is not an account: it is the one durable record of who or what acts, for persons, AI agents and services alike, and the accounts Workplace technology & support creates are linked to it (Data Management & Security 2).
+- An identity is not retired while it still holds access: retirement requires access revocation (Data Management & Security 8).
+- In a security incident, the owning team's halt control stops an AI agent first; the agent's identity is suspended here only once triage confirms an incident; the owning team restores the agent once the Security incident responder agrees. Corporate agents are treated the same as Product Team agents (Data Management & Security 3).
 
 Not settled; each is an open question:
 
-- What an identity is, as distinct from an account.
-- Whether an identity may be retired while it still holds access, or retirement waits for access revocation.
 - What is kept of a retired identity, and for how long.
 - A person who is selected and does not start, after an identity was created.
 - A person who leaves and later returns.
@@ -93,12 +101,12 @@ No rule in a catalog says when an identity is created or retired, or what an ide
 
 ## Open questions
 
-1. **Identity and account.** The decision of 4 December 2026 puts creating accounts in Workplace technology & support. The graph (a proposal) puts creating identities here. Nothing says whether an identity is the account, is created from the account, or comes first. The answer decides whether creation is a capability of this subdomain at all. Needs agreement from `mgmt-shared-operations`.
-2. **No leaver signal reaches Identity & access management.** The graph relates Access revocation to Employment & separation as "source of leaver signals"; the Management glossary proposes "Leaver signal" towards Workplace technology & support. No context-map row carries either to this subdomain, so what starts retirement is not recorded.
-3. **Order with access revocation.** Stage 5 removes access and stage 6 retires the identity; no source says retirement must wait for the removal.
+1. **Identity and account.** Decided 7 December 2026 (Data Management & Security 2): an identity is the one durable record of who or what acts; Identity & access management creates and retires it; Workplace technology & support creates the accounts linked to it, at or before the new-hire account stage. Still open: the agreement of `mgmt-shared-operations`, and the wording of the context-map row "The joiner signal and the accounts created", which has the accounts arrive first.
+2. **What starts retirement.** Decided (Data Management & Security 8): retirement requires access revocation, which Joiner and leaver setup triggers for a leaver. Closed by the open register (bss-003, decided 9 December 2026): the leaver signal comes from Joiner and leaver setup on the context-map row to Identity & access management, Human Resources publishing to it. **Also (tech-052, decided 9 December 2026):** a row from the Technical Team's MCP tool generation to Identity & access management carries `permissions.yaml` and the access capabilities that identity scoping for an AI agent or service reads (`bss:journey/agent-and-service-identity-lifecycle`, stage 2); the cartographer draws it in both maps.
+3. **Order with access revocation.** Decided (Data Management & Security 8): retirement requires revocation, so stage 5 must end before stage 6 retires the identity.
 4. **What is kept of a retired identity, and for how long.** The retention schedule reaches it (Decisions from review); no period is set. Stage 6 names the Records manager; what that role does at this stage beyond the graph's "identity requirements for access to restricted records" is not recorded.
 5. **Maintenance.** What "maintains" covers when a person changes team or responsibilities (stage 3 uses provisioning and revocation, not this capability) is not recorded.
-6. **A hire that does not go ahead** after an identity was created, and **a person who returns**: not recorded.
+6. **A hire that does not go ahead** after an identity was created, and **a person who returns**: a hire that does not go ahead triggers access revocation (Data Management & Security 8); whether its identity is then retired is not recorded, nor is a person who returns.
 7. **Which facts an identity holds** about a person, and which privacy requirements apply to them, are not written. Flagged as personal data, held in Identity & access management.
 8. **Who is told** that an identity was created or retired, and whether stage 6 ends on the retirement or on the handover of shared secrets, is not recorded.
 9. **Whether an AI agent may create or retire a person's identity with no person present** is not recorded. The tool design proposes that it may when the rule is met, because the graph's mode is deterministic.

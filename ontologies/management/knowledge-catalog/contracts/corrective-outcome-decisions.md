@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
 ---
 
 # Corrective outcome decisions: capability contract
@@ -30,7 +31,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 | The investigation findings | What the investigation of the complaint found, and whether the complaint is upheld | Complaint investigation (Employment & separation); held there | yes | always |
 | Whom the complaint is about | Whether the person is a Management Team member, and whether a C-level executive | Complaint investigation (Employment & separation) | yes | always |
 | The outcome decided by the C-level executives or the board | The decision on a complaint about a Management Team member. Open: no context-map row carries it (entry, open question 6) | Chief executive officer, Chief technology officer or Board member; the list of their decisions is kept in Governance | yes | when the complaint is about a Management Team member |
-| The outcome decided by a person | The decision on any other complaint. Open: who decides (entry, open question 1) | Open; the graph's candidate is the Employee relations investigator | yes | when the complaint is not about a Management Team member |
+| The outcome decided by a person | The decision on any other complaint, by someone other than the investigator (steward survey Human Resources 5). Open: which role (entry, open question 1) | Open; never the person who investigated the complaint | yes | when the complaint is not about a Management Team member |
 
 ## Outputs
 
@@ -56,6 +57,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 4. For a complaint about a Management Team member, the outcome recorded and applied is the one the C-level executives decided for a member below C-level, or the board decided for a C-level executive. The Employee relations investigator does not decide it (the two scenarios on Management Team members; Decisions from review).
 5. Organizational well-being is told that an outcome has been reached, so that protection and support for the person who raised the complaint continue ("The outcome of an investigated complaint is decided by a person and recorded"; graph edge "continued protection and support after the outcome").
 6. The findings and the outcome are not passed to a team or to another domain on this contract (entry, Rules it depends on: "Personal data stays inside this domain"; no scenario; the route to the executives and the board is open).
+7. The person who decides an outcome is never the person who investigated the complaint ("The investigator does not decide the outcome"; steward survey Human Resources 5).
 
 ## Error behaviour
 
@@ -99,7 +101,7 @@ Promises a person whose complaint was investigated, and the person it concerns, 
 
 ## Open questions
 
-1. Who decides (entry, open question 1). Guarantee 1 says a person decides and does not say which role.
+1. Who decides (entry, open question 1). Guarantees 1 and 7 say a person other than the investigator decides, not which role.
 2. The input "The outcome decided by the C-level executives or the board" crosses from Strategy & Governance with no context-map row; so does the hand-over of findings to them. Reported, not invented.
 3. Whether this capability applies an outcome the board decided about a C-level executive, whose complaint an external investigator investigated (entry, open question 6). Guarantee 4 records it; nothing says who applies it.
 4. Payroll processing's contract covers only the set-up of a new employee, so it has no input for a correction of pay; the `precedes` edge is reported from this side only.

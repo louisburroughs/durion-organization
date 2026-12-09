@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [pt:capability/customer-analysis]
 sources:
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
   - ontologies/product-team/domain-models/domain-map.md (Go-to-Market, Business analytics)
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
@@ -42,6 +44,11 @@ Evidence about the customer base is wanted: for prices and plans (*Introducing o
 Findings on the customer base (segments, acquisition, retention) are recorded and available to the roles that use them, and the Business analyst has reviewed them afterwards.
 
 ## Exceptions
+
+Settled by decision:
+
+- **Method and version.** Every finding records the analytics method and the version used; a retired method is a notice, and work in progress may finish marked as such (steward survey, Go-to-Market 8).
+- **Approval before use for a decision.** Findings that inform positioning, a price or a plan, or an opportunity assessment are approved by the Business analyst role before they are used for it; routine findings are reviewed afterwards (Go-to-Market 9).
 
 Resting on the graph (candidate):
 

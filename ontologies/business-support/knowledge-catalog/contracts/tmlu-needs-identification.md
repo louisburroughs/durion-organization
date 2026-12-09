@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/tmlu-needs-identification
 graph_nodes: [bss:capability/tmlu-needs-identification]
-sources: [bss:catalog/capability/tmlu-needs-identification, bss:catalog/specification/tmlu-needs-identification, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/policy/team-keeps-its-own-tmlu-records, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, mgmt:rag/organizational-operating-model]
+sources: [bss:catalog/capability/tmlu-needs-identification, bss:catalog/specification/tmlu-needs-identification, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall, pt:catalog/policy/team-keeps-its-own-tmlu-records, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/technical/domain-models/journey-map.md, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-065)]
 ---
 
 # TMLU needs identification: capability contract
@@ -18,10 +18,11 @@ Promises a team that asks for it support in identifying the needs its members' T
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Request for support | That the team wants support in identifying the needs its members' TMLUs must cover | Responsibilities & TMLUs of the team that asks. Settled for a Product Team (`pt:role/tmlu-steward`, candidate); for the Business Support Team (`bss:role/bss-tmlu-record-keeper`) and the Technical Team (`tech:role/tmlu-steward`) no context-map row carries it (open question 5). How the request arrives is open (open question 1) | no | always |
+| Request for support | That the team wants support in identifying the needs its members' TMLUs must cover | Responsibilities & TMLUs of the team that asks, through Service request intake (steward survey, Coaching & Advice 4). Settled for a Product Team (`pt:role/tmlu-steward`, candidate) and for the Business Support Team (`bss:role/bss-tmlu-record-keeper`; steward survey, Coaching & Advice 6); for the Technical Team (`tech:role/tmlu-steward`) and the Management Team no context-map row carries it (open question 5) | no | always |
 | What the team says about its needs | What members put forward about outcomes, responsibilities and dependencies | The team's members; it stays in the team and in the engagement. What TMLU facilitation may note of it is open (open question 3) | yes, where it concerns a named member | always |
-| The responsibilities already allocated | That responsibilities have been allocated to the member, where they have | Responsibilities & TMLUs of the team, which holds it | yes | Open: the journeys differ on whether allocation comes first (open question 2) |
 | TMLU procedures | The procedures TMLU work follows; content not recorded | Governance (Management Team) | no | always |
+
+Responsibilities already allocated are **not** an input: needs are identified before responsibilities are allocated and commitments negotiated (steward survey, Coaching & Advice 5).
 
 ## Outputs
 
@@ -38,7 +39,7 @@ The list of needs is the team's, and so is every TMLU negotiated to cover it. Ne
 1. A team has asked for support in identifying the needs its members' TMLUs must cover (scenario "A team identifies the needs its members' TMLUs must cover, with support"; entry, "Starts when").
 2. The TMLU procedures have reached TMLU facilitation from Governance (entry, "Rules it depends on"; context map, section 4, Management Team, "TMLU procedures | Into Business Support").
 
-That first responsibilities have been allocated is not a precondition any source states (open question 2).
+That first responsibilities have been allocated is not a precondition: needs come first (steward survey, Coaching & Advice 5).
 
 ## Guarantees
 
@@ -47,6 +48,8 @@ That first responsibilities have been allocated is not a precondition any source
 3. The team keeps the list of needs, and a TMLU negotiated to cover them is in the team's own TMLU records; Business Support holds no TMLU record (scenarios "A team identifies the needs its members' TMLUs must cover, with support" and "Business Support holds no TMLU record").
 4. What was said while the needs were identified stays behind the confidentiality wall (scenario "Business Support holds no TMLU record").
 5. The support is never a condition of a TMLU: a team that does not ask identifies its needs in the team, and no approval from Business Support is needed (scenario "A team identifies its needs without asking for support").
+6. Needs are identified before responsibilities are allocated and commitments negotiated, in every journey including a rebuilt team; consensus facilitation does not wait for the first TMLUs (scenario "Needs are identified before responsibilities are allocated"; steward survey, Coaching & Advice 5).
+7. The Business Support Team's own needs identification proceeds, given by a Coaching & Advice member who is not party to the matter, or by an outside coach the team buys within its limits (scenario "The Business Support Team's own needs identification proceeds"; steward survey, Coaching & Advice 6).
 
 ## Error behaviour
 
@@ -58,10 +61,7 @@ That first responsibilities have been allocated is not a precondition any source
 | Business Support is asked to keep, hold or supply a TMLU or its content | `bss.not-permitted.tmlu-record-not-held-in-business-support` (exists) | No TMLU record is held in Business Support | Goes to the team's own TMLU records |
 | Another team, or the Management Team, asks what was said | `bss.not-permitted.coaching-content-behind-confidentiality-wall` | Nothing said is passed on | On escalation, asks for the steps already taken (`bss:capability/escalation-process-history`) |
 | The list of needs, or a note of it, is to be held in TMLU facilitation and it cannot be told whether that would be a TMLU record | `bss.undecided.tmlu-needs-list-held-outside-team` | Nothing of the list is held in Business Support | Raises the open question (open question 3) |
-| It must be known whether needs are identified before or after responsibilities are allocated | `bss.undecided.tmlu-needs-and-responsibility-allocation-order` | Nothing is assumed about the order | Raises the open question (open question 2) |
-| The request is for needs identification inside the Business Support Team itself | `bss.undecided.tmlu-facilitation-of-own-team` (exists) | Open | Raises the open question (open question 5) |
-| The request comes from the Technical Team, for which no context-map row carries TMLU facilitation | `bss.undecided.tmlu-facilitation-for-team-without-link` (exists) | Open | Raises the open question (open question 5) |
-| The request comes from the Management Team for one of its own members | `mgmt.undecided.management-tmlu-not-ratified` (exists) | No support starts on an unratified TMLU | Raises the open question (Management domain map, open question 2) |
+| The request comes from the Technical Team, or from the Management Team for one of its own members | none: the row exists (FINAL-SET.md, bss-065); `bss.undecided.tmlu-facilitation-for-team-without-link` is retired | Served through the row TMLU facilitation to Responsibilities & TMLUs (customer-supplier, advice only, no approval). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Proceeds as for a Product Team (open question 5, closed) |
 | The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
 | The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
 
@@ -74,6 +74,7 @@ The two existing `tmlu-facilitation-…` codes were worded for a negotiation; th
 - `pt:catalog/policy/team-keeps-its-own-tmlu-records`: guarantee 3, for a Product Team.
 - The TMLU procedures (Governance, Management Team): precondition 2. Not yet a catalog entry.
 - Context-map design principle 2, "Enable, don't gate": guarantee 5. Not a catalog entry of its own.
+- Steward survey, Coaching & Advice 5 and 6: guarantees 6 and 7.
 
 ## Related capabilities
 
@@ -84,9 +85,8 @@ Edges to capabilities of `bss:journey/new-member-onboarding` and `tech:journey/f
 | `bss:capability/tmlu-needs-identification` | precedes | `bss:capability/tmlu-commitment-negotiation-support` | The domain map lists TMLU facilitation's work as "identifying needs, negotiating commitments and the quarterly reviews"; the operating model (evidence) has "1. Identify team needs" before "2. Negotiate commitments". Mere order: a team may negotiate without either service (guarantee 5) |
 | `bss:capability/tmlu-needs-identification` | precedes | `bss:capability/tmlu-negotiation` | Same sources; both are in stage 4 of `bss:journey/new-member-onboarding`. Mere order, and only where the team asks for the support |
 | `bss:capability/tmlu-needs-identification` | precedes | `tech:capability/tmlu-negotiation` | Stage 1 before stage 2 of `tech:journey/first-tmlu-agreement`. Mere order, and only where the team asks |
-| `bss:capability/tmlu-needs-identification` | parallel_with | `tech:capability/responsibility-allocation` | Both are in stage 1, "Identification of the responsibilities to offer", of `tech:journey/first-tmlu-agreement`; no source makes either a precondition of the other |
-
-No edge to `bss:capability/responsibility-allocation` is reported: `bss:journey/new-member-onboarding` puts it a stage earlier, the Technical Team's journey puts the two side by side and the operating model (evidence) puts needs first (open question 2).
+| `bss:capability/tmlu-needs-identification` | precedes | `tech:capability/responsibility-allocation` | Needs are identified before responsibilities are allocated (steward survey, Coaching & Advice 5). Replaces the earlier `parallel_with`. Mere order, and only where the team asks for the support |
+| `bss:capability/tmlu-needs-identification` | precedes | `bss:capability/responsibility-allocation` | The same decision, for `bss:journey/new-member-onboarding`, whose stages 3 and 4 are to be reordered. Mere order, and only where the team asks |
 
 ## Links
 
@@ -98,11 +98,11 @@ No edge to `bss:capability/responsibility-allocation` is reported: `bss:journey/
 
 ## Open questions
 
-1. How a request for TMLU facilitation arrives, and what may be recorded of it at intake (entry, open question 1).
-2. Whether needs are identified before or after responsibilities are allocated, and how a need relates to a responsibility and to a TMLU commitment (entry, open question 2).
+1. What may be recorded of a request at intake; the route is Service request intake (entry, open question 1).
+2. How a need relates to a responsibility and to a TMLU commitment. The order is decided: needs first (steward survey, Coaching & Advice 5; entry, open question 2).
 3. Whether the list of needs is a TMLU record, and what TMLU facilitation may note of it (entry, open question 3).
 4. What a "need" is (entry, open question 4).
-5. Requests from the Technical Team, the Management Team and the Business Support Team itself (entry, open question 5).
+5. Requests from the Technical Team and the Management Team (entry, open question 5). The Business Support Team's own case is settled (steward survey, Coaching & Advice 6).
 6. What the TMLU procedures require of needs identification; precondition 2 can be checked only as "received" (entry, open question 6).
 7. Whether needs are identified afresh for each new member (entry, open question 7).
 8. AI in needs identification: the operating model's proposals are not decisions, and no law is in the RAG (entry, open question 8).

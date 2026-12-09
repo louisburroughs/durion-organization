@@ -44,7 +44,7 @@ Candidate, from the graph. Mode: AI-led and human-approved. Provider: in-house. 
 ## Starts when
 
 - In general: a security incident has been contained and recovered ("afterwards"; `bss:journey/security-incident-response`, stage 7 follows containment and recovery).
-- In this journey: the emergency has been closed and returned to the teams (stage 6). How an emergency is closed is not defined (stage 6 gap; `mgmt.undecided.emergency-closure`).
+- In this journey: the emergency has been closed and returned to the teams (stage 6). Enterprise risk closes the emergency (Management domain map, Decisions from review, steward survey Risk & Compliance 1; open register mgmt-099).
 
 ## Ends when
 

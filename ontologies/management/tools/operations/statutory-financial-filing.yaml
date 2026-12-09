@@ -39,22 +39,23 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: always
-      - fact: "The approved financial statements"
+      - fact: "The board-approved financial statements"
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
-        required: open
-        note: "When a filing draws on them; whether they must be audited and through the board stage first is open."
+        required: conditional
+        note: "Required for a filing that needs final figures (Finance & Investor Relations 12)."
     outputs:
       - fact: "The instruction to prepare a filing"
         to: "external party: outside filing service"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [3, 4, 5, 7]
+    preconditions: [1, 2, 3, 7]
+    guarantees: [3, 4, 5, 7, 8, 9]
     errors:
       - "mgmt.undecided.statutory-filing-requirements"
       - "mgmt.undecided.outside-filing-service-engagement"
       - "mgmt.not-ready.period-not-closed"
       - "mgmt.not-ready.financial-records-for-filing-not-supplied"
+      - "mgmt.not-ready.board-decision-not-given"
     permission: "mgmt:permission/statutory-financial-filing/hand-over-filing-instruction"
     callers:
       roles:
@@ -67,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the outside filing service is instructed, and what is given to it."
     open: true
-    open_note: "Which filings are due and how the outside filing service is engaged are open (contract open questions 1 and 2)."
+    open_note: "Settled: the scope is every statutory financial filing, tax registration included, not payroll returns; a filing needing final figures waits for board-approved statements (Finance & Investor Relations 12). Which filings are due and how the outside filing service is engaged are open (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/statutory-financial-filing/record-prepared-filing"
     purpose: "Record the prepared filing the outside filing service hands back, for review."
@@ -120,11 +121,11 @@ operations:
       - fact: "The approval of the filing"
         to: "mgmt:subdomain/tax-statutory-filings"
         personal_data: false
-    preconditions: [2, 4]
-    guarantees: [2, 3]
+    preconditions: [2, 4, 7]
+    guarantees: [2, 3, 9]
     errors:
       - "mgmt.not-found.statutory-filing-not-found"
-      - "mgmt.undecided.filing-before-audit-and-board-stage"
+      - "mgmt.not-ready.board-decision-not-given"
     permission: "mgmt:permission/statutory-financial-filing/approve-statutory-filing"
     callers:
       roles:
@@ -137,7 +138,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this prepared filing may be submitted to the authority it is due to."
     open: true
-    open_note: "Whether anyone beyond the Financial controller approves, and whether a filing waits for the audit and the board stage, are open (contract open questions 4 and 5)."
+    open_note: "Whether anyone beyond the Financial controller approves is open (contract open question 4). A filing needing final figures waits for board-approved statements (Finance & Investor Relations 12)."
 
   - id: "mgmt:operation/statutory-financial-filing/decline-statutory-filing"
     purpose: "Decline a prepared statutory financial filing."
@@ -223,7 +224,7 @@ operations:
       moment: before_effect
       what_is_approved: "The submission approved in approve-statutory-filing; nothing else is submitted."
     open: true
-    open_note: "Authorities other than tax authorities have no external-party row, who signs is open, and what follows a late or rejected filing is open (contract open questions 3, 4 and 6)."
+    open_note: "The filing goes to whichever authority it is due to (Finance & Investor Relations 12), but authorities other than tax authorities have no external-party row yet. Who signs and what follows a late or rejected filing are open (contract open questions 3, 4 and 6)."
 
 open_questions:
   - "No event is defined: the filing goes to an external party, the records come from inside the domain, and no cross-domain contract carries anything to or from this capability."

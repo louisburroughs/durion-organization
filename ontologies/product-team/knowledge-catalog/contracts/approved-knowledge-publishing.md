@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/03-knowledge-authority.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
 ---
 
 # Approved knowledge publishing: capability contract
@@ -41,7 +42,7 @@ Promises Customer support, Marketing and Customer onboarding & education that th
 ## Preconditions
 
 1. The entry's meaning has been approved in the catalog (scenarios "An approved entry becomes part of the published language" and "An entry that is not approved is not published"; guidelines rule 2).
-2. The version of the approved entry has been recorded in the catalog version history (scenario "An approved entry becomes part of the published language"; `pt:journey/meaning-approval`, stage 5 before stage 6; open question 3).
+2. The version of the approved entry has been recorded in the catalog version history at approval, before publishing, in every journey (scenario "An approved entry becomes part of the published language"; `pt:journey/meaning-approval`, stage 5 before stage 6; Product Evolution 16).
 
 ## Guarantees
 
@@ -50,6 +51,7 @@ Promises Customer support, Marketing and Customer onboarding & education that th
 3. The published language states the approved meaning unchanged; publishing approves, adds and corrects nothing (scenario "Publishing adds no meaning"; rests on the capability's candidate mode).
 4. When approved meaning changes, the published language states the changed meaning, and the three subdomains can tell that it has changed (scenario "The published language follows a change of approved meaning").
 5. It makes the catalog available to the three subdomains of the team only. It is not a decision to publish catalog content outside the team (capability entry, Exceptions; guidelines rule 15; no scenario).
+6. Publishing does not put a change of meaning in force: a changed entry is in force from release, and the published language shows the version recorded at approval (scenario "Published meaning is in force from release"; Product Evolution 16).
 
 ## Error behaviour
 
@@ -71,6 +73,7 @@ No policy or invariant in a catalog governs this capability. The contract rests 
 - Product ontology guidelines, rule 2 (Established): precondition 1 and guarantee 2.
 - Product ontology guidelines, rule 3 (Established): guarantees 3 and 4.
 - Product ontology guidelines, rule 15 (Established): guarantee 5.
+- Steward survey, Product Evolution 16: precondition 2 and guarantee 6.
 
 ## Related capabilities
 
@@ -78,7 +81,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/approved-knowledge-publishing` | requires | `pt:capability/catalog-version-history` | Precondition 2: the recorded version of an approved entry is produced by Catalog version history. Rests on the order of `pt:journey/meaning-approval` (stages 5 and 6); `pt:journey/product-transfer` uses both at stage 2 and states no order (open question 3) |
+| `pt:capability/approved-knowledge-publishing` | requires | `pt:capability/catalog-version-history` | Precondition 2: the recorded version of an approved entry is produced by Catalog version history. The version is recorded at approval, before publishing, in every journey (Product Evolution 16) |
 | `pt:capability/approved-knowledge-publishing` | parallel_with | `pt:capability/product-handover` | Both at stage 2 of `pt:journey/product-transfer`, Transfer of the ontology and product knowledge; no source states an order or a dependency |
 
 ## Links
@@ -86,14 +89,14 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/prod
 - Capability entry: [`../capabilities/approved-knowledge-publishing.md`](../capabilities/approved-knowledge-publishing.md)
 - Specification: [`../specifications/approved-knowledge-publishing.feature`](../specifications/approved-knowledge-publishing.feature)
 - Rules: none in a catalog.
-- Decisions: none.
+- Decisions: steward survey, Product Evolution 16 (`ontologies/product-team/domain-models/decisions-steward-survey.md`).
 - Cross-domain contracts it relies on: [`catalog-stewardship-change-control-to-customer-support-grounded-answers.md`](catalog-stewardship-change-control-to-customer-support-grounded-answers.md), [`catalog-stewardship-change-control-to-marketing-accurate-positioning.md`](catalog-stewardship-change-control-to-marketing-accurate-positioning.md), [`catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md`](catalog-stewardship-change-control-to-customer-onboarding-education-approved-knowledge.md) (all draft, owned by Catalog stewardship & change control).
 
 ## Open questions
 
 1. What the capability does at stage 2 of `pt:journey/product-transfer`: a receiving team or successors are not among the three audiences the graph names, and no context-map row carries the published language to them.
 2. Who makes an explicit decision to publish catalog content outside the team, and for what content (guidelines rule 15; the operating model lists publication boundaries among the decisions to ratify).
-3. Whether precondition 2 holds in every journey: only `pt:journey/meaning-approval` orders version recording before publication.
+3. *Decided* (Product Evolution 16): it does; the version is recorded at approval, before publishing, in every journey. The journeys whose stages do not yet show that order (for example `pt:journey/product-transfer`, stage 2) are listed in the survey knock-on notes.
 4. What becomes of answers, marketing material and guides already written from an entry that is later corrected or retired.
 5. Whether the product's own AI agent reads the published language unattended when it answers customers; not examined.
 6. Whether the approved catalog may hold personal data. Nothing in the repository states a rule; no legal point is stated here.

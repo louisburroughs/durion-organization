@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/records-disposal
 graph_nodes: [bss:capability/records-disposal]
-sources: [bss:catalog/capability/records-disposal, bss:catalog/specification/records-disposal, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/retention-schedule-management, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md]
+sources: [bss:catalog/capability/records-disposal, bss:catalog/specification/records-disposal, bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything, bss:catalog/policy/who-may-request-a-legal-hold, bss:catalog/contract/retention-schedule-management, bss:catalog/contract/legal-hold-handling, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-039)"]
 ---
 
 # Records disposal: capability contract
@@ -50,6 +50,8 @@ Promises whoever relies on Durion's records being kept and disposed of by rule t
 5. Records held elsewhere are disposed of by their holder; Records management & retention disposes of nothing it does not hold ("A record held elsewhere is disposed of by its holder"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 6. A disposal method is used only once the Records manager has approved it (graph mode reason, candidate; scenario 1, Given).
 7. It sets no retention period and places or lifts no legal hold (entry, Where it sits).
+8. Every disposal, here or by a holder, checks again for legal holds at the moment it takes effect, not only when it was planned ("A disposal checks for holds again when it takes effect"; Data Management & Security 14).
+9. Wiping workplace equipment is disposal of copies: it is started by the retirement schedule and only once the records on the equipment are preserved; records inside a product are disposed of by a named Product Team capability ("Wiping equipment is disposal of copies, once the records are preserved"; Data Management & Security 14). The Product Team capability is `pt:capability/backup-and-restore-operation` (DevOps) for product records held in production, including backups, after a fresh check for legal holds; a closed customer's data stays in `pt:capability/customer-environment-closure` (open register bss-039, decided 9 December 2026).
 
 ## Error behaviour
 
@@ -60,6 +62,7 @@ New codes are proposed in this run; the others exist in `errors.md`.
 | Records are put forward and no period is published for their kind | `bss.not-found.no-retention-period-published` (existing) | Nothing is disposed of (guarantee 4) | Asks for a period to be set |
 | The published period has not passed | `bss.not-ready.retention-period-not-passed` (existing) | The records are kept (guarantee 3) | Waits; for a system being retired, see open question 3 |
 | A legal hold covers the records | `bss.declined.records-under-legal-hold` (existing) | The records are kept while the hold applies (guarantee 2) | Waits for the hold to be lifted |
+| Equipment is to be wiped and the records on it have not been preserved | `bss.not-ready.records-on-equipment-not-preserved` (new) | Nothing is wiped (guarantee 9) | Preserves the records, then wipes under the retirement schedule |
 | No disposal method has been approved for the kind of record | `bss.not-ready.disposal-method-not-approved` (new) | Nothing is disposed of by an unapproved method (guarantee 6) | Takes a method to the Records manager for approval |
 | The Records manager declines a proposed disposal method | `bss.declined.disposal-method-not-accepted` (new) | The method is not used; a method already approved still stands | Changes the method and puts it forward again |
 | Records management & retention is asked to dispose of records it does not hold | `bss.declined.records-not-held-here` (new) | Nothing is disposed of here; the holder carries the disposal out (guarantee 5) | Takes the disposal to whoever holds the records |
@@ -93,7 +96,7 @@ Only edges to capabilities of `mgmt:journey/internal-system-lifecycle`.
 - Capability entry: [`../capabilities/records-disposal.md`](../capabilities/records-disposal.md)
 - Specification: [`../specifications/records-disposal.feature`](../specifications/records-disposal.feature)
 - Rules: [`../policies/retention-schedule-and-legal-holds-reach-everything.md`](../policies/retention-schedule-and-legal-holds-reach-everything.md); [`../policies/who-may-request-a-legal-hold.md`](../policies/who-may-request-a-legal-hold.md); [`../policies/privacy-requirements-published-once-for-every-team.md`](../policies/privacy-requirements-published-once-for-every-team.md)
-- Decisions: Business Support domain map, Decisions from review, "How far do legal holds and the retention schedule reach?" and "Who may request a legal hold?".
+- Decisions: Business Support domain map, Decisions from review, "How far do legal holds and the retention schedule reach?" and "Who may request a legal hold?"; Business Support decisions from the steward survey, Data Management & Security 14 (7 December 2026; needs agreement from `pt-product-development` and `mgmt-shared-operations`).
 - Cross-domain contracts it relies on: none. No context-map row carries the disposal method, the records due or evidence of disposal between Records management & retention and the Management Team.
 
 ## Open questions

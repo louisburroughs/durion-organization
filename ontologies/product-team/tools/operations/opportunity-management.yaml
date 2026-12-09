@@ -60,30 +60,47 @@ operations:
     open_note: "What makes a lead qualified, and what may be kept about a prospect, are open (contract open questions 2 and 5)."
 
   - id: "pt:operation/opportunity-management/record-opportunity-outcome"
-    purpose: "Record that an opportunity is closed as won or as lost."
+    purpose: "Record that an opportunity is closed as won or as lost, or closed on a blocked trade-screening result."
     kind: command
     when_to_use: >-
-      Use it when the Account executive closes a qualified opportunity.
+      Use it when the Account executive closes a qualified opportunity, or when a blocked screening result is recorded for the prospect.
     when_not_to_use: >-
       Do not use it to record a signed contract: that is the Customer contract register.
-      A won outcome signs nothing and binds nobody.
+      A won outcome signs nothing and binds nobody. A blocked result is not weighed: it closes the opportunity.
     inputs:
       - fact: "The outcome"
         from: "pt:role/account-executive"
         personal_data: false
         required: always
+      - fact: "A blocked trade-screening result"
+        from: "pt:subdomain/sales-customer-contracts"
+        personal_data: false
+        required: conditional
+        note: "When Compliance has returned one (steward survey, Go-to-Market 2)."
+      - fact: "That the contract is signed and the subscription changed"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: conditional
+        note: "To close an expansion opportunity as won (Go-to-Market 15)."
+      - fact: "The team's consensus to pursue an expansion that commits capacity"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "When an expansion opportunity commits capacity (Go-to-Market 15)."
     outputs:
       - fact: "The recorded outcome"
         to: "pt:subdomain/sales-customer-contracts"
         personal_data: false
     preconditions: [2]
-    guarantees: [2, 4]
+    guarantees: [2, 4, 5, 6]
     errors:
       - "pt.not-ready.opportunity-not-qualified"
+      - "pt.not-ready.capacity-commitment-not-agreed"
       - "pt.not-found.opportunity-not-found"
       - "pt.undecided.opportunity-won-not-defined"
       - "pt.withdrawn.prospect-withdrew"
       - "pt.not-permitted.opportunity-agrees-and-signs-nothing"
+      - "pt.declined.prospect-blocked-by-screening"
     permission: "pt:permission/opportunity-management/record-opportunity-outcome"
     callers:
       roles:
@@ -91,7 +108,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What makes an opportunity won is open (contract open question 1), as is what follows a prospect's withdrawal."
+    open_note: "Settled for expansions: won on signature and subscription change, consensus before committing capacity (Go-to-Market 15). Still open: what makes a new-customer opportunity won (contract open question 1), and what follows a prospect's withdrawal."
 
   - id: "pt:operation/opportunity-management/request-contract-for-deal"
     purpose: "Ask for a contract for the deal and hand the deal facts to Contract support."

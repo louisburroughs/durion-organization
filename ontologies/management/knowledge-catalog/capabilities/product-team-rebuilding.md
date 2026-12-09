@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/product-team-rebuilding]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4, Strategy & Governance 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 13)
   - ontologies/management/domain-models/domain-map.md (Strategy & Governance, Product portfolio management; Human Resources; Decisions from review, "Who forms the first members of a new Product Team, or rebuilds a team that has lost most of its people?")
   - ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources; section 3, Product Teams, Technical Team)
   - ontologies/management/domain-models/journey-map.md
@@ -68,8 +70,8 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `bss:journey/new-team-hiring-readiness`, stage 1, "Notice of the new or rebuilding team".
-- Also, in the graphs, not taken through phase 5: `mgmt:journey/product-team-rebuild` (stages 1 and 2), `mgmt:journey/failing-team-response` (stage 4), `mgmt:journey/product-cover-arrangement` (stage 6), `bss:journey/new-team-service-onboarding` (stage 1), `pt:journey/team-rebuild` (stage 1) and `pt:journey/product-cover-handover` (stage 5).
+- Not used by `bss:journey/new-team-hiring-readiness`: Business Support People Enablement 13 removed this capability from that journey and no hand-over to Business Support is written.
+- In the graphs, not taken through phase 5: `mgmt:journey/product-team-rebuild` (stages 1 and 2), `mgmt:journey/failing-team-response` (stage 4), `mgmt:journey/product-cover-arrangement` (stage 6), `bss:journey/new-team-service-onboarding` (stage 1), `pt:journey/team-rebuild` (stage 1) and `pt:journey/product-cover-handover` (stage 5).
 
 ## Specification
 
@@ -82,12 +84,12 @@ Not settled; each is an open question:
 ## Open questions
 
 1. **Named people and the Human Resources boundary.** The context map says the portfolio asks Human Resources for capacity, "never for named people", and that no personal data flows back; the only row from Product portfolio management to Talent acquisition carries "Team capacity needs". Yet rebuilding chooses people and the graph hands "the people selected" to intake. No context-map row carries a chosen person from Product portfolio management to Talent acquisition or to the team's Membership & hiring. For the steward: it changes what the specification promises about the people chosen.
-2. **When the choice of members passes back to the team.** "Until the team can select and hire for itself again" has no test. In `bss:journey/new-team-hiring-readiness` a rebuilding team is trained, given screening support and "makes its own hiring decisions" (stage 5) while this capability is still choosing members for it; nothing says which members are chosen here and which the team selects. Also open: whether a decision to rebuild is taken as such, and where.
+2. **When the choice of members passes back to the team.** Settled in part (Strategy & Governance 12): the test is that the team can reach consensus, and Product portfolio management selects in the team's place by named hand-over to Talent acquisition until then. Also still open: whether a decision to rebuild is taken as such, and where.
 3. What "lost most of its people" means: no number, share or period is recorded.
 4. Whether the remaining members take part in, or may object to, the choice of new members. The Product Team's candidate capability is "cooperation"; what it gives the team is not recorded.
-5. What tells Business Support that a team is being rebuilt: no agreed message exists (gap at stage 1 of both Business Support journeys). Product Teams are customers of Business Support, so the notice could equally be the team's own request.
+5. Settled (Business Support People Enablement 13): this capability gives no notice to Business Support; the team's own request reaches it.
 6. Members available for transfer: the graph names the Technical Team's Advancement & transfer pathways as their source, but the Technical context map sends "members available for selection" to Product Teams and Business Support only, and the Technical capability says the receiving team decides the transfer.
 7. Whether the hire approval against published conditions, the offer and the checks apply to a person chosen here, and whether they apply to a transfer (Management domain map, open question 8, fifth item).
-8. Whether new TMLUs for the rebuilt team are a condition of ending (`mgmt:journey/product-team-rebuild`, stage 5).
+8. Settled (Strategy & Governance 4): in a rebuild, the formed members hold the team's side and TMLUs are agreed before hiring returns to the team.
 9. Who chooses when the holder of the accountable role is unavailable or has a personal stake in a person considered: a role question (Management domain map, open question 7) and a question for Governance's conflict-of-interest rule, which is not recorded.
 10. Outside evidence: no source in the RAG covers what US federal or state law, or Canadian law, requires when the Management Team chooses people for a team (selection and record-keeping rules for people considered). The Business Support research note on selection and applicant records covers a team's own hiring at federal level only.

@@ -48,7 +48,6 @@ operations:
       - "mgmt.not-permitted.product-brand-change"
       - "mgmt.undecided.corporate-and-technical-design-system-relation"
       - "bss.not-ready.marketing-method-not-approved"
-      - "bss.undecided.corporate-brand-in-marketing-methods"
     permission: "mgmt:permission/corporate-brand-stewardship/propose-brand-change"
     callers:
       roles:
@@ -82,8 +81,7 @@ operations:
         personal_data: false
     preconditions: [1]
     guarantees: [1, 2]
-    errors:
-      - "mgmt.undecided.brand-change-approver"
+    errors: []
     permission: "mgmt:permission/corporate-brand-stewardship/approve-brand-change"
     callers:
       roles:
@@ -97,7 +95,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted change is the corporate brand from now on."
     open: true
-    open_note: "Whether a role holder approves, or the Management Team decides by consensus, is open (entry open question 1)."
+    open_note: "The brand role approves a brand refresh and the Management Team a new brand element by consensus (Strategy & Governance 10)."
 
   - id: "mgmt:operation/corporate-brand-stewardship/decline-brand-change"
     purpose: "Decide not to make a drafted change to the corporate brand, with reasons."
@@ -119,7 +117,6 @@ operations:
     guarantees: [1, 5]
     errors:
       - "mgmt.declined.brand-change-declined"
-      - "mgmt.undecided.brand-change-approver"
     permission: "mgmt:permission/corporate-brand-stewardship/decline-brand-change"
     callers:
       roles:

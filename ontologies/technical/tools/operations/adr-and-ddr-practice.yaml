@@ -1,4 +1,4 @@
-# Tool design for the capability "ADR and DDR practice". Draft.
+# Tool design for the capability "DDR practice" (formerly "ADR and DDR practice"; relabelled, id unchanged: FINAL-SET.md tech-058). Draft.
 # Specification-first: nothing here is implemented or deployed.
 # Written from tech:catalog/contract/adr-and-ddr-practice, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
@@ -24,15 +24,15 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/adr-and-ddr-practice/propose-decision-record-practice"
-    purpose: "Draft a new or revised practice for recording ADRs and DDRs alongside specifications, for the Specification practice coach to approve or decline."
+    purpose: "Draft a new or revised practice for recording DDRs alongside specifications, linked to ADR practice, for the Specification practice coach to approve or decline."
     kind: command
     when_to_use: >-
-      Use it when the decision record practice needs adding to or changing. An AI agent may draft it
-      from the guidelines; the Ontology methodologist may contribute the domain decision side. The
-      draft goes nowhere until the coach approves it.
+      Use it when the DDR practice or its link to ADR practice needs adding to or changing. An AI
+      agent may draft it from the guidelines; the Ontology methodologist may contribute the domain
+      decision side. The draft goes nowhere until the coach approves it.
     when_not_to_use: >-
-      Never use it to record a product's decision. Do not revise the ADR part while where ADR practice
-      sits is not settled: stop and raise the question.
+      Never use it to record a product's decision. Never draft an ADR method or template here: ADR
+      practice sits in Architecture decision practice (ADRs) (Knowledge Engineering 10).
     inputs:
       - fact: "The product-ontology guidelines on decision records"
         from: "open"
@@ -43,7 +43,7 @@ operations:
         from: "tech:subdomain/architecture-decision-practice-adrs"
         personal_data: false
         required: conditional
-        note: "For the ADR part; no context-map row links the two subdomains (contract open question 1)."
+        note: "For the link between DDRs and ADRs; ADR practice sits there (Knowledge Engineering 10). The link carries identifiers only, no text (FINAL-SET.md tech-057). No context-map row carries the agreed link yet (contract open question 1)."
       - fact: "The domain decision side"
         from: "tech:role/ontology-methodologist"
         personal_data: false
@@ -54,9 +54,8 @@ operations:
         to: "tech:role/specification-practice-coach"
         personal_data: false
     preconditions: [4]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6]
     errors:
-      - "tech.undecided.adr-practice-overlap-not-settled"
       - "tech.declined.outside-specification-contract-methods"
     permission: "tech:permission/adr-and-ddr-practice/propose-decision-record-practice"
     callers:
@@ -70,8 +69,8 @@ operations:
       approver_role: "tech:role/specification-practice-coach"
       moment: before_effect
       what_is_approved: "That the drafted decision record practice may be offered to Product Teams."
-    open: true
-    open_note: "Contract open question 1: where ADR practice sits is not settled, so the ADR part cannot be revised."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/adr-and-ddr-practice/approve-decision-record-practice"
     purpose: "Approve a drafted decision record practice so that it is offered to every Product Team with the specification and contract templates."
@@ -200,6 +199,6 @@ events:
     operation: "tech:operation/adr-and-ddr-practice/approve-decision-record-practice"
 
 open_questions:
-  - "Where ADR practice sits is not settled (overlap with Architecture decision practice (ADRs)); the ADR part cannot be revised until it is (contract open question 1)."
+  - "ADR practice sits in Architecture decision practice (ADRs) and DDR practice here, with an agreed link (Knowledge Engineering 10); the link carries identifiers only, in both directions, and no text (FINAL-SET.md tech-057); no context-map row carries the link yet (contract open question 1)."
   - "No operation tells teams that the practice changed (contract open question 3)."
   - "Other journeys use this capability; those uses are outside this design."

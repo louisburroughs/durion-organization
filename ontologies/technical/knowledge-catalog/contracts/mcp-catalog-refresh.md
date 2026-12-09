@@ -21,6 +21,9 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # MCP catalog refresh: capability contract
@@ -57,7 +60,12 @@ The refreshed MCP tool catalog is not an output of this capability: it is produc
 4. The step gives no tool a permission `permissions.yaml` does not list for its operation, changes none of the team's contracts, API documentation or permission entries, and is never offered as access control (scenario "The refresh assumes nothing and decides nothing for the team"; guide 5, "Enforce authorization at execution time", *Established*).
 5. The Technical Team runs the step for no team and in no production environment; the refreshed catalog and its revalidation are the team's (scenarios "The Technical Team runs the step for no team" and "A team's own pipeline refreshes ...", last Then; Technical domain map, scope decisions; journey stage 5).
 
-Not promised, because nothing recorded supports it: what happens to an offered step that runs a faulty or withdrawn generator version (open question 4); how missing or stale inputs are handled (open question 5); against which API version the catalog is refreshed (open question 6).
+6. A step is offered only for a generator version MCP tool generation released after testing its permission mapping against an approved standard applying Business Support's security policy (decision, Product Ontology 19).
+7. When a generator version a step runs is found faulty, adopting teams are warned at once with the risk and a workaround, and are advised, not required, to move to a corrected version; no team's step is removed or replaced for it (decision, Product Ontology 19; the warning itself is AI & Agent Engineering's).
+8. In a team's run, an operation with a missing input (no permissions entry, no maintained documentation standard) is left out of the catalog, named, and the catalog is marked incomplete; an input out of step with the capability contract or `OpenAPI.yaml` counts as stale (decision, Product Ontology 8).
+9. A step is offered as pipeline tooling like any other release of it: directly to Product Teams on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder (decision, Delivery Practices & Tooling 4; open register, tech-033).
+
+Not promised, because nothing recorded supports it: which generator versions count as supported, and what happens to the offer of a withdrawn version (open question 4); against which API version the catalog is refreshed (open question 6).
 
 ## Error behaviour
 
@@ -68,15 +76,15 @@ Codes marked (existing) are in the Technical Team's `contracts/errors.md`; the o
 | A step is to be offered, or is asked for, before any has been made available on "tool-catalog refresh" | `tech.not-ready.catalog-refresh-step-not-published` (existing) | Nothing is offered (precondition 1; guarantee 2) | Waits for, or asks MCP tool generation for, a step |
 | A named step is to be offered, read or withdrawn and none with that identity exists | `tech.not-found.catalog-refresh-step-not-found` (existing) | Nothing is offered, returned or withdrawn | Checks which step is meant |
 | This capability is asked to package a generator version as a step | `tech.undecided.catalog-refresh-packaging-line-not-drawn` (existing) | Nothing is packaged here (precondition 2) | Stops and raises the open question (entry, open question 1) |
-| An offered step runs a generator version that has been found faulty or withdrawn, and it is to be withdrawn, kept or superseded | `tech.undecided.catalog-refresh-step-withdrawal-not-defined` | The offer is not changed on an assumed rule; teams are not told anything here | Stops and raises the open question (entry, open question 4); the warning to teams is AI & Agent Engineering's |
-| It is needed what the step does with an operation that lacks documentation or a permission entry, or with stale entries | `tech.undecided.catalog-refresh-stale-input-handling-not-defined` (existing) | Nothing is rejected or passed on an assumed rule; no permission is assumed (guarantee 4) | Stops and raises the open question (entry, open question 5) |
+| An offered step runs a generator version that has been withdrawn, and its offer is to be withdrawn, kept or superseded | `tech.undecided.catalog-refresh-step-withdrawal-not-defined` | The offer is not changed on an assumed rule; for a fault, guarantee 7 applies | Stops and raises the open question (entry, open question 4); the warning to teams is AI & Agent Engineering's |
 | It is needed whether the catalog is refreshed against the delivered or the deployed API version | `tech.undecided.catalog-refresh-api-version-not-defined` (existing) | Nothing is described as refreshed against a version on an assumed rule | Stops and raises the open question (entry, open question 6) |
 | The capability is asked to run the step for a team or in production, change which version a step runs or what it produces, hold or change a team's catalog or files, set a permission, decide a product agent's tools or require a team to take the step | `tech.declined.outside-mcp-catalog-refresh` | None of it is done (guarantees 2, 4 and 5) | The team runs the step and owns its catalog (MCP catalog generation, Agent tool exposure, Permissions catalog maintenance, Delivery pipeline operation); MCP tool generation decides what a step runs |
 
 ## Rules enforced
 
 - [`tech:catalog/policy/tools-development-sandboxes-are-non-production`](../policies/tools-development-sandboxes-are-non-production.md): guarantee 5.
-- Product ontology guidelines, rule 8 and guide 5, "Keep the MCP catalog in sync" and "Enforce authorization at execution time" (*Established*): guarantees 3 and 4. Rule 14 and guide 5's proposed CI controls (*Proposed*): only the two `undecided` rows. No catalog entry.
+- Product ontology guidelines, rule 8 and guide 5, "Keep the MCP catalog in sync" and "Enforce authorization at execution time" (*Established*): guarantees 3 and 4. Rule 14 and guide 5's proposed CI controls (*Proposed*): only the `undecided` row on the API version. No catalog entry.
+- Decisions, Product Ontology 8 and 19 (Product Team decisions from the steward survey; no catalog entry): guarantees 6, 7 and 8.
 - Technical domain map, purpose and scope decisions "DevOps, CI/CD & reliability" and "Production operations": guarantees 1 and 5. No catalog entry.
 
 ## Related capabilities
@@ -101,8 +109,8 @@ Outside this journey, and so not reported as edges: the step comes from *Tool-ca
 ## Open questions
 
 1. The line with *Tool-catalog refresh in pipelines* (entry, open question 1); precondition 2 is open. Needs agreement from `tech-ai-agent-engineering`.
-2. The onward row to a Product Team (entry, open question 2). Needs agreement from `pt-product-ontology`.
+2. *Partly closed* (Delivery Practices & Tooling 4; open register, tech-033): a step is released like any pipeline tooling, directly on the row "pipeline tooling, CI checks" (guarantee 9). Whether the row "MCP generators" also carries it stays with the entry's open question 2; needs agreement from `pt-product-ontology`.
 3. The graph's destination, Contracts & MCP tool catalog, has no row from this subdomain (entry, open question 3).
-4. What happens to an offered step that runs a faulty or withdrawn generator version, and which versions count as supported (entry, open question 4).
-5. Missing or stale inputs (entry, open question 5).
+4. What happens to the offer of a withdrawn generator version, and which versions count as supported (entry, open question 4). A fault is settled by guarantee 7 (Product Ontology 19).
+5. *Closed* (Product Ontology 8): guarantee 8.
 6. Delivered or deployed API version (entry, open question 6).

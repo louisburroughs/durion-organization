@@ -74,10 +74,10 @@ operations:
         required: always
         note: "Open: no context-map row carries them to the Management Team."
       - fact: "The limits set for AI"
-        from: "open"
+        from: "mgmt:capability/workplace-service-management"
         personal_data: false
         required: always
-        note: "Open: not set."
+        note: "From the approved support offering (Shared Operations 15). Open: what limits it states."
       - fact: "The person's confirmation"
         from: "open"
         personal_data: true
@@ -91,7 +91,7 @@ operations:
         to: "mgmt:role/workplace-support-agent"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 5, 6, 7]
+    guarantees: [1, 2, 5, 6, 7, 8]
     errors:
       - "mgmt.not-found.support-request-not-found"
       - "mgmt.undecided.support-limits-not-set"
@@ -111,7 +111,51 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that what was resolved without a person stayed within the limits set for AI and the security and access policies."
     open: true
-    open_note: "The limits set for AI are not set, and whether a request closes without the person's confirmation is open (contract open questions 1 and 5)."
+    open_note: "The limits come from the approved support offering and a person confirms each irreversible or outward effect before it takes effect (Shared Operations 15). The AI-autonomous rule allows only review after effect here, for reversible, inward effects; the before-effect confirmation is the separate operation approve-irreversible-or-outward-effect, the capability's ai-led-human-approved secondary mode (mgmt-082). Whether a request closes without the person's confirmation is open (contract open question 5)."
+
+  - id: "mgmt:operation/workplace-user-support/approve-irreversible-or-outward-effect"
+    mode: ai-led-human-approved
+    purpose: "Confirm, before it takes effect, an effect of a support resolution that cannot be undone or that reaches outside the corporation."
+    kind: command
+    when_to_use: >-
+      Use it when a support resolution would dispose of something, pay, close an account or wipe a device,
+      or have any other effect that cannot be undone or that Durion starts on its own authority outside the corporation.
+      This is the AI-led and human-approved secondary mode of the capability (Shared Operations 15; mgmt-082).
+    when_not_to_use: >-
+      Never called by an AI agent. Do not use it for a reversible, inward effect, which AI resolves with review after effect,
+      or for a charge the paying customer starts and confirms within the approved offering.
+    inputs:
+      - fact: "The support request"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+      - fact: "The effect proposed"
+        from: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "The confirmation of the effect"
+        to: "mgmt:subdomain/workplace-technology-support"
+        personal_data: true
+    preconditions: [1, 2, 3]
+    guarantees: [8]
+    errors:
+      - "mgmt.not-ready.person-confirmation-needed"
+      - "mgmt.not-found.support-request-not-found"
+    permission: "mgmt:permission/workplace-user-support/approve-irreversible-or-outward-effect"
+    callers:
+      roles:
+        - "mgmt:role/workplace-support-agent"
+        - "mgmt:role/workplace-technology-administrator"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/workplace-support-agent"
+      moment: before_effect
+      what_is_approved: "That this irreversible or outward effect takes place."
+    open: false
+    open_note: ""
 
   - id: "mgmt:operation/workplace-user-support/hand-over-support-request"
     purpose: "Pass a request on: to the Workplace technology administrator when it needs administrative access, or to a person holding the Workplace support agent role when it lies outside the limits set for AI."
@@ -189,5 +233,5 @@ events: []
 open_questions:
   - "The person who asks for help holds no role in a graph, so no operation names them as a caller: the support request is an input fact, and how a person makes it is for Workplace service management, which has no contract yet."
   - "No event is defined: the request for access to Identity & access management and the hand-over of a suspected security incident to Security operations & incident response cross a team boundary with no context-map row and no cross-domain contract."
-  - "The mode's rule makes every command unattended with review afterwards; the limits within which AI may resolve a request are not set (contract open question 1), so the design cannot say which requests a person must take."
+  - "The mode's rule makes every command of the primary mode unattended with review afterwards; the before-effect confirmation of an irreversible or outward effect is the secondary-mode operation approve-irreversible-or-outward-effect (mgmt-082). validate_tools.py does not yet read a secondary mode, so it will flag that operation under the ai-autonomous rule (a Technical steward point). The limits within which AI may resolve a request are not set (contract open question 1), so the design cannot say which requests a person must take."
   - "Escalation to a vendor, lost or stolen devices and the measurement of support are not designed."

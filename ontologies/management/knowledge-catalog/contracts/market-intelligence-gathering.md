@@ -15,6 +15,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)
 ---
 
 # Market intelligence gathering: capability contract
@@ -27,7 +29,7 @@ Promises those who draft the corporate strategy that market intelligence and str
 | --- | --- | --- | --- | --- |
 | Market intelligence | What industry analysts and associations report on the market | External party: industry analysts and associations, through an anti-corruption layer | no | when there is any |
 | Strategic account input | What large clients and key accounts say that bears on strategy | External party: large clients and key accounts, through an anti-corruption layer | Open: whether it can name a person at a customer (entry, open question 4); held in Strategy | when there is any |
-| Analytics methods and training | The methods used to collect and interpret | Business analytics methods & training (Business Support Team) | no | Open: which Management subdomain uses them (entry, open question 1) |
+| Analytics methods and training | The research methods used to collect and interpret | Business analytics methods & training (Business Support Team); used by Strategy (Marketing & Analytics Enablement 12) | no | when gathering |
 
 ## Outputs
 
@@ -48,6 +50,8 @@ None is recorded: no source names anything that must be true before intelligence
 2. What is gathered is evidence: it is never passed on as the corporate themes and goals, and the choice remains the Management Team's ("Market intelligence informs the strategy and does not set it"; `mgmt:catalog/contract/strategic-theme-setting`, guarantee 4).
 3. Strategic account input is gathered in a conversation a person holds, and is recorded in Strategy ("Strategic account input is gathered by a person"; rests on the candidate mode).
 4. Nothing about Durion is given to an outside party in gathering unless it has passed the disclosure gate; internal plans and the portfolio model are never exposed directly ("Gathering gives nothing out that has not passed the disclosure gate").
+5. Input from a key account reaches Strategy only through the Product Team that holds the relationship (Strategy & Governance 2).
+6. Gathering uses Business Support's research methods (Marketing & Analytics Enablement 12, recorded in `ontologies/business-support/domain-models/decisions-steward-survey.md`).
 
 ## Error behaviour
 
@@ -61,7 +65,7 @@ All codes below are new with this contract.
 | Gathered intelligence is to be passed on as the corporate themes and goals | `mgmt.not-permitted.market-intelligence-passed-on-as-strategy` | Nothing is passed on as themes and goals (guarantee 2) | Take it to the drafting of themes and goals as evidence |
 | Strategic account input is to be recorded that no person gathered from the key account | `mgmt.not-permitted.account-input-not-gathered-by-a-person` | Nothing is recorded as strategic account input (guarantee 3) | A person holds the conversation with the key account |
 | Which sources are gathered, how often, or what counts as a material change has to be known | `mgmt.undecided.market-intelligence-sources-and-frequency` | Open | Stop and raise the open question (entry, open question 2) |
-| Input is to be gathered from a key account whose relationship a Product Team holds, or would name a customer | `mgmt.undecided.key-account-input-route-and-customer-data` | Open | Stop and raise the open question (entry, open questions 3 and 4) |
+| Input from a key account would name a customer | `mgmt.undecided.key-account-input-route-and-customer-data` | Open: the route through the Product Team is settled (guarantee 5); whether a customer may be named is not | Stop and raise the open question (entry, open question 4) |
 | Outside material is to be kept, summarized or passed on and its licence terms are not known | `mgmt.undecided.market-material-licence-terms` | Open | Stop and raise the open question (entry, open question 8) |
 | Who reviews what AI has collected, and when, has to be known | `mgmt.undecided.market-intelligence-review` | Open | Stop and raise the open question (entry, open question 7) |
 
@@ -93,5 +97,5 @@ Not reported: an edge to Business Support's Analytics method library or Market a
 
 1. No precondition could be written; see entry, open question 2.
 2. `pt:journey/product-positioning` uses this capability, and no context-map row carries market intelligence from Strategy to a Product Team. Reported as a hand-over with no row.
-3. The route of key-account input when a Product Team holds the customer relationship (entry, open question 3). It changes the third scenario.
+3. Settled (Strategy & Governance 2): key-account input reaches Strategy through the Product Team that holds the relationship; no context-map row is written for it yet.
 4. The hand-over of the gathered intelligence to Strategic theme setting stays inside Strategy; no cross-domain contract is needed.

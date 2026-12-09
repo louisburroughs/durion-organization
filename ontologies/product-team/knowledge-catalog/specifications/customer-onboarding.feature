@@ -8,10 +8,10 @@
 #          ontologies/product-team/domain-models/journey-map.md ("Expanding an existing customer account", stages 3 to 5;
 #          "Onboarding a new customer", stages 1 to 7; "Preparing a new customer's environment", stages 1 and 6);
 #          pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education;
-#          pt:catalog/contract/customer-environment-and-data-migration (guarantee 2)
-# Not specified because undecided: what customer acceptance requires and what follows when the customer does not
-#          accept; whether every expansion calls for additional setup and who decides; when onboarding ends and passes
-#          to Customer success & accounts; how the agreed terms reach Customer onboarding & education.
+#          pt:catalog/contract/customer-environment-and-data-migration (guarantee 2);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1 and 2;
+#          Go-to-Market 15; Product Development 9 and 10)
+# Not specified because undecided: how the agreed terms reach Customer onboarding & education.
 #          See Open questions in capabilities/customer-onboarding.md.
 Feature: Customer onboarding
   Taking a customer from agreed terms to first productive use of the product, leading the customer-specific setup.
@@ -33,13 +33,66 @@ Feature: Customer onboarding
     When the setup is to be put to the customer for acceptance
     Then it is not put to the customer
 
+  Scenario: Contact with the customer's people is led and arranged in onboarding
+    Given the setup calls for contact with the customer's people
+    When Product engineering or DevOps needs to reach them
+    Then Customer onboarding & education leads and arranges the contact
+    And Product engineering connects to the customer's systems on its own row through an anti-corruption layer
+
+  Scenario: An integration is handed back only after it is deployed
+    Given Product engineering has built an integration the setup asked for
+    When the integration is to be handed back
+    Then the Product engineer role has approved it and DevOps has deployed it through Release deployment
+    And until then it is not counted as handed back and the setup is not put to the customer for acceptance
+
   Scenario: Onboarding agrees no terms
     Given a customer is being onboarded
     When the customer asks for something its agreed terms do not cover
     Then it is not set up and no terms are agreed or changed
     And the request is brought to the Customer success partner
 
-  Scenario: The training a setup calls for is passed to customer training
+  Scenario: The training a setup calls for is passed to customer training once the setup is accepted
     Given the onboarding plan for a customer calls for training of the customer's users
-    When the Onboarding specialist records the plan
+    When the customer has accepted the setup
     Then the training need is passed to Customer training delivery
+    And no training on the setup is given before the setup is accepted
+
+  Scenario: Acceptance criteria are agreed with the customer when setup starts
+    Given a customer has agreed terms that call for customer-specific setup
+    When the Onboarding specialist records the onboarding plan and the setup requirements
+    Then the criteria the customer will accept the setup against are agreed with the customer and recorded with the plan
+
+  Scenario: The customer accepts the setup by signing it off against the agreed criteria
+    Given every part of the setup has been handed back and the setup has been put to the customer
+    When the customer signs the setup off against the acceptance criteria agreed when setup started
+    Then the setup is recorded as accepted
+
+  Scenario: A first non-acceptance returns the setup with a defect list
+    Given the setup has been put to the customer for acceptance for the first time
+    When the customer does not accept it
+    Then the setup is returned with a defect list of where it falls short of the agreed criteria
+    And it is put to the customer again once the defects are dealt with
+
+  Scenario: A second refusal goes to Customer success & accounts for a remedy
+    Given the setup was returned once with a defect list and has been put to the customer again
+    When the customer refuses it a second time
+    Then the matter goes to Customer success & accounts for a remedy
+    And no remedy is decided in Customer onboarding & education
+
+  Scenario: Onboarding of a new customer ends at acceptance and first training
+    Given a new customer has accepted its setup
+    When its users have had their first training
+    Then onboarding is recorded as ended
+    And the ongoing relationship sits with Customer success & accounts
+
+  Scenario: Only an expansion that needs setup goes through it, on a request from Customer success & accounts
+    Given an existing customer's subscription has been expanded on agreed terms
+    When the expansion needs new configuration, data migration or integration
+    Then Customer success & accounts asks Customer onboarding & education for the setup
+    And the Onboarding specialist confirms the scope before the setup is planned
+
+  Scenario: An expansion that needs no setup does not pass through onboarding
+    Given an existing customer's subscription has been expanded on agreed terms
+    When the expansion needs no new configuration, data migration or integration
+    Then no setup is planned for it
+    And the customer stays with Customer success & accounts

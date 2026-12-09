@@ -20,47 +20,55 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/business-support/domain-models/journey-map.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-021)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
 ---
 
 # Contract signature routing: capability contract
 
-Promises the Product Team that each customer contract with agreed terms is sent the one way the delegated signature limit allows: for signature under the delegated authority when within the limit, to the Management Team when above it; and that the team learns the result. Promises the corporation that routing itself signs nothing and that no contract above the limit is signed in the team. It states no law. The grouping of inputs and outputs is *Proposed*.
+Promises the Product Team that each customer contract with agreed terms is sent the one way the delegated signature limit allows: for signature by a Contract support role on Governance's list of delegated signatories when within the limit (the result comes back to Sales & customer contracts), to Governance when above it, with the limit tested by the one check in Business Support's Signature routing; and that the team learns the result. Promises the corporation that routing itself signs nothing, that no contract is signed before the customer's trade-screening result is clear, and that no contract above the limit is signed in the team. It states no law. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The contract for signature | The final contract, carrying the terms agreed with the customer | Sales & customer contracts (the agreed terms); Contract support (Business Support Team; the approved draft, context-map row "contract drafts for deals") | Open: yes where the customer or a named signatory is a person | always |
-| The delegated signature limit | The limit as published | Service catalog & service levels (Business Support Team publishes it; Governance sets it). Open: no value is defined | no | always |
+| The contract for signature | The final contract, carrying the terms agreed with the customer | Sales & customer contracts (the agreed terms); Contract support (Business Support Team; the approved draft, checked by Signature routing and returned, context-map row "contract drafts for deals") | Open: yes where the customer or a named signatory is a person | always |
+| The customer's trade-screening result | Clear, pending or blocked, as recorded by Customer screening referral | Sales & customer contracts (Customer screening referral) | yes where the customer is a person | always |
+| The result of the one delegated-limit check | Within or above the published limit, as returned by `bss:capability/signature-routing` (conflict 10) | Business Support Team (Signature routing; the limit is published by the service catalog and set by Governance). Open: no value is defined | no | always |
 | The measure of the contract against the limit | What about the contract is compared with the limit | Open (entry, open question 1) | no | always |
-| The result of the signature | Signed, and by whose signature; or returned with reasons | The delegated signatory (Open: not named); Governance (Management Team; context-map row "limits, contract signature, escalations") | yes: who signed | to end |
+| The result of the signature | Signed, and by whose signature; or returned with reasons | A Contract support role on Governance's list of delegated signatories, for a contract within the limit (conflict 10); Governance (Management Team; context-map row "limits, contract signature, escalations") | yes: who signed | to end |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The route | Within the limit (delegated authority) or above it (Management Team) | Account executive; Sales & customer contracts (held there) | no |
-| The contract passed on for signature under the delegated authority | The contract and that it is within the limit | Open: the holder of the delegated authority is not named | Open, as the contract |
-| The above-limit signature request | The contract and that it exceeds the team's delegated signature limit | Governance (Management Team), through Consensus decisions & escalation (graph; context-map row "limits, contract signature, escalations") | Open, as the contract |
+| The contract passed on for signature within the limit | The contract and that it is within the limit | A Contract support role on Governance's list of delegated signatories (conflict 10); the signed result returns to Sales & customer contracts | Open, as the contract |
+| The above-limit signature request | The contract and that it exceeds the team's delegated signature limit | Governance (Management Team), sent by this capability (decision). The row exists in the Product Team context map (the above-limit contract row between Sales & customer contracts and the Management Team, Strategy & governance; open register pt-021, bss-017) | Open, as the contract |
 | The result made known to the team | Signed, or returned with reasons | Account executive; for a signed contract, the Customer contract register | yes: who signed |
 
 ## Preconditions
 
 1. The customer and the team have agreed the terms the contract carries (`pt:capability/customer-terms-negotiation`; scenarios 1 and 2, first Given).
-2. The delegated signature limit is published (`bss:capability/delegated-limits-publication`; set by `mgmt:capability/delegated-limit-setting`). Open: it has no value, so this precondition cannot be met today.
+2. The delegated signature limit is published (`bss:capability/delegated-limits-publication`; set by `mgmt:capability/delegated-limit-setting`) and the one check in `bss:capability/signature-routing` has returned its result. Open: the limit has no value, so this precondition cannot be met today.
 3. For recording a result: the contract was routed, and a person with the authority to sign has signed it or the Management Team has returned it ("Routing signs nothing"; "The team learns the result of an above-limit signature request").
+4. The customer's trade-screening result is clear (`pt:capability/customer-screening-referral`; "No contract is signed while the trade-screening result is not clear"; steward survey, Go-to-Market 2).
 
 ## Guarantees
 
-1. Every customer contract routed is tested against the published delegated signature limit, and the route follows the limit as a rule: nobody chooses the route case by case (scenarios 1 and 2; rests on the candidate mode).
-2. A contract within the limit goes for signature under the delegated authority and is not sent to the Management Team ("A customer contract within the delegated signature limit goes for signature under the delegated authority").
-3. A contract above the limit is passed to the Management Team for signature and is not signed in the team ("A customer contract above the delegated signature limit goes to the Management Team").
+1. Every customer contract routed is tested against the published delegated signature limit by the one check in Business Support's Signature routing, which this capability calls and does not repeat, and the route follows the limit as a rule: nobody chooses the route case by case (scenarios 1 to 3; rests on the candidate mode; conflict 10).
+2. A contract within the limit is signed by a Contract support role on Governance's list of delegated signatories, Sales & customer contracts receives the signed result, and the contract is not sent to the Management Team ("A customer contract within the delegated signature limit is signed by a Contract support signatory and the result goes to Sales").
+3. A contract above the limit is sent by this capability to Governance for signature and is not signed in the team ("A customer contract above the delegated signature limit goes to the Management Team"). Sending the request needs no consensus of the team as such; consensus is needed only where the contract already needs it: a price or plan outside what the team agreed, or a commitment of capacity (open register pt-021). Nobody in Business Support signs above the limit (bss-017).
 4. Routing signs nothing: a contract is signed only by a person with the authority to sign, and until then neither Durion nor the customer is bound ("Routing signs nothing").
 5. The Account executive knows the result of an above-limit request, and a contract returned with reasons is never treated as signed ("The team learns the result of an above-limit signature request").
+6. No contract is signed, within or above the limit, while the customer's trade-screening result is pending or missing; a blocked result closes the opportunity and nothing is signed ("No contract is signed while the trade-screening result is not clear").
 
 ## Error behaviour
 
-`bss.undecided.delegated-limit-values`, `mgmt.declined.contract-within-delegated-limit` and `mgmt.declined.contract-returned-with-reasons` exist; the codes with the prefix `pt` are new with this contract.
+`bss.undecided.delegated-limit-values`, `mgmt.declined.contract-within-delegated-limit` and `mgmt.declined.contract-returned-with-reasons` exist; the codes with the prefix `pt` are new with this contract. `pt.not-ready.screening-not-cleared` and `pt.declined.prospect-blocked-by-screening` are new with the steward-survey decisions and are defined in `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -70,8 +78,8 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 | A contract above the limit is to be signed in the team, or under the delegated authority | `pt.not-permitted.team-signature-above-delegated-limit` | The contract is not signed (guarantee 3) | Passes it to the Management Team |
 | A contract within the limit is sent to the Management Team for signature | `mgmt.declined.contract-within-delegated-limit` (Management Team) | Nothing is signed there | Has it signed under the delegation |
 | Routing is asked to sign, or a routed contract is to be treated as signed with no person's signature | `pt.not-permitted.routing-signs-nothing` | Nobody is bound (guarantee 4) | Waits for the signature of a person with the authority |
-| A contract within the limit is to go for signature and no source says who holds the delegated authority | `pt.undecided.delegated-signatory-not-named` | Nothing is signed on an assumption | Stops and raises the open question (entry, open question 2) |
-| An above-limit request is to be passed on and no rule says whether it needs the team's consensus | `pt.undecided.above-limit-request-route` | Nothing is passed on an assumption | Stops and raises the open question (entry, open question 4) |
+| A contract is to be signed or sent to Governance and the customer's trade-screening result is pending or has not come back | `pt.not-ready.screening-not-cleared` | Nothing is signed or sent (guarantee 6) | Waits for Compliance's result |
+| A contract is to be signed and Compliance's result for the customer is blocked | `pt.declined.prospect-blocked-by-screening` | Nothing is signed; the opportunity is closed (guarantee 6) | Closes the opportunity (Opportunity management) |
 | The Management Team returns the contract with reasons | `mgmt.declined.contract-returned-with-reasons` (Management Team) | The contract is not signed and is not recorded as signed (guarantee 5). Open: what the team may then do | Open |
 | A result is to be recorded for a contract that was not routed, or a route is looked for and none is recorded | `pt.not-found.signature-route-not-found` | Nothing is recorded | Routes the contract first |
 | The customer withdraws before signature | `pt.withdrawn.customer-withdrew-before-signature` | Nothing is signed. Open: what else follows | Open |
@@ -91,7 +99,8 @@ Edges to capabilities of `bss:journey/contract-request-to-signature`.
 | --- | --- | --- | --- |
 | Contract signature routing | requires | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | Precondition 1 holds only because the terms were agreed there |
 | Contract signature routing | requires | Delegated limits publication (`bss:capability/delegated-limits-publication`) | Precondition 2: the limit tested against is the published one |
-| Contract signature routing | parallel_with | Signature routing (`bss:capability/signature-routing`) | Both are in stage 6 and both check a contract against the limit; which does what for a customer contract is open (open question 1) |
+| Contract signature routing | requires | Signature routing (`bss:capability/signature-routing`) | The one delegated-limit check is made there and called here; this capability has none of its own (conflict 10). Replaces the earlier `precedes` from Signature routing and, before it, `parallel_with` |
+| Contract signature routing | requires | Customer screening referral (`pt:capability/customer-screening-referral`) | No contract is signed until the screening result is clear (precondition 4; steward survey, Go-to-Market 2) |
 | Contract signature routing | precedes | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | Stage 6 before stage 7. Not `requires` from that side: a contract also reaches it from Contract support |
 | Contract signature routing | precedes | Customer contract register (`pt:capability/customer-contract-register`) | Stage 6 before stage 8. Not `requires`: a self-service customer is recorded with no routing |
 
@@ -107,9 +116,9 @@ No edge to Signing authority register (`mgmt:capability/signing-authority-regist
 
 ## Open questions
 
-1. This capability and Business Support's Signature routing overlap for a customer contract: which checks against the limit, and which hands an above-limit contract to Governance (entry, open question 3). The Management context map shows both a Business Support row and a Product Team row bringing contracts in.
-2. The cross-domain contract for the Governance row is not written: the row sits on Consensus decisions & escalation (`pt-management`), the limits flow in and the contracts flow out, so no one side owns all that is exposed. The Management contract's open question 1 asks the same.
-3. Who signs within the limit (entry, open question 2). Guarantee 2 names the authority, not a holder.
+1. Settled (conflict 10, replacing steward survey Go-to-Market 1 on the check): the one limit check is in Business Support's Signature routing; this capability calls it and sends an above-limit contract to Governance.
+2. Settled in part (open register pt-021, bss-017): the above-limit contract row exists in the Product Team context map (between Sales & customer contracts and the Management Team, Strategy & governance), so none is added, and sending the request needs no team consensus as such. Still open: the cross-domain contract for that row is not written; the Management contract's open question 1 asks the same.
+3. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories; Sales receives the signed result. Whether a signing capability exists is Governance's call.
 4. The limit's value and the measure (entry, open question 1). Until they exist every routing ends in an `undecided` code.
 5. No context-map row carries the published limits from the service catalog to Sales & customer contracts; the service-catalog row lands in Purchasing & outside services.
 6. The law of signature (entry, open question 5): evidence needed before any rule is written.

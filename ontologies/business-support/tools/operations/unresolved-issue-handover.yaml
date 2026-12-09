@@ -54,7 +54,7 @@ operations:
         to: "bss:role/consensus-facilitator"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "bss.not-ready.no-conflict-coaching-on-matter"
       - "bss.declined.not-a-collective-issue"
@@ -62,7 +62,6 @@ operations:
       - "bss.declined.escalation-decision-stays-with-team"
       - "bss.undecided.unresolved-issue-handover-agreement-and-content"
       - "bss.undecided.conflict-coaching-engagement-end"
-      - "bss.undecided.consensus-facilitation-of-own-team"
     permission: "bss:permission/unresolved-issue-handover/hand-over-unresolved-issue"
     callers:
       roles:

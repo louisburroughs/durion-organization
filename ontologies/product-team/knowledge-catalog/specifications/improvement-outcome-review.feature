@@ -2,10 +2,10 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/improvement-outcome-review
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/domain-models/context-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/journey-map.md; ontologies/product-team/domain-models/context-map.md; pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-prioritization; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 18)
 # Roles are candidates from the Product Team graph. No periods, counts or thresholds are stated because none is recorded.
 # "Drafted outcome conclusion" and "outcome judgement" are proposed names (shape only).
-# Not specified because undecided: how an intended result is expressed; which evidence must be present and how long after release;
+# Not specified because undecided: the form of a measurable intended result; which evidence must be present and how long after release;
 #          how the release reaches the review; whether the team agrees a judgement by consensus.
 Feature: Improvement outcome review
   Checking, after an improvement or a new release reaches customers, whether it achieved
@@ -14,11 +14,18 @@ Feature: Improvement outcome review
   # Journeys: pt:journey/improvement-outcome-review stage 4; pt:journey/roadmap-cycle stage 4. Graph mode reason.
   Scenario: An accepted conclusion is recorded and fed back into the roadmap
     Given a roadmap improvement has been released to customers
-    And what the roadmap intended for it has been stated
-    And a drafted outcome conclusion compares what the improvement achieved with what was intended
+    And its roadmap item stated a measurable intended result when it was handed on
+    And a drafted outcome conclusion compares what the improvement achieved with that intended result
     When the Roadmap steward accepts the conclusion
     Then the outcome judgement is recorded in Product roadmap & improvement
     And it is available to Roadmap prioritization for the next roadmap round
+
+  # Decisions from the steward survey, Product Evolution 18.
+  Scenario: A kaizen walk is not reviewed here
+    Given a kaizen walk has been held
+    When a review of its outcome is asked for in Product roadmap & improvement
+    Then no outcome conclusion is drafted for it here
+    And its review sits in Business Support's Team & individual coaching
 
   # Graph mode and mode reason (candidates).
   Scenario: A drafted conclusion is not the judgement until it is accepted

@@ -10,7 +10,8 @@
 #          ontologies/management/domain-models/journey-map.md (Deciding the succession, transfer or
 #          retirement of a product, stage 3),
 #          graph node bss:capability/subscription-end-data-handling (description, mode reason and
-#          relates_to edges, candidate)
+#          relates_to edges, candidate),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 15)
 # rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/privacy-requirements-published-once-for-every-team,
 #        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
@@ -19,8 +20,8 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Not covered, because undecided: what the data rules contain; whether the check at stage 3 can send the
 # decision back; what applies on a succession or a transfer; which prevails where a customer contract and
-# a data rule differ; how the rules reach Product succession & continuity, Contract support and
-# Automation & agent tooling; what evidence is kept and by whom; what the law requires. See Open
+# a data rule differ; how the rules reach Product succession & continuity, and the context-map row to
+# Contract support; what evidence is kept and by whom; what the law requires. See Open
 # questions in capabilities/subscription-end-data-handling.md.
 Feature: Subscription-end data handling
   The data rules say what customer data is returned to the customer, what is kept as a company record
@@ -57,3 +58,10 @@ Feature: Subscription-end data handling
     When the data rules for the product are supplied
     Then the decision to retire the product remains the Management Team's
     And the retirement and the off-boarding of the product's customers are neither approved nor refused in Records management & retention
+
+  Scenario: The data rules and the off-boarding process are drafted in parallel
+    Given Contract support is developing the customer off-boarding process
+    And the data rules for it are being drafted in Records management & retention
+    When the process is drafted
+    Then only its data steps wait for the approved data rules
+    And the approved rules and the privacy check reach Automation & agent tooling inside the process Contract support supplies

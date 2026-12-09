@@ -1,0 +1,106 @@
+# Tool design for the capability "Customer breach notice delivery". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/customer-breach-notice-delivery, to the
+# template ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
+#
+# Kept visible: only the notice Privacy & data protection approved is delivered;
+# no wording is added; a person approves each delivery before it takes effect.
+
+id: "pt:tools/operations/customer-breach-notice-delivery"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/customer-breach-notice-delivery"
+contract: "pt:catalog/contract/customer-breach-notice-delivery"
+
+mode: "ai-led-human-approved"
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Not proposed: no sourcing proposal has been made for this new capability."
+
+operations:
+  - id: "pt:operation/customer-breach-notice-delivery/issue-breach-notice"
+    purpose: "Deliver the approved breach notice, unchanged, to the affected customers through the Customer success partner and Customer support."
+    kind: command
+    when_to_use: >-
+      Use it only once Privacy & data protection has approved the notice and the row from Privacy & data protection has carried it to Customer success & accounts.
+    when_not_to_use: >-
+      Never to write or alter the notice text, and never to decide whether a breach is notified.
+      Never for a service credit: that is Service credit and refund decisions.
+    inputs:
+      - fact: "The approved breach notice"
+        from: "bss:subdomain/privacy-data-protection"
+        personal_data: false
+        required: always
+        note: "On the new row to Customer success & accounts (steward survey, Data Management & Security 7)."
+      - fact: "The affected customers"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The approved notice, delivered"
+        to: "external party: customers"
+        personal_data: true
+      - fact: "Customers' replies"
+        to: "pt:subdomain/customer-support"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 4, 5]
+    errors:
+      - "bss.not-ready.breach-notice-not-approved"
+      - "pt.not-ready.breach-notice-row-not-recorded"
+      - "pt.not-permitted.breach-notice-wording-added-in-delivery"
+      - "pt.not-permitted.breach-notification-decision-sits-in-privacy"
+    permission: "pt:permission/customer-breach-notice-delivery/issue-breach-notice"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/customer-success-partner"
+      moment: before_effect
+      what_is_approved: "That the approved notice goes to these customers exactly as approved."
+    open: true
+    open_note: "Contract open questions 2 to 4: the governing law, the channel and record of delivery, and the context-map row."
+
+  - id: "pt:operation/customer-breach-notice-delivery/read-breach-notice-delivery"
+    purpose: "Read which customers have been sent the approved notice and which have replied."
+    kind: query
+    when_to_use: >-
+      Use it to see the state of a delivery.
+    when_not_to_use: >-
+      It changes nothing and decides nothing.
+    inputs:
+      - fact: "The record of delivery"
+        from: "pt:subdomain/customer-success-accounts"
+        personal_data: true
+        required: always
+        note: "What is kept is open (contract open question 3)."
+    outputs:
+      - fact: "The record of delivery"
+        to: "pt:role/customer-success-partner"
+        personal_data: true
+    preconditions: []
+    guarantees: [1]
+    errors: []
+    permission: "pt:permission/customer-breach-notice-delivery/read-breach-notice-delivery"
+    callers:
+      roles:
+        - "pt:role/customer-success-partner"
+        - "pt:role/support-specialist"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "What is kept about a delivery and for how long is open (contract open question 3)."
+
+events: []
+
+open_questions:
+  - "The personal-data flags are set to true because customer contacts are named; not reviewed by Data Management & Security."
+  - "No event is declared: the row from Privacy & data protection has no cross-domain contract yet."

@@ -1,0 +1,29 @@
+---
+id: mgmt:domain-model/review/open-register/round-1/tech-experimentation-innovation
+status: draft
+owner: Technical Team
+---
+
+# Open register, round 1: `tech-experimentation-innovation`
+
+Nine rows of kind T name this agent (in the owning-agent or note column). Answers are Proposals until The Board confirms them. All answers are given alone, before seeing the other agents' answers.
+
+| Id | Response | The answer, the decision, or the kind | Reason and sources |
+| --- | --- | --- | --- |
+| mgmt-076 | Answer | The Technical Team's party to the "Service agreements" row and its cross-domain contract is the subdomain Packaging & dissemination (`tech:subdomain/packaging-dissemination`), through `tech:capability/technical-service-offering`; the cross-domain contract then names that capability as the Technical side. | The graph places `technical-service-offering` ("describing the research, tools and methods the Technical Team offers, for the service catalog and the service agreements") in Packaging & dissemination. Sources: `ontologies/technical/knowledge-graph/graph.yaml` (that capability); `survey-knock-on/tech-experimentation-innovation.md` Pass 2 (SO10). Needs agreement from `mgmt-shared-operations` and `bss-service-management`. |
+| pt-075 | Answer | In `pt:journey/local-innovation-sharing` remove stage 6 "Generalization and packaging" and stage 7 "Report of adoption back to the originating team", so the journey ends at stage 5 "Handoff to the Technical Team" and its outcome is reworded to end at the hand-over. On `tech:journey/innovation-generalization-and-validation`, stage 5 "Report to the origin team" uses `tech:capability/product-team-innovation-intake`, widened to send the origin team the outcome and credit for its discovery. | The Technical journey's own stage 5 has the gap "No capability covers telling the origin team the outcome and crediting its discovery". Intake already holds the two-way "innovations discovered locally" link to Local innovation (decision E&I 2). The adoption report after release is carried by E&I 2 in the Technical journeys. Needs agreement from `pt-product-evolution`. |
+| tech-046 | Answer | Widen `tech:capability/innovation-packaging` (Packaging & dissemination) with two operations: correct a packaged innovation and withdraw it, each approved by a role holder, for a packaged innovation outside the maintained reusable set. Add the edge `tech:capability/adopter-fault-notification` `precedes` `tech:capability/innovation-packaging` for that case. No new capability. | Decision E&I 3 gives one owner per item and keeps the maintained set with Architecture & Standards (`component-advisory-and-withdrawal`). Packaging already makes the package and has a human approval step. Needs agreement from `tech-architecture-standards`. |
+| tech-047 | Answer | The record store for a retired sandbox's records sits in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), held under Records management & retention's rules. `tech:capability/sandbox-upkeep`'s withdraw operation outputs the records `to` that subdomain instead of `open`. | The records come from sandboxes this subdomain provisions and upkeeps (E&I 1). The retention rules stay with Business Support. Needs agreement from `bss-data-management-security`. |
+| tech-053 | Answer | The ontology measure applies only to a product's catalog and graph before the transfer. A trial or pattern on a sample application has no product catalog, so its result is marked "ontology check missing" and is not shown as preserving the ontology. | Follows E&I 8, 9 and 10 (`survey-knock-on/tech-experimentation-innovation.md`); the same marking is already decided for patterns in E&I 10. |
+| tech-054 | Answer | The record is the adopting team's own record of the shipped component, which A&S 9 and KE4 already make the basis of adoption counts. `portability-pattern-capture`'s "use in a product" input reads that record in the one register kept in Reusable frameworks & components, through `tech:capability/innovation-adoption-register`. The `from: open` becomes that register. | Decisions A&S 9 and KE4 (carried in Pass 2 as "already carried"). Needs agreement from `pt-product-development` and `tech-architecture-standards`. |
+| tech-073 | Answer | In `tech:journey/shared-vendor-reselection`, add `uses` `tech:capability/technology-transfer-experiments` at stage 4 "Integration to the new vendor's service", so the method is tried before stage 5 supplies it. | Decision E&I 8: the method is supplied only after a judged trial. The Management journey `mgmt:journey/mandatory-cross-team-change` already carries the matching use. Needs agreement from `mgmt-shared-operations`. |
+| tech-079 | Answer | The reply to the origin team is sent by `tech:capability/product-team-innovation-intake`, used at stage 5 of `tech:journey/innovation-generalization-and-validation` (see pt-075). That answers contract open question 2 of `innovation-generalization`. | Same reasoning as pt-075. Needs agreement from `pt-product-evolution`. |
+| tech-081 | Answer | For the service-agreements row (SO 10): the party is Packaging & dissemination (see mgmt-076). The `parallel_with` edge between `pt:capability/contract-signature-routing` and `bss:capability/signature-routing` is the Product Team's; I stand aside on it. | Register row says only the SO 10 part is a Technical question. |
+
+## Count
+
+9 items answered: Answer 9, Already settled 0, Not a team question 0, Stand aside 0 (one sub-part of tech-081, the signature-routing edge, is left to the Product Team).
+
+## Cross-team conflicts
+
+None recorded. Possible friction to watch: tech-079 and pt-075 depend on `pt-product-evolution` agreeing which capability sends the reply; tech-046 and tech-054 touch `tech-architecture-standards`' one-register rule; tech-047 touches `bss-data-management-security`.

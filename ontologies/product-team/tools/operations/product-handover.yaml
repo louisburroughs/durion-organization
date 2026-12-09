@@ -69,16 +69,25 @@ operations:
         personal_data: true
         required: conditional
         note: "When findings exist; they show what a single holder must pass on in person."
+      - fact: "The agreed transfer plan"
+        from: "pt:subdomain/product-succession-continuity"
+        personal_data: false
+        required: conditional
+        note: "When a product is transferred; the transfer plan is part of the continuity plan (Product Evolution 14)."
+      - fact: "The complete catalog version history, with its holds"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "When a product is transferred (Product Evolution 14 and 15). No context-map row carries it yet."
     outputs:
       - fact: "The handover material"
         to: "pt:role/continuity-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 4, 5, 6]
+    guarantees: [1, 4, 5, 6, 8, 9]
     errors:
       - "pt.not-ready.product-handover-not-decided"
       - "pt.undecided.product-handover-scope"
-      - "pt.undecided.team-side-without-members"
     permission: "pt:permission/product-handover/propose-product-handover-material"
     callers:
       roles:
@@ -89,7 +98,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 7: whether a rebuild is a case of this capability; no agreed message carries the decision or the formed members; what passes with the product; what personal data may pass."
+    open_note: "Contract open questions 1, 2, 5 and 7: whether a rebuild is a case of this capability; no agreed message carries the decision, the formed members or the version history; whether contracts, vendor arrangements, budget and profit participation pass; what personal data may pass. Who speaks for a team with few or no members is settled (Product Evolution 11)."
 
   - id: "pt:operation/product-handover/hand-over-product"
     purpose: "Pass the product's ontology, knowledge and running procedures to the receivers."
@@ -116,14 +125,13 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5, 6]
+    guarantees: [1, 2, 4, 5, 6, 7, 8, 9]
     errors:
       - "pt.not-ready.product-handover-not-decided"
       - "pt.not-ready.product-receivers-not-known"
       - "pt.not-permitted.matter-reserved-outside-team"
       - "pt.not-permitted.not-part-of-product-handover"
       - "pt.undecided.product-handover-scope"
-      - "pt.undecided.team-side-without-members"
     permission: "pt:permission/product-handover/hand-over-product"
     callers:
       roles:
@@ -133,7 +141,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 3 and 6: no context-map row carries the handover, so the receiving subdomain is open; who hands over when most members have left; the hand-back from cover and a handover to a buyer."
+    open_note: "Contract open questions 2 and 6: no context-map row carries the handover, so the receiving subdomain is open; the hand-back from cover and a handover to a buyer. Settled: the remaining members, or the Product portfolio management role that holds the rebuild, speak for the team (Product Evolution 11); access is granted and revoked by Identity & access management, not here (Product Evolution 15)."
 
   - id: "pt:operation/product-handover/record-receivers-ready"
     purpose: "Record a person's confirmation that the receivers are ready, which confirms the handover."
@@ -146,10 +154,20 @@ operations:
       It decides nothing about the transfer, the cover or the rebuild.
     inputs:
       - fact: "That the receivers are ready"
-        from: "open"
+        from: "pt:subdomain/product-succession-continuity"
         personal_data: false
         required: always
-        note: "Who confirms is open: the Continuity steward, the Portfolio steward or the receivers (contract open question 4)."
+        note: "The person's confirmation is recorded by this operation of Product handover (open register, pt-059). Which role holds it, the Continuity steward or the Portfolio steward, is a parked role question (contract open question 4)."
+      - fact: "The receiving members' on-call duty and production access"
+        from: "bss:subdomain/identity-access-management"
+        personal_data: true
+        required: conditional
+        note: "For a transfer: one of the four conditions of precondition 3 (Product Evolution 14 and 15). No context-map row carries it yet."
+      - fact: "The approved runbooks"
+        from: "pt:role/site-reliability-engineer"
+        personal_data: false
+        required: conditional
+        note: "For a transfer (Product Evolution 14)."
     outputs:
       - fact: "That the handover is confirmed"
         to: "pt:subdomain/product-succession-continuity"
@@ -170,7 +188,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2 and 4: what shows readiness and who confirms it; no context-map row carries the confirmation to Product portfolio management."
+    open_note: "Contract open questions 2 and 4: which role holds the confirmation (a parked role question); no context-map row carries the confirmation to Product portfolio management, which only records that the transfer is complete (open register, pt-059). What shows readiness for a transfer is settled (Product Evolution 14; precondition 3); its error code, `pt.not-ready.transfer-handover-conditions-not-met`, is defined in errors.md."
 
   - id: "pt:operation/product-handover/read-product-handover"
     purpose: "Read whether a product has been handed over, to which kind of receiver, and whether the handover is confirmed."
@@ -213,4 +231,4 @@ open_questions:
   - "The row 'Cover for a product whose team cannot run it' exposes the Management Team's cover; its cross-domain contract is the Management Team's to write and does not exist, so the cover arranged is named as an input fact only."
   - "No command carries an approval block: the mode is AI-assisted. The person's confirmation of readiness is its own operation (record-receivers-ready), which no AI agent may call."
   - "No operation covers the hand-back from cover: what is handed back and by whom is not recorded (contract open question 6)."
-  - "Two inputs are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings); the flags have not been reviewed by Data Management & Security."
+  - "Inputs that are personal data (the identity of the people arranged as cover and of the formed members; the key dependency findings; the receiving members' on-call duty and production access) have flags not yet reviewed by Data Management & Security."

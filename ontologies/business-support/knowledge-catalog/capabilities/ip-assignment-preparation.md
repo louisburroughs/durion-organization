@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/ip-assignment-preparation]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/ip-ownership-and-assignment-approval, mgmt:catalog/contract/product-sale-and-spin-off]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/management/domain-models/journey-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team, mgmt:catalog/contract/ip-ownership-and-assignment-approval, mgmt:catalog/contract/product-sale-and-spin-off, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)]
 ---
 
 # IP assignment preparation
@@ -86,7 +86,7 @@ The RAG holds no source on what an assignment of intellectual property needs to 
 2. In the sale journey, does preparation start on the strategic case (stage 1) or only once a decision to sell or spin off is recorded? How that decision is reached is itself open (`mgmt.undecided.product-sale-decision-authority`).
 3. The journey prepares the assignments (stage 2) before the transaction contracts are drafted and negotiated (stage 3), yet "contracts decide who owns what": the IP clauses of the transaction contracts are an input to the assignment. Which comes first is not recorded. `bss:journey/contract-ending-on-product-retirement-or-sale` puts both in one stage.
 4. No context-map row carries the Management Team's decision (approved or declined) back to Intellectual property support.
-5. Where Durion's IP record is kept. The Business Support graph puts the record in Intellectual property support (`bss:capability/ip-recording`); the Management contract leaves it open (`mgmt.undecided.ip-record-holder`). The record tells this capability which assets a product's assignment must cover.
+5. *Closed by conflict 11:* Durion's IP record is the one record kept in Intellectual property support (`bss:capability/ip-recording`) for Product portfolio management, which owns the IP; `mgmt.undecided.ip-record-holder` is retired (the Management Team's file). The record tells this capability which assets a product's assignment must cover.
 6. A buyer, or a spin-off entity, is an external party no context map names. How the assignment's other party is identified, and whether its terms reach Business Support directly or through Product portfolio management, is not recorded.
 7. Where the other party is a person, the assignment holds personal data (the party's identity). Which subdomain holds it, and what may go to the outside service, is not recorded.
 8. What happens when the outside service cannot deliver, and whether any time limit applies.

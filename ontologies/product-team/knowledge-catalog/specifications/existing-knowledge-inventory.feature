@@ -4,10 +4,14 @@
 # capability: pt:capability/existing-knowledge-inventory
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description, mode reason, contributing roles);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product,
-#          stages 5 and 6); guidelines/product-ontology/08-how-to-build.md (step 3, a method, not a ratified rule)
+#          stages 5 and 6); guidelines/product-ontology/08-how-to-build.md (step 3, a method, not a ratified rule);
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4, 15 and 17)
 # rules: pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: an existing artifact holding personal data; how the artifacts reach this
-# subdomain; where the inventory is kept. See Open questions in capabilities/existing-knowledge-inventory.md.
+# Decided 7 December 2026: personal-data material is listed by kind and passed to Research privacy safeguards
+# (Product Ontology 4); the bundle is recorded as Durion IP by notice after the inventory (Product Ontology 15); at the
+# team's request the Technical Team may draft from the code and stories as labelled proposals, screen and endpoint
+# stories become evidence, and conflicts with code are listed as gaps for the steward (Product Ontology 17).
+# Not covered, because undecided: how the artifacts reach this subdomain; where the inventory is kept. See Open questions in capabilities/existing-knowledge-inventory.md.
 Feature: Existing knowledge inventory
 
   Scenario: Every existing artifact is listed with its target, authority, currency and whether it is generated
@@ -40,3 +44,29 @@ Feature: Existing knowledge inventory
     When the inventory is approved
     Then nothing in the artifact becomes approved knowledge of the product's catalog
     And it reaches the catalog only through the catalog's own approval
+
+  Scenario: An artifact holding personal data is listed by kind and passed to the safeguards
+    Given an existing artifact holds personal data
+    When the existing artifacts are inventoried
+    Then the artifact is listed by its kind only
+    And its content is not copied into the inventory
+    And it is passed to Research privacy safeguards
+
+  Scenario: Drafts from the Technical Team are labelled proposals the team reviews
+    Given the team has asked the Technical Team to draft from the product's code and stories
+    When the drafts are received
+    Then each is labelled as a proposal
+    And none is taken into the inventory until the team has reviewed it
+
+  Scenario: Screen and endpoint stories become evidence and conflicts with code are gaps
+    Given the product's screen and endpoint stories are inventoried
+    And a story conflicts with what the code does
+    When the inventory is prepared
+    Then the stories are recorded as evidence
+    And each conflict is listed as a gap for the Catalog steward
+
+  Scenario: The bundle's IP notice follows the inventory
+    Given the inventory has been approved
+    When it is handed on
+    Then the product's ontology bundle can be recorded as Durion IP by notice
+    And the notice is updated whenever the bundle's origin changes

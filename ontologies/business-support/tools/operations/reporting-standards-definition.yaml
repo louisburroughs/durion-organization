@@ -26,8 +26,8 @@ operations:
       session.
     when_not_to_use: >-
       It produces no team's report and judges or corrects no team's numbers. It does not
-      decide how teams agree a standard or whether a standard binds them: both are open, so
-      stop and raise the question.
+      make a standard binding: only a standard needed for company-wide reporting binds, once
+      the Management Team's Standards approves it.
     inputs:
       - fact: "Standard need"
         from: "open"
@@ -54,7 +54,6 @@ operations:
       - "bss.declined.marketing-and-analysis-stay-with-team"
       - "bss.declined.team-figures-not-judged-or-corrected"
       - "bss.undecided.reporting-inconsistency-cause"
-      - "bss.undecided.reporting-standard-agreement-route"
     permission: "bss:permission/reporting-standards-definition/propose-reporting-standard"
     callers:
       roles:
@@ -62,24 +61,25 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How a standard is agreed (contract open question 1) and the cause of an inconsistency (open question 3) are open."
+    open_note: "The cause of an inconsistency is open (contract open question 3). How a standard is agreed is decided (Marketing & Analytics Enablement 10)."
 
   - id: "bss:operation/reporting-standards-definition/publish-reporting-standard"
     purpose: "Publish a settled reporting standard once for every team and for Product economics & profit participation."
     kind: command
     when_to_use: >-
-      Use it when the analytics methods steward has settled a drafted or clarified standard.
-      The last published standard stays in force until a new one is published.
+      Use it when the analytics methods steward has settled a drafted or clarified standard;
+      it is published as a shared definition teams adopt by choice. A standard needed for
+      company-wide reporting is also put forward to the Management Team's Standards. The last
+      published standard stays in force until a new one is published.
     when_not_to_use: >-
-      It is not an approval a team needs before using a standard, and it does not make a
-      standard binding on a team. If a standard needs teams' agreement or Management
-      approval first, that is not decided: stop and raise the question.
+      It is not an approval a team needs before using a standard, and publishing alone makes
+      no standard binding on a team: only Standards' approval of a company-wide one does.
     inputs:
       - fact: "Draft reporting standard"
         from: "bss:role/analytics-methods-steward"
         personal_data: false
         required: always
-        note: "Settled by the steward; whether more agreement is needed is open (contract open question 1)."
+        note: "Settled by the steward; no teams' agreement or Management approval is needed to publish it as a shared definition (Marketing & Analytics Enablement 10)."
     outputs:
       - fact: "Published reporting standard"
         to: "bss:subdomain/product-economics-profit-participation"
@@ -87,11 +87,14 @@ operations:
       - fact: "Published reporting standard"
         to: "pt:subdomain/business-analytics"
         personal_data: false
+      - fact: "Standard for company-wide reporting, for approval"
+        to: "mgmt:subdomain/standards"
+        personal_data: false
     preconditions: [2]
-    guarantees: [1, 2, 4]
+    guarantees: [1, 2, 4, 6, 7]
     errors:
       - "bss.not-ready.reporting-standard-not-published"
-      - "bss.undecided.reporting-standard-agreement-route"
+      - "bss.undecided.reporting-standard-company-wide-scope"
     permission: "bss:permission/reporting-standards-definition/publish-reporting-standard"
     callers:
       roles:
@@ -99,7 +102,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Agreement route and whether reporting standards are Management-approved standards (contract open question 1); publication through this capability or the Analytics method library (open question 5); no context-map row carries the standards to Product Teams' Business analytics by name (open question 6)."
+    open_note: "Which standards are needed for company-wide reporting, and the missing context-map row to Standards (contract open question 1); publication through this capability or the Analytics method library (open question 5); no context-map row carries the standards to Product Teams' Business analytics by name (open question 6)."
 
   - id: "bss:operation/reporting-standards-definition/read-published-standard"
     purpose: "Pick up the published reporting standards and common metric definitions."
@@ -125,11 +128,11 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 3]
+    guarantees: [1, 2, 3, 6, 7]
     errors:
       - "bss.not-found.no-reporting-standard-published"
       - "bss.not-ready.reporting-standard-not-published"
-      - "bss.undecided.reporting-standard-binding"
+      - "bss.not-ready.reporting-standard-awaiting-standards-approval"
     permission: "bss:permission/reporting-standards-definition/read-published-standard"
     callers:
       roles:
@@ -141,7 +144,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether a team must report to the standard is open (contract open question 1). No context-map row carries the standards to the Management Team, so none of its roles is a caller (open question 6)."
+    open_note: "No context-map row carries the standards to the Management Team, so none of its roles is a caller (contract open question 6). Whether a team must report to a standard is decided: only one Standards has approved binds (Marketing & Analytics Enablement 10)."
 
 events:
   - id: "bss:event/reporting-standards-definition/reporting-standard-published"
@@ -154,5 +157,5 @@ events:
 
 open_questions:
   - "No reporting standard has content yet; every read fails with not-found until one is published (contract open question 2)."
-  - "How a standard is agreed and whether it binds a team decide whether publish-reporting-standard needs an approval step (contract open question 1)."
+  - "Publishing a shared definition needs no approval step (Marketing & Analytics Enablement 10); the Standards approval of a company-wide standard is the Management Team's operation, and no event to Standards is written while no context-map row carries it (contract open question 1)."
   - "The standard need from Service request intake has no context-map row (contract open question 7)."

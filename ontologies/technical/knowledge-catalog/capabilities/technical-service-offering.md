@@ -16,6 +16,7 @@ sources:
   - bss:catalog/capability/service-catalog-publication
   - mgmt:catalog/capability/service-agreement-management
   - mgmt:catalog/capability/service-standards-alignment
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
 ---
 
 # Technical service offering
@@ -92,7 +93,7 @@ Not settled; each is an open question:
 
 ## Contract
 
-[`../contracts/technical-service-offering.md`](../contracts/technical-service-offering.md) (draft). No cross-domain contract is written here: the two rows carry the service catalog, whose meaning Business Support owns, and the service agreements, whose meaning the Management Team owns (Open questions, 5).
+[`../contracts/technical-service-offering.md`](../contracts/technical-service-offering.md) (draft). No cross-domain contract is written here: the two rows carry the service catalog, whose meaning Business Support owns, and the service agreements, whose meaning the Management Team owns (Open questions, 5). **Decided** (open register, tech-081 and mgmt-076): the Technical party to the service-agreements row is `tech:subdomain/packaging-dissemination`, through this capability as a single contact point; one cross-domain contract names this capability as the Technical side, and the agreement names the subdomain that provides each service. Business Support's side stays `bss:subdomain/service-catalog-service-levels`. The contract is written by `mgmt-shared-operations`, which owns what the row exposes.
 
 ## Personal data
 

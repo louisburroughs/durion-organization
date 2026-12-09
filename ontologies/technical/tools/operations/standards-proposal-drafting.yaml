@@ -29,8 +29,9 @@ operations:
       Use it when a proven pattern or recorded decisions are a candidate for a standard, or when an
       approved standard is to be revised or retired. The draft is a proposal to the Standards proposer only.
     when_not_to_use: >-
-      Do not use it to draft from a packaged innovation or a team's request while no route is decided,
-      or for a revision or retirement of a standard that is not published. It sends nothing to Standards.
+      Do not use it to draft from a packaged innovation directly: it comes only as a proven pattern from
+      the pattern catalog (Experimentation & Innovation 7). Not for a revision or retirement of a
+      standard that is not published. It sends nothing to Standards.
     inputs:
       - fact: "A proven pattern as a candidate for a standard"
         from: "tech:subdomain/reference-architectures-patterns"
@@ -42,16 +43,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the draft starts from them (row 'decisions')."
-      - fact: "A packaged innovation offered as a candidate standard"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Contract open question 1: no route from Packaging & dissemination is decided."
       - fact: "A team's request for a standard, a revision or a retirement"
-        from: "open"
+        from: "tech:subdomain/technical-standards"
         personal_data: false
-        required: open
-        note: "An input fact, not a request to approve. Contract open question 2: no row carries it."
+        required: conditional
+        note: "An input fact, not a request to approve. Through the one intake in Technical standards (Experimentation & Innovation 7); which capability holds the intake is not named (contract open question 2)."
       - fact: "The approved standard concerned"
         from: "mgmt:subdomain/standards"
         personal_data: false
@@ -67,11 +63,9 @@ operations:
         to: "tech:role/standards-proposer"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [2, 5]
+    guarantees: [2, 5, 9]
     errors:
       - "mgmt.not-found.standard-not-published"
-      - "tech.undecided.innovation-to-standard-route-not-decided"
-      - "tech.undecided.standards-request-intake-not-defined"
       - "mgmt.undecided.working-standard-drafting-route"
     permission: "tech:permission/standards-proposal-drafting/propose-standard-draft"
     callers:
@@ -86,7 +80,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted standard, revision or retirement, before anything is submitted to Standards."
     open: true
-    open_note: "Contract open questions 1, 2 and 6: drafting from a packaged innovation, from a team's request, or from a regulatory requirement."
+    open_note: "Contract open questions 2 and 6: which capability holds the one intake for teams' requests, and drafting from a regulatory requirement."
 
   - id: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
     purpose: "Approve a draft as the Technical Team's proposal and submit it to Standards."
@@ -96,8 +90,9 @@ operations:
       Technical Team's proposed standard, revision or retirement.
     when_not_to_use: >-
       Never called by an AI agent. Approving here submits a proposal; it approves, publishes or retires
-      no standard and binds no team. Not usable while the content of a proposal or consultation of the
-      teams first is undecided where the draft needs it.
+      no standard and binds no team. Not usable before the teams the proposal would bind have been
+      heard and their comments recorded, or while the content of a proposal is undecided where the
+      draft needs it.
     inputs:
       - fact: "A draft awaiting the Standards proposer"
         from: "tech:subdomain/technical-standards"
@@ -107,6 +102,11 @@ operations:
         from: "tech:role/standards-proposer"
         personal_data: false
         required: always
+      - fact: "Comments of the teams the proposal would bind"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "From the teams concerned; for a product ontology guideline, Product Teams' stewards (Shared Operations 2; Product Ontology 18). A comment approves nothing. No context-map row carries them yet."
     outputs:
       - fact: "A proposed standard or revision"
         to: "mgmt:subdomain/standards"
@@ -114,14 +114,13 @@ operations:
       - fact: "A proposal to retire a standard"
         to: "mgmt:subdomain/standards"
         personal_data: false
-    preconditions: [1, 2, 3]
-    guarantees: [1, 2, 4, 5, 6]
+    preconditions: [1, 2, 3, 6]
+    guarantees: [1, 2, 4, 5, 6, 8, 10]
     errors:
       - "tech.not-found.standard-proposal-draft-not-found"
       - "tech.not-ready.standard-proposal-not-approved"
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.standard-proposal-binds-no-team"
-      - "tech.undecided.standards-consultation-before-submission"
       - "tech.undecided.standard-proposal-content-not-defined"
       - "tech.undecided.standard-proposal-resubmission-after-decline"
     permission: "tech:permission/standards-proposal-drafting/approve-standard-proposal"
@@ -136,7 +135,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the draft is the Technical Team's proposal and goes to Standards."
     open: true
-    open_note: "Contract open questions 3 to 5: consultation first, what a proposal holds, resubmission after a return."
+    open_note: "Contract open questions 4 and 5: what a proposal holds, resubmission after a return. The teams a proposal would bind are heard first and their comments recorded (Shared Operations 2)."
 
   - id: "tech:operation/standards-proposal-drafting/decline-standard-draft"
     purpose: "Decline a draft, so that nothing is submitted to Standards."
@@ -232,9 +231,9 @@ events:
     operation: "tech:operation/standards-proposal-drafting/approve-standard-proposal"
 
 open_questions:
-  - "No operation drafts from a packaged innovation: the stage 7 route of tech:journey/innovation-packaging-and-release is undecided (contract open question 1)."
-  - "No operation takes in a team's request for a standard or retirement: no intake capability or row exists (contract open question 2)."
-  - "No operation consults the teams before submission (contract open question 3)."
+  - "No operation drafts from a packaged innovation: it comes only as a proven pattern from the pattern catalog (Experimentation & Innovation 7; contract guarantee 9)."
+  - "No operation takes in a team's request: requests enter through one intake in Technical standards, but which capability holds it is not named (contract open question 2)."
+  - "No operation gathers the teams' comments before submission; approve-standard-proposal takes them as an input, and no context-map row carries them yet (contract open question 3)."
   - "The Management side (mgmt:capability/technical-standards-approval) has no contract or event id for receiving a proposal; the two sides' ids are to be aligned by the main session."
   - "Other journeys use this capability; those uses are outside this design."
   - "No review of the personal-data flags by Data Management & Security has been done."

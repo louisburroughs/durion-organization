@@ -6,7 +6,7 @@
 # Scope: tech:journey/technical-standard-proposal, stages 6 and 8, and the capability contract only.
 # Kept visible: the mode is ai-autonomous, so guidance and answers are given unattended and the
 # Standards proposer reviews AFTER the effect; the review must not be built as a step guidance waits on.
-# No operation publishes the approved text (the boundary with Standards is undecided), approves,
+# No operation publishes the approved text (Standards publishes it; steward survey, A&S 5), approves,
 # versions or retires a standard, decides an exception, or approves or gates a team's choice.
 
 id: "tech:tools/operations/standards-publication-and-guidance"
@@ -25,19 +25,26 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "tech:operation/standards-publication-and-guidance/publish-standard-guidance"
-    purpose: "Publish guidance to the teams on meeting an approved, published standard."
+    purpose: "Publish guidance to the teams on meeting an approved, published standard, naming its testable checks."
     kind: command
     when_to_use: >-
-      Use it once Standards has approved and published a standard, so that the Product Teams have help to
-      meet it. An AI agent may publish it with no person present; the Standards proposer reviews it afterwards.
+      Use it once Standards has approved and published a standard and its testable checks are defined, so
+      that the Product Teams have help to meet it. An AI agent may publish it with no person present; the
+      Standards proposer reviews it afterwards.
     when_not_to_use: >-
-      Never for a standard Standards has not approved or published, and never to publish the approved text
-      while the boundary with Standards is undecided. Guidance adds no requirement and approves no choice.
+      Never for a standard Standards has not approved or published, and never to publish the approved text,
+      which Standards publishes (steward survey, Architecture & Standards 5). Guidance adds no requirement
+      and approves no choice.
     inputs:
       - fact: "The approved standard"
         from: "mgmt:subdomain/standards"
         personal_data: false
         required: always
+      - fact: "The testable checks for the standard"
+        from: "tech:subdomain/technical-standards"
+        personal_data: false
+        required: always
+        note: "From Standards check definition (steward survey, Architecture & Standards 5)."
       - fact: "Reference architectures and patterns as help"
         from: "tech:subdomain/reference-architectures-patterns"
         personal_data: false
@@ -53,12 +60,11 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 4, 5, 6]
+    guarantees: [1, 2, 4, 5, 6, 7]
     errors:
       - "mgmt.not-ready.standard-not-approved"
       - "mgmt.not-found.standard-not-published"
       - "tech.declined.standard-guidance-adds-no-requirement"
-      - "mgmt.undecided.standards-publication-boundary-with-technical-team"
       - "mgmt.undecided.standard-version-and-transition-rules"
     permission: "tech:permission/standards-publication-and-guidance/publish-standard-guidance"
     callers:
@@ -74,31 +80,38 @@ operations:
       moment: after_effect
       what_is_approved: "That each guidance published since the last review helps meet an approved standard and adds no requirement."
     open: true
-    open_note: "Contract open questions 1, 4 and 5: the boundary with Standards' publication, a review that finds guidance wrong, new versions."
+    open_note: "Contract open questions 4 and 5: a review that finds guidance wrong, new versions. The boundary with Standards' publication is decided (Architecture & Standards 5)."
 
   - id: "tech:operation/standards-publication-and-guidance/publish-proposal-as-advice"
-    purpose: "Show a proposed standard to the teams, marked as advice that binds nobody."
+    purpose: "Show a proposed standard to the teams, marked as advice that binds nobody; mark it \"returned\" with the reason once Standards returns it."
     kind: command
     when_to_use: >-
       Use it when a proposed standard Standards has not yet decided is to be shown to the teams, so that
-      they see it only as advice.
+      they see it only as advice; and when Standards returns a proposal already shown, to mark its advice
+      "returned" with Standards' reason (steward survey, Architecture & Standards 5).
     when_not_to_use: >-
-      Never to show a proposal as a standard or without the advice marking. Not usable while it is
-      undecided whether teams are consulted before submission.
+      Never to show a proposal as a standard or without the advice marking, and never to withdraw advice
+      for a returned proposal. Not usable while it is undecided whether teams are consulted before submission.
     inputs:
       - fact: "A proposed standard"
         from: "tech:subdomain/technical-standards"
         personal_data: false
         required: always
         note: "From Standards proposal drafting."
+      - fact: "Standards' return of a proposal"
+        from: "mgmt:subdomain/standards"
+        personal_data: false
+        required: conditional
+        note: "When Standards returns a proposal shown as advice."
     outputs:
       - fact: "A proposal marked as advice"
         to: "pt:subdomain/product-engineering"
         personal_data: false
-    preconditions: [2]
-    guarantees: [3, 5]
+    preconditions: [2, 5]
+    guarantees: [3, 5, 8]
     errors:
       - "tech.declined.standard-proposal-binds-no-team"
+      - "tech.not-found.standard-proposal-not-found"
       - "tech.undecided.standards-consultation-before-submission"
     permission: "tech:permission/standards-publication-and-guidance/publish-proposal-as-advice"
     callers:
@@ -210,7 +223,7 @@ events:
     operation: "tech:operation/standards-publication-and-guidance/publish-proposal-as-advice"
 
 open_questions:
-  - "No operation publishes the approved text: the boundary with Standards' publication is undecided (contract open question 1)."
+  - "No operation publishes the approved text: Standards publishes it (steward survey, Architecture & Standards 5)."
   - "No operation takes in a team's question by itself: no row carries it (contract open question 2); issue-guidance-answer stops on tech.undecided.standards-question-route-not-defined."
   - "No operation withdraws guidance, on a wrong review or on a retirement (contract open question 4; mgmt:journey/standard-retirement, stage 7, not in scope)."
   - "Other journeys use this capability; those uses are outside this design."

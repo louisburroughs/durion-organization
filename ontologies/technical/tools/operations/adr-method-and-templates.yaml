@@ -31,8 +31,9 @@ operations:
       may help draft in a session the Reference architect drives; the Specification practice coach may
       contribute the alignment with the DDR practice.
     when_not_to_use: >-
-      Never use it to record a team's architecture decision. Do not draft a revision that touches the
-      DDR practice while where ADR practice sits is not settled: stop and raise the question.
+      Never use it to record a team's architecture decision. A revision that touches the DDR practice
+      is aligned with Specification & contract methods over the agreed link; DDR practice itself is
+      not drafted here (Knowledge Engineering 10).
     inputs:
       - fact: "The template need"
         from: "tech:role/specification-practice-coach"
@@ -48,15 +49,14 @@ operations:
         from: "tech:subdomain/specification-contract-methods"
         personal_data: false
         required: conditional
-        note: "When aligning with the DDR practice; no context-map row links the two subdomains (contract open question 1)."
+        note: "When aligning with the DDR practice, over the agreed link (Knowledge Engineering 10). What the link carries is not defined (contract open question 1)."
     outputs:
       - fact: "A drafted revision"
         to: "tech:role/reference-architect"
         personal_data: false
     preconditions: [5]
-    guarantees: [2, 3, 5]
+    guarantees: [2, 3, 5, 6, 7]
     errors:
-      - "tech.undecided.adr-practice-overlap-not-settled"
       - "tech.declined.outside-adr-method-and-templates"
     permission: "tech:permission/adr-method-and-templates/propose-adr-method"
     callers:
@@ -65,8 +65,8 @@ operations:
         - "tech:role/specification-practice-coach"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Contract open question 1: where ADR practice sits is not settled, so a revision touching the DDR practice cannot be drafted."
+    open: false
+    open_note: "Closed by the steward survey (Knowledge Engineering 10): ADR practice sits here and DDR practice in Specification & contract methods, with an agreed link. A team's ADR links to its consensus record (Product Development 16)."
 
   - id: "tech:operation/adr-method-and-templates/approve-adr-method"
     purpose: "Adopt a drafted ADR method so that it becomes the method teams read."
@@ -176,7 +176,7 @@ operations:
     open_note: "Contract open question 2: no context-map row carries the method to a Product Team, so the Product engineer's access is open."
 
 open_questions:
-  - "Where ADR practice sits is not settled (overlap with Specification & contract methods); a revision touching the DDR practice cannot be drafted until it is (contract open question 1)."
+  - "ADR practice sits here and DDR practice in Specification & contract methods, with an agreed link (Knowledge Engineering 10); what the link carries is not defined (contract open question 1)."
   - "No context-map row carries the ADR method to Product Teams (contract open question 2)."
   - "No operation tells teams that the method changed (contract open question 3)."
   - "Other journeys use this capability (tech:journey/architecture-decision-recording, stage 1); those uses are outside this design."

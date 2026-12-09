@@ -19,6 +19,9 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
 ---
 
 # Service performance review: capability contract
@@ -36,6 +39,7 @@ Promises the Management Team and the team that provides a service that a service
 | The satisfaction result | What the teams that used the service said, summarised | Service usage & demand reporting (Business Support). Open: no row | no, as Business Support writes it; open, pending Privacy & data protection's review (`bss:catalog/contract/service-satisfaction-measurement`) | Open (entry, open question 6) |
 | The improvements agreed at the previous review | What was agreed at stage 4 of the previous review | Shared services management (Service agreement management) and Business Support's Team Management. Open: no row for the Team Management side (entry, open question 5) | no | at stage 6 |
 | The agreement owner's decision | That the Shared services agreement owner approves or declines the drafted review | Shared services agreement owner (`mgmt:role/shared-services-agreement-owner`) | no | always |
+| The providing team's answer to a proposed improvement | That the providing team adopted or declined the improvement by its own consensus (Shared Operations 11) | The providing team (Business Support or Technical Team). Open: no context-map row carries it | no | at stage 6 |
 
 No fact about a person is an input or an output.
 
@@ -44,7 +48,8 @@ No fact about a person is an input or an output.
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted service performance review | A review of the service against its agreement and published service levels, not yet approved | Shared services agreement owner | no |
-| The service performance review result | The approved review: how the service performed against its agreement and published service levels and, at a follow-up, whether the improvements agreed last time were made | Shared services management (for agreeing improvements and for Service agreement management). Open: Business Support's Service catalog & service levels and Team Management, the Technical Team's Team Management and Product Teams, where no row reaches (entry, open question 5) | no |
+| The service performance review result | The approved review: how the service performed against its agreement and published service levels, the improvements it proposes and, at a follow-up, whether the improvements adopted last time were made and which were declined | Shared services management (for Service agreement management); the providing team, over its own context-map row (Shared Operations 11; the row is not yet in the maps). Open: Product Teams (entry, open question 5) | no |
+| A lasting shortfall | That the service has fallen short of its agreement over more than one review | Service agreement management (`mgmt:capability/service-agreement-management`, same subdomain) (Shared Operations 11) | no |
 
 ## Preconditions
 
@@ -62,6 +67,9 @@ No fact about a person is an input or an output.
 4. A review changes no service agreement and no service by itself; a change is agreed by both sides in Service agreement management ("A review changes no agreement by itself"; `mgmt:catalog/contract/service-agreement-management`, guarantee 4).
 5. At a follow-up, the result shows whether each improvement agreed at the previous review was made ("The next review follows up the improvements agreed at the last one").
 6. A review never uses usage as a basis for charging a team, and carries no content of any coaching (`bss:catalog/policy/usage-is-not-a-basis-for-charging`; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`). No scenario.
+7. An improvement from a review is a proposal: the providing team adopts or declines it by its own consensus, and a decline is recorded for follow-up at the next review (Shared Operations 11; "An improvement is a proposal the providing team adopts or declines").
+8. A lasting shortfall is passed to Service agreement management, where it feeds a change to the agreement (Shared Operations 11; "A lasting shortfall feeds a change to the agreement").
+9. A Technical Team service is reviewed in the same way, on simple measures (Shared Operations 10). Needs agreement from `tech-experimentation-innovation` and `bss-service-management`.
 
 ## Error behaviour
 
@@ -76,8 +84,8 @@ No fact about a person is an input or an output.
 | The agreement owner declines the drafted review | `mgmt.declined.service-performance-review-declined` | No result is recorded for that draft (guarantee 3) | Redraft from the reports, or raise what is missing |
 | A review result is asked for and none has been approved for the service and period | `mgmt.not-found.service-performance-review-not-found` | Nothing is returned in its place | Ask again once a result is approved |
 | A review is to be started and no review period, review point or measure of a pattern of complaints is defined | `mgmt.undecided.service-review-timing` | Open | Stop and raise the open question (entry, open question 3) |
-| A review result shows the service falls short of its agreement and something is to follow beyond agreeing improvements | `mgmt.undecided.poor-service-review-consequence` | The agreement and the service stay as they are (guarantee 4) | Stop and raise the open question (entry, open question 2) |
-| The service under review is a Technical Team service | `mgmt.undecided.technical-service-performance-measure` | Nothing is reviewed on assumed measures | Stop and raise the open question (entry, open question 4) |
+| An improvement from a review is treated as binding on the providing team | `mgmt.not-permitted.review-improvement-binds-providing-team` | The improvement stays a proposal until the providing team adopts it by consensus (guarantee 7) | Put the proposal to the providing team |
+| The service under review is a Technical Team service and its simple measures are not yet named | `mgmt.undecided.technical-service-performance-measure` | Nothing is reviewed on assumed measures | Stop and raise the open question: which simple measures (entry, open question 4) |
 | The result is to be published to Product Teams | `mgmt.undecided.service-review-publication-to-product-teams` | The result is not published beyond Shared services management | Stop and raise the open question (entry, open question 5) |
 | A review is to be approved with no satisfaction result for the service | `mgmt.undecided.service-review-without-satisfaction-result` | Open | Stop and raise the open question (entry, open question 6) |
 
@@ -113,6 +121,6 @@ Only capabilities of `mgmt:journey/service-performance-review`, and only what th
 ## Open questions
 
 1. No context-map row carries the reports in or the review result out (entry, open questions 1 and 5). For the steward: it decides whether stage 3 can be reached at all from Business Support's reports.
-2. What follows a poor review (entry, open question 2). For the steward: it changes the outcome of a review that finds a shortfall, and whether stage 4 is the only next step.
-3. Technical Team services (entry, open question 4). For the steward: it would add a measurement stage or capability for Technical Team services.
+2. Decided (Shared Operations 11): improvements are proposals the providing team adopts or declines by its own consensus, a decline is recorded for follow-up, lasting shortfalls feed an agreement change, and reports cross on their own context-map row. Still open: what makes a shortfall "lasting". The row is decided (mgmt-075, 9 December 2026): the existing two-way "Service review reports and proposed improvements" rows run from Shared services management to Business Support's Service catalog & service levels and to the Technical subdomain that provides the reviewed service, improvements out as proposals, adoption or decline back and recorded for follow-up.
+3. Decided (Shared Operations 10): Technical Team services are reviewed on simple measures. Which measures, and who reports them, is not recorded.
 4. When a review falls due (open question 3), publication to Product Teams (open question 5), a review with no satisfaction result (open question 6), what the review compares (open question 7) and the Service catalog owner's part (open question 8).

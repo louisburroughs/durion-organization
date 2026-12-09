@@ -46,6 +46,11 @@ operations:
         personal_data: false
         required: conditional
         note: "Where they help (policy point 3)."
+      - fact: "Accessibility practice guidance"
+        from: "tech:subdomain/design-systems-ux-practices"
+        personal_data: false
+        required: conditional
+        note: "Accessibility practice guidance joins stage 3 of feature delivery (Architecture & Standards 6); advice when the team asks, not an approval."
       - fact: "The discovery findings"
         from: "pt:subdomain/customer-feedback-discovery"
         personal_data: false
@@ -113,13 +118,20 @@ operations:
       design is then available to Product engineering.
     when_not_to_use: >-
       Never with no person present. Do not use it while the design needs behaviour the approved
-      catalog does not describe. It builds nothing.
+      catalog does not describe. It builds nothing. A design that changes a user workflow is
+      usability-tested before it is built; a design may be revised during build and the build
+      follows the latest recorded version (Product Development 14).
     inputs:
       - fact: "A drafted design"
         from: "pt:subdomain/product-design-ux"
         personal_data: false
         required: always
-        note: ""
+        note: "May be a revision of a design already being built (Product Development 14)."
+      - fact: "The usability findings"
+        from: "pt:subdomain/product-design-ux"
+        personal_data: false
+        required: conditional
+        note: "When the design changes a user workflow (Product Development 14)."
     outputs:
       - fact: "The recorded design"
         to: "pt:subdomain/product-engineering"
@@ -128,11 +140,11 @@ operations:
         to: "pt:subdomain/catalog-stewardship-change-control"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 6, 7]
     errors:
       - "pt.not-found.design-not-found"
       - "pt.not-ready.behaviour-not-in-approved-catalog"
-      - "pt.undecided.usability-test-before-build"
+      - "pt.not-ready.workflow-change-not-usability-tested"
     permission: "pt:permission/user-experience-design/record-design"
     callers:
       roles:
@@ -140,7 +152,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 4: usability testing before build, and no row to Catalog stewardship & change control."
+    open_note: "Contract open question 4: no row to Catalog stewardship & change control."
 
   - id: "pt:operation/user-experience-design/read-design"
     purpose: "Read the recorded design, or the draft, for a piece of planned work."
@@ -178,5 +190,4 @@ events: []
 
 open_questions:
   - "No event is written: designs pass to Product engineering inside the Product Development domain, which shares its model."
-  - "Whether a design must be usability-tested before build is undecided (contract open question 1)."
   - "Whether a design must use the product's own design system is not stated (contract open question 5)."

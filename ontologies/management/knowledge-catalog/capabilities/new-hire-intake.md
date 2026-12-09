@@ -12,6 +12,16 @@ sources:
   - mgmt:rag/organizational-operating-model
   - mgmt:rag/research-note-employment-eligibility
   - mgmt:rag/research-note-background-checks
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-078)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-092)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-096)
 ---
 
 # New-hire intake
@@ -36,11 +46,11 @@ Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode.
 
 ## Starts when
 
-A team passes on the person it has selected (in `pt:journey/member-hiring`, after the team's selection by consensus in stage 5).
+A team passes on the person it has selected (in `pt:journey/member-hiring`, after the team's selection by consensus in stage 5). Every team's selected hire, the Business Support, Technical and Management Teams' included, reaches intake by the Product Team's route, with no approver between selection and intake (steward survey Human Resources 8). Intake does not start until the conditions of employment are published (steward survey Human Resources 6).
 
 ## Ends when
 
-The selected person is employed by Durion and handed to the team as an employee, and the new-hire handover has passed to Talent retention ("a hire becomes an employee to keep", Management context map). In the hiring journey the outcome is: the selected person is employed by Durion and is a member of the team.
+The selected person is employed by Durion and handed to the team as an employee on the first day, after employment eligibility has been verified, and the new-hire handover has passed to Talent retention ("a hire becomes an employee to keep", Management context map). Benefits enrolment may finish after the first day, and company devices are usual but not a condition of the hand-over (steward survey Human Resources 6). In the hiring journey the outcome is: the selected person is employed by Durion and is a member of the team.
 
 ## Exceptions
 
@@ -52,7 +62,17 @@ None of these is settled by a recorded decision; each is an open question.
 Settled by a recorded decision:
 
 - A published condition of employment is not met: the hire is declined on that condition. Intake never declines a hire on any other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)). What then happens to the vacancy is open.
-- A check that the law may require (identity, employment eligibility) cannot be completed. What then happens is open (`mgmt:journey/new-hire-employment`, stage 5).
+- Eligibility is not verified (open register mgmt-095): intake declines the hire on that published condition and on no other ground; the conditional offer lapses by its own condition; no agreement is prepared and nothing is handed to the team; the hiring journey returns to selection, then sourcing. Another identity check the law may require that cannot be completed stays open.
+
+Settled by steward survey Human Resources 6 and 8 (7 December 2026):
+
+- Intake waits until the conditions of employment are published.
+- The joiner signal goes when the employment agreement is signed, and access follows by rule (the signal goes to joiner-and-leaver setup in Workplace technology & support, which sends the one signal to Identity & access management; conflict 1); the person is not handed to the team before the first day, and not before eligibility is verified.
+- Benefits enrolment may finish after the first day; devices are usual, not a condition.
+- No approver stands between a team's selection and intake, in any team.
+- A person placed in the Technical Team needs no further selection by that team, and a hire the Technical Team selects itself skips placement. Graduates go to Talent acquisition.
+- The board handles hires for the CEO and CTO founder roles. Any other C-suite role, once the board has set it, is filled through the Management Team's own hiring journey and reaches intake like any member.
+- A move between teams is not received here: Advancement outcome intake in Talent retention receives every agreed move (steward survey Human Resources 10).
 
 ## Rules it depends on
 
@@ -90,11 +110,11 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 ## Open questions
 
 1. *Partly decided (4 December 2026):* intake approves each hire against specific published conditions of employment and does not otherwise substitute its judgment for the team's. Still open: the list of conditions, and what intake does when a selected hire does not fit the hiring procedures, the team budget or the published rate (whether those count as conditions).
-2. Who makes the offer to the selected person. *Decided (4 December 2026):* the Management Team, in Talent acquisition, on the team's selection; the offer carries the published role, its base pay and the published conditions of employment and does not reopen the team's choice (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the offer is a candidate capability of its own, [Offer of employment](offer-of-employment.md), started by the receipt of the selected hire. Still open: where the offer falls in the order of checks, approval and agreement (that entry proposes it after receipt and before the checks). The Technical Team journey map still records the gap.
-3. *Proposed:* the checks are candidate capabilities of their own, [Employment eligibility verification](employment-eligibility-verification.md) and [Pre-employment background check](pre-employment-background-check.md), and the conditions are kept in [Conditions of employment publication](conditions-of-employment-publication.md). Whether the checks sit in Employment & separation or beside intake in Talent acquisition is open. *Decided (4 December 2026):* the background check and the approval come before the employment agreement; employment eligibility is verified after the offer is accepted and before or at the start of work, and the hire is approved on condition that it is verified.
-4. What the team hands over at intake (which facts about the selected person, in what form), and how Business Support's applicant record reaches Human Resources. This crosses three teams and no agreed message exists.
+2. Who makes the offer to the selected person. *Decided (4 December 2026):* the Management Team, in Talent acquisition, on the team's selection; the offer carries the published role, its base pay and the published conditions of employment and does not reopen the team's choice (Management domain map, Decisions from review, "Who makes the offer to the person a team has selected: the team or the Management Team?"). *Proposed:* the offer is a candidate capability of its own, [Offer of employment](offer-of-employment.md), started by the receipt of the selected hire. **Closed** (open register mgmt-094): the offer is conditional and comes first. The order is: intake receives the selected person; the offer, conditional on the published conditions, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. The Technical Team journey map still records the gap.
+3. The checks are candidate capabilities of their own, [Employment eligibility verification](employment-eligibility-verification.md) and [Pre-employment background check](pre-employment-background-check.md), and the conditions are kept in [Conditions of employment publication](conditions-of-employment-publication.md). **Closed** (open register mgmt-092): both checks stay in Employment & separation; intake receives the result (met or not met) and does not run them. **Closed** (mgmt-093): every journey that reaches intake for a person new to Durion as an employee (any team's hire, a new venture's first members, a team rebuild, a placed new hire) uses the published conditions and eligibility verification; the background check runs only where a published condition calls for it; a transfer or member exchange uses none of the three. **Closed** (mgmt-095): if eligibility is not verified, intake declines the hire on that published condition and on no other ground, the conditional offer lapses by its own condition, no agreement is prepared and nothing is handed to the team; the team is told, and its hiring journey returns to selection, then sourcing (Product Team route). The legal effect on an offer already accepted is evidence, not decided.
+4. What the team hands over at intake (which facts about the selected person, in what form) is still open. **Closed in part** (open register mgmt-078, mgmt-096): Talent acquisition, through this capability, receives the selected person's applicant record directly from Candidate screening support on a new context-map row; the team hands the hire over to Talent acquisition and Talent acquisition hands the hire to each team's Membership & hiring on the first day. Hand-overs between Human Resources subdomains need no row.
 5. How far "Personal data stays inside this domain" reaches: Business Support's screening holds applicant records before intake, so the statement cannot cover all personal data about candidates as written.
-6. The order of intake and the employment agreement: the graph has Employment & separation as "source of the employment agreement" for intake, and Talent acquisition as "source of the selected hire" for the agreement. *Decided (4 December 2026):* in the Management journey, receipt comes first, the background check and approval second, the agreement third and eligibility verification fourth; the hiring journey lists them in one stage.
-7. When a person counts as employed and when as a team member (signature, start date, first day) is not recorded, so no state model was written.
-8. A transfer or member exchange is not received by any Human Resources capability explicitly (gap in the Management journey map); whether intake covers it is open.
+6. The order of intake and the employment agreement: the graph has Employment & separation as "source of the employment agreement" for intake, and Talent acquisition as "source of the selected hire" for the agreement. *Decided (open register mgmt-094, superseding the order of 4 December 2026):* receipt first; the conditional offer and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the agreement; hand-over on the first day.
+7. Partly closed (steward survey Human Resources 6): the joiner signal goes on signing, and the person becomes a team member on the first day after eligibility is verified. When a person counts as employed (signature or start date) is not recorded, so no state model was written.
+8. **Closed** (steward survey Human Resources 10): a transfer or member exchange is received in Advancement outcome intake, not here.
 9. Outside evidence was missing; part is now gathered (see Evidence). Original note: outside evidence is missing for the checks and records intake may need (US federal and state first, then Canada): see the phase 5 notes.

@@ -7,10 +7,10 @@
 #          Compliance; External legal counsel and Compliance), ontologies/product-team/domain-models/journey-map.md
 #          (Classifying the product under the trade-compliance programme), ontologies/business-support/
 #          domain-models/journey-map.md (Advice on sanctions and export-control constraints),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and provider)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate mode and provider),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
 # rules: mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
-# Not covered, because undecided: which restrictions, parties and transactions the programme covers; whether
-# Compliance reviews a team's classification or records it as given; what the classification guidance
+# Not covered, because undecided: which restrictions, parties and transactions the programme covers; what the classification guidance
 # contains; whether a programme change obliges teams to reclassify; what happens when counsel does not deliver.
 # States no law: the RAG holds no source on sanctions or export controls.
 # See Open questions in capabilities/trade-compliance-programme.md.
@@ -47,3 +47,10 @@ Feature: Trade-compliance programme
     When the team hands the classification over to Compliance
     Then Compliance holds the classification for that product
     And sanctions and export screening can use it
+
+  Scenario: A classification is recorded as given
+    Given a team member has handed back the team's classification of its product
+    And the hand-back names the product and the programme version it was made under
+    When Compliance records the classification
+    Then it is recorded as given, without review
+    And the record names the product and the programme version

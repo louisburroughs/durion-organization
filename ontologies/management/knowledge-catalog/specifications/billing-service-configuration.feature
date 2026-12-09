@@ -8,9 +8,10 @@
 #          collection & billing operations),
 #          ontologies/product-team/domain-models/domain-map.md (Pricing & subscriptions),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode)
+# Also: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7, 13),
+#       ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
 # rules: none in the catalog; the decisions above.
-# Not covered, because undecided: which part of putting prices and plans live is the team's plan setup and
-# which is the Management Team's configuration; a price outside the team pricing limit; testing before
+# Not covered, because undecided: testing before
 # approval; a change found wrong after it took effect; notice to and migration of existing subscribers;
 # what looking after the billing data covers. See Open questions in capabilities/billing-service-configuration.md.
 Feature: Billing service configuration
@@ -42,3 +43,27 @@ Feature: Billing service configuration
     When the need is brought to billing service configuration
     Then no account or access is granted here
     And the need is passed to Workplace technology & support
+
+  Scenario: A team's handed-over prices and plans are configured without re-checking the price
+    Given a Product Team has agreed and published its prices and plans in Pricing & subscriptions
+    And the team has handed them over
+    When a role holder approves the configuration change
+    Then the prices and plans are configured in the billing service as handed over
+    And the price is not re-checked against the team pricing limit
+
+  Scenario: A new plan's sales tax treatment is set before the plan goes live
+    Given a Product Team has agreed a new plan
+    When the plan is configured in the standard billing service
+    Then its sales tax treatment is set here
+    And the plan does not go live until the treatment is in effect
+
+  Scenario: A sales tax difference is corrected only after Tax & statutory filings decides it
+    Given sales tax oversight has found a difference in a plan's sales tax treatment
+    When a correction to the configuration is asked for
+    Then the configuration is not corrected until Tax & statutory filings has decided the difference
+
+  Scenario: Billing for a retired product ends only after refunds
+    Given a product is being wound down under the retirement decision
+    And unused prepayments are still to be refunded
+    When billing for the product is to end
+    Then billing ends only once the refunds have been issued

@@ -6,12 +6,12 @@
 #          corporation's own records, who sets the C-level roles, board membership changes),
 #          ontologies/management/domain-models/context-map.md (Registered agent and Governance),
 #          ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode and edges),
-#          mgmt:catalog/contract/board-reporting
+#          mgmt:catalog/contract/board-reporting,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1, 8, 9)
 # rules: bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything (no scenario: no period is set)
 # Not covered, because undecided: what Delaware law and the corporate documents require the records to hold;
-# which company-level transactions need a board resolution; whether official mail waits for an approval;
-# what is kept about a matter concerning a person; where the shareholder register is kept; a matter the
-# board declined; retention, disposal and correction of a record.
+# a matter the board declined; retention, disposal and correction of a record; how a share issue reaches
+# the shareholder register.
 # See Open questions in capabilities/corporate-records-keeping.md.
 Feature: Corporate records keeping
 
@@ -43,3 +43,26 @@ Feature: Corporate records keeping
     When the item is received in the corporate records
     Then the receipt of the item is recorded
     And the item is passed to Disputes & claims
+
+  Scenario: Official mail is routed by rule with no approval
+    Given an item of official mail of a kind a routing rule names has been handed over
+    When the item is received in the corporate records
+    Then the item is passed to the subdomain the rule names
+    And no role holder's approval is waited for
+
+  Scenario: A matter about a person is recorded only as a decision made
+    Given a matter about a person, such as a complaint about a Management Team member, has been decided
+    When the matter is kept in the corporate records
+    Then the corporate records say only that a decision was made
+    And nothing about the person or the grounds is kept there
+
+  Scenario: The shareholder register is kept with the corporate records
+    Given a change to who holds shares has been decided and carried out
+    When the change is kept in the corporate records
+    Then the shareholder register in Governance shows the holdings after the change
+
+  Scenario: A failed transaction is recorded as abandoned with its reasons
+    Given a company-level transaction or a product sale has failed at the vote or at signature
+    When the outcome is kept in the corporate records
+    Then the transaction is recorded as abandoned
+    And the reasons are recorded with it

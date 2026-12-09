@@ -150,6 +150,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/backup-and-restore-operation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/backup-and-restore-operation/dispose-product-held-records
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/billing-integration-change-drafting
   label: Draft changes to the embedded billing integration
   description: Drafting changes to how the product is connected to the standard billing service and checking that the integration runs, without approving them.
@@ -160,12 +169,20 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/billing-integration-operation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/billing-integration-operation/record-service-stop-or-resumption
+  basis: owned_by
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/billing-integration-running
   label: Run the embedded billing integration
   description: Putting activated subscriptions in place in the standard billing service, checking that the integration is running, and approving or declining changes to it.
   described: true
   permissions:
-  - pt:permission/billing-integration-operation/record-subscription-in-billing-service
   - pt:permission/billing-integration-operation/check-integration-status
   - pt:permission/billing-integration-operation/propose-integration-change
   - pt:permission/billing-integration-operation/approve-integration-change
@@ -236,6 +253,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/profit-participation-steward
+- id: pt:access/budget-tracking-and-variance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/budget-tracking-and-variance/record-need-deferral
+  - pt:permission/budget-tracking-and-variance/request-extra-funding
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/bundle-indexing-and-checks
   label: Index and check the ontology bundle
   description: Regenerate the bundle's indexes and run its format and ontology checks on a change, on a schedule or before a release.
@@ -249,6 +276,15 @@ access_capabilities:
   - pt:role/product-engineer
   - pt:role/delivery-engineer
   - pt:role/contract-and-tool-curator
+- id: pt:access/bundle-indexing-and-competency-testing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/bundle-indexing-and-competency-testing/hand-over-quality-results
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/capability-and-specification-contribution
   label: Contribute capabilities and specifications
   description: Place capabilities in their subdomains or supply the stories and draft scenarios they come from.
@@ -340,6 +376,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-success-partner
+- id: pt:access/catalog-change-control
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/catalog-change-control/issue-pre-release-report
+  - pt:permission/catalog-change-control/record-rollback
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/catalog-change-stewardship
   label: Change the catalog before behaviour changes
   description: Prepare, check and approve or decline the catalog updates that record approved changes of meaning, and confirm the catalog is ready for planned work.
@@ -350,6 +396,15 @@ access_capabilities:
   - pt:permission/catalog-change-control/approve-catalog-update
   - pt:permission/catalog-change-control/decline-catalog-update
   - pt:permission/catalog-change-control/check-catalog-readiness
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
+- id: pt:access/catalog-error-correction
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/catalog-error-correction/hand-over-scope-change
   basis: owned_by
   roles:
   - pt:role/catalog-steward
@@ -416,6 +471,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/catalog-version-history
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/catalog-version-history/record-source-withdrawal-note
+  basis: owned_by
+  roles:
+  - pt:role/catalog-steward
 - id: pt:access/catalog-version-tie
   label: Tie contracts and tools to the catalog version
   description: Recording which catalog version the contracts, API documentation, permissions and MCP catalog were generated from, and reading the version in force.
@@ -805,6 +869,25 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/business-analyst
+- id: pt:access/customer-breach-notice-delivery
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-breach-notice-delivery/issue-breach-notice
+  - pt:permission/customer-breach-notice-delivery/read-breach-notice-delivery
+  basis: owned_by
+  roles:
+  - pt:role/customer-success-partner
+- id: pt:access/customer-contract-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-contract-register/hand-over-chargeback-evidence
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/customer-contract-register-keeping
   label: Keeping the customer contract register
   description: Prepare, confirm or reject register entries for signed customer contracts, read entries and promised service levels, and check whether a contract record may be disposed of.
@@ -1110,7 +1193,6 @@ access_capabilities:
   described: true
   permissions:
   - pt:permission/support-request-handling/issue-emergency-message
-  - pt:permission/support-request-handling/issue-breach-notice
   basis: owned_by
   roles:
   - pt:role/support-specialist
@@ -1139,6 +1221,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/onboarding-specialist
+- id: pt:access/customer-screening-referral
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/customer-screening-referral/issue-blocked-prospect-message
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/customer-setup-progress-reading
   label: Following a customer's setup
   description: Seeing whether a customer's environment and migrated data are ready, while coordinating the customer-specific setup and its acceptance.
@@ -1458,6 +1549,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/consensus-facilitator
+- id: pt:access/facilitation-and-mediation-requests
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/facilitation-and-mediation-requests/record-help-request-closed
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/feature-building
   label: Building the product
   description: Build changes to the product from approved planned work and approve or decline them before they stand.
@@ -1560,6 +1660,19 @@ access_capabilities:
   roles:
   - pt:role/catalog-steward
   - pt:role/education-content-author
+- id: pt:access/go-live-readiness-check
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/go-live-readiness-check/propose-go-live
+  - pt:permission/go-live-readiness-check/approve-go-live
+  - pt:permission/go-live-readiness-check/decline-go-live
+  - pt:permission/go-live-readiness-check/read-go-live-check
+  basis: callers
+  roles:
+  - pt:role/delivery-engineer
+  - pt:role/site-reliability-engineer
 - id: pt:access/help-content-authoring
   label: Writing and approving help content
   description: Draft, check, approve or decline the product's user guides and help content, and tell support when content is published.
@@ -1622,6 +1735,17 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/membership-coordinator
+- id: pt:access/imposed-change-assessment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/imposed-change-assessment/propose-imposed-change-assessment
+  - pt:permission/imposed-change-assessment/record-imposed-change-assessment
+  - pt:permission/imposed-change-assessment/read-imposed-change-assessment
+  basis: owned_by
+  roles:
+  - pt:role/product-engineer
 - id: pt:access/improvement-outcome-evidence
   label: Supplying evidence to an outcome review
   description: Drafting a conclusion from post-release usage and results, and reading the recorded judgements.
@@ -1745,6 +1869,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/innovation-sharing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/innovation-sharing/record-innovation-outcome-and-adoption-report
+  basis: owned_by
+  roles:
+  - pt:role/innovation-liaison
 - id: pt:access/innovation-sharing-with-the-technical-team
   label: Sharing the team's innovations with the Technical Team
   description: Drafting the write-up of an innovation the team discovered, deciding whether it is handed to the Technical Team, and seeing what has been shared.
@@ -1913,7 +2046,6 @@ access_capabilities:
   described: true
   permissions:
   - pt:permission/live-product-maintenance/propose-live-product-change
-  - pt:permission/live-product-maintenance/dispose-product-held-records
   - pt:permission/live-product-maintenance/read-live-product-changes
   basis: contributes
   roles:
@@ -1926,7 +2058,6 @@ access_capabilities:
   - pt:permission/live-product-maintenance/propose-live-product-change
   - pt:permission/live-product-maintenance/approve-live-product-change
   - pt:permission/live-product-maintenance/decline-live-product-change
-  - pt:permission/live-product-maintenance/dispose-product-held-records
   - pt:permission/live-product-maintenance/read-live-product-changes
   basis: owned_by
   roles:
@@ -1953,6 +2084,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/innovation-liaison
+- id: pt:access/long-absence-cover
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/long-absence-cover/record-cover-ended-after-non-return
+  basis: owned_by
+  roles:
+  - pt:role/tmlu-steward
 - id: pt:access/long-absence-cover-consultation
   label: Consulting the cover for a long absence
   description: See who covers an absent member's responsibilities, to replan the team's work or to check the effect on the product's continuity.
@@ -2093,6 +2233,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-marketer
+- id: pt:access/marketing-material-compliance-check
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/marketing-material-compliance-check/propose-compliance-check-result
+  - pt:permission/marketing-material-compliance-check/approve-compliance-check-result
+  - pt:permission/marketing-material-compliance-check/decline-compliance-check-result
+  - pt:permission/marketing-material-compliance-check/read-compliance-check-result
+  basis: callers
+  roles:
+  - pt:role/product-marketer
 - id: pt:access/marketing-reading
   label: Reading the team's marketing
   description: See the team's positioning and approved marketing material for sales and for checks after a change of meaning; changes nothing.
@@ -2169,6 +2321,15 @@ access_capabilities:
   roles:
   - pt:role/tmlu-steward
   - pt:role/continuity-steward
+- id: pt:access/member-departure-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/member-departure-handling/record-departure-notice
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
 - id: pt:access/member-exchange-arrangement
   label: Arranging a member exchange
   description: Recording a proposed exchange of members with another team and its outcome once each team has decided, and reading the agreed exchange. People only; no AI agent.
@@ -2385,6 +2546,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/catalog-steward
+- id: pt:access/operating-budget-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/operating-budget-planning/hand-over-agreed-budget
+  - pt:permission/operating-budget-planning/request-extra-funding
+  basis: owned_by
+  roles:
+  - pt:role/team-finance-steward
 - id: pt:access/ordering-for-the-product
   label: Ordering for the product
   description: Checking, drafting, approving or declining the team's orders for goods and outside services, and reading them.
@@ -2398,6 +2569,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/permissions-catalog-maintenance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/permissions-catalog-maintenance/record-access-capability
+  basis: owned_by
+  roles:
+  - pt:role/contract-and-tool-curator
 - id: pt:access/permissions-record-checking
   label: Check the permissions record in the pipeline
   description: Check for operations lacking a permissions entry and read the record when the MCP catalog is refreshed in the pipeline.
@@ -2442,6 +2622,18 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/delivery-engineer
+- id: pt:access/plan-service-level-confirmation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/plan-service-level-confirmation/propose-plan-service-level-confirmation
+  - pt:permission/plan-service-level-confirmation/approve-plan-service-level-confirmation
+  - pt:permission/plan-service-level-confirmation/decline-plan-service-level-confirmation
+  - pt:permission/plan-service-level-confirmation/read-plan-service-level-confirmation
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/plan-the-teams-work
   label: Plan the team's work
   description: Draft the team's work plan, record its approval for the members and read the planned work, without authority over any member.
@@ -2506,6 +2698,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/product-engineer
+- id: pt:access/practitioner-interviews-and-observation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/practitioner-interviews-and-observation/record-practitioner-recruitment
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/practitioner-research-findings-reading
   label: Read practitioner research findings
   description: See whether research can start on a question and read the findings, never the research records.
@@ -2586,6 +2787,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/pricing-steward
+- id: pt:access/price-setting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/price-setting/request-price-outside-limit
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/product-brand-agreement-recording
   label: Recording the team's agreed product brand
   description: Record the product brand once the team has reached consensus on it.
@@ -2617,6 +2827,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/product-marketer
+- id: pt:access/product-continuity-planning
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/product-continuity-planning/record-vendor-failure-notice
+  basis: owned_by
+  roles:
+  - pt:role/continuity-steward
 - id: pt:access/product-design-system-implementation
   label: Implementing the product's design system
   description: See the product's current design system and check the interface against it, to implement its components in the product.
@@ -2977,6 +3196,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/site-reliability-engineer
+- id: pt:access/production-ai-agent-oversight
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input
+  basis: owned_by
+  roles:
+  - pt:role/site-reliability-engineer
 - id: pt:access/production-ai-agent-trail-view
   label: See the AI agent's action trail
   description: Read the agent's action trail and state to maintain the trail and halt controls in the product.
@@ -3328,6 +3556,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/team-finance-steward
+- id: pt:access/research-privacy-safeguards
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/research-privacy-safeguards/record-practitioner-consent
+  basis: owned_by
+  roles:
+  - pt:role/practitioner-researcher
 - id: pt:access/research-records-keeping
   label: Keep and dispose of research records
   description: 'Look after the practitioner research records the team holds: keep them for their period, respect legal holds and dispose of them when their period has passed.'
@@ -3647,6 +3884,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/account-executive
+- id: pt:access/sales-readiness-confirmation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/sales-readiness-confirmation/record-sales-readiness
+  - pt:permission/sales-readiness-confirmation/read-sales-readiness
+  basis: owned_by
+  roles:
+  - pt:role/account-executive
 - id: pt:access/sales-target-drafting
   label: Draft and record the team's sales targets
   description: Prepare sales targets and measures for the team, and record them as the team's once the team has agreed them by consensus.
@@ -3789,6 +4036,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/team-purchasing-coordinator
+- id: pt:access/shared-asset-dependency-tracking
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/shared-asset-dependency-tracking/record-dependency-risk
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
 - id: pt:access/shared-asset-dependency-upkeep
   label: Keeping the shared asset dependency record
   description: Record the shared assets the ontology depends on, match notices about them, propose responses and see the record.
@@ -3832,6 +4088,16 @@ access_capabilities:
   - pt:permission/shared-model-registration/approve-model-offer
   - pt:permission/shared-model-registration/decline-shared-model-proposal
   - pt:permission/shared-model-registration/record-model-change-decision
+  basis: owned_by
+  roles:
+  - pt:role/domain-modeler
+- id: pt:access/shared-model-registration
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/shared-model-registration/record-reuse-authorization
+  - pt:permission/shared-model-registration/record-adoption-decline
   basis: owned_by
   roles:
   - pt:role/domain-modeler
@@ -3961,7 +4227,6 @@ access_capabilities:
   description: Having a customer's subscription put in place in the standard billing service when it is activated, and checking that billing is ready.
   described: true
   permissions:
-  - pt:permission/billing-integration-operation/record-subscription-in-billing-service
   - pt:permission/billing-integration-operation/check-integration-status
   basis: contributes
   roles:
@@ -3975,6 +4240,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/retirement-coordinator
+- id: pt:access/subscription-order-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/subscription-order-handling/record-subscription-activation
+  basis: owned_by
+  roles:
+  - pt:role/pricing-steward
 - id: pt:access/subscription-order-operation
   label: Take and change subscription orders
   description: Activate agreed orders, carry out changes and endings, and see subscriptions.
@@ -4113,6 +4387,16 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/customer-insight-steward
+- id: pt:access/support-launch-readiness-confirmation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/support-launch-readiness-confirmation/record-support-readiness-checks
+  - pt:permission/support-launch-readiness-confirmation/approve-support-launch-readiness
+  basis: owned_by
+  roles:
+  - pt:role/support-specialist
 - id: pt:access/support-performance-measuring
   label: Measuring support performance
   description: Recording customers' satisfaction responses, computing the team's support measures and proposing improvements to support.
@@ -4275,6 +4559,28 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/tmlu-steward
+- id: pt:access/team-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/team-risk-reporting/list-team-risk-inputs
+  - pt:permission/team-risk-reporting/propose-team-risk-report
+  - pt:permission/team-risk-reporting/approve-team-risk-report
+  - pt:permission/team-risk-reporting/hand-over-team-risk-report
+  - pt:permission/team-risk-reporting/read-team-risk-report
+  basis: owned_by
+  roles:
+  - pt:role/work-coordinator
+- id: pt:access/team-vendor-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/team-vendor-management/record-vendor-incident-summary
+  basis: owned_by
+  roles:
+  - pt:role/team-purchasing-coordinator
 - id: pt:access/technical-team-member-selection
   label: Carrying a selection from the Technical Team through
   description: See who the Technical Team has made available, record the team's consensus selection (or that nobody was selected) and tell the Technical Team of it.
@@ -4402,6 +4708,15 @@ access_capabilities:
   roles:
   - pt:role/catalog-steward
   - pt:role/domain-modeler
+- id: pt:access/usage-analysis
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/usage-analysis/approve-insight-for-decision
+  basis: owned_by
+  roles:
+  - pt:role/business-analyst
 - id: pt:access/usage-insights-reading
   label: Use usage insights
   description: See usage insights as evidence for the roadmap, pricing, feedback, capacity and account work.
@@ -4415,6 +4730,18 @@ access_capabilities:
   - pt:role/pricing-steward
   - pt:role/site-reliability-engineer
   - pt:role/customer-success-partner
+- id: pt:access/vendor-data-recovery
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/vendor-data-recovery/propose-vendor-data-recovery
+  - pt:permission/vendor-data-recovery/approve-vendor-data-recovery
+  - pt:permission/vendor-data-recovery/decline-vendor-data-recovery
+  - pt:permission/vendor-data-recovery/read-vendor-data-recovery
+  basis: callers
+  roles:
+  - pt:role/delivery-engineer
 - id: pt:access/vendor-exit-plan-costing
   label: Cost a second source or replacement vendor
   description: Supplies the cost of a second source or a replacement to a drafted exit plan and reads the approved plan; approves nothing.

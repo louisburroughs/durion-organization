@@ -18,6 +18,8 @@ sources:
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
 ---
 
 # Sandbox upkeep: capability contract
@@ -32,7 +34,7 @@ Promises the Technical Team's roles who work in its tools-development sandboxes,
 | Notice that a sandbox is no longer needed | That an experiment has ended, or, in this journey, that the Technical Team agreed to retire a piece of agent tooling or a generator and withdrew it from the register, so the sandboxes kept for it are no longer needed | Technology researcher (graph, contributing role). In this journey: Consensus decisions & escalation and Reusable frameworks & components; open, no context-map row carries it (entry, open question 3) | no | for retirement |
 | The published retention period | How long a kind of record held in the sandbox is kept and when it is disposed of | Records management & retention (Business Support Team). Open: no context-map row carries it to the Technical Team (entry, open question 4), and no period is published (entry, open question 5) | no | when the sandbox holds records |
 | A legal hold | That a legal hold covers a record the sandbox holds | Records management & retention (Business Support Team). Open: no context-map row (entry, open question 4) | no | when there is one |
-| The limits of unattended upkeep | Within which limits AI may update and retire a sandbox with no person present | Open: not set, and no role is named to set them (entry, open question 2) | no | always |
+| The limits of unattended upkeep | Within which limits AI may update and retire a sandbox with no person present | The Technical Team's consensus (Consensus decisions & escalation), on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite (steward survey decision, Experimentation & Innovation 1). Not yet agreed (entry, open question 2) | no | always |
 
 ## Outputs
 
@@ -41,6 +43,7 @@ Promises the Technical Team's roles who work in its tools-development sandboxes,
 | The kept sandbox | That a sandbox in use is usable and current | The role working in it; Technology research & experiments (context-map row "sandboxes for experiments") | no |
 | The retired sandbox | That a sandbox no longer needed is retired | Sandbox steward; Tools-development sandboxes. To the roles of the journey's other stages in other domains: open, no context-map row (entry, open question 3) | no |
 | The record of upkeep | What was updated or retired, and what was kept because of a hold or a period, for the Sandbox steward's review afterwards | Sandbox steward (`tech:role/sandbox-steward`); held in Tools-development sandboxes | no |
+| Records still to be kept | The records a retiring sandbox held that are under a hold or within their period | The record store in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule of Records management & retention; a restricted store where personal data is in the records (steward survey decision, Experimentation & Innovation 1; open register, tech-047) | no |
 
 No input or output is personal data. Whether a sandbox holds personal data at all depends on rules Business Support has not stated (entry, Exceptions).
 
@@ -50,7 +53,7 @@ No input or output is personal data. Whether a sandbox holds personal data at al
 2. For keeping a sandbox up: the sandbox is in use (`tech:journey/sandbox-lifecycle`, stage 5; scenario "A sandbox in use is kept usable and current, and the Sandbox steward reviews it afterwards", Given).
 3. For retiring a sandbox: the sandbox is no longer needed; in this journey, the Technical Team has agreed to retire the tooling and it has been withdrawn from the register (stages 2 and 3; scenario "The sandboxes kept for retired agent tooling are retired", Given). Open: how the notice arrives (entry, open question 3).
 4. For disposing of a record the sandbox holds: the retention schedule publishes a period for its kind, the period has passed, and no legal hold covers the record (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, point 2; scenarios "A record under a legal hold is not disposed of when its sandbox is retired" and "A record is kept until the published retention period for its kind has passed"). Not yet true: no period is published.
-5. The limits of unattended upkeep are set (graph mode reason, "within set limits"). Not yet true (entry, open question 2).
+5. The limits of unattended upkeep have been agreed by the Technical Team's consensus on a proposal from Tools-development sandboxes, inside Business Support's security policies and the board-approved risk appetite (graph mode reason, "within set limits"; steward survey decision, Experimentation & Innovation 1). Not yet true: the limits are not yet agreed (entry, open question 2).
 
 ## Guarantees
 
@@ -60,8 +63,10 @@ No input or output is personal data. Whether a sandbox holds personal data at al
 4. A record covered by a legal hold is not disposed of while the hold applies ("A record under a legal hold is not disposed of when its sandbox is retired").
 5. A record is not disposed of before the published retention period for its kind has passed ("A record is kept until the published retention period for its kind has passed").
 6. Where no period is published for a kind of record a sandbox holds, nothing is disposed of on an assumed period (`bss:catalog/contract/retention-schedule-management`, Error behaviour, "the holder disposes of nothing on an assumed period"; no scenario of this specification states it).
+7. When a sandbox is retired, records still to be kept are moved to the record store in Tools-development sandboxes, under the retention schedule of Records management & retention and as a restricted store where personal data is in them, before the sandbox is reported as retired; nothing still to be kept is lost with the sandbox ("Records still to be kept move to the record store in Tools-development sandboxes when their sandbox is retired"; steward survey decision, Experimentation & Innovation 1; open register, tech-047).
+8. Nothing is updated or retired with no person present outside the limits the Technical Team has agreed, and a person reviews the unattended work afterwards ("Unattended upkeep stays inside the limits the Technical Team agreed"; same decision).
 
-Not promised, because nothing recorded supports it: that a sandbox holding records still to be kept is fully retired (entry, open question 1); how often a sandbox is updated or what "current" means (entry, open question 7); that retirement waits for migration help to adopters to end (entry, open question 6); that Records management & retention learns what was disposed of.
+Not promised, because nothing recorded supports it: how often a sandbox is updated or what "current" means (entry, open question 7); that retirement waits for migration help to adopters to end (entry, open question 6); that Records management & retention learns what was disposed of.
 
 ## Error behaviour
 
@@ -77,8 +82,7 @@ Codes marked new are reported in the run notes for `errors.md`.
 | A record the sandbox holds is covered by a legal hold | `bss.declined.records-under-legal-hold` (existing) | The record is not disposed of (guarantee 4) | Waits for Records management & retention to lift the hold |
 | The published period for a record has not yet passed | `bss.not-ready.retention-period-not-passed` (existing) | The record is not disposed of (guarantee 5) | Waits |
 | No period is published for a kind of record the sandbox holds | `tech.undecided.sandbox-record-retention-period` (new) | The record is kept; nothing is disposed of on an assumed period (guarantee 6) | Stops and raises the open question with Records management & retention (entry, open questions 4 and 5) |
-| A sandbox to be retired still holds records that must be kept, and no rule says where they are kept | `tech.undecided.sandbox-records-on-retirement` (new) | The records are kept; the sandbox is not reported as fully retired | Stops and raises the open question (entry, open question 1) |
-| Upkeep is to run unattended and no limits are set for it | `tech.undecided.sandbox-upkeep-limits-not-set` (new) | Nothing is updated or retired with no person present | Stops and raises the open question (entry, open question 2) |
+| Upkeep is to run unattended and the Technical Team has not yet agreed the limits | `tech.undecided.sandbox-upkeep-limits-not-set` | Nothing is updated or retired with no person present (guarantee 8) | Tools-development sandboxes proposes the limits and the team agrees them by consensus (entry, open question 2) |
 
 ## Rules enforced
 
@@ -106,8 +110,8 @@ Edges to other capabilities of `tech:journey/agent-tooling-retirement` only. Rep
 
 ## Open questions
 
-1. Where records that must still be kept go when their sandbox is retired (entry, open question 1): guarantee 2 and the journey's outcome cannot both hold for such a sandbox until it is answered.
-2. The limits of unattended upkeep and who sets them (entry, open question 2): precondition 5 cannot be traced to a capability; the AI-autonomous mode cannot run without them.
+1. Settled (open register, tech-047): the record store for records still to be kept sits in Tools-development sandboxes; guarantee 7 holds. The code `tech.undecided.sandbox-records-on-retirement` is no longer used here (see the run notes).
+2. The limits of unattended upkeep (entry, open question 2): who sets them is decided (Experimentation & Innovation 1); the limits are not yet agreed, so the AI-autonomous mode cannot run yet. Precondition 5 traces to Consensus decision-making.
 3. How the notice that a sandbox is no longer needed arrives (entry, open question 3).
 4. How the retention schedule and legal holds reach this subdomain (entry, open question 4).
 5. Which contents of a sandbox are records (entry, open question 5).

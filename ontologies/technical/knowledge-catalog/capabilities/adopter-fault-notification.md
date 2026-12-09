@@ -16,6 +16,9 @@ sources:
   - tech:catalog/contract/cross-context-validation
   - tech:catalog/contract/component-advisory-and-withdrawal
   - tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
 ---
 
 # Adopter fault notification
@@ -52,13 +55,15 @@ A fault in a packaged innovation, reported by an adopter or found by the Technic
 
 ## Ends when
 
-Every team the register shows as having adopted the packaged innovation has been sent an approved warning with guidance on what to do; or the drafted warning has been declined and nothing has been sent. Correcting or withdrawing the component follows in stage 5 (journey outcome: "a corrected or withdrawn component is released"), outside this capability.
+Every team the register shows as having adopted the packaged innovation has been sent an approved warning with guidance on what to do; or the drafted warning has been declined and nothing has been sent. A security-relevant part of the fault has gone once to Business Support's Vulnerability tracking instead (steward survey decision, Experimentation & Innovation 5). Correcting or withdrawing the packaged innovation follows (journey outcome: "a corrected or withdrawn component is released"); it also sits in Packaging & dissemination while the item is only a packaged innovation (Experimentation & Innovation 3), but no capability of the subdomain is yet named for it (Open questions 1).
 
 ## Exceptions
 
 Settled by a recorded decision or a catalog rule:
 
-- **Packaged innovations only.** It covers a packaged innovation (graph description; Technical glossary, "Packaged innovation"). A shared semantic model is governed by the team that built it and kept outside the register ([one register](../policies/one-register-of-recommendations-and-adoptions.md), point 2). Other Technical Team capabilities warn about shared components (Component advisory and withdrawal) and recommended agent tooling (Agent tooling fault notification); see Open questions 1 and 2.
+- **Packaged innovations only, one owner per item.** It covers a packaged innovation that has not been taken into the maintained reusable set (graph description; Technical glossary, "Packaged innovation"). While an item is only a packaged innovation, Packaging & dissemination both warns its adopters and corrects or withdraws it; once it has been taken into the maintained reusable set, Reusable frameworks & components does both, and nothing is warned about here (steward survey decision, Experimentation & Innovation 3). A shared semantic model is governed by the team that built it and kept outside the register ([one register](../policies/one-register-of-recommendations-and-adoptions.md), point 2).
+- **Other Technical Team tooling goes to the subdomain that supplied it.** A fault in Technical Team tooling that is not a packaged innovation (delivery tooling, ontology validation tooling, mandatory-change tooling, recommended agent tooling) goes to the subdomain that supplied the tooling, which warns its adopters using the one register; a team's failed change caused by the tooling is reported there as a tooling fault, with help through Technology transfer support (steward survey decision, Experimentation & Innovation 4).
+- **A security-relevant finding goes once, to Vulnerability tracking.** The Technical side sends a security-relevant finding once to Business Support's Vulnerability tracking, which tells the owning team; this capability warns adopters of everything else (steward survey decision, Experimentation & Innovation 5).
 - **The register gives the recipients.** Adopting teams come from the one register in Reusable frameworks & components, which names teams, never a person ([policy](../policies/one-register-of-recommendations-and-adoptions.md), point 1; [register contract](../contracts/recommendation-and-adoption-register.md), guarantees 3 and 8).
 - **Provided, not run.** The Technical Team fixes, deploys and runs nothing in a product; each adopting team acts in its own product (Technical domain map, purpose and scope decision "Production operations"; [sandbox policy](../policies/tools-development-sandboxes-are-non-production.md), point 1).
 - **A warning by itself binds no team.** Only standards approved in Standards bind, together with Business Support's security and privacy policies, which a team accepts as they are (Technical domain map, "Demonstrate, don't police"; [security policies](../../../business-support/knowledge-catalog/policies/security-policies-published-once-for-every-team.md), point 4).
@@ -67,9 +72,7 @@ Settled by a recorded decision or a catalog rule:
 
 Not settled; each is an open question:
 
-- Where the warning sits when the packaged innovation has become a shared component (Open questions 1).
-- Whether faulty delivery tooling and ontology validation tooling are warned about here (Open questions 2).
-- Whether a security-relevant fault also goes to Data Management & Security, and how (Open questions 3).
+- Which capability of Packaging & dissemination corrects or withdraws a faulty packaged innovation outside the maintained reusable set (Open questions 1).
 - How teams not shown in the register are reached (Open questions 4).
 - The hand-overs with no context-map row (Open questions 5).
 - What the guidance says, and whether, and by when, a team must act (Open questions 6).
@@ -84,7 +87,7 @@ Not settled; each is an open question:
 ## Used by
 
 - `tech:journey/adopter-fault-notification`, "Warning adopters of a faulty packaged innovation", stage 4, Warning to adopters. The specification and contract are written for this journey.
-- Also, in the graph, not taken through phase 5 here: `tech:journey/delivery-tooling-fault-response` (stage 3) and `tech:journey/ontology-quality-tool-fault` (stage 3), whose faulty items are not packaged innovations (Open questions 2).
+- Also, in the graph: `tech:journey/delivery-tooling-fault-response` (stage 3) and `tech:journey/ontology-quality-tool-fault` (stage 3), whose faulty items are not packaged innovations. By the steward survey decision (Experimentation & Innovation 4) those warnings sit with the subdomain that supplied the tooling, so this capability is to leave both stages (a graph change, listed in the survey knock-on notes).
 
 ## Specification
 
@@ -100,9 +103,9 @@ None is held here. The warning and the register name teams, never a person. Whet
 
 ## Open questions
 
-1. **Overlap with Component advisory and withdrawal.** A packaged innovation may be handed to Reusable frameworks & components to become a maintained component (context-map row "reusable components"; whether every packaged innovation is taken in is open, Technical glossary, "Reusable component"). The journey then warns adopters in stage 4 here and, in stage 5, Component advisory and withdrawal also sends an advisory to every adopting team. Whether one warning or two goes out, and from which subdomain, is not recorded. Needs agreement from `tech-architecture-standards`.
-2. **Scope.** `tech:journey/delivery-tooling-fault-response` and `tech:journey/ontology-quality-tool-fault` use this capability for faulty delivery tooling and ontology validation tooling, which are not packaged innovations; the latter's own gap says it "may not fit". Whether the capability covers them is not recorded.
-3. **Security-relevant faults.** Whether a security-relevant fault also goes to Business Support's Data Management & Security, and by what path, is not stated (journey stage 4, gap).
+1. **Overlap with Component advisory and withdrawal: settled; correction still unplaced.** One owner per item (steward survey decision, Experimentation & Innovation 3): this capability warns only about an item that is still only a packaged innovation; once taken into the maintained reusable set, Reusable frameworks & components warns and corrects or withdraws. Open: the decision puts correcting or withdrawing a packaged innovation outside the set in Packaging & dissemination, but no capability of the subdomain is described as doing it; stage 5 of the journey uses only Reusable frameworks & components' capabilities. Needs agreement from `tech-architecture-standards`.
+2. **Scope: settled.** Faulty Technical Team tooling that is not a packaged innovation goes to the subdomain that supplied it, which warns its adopters using the one register (steward survey decision, Experimentation & Innovation 4). This capability is to leave stage 3 of `tech:journey/delivery-tooling-fault-response` and of `tech:journey/ontology-quality-tool-fault`.
+3. **Security-relevant faults: settled.** A security-relevant finding goes once, from the Technical side, to Business Support's Vulnerability tracking, which tells the owning team; this capability warns adopters of everything else (steward survey decision, Experimentation & Innovation 5). Open: no context-map row yet carries the finding from Packaging & dissemination to Security operations & incident response, and which part of a fault counts as security-relevant is for Business Support's security policies.
 4. **Teams not in the register.** The register shows only adoptions recorded against a recommendation, and what makes an adoption count is open (register contract, open question 2). A team that uses the innovation without a recorded adoption would not be warned.
 5. **Hand-overs without a row.** No row carries a fault report from a Product Team to Packaging & dissemination (journey stage 1, gap; Incident intake and reporting, open question 10), the adopting teams from Reusable frameworks & components to here, or the warning to Product engineering (the row "packaged reusable assets" is not recorded as carrying it).
 6. **Guidance and action.** What the guidance says (stop using, keep using with a work-around, wait for a correction) and whether, or by when, an adopting team must act are not recorded. Whether a second notice follows once stage 5 releases a corrected or withdrawn component is not recorded either.

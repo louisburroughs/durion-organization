@@ -47,7 +47,6 @@ operations:
     guarantees: [2]
     errors:
       - "mgmt.not-ready.funding-need-not-sized"
-      - "mgmt.undecided.legal-support-for-financing-documents"
     permission: "mgmt:permission/term-sheet-negotiation/propose-term-comparison"
     callers:
       roles:
@@ -56,8 +55,8 @@ operations:
         - "mgmt:role/chief-executive-officer"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "Who gives legal advice on the terms is open (contract open question 2)."
+    open: false
+    open_note: "Legal support is outside legal counsel's (Finance & Investor Relations 2); this operation gives no legal advice."
 
   - id: "mgmt:operation/term-sheet-negotiation/record-term-assessment"
     purpose: "Record the assessment of the terms on offer against the capital plan."
@@ -118,11 +117,25 @@ operations:
         personal_data: true
         required: always
         note: "Open: no row carries it to New investor relations, and nothing records who may sign financing documents."
-      - fact: "Approval of the terms by the board or by consensus"
-        from: "open"
+      - fact: "The Management Team's agreement of the terms"
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
-        required: open
-        note: "Open: whether one is needed (contract open question 3)."
+        required: always
+      - fact: "The board's approval of the terms"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: always
+        note: "Brought back through Board reporting (Finance & Investor Relations 2)."
+      - fact: "Legal support of the term sheet and financing documents"
+        from: "external party: outside legal counsel"
+        personal_data: false
+        required: always
+        note: "Counsel is engaged through Corporate purchasing and instructed by New investor relations for a raise from new investors (point 5)."
+      - fact: "That the term sheet has cleared the compliance gate"
+        from: "mgmt:subdomain/compliance"
+        personal_data: false
+        required: always
+        note: "Every outward raise document passes the gate (Finance & Investor Relations 14)."
     outputs:
       - fact: "The agreed term sheet"
         to: "external party: prospective investors"
@@ -130,14 +143,18 @@ operations:
       - fact: "The agreed term sheet"
         to: "mgmt:subdomain/new-investor-relations"
         personal_data: true
-    preconditions: [1, 2, 3, 4]
-    guarantees: [1, 2, 3, 4]
+      - fact: "That the investor is committed"
+        to: "mgmt:subdomain/new-investor-relations"
+        personal_data: true
+    preconditions: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 6, 7, 8, 9]
     errors:
       - "mgmt.not-ready.terms-not-assessed-against-capital-plan"
       - "mgmt.undecided.signing-authority-not-defined"
       - "mgmt.not-permitted.signatory-not-on-signing-list"
-      - "mgmt.undecided.term-sheet-approval-authority"
-      - "mgmt.undecided.legal-support-for-financing-documents"
+      - "mgmt.not-ready.board-decision-not-given"
+      - "mgmt.declined.board-approval-not-given"
+      - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
       - "mgmt.withdrawn.prospective-investor-withdrew"
     permission: "mgmt:permission/term-sheet-negotiation/record-term-sheet-agreed"
     callers:
@@ -146,8 +163,13 @@ operations:
         - "mgmt:role/chief-executive-officer"
       ai_agent: none
       on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/board-member"
+      moment: before_effect
+      what_is_approved: "The terms of the raise the Management Team agreed by consensus, put through Board reporting."
     open: true
-    open_note: "Who may agree and sign for the company, and whether the board or the team's consensus approves first, are open (contract open questions 1 and 3). The callers are the candidate roles of the graph, not a statement of who may sign."
+    open_note: "Approval, legal support and the compliance gate are settled (Finance & Investor Relations 2 and 14). Still open: who on Governance's list may sign financing documents (contract open question 1) and what follows a board refusal. The callers are the candidate roles of the graph, not a statement of who may sign."
 
   - id: "mgmt:operation/term-sheet-negotiation/record-negotiation-ended"
     purpose: "Record that a negotiation ended without a term sheet."
@@ -182,4 +204,4 @@ operations:
 open_questions:
   - "No event is defined: the term sheet is agreed with an external party, and no cross-domain contract carries anything to or from this capability."
   - "No operation checks signing authority here: that check belongs to the signing authority register in Governance, and no context-map row carries it to New investor relations."
-  - "Business Support's Contract counsel is named in the journey stage but is not a caller: no capability or context-map row covers legal support of financing documents."
+  - "Outside legal counsel, not Business Support's Contract counsel, supports the financing documents (Finance & Investor Relations 2); stage 5 of the capital raise now uses the Investor relations officer, the Chief executive officer and the Corporate buyer, with Business Support's Regulatory advisor advising on request in place of Contract counsel (leftover L5, confirmed 9 December 2026; source: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)). Counsel is engaged through Corporate purchasing and instructed by New investor relations for a raise from new investors; Legal advises and does not instruct (conflict 26, point 5)."

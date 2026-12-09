@@ -12,9 +12,9 @@
 # rules: mgmt:catalog/policy/product-cover-arranged-case-by-case-in-portfolio,
 #        mgmt:catalog/invariant/only-management-ends-employment,
 #        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team
-# Not covered, because undecided: who chooses cover as the response to a failing team; whether cover may be
-# given to a failing team that can still run its product; what "cannot run" means and who reports it; whether
-# Technical Team members may cover as individuals; where named people are found; the terms of cover; what
+# Decided in Strategy & Governance 11 (decisions-steward-survey.md): cover is chosen by consensus in Team failure
+# determination, only for a team that cannot run its product; a Technical Team member covers only by joining the team.
+# Not covered, because undecided: what "cannot run" means and who reports it; where named people are found; the terms of cover; what
 # shows that a team can take the product back; nobody available or a person declining; how break-glass
 # access is asked for; how cover joins a declared emergency. See Open questions in
 # capabilities/product-cover-arrangement.md.
@@ -39,6 +39,18 @@ Feature: Product cover arrangement
     Then each person is asked to step in by the holder of a role
     And the terms of cover are agreed by the holder of a role
     And no AI agent arranges cover on its own
+
+  Scenario: Cover is only for a team that cannot run its product
+    Given a Product Team is determined to be failing
+    And the team can still run its product
+    When the response is chosen
+    Then cover is not imposed on the team
+
+  Scenario: A Technical Team member covers only by joining the team
+    Given a Technical Team member is available to keep the product running
+    When cover is arranged
+    Then the member covers only by joining the product's team
+    And the Technical Team does not run the product
 
   Scenario: Cover lasts until a team takes the product back
     Given a product is run by arranged cover

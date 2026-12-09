@@ -88,11 +88,16 @@ operations:
         personal_data: true
         required: always
         note: "The member's own agreement; no role in the graph stands for a member."
-      - fact: "That the rest of the team agrees the allocation"
-        from: "open"
+      - fact: "That the team agrees the allocation by consensus"
+        from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
-        required: open
-        note: "Whether this is a consensus decision is open (contract open question 1)."
+        required: conditional
+        note: "Always for first responsibilities of a new or transferred member (steward survey, Team Management 5); for other allocations open (contract open question 1)."
+      - fact: "The needs the team identified, with TMLU facilitation's support where the team asked for it"
+        from: "bss:subdomain/tmlu-facilitation"
+        personal_data: false
+        required: conditional
+        note: "Needs are identified before responsibilities are allocated, in every journey, where the team asked for the support (steward survey, Coaching & Advice 5). No context-map row for this input."
     outputs:
       - fact: "Which member has agreed to carry which responsibility"
         to: "bss:subdomain/responsibilities-tmlus"
@@ -100,14 +105,15 @@ operations:
       - fact: "Which member carries which responsibility"
         to: "bss:role/bss-work-coordinator"
         personal_data: true
-    preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "bss.not-ready.own-allocation-person-not-a-team-member"
       - "bss.not-ready.own-new-member-not-passed-on-for-first-responsibilities"
       - "bss.not-ready.own-allocation-member-not-agreed"
       - "bss.not-permitted.own-responsibility-allocation-by-ai-agent"
       - "bss.declined.own-allocation-changes-no-access"
+      - "bss.declined.own-consensus-not-reached"
       - "bss.undecided.own-allocation-consensus"
       - "bss.undecided.own-first-responsibilities-not-agreed"
       - "bss.undecided.responsibility-no-member-takes"
@@ -119,7 +125,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether the allocation needs the team's consensus, and in what record it is kept, are open (contract open questions 1 and 4)."
+    open_note: "First responsibilities need the team's consensus (steward survey, Team Management 5). Whether other allocations need it, and in what record an allocation is kept, are open (contract open questions 1 and 4)."
 
   - id: "bss:operation/responsibility-allocation/withdraw-responsibility-allocation"
     purpose: "Record that a member no longer carries a responsibility, so that it is shown as not allocated."
@@ -162,5 +168,5 @@ events: []
 open_questions:
   - "No event is written: every hand-over stays inside Team Management, where the context map records no links and no cross-domain contract exists."
   - "The member's own agreement is an input fact, not an operation: the graph has no role id for a team member as such."
-  - "Whether the team's consensus (Consensus decision-making) must come before record-responsibility-allocation is open (contract open question 1)."
+  - "The team's consensus (Consensus decision-making) comes before record-responsibility-allocation for first responsibilities (steward survey, Team Management 5); for other allocations it is open (contract open question 1)."
   - "Who gives a member access that a newly allocated responsibility needs is not this capability: access is granted in Identity & access management."

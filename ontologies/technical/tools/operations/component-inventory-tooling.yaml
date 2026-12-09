@@ -39,7 +39,7 @@ operations:
         from: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
         required: always
-        note: "Open: what makes a release available and which role approves it (contract open question 2)."
+        note: "A release with a Semantic Versioning version number, approved by a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
     outputs:
       - fact: "The component inventory tooling"
         to: "pt:subdomain/devops"
@@ -54,8 +54,13 @@ operations:
         - "tech:role/pipeline-tooling-engineer"
       ai_agent: with_person
       on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the release is made available to the Product Teams; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4)."
     open: true
-    open_note: "What makes a release available and who approves it (contract open question 2); whether a team must use it (open question 6)."
+    open_note: "Whether a team must use it (contract open question 6)."
 
   - id: "tech:operation/component-inventory-tooling/list-shipped-components"
     purpose: "List, from a build, the third-party and open-source components and versions the release ships, by code."

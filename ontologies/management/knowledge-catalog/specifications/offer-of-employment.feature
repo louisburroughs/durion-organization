@@ -8,9 +8,9 @@
 #          ontologies/product-team/domain-models/domain-map.md (the matching row),
 #          ontologies/management/domain-models/context-map.md (Recruiters & candidates and Talent acquisition)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/published-roles-and-base-pay
-# The capability is a proposal. The scenarios marked "Proposed order" rest on the proposed place of the
-# offer (after receipt, before the checks and the approval), which is not decided; the others rest on
-# the recorded decisions.
+# The capability is a proposal. The scenarios marked "Order decided" rest on the place of the offer
+# (after receipt, before the checks and the approval), decided in the open register (mgmt-094,
+# 9 December 2026); the others rest on the recorded decisions.
 # Not covered, because undecided: who may make an offer that binds the corporation; what the offer
 # states beyond the published role, base pay and conditions; how long it stays open; a selected person
 # who declines, does not answer or asks for other terms; a team that withdraws its selection.
@@ -47,7 +47,7 @@ Feature: Offer of employment
     Then intake is told that the offer is accepted
     And employment eligibility may be verified from then on
 
-  # Proposed order: the offer comes before the checks and the approval.
+  # Order decided (open register mgmt-094): the offer comes before the checks and the approval.
   Scenario: The offer is conditional on the published conditions of employment
     Given the selected person has accepted an offer of employment
     And a published condition of employment is not met
@@ -55,7 +55,7 @@ Feature: Offer of employment
     Then the hire is declined on that condition
     And the offer does not lead to an employment agreement
 
-  # Proposed order: the offer is not the employment agreement.
+  # Order decided (open register mgmt-094): the offer is not the employment agreement.
   Scenario: An accepted offer does not replace the approval or the agreement
     Given the selected person has accepted an offer of employment
     When the hire has not yet been approved at intake

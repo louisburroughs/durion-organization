@@ -22,6 +22,9 @@ sources:
   - ontologies/product-team/knowledge-catalog/glossary.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - guidelines/product-ontology/README.md
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 5)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
 ---
 
 # Automated testing: capability contract
@@ -38,14 +41,17 @@ Promises the Product Team, and DevOps which deploys its releases, that every bui
 | A drafted test | A new or changed test, drafted by AI or the Product engineer | Product engineering (graph mode reason) | no | when a test is added or changed |
 | The approval of a drafted test | That the Product engineer approves or declines it | Product engineer | no | before a drafted test is used |
 | The pipeline tooling and CI checks | The tooling the tests run on | CI/CD practices & pipeline tooling, Technical Team, into DevOps ([`ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`](../../../technical/knowledge-catalog/contracts/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks.md)) | no | always |
-| Test data | The data the tests run against. Open: whether it may include customer or production data (open question 2) | Open | Open | Open |
+| The Product engineer's approval of the change | That the Product engineer has approved the built change | Product engineer (Product Development 7) | no | before a verified change goes to DevOps |
+| Test data | The data the tests run against: synthetic or masked; customer or production personal data only under an exception granted in Security policy & risk (Product Development 15) | Product engineering; an exception from Security policy & risk, Business Support Team | no, unless an exception is granted | always |
+| Agent evaluation tooling | Evaluation tooling fit for a new model | Automation & agent tooling, Technical Team, on its own context-map row (Product Development 5; row not yet in the context maps) | no | for a model change, when offered |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The test result | For a built change, which tests passed and which failed | Product engineering; DevOps (Delivery engineer, graph contributing role) | no |
-| A verified change | A change whose tests have passed, which may go on to DevOps as a release (glossary, *Release*) | DevOps (row "Product engineering \| DevOps \| releases") | no |
+| A verified change | A change the Product engineer has approved and whose tests have passed, which goes on to DevOps as a release (glossary, *Release*; Product Development 7) | DevOps (row "Product engineering \| DevOps \| releases") | no |
+| An evaluation gap | That a model change was tested with the team's own tests because no fitting evaluation tooling was offered | Product engineering; SRE (Production AI agent oversight) | no |
 | A failed change returned | A change whose tests failed, back for correction | Product engineering | no |
 | An approved test | A drafted test the Product engineer has approved, now run with the product's tests | Product engineering | no |
 
@@ -54,16 +60,20 @@ Promises the Product Team, and DevOps which deploys its releases, that every bui
 1. Before tests run: a built change exists (scenario "A built change is tested against the product's contracts before release"; made true by `pt:capability/feature-implementation` or `pt:capability/live-product-maintenance`).
 2. Before a test is written or run: the contract or catalog rule it checks has been approved (scenario "Tests are written to approved contracts, not drafts"; guidelines rule 2, *Established*).
 3. Before a drafted test is used: the Product engineer has approved it (scenario "A drafted test is used only once the Product engineer has approved it"; graph candidate secondary mode).
+4. Before a change goes to DevOps: the Product engineer has approved it and its automated tests have passed (scenario "A change passes to DevOps only once the Product engineer has approved it and its tests pass"; Product Development 7).
+5. Before tests use customer or production personal data: Security policy & risk has granted an exception (scenario "Tests run on synthetic or masked data"; Product Development 15).
 
 ## Guarantees
 
 1. Every built change is tested in the pipeline against the product's approved contracts and catalog rules, and the result is recorded for it (scenarios "A built change is tested against the product's contracts before release" and "A mandatory change is tested in the team's own product like any other change").
-2. A change whose tests fail is not passed to DevOps as a release; it returns to Product engineering (scenario "A change whose tests fail is not released"; glossary, *Release*).
+2. A change whose tests fail is never passed to DevOps as a release, by anyone; it returns to Product engineering, and a broken test is fixed as a change of its own (scenarios "A change whose tests fail is not released" and "A broken test is fixed as a change of its own"; glossary, *Release*; Product Development 7).
 3. A drafted test is not run as one of the product's tests until the Product engineer has approved it; a declined draft is not used (scenario "A drafted test is used only once the Product engineer has approved it").
 4. No test checks a drafted, unapproved contract (scenario "Tests are written to approved contracts, not drafts").
 5. Testing deploys nothing, changes no contract or catalog entry and approves no release for deployment (capability entry, Exceptions; `pt:catalog/contract/release-deployment`, precondition 1). No scenario.
+6. Tests run on synthetic or masked data; customer or production personal data only under a granted exception (scenario "Tests run on synthetic or masked data"; Product Development 15).
+7. A model change is tested with evaluation tooling fit for the new model when the Technical Team offers it, otherwise with the team's own tests, and the missing evaluation is recorded as a gap; the team does not wait for tooling (scenario "A model change is tested with fitting evaluation tooling when offered, otherwise with the team's own tests"; Product Development 5).
 
-It promises nothing about releasing over a failed test, which data tests may use, or whether test results show a mandatory change done (open questions 1 to 3).
+It promises nothing about whether test results show a mandatory change done (open question 3).
 
 ## Error behaviour
 
@@ -79,8 +89,9 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | A drafted test is looked for and none exists | `pt.not-found.test-not-found` | Nothing is changed | Have it drafted |
 | A test is to check a contract or catalog rule that has not been approved (precondition 2) | `pt.not-ready.contract-under-test-not-approved` | No test is made to check the draft (guarantee 4) | Wait for the contract's approval, or take it to catalog change |
 | The capability is asked to deploy a change itself | `pt.not-permitted.deployment-sits-in-devops` (existing) | Nothing is deployed here (guarantee 5) | Pass the release to Release deployment in DevOps |
-| A change whose tests fail is to be released anyway | `pt.undecided.release-over-failed-test` | It is not released on an assumed exception (guarantee 2) | Stop and raise the open question (open question 1) |
-| Tests are to use customer or production data | `pt.undecided.test-data-from-customer-or-production` | No such data is used on an assumption | Stop and raise the open question with Data Management & Security (open question 2) |
+| A change whose tests fail is to be released anyway | `pt.declined.change-failed-automated-tests` | It is not released (guarantee 2) | Correct the change, or fix a broken test as its own change |
+| A change is to go to DevOps and the Product engineer has not approved it (precondition 4) | `pt.not-ready.feature-change-not-approved` (existing) | It is not passed to DevOps | Take the change to the Product engineer |
+| Tests are to use customer or production personal data and no exception is granted (precondition 5) | `pt.not-permitted.production-data-in-development-store` | No such data is used (guarantee 6) | Use synthetic or masked data, or ask Security policy & risk for an exception |
 | It is needed whether the team must run the Technical Team's tooling or tests for a mandatory change, or whether results show the change done | `tech.undecided.mandatory-change-tooling-use-binding` (existing), `tech.undecided.mandatory-change-completion-evidence` (existing) | The product's own tests run; nothing more is assumed | Stop and raise the open question (open question 3) |
 | The pipeline tooling is unavailable | `pt.provider-unavailable.cloud-or-technology-provider-unavailable` (existing) | No result is recorded; nothing is passed on as verified | Try again |
 
@@ -111,10 +122,10 @@ Not reported: an edge with `pt:capability/live-product-maintenance` (same stage 
 
 ## Open questions
 
-Question 1 is for the steward; the rest are parked.
+Questions 1 and 2 were settled on 7 December 2026; the rest are parked.
 
-1. Whether a change whose tests fail may still be released, and who decides. Would change the outcome of the scenario "A change whose tests fail is not released".
-2. Whether tests may use customer or production data, and how Business Support's privacy and security policies apply. Needs agreement from `bss-data-management-security`.
+1. Settled (Product Development 7): a failing change is never released; a change goes to DevOps only after the Product engineer approves it and its tests pass; a broken test is fixed as its own change.
+2. Settled (Product Development 15): tests use synthetic or masked data; anything else needs an exception in Security policy & risk. Needs agreement from `bss-data-management-security`.
 3. Whether the Technical Team's tooling for a mandatory change carries tests the team must run, and whether results show the change done.
 4. Who approves a drafted test beyond the accountable role.
 5. Whether accessibility checks and the Technical Team's pipeline ontology checks are part of this capability.

@@ -10,6 +10,13 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
 ---
 
 # Team decision record
@@ -38,7 +45,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, with **determinis
 
 ## Starts when
 
-The team has reached a collective decision by consensus ([Consensus decision-making](consensus-decision-making.md), `pt:capability/consensus-decision-making`, whose entry says recording the decision "is a separate candidate capability ..., not part of this one"). In `pt:journey/bonus-structure-and-payout` this is stage 3, "Agreement of the structure and allocations by consensus": the team's agreement of its bonus structure and of the resulting allocations is recorded.
+The team has reached a collective decision by consensus ([Consensus decision-making](consensus-decision-making.md), `pt:capability/consensus-decision-making`, whose entry says recording the decision "is a separate candidate capability ..., not part of this one"). In `pt:journey/bonus-structure-and-payout` this is stage 3, "Agreement of the structure and allocations by consensus": the team's agreement of its bonus structure and the split is recorded; per-member allocations are kept in Profit participation allocation's own record, never here (steward survey, Finance 4). The record also holds the team's consensus on a launch and on a product brand, readable by Marketing (Go-to-Market 10 and 12), and is the business-decision record an architecture decision record links to (Go-to-Market 20).
 
 ## Ends when
 
@@ -52,10 +59,13 @@ Settled by the sources:
 - **Outcome of consensus facilitation or of an escalation.** For a hiring decision, such an outcome is direction and only returns the matter to the team (decision of 5 December 2026, Management domain map, Decisions from review; Consensus decision-making contract, guarantee 8). It is therefore not recorded as a decision of the team. Whether the same holds for other matters, a bonus decision included, is not recorded (open question 8).
 - **Wording not confirmed.** A drafted entry does not stand as the team's record until its wording has been confirmed (graph, mode reason; candidate).
 - **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself"; "Records management & retention sets the rules and whoever holds the record carries them out" (Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"). The decision record is not disposed of while a hold covers it.
+- **What the record holds.** Every decision that binds the team, including those it receives (such as a declared emergency's binding decision), each with a stable id others can link to; a received decision is marked as received and is not the team's own consensus (steward survey, Management 7, 7 December 2026).
+- **Reopening.** A recorded decision, including one found to rest on wrong information, is reopened only by the team's consensus (steward survey, Management 7).
+- **A pilot invitation from the Technical Team.** The team accepts or declines an open invitation to host a pilot (`tech:capability/research-method-piloting`) by its own consensus, with no gate and no obligation; the decision is recorded here, in Team decision record, and reached in Consensus decision-making. `pt-management` names this capability as the one that records the decision, as the final set asks (open register, tech-055); the hosting team keeps recordings and transcripts under `pt:capability/research-privacy-safeguards`.
 
 Not settled; each is an open question below:
 
-- How a recorded decision is revisited, changed or replaced, and whether a decision has a status.
+- Whether a decision has a status, and how a replaced decision points to its successor.
 - How long the decision record is kept.
 - What the entry for a bonus decision holds about named members (see Personal data).
 - Whether the record shows that a member had a personal stake in the decision.
@@ -89,15 +99,15 @@ Whether an entry holds personal data depends on the decision. A bonus structure 
 
 ## Open questions
 
-1. **Revisiting and status.** The graph says members can "find and revisit" decisions. No source says how a decision is revisited, changed or replaced, whether that needs a new consensus decision, or whether an entry carries a status (the Business Support Team's log records "their status"; the Product Team's description does not).
+1. **Revisiting and status.** Settled in part: a decision is reopened only by the team's consensus (steward survey, Management 7). Still open: whether an entry carries a status (the Business Support Team's log records "their status"; the Product Team's description does not).
 2. **Who confirms the wording.** The graph's reason says "members must confirm"; the accountable candidate role is the Consensus facilitator. Whether one member, the facilitator or every member must confirm is not recorded. The specification avoids depending on the answer.
 3. **Retention period.** The retention schedule reaches the team's decision record, but no period for it is recorded and the schedule's content is not in the repository. Whether a record of bonus allocations must be kept as a pay record under US or Canadian law is not sourced (notes, evidence needed).
-4. **Bonus allocations of named members.** Whether the decision record holds each member's allocation, or only the agreed structure with the allocations held in Profit participation allocation; and who in the team may read such an entry.
+4. Settled: **bonus allocations of named members** are not held here; the record holds only the structure and the split (steward survey, Finance 4, 7 December 2026).
 5. **No context-map row carries the retention schedule or a legal hold** from Records management & retention (Business Support Team) to Consensus decisions & escalation, in either team's context map.
 6. **No context-map row carries a recorded decision** from Consensus decisions & escalation to Profit participation allocation (Finance domain). The only row out of this subdomain inside the team is "team decisions" to Product roadmap & improvement.
-7. **One recording or two.** Whether the outcome recorded in Consensus decision-making and the entry here are one act or two is not settled (review notes, `../../domain-models/reviews/member-hiring-phase-8.md`; the same question is open in the Business Support Team).
-8. **Matters left undecided, escalated or returned with direction.** Whether the record also shows that a matter is undecided, was taken to the Management Team, or came back with direction is not recorded; the emergency journey uses this capability to record "the decisions taken", which are the Management Team's binding decisions and not the team's own.
+7. Settled: **one recording, not two.** A consensus outcome is the entry in this record, as part of Consensus decision-making, with no separate recording act after consensus (conflict 8, `OUTCOME.md`, answer A, 9 December 2026). This record stays as the home of every binding decision with a stable id, including received decisions, which are no consensus act.
+8. **Matters left undecided, escalated or returned with direction.** Settled for received decisions: the record holds the Management Team's binding decisions in a declared emergency, marked as received (steward survey, Management 7). Still open: whether it shows that a matter is undecided, was taken to the Management Team, or came back with direction.
 9. **A member's personal stake.** The journey's stage 3 carries the gap "How a member's own interest in a bonus allocation is handled is not stated beyond the conflict-of-interest rule." The rule comes from the Management Team (context map: "Code of conduct and conflict-of-interest rule", into the Product Team) and its content is not in a catalog. Whether the decision record shows a declared interest, or that a member stood aside, is not recorded.
 10. **"Within limits set by the Management Team."** The graph description names such decisions; no source says whether the entry must state the limit the decision was taken within, or whether anyone outside the team reads the record (the context map's row "limits, contract signature, escalations" does not say).
-11. **Does payout rest on the record?** Stage 4 sends the bonus allocations for payout. No source says whether Bonus payout (Management Team) relies on the recorded decision or only on the allocations sent by Bonus structure design.
+11. Settled: **payout does not rest on the record.** Profit participation allocation sends the allocations from its own record to Payroll & benefits (steward survey, Finance 4).
 12. **Role question, parked:** who holds the Consensus facilitator role, and whether it rotates, is a role question for the Management domain map's open questions.

@@ -21,6 +21,11 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
 ---
 
 # Service credit and refund decisions: capability contract
@@ -35,7 +40,7 @@ Promises a customer that a request for a credit or refund, or a case that sugges
 | What the contract obliges | The signed contract's terms and the service levels promised to the customer | Sales & customer contracts (customer contract register; graph: "source of the signed contract and the service levels promised, from the contract register"). Open: no context-map row (open question 3) | Open, as above | always |
 | Advice on what the contract obliges | The approved written advice | Contract support, Business Support Team (context map, section 4: "Advice on what a contract obliges when a service credit or refund is considered") | Open, as above | when the team asks for it |
 | Advice on the financial effect | What the credit or refund does to the team's revenue and results | Pricing, budgeting & expense advisory, Business Support Team (context map, section 4: "Advice on the financial effect of a service credit or refund") | no | when the team asks for it |
-| The team pricing limit | The published limit credits and refunds fall under | Governance (Management Team) sets it; Service catalog & service levels (Business Support Team) publishes it. Open: its value, what it measures, and no context-map row brings it to Customer success & accounts (open questions 1 and 3) | no | Open |
+| The team pricing limit | The published limit credits and refunds fall under, read by the one limit check against the value published in the service catalog (steward survey, Finance 11) | Governance (Management Team) sets it; Service catalog & service levels (Business Support Team) publishes it. Open: its value, what it measures, and no context-map row brings it to Customer success & accounts (open questions 1 and 3) | no | Open |
 | The approval of the decision | Approved or declined | Customer success partner | no | before anything is passed on |
 
 ## Outputs
@@ -45,13 +50,15 @@ Promises a customer that a request for a credit or refund, or a case that sugges
 | The credit or refund case | The request or case, what the contract obliges, any advice received and the recommended decision | Customer success partner | Open, as above |
 | The decided credit or refund | That the team has decided a service credit or refund for a customer, and what it is (context map, section 4: "Service credits and refunds the team has decided, to be issued through central billing"). Open: what it carries (open question 6) | Revenue collection & billing operations, Management Team ([cross-domain contract](customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided.md)) | Open, as above |
 | The decision, for the customer | What was decided on the request | External party: customers. Open: how and where it is communicated (open question 7) | Open, as above |
-| The cost of decided credits and refunds | What the credits and refunds decided here cost | Team budget & P&L (graph: "tracking of the cost of credits and refunds against the budget"). Open: no context-map row (open question 4) | Open: no, if only totals are carried |
+| An above-limit credit or refund, for decision | A credit or refund the team plans that is above the team pricing limit | The Management Team, which decides it, as for signature (steward survey, Finance 11). Open: which subdomain receives it and no context-map row carries it | Open, as above |
+
+No output carries the cost of decided credits and refunds: an issued credit or refund reaches the team from the books as a cost that reduces net subscription profit (steward survey, Finance 10).
 
 ## Preconditions
 
 1. There is a case: a customer has asked for a credit or refund, or a missed service level or complaint suggests one is owed (scenario "A credit or refund decided within the team pricing limit is passed to central billing to issue", first Given).
 2. To pass a decided credit or refund on: the Customer success partner has approved the decision (scenario "Nothing is passed on until a person has approved the decision").
-3. To pass a decided credit or refund on: it is within the team pricing limit (scenario "A credit or refund decided within the team pricing limit is passed to central billing to issue"; [credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), point 2; `bss:capability/delegated-limits-publication` publishes the limit). Open: the limit has no value and what it measures is not defined, so this cannot be checked today (open question 1).
+3. To pass a decided credit or refund on: it is within the team pricing limit, by the one limit check against the value published in the service catalog (scenario "A credit or refund decided within the team pricing limit is passed to central billing to issue"; [credit and refund rule](../policies/team-decides-service-credits-and-refunds.md), point 2; `bss:capability/delegated-limits-publication` publishes the limit; steward survey, Finance 11). Open: the limit has no value and what it measures is not defined, so this cannot be checked today (open question 1).
 
 ## Guarantees
 
@@ -62,10 +69,14 @@ Promises a customer that a request for a credit or refund, or a case that sugges
 5. Business Support's advice is neither a condition of the decision nor a decision: the team decides with or without it ("Business Support's advice does not decide").
 6. No separate limit is applied to credits and refunds ("Credits and refunds fall under the team pricing limit and no other").
 7. Nothing is treated as within or above the team pricing limit by assumption, and the limit is not set, changed or waived here (entry, Exceptions and open question 1; no scenario, because the limit has no value).
+8. A credit or refund above the team pricing limit may be planned here but is decided by the Management Team, as for signature; nothing above the limit is passed to central billing on the team's decision ("A credit or refund above the team pricing limit goes to the Management Team"; steward survey, Finance 11).
+9. A decision commits no spend outside the team's agreed budget: nothing commits spend until the agreed budget holds it ("A decision commits no spend the agreed budget does not hold"; steward survey, Finance 7).
+10. At a product's wind-down, unused prepayments are refunded by rule under the retirement decision and are not decided here; discretionary credits are still decided here until the team is gone, and by Product portfolio management (Management Team) after that ("At a wind-down, refunds of unused prepayments are not decided here"; steward survey, Finance & Investor Relations 7).
+11. A service credit after a breach, including a credit in a settlement, is decided here within the team pricing limit and above the limit by the Management Team (guarantee 8); no separate capability decides it ("A service credit after a breach is decided here within the team pricing limit"; open register, pt-056). Telling customers of the breach is not done here: it is `pt:capability/customer-breach-notice-delivery`.
 
 ## Error behaviour
 
-`pt.not-found.customer-contract-not-in-register` and `pt.not-permitted.matter-reserved-outside-team` exist; the other codes are new with this contract and are proposed in the notes. No scenario covers the `undecided` and `not-found` rows; the `undecided` ones stop and raise the open question.
+`pt.not-found.customer-contract-not-in-register` and `pt.not-permitted.matter-reserved-outside-team` exist; the other codes are new with this contract and are proposed in the notes. `pt.not-ready.above-limit-item-not-decided` is proposed by `pt-finance` (steward survey, Finance 11) and is defined in errors.md. No code is defined for a decision that would commit spend the agreed budget does not hold (guarantee 9; open question 11). No scenario covers the `undecided` and `not-found` rows; the `undecided` ones stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -73,14 +84,16 @@ Promises a customer that a request for a credit or refund, or a case that sugges
 | What the contract obliges is to be read and the customer's contract is not in the register | `pt.not-found.customer-contract-not-in-register` | Nothing is assumed about what the contract obliges | Has the register brought up to date in Sales & customer contracts |
 | A credit or refund is to be passed on and the Customer success partner has not approved the decision | `pt.not-ready.credit-or-refund-decision-not-approved` | Nothing is passed to central billing (guarantee 2) | Has the Customer success partner approve or decline it |
 | The Customer success partner declines the recommended decision | `pt.declined.credit-or-refund-recommendation-not-accepted` | The recommendation does not stand; nothing is passed on | Has the case assessed again |
-| It must be said whether a credit or refund is within the team pricing limit and the limit has no value or measure, or the credit or refund is above it | `pt.undecided.credit-or-refund-against-pricing-limit` | Nothing is treated as within or above the limit by assumption (guarantee 7) | Stops and raises the open question (open question 1) |
+| It must be said whether a credit or refund is within the team pricing limit and the limit has no value or measure | `pt.undecided.credit-or-refund-against-pricing-limit` | Nothing is treated as within or above the limit by assumption (guarantee 7) | Stops and raises the open question (open question 1) |
+| A planned credit or refund is above the team pricing limit and the Management Team has not decided it | `pt.not-ready.above-limit-item-not-decided` | Nothing is passed to central billing on the team's decision (guarantee 8) | Sends it to the Management Team to decide |
+| A refund of unused prepayments at a product's wind-down is asked to be decided here | `pt.not-permitted.matter-reserved-outside-team` | Nothing is decided here; the refund follows the rule under the retirement decision (guarantee 10) | Leaves it to the retirement decision's rule |
 | A separate limit for credits and refunds is asked for | `pt.declined.no-separate-limit-for-credits-and-refunds` | None is applied (guarantee 6) | Uses the team pricing limit |
 | The capability is asked to set, change or waive the team pricing limit | `pt.not-permitted.matter-reserved-outside-team` | The limit is unchanged (guarantee 7) | Takes it to Governance (Management Team) |
 | The capability is asked to issue the credit or refund itself | `pt.not-permitted.credit-or-refund-issued-through-central-billing` | Nothing is issued here (guarantee 3) | Passes the decision to Revenue collection & billing operations |
 | A decision is held back, or treated as made, on the ground of Business Support's advice alone | `pt.not-permitted.credit-or-refund-advice-is-not-a-decision` | The decision stays with the team (guarantee 5) | Decides in Customer success & accounts |
 | A case is looked for and none is held | `pt.not-found.credit-or-refund-case-not-found` | Nothing is changed | Checks whether the request was recorded |
-| The contract's terms, the published limit or the cost of decided credits and refunds is to cross a domain boundary and no agreed message carries it | `pt.undecided.credit-or-refund-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open questions 3 and 4) |
-| A credit or refund is due at a subscription's ending or at a product's retirement, sale or spin-off and no rule says who decides it | `pt.undecided.credit-or-refund-at-ending-or-wind-down` | Nothing is decided on an assumed rule | Stops and raises the open question (open question 8) |
+| The contract's terms or the published limit is to cross a domain boundary and no agreed message carries it | `pt.undecided.credit-or-refund-handover-not-agreed` | Nothing passes on an unrecorded link | Stops and raises the open question (open question 3) |
+| A credit or refund is due at a single subscription's ending, or at a product's sale or spin-off, and no rule says who decides it | `pt.undecided.credit-or-refund-at-ending-or-wind-down` | Nothing is decided on an assumed rule | Stops and raises the open question (open question 8) |
 
 ## Rules enforced
 
@@ -98,7 +111,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/budg
 | --- | --- | --- | --- |
 | Refund and credit issuance (`mgmt:capability/refund-and-credit-issuance`) | requires | Service credit and refund decisions | That contract's precondition 1 ("A Product Team has decided the credit or refund in Customer success & accounts") holds only because this capability produced the decision |
 | Service credit and refund decisions | parallel_with | Credit and refund advice (`bss:capability/credit-and-refund-advice`) | Both are stage 2; the advice is not a condition of the decision (guarantee 5), so no `requires` |
-| Service credit and refund decisions | precedes | Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) | Stage 2 before stage 3. Mere order: that contract's input "The cost of service credits and refunds" is open, with no row behind it |
+| Service credit and refund decisions | precedes | Budget tracking and variance (`pt:capability/budget-tracking-and-variance`) | Stage 2 before stage 3. Mere order: the cost reaches the budget from the books once issued, not from this capability (steward survey, Finance 10) |
 
 ## Links
 
@@ -110,13 +123,14 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/budg
 
 ## Open questions
 
-1. The team pricing limit has no value and no stated measure; whether a credit or refund is within it cannot be checked, and what happens to one above it is not stated. Precondition 3 cannot be tested until then.
+1. The team pricing limit has no value and no stated measure; whether a credit or refund is within it cannot be checked. Precondition 3 cannot be tested until then. What happens to one above it is settled (steward survey, Finance 11: the Management Team decides it); which Management subdomain receives it, and the row that carries it, are not.
 2. Whether the decision is the Customer success partner's alone or the team's by consensus, for all cases or some.
 3. No context-map row brings the contract's terms and promised service levels, or the published team pricing limit, to Customer success & accounts.
-4. No context-map row carries the cost of decided credits and refunds to Team budget & P&L; whether it reaches the budget from here or from the books once issued is not recorded. Needs agreement from `pt-finance` and `mgmt-finance-investor-relations`.
+4. Settled (steward survey, Finance 10): an issued credit or refund reaches the team from the books as a cost; nothing is sent from here to Team budget & P&L.
 5. Whether anything comes back from central billing (issued, failed, returned). The row is one-way.
 6. What the decided credit or refund carries, and what "service credit" and "refund" consist of.
 7. How the decision is communicated to the customer, and whether that is part of this capability.
-8. Who decides a credit or refund due at a subscription's ending, and the final ones at a product's wind-down.
+8. Who decides a credit or refund due at a single subscription's ending, or at a product's sale or spin-off. At a wind-down it is settled (steward survey, Finance & Investor Relations 7): unused prepayments are refunded by rule under the retirement decision, discretionary credits stay here until the team is gone (then Product portfolio management), and billing ends after the refunds.
 9. Whether the two pieces of advice arrive as one answer or two.
 10. Guarantee 7 has no scenario. No legal point is stated; US federal and state law (states not listed) and Canadian federal and provincial law on refunds and consumer protection would bear on the decision and no source is in the RAG.
+11. How a decision is checked against the agreed budget before it commits spend (Finance 7), and what error is returned when the budget does not hold it; no code is defined.

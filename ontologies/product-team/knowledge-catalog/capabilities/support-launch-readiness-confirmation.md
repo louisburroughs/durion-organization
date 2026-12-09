@@ -1,0 +1,78 @@
+---
+id: pt:catalog/capability/support-launch-readiness-confirmation
+status: draft
+steward: TBD
+version: 0.1.0
+graph_nodes: [pt:capability/support-launch-readiness-confirmation]
+sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
+  - ontologies/management/domain-models/reviews/open-register/round-1/pt-customer-experience.md (pt-109)
+  - ontologies/management/domain-models/reviews/open-register/round-2/pt-customer-experience.md (pt-109)
+  - ontologies/product-team/domain-models/domain-map.md (Customer Experience, Customer support)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/journey-map.md (Preparing customers and support for a release)
+  - pt:catalog/capability/support-service-design
+  - pt:catalog/capability/user-guide-and-help-content-authoring
+---
+
+# Support launch readiness confirmation
+
+Confirming explicitly, for a launch or major release, that support is ready: the support service design is agreed, help content is published and the limits for AI answering are set. (Proposed description; candidate capability added by the open register, pt-109; `props.basis: proposal`.)
+
+## Where it sits
+
+Customer support subdomain, Customer Experience domain, Product Team. (A subdomain says where the responsibility lives; it does not act.) Each area confirms its own readiness explicitly (Go-to-Market 10): education readiness is already confirmed by `pt:capability/user-guide-and-help-content-authoring` (guarantee 6), sales readiness by `pt:capability/sales-readiness-confirmation` (Sales & customer contracts, `pt-go-to-market`), and support readiness here.
+
+## Roles
+
+Candidates from the graph; none is agreed.
+
+- Accountable: Support specialist (`pt:role/support-specialist`).
+
+## How it is done
+
+Proposed. Mode: AI-led and human-approved, with deterministic as secondary mode. Provider: in-house. Reason: the checks (the design is agreed, help content is published, the limits are set) run from records; a person confirms readiness, because the launch depends on it.
+
+## Starts when
+
+Launch coordination asks Customer Experience to prepare for a launch or major release, and the support stage ("Readiness of support") of `pt:journey/release-education-readiness` is reached (open register, pt-109; Customer Experience 10: the launch reaches support and training readiness only through that journey).
+
+## Ends when
+
+Support's readiness is confirmed, or support is recorded as not ready, with the reason, to Product launch coordination through the journey's last stage.
+
+## Exceptions
+
+Settled by the decision (open register, pt-109):
+
+- It confirms that the support service design is agreed (`pt.not-ready.support-service-design-not-agreed` otherwise), that help content is published, and that the agents' limits are set.
+- Launch coordination reaches it only through `pt:journey/release-education-readiness`, not directly.
+- Whether to wait or go without a readiness is the team's decision (Go-to-Market 10); this capability only confirms or reports.
+- The billing setup is a condition of sales readiness, not of this capability.
+
+Not settled; each is an open question:
+
+- What "ready" means in full (`pt.undecided.launch-readiness-criteria`; policy content).
+- Which mode and realization the team finally chooses: both are proposals here.
+
+## Rules it depends on
+
+- No catalog rule states it; it rests on the open register decision pt-109 and on Go-to-Market 10 and Customer Experience 10.
+
+## Used by
+
+- `pt:journey/release-education-readiness`, stage 3, "Readiness of support" (the graph change is listed in the notes).
+
+## Specification
+
+[`../specifications/support-launch-readiness-confirmation.feature`](../specifications/support-launch-readiness-confirmation.feature)
+
+## Contract
+
+[`../contracts/support-launch-readiness-confirmation.md`](../contracts/support-launch-readiness-confirmation.md) (draft).
+
+## Open questions
+
+1. What "ready" means in full for support; the three checks are the decided minimum.
+2. Whether the confirmation is recorded on a context-map row to Product launch coordination: the journey's last stage hands the result back (`pt.undecided.launch-readiness-handover-not-agreed`).

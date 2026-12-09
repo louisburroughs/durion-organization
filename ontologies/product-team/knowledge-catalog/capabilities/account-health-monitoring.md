@@ -17,6 +17,8 @@ sources:
   - pt:catalog/contract/renewal-management
   - pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-096)
 ---
 
 # Account health monitoring
@@ -58,6 +60,8 @@ Settled by the sources:
 - An account's service has been stopped for non-payment. The account's health shows it, and the team takes no step on billing: Revenue collection & billing operations stops and resumes service and tells the customer; "the Product Team does not act but can see what has happened to its customers" (domain map, Decisions from review; [subscription fees rule](../policies/subscription-fees-by-card-on-file-or-prepayment.md)).
 - A flag is treated as a decision on the account. It is not: renewal, expansion, a credit or refund, recovery actions and off-boarding each sit in their own capability with their own approvals (graph; *Recovering an at-risk account*, stages 2 to 4).
 - Account health is asked for as the product's health. It is not: the health judgement of the product is the Continuity steward's, in Product health assessment (`pt:catalog/contract/product-health-assessment`; glossary, *Health judgement*).
+
+- **Account health reaches the roadmap only aggregated.** It crosses into Product roadmap & improvement aggregated, without personal data (steward survey, Product Evolution 19; `pt-product-evolution` agrees to the context-map row, open register pt-096).
 
 Not settled; each is an open question:
 

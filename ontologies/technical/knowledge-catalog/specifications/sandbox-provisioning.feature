@@ -7,12 +7,12 @@
 #          ontologies/technical/domain-models/context-map.md (Tools-development sandboxes to Technology
 #          research & experiments), ontologies/technical/domain-models/journey-map.md (Providing a
 #          tools-development sandbox; Onboarding and assessing a new hire placed in the Technical Team, stage 3),
-#          tech:catalog/contract/new-hire-onboarding (precondition 3)
+#          tech:catalog/contract/new-hire-onboarding (precondition 3),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 14)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
-# Not covered, because undecided: how a need for a sandbox reaches the capability; where giving a person
-# access to a sandbox sits (here, or Business Support's Access provisioning); which data may enter a sandbox;
-# where sandbox infrastructure comes from; what a sandbox definition holds; joint experiments with a
-# Product Team or a research partner.
+# Not covered, because undecided: how a need for a sandbox reaches the capability; what Business Support's
+# policy allows into a sandbox; where sandbox infrastructure comes from; what a sandbox definition holds;
+# joint experiments with a Product Team or a research partner.
 # See Open questions in capabilities/sandbox-provisioning.md.
 Feature: Sandbox provisioning
 
@@ -25,9 +25,24 @@ Feature: Sandbox provisioning
 
   Scenario: A lab environment is ready for a person being onboarded
     Given a person placed in the Technical Team is to be introduced to the lab environment
+    And Identity & access management has granted the person access to an existing tools-development sandbox
     When the lab environment is provisioned for the person
     Then a lab environment is ready for the person
     And the Onboarding guide can learn that it is ready
+
+  Scenario: A person being onboarded joins an existing sandbox, with access granted in Identity & access management
+    Given a person placed in the Technical Team is to be introduced to the lab environment
+    When Sandbox provisioning makes the lab-access request
+    Then the request names an existing tools-development sandbox for the person to join
+    And the request goes to Identity & access management, which grants the access
+    And no new sandbox is set up for the person
+    And Sandbox provisioning grants no access itself
+
+  Scenario: A lab environment is not shown as ready before the access is granted
+    Given a lab-access request has been made for a person being onboarded
+    And Identity & access management has not granted the access
+    When the lab environment is to be shown as ready for the person
+    Then it is not shown as ready
 
   Scenario: Nothing that is provisioned is production
     Given a sandbox is needed in the Technical Team

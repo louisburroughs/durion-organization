@@ -13,6 +13,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - mgmt:catalog/policy/hiring-within-corporate-procedures
   - mgmt:catalog/policy/published-roles-and-base-pay
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 15)
 ---
 
 # Workforce planning
@@ -23,7 +25,7 @@ Plans the numbers and kinds of roles the company as a whole will need, and adjus
 
 Talent acquisition subdomain, Human Resources domain, Management Team, by decision ("Who owns people strategy, workforce planning, collective redundancy and outplacement?", Management domain map, Decisions from review). (A subdomain says where the responsibility lives; it does not act.) The role frameworks and the hiring procedures the plan leads to changing are capabilities of their own in the same subdomain: [Role and pay frameworks](role-and-pay-frameworks.md) and [Hiring procedures](hiring-procedures.md). Collective measures, where the plan leads to them, sit in Employment & separation.
 
-The graph relates the capability to Product portfolio management ("source of the product and Product Team plans that drive staffing needs"), Capital planning ("source of the funding envelopes the plan must fit"), the Product Team's Membership & hiring ("source of the team's own hiring intentions, the hiring decision staying with the team") and Employment & separation ("destination of the plan where it leads to collective measures").
+The graph relates the capability to Product portfolio management ("source of the product and Product Team plans that drive staffing needs"), Capital planning ("source of the funding envelopes the plan must fit"; since steward survey Human Resources 15 the plan takes the portfolio's team capacity needs, not funding envelopes, and Capital planning receives the gap of a plan cut to fit), the Product Team's Membership & hiring ("source of the team's own hiring intentions, the hiring decision staying with the team") and Employment & separation ("destination of the plan where it leads to collective measures").
 
 ## Roles
 
@@ -43,20 +45,21 @@ The corporate strategy, the product portfolio plan or the funding envelopes chan
 
 ## Ends when
 
-A draft workforce plan approved by the accountable role has been put to the Management Team, the team has agreed it (journey stage 5), and the changes it calls for have been passed on: to the role and pay frameworks and the hiring procedures, and to Employment & separation where the plan leads to collective measures (journey stage 6 and "Leads to"). The journey's outcome: an agreed people strategy and workforce plan, carried into role frameworks, pay, benefits and, where needed, collective measures.
+A draft workforce plan has been put to the Management Team and the team has agreed it by consensus, its only approval (journey stage 5; steward survey Human Resources 15), and the changes it calls for have been passed on: to the role and pay frameworks and the hiring procedures, and to Employment & separation where the plan leads to collective measures (journey stage 6 and "Leads to"). The journey's outcome: an agreed people strategy and workforce plan, carried into role frameworks, pay, benefits and, where needed, collective measures.
 
 ## Exceptions
 
 Settled by the sources:
 
 - The plan does not decide a team's hiring. Hiring decisions stay with the teams ([hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md), point 1), so the plan opens no vacancy, selects nobody and approves or declines no team's intention.
-- A draft the accountable role does not approve does not stand as a workforce plan and is not put to the Management Team (graph, mode reason: "a role holder approves the plan and any framework changes").
+- The Management Team's consensus is the only approval of the plan; no role holder approves it first (steward survey Human Resources 15). The graph's mode reason ("a role holder approves the plan") states the old position.
 - A plan the Management Team has not agreed is not carried into the frameworks, the procedures or collective measures (journey stages 5 and 6).
+- The plan takes the portfolio's team capacity needs, not funding envelopes. A plan that does not fit is cut, and the gap goes to Capital planning (steward survey Human Resources 15).
+- The plan informs the teams and binds none: a team's own need or hiring intention may differ from it (steward survey Human Resources 15).
+- The signal of a collective measure comes here; workforce planning sizes the measure in aggregate and passes it to Collective separation measures, which names the people (steward survey Human Resources 3).
 
 Not settled; each is an open question:
 
-- The staffing needs the portfolio plans and the teams' intentions point to do not fit the funding envelopes. The graph says the plan "must fit" them; nothing says what gives way.
-- A team's own need or hiring intention differs from the plan. No source says how the two relate (the same question is open in [need identification](common-need-identification.md), open question 2).
 - The Management Team does not reach consensus on the plan. The deadlock route for the Management Team's own decisions is recorded (coaching by Business Support, then the CEO or the CTO); whether it applies to the plan as to any other decision is not stated.
 - An input changes after the plan is agreed and before the next cycle.
 
@@ -89,11 +92,11 @@ No new rule was written: no domain map, decision or operating-model passage stat
 ## Open questions
 
 1. **How the teams' own staffing intentions are gathered without becoming an approval gate** is not decided (journey stage 2, gap). Until it is, the plan can state what teams intend only as an input whose form is open.
-2. **How the workforce plan bears on a team's own need or hiring decision** (information only, or a constraint) is not recorded. The same question stands in the need-identification slot and in Business Support's and the Technical Team's entries.
-3. **What happens when the needs do not fit the funding envelopes**: whether the plan is cut to the envelopes, the envelopes are reopened with Capital planning, or the teams are asked again.
-4. **The role holder's approval and the Management Team's agreement.** The graph has a role holder approving the plan and any framework changes; the journey has the Management Team agreeing the plan by consensus. This entry reads them as two steps (approval of the draft, then agreement); no source says so.
+2. **Closed** (steward survey Human Resources 15): the plan informs and binds none. The need-identification slot and Business Support's and the Technical Team's entries still state it as open.
+3. **Closed** (steward survey Human Resources 15): the plan is cut and the gap goes to Capital planning. What it must fit, once envelopes are not its input, is not stated.
+4. **Closed** (steward survey Human Resources 15): the Management Team's consensus is the only approval. The graph's mode reason and the journey still show a role holder's approval.
 5. **Whether carrying the plan into the frameworks and procedures belongs to this capability** (its description says it "adjusts" them) or to Role and pay frameworks and Hiring procedures, which stage 6 of the journey uses. This entry has workforce planning pass on the changes called for and the other two capabilities make them.
 6. **What the plan holds and for how long**: its horizon, its planning cycle, whether it is stated per team, per product or per country or region, and whether it counts positions, roles or both. Nothing is recorded.
-7. **Personal data.** The plan is of roles and numbers. In `mgmt:journey/collective-separation` (stage 2) the capability is used to identify who is affected, which is about people; whether that identification belongs here or in Collective separation measures is open, and it would change whether this capability touches personal data. Whether small numbers in a plan can identify a person is also not addressed.
+7. **Personal data.** The plan is of roles and numbers. Identifying who is affected by a collective measure sits in Collective separation measures; this capability sizes the measure in aggregate (steward survey Human Resources 3), so it touches no personal data. Whether small numbers in a plan can identify a person is not addressed.
 8. **Who may see the plan.** Whether the agreed plan is published to the teams, as the frameworks are, is not recorded. The Business Support and Technical journeys use it; no context-map row carries it to them, to the Management Team's own Membership & hiring or to Workplace technology & support.
 9. **Legal points with no source in the RAG** (US federal and the states involved first, which are not listed; then Canada): whether a plan to reduce roles brings notice or consultation duties before it is agreed, and whether planning by role and number raises equal-opportunity points. Nothing is stated here; see the notes for the evidence needed.

@@ -5,19 +5,45 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Responsibilities & TMLUs),
 #          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stages 3 to 5),
 #          ontologies/business-support/knowledge-graph/graph.yaml (mode, mode reason and roles of the capability),
-#          bss:catalog/contract/new-member-onboarding (guarantees 1 and 2)
+#          bss:catalog/contract/new-member-onboarding (guarantees 1 and 2),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Coaching & Advice 5)
 # rules: none in a catalog; see capabilities/responsibility-allocation.md
-# Not covered, because undecided: whether an allocation needs the team's consensus; what happens when the
-# member and the rest of the team do not agree, or no member takes a responsibility; where the list of the
-# team's responsibilities comes from; the return of responsibilities after a long absence.
+# Decided 7 December 2026 (steward survey, Team Management 5): a new or transferred member's first responsibilities
+# are allocated by the team's consensus, before the first TMLU is negotiated.
+# Decided 7 December 2026 (steward survey, Coaching & Advice 5): in every journey, a rebuilt team included, the
+# team's needs are identified before responsibilities are allocated.
+# Not covered, because undecided: whether allocations outside onboarding and reallocation need the team's consensus;
+# what happens when the member and the rest of the team do not agree, or no member takes a responsibility; where the
+# list of the team's responsibilities comes from; the return of responsibilities after a long absence.
 Feature: Responsibility allocation
 
-  Scenario: A new member's first responsibilities are allocated by agreement
+  Scenario: A new member's first responsibilities are allocated by the team's consensus
     Given a new member of the Business Support Team has been passed on from onboarding for first responsibilities
-    When the new member agrees with the rest of the team which of the team's responsibilities the member carries
+    When the new member agrees to carry them and the team agrees the allocation by consensus
     Then the allocation is held in the team's own records
     And the negotiation of the member's first TMLU can rely on it
     And the Business Support work coordinator can match the team's planned work to it
+
+  # Steward survey, Team Management 5 (7 December 2026).
+  Scenario: First responsibilities come before the first TMLU, for a transferred member too
+    Given a member has arrived in the Business Support Team by transfer from the Technical Team
+    When the member's first TMLU is to be negotiated
+    Then the member's first responsibilities are first allocated by the team's consensus
+    And the first TMLU is negotiated only after that allocation
+
+  # Steward survey, Coaching & Advice 5 (7 December 2026).
+  Scenario: The team's needs are identified before responsibilities are allocated
+    Given the Business Support Team has asked TMLU facilitation to support identifying its needs
+    When responsibilities are to be allocated, for a new, transferred or rebuilt team's members
+    Then the team's needs are identified first
+    And the allocation follows them
+
+  Scenario: First responsibilities are not allocated without the team's consensus
+    Given a new member has agreed to carry some of the team's responsibilities
+    And the Business Support Team has not agreed the allocation by consensus
+    When the allocation is to be recorded
+    Then no allocation of first responsibilities is recorded
+    And the negotiation of the first TMLU does not start
 
   Scenario: Nothing is allocated to a member who has not agreed to carry it
     Given a responsibility of the Business Support Team is proposed for a member

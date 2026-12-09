@@ -61,7 +61,7 @@ operations:
       - "pt.not-ready.concept-not-in-catalog"
       - "pt.not-ready.graph-only-node-source-missing"
       - "pt.undecided.product-graph-types-not-agreed"
-      - "pt.undecided.unapproved-entries-in-graph"
+      - "pt.not-ready.proposed-entry-not-approved"
     permission: "pt:permission/knowledge-graph-authoring/propose-graph-change"
     callers:
       roles:
@@ -76,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared graph change may be merged."
     open: true
-    open_note: "Node and edge types and whether unapproved entries become nodes are open (contract open questions 1 and 2)."
+    open_note: "Concept nodes wait for approved meaning (decided 7 December 2026, Product Ontology 2). Still open: node and edge types (contract open question 1)."
 
   - id: "pt:operation/knowledge-graph-authoring/check-graph-change"
     purpose: "Run the validation tooling on the graph with a prepared change, and give the result."

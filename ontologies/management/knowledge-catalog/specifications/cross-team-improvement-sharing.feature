@@ -8,10 +8,11 @@
 #          context maps (Project management with Team & individual coaching, "Kaizen and gemba walks for sharing process
 #          improvements between teams"); ontologies/management/domain-models/journey-map.md ("Improving the Management Team's
 #          own processes", stage 4 and outcome); ontologies/business-support/domain-models/journey-map.md ("Kaizen and gemba
-#          walk", stages 3 and 4); ontologies/management/knowledge-graph/graph.yaml (the capability and its mode reason)
-# Not specified because undecided: who decides what is shown; whether improvements to reserved or confidential processes
-#          may be shown; whether what is shown may show a member's work; the cadence and form of a walk. See Open questions
-#          in capabilities/cross-team-improvement-sharing.md.
+#          walk", stages 3 and 4); ontologies/management/knowledge-graph/graph.yaml (the capability and its mode reason);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4);
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10)
+# Not specified because undecided: whether what is shown may show a member's work; the form of a walk. See
+#          Open questions in capabilities/cross-team-improvement-sharing.md.
 Feature: Cross-team improvement sharing
   Sharing the Management Team's process improvements with the other teams, and taking up theirs,
   through the kaizen and gemba walks organized in Business Support's Team & individual coaching.
@@ -19,9 +20,34 @@ Feature: Cross-team improvement sharing
   Scenario: An agreed improvement in use is shown at a kaizen and gemba walk
     Given the Management Team has agreed an improvement to how it works
     And the improvement is in use in the team
-    And the Improvement walk host has organized a kaizen and gemba walk
-    When the Management Team work coordinator offers the improvement for the walk
-    Then the improvement is shown to the other teams at the walk
+    And the team has decided by consensus to show it
+    When the Management Team work coordinator offers the improvement for a walk
+    Then the improvement is shown to the other teams at a kaizen and gemba walk
+
+  Scenario: An offered improvement states that it is in use and starts a walk
+    Given the team has decided by consensus to show an improvement it has in use
+    When the Management Team work coordinator offers it to Team & individual coaching
+    Then the offer states that the improvement is in use
+    And no separate record of its being in use is kept for the walk
+    And the offer starts a walk organized in Team & individual coaching
+
+  Scenario: The team may decline a walk
+    Given a kaizen and gemba walk is proposed to the Management Team
+    When the team decides not to take part
+    Then nothing of the team's is shown at that walk
+    And only what the team offers ever reaches a walk
+
+  Scenario: An improvement the team has not decided to show is not shown
+    Given the Management Team has an agreed improvement in use
+    And the team has not decided by consensus to show it
+    When the Management Team work coordinator would offer it for a walk
+    Then it is not shown
+
+  Scenario: A process touching reserved authority may be shown without its confidential content
+    Given the team has decided by consensus to show an improvement to a process that touches reserved authority
+    When the improvement is prepared for the walk
+    Then the process is shown
+    And no personnel, investor, legal or deal content is shown
 
   Scenario: An improvement taken back from a walk changes nothing until the team adopts it
     Given another team showed a process improvement at a kaizen and gemba walk

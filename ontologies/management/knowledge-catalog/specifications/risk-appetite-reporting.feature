@@ -4,13 +4,21 @@
 # capability: mgmt:capability/risk-appetite-reporting
 # sources: ontologies/management/domain-models/domain-map.md (Enterprise risk; Organizational well-being),
 #          ontologies/management/domain-models/context-map.md (Enterprise risk to Governance, Risk appetite
-#          reporting; All domains to Risk & Compliance), ontologies/management/knowledge-graph/graph.yaml
+#          reporting; All domains to Risk & Compliance), ontologies/management/knowledge-graph/graph.yaml,
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066, mgmt-071)
 # rules: none in the catalog; the context-map rows above
 # Not covered, because undecided: a position above the risk appetite; reporting when no appetite is set;
-# a report outside the reporting period after a forecast shortfall; reporting when a domain's report is
-# missing; what the approval tests.
+# reporting when a domain's report is missing; what the approval tests.
 # See Open questions in capabilities/risk-appetite-reporting.md.
 Feature: Risk appetite reporting
+
+  Scenario: A shortfall above appetite is reported at once
+    Given Governance has set a risk appetite
+    And Cash flow and treasury management has found a cash shortfall above the risk appetite
+    When the shortfall reaches Enterprise risk
+    Then an immediate report is drafted outside the reporting period
+    And it reaches Governance once the Enterprise risk officer approves it
 
   Scenario: Governance receives the risk position measured against the risk appetite
     Given Governance has set a risk appetite
@@ -40,3 +48,10 @@ Feature: Risk appetite reporting
     When the report reaches Governance
     Then the risk appetite is unchanged
     And setting and checking the risk appetite remain in Governance
+
+  Scenario: The appetite reported against is the one the board has approved
+    Given Governance has drafted the risk appetite from Enterprise risk's input
+    And the board has approved it
+    When the aggregate risk position is reported
+    Then it is measured against the approved appetite
+    And Enterprise risk does not originate the appetite it applies, in the report or in its assessment for Procurement

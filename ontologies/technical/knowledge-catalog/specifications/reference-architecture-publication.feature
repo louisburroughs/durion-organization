@@ -11,11 +11,13 @@
 #          ontologies/technical/domain-models/journey-map.md (Reference architecture from proven pattern to
 #          retirement, outcome and stage 4),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; candidate),
-#          pt:catalog/contract/architecture-and-framework-selection (precondition 2)
+#          pt:catalog/contract/architecture-and-framework-selection (precondition 2),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11 and 12),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049, tech-050)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production (point 1),
 #        tech:catalog/policy/one-register-of-recommendations-and-adoptions (point 1)
 # Not covered, because undecided: what counts as proven, and whether a sandbox demonstration is enough;
-# retirement of a superseded architecture; what a reference architecture contains; whether it is a
+# which role decides between revising and withdrawing a pattern; what a reference architecture contains; whether it is a
 # recommendation the register holds; whether it can become a proposed standard. See Open questions in
 # capabilities/reference-architecture-publication.md.
 Feature: Reference architecture publication
@@ -46,3 +48,18 @@ Feature: Reference architecture publication
     And departing from it needs no exception
     And only a standard approved in the Management Team's Standards subdomain would bind the team
     And no adoption is recorded by publishing it
+
+  Scenario: An architecture is retired when it is no longer proven, is superseded or depends on a withdrawn component or vendor
+    Given a published reference architecture is no longer proven in use, or a published replacement supersedes it, or a component or vendor it depends on is withdrawn
+    When the architecture is considered
+    Then it is retired
+    And Reference architecture publication decides to withdraw it
+    And Pattern catalog curation decides, on notice from it, to revise or withdraw the matching pattern
+
+  Scenario: A retired reference architecture is withdrawn and its adopters are told
+    Given a published reference architecture is retired
+    When it is withdrawn
+    Then it is no longer published for Product Teams
+    And the teams the register shows as having adopted it are told
+    And its observability pattern is revised or withdrawn
+    And Reliability & observability practices is told

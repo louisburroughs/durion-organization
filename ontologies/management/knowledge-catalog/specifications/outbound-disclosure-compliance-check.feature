@@ -6,13 +6,23 @@
 #          ontologies/management/domain-models/context-map.md (sections 2 and 3),
 #          ontologies/management/domain-models/journey-map.md (mgmt:journey/outbound-disclosure-check;
 #          mgmt:journey/capital-raise, stage 3),
-#          ontologies/management/knowledge-graph/graph.yaml (candidate)
+#          ontologies/management/knowledge-graph/graph.yaml (candidate),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company, mgmt:catalog/policy/obligations-published-once-for-every-domain
 # Not covered, because undecided: how the two halves of the gate combine into one decision; which material
-# must pass the gate; material for which no obligation is published; what tells returned for change from
-# stopped; material changed after it was cleared; material that left without passing the gate.
+# other than outward raise documents must pass the gate; material for which no obligation is published; what
+# tells returned for change from stopped; material changed after it was cleared; material that left without
+# passing the gate.
 # See Open questions in capabilities/outbound-disclosure-compliance-check.md.
 Feature: Outbound disclosure compliance check
+
+  Scenario: Every outward raise document passes the check before it is submitted
+    Given outside counsel has prepared an offering filing or a periodic disclosure
+    And New or Existing investor relations is to submit it
+    When the document has not been cleared by this check
+    Then it is not submitted
+    And it is submitted only once Compliance's half of the gate has cleared it
 
   Scenario: Material that meets the published obligations passes Compliance's half of the gate
     Given material for an outside audience has been brought to the disclosure gate
@@ -44,3 +54,10 @@ Feature: Outbound disclosure compliance check
     When the material is checked against legal and regulatory obligations
     Then it is checked against the published version of the obligations register
     And no other list of obligations is used
+
+  Scenario: In a product's sale, the check is a step of stage 7 and release waits for it
+    Given a product is being sold or spun off
+    And material about it is to leave the company at stage 7 of the sale
+    When the material is brought to Compliance's half of the gate
+    Then the check is made as a step of stage 7
+    And the material does not leave the company before the outcome

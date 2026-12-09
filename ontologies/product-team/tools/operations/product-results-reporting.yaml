@@ -5,7 +5,8 @@
 #
 # Kept visible: the team reports and the Management Team decides. No operation
 # here decides funding, sets a funding envelope, agrees or revises a budget, or
-# sends a request for funding beyond the team's budget (no rule covers one).
+# sends a request for funding beyond the team's budget (that is a separate
+# funding request to Product portfolio management: Finance 9).
 
 id: "pt:tools/operations/product-results-reporting"
 status: draft
@@ -31,15 +32,15 @@ operations:
       Team. Figures may be compiled by rule and the report drafted by an AI
       agent. The draft is not the report until the Roadmap steward approves it.
     when_not_to_use: >-
-      Do not use it to ask for funding beyond the team's budget: no rule says
-      how a team asks. It hands nothing to the Management Team and changes no
+      Do not use it to ask for funding beyond the team's budget: that is a
+      separate funding request to Product portfolio management (Finance 9). It hands nothing to the Management Team and changes no
       budget, roadmap or figure in the books.
     inputs:
       - fact: "The product's figures the report is compiled from"
-        from: "open"
+        from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "Which results and which period are not recorded, and no context-map row carries the product P&L here (contract open questions 2 and 3)."
+        note: "The team's P&L arrives as an agreed message from Team budget & P&L (Product Evolution 19); the context-map row is not yet written. Which results and which period are not recorded (contract open questions 2 and 3)."
       - fact: "Usage and results analysis for the report"
         from: "pt:role/business-analyst"
         personal_data: false
@@ -50,10 +51,9 @@ operations:
         to: "pt:role/roadmap-steward"
         personal_data: false
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 5]
     errors:
       - "pt.undecided.product-results-content-undefined"
-      - "pt.undecided.funding-request-route-not-defined"
     permission: "pt:permission/product-results-reporting/propose-product-results-report"
     callers:
       roles:
@@ -174,11 +174,10 @@ operations:
         to: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 5]
     errors:
       - "pt.not-ready.product-results-report-not-approved"
       - "pt.not-found.product-results-report-not-found"
-      - "pt.undecided.funding-request-route-not-defined"
     permission: "pt:permission/product-results-reporting/hand-over-product-results-report"
     callers:
       roles:
@@ -192,7 +191,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the approved product results report goes to Product portfolio management."
     open: true
-    open_note: "Contract open questions 1 and 4: no rule covers a request for funding beyond the team's budget, and whether the team must agree the report by consensus is not recorded."
+    open_note: "Contract open question 4: whether the team must agree the report by consensus is not recorded. A request for funding beyond the team's budget is not sent here (Finance 9)."
 
   - id: "pt:operation/product-results-reporting/record-portfolio-decisions-received"
     purpose: "Record the portfolio decisions, funding and capacity the Management Team has passed to the team, as they were received."
@@ -290,7 +289,7 @@ events:
     operation: "pt:operation/product-results-reporting/hand-over-product-results-report"
 
 open_questions:
-  - "No operation sends a request for funding beyond the team's budget: how a team asks, and which Management capability decides, is for the steward (contract open question 1). A builder cannot serve stage 4 of the budget revision journey until it is answered."
+  - "No operation sends a request for funding beyond the team's budget: it is a separate funding request to Product portfolio management, which decides with Capital planning, and this capability leaves stage 4 of the budget revision journey (Finance 9). Which Product Team capability sends it is not named."
   - "Portfolio decisions, funding and capacity are named as an input fact; their event belongs to the Management Team's side of the cross-domain contract, where no capability is yet recorded as passing them."
   - "The Team governance liaison is a caller because journey stages name the role for submission; the graph gives it no edge to this capability."
   - "The approval on record-portfolio-decisions-received follows the capability's mode; it covers the faithfulness of the record, never the Management Team's decision."

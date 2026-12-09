@@ -26,13 +26,15 @@ operations:
     purpose: "Draft an incident handling or post-incident review practice, for the Reliability practice engineer to accept or decline."
     kind: command
     when_to_use: >-
-      Use it when a new incident practice is needed or an offered one must change. An AI agent may
-      help draft or summarise, in a session a person is driving. The draft is offered to no team
-      until it is accepted.
+      Use it when a new incident practice is needed or an offered one must change, including when
+      a Product Team shares a lesson from its post-incident review, which comes in here directly.
+      An AI agent may help draft or summarise, in a session a person is driving. The draft is
+      offered to no team until it is accepted.
     when_not_to_use: >-
       Do not use it to handle, command or review an incident in a product: that is the Product
       Team's Incident response and Post-incident review. Do not use it to set how incidents are
-      classified, which is undecided.
+      classified, which is undecided, or for a runbook practice, which sits in Reliability practice
+      guidance.
     inputs:
       - fact: "A drafted incident practice"
         from: "tech:subdomain/reliability-observability-practices"
@@ -43,16 +45,23 @@ operations:
         personal_data: false
         required: open
         note: "Open: whether it is needed before acceptance (contract open question 7)."
+      - fact: "A lesson from a team's post-incident review"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: conditional
+        note: "Taken in directly, not through Product Team innovation intake (decision, Delivery Practices & Tooling 3). Whether a lesson can carry personal data is open; the flag stays false until Data Management & Security reviews it."
     outputs:
       - fact: "The drafted practice, awaiting acceptance"
         to: "tech:role/reliability-practice-engineer"
         personal_data: false
+      - fact: "A lesson that concerns a reliability practice or runbooks"
+        to: "tech:capability/reliability-practice-guidance"
+        personal_data: false
     preconditions: [1]
-    guarantees: [2]
+    guarantees: [2, 7, 9]
     errors:
       - "pt.undecided.incident-classification"
       - "tech.undecided.incident-practice-security-and-data-loss-scope"
-      - "pt.undecided.incident-lessons-to-technical-team-not-agreed"
     permission: "tech:permission/incident-practice-guidance/propose-incident-practice"
     callers:
       roles:
@@ -61,7 +70,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Classification, practices for security incidents and data loss, and lessons from teams' reviews are open (contract open questions 2, 4 and 5)."
+    open_note: "Classification and practices for security incidents and data loss are open (contract open questions 2 and 5)."
 
   - id: "tech:operation/incident-practice-guidance/publish-incident-practice"
     purpose: "Accept a drafted incident practice and offer it to every Product Team."
@@ -83,15 +92,14 @@ operations:
         required: always
     outputs:
       - fact: "An offered incident practice"
-        to: "open"
+        to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 3, 4, 5, 6]
+    guarantees: [1, 3, 4, 5, 6, 8]
     errors:
       - "tech.not-found.incident-practice-draft-not-found"
       - "tech.not-ready.incident-practice-not-accepted"
       - "tech.declined.incident-practice-is-not-a-requirement"
-      - "tech.undecided.incident-practice-route-to-sre"
     permission: "tech:permission/incident-practice-guidance/publish-incident-practice"
     callers:
       roles:
@@ -104,7 +112,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted practice is offered to every Product Team."
     open: true
-    open_note: "Which context-map row carries incident practices to SRE, and what is checked before acceptance, are open (contract open questions 3 and 7)."
+    open_note: "What is checked before acceptance is open (contract open question 7). The practice reaches SRE and DevOps on the row 'reliability and observability practices & tooling' (decision, Delivery Practices & Tooling 1)."
 
   - id: "tech:operation/incident-practice-guidance/decline-incident-practice"
     purpose: "Decline a drafted incident practice, so that no team is offered it."
@@ -150,8 +158,9 @@ operations:
     purpose: "List the incident handling and post-incident review practices offered to Product Teams."
     kind: query
     when_to_use: >-
-      Use it when a Product Team handles a product incident, writes or keeps up its runbooks, or
-      prepares a post-incident review and looks for the practices on offer.
+      Use it when a Product Team handles a product incident or prepares a post-incident review and
+      looks for the practices on offer. For runbooks, the offered practices point to Reliability
+      practice guidance.
     when_not_to_use: >-
       It never returns a draft as an offered practice. It says nothing about how a product's
       incident is handled, how it is classified or whether a team uses a practice.
@@ -166,7 +175,7 @@ operations:
         to: "pt:subdomain/sre"
         personal_data: false
     preconditions: [3]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 8]
     errors:
       - "tech.not-found.no-incident-practice-offered"
       - "tech.declined.incidents-are-handled-by-the-product-team"
@@ -185,7 +194,7 @@ operations:
     open_note: "Whether the capability does more than offer its practices during one team's live incident is open (contract open question 1)."
 
 open_questions:
-  - "No event is emitted: no cross-domain contract is recorded as carrying incident practices to SRE (contract open question 3)."
-  - "No operation takes in a lesson from a team's post-incident review: no context-map row carries it (contract open question 4)."
+  - "No event is emitted yet: the cross-domain contract for the row 'reliability and observability practices & tooling' defines no event (decision, Delivery Practices & Tooling 1)."
+  - "A lesson from a team's post-incident review is taken in by propose-incident-practice (decision, Delivery Practices & Tooling 3); the context-map row and the Product Team's side of the message are still to be added."
   - "No operation withdraws a superseded practice (contract open question 8)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the capability offers practices and runs nothing in a product."

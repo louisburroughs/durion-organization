@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/contract-template-maintenance
 graph_nodes: [bss:capability/contract-template-maintenance]
-sources: [bss:catalog/capability/contract-template-maintenance, bss:catalog/specification/contract-template-maintenance, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/contract/contract-drafting, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md]
+sources: [bss:catalog/capability/contract-template-maintenance, bss:catalog/specification/contract-template-maintenance, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, bss:catalog/contract/contract-drafting, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)"]
 ---
 
 # Contract template maintenance: capability contract
@@ -19,7 +19,8 @@ Promises a team that asks for a contract the current standard template for that 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The kind of contract asked for | Whether the contract is with a customer, a partner or a vendor, and for what | The team that asks, through the contract request (`bss:journey/contract-request-to-signature`, stage 1). Open: no context-map row carries a template request (open question 2) | no | for a choice of template |
-| The reason for a change | That a review falls due, the law or an obligation changed, or negotiations showed a clause no longer works | Contract support; Regulatory & compliance advisory (`bss:journey/contract-template-upkeep`, stage 1) | no | for a change |
+| The reason for a change | That a review falls due, the law or an obligation changed, or negotiations showed a clause no longer works | Contract support; for a law or obligation change, Compliance's obligations register (Management Team; the single source, Legal 14) with Regulatory & compliance advisory's assessment (`bss:journey/contract-template-upkeep`, stage 1) | no | for a change |
+| The assessment of the law change | That the law change behind a template's regulatory terms has been assessed | Regulatory & compliance advisory (`bss:capability/legal-obligation-tracking`; Legal 4) | no | for a change to a template carrying regulatory terms |
 | The regulatory terms | The terms a kind of contract must carry | Regulatory & compliance advisory (context map, section 1, "regulatory terms") | no | when a template must carry them |
 | The outside service's drafted wording | The template or clause as drafted, in the service's own terms | External party: the third-party expert service | no | for a change |
 
@@ -40,6 +41,7 @@ A template holds no personal data: it names no counterparty and no signatory. Sh
 2. For a change: the third-party expert service can be instructed (`bss:catalog/policy/legal-advice-from-third-party-expert-service`). Open: which capability puts the service in place.
 3. Before a change takes effect: the Contract counsel has approved it (scenario "A change to a template or clause takes effect only after the Contract counsel has approved it").
 4. Where a template must carry regulatory terms: Regulatory & compliance advisory has supplied them (scenario "Standard regulatory clauses and IP ownership clauses follow their own subdomains").
+5. For a change to a template carrying regulatory terms: the law change behind those terms has been assessed (Legal 4; scenario "A template carrying regulatory terms is held until the law change is assessed"). No other template waits on an assessment.
 
 ## Guarantees
 
@@ -49,6 +51,8 @@ A template holds no personal data: it names no counterparty and no signatory. Sh
 4. The legal wording is what the third-party expert service drafted, kept in Durion's own terms; the service's own terms never become Business Support's model (scenario "Template wording is the outside service's drafting in Durion's own terms").
 5. A standard template carries the regulatory terms supplied, and the standard clauses that decide who owns intellectual property are made known to Intellectual property support (scenario "Standard regulatory clauses and IP ownership clauses follow their own subdomains").
 6. It decides nothing about a deal: whether to enter it, with whom and on what commercial terms stays with the team (entry, Exceptions; no scenario of its own).
+7. No template is a precondition of drafting: where none fits, drafting goes ahead without one (Legal 4; scenario "Drafting goes ahead where no template fits").
+8. A template carrying regulatory terms keeps its wording as last approved until the law change behind it is assessed; templates without regulatory terms are not held (Legal 4; scenario "A template carrying regulatory terms is held until the law change is assessed").
 
 ## Error behaviour
 
@@ -56,11 +60,12 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| No approved standard template exists for the kind of contract | `bss.not-found.no-standard-template-for-contract-kind` (*new*) | Nothing is put forward as a template (guarantee 1). Open: whether drafting starts without one | Takes the request to contract drafting; raises the open question (entry, open question 2) |
+| No approved standard template exists for the kind of contract | `bss.not-found.no-standard-template-for-contract-kind` (*new*) | Nothing is put forward as a template (guarantee 1); drafting goes ahead without one (guarantee 7) | Takes the request to contract drafting |
 | A changed template or clause is asked for and the Contract counsel has approved no change | `bss.not-ready.template-change-not-approved` (*new*) | The wording as last approved stands (guarantee 3) | Uses the current template; asks the Contract counsel |
 | The Contract counsel does not accept a drafted change | `bss.declined.template-change-not-accepted` (*new*) | The change does not stand; the wording as last approved stands. Open: what happens next | The Contract counsel has it drafted again or goes back to the service |
 | The outside service does not deliver the drafted wording | `bss.provider-unavailable.legal-expert-service-not-delivered` | No change takes effect, and no wording is written in its place (guarantee 4). Open: what happens next | Open |
 | A template is to be treated as a signed contract, or this capability is asked to sign | `bss.not-permitted.signing-outside-signature-authority` | Nobody is bound (guarantee 2) | Takes the final contract to the check against the delegated signature limits |
+| A change to a template carrying regulatory terms is to take effect before the law change behind it is assessed | `bss.not-ready.regulatory-template-awaiting-law-assessment` | The wording as last approved stands (guarantee 8) | Waits for the assessment from Regulatory & compliance advisory |
 | A template is to be published, or used by a team with no contract drafting, and no source says where or whether | `bss.undecided.standard-template-publication` (*new*) | Nothing is assumed | Stops and raises the open question (entry, open questions 3 to 5) |
 
 ## Rules enforced
@@ -78,7 +83,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/service-request-intake` | precedes | `bss:capability/contract-template-maintenance` | Stage 1, "Intake of the contract request", before stage 2, "Choice of a starting template". Order only |
-| `bss:capability/contract-template-maintenance` | precedes | `bss:capability/contract-drafting` | Stage 2 before stage 4, "Drafting of the contract". Not `requires`: whether a draft starts from a template, and what happens when none fits, is open (contract drafting entry, open question 8) |
+| `bss:capability/contract-template-maintenance` | precedes | `bss:capability/contract-drafting` | Stage 2 before stage 4, "Drafting of the contract". Not `requires`: no template is a precondition of drafting (Legal 4) |
 
 No edge is reported to the capabilities of stage 3 (`bss:capability/legal-constraint-explanation`, `bss:capability/trade-compliance-advice`, `bss:capability/privacy-requirements-publication`, `bss:capability/vendor-security-requirements`): no source says whether the terms a contract must carry are identified after the template is chosen or independently of it.
 
@@ -92,10 +97,11 @@ No edge is reported to the capabilities of stage 3 (`bss:capability/legal-constr
 
 ## Open questions
 
-1. Whether keeping standard templates is an agreed responsibility of Contract support (entry, open question 1); the capability is a graph proposal.
+1. *Closed by Legal 4:* keeping standard templates is part of drafting in Contract support.
 2. No context-map row carries a template, or a request for one, between Contract support and a Product Team; the Product Team's self-service subscription journey uses a template with no drafting (entry, open question 3).
-3. What happens when no template fits (entry, open question 2).
+3. *Partly closed by Legal 4:* drafting goes ahead when no template fits; whether a new template follows is open (entry, open question 2).
 4. Where templates are published and who may read or use them without Contract support (entry, open questions 4 and 5).
 5. What the Contract counsel's approval covers (entry, open question 6); guarantee 3 says only that it comes first.
 6. Whether the third-party expert service is the context map's "External law firms" party, and how this capability relates to Outside counsel engagement, which precedes it in `bss:journey/contract-template-upkeep`.
 7. What happens when the service cannot deliver or a change is not accepted, and whether any review interval applies.
+8. The `requires` edge from this capability to `bss:capability/legal-obligation-tracking` that Legal 4 implies holds only for templates carrying regulatory terms; the graph has no way to scope an edge to some templates (survey knock-on notes, `bss-legal`).

@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 10)
 ---
 
 # Regulator relationship management: capability contract
@@ -61,7 +62,7 @@ All codes are *new*, proposed in this run's notes and not yet in the Management 
 | A history is asked for and the regulator or agency is not recorded | `mgmt.not-found.regulator-not-recorded` | The absence is not a statement that the corporation has no dealings with it | Checks which regulator is meant, or asks the subdomain that deals with it |
 | A matter still to be filed, hosted or answered is brought here | `mgmt.declined.regulator-dealing-not-conducted-here` | Nothing is sent to a regulator (guarantee 4) | Takes it to Regulatory filings and inspections or Government inquiry response |
 | A dealing had outside Compliance is to be recorded and no agreed link carries it | `mgmt.undecided.regulator-dealings-link-not-agreed` | Nothing is recorded over an assumed link | Stops and raises the open question (entry, open question 2) |
-| Something is to be delivered to a regulator from here | `mgmt.undecided.delivery-to-regulator-from-history` | Nothing is delivered | Stops and raises the open question (entry, open question 1) |
+| Something is to be delivered to a regulator from here | `mgmt.declined.regulator-dealing-not-conducted-here` | Nothing is delivered (guarantee 4; steward survey Risk & Compliance 10) | Takes it to Regulatory filings and inspections or Government inquiry response |
 | It must be known what the review afterwards tests, or what happens to an entry found wrong | `mgmt.undecided.regulator-history-review-not-defined` | The entry stands as recorded and shows as not reviewed | Stops and raises the open question (entry, open question 3) |
 | A fact about a contact person is to be kept and no rule says what may be kept | `mgmt.undecided.regulator-contact-details-kept` | Open | Stops and raises the open question (entry, open question 4) |
 
@@ -86,12 +87,12 @@ Edges inside `mgmt:journey/government-inquiry-response`, and only what the sourc
 - Capability entry: [`../capabilities/regulator-relationship-management.md`](../capabilities/regulator-relationship-management.md)
 - Specification: [`../specifications/regulator-relationship-management.feature`](../specifications/regulator-relationship-management.feature)
 - Rules: [`../policies/compliance-leads-every-government-inquiry.md`](../policies/compliance-leads-every-government-inquiry.md)
-- Decisions: none recorded for this capability.
+- Decisions: steward survey Risk & Compliance 10 (`ontologies/management/domain-models/decisions-steward-survey.md`): the record only.
 - Cross-domain contracts it relies on: none. The dealings it records in this journey come from capabilities in the same subdomain; regulators and government agencies are an external party, not a domain.
 
 ## Open questions
 
-1. Whether anything is delivered to a regulator from here (entry, open question 1). Every operation stops on `mgmt.undecided.delivery-to-regulator-from-history` for such a call.
+1. *Decided 7 December 2026 (steward survey Risk & Compliance 10):* nothing is delivered to a regulator from here; this capability keeps the record only, and routine filings and health and safety reports go through Regulatory filings and inspections. Such a call is declined (`mgmt.declined.regulator-dealing-not-conducted-here`).
 2. How dealings had outside Compliance reach the history (entry, open question 2).
 3. What the review afterwards tests and the limits the AI works within (entry, open question 3).
 4. What is kept about a contact person (entry, open question 4). The contacts input stays open, and no operation records a contact's details until it is decided.

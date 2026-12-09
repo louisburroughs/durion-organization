@@ -11,8 +11,10 @@
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production
 # The Pipeline tooling engineer as the role that accepts a practice is Proposed (accountable role; graph mode reason
 #          "needs a person's judgement").
+# Open register (9 December 2026): tech-075 (lessons from release incidents come in directly), tech-033 (Delivery
+#          Practices & Tooling 4: tooling released directly, Semantic Versioning, second approver).
 # Not covered, because undecided: whether the Reliability practice engineer must agree before a practice is offered;
-#          the route by which a practice reaches DevOps; how lessons from a failed release come in; how a team agrees
+#          the route by which a practice (as distinct from its tooling) reaches DevOps; how a team agrees
 #          a higher-risk release; withdrawing a superseded practice.
 # See Open questions in capabilities/release-and-roll-back-practice.md.
 Feature: Release and roll-back practice
@@ -53,3 +55,18 @@ Feature: Release and roll-back practice
     When a Product Team plans its releases
     Then the team decides whether to use the practice
     And no risk level or roll-back rule in the practice binds the team unless a standard approved in Standards does
+
+  # Open register tech-075: a direct input on the DevOps row "pipeline tooling, CI checks", two-way; no innovation intake.
+  Scenario: A lesson from a release or roll-back incident comes in directly
+    Given a Product Team has a lesson from a failed or risky release
+    When the team shares it on the row "pipeline tooling, CI checks"
+    Then the lesson is an input to the release and roll-back practice
+    And it does not pass through Product Team innovation intake
+
+  # Delivery Practices & Tooling 4 (open register tech-033).
+  Scenario: Roll-back tooling is released directly, versioned and approved by a second engineer
+    Given a release and roll-back practice carries roll-back tooling
+    When the tooling is released to the Product Teams
+    Then it is released directly on the row "pipeline tooling, CI checks"
+    And it carries a Semantic Versioning number
+    And a Pipeline tooling engineer other than the builder has approved it

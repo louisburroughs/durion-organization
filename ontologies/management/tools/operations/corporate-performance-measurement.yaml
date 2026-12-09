@@ -54,7 +54,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Which measures are kept and who decides them are open (entry, open questions 1 and 2); the proposal goes to the graph's accountable role, a candidate."
+    open_note: "Which measures are kept is open (entry, open question 2); they are decided by Management Team consensus (Strategy & Governance 1), and the proposal goes to the graph's accountable role, a candidate, to put to the team."
 
   - id: "mgmt:operation/corporate-performance-measurement/approve-measure"
     purpose: "Decide a proposed measure's definition and baseline, so that it is monitored."
@@ -70,20 +70,19 @@ operations:
         personal_data: false
         required: always
       - fact: "The decision on a measure"
-        from: open
+        from: "mgmt:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: always
-        note: "Open: who decides."
+        note: "The Management Team's consensus (Strategy & Governance 1)."
     outputs:
       - fact: "The corporate performance measures"
         to: "mgmt:subdomain/strategy"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 6]
     errors:
       - "mgmt.not-ready.corporate-measure-not-decided"
       - "mgmt.not-ready.corporate-measure-not-baselined"
-      - "mgmt.undecided.corporate-measure-decision-authority"
       - "mgmt.undecided.goal-changed-while-measured"
     permission: "mgmt:permission/corporate-performance-measurement/approve-measure"
     callers:
@@ -95,9 +94,9 @@ operations:
       required: true
       approver_role: "mgmt:role/chief-executive-officer"
       moment: before_effect
-      what_is_approved: "The measure's definition and its baseline."
+      what_is_approved: "That the measure's definition and baseline are those the Management Team agreed by consensus."
     open: true
-    open_note: "Who decides a measure is open (entry, open question 1); the approver is the graph's accountable role, a candidate."
+    open_note: "A goal changed while a measure rests on it is open; who decides is settled (Management Team consensus, Strategy & Governance 1). The approver is the graph's accountable role, a candidate, confirming the record only."
 
   - id: "mgmt:operation/corporate-performance-measurement/record-measure-value"
     purpose: "Compute a defined measure's value from its sources and record it against the baseline."

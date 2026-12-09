@@ -24,15 +24,21 @@ operations:
       a changed data-governance or privacy requirement, on feedback from training, or at the
       library's review. Nothing is published until a person approves it.
     when_not_to_use: >-
-      It produces no team's analysis and gathers no market intelligence. It does not retire
-      a method and does not take a team's product-specific or sensitive practice into the
-      library: no rule covers either, so stop and raise the open question.
+      It produces no team's analysis and gathers no market intelligence. Retiring a method is
+      a mark at the library's review, not a release. It does not take a team's
+      product-specific or sensitive practice into the library: no rule covers that, so stop
+      and raise the open question.
     inputs:
       - fact: "Method need"
         from: "open"
         personal_data: false
         required: conditional
-        note: "From a Product Team's Business analytics or the Management Team's Strategy; no context-map row carries it from Service request intake to this subdomain (contract open question 4)."
+        note: "From a Product Team's Business analytics or the Management Team's Strategy; no context-map row carries it from Service request intake to this subdomain (contract open question 3)."
+      - fact: "Result of the data-use check"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: always
+        note: "From Analytics data-use guidance; a new or changed method is published only after the check passes (Marketing & Analytics Enablement 1)."
       - fact: "Changed data-governance or privacy requirement"
         from: "bss:domain/data-management-security"
         personal_data: false
@@ -56,8 +62,7 @@ operations:
     guarantees: [2, 3]
     errors:
       - "bss.declined.marketing-and-analysis-stay-with-team"
-      - "bss.undecided.method-revision-or-retirement"
-      - "bss.undecided.method-check-before-publication"
+      - "bss.not-ready.data-use-guidance-not-approved"
       - "bss.undecided.team-practice-sharing"
     permission: "bss:permission/analytics-method-library/propose-method-release"
     callers:
@@ -71,14 +76,15 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised analytics method, before any team can pick it up."
     open: true
-    open_note: "Whether the data-governance and privacy check is a condition of publication (contract open question 3), revision and retirement (open question 2) and the sharing of a team's practice (open question 5) are open."
+    open_note: "The sharing of a team's practice is open (contract open question 5). The data-use check before publication and revision or retirement at review are decided (Marketing & Analytics Enablement 1 and 4)."
 
   - id: "bss:operation/analytics-method-library/approve-method-release"
     purpose: "Approve a proposed analytics method so that it is published in the shared library."
     kind: command
     when_to_use: >-
       Use it when a person holding the approving role has read the proposed method and
-      judges it sound. Declining leaves what was last published as it is.
+      judges it sound, and the method's data-use check has passed. Declining leaves what was
+      last published as it is.
     when_not_to_use: >-
       An AI agent never calls it. It approves a method only, never a team's analysis or
       what a team concludes with the method, and it is not an approval a team needs before
@@ -100,7 +106,7 @@ operations:
     guarantees: [1, 2]
     errors:
       - "bss.declined.analytics-method-draft-not-accepted"
-      - "bss.undecided.method-check-before-publication"
+      - "bss.not-ready.data-use-guidance-not-approved"
     permission: "bss:permission/analytics-method-library/approve-method-release"
     callers:
       roles:
@@ -113,7 +119,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised analytics method, before any team can pick it up."
     open: true
-    open_note: "Which Management subdomain receives the methods is open (contract open question 1); how a published method is listed in the service catalog has no context-map row (open question 4)."
+    open_note: "The Management subdomain that receives the methods is Strategy (decided, open register mgmt-086); how a published method is listed in the service catalog has no context-map row (open question 3)."
 
   - id: "bss:operation/analytics-method-library/read-published-method"
     purpose: "Pick up a published shared analytics method."
@@ -154,7 +160,94 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Which Management subdomain uses the methods is open (contract open question 1). No row carries the methods to the Technical Team, so none of its roles is a caller."
+    open_note: "Management's use of the methods sits in Strategy (decided, open register mgmt-086). No row carries the methods to the Technical Team, so none of its roles is a caller."
+
+  - id: "bss:operation/analytics-method-library/propose-review-outcome"
+    purpose: "At the library's scheduled review, mark each published analytics method to keep, to revise or to retire, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the scheduled review point is reached and the usage and satisfaction
+      evidence has been gathered. It proposes marks only; no mark stands until a person
+      approves it. A method marked to retire stays readable, marked retired, for a notice period.
+    when_not_to_use: >-
+      It revises no method itself (a revision goes through a new release), judges no team's
+      analysis and does not change the service catalog. It does not review templates or
+      training: their own capabilities do that at the same stage.
+    inputs:
+      - fact: "Usage and satisfaction evidence"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: "Counts and summaries only. No context-map row carries it to this subdomain (contract open question 3)."
+      - fact: "Feedback on how usable the methods are"
+        from: "bss:role/marketing-analytics-trainer"
+        personal_data: false
+        required: conditional
+        note: "When there is any; nothing about an individual."
+    outputs:
+      - fact: "Proposed review outcome"
+        to: "bss:role/analytics-methods-steward"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "bss.not-ready.method-review-evidence-not-gathered"
+    permission: "bss:permission/analytics-method-library/propose-review-outcome"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/analytics-methods-steward"
+      moment: before_effect
+      what_is_approved: "The marks to keep, to revise or to retire for each published analytics method at the scheduled review."
+    open: true
+    open_note: "The notice period for a retired method (open register bss-106), who marks a method to retire (contract open question 2) and the scheduled review point are open. Retirement itself is decided (Marketing & Analytics Enablement 4)."
+
+  - id: "bss:operation/analytics-method-library/approve-review-outcome"
+    purpose: "Approve the proposed marks of a scheduled review of the analytics method library."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the proposed marks and the
+      evidence behind them. A method marked to revise stays published as last approved until
+      a revised release is approved; a method marked to retire stays readable, marked retired,
+      for a notice period.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves marks only; it does not update the service
+      catalog itself, which receives the marks.
+    inputs:
+      - fact: "Proposed review outcome"
+        from: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Approved review outcome"
+        to: "bss:subdomain/business-analytics-methods-training"
+        personal_data: false
+      - fact: "Approved review outcome"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "bss.declined.analytics-method-review-not-accepted"
+    permission: "bss:permission/analytics-method-library/approve-review-outcome"
+    callers:
+      roles:
+        - "bss:role/analytics-methods-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/analytics-methods-steward"
+      moment: before_effect
+      what_is_approved: "The marks to keep, to revise or to retire for each published analytics method at the scheduled review."
+    open: true
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet (contract open question 3), so no event is written."
 
 events:
   - id: "bss:event/analytics-method-library/analytics-method-published"
@@ -166,7 +259,7 @@ events:
     operation: "bss:operation/analytics-method-library/approve-method-release"
 
 open_questions:
-  - "No operation revises or retires a published method: no capability covers versioning or retirement (contract open question 2)."
-  - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 7)."
+  - "The review marks (keep, revise or retire; Marketing & Analytics Enablement 4) are carried by propose-review-outcome and approve-review-outcome (open register bss-089); the notice period of a retired method is not recorded (open register bss-106) and who marks a method to retire is open (contract open question 2)."
+  - "No operation answers a team's question on applying a method: where that help stops is not defined (contract open question 7); no operation refers a legal question to Regulatory & compliance advisory (Marketing & Analytics Enablement 15; contract open question 4)."
   - "The row 'analytics methods, training', Out to the team, for Product Teams has no cross-domain contract, so no event to Business analytics (Product Team) is written."
-  - "The method need from Service request intake and the listing of a published method in the service catalog cross to Service Management with no context-map row (contract open question 4)."
+  - "The method need from Service request intake and the listing of a published method in the service catalog cross to Service Management with no context-map row (contract open question 3)."

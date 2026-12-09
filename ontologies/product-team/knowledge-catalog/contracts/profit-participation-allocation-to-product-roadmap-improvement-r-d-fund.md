@@ -20,6 +20,7 @@ sources:
   - pt:catalog/contract/r-d-fund-allocation
   - pt:catalog/contract/roadmap-prioritization
   - pt:catalog/policy/team-allocates-its-own-profit-participation
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
 ---
 
 # Profit participation allocation to Product roadmap & improvement, R&D fund: cross-domain contract
@@ -41,7 +42,7 @@ Profit participation allocation (Product Team, Finance) owns the meaning of "R&D
 
 | What | Kind of fact | Personal data | When it is available |
 | --- | --- | --- | --- |
-| The committed R&D fund | What the team committed from its R&D portion, and to which named R&D work | no | When the team has agreed the commitment by consensus (`pt:catalog/contract/r-d-fund-allocation`, guarantee 1; whether a consensus of its own is needed is that contract's open question 1) |
+| The committed R&D fund | What the team committed from its R&D portion, and to which named R&D work | no | When the team has agreed by consensus the profit-share split that holds the commitment; that consensus commits it (`pt:catalog/contract/r-d-fund-allocation`, guarantee 1; Product Evolution 6). Before a profit share exists there is none, and trials come from the operating budget (guarantee 7) |
 | That no R&D fund has been committed for the period | The absence of a fund, so the roadmap is prioritized without one | no | When asked |
 
 ## Required

@@ -55,7 +55,6 @@ operations:
       - "mgmt.not-ready.regulator-dealing-source-not-stated"
       - "mgmt.declined.regulator-dealing-not-conducted-here"
       - "mgmt.undecided.regulator-dealings-link-not-agreed"
-      - "mgmt.undecided.delivery-to-regulator-from-history"
       - "mgmt.undecided.regulator-contact-details-kept"
     permission: "mgmt:permission/regulator-relationship-management/record-dealing"
     callers:

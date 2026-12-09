@@ -94,7 +94,7 @@ transfer pathways", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   SPEC -> MG [label="MCP specification", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
   SPEC -> SM [label="knowledge formats", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
   UNI -> TR [label="research partnerships", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  UNI -> OA [label="graduate hires", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
+  UNI -> OA [label="graduate hires ⇄ graduate feedback", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   PRAC -> PR [label="method pilots", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   TRN -> MS [label="courses, certifications", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   { rank=min; VEN BILL AIP SPEC UNI PRAC TRN }
