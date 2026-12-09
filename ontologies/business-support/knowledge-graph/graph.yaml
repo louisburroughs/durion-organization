@@ -1648,15 +1648,17 @@ nodes:
     sources: ["bss:catalog/capability/new-member-onboarding", "bss:catalog/contract/new-member-onboarding"]
   - id: bss:capability/vacancy-definition
     type: Capability
-    label: "Vacancy definition"
-    description: "Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures."
+    label: Vacancy definition
+    description: Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures.
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI drafts the role description from the identified need; the team approves it before asking for the vacancy to be opened."
-    sources: ["bss:catalog/capability/vacancy-definition", "bss:catalog/contract/vacancy-definition"]
+      mode_reason: AI drafts the role description from the identified need; the team's consensus agrees it before asking for the vacancy to be opened, and a named role confirms the record's wording.
+    sources:
+      - bss:catalog/capability/vacancy-definition
+      - bss:catalog/contract/vacancy-definition
   - id: bss:capability/resignation-receipt
     type: Capability
     label: "Resignation receipt"
@@ -1743,26 +1745,30 @@ nodes:
     sources: ["bss:catalog/capability/responsibility-cover-planning", "bss:catalog/contract/responsibility-cover-planning"]
   - id: bss:capability/team-work-planning
     type: Capability
-    label: "Team work planning"
-    description: "Planning and coordinating the Business Support Team's own work."
+    label: Team work planning
+    description: Planning and coordinating the Business Support Team's own work.
     props:
       status: candidate
       basis: map
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI can draft and maintain the plan from service demand and commitments; the team approves it."
-    sources: ["bss:catalog/capability/team-work-planning", "bss:catalog/contract/team-work-planning"]
+      mode_reason: AI can draft and maintain the plan from service demand and commitments; the team's consensus agrees it, and a named role confirms the record's wording.
+    sources:
+      - bss:catalog/capability/team-work-planning
+      - bss:catalog/contract/team-work-planning
   - id: bss:capability/work-to-commitment-matching
     type: Capability
-    label: "Work-to-commitment matching"
-    description: "Matching planned work to what members have committed to in their TMLUs."
+    label: Work-to-commitment matching
+    description: Matching planned work to what members have committed to in their TMLUs.
     props:
       status: candidate
       basis: map
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "Matching work to recorded commitments is analysable by AI; each member confirms the work assigned against their TMLU."
-    sources: ["bss:catalog/capability/work-to-commitment-matching", "bss:catalog/contract/work-to-commitment-matching"]
+      mode_reason: Matching work to recorded commitments is analysable by AI, which reads commitment facts only (capacity, availability) and never TMLU content; a match stands on the member's acceptance within the agreed plan.
+    sources:
+      - bss:catalog/capability/work-to-commitment-matching
+      - bss:catalog/contract/work-to-commitment-matching
   - id: bss:capability/progress-tracking
     type: Capability
     label: "Progress tracking"
@@ -1777,15 +1783,17 @@ nodes:
     sources: ["bss:catalog/capability/progress-tracking", "bss:catalog/contract/progress-tracking"]
   - id: bss:capability/team-capacity-planning
     type: Capability
-    label: "Team capacity planning"
-    description: "Balancing the team's available capacity against expected demand for its services."
+    label: Team capacity planning
+    description: Balancing the team's available capacity against expected demand for its services.
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI can forecast demand against capacity; the team approves the balance because it changes members' workload."
-    sources: ["bss:catalog/capability/team-capacity-planning", "bss:catalog/contract/team-capacity-planning"]
+      mode_reason: AI can forecast demand against capacity; the team's consensus agrees the balance because it changes members' workload, and a named role confirms the record's wording.
+    sources:
+      - bss:catalog/capability/team-capacity-planning
+      - bss:catalog/contract/team-capacity-planning
   - id: bss:capability/team-risk-reporting
     type: Capability
     label: "Team risk reporting"
@@ -1799,16 +1807,19 @@ nodes:
     sources: ["bss:catalog/capability/team-risk-reporting", "bss:catalog/contract/team-risk-reporting"]
   - id: bss:capability/team-process-improvement
     type: Capability
-    label: "Team process improvement"
-    description: "Measuring and improving the Business Support Team's own working processes, with the team itself deciding and carrying out the changes."
+    label: Team process improvement
+    description: Measuring and improving the Business Support Team's own working processes, with the team itself deciding and carrying out the changes.
     props:
       status: candidate
       basis: map
       mode: ai-assisted
-      mode_secondary: [deterministic]
+      mode_secondary:
+        - deterministic
       provider: in-house
-      mode_reason: "Measurement can be automatic, but the team itself decides and carries out the changes to how it works."
-    sources: ["bss:catalog/capability/team-process-improvement", "bss:catalog/contract/team-process-improvement"]
+      mode_reason: Measurement can be automatic, but the team itself decides and carries out the changes to how it works; the team's consensus agrees a change and a named role confirms the record's wording.
+    sources:
+      - bss:catalog/capability/team-process-improvement
+      - bss:catalog/contract/team-process-improvement
   - id: bss:capability/cross-team-improvement-sharing
     type: Capability
     label: "Cross-team improvement sharing"
@@ -1825,15 +1836,17 @@ nodes:
     sources: ["bss:catalog/capability/cross-team-improvement-sharing", "bss:catalog/contract/cross-team-improvement-sharing"]
   - id: bss:capability/operating-budget-management
     type: Capability
-    label: "Operating budget management"
-    description: "Setting and managing the Business Support Team's own operating budget."
+    label: Operating budget management
+    description: Setting and managing the Business Support Team's own operating budget, and confirming the team's own orders, claims and card spend against it.
     props:
       status: candidate
       basis: map
       mode: ai-assisted
       provider: in-house
-      mode_reason: "AI can prepare figures and scenarios; setting the budget is a judgement the team makes and answers for."
-    sources: ["bss:catalog/capability/operating-budget-management", "bss:catalog/contract/operating-budget-management"]
+      mode_reason: AI can prepare figures and scenarios; setting the budget is a judgement the team makes and answers for.
+    sources:
+      - bss:catalog/capability/operating-budget-management
+      - bss:catalog/contract/operating-budget-management
   - id: bss:capability/profit-share-allocation
     type: Capability
     label: "Profit-share allocation"
@@ -1848,18 +1861,19 @@ nodes:
     sources: ["bss:catalog/capability/profit-share-allocation", "bss:catalog/contract/profit-share-allocation"]
   - id: bss:capability/budget-to-actuals-tracking
     type: Capability
-    label: "Budget-to-actuals tracking"
-    description: "Comparing the team's spending with its operating budget and adjusting plans when they diverge."
+    label: Budget-to-actuals tracking
+    description: Comparing the team's spending with its operating budget and adjusting plans when they diverge.
     props:
       status: candidate
       basis: proposal
       mode: deterministic
-      mode_secondary: [ai-led-human-approved]
+      mode_secondary:
+        - ai-led-human-approved
       provider: in-house
-      mode_reason: "Comparing spending with budget is calculation; adjusting plans on divergence is proposed by AI and approved by the team."
-
-  # Candidate roles of the Business Support Team
-    sources: ["bss:catalog/capability/budget-to-actuals-tracking", "bss:catalog/contract/budget-to-actuals-tracking"]
+      mode_reason: Comparing spending with budget is calculation; adjusting plans on divergence is proposed by AI and agreed by the team's consensus, and a named role confirms the record's wording.
+    sources:
+      - bss:catalog/capability/budget-to-actuals-tracking
+      - bss:catalog/contract/budget-to-actuals-tracking
   - id: bss:role/self-management-coach
     type: Actor
     label: "Self-management coach"
@@ -3628,24 +3642,30 @@ nodes:
           roles: ["bss:role/contract-counsel", "mgmt:role/disputes-and-claims-coordinator"]
   - id: bss:journey/outside-counsel-engagement
     type: Journey
-    label: "Engagement of outside counsel for specialist advice"
-    description: "Obtains specialist advice or drafting from an external law firm and translates it into Durion's terms for the team that needs it."
+    label: Engagement of outside counsel for specialist advice
+    description: Obtains specialist advice or drafting from an external law firm and translates it into Durion's terms for the team that needs it.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "A question or draft needs expertise Legal does not hold (excluding disputes and litigation)"
-      outcome: "The team has the specialist advice in Durion's own terms and the firm is paid"
+      trigger: A question or draft needs expertise Legal does not hold (excluding disputes and litigation)
+      outcome: The team has the specialist advice in Durion's own terms and the firm is paid
       stages:
-        - name: "Definition of the question for counsel"
-          roles: ["bss:role/regulatory-advisor", "bss:role/contract-counsel"]
-        - name: "Choice and engagement of the law firm"
-          roles: ["bss:role/contract-counsel", "bss:role/sourcing-advisor"]
-          gap: "Who buys outside legal services (Business Support's own budget, the requesting team, or Management Team Procurement) is not decided."
-        - name: "Translation of the advice into Durion's terms"
-          roles: ["bss:role/regulatory-advisor", "bss:role/contract-counsel"]
-        - name: "Payment of the firm"
-          roles: ["mgmt:role/payables-specialist"]
+        - name: Definition of the question for counsel
+          roles:
+            - bss:role/regulatory-advisor
+            - bss:role/contract-counsel
+        - name: Choice and engagement of the law firm
+          roles:
+            - bss:role/contract-counsel
+            - bss:role/sourcing-advisor
+        - name: Translation of the advice into Durion's terms
+          roles:
+            - bss:role/regulatory-advisor
+            - bss:role/contract-counsel
+        - name: Payment of the firm
+          roles:
+            - mgmt:role/payables-specialist
   - id: bss:journey/legal-awareness-training
     type: Journey
     label: "Legal awareness training for teams"
@@ -4788,57 +4808,79 @@ nodes:
           gap: "Whether unmet requests are recorded as usage or kept separately is not decided."
   - id: bss:journey/new-service-introduction
     type: Journey
-    label: "Introducing a new Business Support service"
-    description: "Takes a new service from an identified need to a published catalog entry with its service level and request route, for every team to use."
+    label: Introducing a new Business Support service
+    description: Takes a new service from an identified need to a published catalog entry with its service level and request route, for every team to use.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Demand reporting, an unlisted request, a new decision or a new obligation shows a need for a service Business Support does not yet offer"
-      outcome: "The service is in the published catalog with how to request it and the service level teams can expect, and it is covered by the service agreements"
-      hands_from: ["unlisted-request-handling (this domain)", "demand-and-capacity-planning cycle (this domain)", "New decisions recorded in a domain map's Decisions from review"]
-      hands_to: ["bss-team-management: responsibilities and possibly hiring for the new service"]
+      trigger: Demand reporting, an unlisted request, a new decision or a new obligation shows a need for a service Business Support does not yet offer
+      outcome: The service is in the published catalog with how to request it and the service level teams can expect, and it is covered by the service agreements
+      hands_from:
+        - unlisted-request-handling (this domain)
+        - demand-and-capacity-planning cycle (this domain)
+        - New decisions recorded in a domain map's Decisions from review
+      hands_to:
+        - 'bss-team-management: responsibilities and possibly hiring for the new service'
       stages:
-        - name: "Identification of the need from demand"
-          roles: ["bss:role/service-demand-analyst"]
-        - name: "Business Support's decision to offer the service"
-          roles: ["bss:role/bss-consensus-steward"]
-          gap: "Whether a new service needs Management Team agreement before it is offered, beyond updating the service agreements, is not decided. A service that moves responsibility between teams needs a recorded decision."
-        - name: "Description of the service and its request route"
-          roles: ["bss:role/service-catalog-owner"]
-        - name: "Definition of the service level"
-          roles: ["bss:role/service-catalog-owner", "bss:role/service-demand-analyst"]
-        - name: "Agreement of the service in the service agreements"
-          roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/service-catalog-owner"]
-        - name: "Capacity for the new service"
-          roles: ["bss:role/bss-work-coordinator"]
-        - name: "Publication and announcement to teams"
-          roles: ["bss:role/service-catalog-owner"]
-          gap: "No capability covers announcing catalog changes to teams; publication is assumed to include it."
+        - name: Identification of the need from demand
+          roles:
+            - bss:role/service-demand-analyst
+        - name: Business Support's decision to offer the service
+          roles:
+            - bss:role/bss-consensus-steward
+          gap: Whether a new service needs Management Team agreement before it is offered, beyond updating the service agreements, is not decided. A service that moves responsibility between teams needs a recorded decision.
+        - name: Description of the service and its request route
+          roles:
+            - bss:role/service-catalog-owner
+        - name: Definition of the service level
+          roles:
+            - bss:role/service-catalog-owner
+            - bss:role/service-demand-analyst
+        - name: Check of the service against the service standards
+          roles: []
+        - name: Agreement of the service in the service agreements
+          roles:
+            - mgmt:role/shared-services-agreement-owner
+            - bss:role/service-catalog-owner
+        - name: Capacity for the new service
+          roles:
+            - bss:role/bss-work-coordinator
+        - name: Publication and announcement to teams
+          roles:
+            - bss:role/service-catalog-owner
+          gap: No capability covers announcing catalog changes to teams; publication is assumed to include it.
   - id: bss:journey/service-change-or-retirement
     type: Journey
-    label: "Changing or retiring a Business Support service"
-    description: "Changes the scope, request route or service level of a catalog service, or withdraws it, without leaving any team's request stranded."
+    label: Changing or retiring a Business Support service
+    description: Changes the scope, request route or service level of a catalog service, or withdraws it, without leaving any team's request stranded.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Demand, performance, a decision from review or a change in obligations shows a service should change or end"
-      outcome: "The catalog and service agreements show the changed service, or the service is withdrawn and open requests are completed or redirected"
-      hands_to: ["bss-team-management: reallocating responsibilities freed by the change"]
+      trigger: Demand, performance, a decision from review or a change in obligations shows a service should change or end
+      outcome: The catalog and service agreements show the changed service, or the service is withdrawn and open requests are completed or redirected
+      hands_to:
+        - 'bss-team-management: reallocating responsibilities freed by the change'
       stages:
-        - name: "Case for the change from usage and performance"
-          roles: ["bss:role/service-demand-analyst"]
-        - name: "Business Support's decision on the change"
-          roles: ["bss:role/bss-consensus-steward"]
-          gap: "Withdrawing a service a decision from review assigned to Business Support would move responsibility between teams; that needs the user's decision, not Business Support's alone."
-        - name: "Update of the service agreements"
-          roles: ["mgmt:role/shared-services-agreement-owner", "bss:role/service-catalog-owner"]
-        - name: "Handling of open requests"
-          roles: ["bss:role/service-request-coordinator"]
-          gap: "No capability covers transitioning open requests when a service changes or ends."
-        - name: "Update of the catalog and service levels"
-          roles: ["bss:role/service-catalog-owner"]
+        - name: Case for the change from usage and performance
+          roles:
+            - bss:role/service-demand-analyst
+        - name: Business Support's decision on the change
+          roles:
+            - bss:role/bss-consensus-steward
+          gap: A change that would move a responsibility a decision from review assigned goes to the steward first; nothing is withdrawn before the steward decides
+        - name: Update of the service agreements
+          roles:
+            - mgmt:role/shared-services-agreement-owner
+            - bss:role/service-catalog-owner
+        - name: Handling of open requests
+          roles:
+            - bss:role/service-request-coordinator
+          gap: No capability covers transitioning open requests when a service changes or ends.
+        - name: Update of the catalog and service levels
+          roles:
+            - bss:role/service-catalog-owner
   - id: bss:journey/delegated-limits-publication
     type: Journey
     label: "Publishing changed delegated limits"
@@ -4932,27 +4974,42 @@ nodes:
           roles: ["bss:role/bss-consensus-steward"]
   - id: bss:journey/capacity-shortfall-response
     type: Journey
-    label: "Responding to a capacity shortfall"
-    description: "Restores the ability to meet service levels when demand for a service outruns Business Support's capacity."
+    label: Responding to a capacity shortfall
+    description: Restores the ability to meet service levels when demand for a service outruns Business Support's capacity.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "Demand for a service exceeds capacity or service levels start to slip"
-      outcome: "Capacity matches demand again, through reallocation, outside help or hiring, and teams were told what to expect meanwhile"
-      hands_to: ["bss-team-management: member hiring journey"]
+      trigger: Demand for a service exceeds capacity or service levels start to slip
+      outcome: Capacity matches demand again, through reallocation, outside help or hiring, and teams were told what to expect meanwhile
+      hands_to:
+        - 'bss-team-management: member hiring journey'
       stages:
-        - name: "Detection of the shortfall"
-          roles: ["bss:role/service-demand-analyst"]
-        - name: "Notice to affected teams"
-          roles: ["bss:role/service-request-coordinator"]
-          gap: "No capability covers telling requesting teams about a temporary service level shortfall."
-        - name: "Choice of remedy"
-          roles: ["bss:role/bss-consensus-steward", "bss:role/bss-work-coordinator"]
-        - name: "Reallocation or outside help"
-          roles: ["bss:role/bss-work-coordinator"]
-        - name: "Hiring where the shortfall is lasting"
-          roles: ["bss:role/bss-membership-coordinator"]
+        - name: Detection of the shortfall
+          roles:
+            - bss:role/service-demand-analyst
+        - name: Notice to affected teams
+          roles:
+            - bss:role/service-request-coordinator
+          gap: No capability covers telling requesting teams about a temporary service level shortfall.
+        - name: Choice of remedy
+          roles:
+            - bss:role/bss-consensus-steward
+            - bss:role/bss-work-coordinator
+        - name: Purchase of outside help
+          roles:
+            - bss:role/bss-budget-steward
+            - bss:role/sourcing-advisor
+            - bss:role/contract-counsel
+            - bss:role/delegated-contract-signatory
+        - name: Reallocation or outside help
+          roles:
+            - bss:role/bss-work-coordinator
+            - bss:role/self-management-coach
+            - bss:role/regulatory-advisor
+        - name: Hiring where the shortfall is lasting
+          roles:
+            - bss:role/bss-membership-coordinator
   - id: bss:journey/service-satisfaction-feedback
     type: Journey
     label: "Gathering teams' satisfaction with services"
@@ -5166,29 +5223,38 @@ nodes:
           roles: ["bss:role/bss-tmlu-record-keeper"]
   - id: bss:journey/unfulfilled-commitment-resolution
     type: Journey
-    label: "Resolving an unfulfilled TMLU commitment"
-    description: "Takes a member's unmet TMLU commitment through direct discussion, renegotiation, conflict coaching and, if needed, escalation, so the team's commitments are reliable again."
+    label: Resolving an unfulfilled TMLU commitment
+    description: Takes a member's unmet TMLU commitment through direct discussion, renegotiation, conflict coaching and, if needed, escalation, so the team's commitments are reliable again.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A member's TMLU commitment is not being met"
-      outcome: "The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation"
-      hands_to: ["Termination decision and execution (Management Team, Human Resources)", "Member departure (this domain)"]
+      trigger: A member's TMLU commitment is not being met
+      outcome: The commitment is met, renegotiated, settled through conflict coaching, or decided by the Management Team after escalation
+      hands_to:
+        - Termination decision and execution (Management Team, Human Resources)
+        - Member departure (this domain)
       stages:
-        - name: "Direct discussion within the team"
-          roles: ["bss:role/bss-tmlu-record-keeper"]
-          gap: "No capability names the direct discussion between members that comes before renegotiation."
-        - name: "Renegotiation of the commitment"
-          roles: ["bss:role/bss-tmlu-record-keeper", "bss:role/tmlu-facilitator"]
-        - name: "Conflict coaching over the unfulfilled commitment"
-          roles: ["bss:role/mediator"]
-          gap: "When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided."
-        - name: "Escalation to the Management Team"
-          roles: ["bss:role/bss-consensus-steward", "bss:role/consensus-facilitator", "mgmt:role/chief-executive-officer"]
-        - name: "Recording of the outcome in the TMLU record"
-          roles: ["bss:role/bss-tmlu-record-keeper"]
-          gap: "How the team passes the original TMLU to the Management Team in a case that leads to termination is not described."
+        - name: Direct discussion within the team
+          roles:
+            - bss:role/bss-tmlu-record-keeper
+        - name: Renegotiation of the commitment
+          roles:
+            - bss:role/bss-tmlu-record-keeper
+            - bss:role/tmlu-facilitator
+        - name: Conflict coaching over the unfulfilled commitment
+          roles:
+            - bss:role/mediator
+          gap: When the Business Support Team's own member is in the disagreement, whether a conflict coach from the same team may coach it is not decided.
+        - name: Escalation to the Management Team
+          roles:
+            - bss:role/bss-consensus-steward
+            - bss:role/consensus-facilitator
+            - mgmt:role/chief-executive-officer
+        - name: Recording of the outcome in the TMLU record
+          roles:
+            - bss:role/bss-tmlu-record-keeper
+          gap: How the team passes the original TMLU to the Management Team in a case that leads to termination is not described.
   - id: bss:journey/consensus-decision
     type: Journey
     label: "Making a team decision by consensus"
@@ -5382,28 +5448,39 @@ nodes:
           gap: "Using outside services for the team's own capacity is allowed within limits, but no Team Management capability covers buying help for the team itself."
   - id: bss:journey/operating-budget-cycle
     type: Journey
-    label: "Setting and managing the team's operating budget"
-    description: "Sets the Business Support Team's operating budget and keeps spending in line with it through the period."
+    label: Setting and managing the team's operating budget
+    description: Sets the Business Support Team's operating budget and keeps spending in line with it through the period.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A budget period begins, or the team's funding changes"
-      outcome: "The team has an agreed operating budget and its spending is tracked and adjusted against it"
-      hands_to: ["Reporting the team's risks (this domain)"]
+      trigger: A budget period begins, or the team's funding changes
+      outcome: The team has an agreed operating budget and its spending is tracked and adjusted against it
+      hands_to:
+        - Reporting the team's risks (this domain)
       stages:
-        - name: "Drafting of the operating budget"
-          roles: ["bss:role/bss-budget-steward", "bss:role/pricing-and-budget-advisor"]
-          gap: "How the team's funding (an agreed percentage of total company profits) becomes its operating budget, and who confirms it, is not recorded."
-        - name: "Consensus on the budget"
-          roles: ["bss:role/bss-consensus-steward", "bss:role/bss-budget-steward"]
-        - name: "Spending within the budget"
-          roles: ["bss:role/bss-budget-steward", "mgmt:role/payables-specialist"]
-          gap: "No Business Support capability names the team's own spending decisions (the Management Team has team-spending-decisions for itself)."
-        - name: "Tracking of actuals against the budget"
-          roles: ["bss:role/bss-budget-steward", "mgmt:role/payables-specialist", "mgmt:role/financial-controller"]
-        - name: "Adjustment of plans where spending diverges"
-          roles: ["bss:role/bss-budget-steward", "bss:role/bss-work-coordinator"]
+        - name: Drafting of the operating budget
+          roles:
+            - bss:role/bss-budget-steward
+            - bss:role/pricing-and-budget-advisor
+          gap: How the team's funding (an agreed percentage of total company profits) becomes its operating budget, and who confirms it, is not recorded.
+        - name: Consensus on the budget
+          roles:
+            - bss:role/bss-consensus-steward
+            - bss:role/bss-budget-steward
+        - name: Spending within the budget
+          roles:
+            - bss:role/bss-budget-steward
+            - mgmt:role/payables-specialist
+        - name: Tracking of actuals against the budget
+          roles:
+            - bss:role/bss-budget-steward
+            - mgmt:role/payables-specialist
+            - mgmt:role/financial-controller
+        - name: Adjustment of plans where spending diverges
+          roles:
+            - bss:role/bss-budget-steward
+            - bss:role/bss-work-coordinator
   - id: bss:journey/profit-share-allocation
     type: Journey
     label: "Allocating the team's profit share"
@@ -11216,14 +11293,6 @@ edges:
     type: relates_to
     props:
       role: "planning of the team's work against the demand"
-  - from: bss:capability/service-level-performance-reporting
-    to: bss:subdomain/service-usage-demand-reporting
-    type: part_of
-  - from: bss:capability/service-level-performance-reporting
-    to: bss:subdomain/service-catalog-service-levels
-    type: relates_to
-    props:
-      role: "definition of the service levels measured"
   - from: bss:capability/service-level-performance-reporting
     to: mgmt:subdomain/shared-services-management
     type: relates_to
@@ -20029,7 +20098,7 @@ edges:
     to: mgmt:capability/service-agreement-management
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/new-service-introduction
     to: mgmt:capability/service-standards-alignment
     type: uses
@@ -20039,17 +20108,17 @@ edges:
     to: bss:capability/team-capacity-planning
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: bss:journey/new-service-introduction
     to: bss:capability/responsibility-allocation
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: bss:journey/new-service-introduction
     to: bss:capability/service-catalog-publication
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: bss:journey/new-service-introduction
     to: bss:domain/service-management
     type: relates_to
@@ -20279,27 +20348,27 @@ edges:
     to: bss:capability/responsibility-allocation
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/capacity-shortfall-response
     to: bss:capability/external-coach-engagement
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/capacity-shortfall-response
     to: bss:capability/outside-counsel-engagement
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: bss:journey/capacity-shortfall-response
     to: bss:capability/staffing-needs-identification
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/capacity-shortfall-response
     to: bss:capability/vacancy-definition
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/capacity-shortfall-response
     to: bss:domain/service-management
     type: relates_to
@@ -20640,11 +20709,6 @@ edges:
       stage: 2
   - from: bss:journey/new-member-onboarding
     to: bss:capability/onboarding-and-feedback-materials
-    type: uses
-    props:
-      stage: 2
-  - from: bss:journey/new-member-onboarding
-    to: bss:capability/team-coaching
     type: uses
     props:
       stage: 2
@@ -25776,12 +25840,6 @@ edges:
       basis: "ontologies/business-support/domain-models/journey-map.md; bss:catalog/contract/data-protection-impact-checks (Inputs)"
       note: "Stage 2 before stage 3; the check takes how data is classified as an input fact among the data inventory facts, not as a precondition."
   - from: bss:capability/tmlu-review
-    to: bss:capability/tmlu-negotiation
-    type: precedes
-    props:
-      basis: "ontologies/business-support/knowledge-catalog/contracts/tmlu-review.md, Related capabilities; bss:journey/unfulfilled-commitment-resolution"
-      note: "Stage 1 before stage 2: a commitment the direct discussion does not settle is renegotiated. Mere order: no precondition of the negotiation rests on a review's result."
-  - from: bss:capability/tmlu-review
     to: bss:capability/disagreement-mediation
     type: precedes
     props:
@@ -27540,3 +27598,111 @@ edges:
     props:
       basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
       note: Stage 2 before stage 6; the summary is a conditional input, not a precondition.
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:subdomain/service-catalog-service-levels
+    type: part_of
+  - from: bss:capability/service-level-performance-reporting
+    to: bss:subdomain/service-usage-demand-reporting
+    type: relates_to
+    props:
+      role: usage and request records measured
+  - from: bss:journey/capacity-shortfall-response
+    to: bss:capability/operating-budget-management
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/capacity-shortfall-response
+    to: bss:capability/sourcing-options-advice
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/capacity-shortfall-response
+    to: bss:capability/contract-drafting
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/capacity-shortfall-response
+    to: bss:capability/signature-routing
+    type: uses
+    props:
+      stage: 4
+  - from: bss:capability/external-coach-engagement
+    to: bss:capability/signature-routing
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-service-management.md
+      note: A provider is under a signed contract before the engagement.
+  - from: bss:capability/outside-counsel-engagement
+    to: bss:capability/signature-routing
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-service-management.md
+      note: A provider is under a signed contract before the engagement.
+  - from: bss:capability/operating-budget-management
+    to: bss:capability/sourcing-options-advice
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-service-management.md
+      note: The team buys from its own budget and within its limits.
+  - from: bss:capability/external-coach-engagement
+    to: bss:capability/consensus-decision-making
+    type: triggers
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2); ontologies/management/domain-models/reviews/survey-knock-on/bss-service-management.md
+      note: A provider that does not deliver returns the matter to the choice of remedy, stage 3.
+  - from: bss:capability/outside-counsel-engagement
+    to: bss:capability/consensus-decision-making
+    type: triggers
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 2); ontologies/management/domain-models/reviews/survey-knock-on/bss-service-management.md
+      note: A provider that does not deliver returns the matter to the choice of remedy, stage 3.
+  - from: bss:journey/service-change-or-retirement
+    to: mgmt:capability/escalated-deadlock-resolution
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/new-member-onboarding
+    to: bss:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 3
+  - from: bss:capability/responsibility-allocation
+    to: bss:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md
+      note: A new or transferred member's first responsibilities are allocated by the team's consensus.
+  - from: bss:capability/tmlu-negotiation
+    to: bss:subdomain/consensus-facilitation-escalation-support
+    type: relates_to
+    props:
+      role: a first TMLU not agreed, for mediation
+  - from: bss:capability/tmlu-negotiation
+    to: bss:capability/tmlu-review
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md
+      note: A held TMLU review, which covers the direct discussion, comes before renegotiation.
+  - from: bss:capability/team-capacity-planning
+    to: bss:capability/operating-budget-management
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md
+      note: The team's own budget check comes before its consensus between a staffing need and outside help.
+  - from: bss:capability/responsibility-cover-planning
+    to: bss:capability/operating-budget-management
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md
+      note: The team's own budget check comes before its consensus between a staffing need and outside help.
+  - from: bss:capability/budget-to-actuals-tracking
+    to: mgmt:capability/team-and-consolidated-bookkeeping
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11); ontologies/management/domain-models/reviews/survey-knock-on/bss-team-management.md
+      note: Budget-to-actuals holds all actuals from the books.
+  - from: bss:capability/operating-budget-management
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: relates_to
+    props:
+      role: the agreed operating budget goes to the books as a fact the team owns

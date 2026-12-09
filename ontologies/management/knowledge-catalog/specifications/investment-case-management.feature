@@ -9,6 +9,8 @@
 # Not covered, because undecided: a case that does not fit its funding envelope; a case that does not
 # follow the themes and goals; a Product Team that disagrees with its case; what workforce planning takes
 # from the portfolio; cases for teams other than Product Teams.
+# Decided in Strategy & Governance 11 and Product Team Finance 9 (decisions-steward-survey.md): the funding request and
+# the results report scenarios.
 # The approval scenarios rest on the capability's candidate mode (AI-led and human-approved).
 # See Open questions in capabilities/investment-case-management.md.
 Feature: Investment case management
@@ -39,6 +41,17 @@ Feature: Investment case management
     When product results come back from the Product Team, or the strategic themes and goals or the funding envelopes change
     Then the case is refreshed
     And the refreshed case is approved again before it is sent to Capital planning
+
+  Scenario: A team's request for extra funding is a separate request
+    Given a Product Team's need does not fit its budget
+    When the team asks for extra funding
+    Then the request goes to Product portfolio management as a funding request
+    And Product portfolio management decides it with Capital planning
+
+  Scenario: A team's health and financial risk reach the portfolio review inside its results report
+    Given a Product Team sends its results report
+    When the portfolio review is prepared
+    Then the team's health and financial risk come inside the report
 
   Scenario: A case asks for capacity and never names people
     Given an investment case is drafted for a product and its Product Team

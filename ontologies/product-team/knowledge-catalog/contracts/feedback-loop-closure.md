@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
 ---
 
 # Feedback loop closure: capability contract
@@ -40,7 +41,7 @@ Promises customers who gave feedback that they are told what became of it, what 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted reply | What a customer is to be told became of its feedback, drafted from the agreed roadmap | Customer insight steward | yes; addressed to a customer contact |
-| The feedback reply | The approved reply | Account customers: Customer success partner, for delivery (graph: "Delivery of outcomes to account customers"; same domain). Other customers: external party, customers; Open: no context-map row (open question 3) | yes, as above |
+| The feedback reply | The approved reply | Account customers: Customer success partner, for delivery (graph: "Delivery of outcomes to account customers"; same domain). Other customers: through Customer support (steward survey, Product Evolution 19). Open: no context-map row carries the reply to either (open question 3) | yes, as above |
 
 ## Preconditions
 
@@ -56,12 +57,13 @@ Promises customers who gave feedback that they are told what became of it, what 
 4. An approved reply to an account customer reaches it through the Customer success partner ("Account customers hear the outcome through the Customer success partner"; graph role edge).
 5. A declined reply is not given ("A declined reply is not given").
 6. No reply is given about feedback that is not in the body of feedback; such feedback is added there first, so every reply traces to the consolidated record ("Feedback not yet in the body of feedback is added before a reply"; Customer Experience 7).
+7. A reply reaches customers through Customer success & accounts and Customer support, and not directly from Customer feedback & discovery ("Customers hear the outcome through Customer success & accounts and Customer support"; steward survey, Product Evolution 19).
 
 It promises nothing about timing or delivery dates, about feedback the round did not consider, or about customers who have left or asked not to be contacted (open questions 4 to 6). It changes nothing on the roadmap.
 
 ## Error behaviour
 
-`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found`, `pt.undecided.roadmap-outcome-handover-not-agreed`, `pt.undecided.customer-reply-channel-not-agreed` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
+`pt.not-ready.roadmap-order-not-agreed`, `pt.not-found.roadmap-not-found` and `pt.not-found.consolidated-feedback-not-found` (proposed in the notes of the run for *Off-boarding a customer*) are reused. `pt.not-ready.feedback-reply-not-approved`, `pt.declined.feedback-reply-not-accepted`, `pt.not-found.feedback-reply-not-found`, `pt.undecided.roadmap-outcome-handover-not-agreed` and `pt.undecided.feedback-reply-content` are new and proposed in the notes. No scenario covers the `undecided` rows; they stop and raise the open question.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -72,7 +74,6 @@ It promises nothing about timing or delivery dates, about feedback the round did
 | The Customer insight steward declines a drafted reply | `pt.declined.feedback-reply-not-accepted` | It is not given (guarantee 5) | Drafts again from the agreed roadmap, or leaves it |
 | A reply is looked for and none exists | `pt.not-found.feedback-reply-not-found` | Nothing is returned | Checks whether a reply was drafted |
 | The roadmap outcome is to be taken from Product roadmap & improvement and no agreed message carries it | `pt.undecided.roadmap-outcome-handover-not-agreed` | Open: nothing passes on an unrecorded link | Stops and raises the open question (open question 2) |
-| A reply is to go to a customer who is not an account customer, and no row says how customers are reached | `pt.undecided.customer-reply-channel-not-agreed` | The reply is not given on an assumed channel | Stops and raises the open question (open question 3) |
 | A reply must say something about feedback the round did not consider, about timing, or is for a customer who has left or asked not to be contacted, and no rule says what | `pt.undecided.feedback-reply-content` | Nothing is said on an assumed rule | Stops and raises the open question (open questions 4 and 6) |
 
 ## Rules enforced
@@ -105,7 +106,7 @@ Not reported: an edge to Consensus decision-making or Team decision record (stag
 
 1. Whether reporting back to customers sits in Customer feedback & discovery (the capability is a proposal).
 2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery. Needs agreement from `pt-product-evolution`.
-3. How customers who are not account customers are reached; no external-party row connects Customers with Customer feedback & discovery.
+3. Settled (steward survey, Product Evolution 19): customers are reached through Customer success & accounts and Customer support. Still open: how customers are split between them, and the context-map rows that carry the reply.
 4. What a customer is told about feedback the round did not consider, about an item held but not scheduled, and about timing.
 5. Whether one reply goes per customer, per item of feedback or per round.
 6. What follows when a customer has left or asked not to be contacted. No law is stated on contacting customers (US federal and state law, states not listed; Canada federal and provincial; no source in the RAG).

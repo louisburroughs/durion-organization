@@ -8,9 +8,10 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability and mode)
 # rules: mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio, pt:catalog/policy/team-selects-its-own-members,
 #        mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: what "lost most of its people" means; what shows that the team can
-# select and hire for itself again; whether the remaining members take part in or may object to a choice;
-# how a person chosen reaches Talent acquisition and the team (no context-map row); what happens when no
+# Decided in Strategy & Governance 4 and 12 (decisions-steward-survey.md): selection by named hand-over until the team
+# can reach consensus; the formed members hold the team's side and TMLUs are agreed before hiring returns.
+# Not covered, because undecided: what "lost most of its people" means; whether the remaining members take part
+# in or may object to a choice; the context-map row that carries a person chosen; what happens when no
 # suitable person is available or a person chosen declines; whether the published conditions of employment
 # apply to a person chosen here. See Open questions in capabilities/product-team-rebuilding.md.
 # The last scenario rests on the capability's candidate mode (human-only), which is not agreed.
@@ -28,6 +29,13 @@ Feature: Product Team rebuilding
     When the team needs a further member
     Then the team selects and hires that member itself
     And no member is chosen for the team in Product portfolio management
+
+  Scenario: Members are selected by named hand-over until the team can reach consensus
+    Given a Product Team is being rebuilt
+    And the team cannot yet reach consensus
+    When Product portfolio management chooses a member
+    Then the chosen person is handed over by name to Talent acquisition
+    And the team's TMLUs are agreed before hiring returns to the team
 
   Scenario: Rebuilding employs nobody and ends nobody's employment
     Given the Portfolio steward has chosen a person who is not yet an employee of Durion

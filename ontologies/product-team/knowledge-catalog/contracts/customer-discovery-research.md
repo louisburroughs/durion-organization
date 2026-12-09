@@ -51,8 +51,8 @@ Promises whoever relies on customer research that findings on a customer problem
 2. The findings rest on interviews, surveys or observation with customers that a person holding the accountable role has carried out; AI assists and does not carry out the research alone (same scenario, When; rests on the candidate mode).
 3. Findings are never given as a stated need for the roadmap; a need reaches the roadmap only once it is stated in Customer need synthesis ("Findings are not a need for the roadmap").
 4. The research is done within the published privacy requirements, and no draft or unpublished requirement is treated as one ("Customer research is done within the published privacy requirements").
-6. Research into a new product idea, including among non-customers, is done here, under the Research privacy safeguards widened to cover it; Marketing, not this capability, studies the new market ("Research for a new product idea sits here, including among non-customers"; steward survey, Product Evolution 9).
 5. Findings supplied for an opportunity assessment are evidence only: they decide nothing about a venture and authorize nothing ("Findings are evidence for an opportunity assessment and decide nothing").
+6. Research into a new product idea, including among non-customers, is done here, under the Research privacy safeguards widened to cover it; Marketing, not this capability, studies the new market ("Research for a new product idea sits here, including among non-customers"; steward survey, Product Evolution 9).
 
 It promises nothing about which privacy safeguards were applied beyond the published requirements, because none is recorded for customer research (entry, open question 2), and nothing about how many customers took part.
 

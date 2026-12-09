@@ -8,6 +8,8 @@ contract_kind: capability
 capability: mgmt:capability/product-team-rebuilding
 graph_nodes: [mgmt:capability/product-team-rebuilding]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4, Strategy & Governance 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 13)
   - mgmt:catalog/capability/product-team-rebuilding
   - mgmt:catalog/specification/product-team-rebuilding
   - mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio
@@ -53,18 +55,20 @@ Promises a Product Team that has lost most of its people that members are chosen
 3. Once the team has resumed its own selection and hiring, no further member is chosen for it ("Once the team hires for itself again, no further member is chosen for it").
 4. Rebuilding employs nobody and ends nobody's employment: a person chosen who is not yet an employee is taken on in Talent acquisition ("Rebuilding employs nobody and ends nobody's employment").
 5. The choice of a member is made by the holder of a role; no AI agent chooses a member ("The choice of a member is made by a person"; rests on the capability's candidate mode).
+6. Product portfolio management selects in the rebuilt team's place, by a named hand-over to Talent acquisition, until the team can reach consensus; that is the test for the return of hiring to the team (Strategy & Governance 12).
+7. In a rebuild, the formed members hold the team's side, and the TMLUs are agreed before hiring returns to the team (Strategy & Governance 4).
 
 ## Error behaviour
+
+Strategy & Governance 12 settled the test for the return of hiring (the team can reach consensus) and the named hand-over to Talent acquisition, so `mgmt.undecided.team-able-to-hire-again-not-defined` and `mgmt.undecided.chosen-person-handover-not-agreed` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | Rebuilding is asked for and nothing settles whether the team has lost "most of its people" | `mgmt.undecided.team-loss-not-defined` | No member is chosen | Stops and raises the open question (entry, open question 3) |
 | A member is to be chosen for a team that selects and hires for itself | `mgmt.not-permitted.team-selects-for-itself` | No member is chosen; the choice stays the team's (guarantee 3) | The team selects and hires the member itself |
-| The return of hiring to the team is to be recorded and nothing settles whether the team can hire for itself again | `mgmt.undecided.team-able-to-hire-again-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | No suitable person is available for the team | `mgmt.not-found.no-person-available-for-team` | No member is chosen. Open: whether cover, transfer or retirement of the product follows | Open |
 | A person chosen declines | `mgmt.withdrawn.chosen-person-declined` | The person does not join the team. Open: what follows | Open |
 | The remaining members object to a person chosen | `mgmt.undecided.remaining-members-object-to-choice` | Open | Stops and raises the open question (entry, open question 4) |
-| A person chosen is to be handed to Talent acquisition or to the team, and no agreed message carries a named person there | `mgmt.undecided.chosen-person-handover-not-agreed` | No personal data leaves on an unrecorded link | Stops and raises the open question (entry, open question 1) |
 | Intake cannot take the person on | intake's own code, passed on | See the [new-hire intake contract](new-hire-intake.md) | See that contract |
 
 ## Rules enforced
@@ -75,13 +79,11 @@ Promises a Product Team that has lost most of its people that members are chosen
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/new-team-hiring-readiness` only.
+`bss:journey/new-team-hiring-readiness` no longer uses this capability and no hand-over to Business Support is written (Business Support People Enablement 13); the edges that remain:
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Product Team rebuilding | parallel_with | Team rebuild cooperation (`pt:capability/team-rebuild-cooperation`) | The team cooperates while it is rebuilt (journey stage 1; `mgmt:journey/product-team-rebuild`, stage 2; `pt:journey/team-rebuild`, stage 1) |
-| Product Team rebuilding | precedes | Hiring and interviewing training (`bss:capability/hiring-and-interviewing-training`) | Journey stages 1 and 2. Order only: no agreed message tells Business Support (gap at stage 1) |
-| Product Team rebuilding | precedes | Onboarding and feedback materials (`bss:capability/onboarding-and-feedback-materials`) | Journey stages 1 and 2, as above |
 | Product Team rebuilding | precedes | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | The team's own selection and hiring is resumed once rebuilt (graph edge to Membership & hiring; journey stage 5) |
 
 Outside this journey, and not reported as edges: the graph relates the capability to new-hire intake ("intake of the people selected"), to the Technical Team's transfer candidates and to the Product Team's product knowledge.
@@ -96,8 +98,8 @@ Outside this journey, and not reported as edges: the graph relates the capabilit
 
 ## Open questions
 
-1. How a person chosen reaches Talent acquisition and the team: the context map says the portfolio never asks Human Resources for named people, and no row carries one (entry, open question 1).
-2. When the choice of members passes back to the team, and whether a decision to rebuild is taken as such (entry, open question 2). Precondition 2 and guarantees 2 and 3 cannot be tested until this is settled.
+1. Settled (Strategy & Governance 12): a person chosen reaches Talent acquisition by a named hand-over; no context-map row carries it yet.
+2. Settled in part (Strategy & Governance 12): the choice passes back to the team when it can reach consensus. Whether a decision to rebuild is taken as such is still open.
 3. Whether the remaining members take part in the choice (entry, open question 4).
 4. Whether the hire approval, the offer and the checks apply to a person chosen here or to a transfer (Management domain map, open question 8, fifth item).
 5. Needs agreement from `pt-management` (the team's cooperation and what it resumes), `tech-talent-development` (members available for transfer), and `mgmt-human-resources` (intake of a person chosen).

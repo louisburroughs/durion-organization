@@ -4448,33 +4448,48 @@ nodes:
           gap: "Whether KE services have their own service agreement or sit in a Technical Team-wide agreement is not decided."
   - id: tech:journey/new-hire-onboarding-and-assessment
     type: Journey
-    label: "Onboarding and assessing a new hire placed in the Technical Team"
-    description: "Takes a new hire placed in the Technical Team from arrival to a working member with an assessed starting point, a development plan and a mentor."
+    label: Onboarding and assessing a new hire placed in the Technical Team
+    description: Takes a new hire placed in the Technical Team from arrival to a working member with an assessed starting point, a development plan and a mentor.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "The Management Team places a new hire in the Technical Team"
-      outcome: "The new hire works in the lab environment with an assessed capability profile, a development plan and a matched mentor"
-      hands_from: ["Management Team: hiring and placement of new hires (Talent acquisition)"]
-      hands_to: ["Technical Team Team Management: responsibilities and TMLU journey", "Mentoring cycle (this domain)"]
+      trigger: The Management Team places a new hire in the Technical Team
+      outcome: The new hire works in the lab environment with an assessed capability profile, a development plan and a matched mentor
+      hands_from:
+      - 'Management Team: hiring and placement of new hires (Talent acquisition)'
+      hands_to:
+      - 'Technical Team Team Management: responsibilities and TMLU journey'
+      - Mentoring cycle (this domain)
       stages:
-        - name: "Placement of the new hire with the team"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
-          gap: "The domain map does not say whether a new hire placed by the Management Team also needs the Technical Team's own selection (Membership & hiring) or arrives by placement alone."
-        - name: "Set-up of workplace equipment and access"
-          roles: ["mgmt:role/workplace-technology-administrator", "bss:role/access-administrator"]
-        - name: "Welcome and introduction to the lab environment"
-          roles: ["tech:role/onboarding-guide", "tech:role/sandbox-steward", "bss:role/people-practice-trainer"]
-        - name: "Initial capability assessment"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Drafting of the development plan with the new hire"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Matching of a mentor"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "First responsibilities and TMLU"
-          roles: ["tech:role/tmlu-steward", "bss:role/tmlu-facilitator"]
-          gap: "Owned by Team Management; how the development plan and the first TMLU relate is not decided."
+      - name: Placement of the new hire with the team
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+      - name: Set-up of workplace equipment and access
+        roles:
+        - mgmt:role/workplace-technology-administrator
+        - bss:role/access-administrator
+      - name: Welcome and introduction to the lab environment
+        roles:
+        - tech:role/onboarding-guide
+        - tech:role/sandbox-steward
+        - bss:role/people-practice-trainer
+      - name: Initial capability assessment
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: Matching of a mentor
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Drafting of the development plan with the new hire
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: First responsibilities and TMLU
+        roles:
+        - tech:role/tmlu-steward
+        - bss:role/tmlu-facilitator
   - id: tech:journey/graduate-intake
     type: Journey
     label: "Bringing graduate hires into the Technical Team"
@@ -4548,30 +4563,39 @@ nodes:
           roles: ["tech:role/capability-assessor", "tech:role/mentor"]
   - id: tech:journey/external-training-and-certification
     type: Journey
-    label: "Arranging external training or certification for a member"
-    description: "Fills a skill gap that mentoring and experiments do not cover with a course or certification from a training provider."
+    label: Arranging external training or certification for a member
+    description: Fills a skill gap that mentoring and experiments do not cover with a course or certification from a training provider.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "A member or mentor finds a skill in the development plan that mentoring and experiments do not cover"
-      outcome: "The member has completed the training or certification and applies it in experiments"
-      hands_to: ["Mentoring cycle (this domain)"]
+      trigger: A member or mentor finds a skill in the development plan that mentoring and experiments do not cover
+      outcome: The member has completed the training or certification and applies it in experiments
+      hands_to:
+      - Mentoring cycle (this domain)
       stages:
-        - name: "Identification of the uncovered skill"
-          roles: ["tech:role/mentor", "tech:role/capability-assessor"]
-        - name: "Check of programmes Business Support already offers"
-          roles: ["bss:role/people-practice-trainer"]
-        - name: "Choice of training provider and course"
-          roles: ["tech:role/mentor", "bss:role/sourcing-advisor"]
-          gap: "Whether a training purchase needs the Management Team's procurement, and under what limit, is not defined (outside-buying limits are a known gap)."
-        - name: "Confirmation of budget and payment"
-          roles: ["tech:role/team-budget-steward", "mgmt:role/payables-specialist"]
-        - name: "Completion and recording of the certification"
-          roles: ["tech:role/mentor"]
-          gap: "Where a certification is recorded (team record or Management's employee record) is undecided; it is personal data and does not belong in this repository."
-        - name: "Application of the new skill in experiments"
-          roles: ["tech:role/mentor"]
+      - name: Identification of the uncovered skill
+        roles:
+        - tech:role/mentor
+        - tech:role/capability-assessor
+      - name: Check of programmes Business Support already offers
+        roles:
+        - bss:role/people-practice-trainer
+      - name: Choice of training provider and course
+        roles:
+        - tech:role/mentor
+        - bss:role/sourcing-advisor
+        gap: Whether a training purchase needs the Management Team's procurement, and under what limit, is not defined (outside-buying limits are a known gap).
+      - name: Budget check
+        roles:
+        - tech:role/team-budget-steward
+        - mgmt:role/payables-specialist
+      - name: Completion and recording of the certification
+        roles:
+        - tech:role/mentor
+      - name: Application of the new skill in experiments
+        roles:
+        - tech:role/mentor
   - id: tech:journey/mentor-capacity
     type: Journey
     label: "Keeping enough experienced mentors"
@@ -4615,131 +4639,178 @@ nodes:
           roles: ["tech:role/talent-pathway-steward"]
   - id: tech:journey/technical-skills-framework-upkeep
     type: Journey
-    label: "Keeping the technical skills framework current"
-    description: "Maintains the technical skills and levels that assessments, development plans and advancement criteria are measured against."
+    label: Keeping the technical skills framework current
+    description: Maintains the technical skills and levels that assessments, development plans and advancement criteria are measured against.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A change in the Management Team's role frameworks or competencies, or new technical practices from the lab"
-      outcome: "A current technical skills framework, consistent with the published role frameworks, is in use"
-      hands_to: ["Setting the advancement and transfer criteria (this domain)"]
+      trigger: A change in the Management Team's role frameworks or competencies, or new technical practices from the lab
+      outcome: A current technical skills framework, consistent with the published role frameworks, is in use
+      hands_to:
+      - Setting the advancement and transfer criteria (this domain)
       stages:
-        - name: "Intake of role frameworks and competencies"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
-        - name: "Intake of new practices from experiments and standards"
-          roles: ["tech:role/innovation-disseminator", "tech:role/standards-proposer"]
-        - name: "Revision of skills and levels"
-          roles: ["tech:role/capability-assessor", "tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "Team agreement on the revised framework"
-          roles: ["tech:role/consensus-facilitator"]
-        - name: "Alignment check with the Management Team"
-          roles: ["mgmt:role/people-and-pay-framework-steward"]
-          gap: "Whether the Management Team must agree the framework, or only be informed, is not decided."
+      - name: Intake of role frameworks and competencies
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+      - name: Intake of new practices from experiments and standards
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/standards-proposer
+      - name: Revision of skills and levels
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Team agreement on the revised framework
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Alignment check with the Management Team
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
   - id: tech:journey/advancement-criteria-setting
     type: Journey
-    label: "Setting and revising the advancement and transfer criteria"
-    description: "Defines, agrees and publishes clear criteria and paths by which a member advances or becomes available for transfer."
+    label: Setting and revising the advancement and transfer criteria
+    description: Defines, agrees and publishes clear criteria and paths by which a member advances or becomes available for transfer.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Criteria are needed for the first time, or the skills framework, role frameworks or reporting show they need to change"
-      outcome: "Published advancement and transfer criteria that members, Product Teams and Business Support can see"
-      hands_to: ["Advancement and transfer journeys (this domain)"]
+      trigger: Criteria are needed for the first time, or the skills framework, role frameworks or reporting show they need to change
+      outcome: Published advancement and transfer criteria that members, Product Teams and Business Support can see
+      hands_to:
+      - Advancement and transfer journeys (this domain)
       stages:
-        - name: "Drafting of criteria from the skills framework"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/capability-assessor"]
-        - name: "Consultation with selecting teams"
-          roles: ["pt:role/membership-coordinator", "bss:role/bss-membership-coordinator"]
-          gap: "No capability covers asking Product Teams and Business Support what they look for; consultation is a proposal."
-        - name: "Check against pay and reward frameworks"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "mgmt:role/reward-and-retention-specialist"]
-        - name: "Team agreement on the criteria"
-          roles: ["tech:role/consensus-facilitator"]
-          gap: "Whether the criteria need Management Team approval is not decided."
-        - name: "Publication of the criteria and paths"
-          roles: ["tech:role/talent-pathway-steward"]
-          gap: "Where the criteria are published (knowledge catalog entry proposed in context-map.md next steps) is not yet decided."
+      - name: Drafting of criteria from the skills framework
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/capability-assessor
+      - name: Consultation with selecting teams
+        roles:
+        - pt:role/membership-coordinator
+        - bss:role/bss-membership-coordinator
+        gap: No capability covers asking Product Teams and Business Support what they look for; consultation is a proposal.
+      - name: Check against pay and reward frameworks
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+        - mgmt:role/reward-and-retention-specialist
+      - name: Team agreement on the criteria
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Publication of the criteria and paths
+        roles:
+        - tech:role/talent-pathway-steward
+        gap: Where the criteria are published (knowledge catalog entry proposed in context-map.md next steps) is not yet decided.
   - id: tech:journey/member-advancement
     type: Journey
-    label: "Advancing a member within the Technical Team"
-    description: "Recognises a member who meets the published criteria for a higher level and passes the outcome to the Management Team for pay and reward."
+    label: Advancing a member within the Technical Team
+    description: Recognises a member who meets the published criteria for a higher level and passes the outcome to the Management Team for pay and reward.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Mentoring evidence suggests a member meets the criteria for the next level"
-      outcome: "The member's advancement is recognised, reported to the Management Team and reflected in their responsibilities"
-      hands_to: ["Management Team: pay and reward decisions (Talent retention)"]
+      trigger: Mentoring evidence suggests a member meets the criteria for the next level
+      outcome: The member's advancement is recognised, reported to the Management Team and reflected in their responsibilities
+      hands_to:
+      - 'Management Team: pay and reward decisions (Talent retention)'
       stages:
-        - name: "Readiness review against the criteria"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Advancement decision"
-          roles: ["tech:role/consensus-facilitator", "tech:role/talent-pathway-steward"]
-          gap: "Who decides an advancement (the team by consensus, or the Management Team) is not recorded."
-        - name: "Report of the outcome to the Management Team"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
-        - name: "Pay and reward decision"
-          roles: ["mgmt:role/reward-and-retention-specialist", "mgmt:role/payroll-and-benefits-administrator"]
-        - name: "Update of responsibilities and TMLU"
-          roles: ["tech:role/tmlu-steward"]
-        - name: "New development plan for the next level"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
+      - name: Readiness review against the criteria
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: Advancement decision
+        roles:
+        - tech:role/consensus-facilitator
+        - tech:role/talent-pathway-steward
+      - name: Report of the outcome to the Management Team
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
+      - name: Pay and reward decision
+        roles:
+        - mgmt:role/reward-and-retention-specialist
+        - mgmt:role/payroll-and-benefits-administrator
+      - name: Update of responsibilities and TMLU
+        roles:
+        - tech:role/tmlu-steward
+      - name: New development plan for the next level
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
   - id: tech:journey/transfer-to-product-team
     type: Journey
-    label: "Transferring a member to a Product Team"
-    description: "Takes a member who is ready from the Technical Team into a Product Team that selects them."
+    label: Transferring a member to a Product Team
+    description: Takes a member who is ready from the Technical Team into a Product Team that selects them.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A readiness review finds a member ready to transfer"
-      outcome: "A Product Team has selected the member, and the member has moved with a handover"
-      hands_to: ["Product Team: new member onboarding", "Management Team: advancement outcome intake"]
+      trigger: A readiness review finds a member ready to transfer
+      outcome: A Product Team has selected the member, and the member has moved with a handover
+      hands_to:
+      - 'Product Team: new member onboarding'
+      - 'Management Team: advancement outcome intake'
       stages:
-        - name: "Readiness review for transfer"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Making the member available for selection"
-          roles: ["tech:role/talent-pathway-steward"]
-        - name: "Selection by the Product Team"
-          roles: ["pt:role/membership-coordinator"]
-        - name: "Handover to the receiving team"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "Adjustment of Technical Team membership and responsibilities"
-          roles: ["tech:role/membership-coordinator", "tech:role/tmlu-steward"]
-        - name: "Onboarding into the Product Team"
-          roles: ["pt:role/membership-coordinator", "pt:role/tmlu-steward"]
-        - name: "Report of the transfer outcome"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
-          gap: "Whether a transfer changes the member's role and pay, and how the Management Team records the change of team, is not stated."
+      - name: Making the member available for selection
+        roles:
+        - tech:role/talent-pathway-steward
+      - name: Selection by the Product Team
+        roles:
+        - pt:role/membership-coordinator
+      - name: Handover to the receiving team
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Adjustment of Technical Team membership and responsibilities
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/tmlu-steward
+      - name: Onboarding into the Product Team
+        roles:
+        - pt:role/membership-coordinator
+        - pt:role/tmlu-steward
+      - name: Report of the transfer outcome
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
+        gap: Whether a transfer changes the member's role and pay, and how the Management Team records the change of team, is not stated.
   - id: tech:journey/transfer-to-business-support
     type: Journey
-    label: "Transferring a member to the Business Support Team"
-    description: "Takes a member who is ready from the Technical Team into the Business Support Team when it selects them."
+    label: Transferring a member to the Business Support Team
+    description: Takes a member who is ready from the Technical Team into the Business Support Team when it selects them.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A readiness review finds a member ready to transfer, with skills suited to Business Support"
-      outcome: "The Business Support Team has selected the member, and the member has moved with a handover"
-      hands_to: ["Business Support Team: new member onboarding", "Management Team: advancement outcome intake"]
+      trigger: A readiness review finds a member ready to transfer, with skills suited to Business Support
+      outcome: The Business Support Team has selected the member, and the member has moved with a handover
+      hands_to:
+      - 'Business Support Team: new member onboarding'
+      - 'Management Team: advancement outcome intake'
       stages:
-        - name: "Readiness review for transfer"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Making the member available for selection"
-          roles: ["tech:role/talent-pathway-steward"]
-        - name: "Selection by the Business Support Team"
-          roles: ["bss:role/bss-membership-coordinator"]
-          gap: "bss:capability/member-selection does not mention members made available by the Technical Team; the Business Support side needs confirming with bss-team-management."
-        - name: "Handover to the receiving team"
-          roles: ["tech:role/talent-pathway-steward", "tech:role/mentor"]
-        - name: "Adjustment of Technical Team membership and responsibilities"
-          roles: ["tech:role/membership-coordinator", "tech:role/tmlu-steward"]
-        - name: "Onboarding into the Business Support Team"
-          roles: ["bss:role/bss-membership-coordinator", "bss:role/bss-tmlu-record-keeper"]
-        - name: "Report of the transfer outcome"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
+      - name: Making the member available for selection
+        roles:
+        - tech:role/talent-pathway-steward
+      - name: Selection by the Business Support Team
+        roles:
+        - bss:role/bss-membership-coordinator
+        gap: bss:capability/member-selection does not mention members made available by the Technical Team; the Business Support side needs confirming with bss-team-management.
+      - name: Handover to the receiving team
+        roles:
+        - tech:role/talent-pathway-steward
+        - tech:role/mentor
+      - name: Adjustment of Technical Team membership and responsibilities
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/tmlu-steward
+      - name: Onboarding into the Business Support Team
+        roles:
+        - bss:role/bss-membership-coordinator
+        - bss:role/bss-tmlu-record-keeper
+      - name: Report of the transfer outcome
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
   - id: tech:journey/candidate-request-from-receiving-team
     type: Journey
     label: "Answering a team's request for Technical Team candidates"
@@ -4765,29 +4836,36 @@ nodes:
           roles: ["tech:role/capability-assessor", "tech:role/mentor"]
   - id: tech:journey/unselected-ready-member
     type: Journey
-    label: "Responding to a ready member who stays unselected"
-    description: "Keeps a member who is ready but not selected by any team from becoming stuck, so the Technical Team does not turn into a holding area."
+    label: Responding to a ready member who stays unselected
+    description: Keeps a member who is ready but not selected by any team from becoming stuck, so the Technical Team does not turn into a holding area.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A member found ready has remained unselected for a long time"
-      outcome: "The member's path has been reviewed and the situation reported, with a renewed plan or a decision by the group that holds it"
-      hands_to: ["Management Team: retention risk review"]
+      trigger: A member found ready has remained unselected for a long time
+      outcome: The member's path has been reviewed and the situation reported, with a renewed plan or a decision by the group that holds it
+      hands_to:
+      - 'Management Team: retention risk review'
       stages:
-        - name: "Detection of the unselected member"
-          roles: ["tech:role/talent-pathway-steward"]
-          gap: "What counts as a long time is not defined, and should not be set here."
-        - name: "Review with the member and mentor"
-          roles: ["tech:role/capability-assessor", "tech:role/mentor"]
-        - name: "Advancement within the Technical Team as an alternative"
-          roles: ["tech:role/talent-pathway-steward"]
-          gap: "Whether a valued specialist career inside the Technical Team (operating model, risk table) is an agreed path is undecided."
-        - name: "Coaching support for the member"
-          roles: ["bss:role/self-management-coach"]
-        - name: "Report to the Management Team"
-          roles: ["tech:role/talent-pathway-steward", "mgmt:role/reward-and-retention-specialist"]
-          gap: "What the Management Team may then do is not decided; no team can be required to select a member."
+      - name: Detection of the unselected member
+        roles:
+        - tech:role/talent-pathway-steward
+        gap: What counts as a long time is not defined, and should not be set here.
+      - name: Review with the member and mentor
+        roles:
+        - tech:role/capability-assessor
+        - tech:role/mentor
+      - name: Advancement within the Technical Team as an alternative
+        roles:
+        - tech:role/talent-pathway-steward
+        gap: Whether a valued specialist career inside the Technical Team (operating model, risk table) is an agreed path is undecided.
+      - name: Coaching support for the member
+        roles:
+        - bss:role/self-management-coach
+      - name: Report to the Management Team
+        roles:
+        - tech:role/talent-pathway-steward
+        - mgmt:role/reward-and-retention-specialist
   - id: tech:journey/advancement-and-transfer-reporting
     type: Journey
     label: "Reporting advancement and transfer outcomes"
@@ -4908,49 +4986,72 @@ nodes:
           roles: ["bss:role/candidate-screener", "tech:role/membership-coordinator"]
   - id: tech:journey/graduate-and-developing-employee-placement
     type: Journey
-    label: "Taking in a placed graduate or developing employee"
-    description: "Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team."
+    label: Taking in a placed graduate or developing employee
+    description: Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "The Management Team's Talent acquisition places a new hire or developing employee with the Technical Team"
-      outcome: "The placed person is accepted as a Technical Team member with a mentor-ready place in the team's work"
-      hands_from: ["Graduate and new-hire hiring (mgmt-human-resources, Talent acquisition)"]
-      hands_to: ["Graduate intake and onboarding (tech-talent-development)", "First TMLU agreement (this domain)"]
+      trigger: The Management Team's Talent acquisition places a new hire or developing employee with the Technical Team
+      outcome: The placed person is accepted as a Technical Team member with a mentor-ready place in the team's work
+      hands_from:
+      - Graduate and new-hire hiring (mgmt-human-resources, Talent acquisition)
+      hands_to:
+      - Graduate intake and onboarding (tech-talent-development)
+      - First TMLU agreement (this domain)
       stages:
-        - name: "Notice of the placement"
-          roles: ["mgmt:role/people-and-pay-framework-steward", "tech:role/membership-coordinator"]
-        - name: "Check of mentor capacity and staffing fit"
-          roles: ["tech:role/membership-coordinator", "tech:role/talent-pathway-steward"]
-          gap: "Whether the Technical Team selects people Talent acquisition places with it, or accepts every placement, is not decided. The domain map says the team selects its own members; the Management capability 'Technical Team placement' suggests placement by Management."
-        - name: "Admission to membership"
-          roles: ["tech:role/membership-coordinator", "tech:role/consensus-facilitator"]
-        - name: "Allocation of initial responsibilities"
-          roles: ["tech:role/tmlu-steward", "tech:role/work-coordinator"]
+      - name: Notice of the placement
+        roles:
+        - mgmt:role/people-and-pay-framework-steward
+        - tech:role/membership-coordinator
+      - name: Check of mentor capacity and staffing fit
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/talent-pathway-steward
+      - name: Admission to membership
+        roles:
+        - tech:role/membership-coordinator
+        - tech:role/consensus-facilitator
+      - name: Allocation of initial responsibilities
+        roles:
+        - tech:role/tmlu-steward
+        - tech:role/work-coordinator
   - id: tech:journey/first-tmlu-agreement
     type: Journey
-    label: "Agreeing a new member's first TMLU"
-    description: "Gives a new Technical Team member an agreed and recorded Team Member Letter of Understanding."
+    label: Agreeing a new member's first TMLU
+    description: Gives a new Technical Team member an agreed and recorded Team Member Letter of Understanding.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A person joins the Technical Team as a member"
-      outcome: "The member's first TMLU is agreed by the team and held in the team's own TMLU records"
-      hands_from: ["Hiring a Technical Team member (this domain)", "Taking in a placed graduate or developing employee (this domain)"]
-      hands_to: ["TMLU review cycle (this domain)"]
+      trigger: A person joins the Technical Team as a member
+      outcome: The member's first TMLU is agreed by the team and held in the team's own TMLU records
+      hands_from:
+      - Hiring a Technical Team member (this domain)
+      - Taking in a placed graduate or developing employee (this domain)
+      hands_to:
+      - TMLU review cycle (this domain)
       stages:
-        - name: "Identification of the responsibilities to offer"
-          roles: ["tech:role/tmlu-steward", "tech:role/work-coordinator", "bss:role/tmlu-facilitator"]
-        - name: "Negotiation of the TMLU"
-          roles: ["tech:role/tmlu-steward", "tech:role/consensus-facilitator", "bss:role/tmlu-facilitator"]
-        - name: "Team agreement of the TMLU"
-          roles: ["tech:role/consensus-facilitator"]
-        - name: "Recording of the TMLU"
-          roles: ["tech:role/tmlu-steward"]
-        - name: "Matching of the member's commitments to planned work"
-          roles: ["tech:role/work-coordinator", "tech:role/tmlu-steward"]
+      - name: Identification of the responsibilities to offer
+        roles:
+        - tech:role/tmlu-steward
+        - tech:role/work-coordinator
+        - bss:role/tmlu-facilitator
+      - name: Negotiation of the TMLU
+        roles:
+        - tech:role/tmlu-steward
+        - tech:role/consensus-facilitator
+        - bss:role/tmlu-facilitator
+      - name: Agreement of those affected
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Recording of the TMLU
+        roles:
+        - tech:role/tmlu-steward
+      - name: Matching of the member's commitments to planned work
+        roles:
+        - tech:role/work-coordinator
+        - tech:role/tmlu-steward
   - id: tech:journey/tmlu-review-cycle
     type: Journey
     label: "Reviewing and revising TMLUs"
@@ -5024,25 +5125,34 @@ nodes:
           roles: ["tech:role/work-coordinator"]
   - id: tech:journey/unresolved-issue-escalation
     type: Journey
-    label: "Escalation of an unresolved team issue"
-    description: "Takes an issue the Technical Team cannot resolve by consensus to the Management Team and carries out the resolution."
+    label: Escalation of an unresolved team issue
+    description: Takes an issue the Technical Team cannot resolve by consensus to the Management Team and carries out the resolution.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "The team cannot reach consensus on an issue after the steps available to it"
-      outcome: "The Management Team has resolved the issue and the team has recorded and carried out the resolution"
-      hands_from: ["Making a team decision by consensus (this domain)", "Resolving a TMLU commitment shortfall (this domain)"]
+      trigger: The team cannot reach consensus on an issue after the steps available to it
+      outcome: The Management Team has returned the matter to the team, and the team has recorded and carried out the resolution
+      hands_from:
+      - Making a team decision by consensus (this domain)
+      - Resolving a TMLU commitment shortfall (this domain)
       stages:
-        - name: "Confirmation that consensus has failed"
-          roles: ["tech:role/consensus-facilitator", "bss:role/consensus-facilitator"]
-        - name: "Preparation of the escalation"
-          roles: ["tech:role/consensus-facilitator"]
-        - name: "Resolution by the Management Team"
-          roles: ["mgmt:role/chief-executive-officer", "mgmt:role/governance-rules-steward"]
-          gap: "Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before it decides."
-        - name: "Recording and carrying out of the resolution"
-          roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
+      - name: Confirmation that consensus has failed
+        roles:
+        - tech:role/consensus-facilitator
+        - bss:role/consensus-facilitator
+      - name: Preparation of the escalation
+        roles:
+        - tech:role/consensus-facilitator
+      - name: Resolution by the Management Team
+        roles:
+        - mgmt:role/chief-executive-officer
+        - mgmt:role/governance-rules-steward
+        gap: Which Management role resolves a Technical Team deadlock is not agreed; Management consults Coaching & Advice on steps already taken before it decides.
+      - name: Recording and carrying out of the resolution
+        roles:
+        - tech:role/consensus-facilitator
+        - tech:role/work-coordinator
   - id: tech:journey/conflict-of-interest-declaration
     type: Journey
     label: "Handling a declared conflict of interest or conduct concern in a team decision"
@@ -14819,11 +14929,6 @@ edges:
     props:
       stage: 5
   - from: tech:journey/agent-requirements-proposal
-    to: mgmt:capability/ai-agent-standards-approval
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/agent-requirements-proposal
     to: tech:capability/standards-publication-and-guidance
     type: uses
     props:
@@ -15358,11 +15463,6 @@ edges:
     type: uses
     props:
       stage: 2
-  - from: tech:journey/ai-agent-requirements-proposal
-    to: mgmt:capability/ai-agent-standards-approval
-    type: uses
-    props:
-      stage: 3
   - from: tech:journey/ai-agent-requirements-proposal
     to: tech:capability/standards-check-definition
     type: uses
@@ -18307,12 +18407,12 @@ edges:
     to: tech:capability/development-planning
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/new-hire-onboarding-and-assessment
     to: tech:capability/mentor-matching
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/new-hire-onboarding-and-assessment
     to: tech:capability/responsibility-allocation
     type: uses
@@ -18664,16 +18764,6 @@ edges:
     props:
       stage: 1
   - from: tech:journey/advancement-criteria-setting
-    to: pt:capability/technical-team-member-selection
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/advancement-criteria-setting
-    to: bss:capability/member-selection
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/advancement-criteria-setting
     to: mgmt:capability/role-and-pay-frameworks
     type: uses
     props:
@@ -18754,115 +18844,105 @@ edges:
     props:
       home: true
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/readiness-review
+    to: tech:capability/transfer-candidate-availability
     type: uses
     props:
       stage: 1
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/transfer-candidate-availability
+    to: pt:capability/technical-team-member-selection
     type: uses
     props:
       stage: 2
   - from: tech:journey/transfer-to-product-team
-    to: pt:capability/technical-team-member-selection
+    to: tech:capability/member-transfer-handover
     type: uses
     props:
       stage: 3
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/member-transfer-handover
+    to: tech:capability/membership-change-handling
     type: uses
     props:
       stage: 4
   - from: tech:journey/transfer-to-product-team
-    to: tech:capability/membership-change-handling
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/transfer-to-product-team
     to: tech:capability/responsibility-cover-planning
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: tech:journey/transfer-to-product-team
     to: tech:capability/tmlu-record-keeping
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: tech:journey/transfer-to-product-team
     to: pt:capability/new-member-onboarding
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-product-team
     to: pt:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-product-team
     to: tech:capability/advancement-and-transfer-reporting
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-product-team
     to: mgmt:capability/advancement-outcome-intake
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-product-team
     to: tech:domain/talent-development
     type: relates_to
     props:
       home: true
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/readiness-review
+    to: tech:capability/transfer-candidate-availability
     type: uses
     props:
       stage: 1
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/transfer-candidate-availability
+    to: bss:capability/member-selection
     type: uses
     props:
       stage: 2
   - from: tech:journey/transfer-to-business-support
-    to: bss:capability/member-selection
+    to: tech:capability/member-transfer-handover
     type: uses
     props:
       stage: 3
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/member-transfer-handover
+    to: tech:capability/membership-change-handling
     type: uses
     props:
       stage: 4
   - from: tech:journey/transfer-to-business-support
-    to: tech:capability/membership-change-handling
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/transfer-to-business-support
     to: tech:capability/responsibility-cover-planning
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: tech:journey/transfer-to-business-support
     to: bss:capability/new-member-onboarding
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-business-support
     to: bss:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: tech:journey/transfer-to-business-support
     to: tech:capability/advancement-and-transfer-reporting
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-business-support
     to: mgmt:capability/advancement-outcome-intake
     type: uses
     props:
-      stage: 7
+      stage: 6
   - from: tech:journey/transfer-to-business-support
     to: tech:domain/talent-development
     type: relates_to
@@ -18998,11 +19078,6 @@ edges:
     type: uses
     props:
       stage: 1
-  - from: tech:journey/talent-practice-review
-    to: bss:capability/onboarding-and-feedback-materials
-    type: uses
-    props:
-      stage: 2
   - from: tech:journey/talent-practice-review
     to: mgmt:capability/engagement-measurement
     type: uses
@@ -19378,11 +19453,6 @@ edges:
       stage: 2
   - from: tech:journey/tmlu-commitment-shortfall
     to: bss:capability/mediation-suitability-screening
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/tmlu-commitment-shortfall
-    to: bss:capability/tmlu-commitment-mediation
     type: uses
     props:
       stage: 3
@@ -20547,12 +20617,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (transfer to a Product Team, stages 4 and 7); ontologies/management/domain-models/journey-map.md (employee-transfer-between-teams, stages 1 and 2)"
       note: "The handover to the receiving team comes before the transfer outcome is reported and taken in; mere order."
-  - from: tech:capability/member-transfer-handover
-    to: tech:capability/membership-change-handling
-    type: parallel_with
-    props:
-      basis: "mgmt:journey/employee-transfer-between-teams stage 1; tech:journey/membership-adjustment-after-transfer stage 2. Note: tech:journey/transfer-to-product-team orders them as stages 4 and 5."
-      note: "Both are used in stage 1 of the journey and in one stage of the Technical Team's own journey ('Agreement of the move date and handover'); neither produces a precondition of the other."
   - from: tech:capability/membership-change-handling
     to: pt:capability/technical-team-member-selection
     type: requires
@@ -20612,19 +20676,7 @@ edges:
       basis: "contracts/development-planning.md precondition 2; graph mode reason of tech:capability/development-planning"
       note: "Precondition 2: the plan is drawn from the approved framework."
   - from: tech:capability/mentor-matching
-    to: tech:capability/development-planning
-    type: requires
-    props:
-      basis: "contracts/mentor-matching.md precondition 1; Technical context map row 'development plans'"
-      note: "Precondition 1: a pairing is proposed only from an agreed plan passed to Mentoring & skill growth."
-  - from: tech:capability/mentor-matching
     to: tech:capability/responsibility-allocation
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md"
-      note: "Order only: stage 6 before stage 7."
-  - from: tech:capability/mentor-matching
-    to: tech:capability/tmlu-negotiation
     type: precedes
     props:
       basis: "ontologies/technical/domain-models/journey-map.md"
@@ -20746,18 +20798,12 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/graduate-intake.md (guarantee 2); tech:journey/graduate-intake outcome"
       note: "Order only: intake schedules the initial assessment that stage 4 makes; the assessment's precondition is an onboarded person, not a schedule."
-  - from: tech:capability/advancement-and-transfer-reporting
-    to: tech:capability/escalation-to-management
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md; ontologies/technical/knowledge-catalog/contracts/advancement-and-transfer-reporting.md"
-      note: "Both are used in stage 5 of tech:journey/mentor-capacity, 'Report of a persistent shortfall to the Management Team'; no source shows either producing a precondition of the other, and which carries a persistent shortfall is open."
   - from: tech:capability/mentor-capacity-monitoring
     to: tech:capability/advancement-and-transfer-reporting
-    type: precedes
+    type: triggers
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md"
-      note: "Order only: stage 1 before stage 5 of tech:journey/mentor-capacity. Not requires: whether a shortfall is an input to reporting is open."
+      basis: ontologies/technical/domain-models/journey-map.md
+      note: 'Order only: stage 1 before stage 5 of tech:journey/mentor-capacity. Not requires: whether a shortfall is an input to reporting is open.'
   - from: tech:capability/consensus-decision-making
     to: tech:capability/escalation-to-management
     type: precedes
@@ -20839,12 +20885,6 @@ edges:
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/commitment-matching.md (Related capabilities); tech:journey/first-tmlu-agreement stages 1 and 5"
       note: "Both in stage 4 of the placement journey; first-tmlu-agreement puts the allocation (stage 1) before the matching (stage 5). Order only; no output of the allocation is a settled precondition of the matching."
-  - from: tech:capability/responsibility-allocation
-    to: tech:capability/team-work-planning
-    type: precedes
-    props:
-      basis: "ontologies/technical/knowledge-catalog/contracts/team-work-planning.md (Related capabilities); tech:catalog/contract/responsibility-allocation guarantee 2"
-      note: "Stage 3 (reallocation of the member's responsibilities) comes before stage 5; the allocation's guarantee 2 makes the allocated commitments available to the Work coordinator for planning. Order only."
   - from: tech:capability/team-work-planning
     to: tech:capability/staffing-needs-planning
     type: parallel_with
@@ -20890,12 +20930,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stage 5; tmlu-review-cycle); tech:catalog/contract/tmlu-review"
       note: "Both in stage 5 'Update of responsibilities and TMLU'; the review is against the responsibilities the member now holds, and the graph says the TMLU is revised 'when responsibilities change'. Not requires: a scheduled review needs no new allocation."
-  - from: tech:capability/tmlu-review
-    to: tech:capability/development-planning
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (member-advancement stages 5 and 6)"
-      note: "Stage 5 before stage 6; order only, how the new development plan and the revised TMLU relate is not recorded."
   - from: tech:capability/profit-share-allocation
     to: mgmt:policy/profit-sharing-follows-team-membership
     type: governed_by
@@ -25124,16 +25158,16 @@ edges:
       note: "Stage 5 before stage 6; the noted completion is given to the Mentor for application in experiments (guarantee 4)."
   - from: tech:capability/cross-team-improvement-sharing
     to: bss:capability/kaizen-and-gemba-walk-organization
-    type: requires
+    type: triggers
     props:
-      basis: "Technical domain map, Decisions from review 'Who organizes the kaizen and gemba walks'; tech:catalog/contract/cross-team-improvement-sharing"
-      note: "Precondition 1: the walk at which the team shows and learns exists only because it was organized and planned there (stage 2 before 3)."
+      basis: Technical domain map, Decisions from review 'Who organizes the kaizen and gemba walks'; tech:catalog/contract/cross-team-improvement-sharing
+      note: 'Precondition 1: the walk at which the team shows and learns exists only because it was organized and planned there (stage 2 before 3).'
   - from: tech:capability/cross-team-improvement-sharing
     to: tech:capability/team-process-improvement
-    type: requires
+    type: triggers
     props:
-      basis: "tech:catalog/contract/team-process-improvement guarantee 4"
-      note: "Precondition 2: only an agreed change Team process improvement made available is shown (journey stage 1)."
+      basis: tech:catalog/contract/team-process-improvement guarantee 4
+      note: 'Precondition 2: only an agreed change Team process improvement made available is shown (journey stage 1).'
   - from: tech:capability/cross-team-improvement-sharing
     to: pt:capability/cross-team-improvement-sharing
     type: parallel_with
@@ -25152,12 +25186,6 @@ edges:
     props:
       basis: "bss graph journey kaizen-gemba-walk stage 3; tech graph relates_to bss:subdomain/project-management"
       note: "Same stage 3; each team's own side of the walk."
-  - from: tech:capability/cross-team-improvement-sharing
-    to: tech:capability/consensus-decision-making
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md, Kaizen and gemba walk"
-      note: "Stage 3 before stage 4, each team's decision on what to adopt. Order only."
   - from: tech:capability/model-adoption-record
     to: pt:capability/shared-model-registration
     type: requires
@@ -25400,3 +25428,103 @@ edges:
     type: relates_to
     props:
       basis: ontologies/technical/domain-models/decisions-steward-survey.md (KE10)
+  - from: tech:capability/advancement-criteria-definition
+    to: mgmt:capability/role-and-pay-frameworks
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD2)
+  - from: tech:capability/readiness-review
+    to: tech:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD1)
+  - from: tech:capability/tmlu-record-keeping
+    to: tech:capability/advancement-and-transfer-reporting
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD4)
+  - from: tech:capability/mentor-matching
+    to: tech:capability/capability-assessment
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD8)
+  - from: tech:capability/development-planning
+    to: tech:capability/mentor-matching
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD8)
+  - from: tech:capability/tmlu-negotiation
+    to: tech:capability/mentor-matching
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD9)
+  - from: tech:capability/tmlu-negotiation
+    to: tech:capability/development-planning
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD9)
+  - from: tech:capability/external-training-and-certification
+    to: tech:capability/budget-tracking
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TD8)
+  - from: tech:capability/membership-change-handling
+    to: tech:capability/member-transfer-handover
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM6)
+  - from: tech:capability/team-work-planning
+    to: tech:capability/responsibility-allocation
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM6)
+  - from: tech:capability/development-planning
+    to: tech:capability/tmlu-review
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM12)
+  - from: tech:capability/profit-share-allocation
+    to: tech:capability/consensus-decision-making
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM2, TM3)
+  - from: tech:journey/membership-adjustment-after-transfer
+    to: tech:capability/mentor-capacity-monitoring
+    type: uses
+    props:
+      stage: 5
+  - from: tech:capability/team-work-planning
+    to: tech:capability/team-risk-reporting
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM14)
+  - from: tech:capability/budget-tracking
+    to: tech:capability/escalation-to-management
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (TM3)
+  - from: tech:journey/tmlu-commitment-shortfall
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/transfer-to-business-support
+    to: bss:capability/responsibility-allocation
+    type: uses
+    props:
+      stage: 5
+  - from: tech:journey/ai-agent-requirements-proposal
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/agent-requirements-proposal
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 6
+  - from: tech:journey/shared-vendor-reselection
+    to: pt:capability/mandatory-change-planning
+    type: uses
+    props:
+      stage: 6

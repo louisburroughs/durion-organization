@@ -1578,6 +1578,12 @@ nodes:
       provider: in-house
       mode_reason: "Most entries post by rule from billing, payables and payroll; AI codes the rest, reviewed at the close."
     sources: ["mgmt:catalog/capability/team-and-consolidated-bookkeeping", "mgmt:catalog/contract/team-and-consolidated-bookkeeping"]
+  - id: mgmt:capability/calculated-allocation-confirmation
+    type: Capability
+    label: "Calculated allocation confirmation"
+    props:
+      status: candidate
+      basis: proposal
   - id: mgmt:capability/period-close
     type: Capability
     label: "Period close"
@@ -35338,12 +35344,6 @@ edges:
       basis: "ontologies/technical/knowledge-catalog/contracts/portability-pattern-capture.md; journey outcome"
       note: "Journey order, stage 8 then stage 9 ('lessons are captured once the change closes'); not triggers, because what closes a change is not recorded"
   - from: mgmt:capability/service-standards-alignment
-    to: mgmt:capability/service-agreement-management
-    type: parallel_with
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md; ontologies/management/domain-models/journey-map.md"
-      note: "Both at stage 5 of this journey; the Management lifecycle journey orders them (check at stage 3, agreement at stage 4), so the order for a new service is a question for the steward."
-  - from: mgmt:capability/service-standards-alignment
     to: bss:capability/team-capacity-planning
     type: precedes
     props:
@@ -36692,3 +36692,37 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Team Management 4)"
       note: "The team decides by consensus which of its improvements are shown."
+  - from: mgmt:capability/calculated-allocation-confirmation
+    to: mgmt:subdomain/accounting-financial-reporting
+    type: part_of
+  - from: mgmt:capability/service-standards-alignment
+    to: mgmt:capability/service-agreement-management
+    type: precedes
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Service Management 5)"
+      note: "Agreement of a new service waits for the check against the service standards."
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: pt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: bss:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: tech:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/profit-share-bonus-payout
+    to: mgmt:capability/consensus-decision-making
+    type: uses
+    props:
+      stage: 2
+  - from: mgmt:journey/service-performance-review
+    to: tech:capability/team-work-planning
+    type: uses
+    props:
+      stage: 4

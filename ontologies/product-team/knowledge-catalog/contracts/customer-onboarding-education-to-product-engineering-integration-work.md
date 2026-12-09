@@ -18,6 +18,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education
   - pt:catalog/contract/customer-onboarding
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 10)
 ---
 
 # Customer onboarding & education to Product engineering, integration work: cross-domain contract
@@ -44,7 +46,7 @@ Customer onboarding & education (Product Team, Customer Experience) owns the mea
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The integrations built | That the integrations asked for are in place for the customer | no | Before the setup is put to the customer for acceptance (`pt:catalog/contract/customer-onboarding`, precondition 3). Open: whether approved in Product engineering before hand-back (open question 2) |
+| The integrations built | That the integrations asked for are in place for the customer | no | Before the setup is put to the customer for acceptance (`pt:catalog/contract/customer-onboarding`, precondition 3). An integration is handed back only after the Product engineer role has approved it and DevOps has deployed it through Release deployment (steward survey, Product Development 9) |
 
 ## Permitted interactions
 
@@ -52,8 +54,8 @@ Kind of interface: an agreed message between two domains of one team. It is not 
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Customer onboarding & education (Onboarding specialist) | State the integration request; receive the integrations built; put the setup to the customer for acceptance | Build an integration itself; put the setup to the customer before the integrations asked for are handed back |
-| Product engineering (Product engineer) | Build the integrations asked for, deal with the customer's technical people where needed (graph mode reason), and hand them back | Lead the setup or record the customer's acceptance (policy). Open: whether it may build an integration no request states |
+| Customer onboarding & education (Onboarding specialist) | State the integration request; lead and arrange contact with the customer's people; receive the integrations built; put the setup to the customer for acceptance | Build an integration itself; put the setup to the customer before the integrations asked for are handed back |
+| Product engineering (Product engineer) | Build the integrations asked for, connect to the customer's systems on its own external-party row through an anti-corruption layer, and hand the integrations back once approved by the Product engineer role and deployed by DevOps through Release deployment (steward survey, Product Development 9 and 10) | Lead the setup or record the customer's acceptance (policy); reach the customer's people other than through Customer onboarding & education. Open: whether it may build an integration no request states |
 
 ## Shared meaning
 
@@ -69,7 +71,6 @@ Kind of interface: an agreed message between two domains of one team. It is not 
 | An integration is to be built and no integration request has been stated | `pt.not-ready.integration-request-not-stated` | Has the Onboarding specialist state the request |
 | The setup is to be put for acceptance and an integration asked for has not been handed back | `pt.not-ready.setup-not-handed-back` | Customer onboarding & education waits for the hand-back |
 | Customer onboarding & education is asked to build an integration itself | `pt.not-permitted.setup-part-done-in-devops-or-product-engineering` | Asks it of Product engineering over this contract |
-| It must be said whether an integration is approved before it is handed back, and by whom | `pt.undecided.customer-integration-approval-before-handback` | Both sides stop and raise the open question |
 
 ## Links
 
@@ -81,6 +82,6 @@ Kind of interface: an agreed message between two domains of one team. It is not 
 ## Open questions
 
 1. Which side owns what the row carries; this contract takes the "From" side, as the existing contracts do. Needs agreement from `pt-product-development`.
-2. Whether an integration is approved before it is handed back, and by which role: the graph's mode reason says "a role approves it"; no contract states it.
-3. What the integration request must hold, and how Product engineering reaches the customer's technical people (no context-map row from Product engineering to Customers).
-4. The row speaks of "a new customer's setup"; whether it also carries the additional setup of an expanded account (`pt:journey/account-expansion`, stage 5) is not recorded.
+2. Settled (steward survey, Product Development 9): an integration is approved by the Product engineer role and deployed by DevOps through Release deployment before it is handed back.
+3. What the integration request must hold. How Product engineering reaches the customer is settled in part (Product Development 10): contact with the customer's people is led and arranged by Customer onboarding & education, and Product engineering connects to the customer's systems on its own external-party row (the row itself is for the context map to carry; not checked here).
+4. The row speaks of "a new customer's setup"; whether it also carries the additional setup of an expanded account (`pt:journey/account-expansion`, stage 5) is not recorded. An expansion goes through setup only when it needs it (steward survey, Customer Experience 2 and Go-to-Market 15).

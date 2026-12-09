@@ -24779,10 +24779,10 @@ edges:
       note: "The first members who take the venture up are formed there (stage 5; graph edge 'formation of the first members who take it up'); precondition 3. Venture establishment is also used at stage 7, after the hand-over: if the Management agent reports the reverse edge, the pair would form a cycle and one must become 'precedes'."
   - from: pt:capability/authorized-venture-handover
     to: mgmt:capability/ip-ownership-and-assignment-approval
-    type: precedes
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4 of pt:journey/authorized-venture-handover; mere order. The Management journey places both in stage 6."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Strategy & Governance 13)"
+      note: "The hand-over waits for the executed assignment of IP from outside Durion."
   - from: pt:capability/proposed-ontology-drafting
     to: pt:capability/product-business-model-outline
     type: precedes
@@ -25345,10 +25345,10 @@ edges:
       note: "Both in stage 1 of pt:journey/operating-budget-setting; no source shows either using the other's output."
   - from: pt:capability/roadmap-prioritization
     to: pt:capability/revenue-and-cost-forecasting
-    type: parallel_with
+    type: precedes
     props:
-      basis: "journey-map.md stage 1; pt:catalog/contract/revenue-and-cost-forecasting"
-      note: "Both in stage 1; the forecasting contract names no roadmap among its inputs."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)"
+      note: "The agreed roadmap goes to Revenue and cost forecasting."
   - from: pt:capability/roadmap-prioritization
     to: pt:capability/capacity-and-cost-planning
     type: parallel_with
@@ -25613,42 +25613,6 @@ edges:
     props:
       basis: "pt:catalog/contract/trade-off-reporting; ontologies/product-team/domain-models/context-map.md (progress & trade-offs)"
       note: "The approved report is put to the team, which then decides (contract guarantee 4). Not requires: the consensus contract has no precondition on a report."
-  - from: pt:capability/operating-budget-planning
-    to: pt:capability/product-results-reporting
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4 of pt:journey/budget-revision; mere order."
-  - from: pt:capability/consensus-decision-making
-    to: pt:capability/product-results-reporting
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4; mere order."
-  - from: pt:capability/trade-off-reporting
-    to: pt:capability/product-results-reporting
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4; mere order."
-  - from: pt:capability/product-results-reporting
-    to: mgmt:capability/capital-allocation
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both in stage 4; the stage's gap says which Management capability decides is not stated, so no source shows either using the other's output."
-  - from: pt:capability/product-results-reporting
-    to: mgmt:capability/team-spending-decisions
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both in stage 4; whether that capability applies to Product Teams is unconfirmed."
-  - from: pt:capability/product-results-reporting
-    to: pt:capability/team-decision-record
-    type: precedes
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 4 before stage 5; mere order."
   - from: pt:contract/product-roadmap-improvement-to-product-portfolio-management-product-results
     to: mgmt:term/product-results
     type: relates_to
@@ -30741,3 +30705,27 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 16)"
       note: "Recording the dependency is order only."
+  - from: pt:capability/innovation-capture
+    to: pt:capability/innovation-sharing
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)"
+      note: "Capturing the innovation comes before it is shared; the harvest in a retirement follows the same order."
+  - from: pt:capability/product-retirement-execution
+    to: mgmt:capability/company-card-administration
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)"
+      note: "Vendors are ended in the retirement first; then the cards that pay them are dealt with in Company card administration."
+  - from: pt:capability/catalog-error-correction
+    to: pt:capability/scope-change-initiation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)"
+      note: "A rule found to need remodeling is taken in as a candidate scope change."
+  - from: pt:capability/rule-correctness-review
+    to: pt:capability/scope-change-initiation
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)"
+      note: "A rule found to need remodeling is taken in as a candidate scope change."

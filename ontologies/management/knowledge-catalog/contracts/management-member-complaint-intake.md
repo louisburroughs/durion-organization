@@ -56,10 +56,14 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 5. A complaint about someone who is not a Management Team member is not received here, and the person who brought it is told that complaint intake in Employment & separation receives it (scenario "A complaint about someone who is not a Management Team member is not received here").
 6. A complaint is never passed for investigation to the member it is about (scenario "A complaint is never routed to its subject"; policy, item 6).
 7. Intake investigates nothing, decides no outcome and records no outcome; those sit in Employment & separation, with the C-level executives or the board (entry). No scenario.
+8. Governance receives every complaint about a Management Team member through the Corporate secretary role, except a complaint about someone working in Governance, which Human Resources takes (Strategy & Governance 14, Human Resources 5).
+9. A complaint that concerns several members, or members at several levels, goes wholly to the board (Strategy & Governance 14).
+10. Protection of the complainant starts at intake, on a new Governance to Organizational well-being row; the board does the same for a C-level case (Strategy & Governance 14).
+11. Findings reach the executives on a new row and the decision returns to Governance for applying; a named coordinator or investigator who is party to the matter is replaced (Strategy & Governance 14).
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md); the new ones are proposed with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md); the new ones are proposed with this contract. Strategy & Governance 14 settled who receives a complaint, where a complaint about several members goes and how protection starts, so `mgmt.undecided.management-member-complaint-recipient`, `mgmt.undecided.complaint-about-members-at-several-levels` and `mgmt.undecided.complainant-protection-handover-not-agreed` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -68,12 +72,9 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | A complaint about a C-level executive is to be passed to Employment & separation, or its outcome given to the CEO or the CTO | `mgmt.not-permitted.c-level-complaint-outside-board` | Nothing is passed or given (guarantee 3) | Takes the complaint to the board |
 | A complaint is to be passed on and its receipt is not recorded | `mgmt.not-ready.management-member-complaint-not-received` | Nothing is passed on | Records the receipt first |
 | A complaint is asked for and none is recorded | `mgmt.not-found.management-member-complaint-not-found` | Nothing is shown | Checks which complaint is meant |
-| It must be known who receives a complaint in Governance | `mgmt.undecided.management-member-complaint-recipient` | No one receives it on an assumed role | Stops and raises the open question (entry, open question 2) |
 | What a complaint holds, or in what form, must be known | `mgmt.undecided.management-member-complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
-| The complaint concerns several members, some at C-level and some below | `mgmt.undecided.complaint-about-members-at-several-levels` | It is not split or routed on an assumed rule | Stops and raises the open question (entry, open question 3) |
 | The person who raised the complaint withdraws it | `mgmt.undecided.management-member-complaint-withdrawn` | Nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 5) |
 | The complaint about a member below C-level also concerns a C-level executive, who would be a decider | `mgmt.undecided.listed-decider-party-to-matter` (existing) | The outcome is not given to that executive on the list's account | Stops and raises the open question (entry, open question 6) |
-| The complainant's protection is to be started from intake | `mgmt.undecided.complainant-protection-handover-not-agreed` | Nothing about the complainant is passed to Organizational well-being over an assumed route | Stops and raises the open question (entry, open question 4) |
 | Something of the complaint is to be kept in the corporate records | `mgmt.undecided.personal-matter-in-corporate-records` (existing) | Nothing about the person is kept there | Stops and raises the open question (entry, open question 7) |
 
 ## Rules enforced
@@ -103,10 +104,10 @@ Edges inside `mgmt:journey/management-member-complaint` and `mgmt:journey/manage
 
 ## Open questions
 
-1. Who receives a complaint (entry, open question 2; parked role question).
+1. Settled (Strategy & Governance 14): the Corporate secretary role receives a complaint.
 2. What a complaint holds and in what form (entry, open question 1).
-3. No context-map row carries anything from Governance to Organizational well-being, so protection of the complainant cannot be started from intake (entry, open question 4).
-4. A complaint about members at several levels, a withdrawn complaint, and a decider who is party to the matter (entry, open questions 3, 5 and 6).
+3. Settled (Strategy & Governance 14): protection starts at intake on a new Governance to Organizational well-being row; the row is not yet in the context maps.
+4. A withdrawn complaint (entry, open question 5). A complaint about members at several levels is settled (it goes wholly to the board), as is a party who is replaced.
 5. How a complaint reaches the board and what it hands the board's external investigator (entry, open question 8).
 6. Where a received complaint is kept while it is in Governance, and for how long (entry, open question 7).
 7. Guarantee 7 has no scenario.

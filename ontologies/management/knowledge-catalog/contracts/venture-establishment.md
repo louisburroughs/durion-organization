@@ -8,6 +8,8 @@ contract_kind: capability
 capability: mgmt:capability/venture-establishment
 graph_nodes: [mgmt:capability/venture-establishment]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 13)
   - mgmt:catalog/capability/venture-establishment
   - mgmt:catalog/specification/venture-establishment
   - mgmt:catalog/policy/first-members-and-rebuilding-in-portfolio
@@ -35,7 +37,7 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 | The funding envelope | The funding set for the venture's product and team | Capital planning | no | always |
 | The technical skills the first members need | Roles and skills, naming no person | Chief technology officer (contributing role) | no | always |
 | Members available for transfer | That a member of the Technical Team is ready and available. Open: no context-map row carries it to the Management Team | Advancement & transfer pathways (Technical Team); held there | yes | when a first member is sought by transfer |
-| That the team runs itself | A fact about a team. Open: what shows it and who says so | Open | no | to end |
+| That the team runs itself | A fact about a team: it can reach consensus (Strategy & Governance 12) | The team itself | no | to end |
 
 ## Outputs
 
@@ -62,8 +64,12 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 5. The venture is followed until its team runs itself; then the establishment ends and no member is formed for the team here ("The venture is followed until its team runs itself"). Open: what shows it.
 6. Nothing is stood up, and nobody is formed as a first member, for a proposal that has not been authorized ("A proposal that has not been authorized is not established").
 7. A first member is chosen by the holder of a role; an AI agent may prepare the mandate and work with a person, and chooses nobody (entry, How it is done; rests on the capability's candidate mode, not on a scenario).
+8. Product portfolio management selects the first members in the forming team's place, by a named hand-over to Talent acquisition, until the team can reach consensus; the proposing team's members join by transfer (Strategy & Governance 12).
+9. A venture's funding envelope requires its authorization, and an authorization lapses without an envelope (Strategy & Governance 12).
 
 ## Error behaviour
+
+Strategy & Governance 12 settled how members of the proposing team join, how a chosen person is handed over and when the team runs itself (when it can reach consensus), so `mgmt.undecided.proposing-team-member-joining-venture`, `mgmt.undecided.chosen-person-handover-not-agreed` and `mgmt.undecided.team-runs-itself-not-defined` are no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -74,9 +80,6 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 | A member is to be formed for a team whose first members are formed, or which runs itself | `mgmt.not-permitted.team-selects-for-itself` | No member is chosen; the choice is the team's (guarantees 2 and 5) | The team selects and hires the member itself |
 | No suitable person is available as a first member | `mgmt.not-found.no-person-available-for-team` | No first member is chosen. Open: what follows | Open |
 | A person chosen declines | `mgmt.withdrawn.chosen-person-declined` | The person does not join the team. Open: what follows | Open |
-| A member of the proposing team is considered as a first member | `mgmt.undecided.proposing-team-member-joining-venture` | Open | Stops and raises the open question (entry, open question 5) |
-| A person chosen is to be handed to Talent acquisition or to the team, and no agreed message carries a named person there | `mgmt.undecided.chosen-person-handover-not-agreed` | No personal data leaves on an unrecorded link | Stops and raises the open question (entry, open question 1) |
-| The end of establishment is to be recorded and nothing settles whether the team runs itself | `mgmt.undecided.team-runs-itself-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
 | Intake cannot take a first member on | intake's own code, passed on | See the [new-hire intake contract](new-hire-intake.md) | See that contract |
 
 ## Rules enforced
@@ -87,13 +90,11 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 
 ## Related capabilities
 
-Edges to capabilities of `bss:journey/new-team-hiring-readiness` only.
+`bss:journey/new-team-hiring-readiness` no longer uses this capability and no hand-over to Business Support is written (Business Support People Enablement 13); the edges that remain:
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Venture establishment | parallel_with | Team rebuild cooperation (`pt:capability/team-rebuild-cooperation`) | The Product Team capability covers cooperating "when the team's first members are formed" (Product Team graph; journey stage 1) |
-| Venture establishment | precedes | Hiring and interviewing training (`bss:capability/hiring-and-interviewing-training`) | Journey stages 1 and 2: the founding members are trained. Order only: no agreed message tells Business Support (gap at stage 1) |
-| Venture establishment | precedes | Onboarding and feedback materials (`bss:capability/onboarding-and-feedback-materials`) | Journey stages 1 and 2, as above |
 | Venture establishment | precedes | Member selection and hiring (`pt:capability/member-selection-and-hiring`) | The team's own selection and hiring is taken over once the first members are formed (graph edge to Membership & hiring; journey stage 5) |
 
 Outside this journey, and not reported as edges: the capability rests on New venture authorization (precondition 1) and Capital allocation (precondition 2), and the graph relates it to new-hire intake and workforce planning in Talent acquisition and to the Technical Team's transfer candidates.
@@ -108,8 +109,8 @@ Outside this journey, and not reported as edges: the capability rests on New ven
 
 ## Open questions
 
-1. How a person chosen reaches Talent acquisition and the new team: the context map says the portfolio never asks Human Resources for named people, and no row carries one (entry, open question 1).
-2. When the choice of members passes to the team, and how many members are "first members" (entry, open question 2). Precondition 3 and guarantees 2 and 5 cannot be tested until this is settled.
+1. Settled (Strategy & Governance 12): a person chosen reaches Talent acquisition by a named hand-over; no context-map row carries it yet.
+2. Settled in part (Strategy & Governance 12): the choice passes to the team when it can reach consensus. How many members are "first members" is still open.
 3. What a mandate holds (entry, open question 3).
 4. Which Product Team subdomain receives the established venture: the Product Team context map places "portfolio decisions, funding, capacity" at Product roadmap & improvement and "venture, succession & failure decisions" at New product & ontology proposals; a new team has neither running yet.
 5. Whether the hire approval, the offer and the checks apply to a first member or to a transfer (Management domain map, open question 8, fifth item).

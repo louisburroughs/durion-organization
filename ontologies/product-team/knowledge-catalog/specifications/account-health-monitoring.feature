@@ -6,7 +6,8 @@
 #          ontologies/product-team/domain-models/domain-map.md (Decisions from review, non-payment),
 #          ontologies/product-team/domain-models/journey-map.md (Reviewing product health and continuity,
 #          stage 1; Recovering an at-risk account),
-#          pt:catalog/contract/product-health-assessment
+#          pt:catalog/contract/product-health-assessment,
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
 # Not covered, because undecided: what makes an account at risk and how health is scored; which data may
 # be used and whether a flag may name a person; how account health reaches Product succession &
@@ -41,3 +42,9 @@ Feature: Account health monitoring
     When account health is collected as a health signal
     Then it stands as evidence only
     And the judgement of the product's health stays with the Continuity steward
+
+  Scenario: Account health reaches the roadmap only aggregated
+    Given the team's accounts have recorded health
+    When account health is passed to Product roadmap & improvement
+    Then it is passed aggregated
+    And it carries no personal data and names no customer or person

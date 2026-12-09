@@ -9,6 +9,8 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, rows between Strategy, Product portfolio management and Capital planning; section 2, Strategy & Governance to Finance & Investor Relations and to Human Resources; section 3, Product Teams; Next steps)
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/capability/strategic-theme-setting
 ---
@@ -83,7 +85,7 @@ No catalog policy or invariant covers this capability yet. It rests on statement
 
 1. **What the people strategy and workforce plan takes from the portfolio.** The journey uses this capability at stage 1 as the source of "portfolio plans", and workforce planning's graph edge names Product portfolio management as the "source of the product and Product Team plans that drive staffing needs". But the investment case is "the single message sent to capital planning", the only context-map row from Product portfolio management to Talent acquisition carries "Team capacity needs", the graph gives that row to other capabilities (`mgmt:capability/new-venture-authorization`, `mgmt:capability/venture-establishment`), and the context map's next steps list the "capacity request" as a published message separate from the investment case. Whether workforce planning reads the investment cases, their capacity element only, or a separate capacity request that no candidate capability yet produces for existing products is not recorded. For the steward: it changes stage 1 of the journey.
 2. What happens when a case does not fit its funding envelope, and how funding envelopes come back into the case (the rows run both ways between Product portfolio management and Capital planning).
-3. How a Product Team takes part in its own case: the map has "product results back" and "portfolio decisions, funding, capacity" out, and nothing on whether the team sees, contributes to or contests the case. Product Teams approximate autonomous enterprises; the case must not become a routine approval gate on them.
+3. How a Product Team takes part in its own case: the map has "product results back" and "portfolio decisions, funding, capacity" out, and nothing on whether the team sees, contributes to or contests the case. Product Teams approximate autonomous enterprises; the case must not become a routine approval gate on them. Partly settled: extra funding is a separate funding request that the team makes to Product portfolio management, which decides it with Capital planning (Product Team Finance 9), and a team's health and financial risk reach the portfolio review inside its results report (Strategy & Governance 11).
 4. Whether the case is per product, per Product Team or both: the graph says "for each product and Product Team"; the context map says "funding is requested per product".
 5. Whether the Business Support and Technical Teams have investment cases. Nothing records one; their funding is not described through the product portfolio.
 6. What "outcome", "capacity", "cost" and "timing" mean in a case, and which period a case covers. "Investment case" is in no glossary.

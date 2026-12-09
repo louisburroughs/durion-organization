@@ -15,6 +15,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 7)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
 ---
 
 # Feedback loop closure
@@ -46,7 +47,7 @@ The team has agreed its roadmap by consensus and customers gave feedback the rou
 
 ## Ends when
 
-Each reply drafted for the customers who gave the feedback has been approved and given to them, through the Customer success partner for account customers, or has been declined and not given.
+Each reply drafted for the customers who gave the feedback has been approved and given to them, through Customer success & accounts (the Customer success partner for account customers) and Customer support, or has been declined and not given (steward survey, Product Evolution 19).
 
 ## Exceptions
 
@@ -56,9 +57,11 @@ Settled by the sources:
 - A reply is to rest on a prioritization proposal or an order the team has not agreed. It does not: a proposed order is never the roadmap until the team has agreed it (`pt:catalog/contract/roadmap-prioritization`, guarantee 2; [consensus, not voting](../invariants/consensus-not-voting.md)).
 - A reply is to be given about feedback that is not in the body of feedback. It is not: feedback loop closure requires feedback collection and consolidation, and such feedback is added to the body of feedback before the team replies (Decisions from review, steward survey, Customer Experience 7).
 
+- A reply reaches customers through Customer success & accounts and Customer support, not directly from Customer feedback & discovery (steward survey, Product Evolution 19).
+
 Not settled; each is an open question:
 
-- How customers are reached: no context-map row connects Customers with Customer feedback & discovery.
+- How the two subdomains split customers between them, and the context-map rows that carry the reply to them.
 - What a customer is told about feedback the round did not consider, or about an item the roadmap holds but has not scheduled.
 - What a reply may say about when something will be delivered.
 - A customer who gave feedback is no longer a customer.
@@ -89,7 +92,7 @@ Jurisdiction: replying to customers uses customer contacts' details and may be a
 
 1. Whether reporting back to customers sits in Customer feedback & discovery; the capability is a proposal and the domain map's wording of the subdomain does not mention it.
 2. No context-map row carries the roadmap outcome from Product roadmap & improvement to Customer feedback & discovery; the row "feedback & needs" runs the other way. Needs agreement from `pt-product-evolution`.
-3. How customers are reached: directly from Customer feedback & discovery (no external-party row), or through Customer success & accounts ("renewals, reviews") and Customer support ("support requests"). The graph names the Customer success partner for account customers only.
+3. How customers are reached. Settled (Product Evolution 19): through Customer success & accounts ("renewals, reviews") and Customer support ("support requests"), not directly. Still open: how customers are split between the two, and the graph names the Customer success partner for account customers only.
 4. What a customer is told about feedback the round did not consider, about an item held but not scheduled, and about timing.
 5. Whether one reply per customer, per item of feedback or per round, and who is told when feedback came from many customers.
 6. What follows when a customer has left, or asked not to be contacted.
