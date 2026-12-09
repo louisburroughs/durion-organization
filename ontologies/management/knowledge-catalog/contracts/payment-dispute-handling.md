@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 17)
 ---
 
 # Payment dispute handling: capability contract
@@ -42,11 +44,11 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The request for evidence | That a chargeback needs the facts of the customer's account and service | The Product Team concerned. Open: no row (entry, open question 2) | yes |
+| The request for evidence | That a chargeback needs the facts of the customer's account and service | Sales & customer contracts (Product Team; Go-to-Market 16). Open: no row (entry, open question 2) | yes |
 | The response to the chargeback | The evidence put forward | Billing service provider | yes |
 | The record of the payment dispute and its outcome | Which chargeback, its evidence, and won or accepted (*Proposed* shape) | Revenue collection & billing operations (kept) | yes |
 | Reversed revenue and dispute costs | What the outcome means for the books | Accounting & financial reporting (same domain). Open: what is passed (entry, open question 5) | no |
-| A chargeback handed back, with its evidence | The legal claim | Disputes & claims (cross-domain contract, this row) | yes |
+| A chargeback handed back, with its evidence | The legal claim | Disputes & claims, recorded through Lawsuit and claim intake on the hand-back alone (Go-to-Market 17; cross-domain contract, this row) | yes |
 
 ## Preconditions
 
@@ -59,7 +61,8 @@ Promises the corporation that a card chargeback or payment dispute raised throug
 ## Guarantees
 
 1. A chargeback not handed back stays in Revenue collection & billing operations and is not handed to Disputes & claims ("A chargeback the billing provider has not handed back stays here").
-2. A chargeback the billing provider hands back is handed to Disputes & claims with the evidence gathered for it, and is no longer handled as routine here ("A chargeback handed back by the billing provider goes to Disputes & claims as a legal claim").
+2. A chargeback the billing provider hands back is handed to Disputes & claims with the evidence gathered for it, and is no longer handled as routine here ("A chargeback handed back by the billing provider goes to Disputes & claims as a legal claim"). Lawsuit and claim intake records it as a claim on the hand-back alone (Go-to-Market 17).
+7. Evidence for a response is asked of Sales & customer contracts, drawn from the contract register ("Chargeback evidence is asked of Sales & customer contracts"; Go-to-Market 16).
 3. The response to a routine chargeback goes through the billing provider, and its outcome is recorded here ("A routine chargeback is answered through the billing provider and its outcome recorded").
 4. Reversed revenue and dispute costs are passed to Accounting & financial reporting; nothing in the books is changed here ("The outcome reaches the books, which are not changed here"; books policy).
 5. No service credit or refund is issued for a chargeback ("A chargeback is not issued as a refund"; [Refund and credit issuance](../capabilities/refund-and-credit-issuance.md), Exceptions).
@@ -110,8 +113,8 @@ Outside this journey, in `mgmt:journey/card-chargeback`: Payment dispute handlin
 
 ## Open questions
 
-1. Which Disputes & claims capability receives the hand-back (entry, open question 1).
-2. How evidence is asked of a Product Team (entry, open question 2).
+1. *Settled* (Go-to-Market 17): Lawsuit and claim intake receives the hand-back and records the claim on the hand-back alone (entry, open question 1).
+2. Evidence comes from Sales & customer contracts (Go-to-Market 16); no context-map row carries the request yet (entry, open question 2).
 3. The set limits and what is large (entry, open question 3).
 4. Whether the hand-over needs a role holder's approval (entry, open question 4).
 5. What is passed to the books (entry, open question 5).

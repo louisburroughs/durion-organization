@@ -29,7 +29,7 @@ operations:
       It returns which content lags and why; it can be run by rule.
     when_not_to_use: >-
       It changes no content and no catalog entry.
-      Do not use it to decide whether content waits for a release: that is open.
+      Do not use it to publish: rewritten content is published at release (steward survey, Product Ontology 14).
     inputs:
       - fact: "The currency signal"
         from: "pt:subdomain/customer-onboarding-education"
@@ -187,12 +187,11 @@ operations:
         to: "pt:subdomain/customer-onboarding-education"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 7, 8]
     errors:
       - "pt.not-ready.content-update-not-approved"
       - "pt.declined.content-update-not-accepted"
       - "pt.not-found.content-update-not-found"
-      - "pt.undecided.content-update-timing-against-release"
       - "pt.undecided.help-content-accessibility-check"
       - "pt.undecided.help-content-disclosure-gate"
       - "pt.undecided.customers-told-of-corrected-content"
@@ -208,7 +207,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted update to lagging help content, before it stands."
     open: true
-    open_note: "Contract open questions 2, 4, 6 and 7: timing against a release, the legal accessibility standard, disclosure gate, telling customers. The route to customers is settled: one source, help centre and in-product help (steward survey, Shared Operations other 19); the accessibility guidance comes from the Technical Team (Customer Experience 11)."
+    open_note: "Contract open questions 4, 6 and 7: the legal accessibility standard, disclosure gate, telling customers. Timing is settled: an approved update is published at release and reverts on a rollback (steward survey, Product Ontology 14). The route to customers is settled: one source, help centre and in-product help (steward survey, Shared Operations other 19); the accessibility guidance comes from the Technical Team (Customer Experience 11)."
 
 events: []
 

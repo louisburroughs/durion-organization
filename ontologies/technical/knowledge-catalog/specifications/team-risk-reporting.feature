@@ -12,8 +12,8 @@
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
 # rules: none in a catalog (see "Rules it depends on" in the entry)
 # Not covered, because undecided: how the report is carried to Enterprise risk (no context-map row);
-# what a team risk is and how it is described; when reporting happens and whether a report is given
-# when there is nothing to report; whether the team agrees the report by consensus; a breached
+# what a team risk is and how it is described; when reporting happens;
+# whether the team agrees the report by consensus; a breached
 # sandbox isolation; a dependency on a single member; one report or
 # two with Technical risk reporting; what comes back from the Management Team.
 # See Open questions in capabilities/team-risk-reporting.md.

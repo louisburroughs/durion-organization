@@ -8,8 +8,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
 #        bss:catalog/policy/marketing-and-analytics-methods-and-training-only
-# Not covered, because undecided: who approves a change (a role holder or the Management Team by consensus);
-# how the corporate design system relates to the Technical Team's; how the brand is rolled out to the teams.
+# Decided in Strategy & Governance 10 (decisions-steward-survey.md): the brand role approves a refresh, the Management
+# Team by consensus a new brand element.
+# Not covered, because undecided: how the corporate design system relates to the Technical Team's; how the brand is rolled out to the teams.
 # See Open questions in capabilities/corporate-brand-stewardship.md.
 Feature: Corporate brand stewardship
 
@@ -18,6 +19,13 @@ Feature: Corporate brand stewardship
     When the change is approved
     Then the updated element is published as the current corporate brand
     And the element it replaces is no longer current
+
+  Scenario: A brand refresh is approved by the brand role and a new element by consensus
+    Given a change to the corporate brand has been drafted
+    When the change refreshes an existing element
+    Then the brand role approves it
+    When the change adds a new brand element
+    Then the Management Team approves it by consensus
 
   Scenario: A change that has not been approved does not become the corporate brand
     Given a change to the corporate brand has been drafted

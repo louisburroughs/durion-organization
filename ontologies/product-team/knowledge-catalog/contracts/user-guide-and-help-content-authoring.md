@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 11)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # User guide and help content authoring: capability contract
@@ -62,7 +64,7 @@ Promises Customer support, the team's launch readiness check and, through public
 3. Content that is not approved is never published ("Help content that is not approved is not published").
 4. Declined content does not stand; content approved earlier for the same need stays as it was ("Declined help content does not stand").
 5. What the content says the product does comes only from the approved catalog; evidence, proposals and drafts are not described as the product's behaviour, and the content changes the meaning of no entry ("Help content describes the product only in the published language"; cross-domain contract, Permitted interactions).
-6. For a release being launched, whether the help content asked for has been approved can be stated at the readiness check, as part of the result of release education readiness, which the launch stage calls; the launch does not call this capability directly ("The state of the help content for a release is known at the launch readiness check"; Customer Experience 10). It promises no context-map row to Product launch coordination and no definition of "ready" (open question 2).
+6. For a release being launched, whether the help content asked for has been approved is confirmed explicitly at the readiness check, as part of the result of release education readiness, which the launch stage calls; the launch does not call this capability directly ("The state of the help content for a release is known at the launch readiness check"; Customer Experience 10; Go-to-Market 10: each area confirms its own readiness explicitly). It promises no context-map row to Product launch coordination and no definition of "ready" (open question 2).
 7. Approved content is published from one source, both to the support desk's help centre and as in-product help, and to any further channel the team has added; the two never hold different versions ("Approved help content is published from one source to the help centre and in-product help"; Shared Operations other 19, answered by Customer Experience).
 8. No content is approved without an accessibility check made here, using Product design & UX's Accessibility design and the Technical Team's accessibility practice guidance ("Help content is checked for accessibility when it is approved"; Customer Experience 11; Go-to-Market 11).
 
