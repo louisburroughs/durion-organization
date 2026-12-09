@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
 ---
 
 # Government inquiry response: capability contract

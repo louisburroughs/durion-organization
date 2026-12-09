@@ -2934,8 +2934,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw the approval of a generator version whose later validation or packaging failed, so that it is not offered as released.
+  described: true
 - id: tech:permission/mcp-tool-catalog-generation/decline-generator-release
   capability: tech:capability/mcp-tool-catalog-generation
   kind: command
@@ -3204,8 +3204,8 @@ permissions:
   personal_data: false
   approval: true
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Withdraw the approval of an integration whose later validation or packaging failed, so that it is not available as released.
+  described: true
 - id: tech:permission/model-integration/decline-model-integration
   capability: tech:capability/model-integration
   kind: command

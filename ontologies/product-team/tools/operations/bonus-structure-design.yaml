@@ -39,7 +39,7 @@ operations:
         from: "mgmt:subdomain/governance"
         personal_data: false
         required: always
-        note: "Set in Governance (steward survey, Finance 3). Content not recorded and no context-map row carries it yet (contract open question 1)."
+        note: "Set in Governance (steward survey, Finance 3) by mgmt:capability/corporate-bonus-rule-setting (pt-050). Content not recorded (policy content) and no context-map row carries it yet (contract open question 1)."
       - fact: "A draft bonus structure"
         from: "pt:role/profit-participation-steward"
         personal_data: false

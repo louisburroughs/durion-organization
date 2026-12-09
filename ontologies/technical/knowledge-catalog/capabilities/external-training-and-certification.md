@@ -22,6 +22,7 @@ sources:
   - mgmt:catalog/invariant/only-management-ends-employment
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
 ---
 
 # External training and certification
@@ -74,6 +75,8 @@ Settled by a recorded decision (Technical steward survey, 7 December 2026):
 
 - A paid arrangement whose cost falls outside every line of the team's agreed budget does not stand until the team agrees a budget change by consensus; within an agreed line no new decision is needed (Talent Development 8 as amended). Needs agreement from `tech-team-management`, which owns Budget tracking.
 - A completion or certification is recorded in the Technical Team's own record and not reported to the Management Team (Talent Development 5).
+- **The purchase route** (tech-061, open register): within the agreed budget line the team makes the purchase itself without further approval; Business Support's procurement advice is available as advice and not as a gate; a change to the budget goes to the team's consensus. Needs agreement from `bss-procurement-advisory`. The limit is policy content (`tech-091`), not set.
+- **Joining an experiment** is a revision of the development plan, agreed by the member and the Mentor in Development planning, and the researcher agrees to host (tech-061).
 
 Settled by the catalog:
 
@@ -82,7 +85,7 @@ Settled by the catalog:
 
 Not settled; each is an open question:
 
-- Whether a training purchase needs the Management Team's Procurement, and under what limit (journey gap, stage 3).
+- The limit for paid training (policy content, `tech-091`).
 - The member does not complete the course or does not obtain the certification.
 - The training provider cannot deliver.
 - The member leaves or transfers while an arrangement is open.
@@ -119,7 +122,7 @@ Nothing in the RAG covers employer-arranged training or certification in any jur
 ## Open questions
 
 1. *Closed (Talent Development 8, as amended):* paid training is checked against the team's agreed budget in Team budget & profit-share allocation ([Budget tracking](budget-tracking.md)); within an agreed line no new decision is needed, and a budget change goes to the team's consensus. The edge "requires Budget tracking" is proposed and needs agreement from `tech-team-management`.
-2. **The purchase route and limit.** Whether a training purchase by the Technical Team goes through Procurement (Management Team) or the team buys for itself within a limit, and what limit (journey gap, stage 3; the values of the limits for outside buying are not yet defined).
+2. **The limit for paid training.** *Route closed (tech-061):* the team buys for itself within its agreed budget line, with procurement advice as advice and not a gate. The limit is policy content (`tech-091`), not set (journey gap, stage 3).
 3. **Hand-overs with no context-map row:** to Team budget & profit-share allocation (another domain of the same team), to Payables, to People-practice training & materials (stage 2) and to Vendor management advice (stage 3). Payables' own entry pays purchases of Product Teams only (`mgmt:catalog/capability/team-purchase-payment`, open question 1).
 4. *Closed (Talent Development 5):* a completion or certification is recorded in the Technical Team's own record, in Mentoring & skill growth. The journey's stage 5 gap is to be removed from the graph.
 5. What follows when the member does not complete the course or obtain the certification, or when the training provider cannot deliver.

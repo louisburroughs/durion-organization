@@ -142,6 +142,43 @@ operations:
     open: false
     open_note: ""
 
+  - id: "pt:operation/permissions-catalog-maintenance/record-access-capability"
+    purpose: "Record an access capability: a named bundle of permissions the record already holds, kept with the permissions record."
+    kind: command
+    when_to_use: >-
+      Use it when permissions that belong together are bundled as an access capability (access capabilities sit
+      here, Product Ontology 7).
+    when_not_to_use: >-
+      It names only permissions the record holds, and it grants no access. An access capability naming a
+      permission that is not recorded is a finding, not a record.
+    inputs:
+      - fact: "The permissions record"
+        from: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The access capability"
+        to: "pt:subdomain/contracts-mcp-tool-catalog"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [7]
+    errors:
+      - "pt.not-ready.access-capability-permission-not-recorded"
+      - "pt.not-ready.permissions-change-not-approved"
+    permission: "pt:permission/permissions-catalog-maintenance/record-access-capability"
+    callers:
+      roles:
+        - "pt:role/contract-and-tool-curator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/contract-and-tool-curator"
+      moment: before_effect
+      what_is_approved: "That the access capability bundles only recorded permissions and stands in the record."
+    open: false
+    open_note: "Added 9 December 2026 (open register pt-102)."
+
   - id: "pt:operation/permissions-catalog-maintenance/check-permission-entries"
     purpose: "List the operations of approved contracts that have no entry in permissions.yaml, or whose entry is out of step with a changed contract."
     kind: query

@@ -74,6 +74,40 @@ operations:
     open: true
     open_note: "The routes for the approved requirements and check definitions, a practice before any approval, and the split with Monitoring tooling provision are open (contract open questions 2, 4 and 5)."
 
+  - id: "tech:operation/backup-and-recovery-practice/propose-backup-recovery-requirements"
+    purpose: "Draft the backup and recovery requirements a product must meet, for Technical standards to submit to Standards after Business Support's review (open register tech-042)."
+    kind: command
+    when_to_use: >-
+      Use it when requirements for backup and recovery are to be proposed or revised. An AI agent may
+      help draft, in a session a person is driving. The draft is a proposal only: Records management &
+      retention and Security policy & risk review it, and Standards approves.
+    when_not_to_use: >-
+      Do not use it to submit or approve the requirements (submitting is Backup and recovery
+      requirements proposal's; approval is Standards'), to set a retention period or to bind a team.
+    inputs:
+      - fact: "A drafted backup and recovery practice"
+        from: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+        required: conditional
+        note: "The practice the requirements are drafted beside, where one exists."
+    outputs:
+      - fact: "The drafted backup and recovery requirements"
+        to: "tech:subdomain/technical-standards"
+        personal_data: false
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "tech.declined.backup-retention-is-set-in-records-management"
+      - "tech.declined.backup-recovery-practice-is-not-a-requirement"
+    permission: "tech:permission/backup-and-recovery-practice/propose-backup-recovery-requirements"
+    callers:
+      roles:
+        - "tech:role/reliability-practice-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
   - id: "tech:operation/backup-and-recovery-practice/record-recovery-demonstration"
     purpose: "Record that backing up, restoring and recovering with a drafted practice was demonstrated in a tools-development sandbox, and whether it worked."
     kind: command

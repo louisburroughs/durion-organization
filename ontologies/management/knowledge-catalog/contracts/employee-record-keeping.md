@@ -59,7 +59,7 @@ Promises Payroll & benefits, and the rest of Human Resources, that a new employe
 | Where the person works is not known or not recorded | `mgmt.not-ready.work-location-not-recorded` | No record is reported as open to Payroll & benefits (guarantee 1) | Supplies the work location; Open: who supplies it |
 | A record is asked for and none has been opened for the person | `mgmt.not-found.employee-record-not-opened` | Nothing is returned | Asks for the record to be opened |
 | The person withdraws before employment starts, after the record is opened | `mgmt.withdrawn.selected-person-withdrew` | Open: what happens to the record is not recorded | Open (entry, Exceptions) |
-| Employment eligibility is not verified after the record is opened | `mgmt.undecided.eligibility-unverified-after-agreement` | Open (journey stage 5 gap) | Stops and raises the open question |
+| Employment eligibility is not verified | `mgmt.declined.published-condition-not-met` (raised by intake) | No record is opened: eligibility is verified before the hire approval and the agreement (open register mgmt-094, mgmt-095) | Waits for the hiring journey to return to selection |
 
 ## Rules enforced
 

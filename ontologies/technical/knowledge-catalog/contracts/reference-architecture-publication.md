@@ -24,6 +24,8 @@ sources:
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
 ---
 
 # Reference architecture publication: capability contract
@@ -108,7 +110,7 @@ Edges to other capabilities of `tech:journey/reference-architecture-lifecycle`. 
 | Reference architecture publication | requires | Observability pattern design (`tech:capability/observability-pattern-design`) | Precondition 2 holds only because Observability pattern design approved a pattern (its guarantee 1) |
 | Reference architecture publication | requires | Architecture demonstration (`tech:capability/architecture-demonstration`) | Precondition 3 holds only because Architecture demonstration confirmed the demonstration (its guarantee 3) |
 | Reference architecture publication | precedes | Architecture and framework selection (`pt:capability/architecture-and-framework-selection`) | Order only: stage 4 before stage 5. Not `requires`: that contract takes reference architectures "when they exist" |
-| Reference architecture publication | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 4 before stage 5. Not `triggers`: whether a reference architecture is a recommendation is undecided. At retirement (stage 6) this capability reads the adopting teams from the register (Architecture & Standards 12); no edge type states a later read without reversing the order, so none is added |
+| Reference architecture publication | precedes | Recommendation and adoption register (`tech:capability/recommendation-and-adoption-register`) | Order only: stage 4 before stage 5. Not `triggers`: whether a reference architecture is a recommendation is undecided. At retirement (stage 6) this capability reads the adopting teams from the register (Architecture & Standards 12); decided (tech-050, 9 December 2026): this is the existing edge type `uses` (Reference architecture publication `uses` Recommendation and adoption register), and no new type is needed |
 | Reference architecture publication | triggers | Observability pattern design (`tech:capability/observability-pattern-design`) | A withdrawal starts the revision or withdrawal of the architecture's observability pattern (guarantee 6; Architecture & Standards 12) |
 
 Not reported: an edge from Pattern catalog curation (stage 1), since whether the architecture must draw on a catalogued pattern is open (entry, open question 6); and edges to Portability pattern capture, Sandbox provisioning and Observability pattern adoption, since no source shows them giving this capability anything directly.
@@ -125,7 +127,7 @@ Not reported: an edge from Pattern catalog curation (stage 1), since whether the
 
 1. What counts as proven, and whether a sandbox demonstration is enough (entry, open question 1): precondition 4.
 2. Decided: an approved observability pattern and a confirmed demonstration are required before publication (steward survey, Architecture & Standards 11): preconditions 2 and 3, guarantee 3.
-3. Retirement is decided (Architecture & Standards 12; guarantee 6). Open: what makes an architecture retired and who decides it, who decides between revising and withdrawing the pattern, and whether the context-map row "observability patterns" also carries the notice to Reliability & observability practices (entry, open question 3).
+3. Retirement is decided (Architecture & Standards 12; guarantee 6). Decided for what makes an architecture retired and who decides (guarantee 6; tech-049). Open: which role decides between revising and withdrawing the pattern (parked, tech-095), and whether the context-map row "observability patterns" also carries the notice to Reliability & observability practices (entry, open question 3).
 4. What a published architecture contains (entry, open question 4).
 5. Whether it is a recommendation the register holds (entry, open question 5).
 6. Whether it must draw on catalogued patterns (entry, open question 6).

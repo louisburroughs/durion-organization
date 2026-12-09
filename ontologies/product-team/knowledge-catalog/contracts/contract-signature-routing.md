@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-021)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)
 ---
 
 # Contract signature routing: capability contract
@@ -45,7 +47,7 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 | --- | --- | --- | --- |
 | The route | Within the limit (delegated authority) or above it (Management Team) | Account executive; Sales & customer contracts (held there) | no |
 | The contract passed on for signature within the limit | The contract and that it is within the limit | A Contract support role on Governance's list of delegated signatories (conflict 10); the signed result returns to Sales & customer contracts | Open, as the contract |
-| The above-limit signature request | The contract and that it exceeds the team's delegated signature limit | Governance (Management Team), sent by this capability (decision). Open: the context-map row "limits, contract signature, escalations" starts in Consensus decisions & escalation | Open, as the contract |
+| The above-limit signature request | The contract and that it exceeds the team's delegated signature limit | Governance (Management Team), sent by this capability (decision). The row exists in the Product Team context map (the above-limit contract row between Sales & customer contracts and the Management Team, Strategy & governance; open register pt-021, bss-017) | Open, as the contract |
 | The result made known to the team | Signed, or returned with reasons | Account executive; for a signed contract, the Customer contract register | yes: who signed |
 
 ## Preconditions
@@ -59,7 +61,7 @@ Promises the Product Team that each customer contract with agreed terms is sent 
 
 1. Every customer contract routed is tested against the published delegated signature limit by the one check in Business Support's Signature routing, which this capability calls and does not repeat, and the route follows the limit as a rule: nobody chooses the route case by case (scenarios 1 to 3; rests on the candidate mode; conflict 10).
 2. A contract within the limit is signed by a Contract support role on Governance's list of delegated signatories, Sales & customer contracts receives the signed result, and the contract is not sent to the Management Team ("A customer contract within the delegated signature limit is signed by a Contract support signatory and the result goes to Sales").
-3. A contract above the limit is sent by this capability to Governance for signature and is not signed in the team ("A customer contract above the delegated signature limit goes to the Management Team").
+3. A contract above the limit is sent by this capability to Governance for signature and is not signed in the team ("A customer contract above the delegated signature limit goes to the Management Team"). Sending the request needs no consensus of the team as such; consensus is needed only where the contract already needs it: a price or plan outside what the team agreed, or a commitment of capacity (open register pt-021). Nobody in Business Support signs above the limit (bss-017).
 4. Routing signs nothing: a contract is signed only by a person with the authority to sign, and until then neither Durion nor the customer is bound ("Routing signs nothing").
 5. The Account executive knows the result of an above-limit request, and a contract returned with reasons is never treated as signed ("The team learns the result of an above-limit signature request").
 6. No contract is signed, within or above the limit, while the customer's trade-screening result is pending or missing; a blocked result closes the opportunity and nothing is signed ("No contract is signed while the trade-screening result is not clear").

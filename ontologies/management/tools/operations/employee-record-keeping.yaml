@@ -62,7 +62,7 @@ operations:
       - "mgmt.not-ready.hire-not-approved"
       - "mgmt.not-ready.work-location-not-recorded"
       - "mgmt.withdrawn.selected-person-withdrew"
-      - "mgmt.undecided.eligibility-unverified-after-agreement"
+      - "mgmt.declined.published-condition-not-met"
     permission: "mgmt:permission/employee-record-keeping/record-new-employee"
     callers:
       roles:

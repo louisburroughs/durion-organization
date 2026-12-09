@@ -60,7 +60,7 @@ Promises that an approved hire, and only an approved hire, receives an employmen
 | The hire is not approved yet, or has been declined | `mgmt.not-ready.hire-not-approved` | No agreement is prepared (guarantees 2 and 3) | Waits for the approval at intake; for a declined hire, see the intake contract |
 | The selected person does not accept the agreement | `mgmt.withdrawn.selected-person-withdrew` | Open: the handling is not recorded | Open (entry, Exceptions) |
 | Nobody is named to sign for the corporation | `mgmt.undecided.signing-authority-not-named` | No agreement is in force | Stops and raises the open question with Governance |
-| Employment eligibility is not verified after the agreement is signed | `mgmt.undecided.eligibility-unverified-after-agreement` | Open: what happens to the agreement is not decided (Management journey, stage 5 gap) | Stops and raises the open question |
+| Employment eligibility is not verified | `mgmt.declined.published-condition-not-met` (raised by intake) | No agreement is prepared: eligibility is verified before the hire approval and the agreement, and the conditional offer lapses (open register mgmt-094, mgmt-095) | Waits for the hiring journey to return to selection |
 
 ## Rules enforced
 

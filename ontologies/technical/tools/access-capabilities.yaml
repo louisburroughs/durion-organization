@@ -205,9 +205,9 @@ access_capabilities:
   roles:
   - tech:role/talent-pathway-steward
 - id: tech:access/agent-action-trail-tooling
-  label: TODO
-  description: TODO
-  described: false
+  label: Hand over and withdraw agent action trail tooling
+  description: Offer released trail tooling and its reader to Reliability & observability practices to fit into monitoring, and withdraw the approval of trail tooling whose later validation or packaging failed.
+  described: true
   permissions:
   - tech:permission/agent-action-trail-tooling/hand-over-trail-tooling-for-monitoring
   - tech:permission/agent-action-trail-tooling/withdraw-agent-action-trail-tooling-approval
@@ -251,9 +251,9 @@ access_capabilities:
   roles:
   - tech:role/mcp-generator-maintainer
 - id: tech:access/agent-evaluation-tooling
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdraw approved agent evaluation tooling
+  description: Withdraw the approval of evaluation tooling whose later validation or packaging failed, so that it is not available as released.
+  described: true
   permissions:
   - tech:permission/agent-evaluation-tooling/withdraw-agent-evaluation-tooling-approval
   basis: owned_by
@@ -281,9 +281,9 @@ access_capabilities:
   - tech:role/agent-tooling-engineer
   - tech:role/agent-methods-engineer
 - id: tech:access/agent-framework-evaluation
-  label: TODO
-  description: TODO
-  described: false
+  label: Record an agent framework recommendation
+  description: Record the decision to recommend a candidate agent framework or automation tool, once the checks are done, for its register entry and adoption help.
+  described: true
   permissions:
   - tech:permission/agent-framework-evaluation/record-framework-recommendation
   basis: owned_by
@@ -484,9 +484,9 @@ access_capabilities:
   roles:
   - tech:role/model-provider-watcher
 - id: tech:access/agent-tooling-from-methods
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdraw approved method tooling
+  description: Withdraw the approval of method tooling whose validation beyond its origin team or packaging failed, and return it for change.
+  described: true
   permissions:
   - tech:permission/agent-tooling-from-methods/withdraw-method-tooling-approval
   basis: owned_by
@@ -1168,9 +1168,9 @@ access_capabilities:
   roles:
   - tech:role/portability-method-steward
 - id: tech:access/customer-off-boarding-automation-tooling
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdraw approved off-boarding tools
+  description: Withdraw the approval of off-boarding tools whose validation or packaging failed, and return them for change.
+  described: true
   permissions:
   - tech:permission/customer-off-boarding-automation-tooling/withdraw-off-boarding-tools-approval
   basis: owned_by
@@ -1939,9 +1939,9 @@ access_capabilities:
   roles:
   - tech:role/mcp-generator-maintainer
 - id: tech:access/mcp-tool-catalog-generation
-  label: TODO
-  description: TODO
-  described: false
+  label: Check and withdraw an MCP tool catalog generator
+  description: Test a generator version's permission mapping against the approved standard before release, and withdraw the approval of a version whose later validation or packaging failed.
+  described: true
   permissions:
   - tech:permission/mcp-tool-catalog-generation/check-generator-permission-mapping
   - tech:permission/mcp-tool-catalog-generation/withdraw-generator-approval
@@ -2163,9 +2163,9 @@ access_capabilities:
   roles:
   - tech:role/agent-tooling-engineer
 - id: tech:access/model-integration
-  label: TODO
-  description: TODO
-  described: false
+  label: Withdraw an approved model integration
+  description: Withdraw the approval of an integration whose later validation or packaging failed, so that it is not available as released.
+  described: true
   permissions:
   - tech:permission/model-integration/withdraw-model-integration-approval
   basis: owned_by

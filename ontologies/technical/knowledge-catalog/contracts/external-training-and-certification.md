@@ -95,7 +95,7 @@ Promises a member of the Technical Team, and the Mentor who develops the member,
 
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantee 5.
 - `mgmt:catalog/policy/published-roles-and-base-pay`: point 1 (guarantee 5).
-- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: shown only as `tech.undecided.training-purchase-route-not-defined`; the policy names Product Teams only and leaves the Technical Team's own buying open.
+- `mgmt:catalog/policy/corporate-buying-sits-in-procurement`: names Product Teams only; for paid training the Technical Team buys within its agreed budget line without further approval, with Business Support's procurement advice as advice and not a gate (tech-061). Needs agreement from `bss-procurement-advisory`.
 - No policy or invariant on training exists. Guarantee 2 and precondition 3 rest on the candidate mode only.
 - Technical steward survey decisions of 7 December 2026: Talent Development 8 as amended in review (precondition 5, guarantee 3), resting on the Management decisions of 5 December 2026 that a team's budget is self-managed (a check, not an approval); Talent Development 5 (guarantee 8).
 
@@ -125,7 +125,7 @@ Edges to other capabilities of `tech:journey/external-training-and-certification
 ## Open questions
 
 1. *Closed (Talent Development 8, as amended):* paid training is checked against the team's agreed budget in Team budget & profit-share allocation; within an agreed line no new decision is needed, and a budget change goes to the team's consensus. The Mentor approves the arrangement; the approval does not commit the spend.
-2. Whether the Technical Team buys training for itself within a limit or through Procurement, and what limit (entry, open question 2). `tech.undecided.training-purchase-route-not-defined` stands in for this answer only.
+2. *Closed in part (tech-061):* the Technical Team buys training itself within its agreed budget line, with no further approval; Business Support's procurement advice is not a gate. The limit is policy content, not set (`tech-091`); `tech.undecided.training-purchase-limit-not-set` stands in for that answer only.
 3. How the approved arrangement reaches Payables, and the context-map row that carries the budget check to Team budget & profit-share allocation (entry, open question 3). Whether completion may be noted before payment is not recorded.
 4. *Closed (Talent Development 5):* course and certification records stay in the Technical Team's own record, in Mentoring & skill growth. `tech.undecided.certification-record-holder-not-defined` is no longer raised.
 5. What follows a course not completed or a provider that cannot deliver (entry, open question 5).

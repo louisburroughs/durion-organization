@@ -15,6 +15,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-055)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-069)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Product results explanation
@@ -63,7 +66,7 @@ Each affected team holds an explanation of what the change does to its numbers, 
 - **There is no figure to explain.** No product-level P&L view has been built, or no profit participation has been calculated and approved. Nothing is explained as if it existed.
 - **No profit participation rule is in force, or the limit has no value.** The limits have no values yet (Management glossary, "Delegated limits"), and the profit rules are in no knowledge catalog (journey map, `bss:journey/profit-participation-calculation`, stage 1 gap). The effect of a change cannot then be stated.
 - **The team disputes its numbers.** The dispute comes first to Product economics & profit participation; a dispute about the rules then goes to Accounting & financial reporting (Financial Advisory 9). The journey is `bss:journey/profit-participation-query` (a candidate).
-- **The affected team is not a Product Team.** A change in the profit rules or the pricing limit is explained to every affected team (Financial Advisory 11), so the Technical, Business Support and Management Teams are told as well. The context maps carry only "profit participation" to the Technical Team and nothing explained to the Business Support or Management Teams; those rows are to be added.
+- **The affected team is not a Product Team.** A change in the profit rules or the pricing limit is explained to every affected team (Financial Advisory 11), so the Technical, Business Support and Management Teams are told as well. The rows exist (open register bss-069): the receiving subdomain is Team budget & profit-share allocation in the Technical, Business Support and Management Teams; only a wording fix to line 295 of the Business Support context map remains. No link is drawn between a team pricing limit and the operating budget or profit share (bss-055): the notice of a change to the limit is the row above, nothing more.
 - **The change is to the outside-buying or signature limit.** The journey names the pricing limit and the outside-buying limit; what "its numbers" are for a limit on buying or signature is not recorded.
 
 ## Rules it depends on
@@ -93,7 +96,7 @@ Not rule entries, but recorded in the domain map: finance transactions are handl
 
 1. *Decided 7 December 2026 (Financial Advisory 11):* the effect is explained before the effective date on a modelled figure that states the date; a calculated participation is needed only for a profit-rule change. What each stage 2 capability hands over is still not recorded.
 2. *Decided 7 December 2026 (Financial Advisory 3):* the explanation arrives in Team budget & P&L as "team P&L explained"; Profit participation allocation and Pricing & subscriptions read it there. Needs agreement from `pt-finance` and `mgmt-finance-investor-relations`; the Product Team context-map row is still to be changed.
-3. *Decided 7 December 2026 (Financial Advisory 11):* every affected team is told of a change in the profit rules or the pricing limit, including the Technical, Business Support and Management Teams. Where it lands in each of those teams is not stated by the decision; the context-map rows are to be added.
+3. *Decided 7 December 2026 (Financial Advisory 11):* every affected team is told of a change in the profit rules or the pricing limit, including the Technical, Business Support and Management Teams. *Decided 9 December 2026 (open register bss-069):* it lands in Team budget & profit-share allocation in each of those teams; the rows exist.
 4. *Decided 7 December 2026 (Financial Advisory 9):* a dispute goes first to Product economics & profit participation, then to Accounting & financial reporting on the rules. Where the dispute is recorded is not stated.
 5. **Whether an explanation of a period's results is given without being asked** or only on request (the mode's "on demand"). For a change in rules or the pricing limit, every affected team is told (Financial Advisory 11).
 6. *Decided 7 December 2026 (Financial Advisory 9):* an explanation of figures that feed pay is reviewed by a Business Support role before issue, after Accounting & financial reporting has confirmed the figures. Whether an explanation of a period's results with no pay-related figure is also reviewed before issue is not stated.

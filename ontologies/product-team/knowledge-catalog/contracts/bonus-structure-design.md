@@ -106,7 +106,7 @@ What happens when Payroll & benefits cannot pay an allocation it has received is
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `mgmt:capability/role-and-pay-frameworks` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2. Not `requires`: the corporate bonus rules are set in Governance, not in the frameworks (Finance 3); the Governance capability that holds them is not in the graph (question 1) |
+| `mgmt:capability/role-and-pay-frameworks` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2. Not `requires`: the corporate bonus rules are set in Governance, not in the frameworks (Finance 3); the Governance capability that holds them is `mgmt:capability/corporate-bonus-rule-setting` (pt-050), which stage 1 uses in place of Role and pay frameworks once the graph is changed |
 | `bss:capability/role-and-pay-framework-alignment` | precedes | `pt:capability/bonus-structure-design` | Stage 1 before stage 2 |
 | `pt:capability/bonus-structure-design` | requires | `pt:capability/consensus-decision-making` | Precondition 3: a structure is the team's only on a consensus decision. Allocations under it need none (Finance 1) |
 | `pt:capability/bonus-structure-design` | precedes | `pt:capability/team-decision-record` | Stage 2 before stage 3; the record holds the structure, not the allocations (Finance 4) |
@@ -124,7 +124,7 @@ No typed edge is reported to `pt:capability/responsibility-allocation` (same sta
 
 ## Open questions
 
-1. **The content of the corporate bonus rules is not recorded.** Governance sets them (Finance 3), but no Governance capability or catalog entry holds them and no context-map row brings them into Profit participation allocation. Precondition 2 and guarantee 2 cannot be checked until they are.
+1. **The content of the corporate bonus rules is not recorded.** Governance sets them (Finance 3) through `mgmt:capability/corporate-bonus-rule-setting` (pt-050, decided; the text of the rules is policy content, not put to teams), but no catalog entry holds them and no context-map row brings them into Profit participation allocation. Precondition 2 and guarantee 2 cannot be checked until they are.
 2. Settled (Finance 2; Management other 18): a shared stake is declared and does not stop the decision; a member with a stake particular to them declares it and stands aside.
 3. Settled (Finance 1): allocations follow by rule from the standing structure.
 4. **What happens to a held bonus portion** (Finance 4 holds it when nothing is allocated) and when the profit participation is a loss (domain map open question 4).

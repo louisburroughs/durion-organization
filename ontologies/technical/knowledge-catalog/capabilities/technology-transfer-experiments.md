@@ -83,6 +83,7 @@ Not settled; each is an open question:
 
 - `tech:journey/mandatory-change-method-supply`, "Supplying the method for a mandatory cross-team change", stage 3, Development and trial of the method. The specification and contract are written for this journey.
 - Also, in the graphs: `tech:journey/migration-method-development` (stage 3).
+- `tech:journey/shared-vendor-reselection`, at its stage "Integration to the new vendor's service" (stage 5 once Management adds the exit-decision stage as stage 3), so the method is tried before the stage that supplies it (open register, tech-073; graph change listed in the run notes).
 
 ## Specification
 

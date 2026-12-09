@@ -1,0 +1,202 @@
+# Tool design for the capability "Member TMLU record keeping" (Management Team). Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from mgmt:catalog/contract/member-tmlu-record-keeping, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035).
+#
+# Kept visible: the graph mode is deterministic, with ai-led-human-approved as the secondary mode
+# (the graph holds mode_secondary; no tool-design key does). Only the disposal operation, the one
+# step where AI prepares the list, carries an approval block. Whether Management Team members have
+# TMLUs is NOT ratified, so every operation is open until it is. No operation carries the content
+# of a TMLU out of the team's own TMLU records.
+
+id: "mgmt:tools/operations/member-tmlu-record-keeping"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "mgmt:capability/member-tmlu-record-keeping"
+contract: "mgmt:catalog/contract/member-tmlu-record-keeping"
+
+mode: "deterministic"
+provider: "in-house"
+
+realization: build
+realization_note: "Not yet proposed by the Technical Team (Component sourcing); modelled on the team TMLU record store of the other teams."
+
+operations:
+  - id: "mgmt:operation/member-tmlu-record-keeping/record-agreed-member-tmlu"
+    purpose: "Record a TMLU the member and the team have agreed as the member's current TMLU in the team's own TMLU records."
+    kind: command
+    when_to_use: >-
+      Use it when the member and the team have agreed a member's first, revised or reviewed TMLU.
+    when_not_to_use: >-
+      Never for commitments not yet agreed, and never for a person who is not a member of the team.
+      It negotiates and agrees nothing, and copies the TMLU nowhere outside the team's own records.
+    inputs:
+      - fact: "That the member and the team have agreed the member's commitments"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "The content of the TMLU the team agreed, as the member's current TMLU"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [1, 2]
+    guarantees: [1, 2, 3, 8]
+    errors:
+      - "mgmt.undecided.management-tmlu-not-ratified"
+      - "mgmt.not-ready.tmlu-person-not-a-management-team-member"
+      - "mgmt.not-ready.member-tmlu-not-agreed-by-team"
+    permission: "mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Not ratified (contract precondition 1)."
+
+  - id: "mgmt:operation/member-tmlu-record-keeping/check-member-tmlu-record"
+    purpose: "Tell whether a member has a current TMLU in the team's records and when it was last agreed, never its content."
+    kind: query
+    when_to_use: >-
+      Use it when another capability needs a fact about a member's TMLU: that one is recorded, revised or closed.
+    when_not_to_use: >-
+      It gives no commitment and nothing of what the TMLU says.
+    inputs:
+      - fact: "That the person is a member of the Management Team"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: ""
+    outputs:
+      - fact: "That a member has, or has no longer, a current TMLU in the team, and when it was last agreed"
+        to: "mgmt:role/management-work-coordinator"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [3]
+    errors:
+      - "mgmt.not-found.member-tmlu-record-not-found"
+      - "mgmt.not-permitted.member-tmlu-content-stays-in-team-records"
+    permission: "mgmt:permission/member-tmlu-record-keeping/check-member-tmlu-record"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+        - "mgmt:role/management-work-coordinator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Not ratified (contract precondition 1)."
+
+  - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-record-closed"
+    purpose: "Record that the TMLU record of a member who has left the team's membership is closed and no longer current."
+    kind: command
+    when_to_use: >-
+      Use it when a member has left, or is leaving, the Management Team's membership, once the change is recorded.
+    when_not_to_use: >-
+      It disposes of nothing and hands nothing to another team.
+    inputs:
+      - fact: "That the member is no longer, or will no longer be, a member of the Management Team"
+        from: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it inside the domain."
+    outputs:
+      - fact: "That a member has no longer a current TMLU in the team"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [2]
+    guarantees: [7]
+    errors:
+      - "mgmt.not-found.member-tmlu-record-not-found"
+    permission: "mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "Not ratified (contract precondition 1)."
+
+  - id: "mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-legal-hold"
+    purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
+    kind: command
+    when_to_use: >-
+      Use it when Records management & retention tells the team that a legal hold covers TMLU records it keeps, or is lifted.
+    when_not_to_use: >-
+      The team sets no hold of its own and lifts none by itself. It gives no record to whoever asked for the hold.
+    inputs:
+      - fact: "That a legal hold covers TMLU records the team keeps, or no longer does"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: true
+        required: always
+        note: "No context-map row carries it to the Management Team."
+    outputs:
+      - fact: "That a legal hold is applied or lifted on the team's TMLU records"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: []
+    guarantees: [4]
+    errors:
+      - "mgmt.not-found.member-tmlu-record-not-found"
+    permission: "mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-legal-hold"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "No context-map row carries the hold; how the team confirms it to Records management & retention is not described."
+
+  - id: "mgmt:operation/member-tmlu-record-keeping/dispose-member-tmlu-record"
+    purpose: "Dispose of a TMLU record, from a list prepared with AI help, when the retention schedule allows it, no legal hold covers it and a person has approved."
+    kind: command
+    when_to_use: >-
+      Use it when the period the retention schedule sets for a TMLU record has passed and no legal hold covers the record.
+    when_not_to_use: >-
+      Never while a legal hold applies, before the period has passed, or while the schedule sets no period for TMLU records.
+      Closing the record of a member who leaves is a different operation.
+    inputs:
+      - fact: "How long a TMLU record is kept and when it is disposed of"
+        from: "bss:subdomain/records-management-retention"
+        personal_data: false
+        required: always
+        note: "No period is recorded, and no context-map row carries the schedule to the Management Team."
+      - fact: "That a legal hold covers TMLU records the team keeps, or no longer does"
+        from: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+        required: always
+        note: "As recorded by record-member-tmlu-legal-hold."
+    outputs:
+      - fact: "That a record has been disposed of"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [3]
+    guarantees: [4, 5]
+    errors:
+      - "mgmt.not-found.member-tmlu-record-not-found"
+      - "mgmt.declined.member-tmlu-records-under-legal-hold"
+      - "mgmt.undecided.member-tmlu-record-retention-period"
+    permission: "mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record"
+    callers:
+      roles:
+        - "mgmt:role/management-responsibilities-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/management-responsibilities-steward"
+      moment: before_effect
+      what_is_approved: "That the named TMLU records are disposed of."
+    open: true
+    open_note: "The retention schedule sets no period for TMLU records, so every call stops on mgmt.undecided.member-tmlu-record-retention-period until one is set."
+
+events: []
+
+open_questions:
+  - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Records management & retention, Governance or Membership & hiring."
+  - "No operation hands an original to Governance for a termination case: how it is handed over is not recorded."
+  - "The mode is deterministic with a secondary ai-led-human-approved (graph); every command is closed to AI agents but disposal, which an AI-prepared list may start and a person approves."
+  - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

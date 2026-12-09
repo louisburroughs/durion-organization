@@ -24,6 +24,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Backup and recovery practice: capability contract
@@ -40,7 +42,7 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 | Check definitions for the approved requirements | The requirements in testable form | Technical standards (`tech:catalog/contract/standards-check-definition`). Open: no context-map row to this subdomain (entry, open questions 4 and 5) | no | Open |
 | A recovery demonstration | That backing up, restoring and recovering with the practice was demonstrated in a tools-development sandbox | Reliability & observability practices (graph mode reason "demonstrate recovery") | no | Open: whether before acceptance (entry, open question 7) |
 | The acceptance or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
-| That the offered practices are asked for | A Product Team looks for the backup and recovery practices on offer | SRE and DevOps, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1) | no | when a team asks |
+| That the offered practices are asked for | A Product Team looks for the backup and recovery practices on offer | SRE, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); DevOps asks through SRE and the "pipeline tooling, CI checks" row (open register, tech-074) | no | when a team asks |
 
 ## Outputs
 
@@ -48,8 +50,9 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 | --- | --- | --- | --- |
 | The drafted practice, awaiting acceptance | The draft and its tooling | Reliability practice engineer | no |
 | A recorded recovery demonstration | That a recovery was demonstrated with the practice in a named tools-development sandbox, and whether it worked | Reliability & observability practices | no |
-| An offered backup and recovery practice | A practice and its tooling a Product Team may use to meet the approved requirements in its own product | Product Teams' SRE and DevOps, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); read in Backup and restore operation (DevOps) and Recovery exercising (SRE, `pt:catalog/contract/recovery-exercising`, Inputs, "Recovery exercise practice and tooling") | no |
+| An offered backup and recovery practice | A practice and its tooling a Product Team may use to meet the approved requirements in its own product | Product Teams' SRE, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1), and through SRE and the "pipeline tooling, CI checks" row to DevOps (open register, tech-074); read in Backup and restore operation (DevOps) and Recovery exercising (SRE, `pt:catalog/contract/recovery-exercising`, Inputs, "Recovery exercise practice and tooling") | no |
 | That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
+| The drafted backup and recovery requirements | The requirements this capability drafts, for `tech:capability/backup-and-recovery-requirements-proposal` to submit to Standards (open register, tech-042); Business Support's Records management & retention and Security policy & risk review the draft before it goes to Standards | Technical standards, on a Technical-internal row (`tech-architecture-standards` holds the receiving side) | no |
 
 ## Preconditions
 
@@ -68,6 +71,8 @@ Promises every Product Team that a backup and recovery practice and its tooling 
 5. Recovery is demonstrated only in the Technical Team's tools-development sandboxes, never in production or in a Product Team's sandbox (same scenario; same policy, points 1 and 2).
 6. An offered practice binds no team and adds nothing to the approved requirements; only the requirements approved in Standards bind (scenario "An offered practice binds no team and adds nothing to the approved requirements"; Technical domain map, purpose and Decisions from review; `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk`, point 2).
 7. A practice sets no retention period for backups, overrides no legal hold and sets nothing in the corporate continuity plan (scenario "A practice leaves retention and legal holds to Records management & retention"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`; Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"; Management policy above, point 1).
+
+8. This capability drafts the backup and recovery requirements and approves none: the draft goes to Technical standards through `tech:capability/backup-and-recovery-requirements-proposal`, which only submits it; Records management & retention and Security policy & risk (Business Support) review the draft before it goes to Standards; Standards approves (open register, tech-042; needs agreement from `bss-data-management-security` for the review).
 
 It promises nothing about what the requirements hold, how often a team backs up or rehearses, whether a rehearsal may touch production, what is checked before acceptance, or how a superseded practice is withdrawn (entry, open questions 2, 7, 8 and 9).
 
@@ -124,8 +129,8 @@ Not reported: an edge with Recovery exercising (`pt:capability/recovery-exercisi
 
 1. Stage 4: the Standards steward's part and whether Standards publication and versioning belongs there (entry, open question 1; for the steward).
 2. Whether a practice may be offered before any requirements are approved (entry, open question 2; for the steward).
-3. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE and DevOps. Still needs agreement from `pt-product-development`.
-4. Which rows bring the approved requirements and check definitions in (entry, open question 4). Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
+3. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE; DevOps has no end of it and reads it through SRE and the "pipeline tooling, CI checks" row (open register, tech-074). Still needs agreement from `pt-product-development`.
+4. Which rows bring the approved requirements and check definitions in (entry, open question 4). The drafted requirements go out on a Technical-internal row to Technical standards (open register, tech-042); the route in stays open. Needs agreement from `tech-architecture-standards` and `mgmt-shared-operations`.
 5. The line with Standards check definition and with Monitoring tooling provision (entry, open questions 5 and 6).
 6. What is checked before acceptance, and whether a demonstration comes first (entry, open question 7).
 7. Withdrawing a superseded practice (entry, open question 9).

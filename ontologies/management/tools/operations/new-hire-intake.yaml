@@ -223,7 +223,7 @@ operations:
     guarantees: [5, 6, 7, 9]
     errors:
       - "mgmt.withdrawn.selected-person-withdrew"
-      - "mgmt.undecided.eligibility-unverified-after-agreement"
+      - "mgmt.declined.published-condition-not-met"
     permission: "mgmt:permission/new-hire-intake/hand-over-employee"
     callers:
       roles:
