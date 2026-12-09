@@ -12,6 +12,12 @@ Common to every notes file: the pass 1 agents had no shell, so their own checks 
 
 ## 1. Conflicts between decisions
 
+**Settled on 9 December 2026.** The 26 conflicts below were put to the domain agents they touch by the `team-consensus` skill. The agents reached consensus on all of them with no objection left, The Board answered conflict 10 itself (the within-limit signer is a Contract support role on Governance's list of delegated signatories) and confirmed the other 25. The answers are in [`conflicts/OUTCOME.md`](conflicts/OUTCOME.md) and are recorded in each team's `decisions-steward-survey.md` ("Conflicts between decisions"). They were carried into the entries, specifications, contracts, tool designs, graphs, error vocabularies, domain maps and context maps (`conflicts/APPLY.md`, the notes in `conflicts/apply/`, and the `stage2-*.md` result files there, which list every row applied, already done or not applied and why).
+
+Still open after this, because no member settled them (they are the "Stays open" column of OUTCOME.md): how a declined placement returns (7); whether supplier risk covers team vendors and who produces the result (12); the cap figure for an unattended card charge (15); the verb on Procurement's step when it picks among evaluated vendors (22); which Finance & Investor Relations subdomain instructs financing counsel (26). Rows that depend on these were not applied. Also left: Technical Team specifications that say "the Management Team has proposed a person's placement" (the decision is that the role holder decides it; the owning agent's agreement to reword is not recorded); the `parallel_with` edge between `pt:capability/contract-signature-routing` and `bss:capability/signature-routing`, which now sits beside the new `requires` edge; `pt:operation/commitment-and-capacity-matching/approve-commitment-match`, whose approval now states the member's own agreement because the graph has no role id for a team member as such; and the store named in `research-privacy-safeguards`, which has no catalog entry.
+
+The table below is kept as the record of what the conflicts were.
+
 Each is a disagreement between recorded decisions that no agent could resolve. None was settled; the notes say what each side's files currently say. All need the steward or The Board.
 
 | # | The point | Decisions on each side | Where it bites | Done meanwhile |

@@ -7326,31 +7326,31 @@ permissions:
   ai_agent: unattended
   description: Lets the holder check whether a team has its accounts in the books, without seeing any figures.
   described: true
-- id: mgmt:permission/team-decision-recording/enter-received-decision
+- id: mgmt:permission/team-decision-recording/record-received-decision
   capability: mgmt:capability/team-decision-recording
   kind: command
   operations:
-  - mgmt:operation/team-decision-recording/enter-received-decision
+  - mgmt:operation/team-decision-recording/record-received-decision
   personal_data: false
   approval: true
   ai_agent: with_person
   description: TODO
   described: false
-- id: mgmt:permission/team-decision-recording/correct-decision-record
+- id: mgmt:permission/team-decision-recording/record-decision-correction
   capability: mgmt:capability/team-decision-recording
   kind: command
   operations:
-  - mgmt:operation/team-decision-recording/correct-decision-record
+  - mgmt:operation/team-decision-recording/record-decision-correction
   personal_data: false
   approval: true
   ai_agent: with_person
   description: TODO
   described: false
-- id: mgmt:permission/team-decision-recording/reopen-decision
+- id: mgmt:permission/team-decision-recording/propose-decision-reopening
   capability: mgmt:capability/team-decision-recording
   kind: command
   operations:
-  - mgmt:operation/team-decision-recording/reopen-decision
+  - mgmt:operation/team-decision-recording/propose-decision-reopening
   personal_data: false
   approval: true
   ai_agent: none

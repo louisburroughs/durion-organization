@@ -4380,9 +4380,9 @@ access_capabilities:
   description: TODO
   described: false
   permissions:
-  - mgmt:permission/team-decision-recording/enter-received-decision
-  - mgmt:permission/team-decision-recording/correct-decision-record
-  - mgmt:permission/team-decision-recording/reopen-decision
+  - mgmt:permission/team-decision-recording/record-received-decision
+  - mgmt:permission/team-decision-recording/record-decision-correction
+  - mgmt:permission/team-decision-recording/propose-decision-reopening
   basis: owned_by
   roles:
   - mgmt:role/management-consensus-facilitator

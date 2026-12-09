@@ -27,7 +27,7 @@ realization: build
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: team register Durion builds."
 
 operations:
-  - id: "mgmt:operation/team-decision-recording/enter-received-decision"
+  - id: "mgmt:operation/team-decision-recording/record-received-decision"
     purpose: "Enter in the decision record a binding decision received from outside the team, with a stable id, shown as received."
     kind: command
     when_to_use: >-
@@ -52,7 +52,7 @@ operations:
     errors:
       - "mgmt.undecided.executive-outcome-recording"
       - "mgmt.undecided.decision-record-naming-a-person"
-    permission: "mgmt:permission/team-decision-recording/enter-received-decision"
+    permission: "mgmt:permission/team-decision-recording/record-received-decision"
     callers:
       roles:
         - "mgmt:role/management-consensus-facilitator"
@@ -66,7 +66,7 @@ operations:
     open: true
     open_note: "Contract open questions 1, 2 and 3: how an executive outcome is entered, which decisions the team receives, and a decision that names a person."
 
-  - id: "mgmt:operation/team-decision-recording/correct-decision-record"
+  - id: "mgmt:operation/team-decision-recording/record-decision-correction"
     purpose: "Correct an entry in the decision record that was wrongly recorded; the entry keeps its stable id."
     kind: command
     when_to_use: >-
@@ -88,7 +88,7 @@ operations:
     guarantees: [4, 7]
     errors:
       - "mgmt.not-found.team-decision-not-recorded"
-    permission: "mgmt:permission/team-decision-recording/correct-decision-record"
+    permission: "mgmt:permission/team-decision-recording/record-decision-correction"
     callers:
       roles:
         - "mgmt:role/management-consensus-facilitator"
@@ -102,7 +102,7 @@ operations:
     open: true
     open_note: "Contract open question 4: what a correction leaves visible."
 
-  - id: "mgmt:operation/team-decision-recording/reopen-decision"
+  - id: "mgmt:operation/team-decision-recording/propose-decision-reopening"
     purpose: "Reopen a recorded decision once the team has reached consensus to reopen it."
     kind: command
     when_to_use: >-
@@ -125,7 +125,7 @@ operations:
     errors:
       - "mgmt.declined.decision-reopening-without-consensus"
       - "mgmt.not-found.team-decision-not-recorded"
-    permission: "mgmt:permission/team-decision-recording/reopen-decision"
+    permission: "mgmt:permission/team-decision-recording/propose-decision-reopening"
     callers:
       roles:
         - "mgmt:role/management-consensus-facilitator"

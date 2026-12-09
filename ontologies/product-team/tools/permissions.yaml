@@ -1172,7 +1172,7 @@ permissions:
   operations:
   - pt:operation/commitment-and-capacity-matching/approve-commitment-match
   personal_data: true
-  approval: false
+  approval: true
   ai_agent: none
   description: Confirm, as a person, a proposed match that the member concerned has accepted, so that the planned work is matched to that member's commitment.
   described: true

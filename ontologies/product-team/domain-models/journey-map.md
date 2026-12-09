@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 728 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 727 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -1900,8 +1900,7 @@ When a need arises that the agreed budget does not cover, the team reprioritizes
 | 1 | Statement of the unplanned need and its cost | Budget tracking and variance, Revenue and cost forecasting | Team finance steward, Team purchasing coordinator |
 | 2 | Advice on funding and phasing options | Funding and phasing options (Business Support Team), Budget and limit guidance (Business Support Team) | Pricing and budget advisor (Business Support Team) |
 | 3 | Decision on reprioritization within the budget | Operating budget planning, Consensus decision-making, Budget tracking and variance | Team finance steward, Consensus facilitator, Work coordinator |
-| 4 | Request for additional funding from the Management Team<br>*Gap:* How a team asks for funding beyond its budget, and which Management capability decides it, is not stated; the context map shows only 'funding' flowing into Product roadmap & improvement. Whether mgmt:capability/team-spending-decisions applies to Product Teams is unconfirmed. | Capital allocation (Management Team) | Roadmap steward, Team finance steward, Portfolio steward (Management Team) |
-| 5 | Recording of the revised budget | Team decision record | Team finance steward |
+| 4 | Recording of the revised budget | Team decision record | Team finance steward |
 
 ### Forecasting the product's revenue and costs
 

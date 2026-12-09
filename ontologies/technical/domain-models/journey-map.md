@@ -1548,7 +1548,7 @@ Takes graduates hired from universities and the research community into the Tech
 | 1 | Hiring of the graduates within corporate procedures<br>*Gap:* Whether graduate hiring is driven by the Technical Team's own selection or by Management placement is not stated. | Hiring procedures (Management Team), Hiring within corporate procedures, Preliminary candidate screening (Business Support Team) | People and pay framework steward (Management Team), Membership coordinator, Candidate screener (Business Support Team) |
 | 2 | Placement of the graduates in the Technical Team | Technical Team placement (Management Team), New-hire intake (Management Team) | People and pay framework steward (Management Team) |
 | 3 | Graduate intake into onboarding | Graduate intake, New-hire onboarding | Onboarding guide, Capability assessor |
-| 4 | Feedback to the university or research partner<br>*Gap:* No capability covers telling graduate sources how their graduates fared; whether to do so, and what may be shared without personal data, is undecided. | Research partnership coordination | Technology researcher |
+| 4 | Feedback to the university or research partner | Research partnership coordination | Technology researcher |
 
 ### Taking in a developing employee from elsewhere in Durion
 
@@ -1844,7 +1844,7 @@ Admits a graduate or developing employee whom Talent acquisition places with the
 | --- | --- | --- | --- |
 | 1 | Notice of the placement | Technical Team placement (Management Team), New-hire intake (Management Team) | People and pay framework steward (Management Team), Membership coordinator |
 | 2 | Check of mentor capacity and staffing fit | Staffing needs planning, Mentor capacity monitoring | Membership coordinator, Talent pathway steward |
-| 3 | Admission to membership | Member selection, Consensus decision-making | Membership coordinator, Consensus facilitator |
+| 3 | Admission to the team | Consensus decision-making | Membership coordinator, Consensus facilitator |
 | 4 | Allocation of initial responsibilities | Responsibility allocation, Commitment matching | TMLU steward, Work coordinator |
 
 ### Agreeing a new member's first TMLU

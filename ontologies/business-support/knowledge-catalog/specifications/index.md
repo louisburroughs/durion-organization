@@ -42,8 +42,8 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Demand and capacity planning](demand-and-capacity-planning.feature) | 5 scenarios. | draft |
 | [Conflict coaching](disagreement-mediation.feature) | 12 scenarios. | draft |
 | [Dispute case support](dispute-case-support.feature) | 7 scenarios. | draft |
-| [Escalation process history](escalation-process-history.feature) | 7 scenarios. | draft |
-| [Escalation readiness guidance](escalation-readiness-guidance.feature) | 8 scenarios. | draft |
+| [Escalation process history](escalation-process-history.feature) | 9 scenarios. | draft |
+| [Escalation readiness guidance](escalation-readiness-guidance.feature) | 9 scenarios. | draft |
 | [Escalation to Management Team](escalation-to-management-team.feature) | 5 scenarios. | draft |
 | [Expense advice](expense-advice.feature) | 7 scenarios. | draft |
 | [External coach engagement](external-coach-engagement.feature) | 9 scenarios. | draft |

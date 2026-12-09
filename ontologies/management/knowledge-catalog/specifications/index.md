@@ -182,7 +182,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Claim pursuit](supplier-claim-pursuit.feature) | 6 scenarios. | draft |
 | [Supplier invoice processing](supplier-invoice-processing.feature) | 4 scenarios. | draft |
 | [Supplier payment](supplier-payment.feature) | 8 scenarios. | draft |
-| [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 11 scenarios. | draft |
+| [Supplier risk and exit planning](supplier-risk-and-exit-planning.feature) | 12 scenarios. | draft |
 | [Tax assessment handling](tax-assessment-handling.feature) | 6 scenarios. | draft |
 | [Tax planning](tax-planning.feature) | 5 scenarios. | draft |
 | [Tax return preparation](tax-return-preparation.feature) | 5 scenarios. | draft |
@@ -204,7 +204,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [TMLU procedure stewardship](tmlu-procedure-stewardship.feature) | 8 scenarios. | draft |
 | [Trade-compliance programme](trade-compliance-programme.feature) | 6 scenarios. | draft |
 | [Treasury controls administration](treasury-controls-administration.feature) | 8 scenarios. | draft |
-| [Vendor sourcing and selection](vendor-sourcing-and-selection.feature) | 8 scenarios. | draft |
+| [Vendor sourcing and selection](vendor-sourcing-and-selection.feature) | 11 scenarios. | draft |
 | [Venture establishment](venture-establishment.feature) | 6 scenarios. | draft |
 | [Vision and mission stewardship](vision-and-mission-stewardship.feature) | 5 scenarios. | draft |
 | [Well-being programmes](well-being-programmes.feature) | 5 scenarios. | draft |
