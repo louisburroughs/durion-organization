@@ -167,7 +167,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No standard setting the permission-mapping rules is approved yet, and no context-map row carries the referral to Business Support (contract open questions 2 and 3)."
+    open_note: "No standard setting the permission-mapping rules is approved yet, and the context-map rows for the referral to Security operations & incident response and for the hand-over to Identity & access management are decided (open-register tech-052) but not yet drawn (contract open questions 2 and 3)."
 
   - id: "tech:operation/mcp-tool-catalog-generation/withdraw-generator-approval"
     purpose: "Withdraw the approval of a generator version whose later validation or packaging failed, so that it is not offered as released."

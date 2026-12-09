@@ -6,7 +6,8 @@
 #          ontologies/management/domain-models/domain-map.md (Team Management, Responsibilities & TMLUs; Decisions from review:
 #          long absence, the Management Team's own deadlocks, the hiring decisions of 5 December 2026),
 #          ontologies/management/domain-models/journey-map.md (mgmt-member-departure-handover stages 3 to 5),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5, 6, 11)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5, 6, 11),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-069)
 # rules: pt:catalog/invariant/consensus-not-voting; mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
 # Not covered, because undecided: an allocation touching the CEO's or CTO's named authority; the return from a long absence.
 # See Open questions in capabilities/responsibility-allocation.md.
@@ -51,6 +52,13 @@ Feature: Responsibility allocation
     When cover for the member's responsibilities is allocated
     Then cover is allocated to members who accept it, with the team's consensus, as for any allocation
     And the allocation holds no content of any complaint
+
+  Scenario: Responsibility allocation is only considered when the need is stated
+    Given the Management Team is identifying a membership need at stage 1 of its member hiring
+    When the team considers how a new member's responsibilities would be allocated
+    Then the consideration informs the need
+    And no responsibility is allocated or recorded
+    And no member's acceptance is sought and nothing is handed on
 
   Scenario: The allocation stays inside the team's own work
     Given a reallocation has been recorded

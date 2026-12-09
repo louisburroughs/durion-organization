@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 20)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
 ---
 
 # Ontology rule correction method
@@ -65,7 +66,7 @@ Candidate, from the graph: mode **AI-led and human-approved**, secondary **deter
 
 ## Starts when
 
-- In `pt:journey/catalog-error-correction` (stage 2, "Confirmation against evidence"): a rule review, incident, support question or customer dispute has shown that an approved catalog entry may be wrong (journey trigger and stage 1), and the Product Team is offered the method after its rule correctness review (`pt:capability/rule-correctness-review`); using it is optional. Written for this journey.
+- In `pt:journey/catalog-error-correction` (stage 5, "Correction of the entry", decided 9 December 2026, `FINAL-SET.md` pt-007; earlier stage 2, "Confirmation against evidence"): a rule review, incident, support question or customer dispute has shown that an approved catalog entry may be wrong (journey trigger and stage 1), and the Product Team is offered the method after its rule correctness review (`pt:capability/rule-correctness-review`); using it is optional. Written for this journey.
 - In the Technical Team's own journeys: a governing team has found a shared model faulty and each adopting team corrects its catalog (`tech:journey/shared-model-fault-or-withdrawal`, stage 4); or a Product Team's catalog steward has found an accepted rule wrong that the method did not catch, and the methods are to be revised (`tech:journey/wrong-rule-lesson-feedback`, stages 1 and 3).
 
 ## Ends when
@@ -80,7 +81,7 @@ Settled by a domain map, a context map, a recorded decision, the guidelines or a
 - **A revision stands only when approved.** An AI-drafted revision is not offered until the Ontology methodologist has approved it (graph mode reason).
 - **The method is not binding.** "Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose and Decisions from review). A team adopts the method because it helps (open host service; policy, point 3).
 - **Checking that a rule is right is not this method.** It comes from Ontology quality & validation tooling (Decisions from review).
-- **Review at confirmation, then this method offered.** A Product Team correcting a catalog error uses the rule correctness review method at confirmation (required) and is offered this method for the correction and tracing; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20). This method is offered coaching, optional, and not a blocking check: a team may correct without it and record that it did (decided 7 December 2026, Product Team survey decisions, Product Ontology 12; confirmed 9 December 2026, conflict 18). It is marked optional on the Product Team's journey (`props.optional: true`, or in the stage text if the schema does not allow it); no Product Team catalog file changes. The stage and node ids are for the knowledge steward and stay open.
+- **Review at confirmation, then this method offered.** A Product Team correcting a catalog error uses the rule correctness review method at confirmation (required) and is offered this method for the correction and tracing; the Product Team stays accountable for its catalog (decided 7 December 2026, Management survey decisions, Shared Operations other 20). This method is offered coaching, optional, and not a blocking check: a team may correct without it and record that it did (decided 7 December 2026, Product Team survey decisions, Product Ontology 12; confirmed 9 December 2026, conflict 18). It is marked optional on the Product Team's journey (`props.optional: true`); no Product Team catalog file changes. Decided 9 December 2026 (`FINAL-SET.md` pt-007): in `pt:journey/catalog-error-correction` the optional `uses` edge to this capability moves from stage 2 to stage 5 ("Correction of the entry"), keeping `props.optional: true`, with no new node; stage 2 keeps the required review capability. The method is coaching during the correction, so stage 5 fits.
 - **A team's case is shared only by its choice.** "Whether the team shares the case is the Product Team's choice" (`tech:journey/wrong-rule-lesson-feedback`, stage 2, gap). No revision is drafted from a case the team has not shared.
 
 Not settled; each is an open question:
@@ -103,7 +104,7 @@ Not settled; each is an open question:
 
 | Journey | Stage |
 | --- | --- |
-| `pt:journey/catalog-error-correction`, Correcting a wrong catalog entry | 2, Confirmation against evidence (written for this one) |
+| `pt:journey/catalog-error-correction`, Correcting a wrong catalog entry | 5, Correction of the entry (moved from stage 2, `FINAL-SET.md` pt-007; written for this one) |
 | `tech:journey/shared-model-fault-or-withdrawal`, Handling a faulty or withdrawn shared model | 4, Correction in each adopting product |
 | `tech:journey/wrong-rule-lesson-feedback`, Learning from a rule found wrong | 1, Review and correction in the product; 3, Revision of the review and correction methods |
 

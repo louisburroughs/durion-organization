@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - guidelines/product-ontology/04-practitioner-research.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 7 and 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
 ---
 
 # Research method piloting: capability contract
@@ -32,7 +33,7 @@ Promises the Practitioner research methodologist, and through stage 5 the Produc
 | --- | --- | --- | --- | --- |
 | The method to pilot | A designed interview or observation method, and for agent-run sessions its adaptation for agents | Practitioner research methods (stage 1, AI-assisted interview method or Practitioner observation method); Domain agent methods for the agent side (stage 3; row "interview & observation agents"). Open: neither capability's contract is written | no | always |
 | The practitioner research safeguards | The safeguards set by the methodologist | Practitioner research methods (`tech:catalog/contract/practitioner-research-safeguards`, guarantee 1) | no | always |
-| A willing Product Team's research | That a Product Team has agreed to run the pilot inside its own practitioner research | The piloting Product Team's Knowledge acquisition & practitioner research (Knowledge Engineering 7). Open: how a team is asked and agrees; no context-map row carries it (entry, open question 1) | no | always |
+| A willing Product Team's research | That a Product Team has agreed to run the pilot inside its own practitioner research | The piloting Product Team's Knowledge acquisition & practitioner research (Knowledge Engineering 7). A pilot is an open invitation sent on the existing two-way row to Knowledge acquisition & practitioner research, with the method description, the success criteria written beforehand and what is kept as de-identified findings; the team accepts or declines by its own consensus, recorded as its decision, with no gate and no obligation (decided 9 December 2026, `FINAL-SET.md` tech-055). Which Product Team capability records the decision is for `pt-management` to name | no | always |
 | The success criteria | What the pilot must show for the method to be offered, written before the pilot starts | Practitioner research methodologist (Knowledge Engineering 8) | no | always |
 | Practitioners' agreement and consent | That the practitioners taking part agreed and gave informed consent and authorization before recording | External party: domain practitioners (Technical context map, section 3, "method pilots"), in the piloting Product Team's research. Open: how consent is obtained and recorded (entry, open question 3) | yes; held by the piloting Product Team (Knowledge Engineering 7) | always |
 | Observations on how the method worked | What the methodologist and, for agent-run sessions, the Agent methods engineer saw of the method in use, without practitioners' personal details | Practitioner research methodologist; Agent methods engineer (`tech:role/agent-methods-engineer`, contributing) | no | always |
@@ -124,7 +125,7 @@ Edges to other capabilities of `tech:journey/practitioner-research-method-releas
 
 ## Open questions
 
-1. Settled 7 December 2026 (Knowledge Engineering 7): the piloting Product Team holds the records (guarantee 6). Still open: how a willing team is asked and agrees (input "A willing Product Team's research").
+1. Settled 7 December 2026 (Knowledge Engineering 7): the piloting Product Team holds the records (guarantee 6). How a willing team is asked and agrees is decided 9 December 2026 (open invitation, accepted or declined by the team's own consensus, no gate; input "A willing Product Team's research"; `FINAL-SET.md` tech-055). Still open: which Product Team capability records the decision (for `pt-management` to name).
 2. Settled 7 December 2026 (Knowledge Engineering 8): criteria written before the pilot, the judgement recorded here (guarantees 7 and 8).
 3. How practitioners are found, and what follows too few or a withdrawal (entry, open question 3).
 4. What the anti-corruption layer with domain practitioners translates (entry, open question 4).

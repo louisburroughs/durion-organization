@@ -17,6 +17,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-060)
 ---
 
 # Mentor matching
@@ -60,6 +61,7 @@ Settled by a recorded decision (Technical steward survey, 7 December 2026):
 - **The mentor is matched first.** A pairing is proposed from the person's assessment, before any development plan; the plan is then agreed by the person and the matched mentor (Talent Development 8).
 - **The two acceptances are the approval.** A proposed pairing not accepted by the Mentor or by the person does not stand, and the person is not shown as having a mentor; no other role approves it (Talent Development 8).
 - **A member a Product Team hired directly** is matched with a Technical Team mentor only on that Product Team's request, as a service; matching is not a stage of the Product Team's journey (Talent Development 10). Needs agreement from `pt-management`.
+- **What that match is made from** (tech-060, Option A). The team's request carries the member's role and the responsibilities held in the team, what the team asks mentoring for, the team's availability and the member's own agreement. It carries no TMLU content and no Technical Team assessment, and the match is made from that request only. The member's own stated goals may be given, if the member agrees. A Capability assessment is run only with the member's agreement.
 
 Settled by the catalog:
 
@@ -69,7 +71,6 @@ Not settled; each is an open question:
 
 - No experienced mentor with availability suits the person. Mentor capacity monitoring raises a mentor shortfall to Membership & hiring; what the person does meanwhile is not recorded.
 - A pairing stops working, or the Mentor's availability changes, and the person needs another mentor.
-- What a match for a member a Product Team hired directly is made from, since that member has no Technical Team assessment.
 - The person leaves or transfers and the mentor is released (`tech:journey/departure-during-development`, stage 2).
 
 ## Rules it depends on
@@ -108,7 +109,7 @@ Who is paired with whom, a Mentor's availability and the assessment a match is m
 1. What makes a mentor "experienced" and "suited" to a person. The glossary records that what makes a mentor experienced is not defined; no source says how suitability is judged.
 2. What the person in development does when no experienced mentor is available, and whether the match waits for a shortfall to be closed. The team sets the measure of "enough" (Talent Development 6) and has not set one.
 3. *Closed (Talent Development 8):* the acceptance of the Mentor and the person is all that is needed; the Talent pathway steward does not approve each pairing.
-4. *Closed (Talent Development 10):* on the Product Team's request only, as a service. No context-map row carries the request or the service yet; what the match is made from for such a member is open. Needs agreement from `pt-management`.
+4. *Closed (Talent Development 10):* on the Product Team's request only, as a service. No context-map row carries the request or the service yet. *Closed (tech-060):* what the match is made from is the team's request only (see Exceptions). Needs agreement from `pt-management`.
 5. Whether a pairing changes the Mentor's TMLU. A member's commitment to mentor comes from the member's TMLU (`tech:journey/mentor-development`, stage 1); whether each pairing is recorded there is not stated, and Team Management has no recorded links inside the team.
 6. When a pairing ends or changes, and who releases a mentor. The other journeys that do so are candidates.
 7. *Closed (Talent Development 8):* the mentor is matched first; the journey's stages 5 and 6 are to change places in the graph.

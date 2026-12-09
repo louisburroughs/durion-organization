@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
 ---
 
 # Member removal from team: capability contract
@@ -111,7 +112,7 @@ No edge to `mgmt:capability/corrective-outcome-decisions` or `mgmt:capability/te
 
 1. No context-map row carries a removal, or an employment question that follows one, from Membership & hiring to Employment & separation.
 2. Settled; no longer open: a TMLU review or direct renegotiation is a condition before a removal is decided, and the removal is raised and recorded first (precondition 3; steward survey, Management 10 and 12).
-3. Whether the member concerned takes part in the consensus (`pt:journey/member-removal`, stage 2, gap). Settled: what the conflict-of-interest rule requires (a member with a personal stake declares it and stands aside; steward survey, Management other 18). Still open: whether the member concerned counts as having such a stake.
+3. Whether the member concerned takes part in the consensus (`pt:journey/member-removal`, stage 2, gap). Settled: what the conflict-of-interest rule requires (a member with a personal stake declares it and stands aside; steward survey, Management other 18). Settled (open register, pt-099): the member whose removal is decided declares the stake, stands aside and is heard first.
 4. Whether a removal leads to termination or to redeployment (`mgmt:journey/termination`, stage 1, gap), what the team passes on, and how a removed member finds another team.
 5. What follows when the team cannot reach consensus on a removal: the route decided on 5 December 2026 covers hiring decisions only.
 6. What becomes of the removed member's TMLU record and how the original reaches Governance for a termination case.

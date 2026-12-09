@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
 ---
 
 # Budget tracking and variance: capability contract
@@ -67,7 +68,7 @@ Nothing leaves the team from this capability. The journeys show the comparison i
 4. The comparison shows no actual that the reports do not hold, is not a record in the books, and the spend report it reads approves nothing (scenario "The spend report informs the comparison and approves nothing"; `mgmt:catalog/policy/spend-reported-back-to-each-team`, point 4).
 
 5. The remaining budget is worked out from the latest actuals from the books, and a shortfall is made known to the team (scenario "An unplanned need and its cost are set against what remains of the budget"; Finance 8 and 9).
-6. A deferral or refusal of a need is recorded here; a revised draft budget goes to the team's consensus, and extra funding is a separate funding request to Product portfolio management, never carried inside a comparison or a results report (scenarios "A deferral or refusal of a need is recorded in budget tracking" and "Covering a shortfall goes through a revised budget or a separate funding request"; Finance 9).
+6. A deferral or refusal of a need is recorded here; a revised draft budget goes to the team's consensus, and extra funding is a separate funding request to Product portfolio management, never carried inside a comparison or a results report. This capability sends that request for a running team's shortfall (pt-055, 9 December 2026; the operation `request-extra-funding`), and the operation `record-need-deferral` records a deferral or refusal (scenarios "A deferral or refusal of a need is recorded in budget tracking" and "Covering a shortfall goes through a revised budget or a separate funding request"; Finance 9).
 7. An issued service credit or refund is in the comparison as a cost from the books that reduces net subscription profit; one decided but not issued is not (scenario "An issued credit or refund reaches the team from the books as a cost"; Finance 10).
 
 It promises nothing about which variances are flagged for the team's decision or about the periods compared (questions 1 and 2).

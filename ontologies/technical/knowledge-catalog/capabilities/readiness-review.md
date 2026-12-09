@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
 ---
 
 # Readiness review
@@ -109,5 +110,5 @@ No law is stated here. Which rules bear on how an employer documents a judgement
 5. **A disputed finding.** No source says what follows when the member disagrees. The same is open for an assessment (`tech.undecided.assessment-disputed-by-person`).
 6. **How long a finding stands.** Decided that it lapses after a set period and then needs a new review (Talent Development 3); the period is not set (policy content, parked) and who sets it is not recorded. Whether the reviews in `tech:journey/unselected-ready-member` (stages 2 and 3) are a new readiness review or a different conversation is still open.
 7. **What the Mentor's evidence holds** and how it relates to the check of progress against the development plan (`tech:journey/mentoring-and-skill-growth`, stage 4).
-8. **What `mgmt:journey/pay-change-after-advancement`, stage 1, asks of this capability.** Decided that findings stay in the Technical Team's own record and the Management Team receives named outcomes only when employment changes (Talent Development 5), so no finding crosses; whether this capability should leave that stage is for the Management graph.
+8. **What `mgmt:journey/pay-change-after-advancement`, stage 1, asks of this capability.** Decided that findings stay in the Technical Team's own record and the Management Team receives named outcomes only when employment changes (Talent Development 5), so no finding crosses. *Closed (tech-063, Board choice):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; stage 1 keeps `mgmt:capability/advancement-outcome-intake` and Advancement and transfer reporting. The edge removal is for the Management graph.
 9. **Role question, parked:** who holds the Capability assessor role, and whether a member's own Mentor may also be the assessor, is a role question for the Management domain map's open questions.

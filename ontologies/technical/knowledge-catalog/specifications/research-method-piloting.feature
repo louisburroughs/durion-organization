@@ -9,7 +9,8 @@
 # rules: tech:catalog/policy/practitioner-research-safeguards-consent-minimal-data-access-retention (points 1, 5, 6 and 7; Proposed safeguards);
 #        tech:catalog/contract/practitioner-research-safeguards (guarantee 2)
 # decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 7 and 8)
-# Not covered, because undecided: how a willing Product Team is asked and agrees; how practitioners are found and what follows if too few take part or one withdraws; how the
+# decisions: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
+# Not covered, because undecided: which Product Team capability records a team's decision on a pilot invitation; how practitioners are found and what follows if too few take part or one withdraws; how the
 # pilot result reaches Adoption documentation; whether a data protection impact check is required.
 # See Open questions in capabilities/research-method-piloting.md.
 Feature: Research method piloting
@@ -54,6 +55,14 @@ Feature: Research method piloting
     When the pilot's sessions are recorded
     Then the recordings, transcripts and consent are held by that Product Team under the retention rule
     And Practitioner research methods keeps only de-identified findings about the method
+
+  Scenario: A pilot is an open invitation that a Product Team may decline
+    Given a new interview or observation method is ready to pilot
+    And success criteria for the pilot were written beforehand
+    When Research method piloting invites Product Teams to host the pilot
+    Then the invitation carries the method description, the success criteria and what is kept as de-identified findings
+    And a Product Team accepts or declines by its own consensus, recorded as its own decision
+    And no gate applies and no team is obliged to host the pilot
 
   Scenario: A pilot does not start without success criteria written first
     Given a new interview or observation method is ready to pilot

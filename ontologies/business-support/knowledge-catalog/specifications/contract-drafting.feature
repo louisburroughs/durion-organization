@@ -14,8 +14,9 @@
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
 # Roles named here are candidate roles from the graph; none is agreed.
-# Not covered, because undecided: the transaction contracts of a product's sale or spin-off and financing
-# documents (whether this capability covers them); the outside service cannot deliver; the Contract counsel does
+# Financing documents are not drafted in Contract support (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, bss-119); no scenario is needed.
+# Not covered, because undecided: the transaction contracts of a product's sale or spin-off (whether this
+# capability covers them); the outside service cannot deliver; the Contract counsel does
 # not accept the draft; a withdrawn request; a draft that holds personal data. See Open questions in
 # capabilities/contract-drafting.md.
 Feature: Contract drafting

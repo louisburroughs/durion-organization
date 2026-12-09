@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/vendor-security-requirements
 graph_nodes: [bss:capability/vendor-security-requirements]
-sources: [bss:catalog/capability/vendor-security-requirements, bss:catalog/specification/vendor-security-requirements, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)"]
+sources: [bss:catalog/capability/vendor-security-requirements, bss:catalog/specification/vendor-security-requirements, bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-073)"]
 ---
 
 # Vendor security requirements: capability contract
@@ -32,6 +32,7 @@ Promises that the security requirements a vendor must meet are published only af
 | The published vendor security requirements | The security requirements vendors must meet | Vendor management advice (context map, section 1, "vendor security requirements"). For every other destination, Open (open question 2) | no |
 | The approved assessment result | Which published requirements the vendor's evidence meets and what is missing | The team that asked, before it chooses the vendor (Data Management & Security 12) | no |
 | Recommended contract terms | The terms the approved result recommends, which the team decides whether to adopt | Contract drafting (Legal, Contract support) (Data Management & Security 12). Open: no context-map row yet | no |
+
 | The requirements that bear on a contract | Which published requirements a vendor contract concerns | The Vendor security liaison; onward to Contract support is Open (open question 2) | no |
 | The record of the approval | That the Security risk architect approved the requirements, or the assessment result, before it was published or passed on | Security policy & risk | no |
 
@@ -105,7 +106,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 ## Open questions
 
 1. Whether the capability applies to a customer or partner contract, where the counterparty is not a vendor (entry, open question 1). Precondition 4 and guarantee 5 are written for a vendor contract only.
-2. No context-map row carries the requirements, a request for an assessment or a result between Security policy & risk and Contract support, the Management Team's Procurement, the Technical Team or a Product Team (entry, open question 2). No cross-domain contract was written for those.
+2. No context-map row carries the requirements, a request for an assessment or a result between Security policy & risk and Contract support, the Technical Team or a Product Team (entry, open question 2). For the Management Team's Procurement it is decided (open register mgmt-073 and bss-041, 9 December 2026) that two links run into Procurement, from Security policy & risk (the security check) and from Privacy & data protection (the privacy check), carrying the requirements and the assessment result before the buying choice as advice and not an approval gate; the rows are drawn by the cartographer. No cross-domain contract was written for these.
 3. Decided (Legal 3): what follows when a vendor does not meet a requirement (guarantee 9). Still open for a recruiting partner: no operation starts the re-check when a requirement changes, and no error code is defined for a failed check as a condition of engaging.
 4. Which evidence is acceptable, and whether it holds personal data (entry, open questions 4 and 9).
 5. Decided (Data Management & Security 12): the check comes before the team's choice, and the data classification sets which requirements apply. The contract journey's stages are to be brought in line (entry, open question 5).

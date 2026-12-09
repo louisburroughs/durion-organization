@@ -20,6 +20,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
 ---
 
 # Marketing template provision

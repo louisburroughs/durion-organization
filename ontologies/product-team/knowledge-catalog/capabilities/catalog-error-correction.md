@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
 ---
 
 # Catalog error correction
@@ -82,7 +83,7 @@ Settled by a source:
 Decided 7 December 2026 (steward survey):
 
 - The Catalog steward approves the corrected meaning under the team's decision rights agreed in Ontology bundle setup (Product Ontology 1).
-- The Technical Team's rule correction method is optional coaching; a correction does not wait for it (Product Ontology 12).
+- The Technical Team's rule correction method is optional coaching; a correction does not wait for it (Product Ontology 12). It is offered at stage 5, "Correction of the entry", of `pt:journey/catalog-error-correction`, not at stage 2 (open register pt-007).
 - A correction takes Data governance's approved assessment (Business Support, `bss:subdomain/data-governance-stewardship`) as input; the correction notice crosses to Customer support on the "grounded answers" row; Support request handling tells the customers given a wrong answer; a rule needing remodeling goes in as a scope change through Product roadmap & improvement, not remodeled here (Product Ontology 13; needs agreement from `pt-customer-experience`).
 - A version is in force from release, so the notice's "since when" is the release that carried the wrong version (Product Evolution 16).
 

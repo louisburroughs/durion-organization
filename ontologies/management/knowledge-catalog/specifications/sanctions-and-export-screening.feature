@@ -7,7 +7,8 @@
 #          Compliance), ontologies/management/domain-models/journey-map.md (Screening a party against
 #          sanctions and export restrictions), ontologies/management/knowledge-graph/graph.yaml,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12),
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
 # rules: mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
 # Not covered, because undecided: which restrictions and lists are screened against; what "blocked" obliges
 # for a vendor; what the prospect is told on a blocked result; what must follow a true match; rescreening
@@ -76,3 +77,10 @@ Feature: Sanctions and export screening
     When Sales & customer contracts receives the result
     Then the result binds
     And the opportunity is closed
+
+  Scenario: A blocked prospect is given one fixed message
+    Given a prospective customer has been blocked on screening
+    When the prospect asks why the sale cannot go ahead
+    Then Sales & customer contracts gives only the one fixed message that Durion cannot go ahead with the sale
+    And no reason, screening detail or result is given
+    And any further question is referred to Compliance and not answered by Sales

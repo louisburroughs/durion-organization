@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [tech:capability/member-selection]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
@@ -76,7 +77,7 @@ One touches the stage this capability is used in; none changes the capability it
 
 ## Open questions
 
-1. The slot's open questions hold for this team as written there (who interviews and what record is kept, whether the team may keep looking, lawful selection criteria, who tells the candidates not selected, what happens if the team still cannot reach consensus after an escalation has returned the matter to it).
+1. The slot's open questions hold for this team as written there (who interviews and what record is kept, whether the team may keep looking, lawful selection criteria, who tells the candidates not selected). *Closed for this team (open register tech-066):* if the team still cannot reach consensus after an escalation has returned the matter to it, there is no second escalation; nothing is decided for the team and the matter goes to The Board with each member's position.
 2. **How candidates and the screened shortlist reach the team.** The graph relates this capability to Business Support's Candidate screening support, and the journey uses Business Support's sourcing, intake and screening at stages 4 and 5; the Technical Team's context map has no row between Membership & hiring and those subdomains. The journey records as a gap whether the team posts and sources candidates itself (`tech:journey/member-hiring`, stage 4).
 3. **Mode.** The slot has no mode. This filler is human-only, as Business Support's is, and the Product Team's is AI-assisted (the slot's difference 5). Business Support's version carries a guarantee that no AI agent selects, ranks or rejects a candidate; the common contract carries none, so nothing in a catalog states it for this team. Whether it should is for the steward.
 4. **A member with a personal stake in a candidate.** *Settled for the Technical Team until Governance's conflict-of-interest rule is recorded (Team Management 7, 7 December 2026):* the member who declares an interest stands aside and the others select; if too few remain to reach consensus, the failed-hiring route applies (Business Support's consensus facilitation, then Governance, matter returned to the team). See [Conduct and conflict-of-interest application](conduct-and-conflict-of-interest-application.md), guarantee 7 of its contract. The slot still stops on it (`mgmt.undecided.personal-stake-in-decision`) until its own files carry the decision.

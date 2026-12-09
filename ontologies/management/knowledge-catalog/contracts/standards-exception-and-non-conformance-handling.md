@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
 ---
 
 # Standards exception and non-conformance handling: capability contract
@@ -61,6 +62,8 @@ Promises a team that its request for an exception to an approved standard is dec
 9. Certification findings go to Compliance and are not handled here as shortfalls ("Certification findings go to Compliance"; Shared Operations 3).
 10. A failed packaged ontology check or a stale catalog entry is a non-conformance here only where an approved standard requires the check; otherwise it is a finding the Product Team weighs ("A failed ontology check is a non-conformance only where a standard requires it"; Knowledge Engineering 2, Technical).
 
+11. The exceptions register is the record kept here: each decision, granted or declined, is recorded with its reasons; Enterprise risk's register holds only the risk entry each exception creates (mgmt-068; "The exceptions register is kept in Standards").
+
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
@@ -100,6 +103,6 @@ None in `mgmt:journey/certification-and-external-audit` now: certification findi
 
 1. Decided (Shared Operations 3): an exception request, the risk registered, the standard applying meanwhile.
 2. Decided (Shared Operations 3): a security policy goes to Security policy & risk, a legal obligation cannot be excepted; no row yet carries such a request to Security policy & risk.
-3. Register, conditions, end dates and review of exceptions (entry, open question 3).
+3. Decided (mgmt-068): the register of exceptions is this capability's record. Still open: conditions, end dates and review of exceptions (entry, open question 3).
 4. The links to Enterprise risk (decided in substance, no row yet), from checks and control testing, and from teams other than Product Teams (entry, open questions 4 to 6).
 5. Decided (Shared Operations 3): certification findings go to Compliance.

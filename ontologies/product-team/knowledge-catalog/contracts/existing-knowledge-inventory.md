@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080)
 ---
 
 # Existing knowledge inventory: capability contract
@@ -93,7 +94,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 | `pt:capability/ontology-bundle-setup` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5; guide 8, step 2 before step 3. Order only |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/rag-source-curation` | Both at stage 5 with no order given |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `tech:capability/reverse-engineer-existing-product` | Both at stage 5 with no order given; the drafts come only at the team's request (Product Ontology 17) |
-| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | The IP notice follows the inventory (Product Ontology 15). Proposed; graph not yet changed |
+| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | The IP notice follows the inventory (Product Ontology 15): IP recording is used at stage 6 of `pt:journey/existing-product-ontology-build`, after the inventory at stage 5 (open register pt-080). Proposed; graph change listed in the open register apply notes |
 | `pt:capability/existing-knowledge-inventory` | triggers | `pt:capability/research-privacy-safeguards` | Personal-data material is passed to the safeguards (Product Ontology 4). Proposed; graph not yet changed |
 | `pt:capability/existing-knowledge-inventory` | parallel_with | `pt:capability/catalog-version-history` | Both at stage 6; the graph sends currency judgements to Catalog stewardship, but no source says the history waits on them |
 | `pt:capability/existing-knowledge-inventory` | precedes | `pt:capability/strategic-domain-modeling` | Stage 6 before stage 7; guide 8, step 3: "List every existing artifact before writing anything" |

@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-079)
 ---
 
 # Account expansion: capability contract
@@ -102,8 +103,8 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/cont
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Account expansion | precedes | Customer terms negotiation (`pt:capability/customer-terms-negotiation`) | Stage 1 before stage 2; an expansion is brought to be agreed there (that contract's precondition 2). Not `requires`: that precondition also holds for a qualified opportunity or a renewal |
-| Account expansion | precedes | Subscription order handling (`pt:capability/subscription-order-handling`) | Stage 1 before stage 4: the subscription is changed there once the amendment is signed. Mere order |
-| Account expansion | triggers | Customer onboarding (`pt:capability/customer-onboarding`) | Customer success & accounts asks for setup on an expansion that needs it, agreed before the subscription changes at stage 4 (steward survey, Customer Experience 2 and Go-to-Market 15). Proposed; journey `pt:journey/account-expansion`, not the journey this contract was written for |
+| Account expansion | precedes | Subscription order handling (`pt:capability/subscription-order-handling`) | Stage 1 before the change of the subscription, which is now stage 5 (additional setup is stage 4; open register, pt-079): the subscription is changed there once the amendment is signed. Mere order |
+| Account expansion | triggers | Customer onboarding (`pt:capability/customer-onboarding`) | Customer success & accounts asks for setup on an expansion that needs it, agreed before the subscription changes at stage 5 (steward survey, Customer Experience 2 and Go-to-Market 15). Proposed; journey `pt:journey/account-expansion`, not the journey this contract was written for |
 
 Not reported: an edge with Renewal management (`pt:capability/renewal-management`). Both are at stage 1, but as alternatives (a renewal, or an expansion), not in parallel; an expansion at a renewal is one request with it (steward survey, Go-to-Market 15).
 

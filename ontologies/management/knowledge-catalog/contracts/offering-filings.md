@@ -22,6 +22,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-023)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
 ---
 
 # Offering filings: capability contract
@@ -78,13 +81,13 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | It must be settled which filings an offering needs, with which regulators or by when | `mgmt.undecided.offering-filing-requirements` (*new*) | Nothing is filed or left unfiled on an assumption (guarantee 6) | Stops and raises the open question with Compliance (entry, open question 2) |
-| (Settled, point 5: counsel is engaged through Corporate purchasing and instructed by New investor relations, with Legal advising and not instructing) | `mgmt.undecided.offering-counsel-engagement` (*new*) is no longer raised here | The engagement is made through Corporate purchasing and recorded with New investor relations as the instructing subdomain | None |
+| (Settled, point 5, and open register item mgmt-056: counsel is engaged through Corporate purchasing and instructed by the one named Finance & Investor Relations subdomain, through `mgmt:capability/financing-counsel-instruction`; Legal advises and does not instruct) | No code: the code that once stood here is retired (open register item mgmt-023) | The engagement is made through Corporate purchasing and recorded with the instructing subdomain | None |
 | The outside legal service has not handed back the prepared filing | `mgmt.provider-unavailable.offering-filing-not-prepared` (*new*) | Nothing is submitted. Open: what follows when a date is at risk | Asks the service again; Open |
 | A filing is to be submitted and it is not approved | `mgmt.not-ready.offering-filing-not-approved` (*new*) | Nothing is submitted (guarantee 2) | Takes the prepared filing to approval |
 | The accountable role holder declines the filing | `mgmt.declined.offering-filing-not-approved` (*new*) | The prepared filing does not stand | Instructs the outside legal service again |
 | A filing is asked for and none exists for the offering | `mgmt.not-found.offering-filing-not-found` (*new*) | Nothing is returned as a filing | Starts with the instruction |
 | A filing is to be submitted and has not passed the disclosure gate | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is submitted | Takes it through the disclosure gate |
-| The regulator questions or does not accept the filing | Code to be added (see the knock-on notes for this domain) | Nothing is answered here (guarantee 7) | Passes the inquiry to Compliance, which takes it over |
+| The regulator questions or does not accept the filing | `mgmt.not-permitted.regulator-inquiry-answered-outside-compliance` | Nothing is answered here (guarantee 7) | Passes the inquiry to Compliance, which takes it over |
 | An investor is to be handed over and has not signed the financing documents | `mgmt.not-ready.investor-not-committed` | The prospective investor stays with New investor relations (guarantee 5) | Waits for the signing |
 | An investor is to be handed over and the capital has not been received, or has fallen short | `mgmt.undecided.capital-receipt-not-matched` | The investor stays with New investor relations (guarantee 8) | Waits for the receipt; follows up the shortfall |
 

@@ -230,9 +230,45 @@ operations:
     open: true
     open_note: "Who submits and who answers the regulator are settled (Finance & Investor Relations 14). Who signs is open (contract open question 4)."
 
+  - id: "mgmt:operation/periodic-regulatory-disclosure/hand-over-regulator-inquiry"
+    purpose: "Pass a regulator's inquiry about a periodic disclosure to Compliance, unanswered."
+    kind: command
+    when_to_use: >-
+      Use it when a securities regulator questions or does not accept a periodic disclosure
+      submitted from Existing investor relations (Finance & Investor Relations 14).
+    when_not_to_use: >-
+      It answers nothing and corrects nothing: Compliance takes the inquiry over and answers it.
+    inputs:
+      - fact: "A regulator inquiry"
+        from: "external party: securities regulators"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A regulator inquiry"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: []
+    guarantees: [8]
+    errors:
+      - "mgmt.not-permitted.regulator-inquiry-answered-outside-compliance"
+      - "mgmt.not-found.periodic-disclosure-not-found"
+    permission: "mgmt:permission/periodic-regulatory-disclosure/hand-over-regulator-inquiry"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That the inquiry is passed to Compliance as received, with nothing answered."
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 14)."
+
 open_questions:
   - "No event is defined: the disclosure goes to an external party, the financial content stays inside Finance & Investor Relations, and the only cross-domain contract touching this capability (the disclosure policy) is emitted on Governance's side."
   - "The outside securities service is written as an external party; no context-map row links an outside expert to Existing investor relations."
-  - "No operation takes a regulator's response (Compliance takes over any inquiry: Finance & Investor Relations 14; an operation to pass it on and its code are listed in the knock-on notes) or records a signature (the undecided code is listed where it can surface)."
+  - "No operation takes a regulator's response (Compliance takes over any inquiry: Finance & Investor Relations 14; the operation that passes it on is hand-over-regulator-inquiry, open register item mgmt-040) or records a signature (the undecided code is listed where it can surface)."
   - "No query is defined: the contract names no reader of a disclosure beyond the accountable role holder, who receives it for approval."
   - "The personal-data flags on the disclosure are set to true as a precaution until it is known whether a disclosure names persons; Data Management & Security has not reviewed them."

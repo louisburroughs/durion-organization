@@ -257,8 +257,44 @@ operations:
     open: true
     open_note: "Commitment and timing are settled (Finance & Investor Relations 15). What the investor record holds and where shareholders are registered are open (entry open questions 5 and 8)."
 
+  - id: "mgmt:operation/offering-filings/hand-over-regulator-inquiry"
+    purpose: "Pass a regulator's inquiry about an offering filing to Compliance, unanswered."
+    kind: command
+    when_to_use: >-
+      Use it when a securities regulator questions or does not accept a filing submitted from New
+      investor relations (Finance & Investor Relations 14).
+    when_not_to_use: >-
+      It answers nothing and corrects nothing: Compliance takes the inquiry over and answers it.
+    inputs:
+      - fact: "A regulator inquiry"
+        from: "external party: securities regulators"
+        personal_data: true
+        required: always
+    outputs:
+      - fact: "A regulator inquiry"
+        to: "mgmt:subdomain/compliance"
+        personal_data: true
+    preconditions: []
+    guarantees: [7]
+    errors:
+      - "mgmt.not-permitted.regulator-inquiry-answered-outside-compliance"
+      - "mgmt.not-found.offering-filing-not-found"
+    permission: "mgmt:permission/offering-filings/hand-over-regulator-inquiry"
+    callers:
+      roles:
+        - "mgmt:role/investor-relations-officer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/investor-relations-officer"
+      moment: before_effect
+      what_is_approved: "That the inquiry is passed to Compliance as received, with nothing answered."
+    open: true
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 14). No context-map row yet carries the inquiry to Compliance by this route beyond the existing New investor relations to Compliance row."
+
 open_questions:
   - "No event is defined: the filing goes to an external party, the investor handover stays inside Finance & Investor Relations, and no cross-domain contract carries anything to or from this capability."
   - "The outside legal service is written as an external party; the link to External legal counsel is a two-way external-party link through the anti-corruption layer (leftover L5, confirmed 9 December 2026; source: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)). Corporate purchasing engages, New investor relations instructs for a raise from new investors (point 5)."
-  - "No operation takes a regulator's response: Compliance takes over any regulator inquiry (Finance & Investor Relations 14). An operation that passes it on (pass-regulator-inquiry-to-compliance), its permission and its error code are to be added (knock-on notes)."
+  - "No operation takes a regulator's response: Compliance takes over any regulator inquiry (Finance & Investor Relations 14). The operation that passes it on is hand-over-regulator-inquiry (open register item mgmt-040), with the code mgmt.not-permitted.regulator-inquiry-answered-outside-compliance; its permission is added with scripts/generate_tools.py."
   - "The personal-data flags on the filing are set to true as a precaution until it is known whether a filing names persons; Data Management & Security has not reviewed them."

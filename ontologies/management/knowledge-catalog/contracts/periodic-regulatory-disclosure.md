@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
 ---
 
 # Periodic regulatory disclosure: capability contract
@@ -81,7 +82,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A disclosure is asked about, approved, declined or submitted and none exists for the date | `mgmt.not-found.periodic-disclosure-not-found` (*new*) | Nothing is returned or changed | Starts with the instruction |
 | A disclosure is to be submitted and has not passed the disclosure gate | `mgmt.not-ready.communication-not-cleared-at-disclosure-gate` | Nothing is submitted (guarantee 3) | Takes it through the disclosure gate |
 | A signature for the company is needed and nothing records who signs | `mgmt.undecided.periodic-disclosure-signatory` (*new*) | Nothing is signed or submitted on an assumed authority | Stops and raises the open question (entry, open question 4) |
-| The regulator questions or does not accept the disclosure | Code to be added (see the knock-on notes for this domain) | Nothing is answered here (guarantee 8) | Passes the inquiry to Compliance, which takes it over |
+| The regulator questions or does not accept the disclosure | `mgmt.not-permitted.regulator-inquiry-answered-outside-compliance` | Nothing is answered here (guarantee 8) | Passes the inquiry to Compliance, which takes it over |
 | The figures are for a period that is not closed | `mgmt.undecided.open-period-figures-in-periodic-disclosure` (*new*) | Open: no rule says whether they may be disclosed | Stops and raises the open question (entry, open question 6) |
 | The disclosure depends on a US state or a Canadian province and the places involved are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question |
 

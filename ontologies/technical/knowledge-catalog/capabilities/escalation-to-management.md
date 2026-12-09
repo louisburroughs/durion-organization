@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [tech:capability/escalation-to-management]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/domain-map.md
   - ontologies/technical/domain-models/context-map.md
@@ -85,7 +86,7 @@ Settled by a source:
 Not settled; each is an open question:
 
 - When a failed consensus counts as a persistent deadlock, and the escalation procedure ("To define: escalation procedure, criteria for persistent deadlock", operating model, evidence only).
-- What happens if the team still cannot reach consensus after an escalation returns a matter to it.
+- *Settled (open register tech-066, 9 December 2026, Board choice B):* if the team still cannot reach consensus after an escalation returns a matter, there is no second escalation to Governance; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position. Facilitation may be offered again. It applies to every matter, as the hiring route does.
 
 ## Rules it depends on
 
@@ -121,7 +122,7 @@ What an escalated issue holds depends on the matter. A hiring decision concerns 
 3. **The escalation procedure and the criteria for persistent deadlock** are still to define (operating model; `mgmt:catalog/contract/common-consensus-decision-making`, open question 2).
 4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
 5. *Closed (Team Management 3):* the outcome returns every matter to the team, which must then agree itself. The outcome of `tech:journey/unresolved-issue-escalation` ("The Management Team has resolved the issue") now states the old position (see the survey knock-on notes).
-6. **What happens if the team still cannot reach consensus after a hiring decision is returned to it** (`mgmt:catalog/contract/common-consensus-decision-making`, open question 12).
+6. *Closed (open register tech-066):* if the team still cannot reach consensus after a matter is returned to it, there is no second escalation; the status quo stands and the team sends the matter to The Board with each member's position (the slot's open question 12 is the Management catalog's to close).
 7. **What an escalation holds**, and how a matter that rests on a member's TMLU or on candidates is put to Governance without content that stays in the team. Not recorded.
 8. **Which Management role receives and resolves a Technical Team escalation** is not agreed (`tech:journey/unresolved-issue-escalation`, stage 3, gap).
 9. **Whether the team itself tells the Management Team which steps it has taken.** The graph's mode reason has AI "assemble the steps already taken"; the recorded decision has the Management Team learn the process history from Business Support.

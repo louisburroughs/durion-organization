@@ -11,7 +11,7 @@ context_map_link:
   carries: Hiring decisions escalated when consensus is still not reached after facilitation
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/consensus-decisions-escalation, mgmt:subdomain/governance]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/escalation-to-management, tech:catalog/specification/escalation-to-management, tech:catalog/contract/escalation-to-management, mgmt:catalog/contract/common-consensus-decision-making]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/escalation-to-management, tech:catalog/specification/escalation-to-management, tech:catalog/contract/escalation-to-management, mgmt:catalog/contract/common-consensus-decision-making, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)]
 ---
 
 # Consensus decisions & escalation to Governance, hiring decisions escalated: cross-domain contract
@@ -83,6 +83,6 @@ The Management Team learns which earlier steps have been taken from Business Sup
 1. No context-map row carries the outcome back to the team: both maps show the link one way. The "Required" row rests on the decision of 5 December 2026 only.
 2. What an escalated hiring decision holds, and whether anything about a candidate crosses. Not recorded.
 3. Which Management role receives and resolves it (`tech:journey/unresolved-issue-escalation`, stage 3, gap).
-4. What happens when the team reaches consensus after escalating, and when it still cannot after the matter is returned.
+4. What happens when the team reaches consensus after escalating. *The second half is closed (open register tech-066):* when the team still cannot reach consensus after the matter is returned, there is no second escalation to Governance; the status quo stands and the team sends the matter to The Board with each member's position.
 5. Whether the rows of the three teams (Product Team, Business Support, Technical) should be one contract written once. The other rows have no contract yet.
 6. Whether the escalation of matters that are not hiring decisions gets a row and a contract of its own, or this row is widened.

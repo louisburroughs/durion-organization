@@ -6,7 +6,8 @@
 #          ontologies/management/domain-models/journey-map.md (Approving a technical standard; Retiring an approved standard),
 #          ontologies/management/knowledge-graph/graph.yaml (description, mode reason), tech:catalog/contract/standards-proposal-drafting,
 #          bss:catalog/policy/security-policies-published-once-for-every-team,
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1, Shared Operations 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-098)
 # Not covered, because undecided: whether a security standard binds only once approved here; resubmission after a return;
 # how a refused retirement reaches the Technical Team; when an approved standard starts to bind.
 # See Open questions in capabilities/technical-standards-approval.md.
@@ -58,6 +59,13 @@ Feature: Technical standards approval
     When the Management Team approves the retirement by consensus with the CTO's agreement
     Then the retirement passes to Standards publication and versioning, with any successor it names
     And until the retirement is approved, the standard still applies
+
+  Scenario: Each of the Technical Team's three proposals is a separate decision
+    Given the Technical Team has proposed a contract template, an error scheme and graph types
+    When Standards takes the proposals
+    Then each is decided separately, by Management Team consensus with the CTO's agreement
+    And each is decided only after the check against Business Support's security policies and Compliance's obligations
+    And until a proposal is decided it is a proposal and not an approved standard
 
   Scenario: Approval changes no published security policy
     Given a proposed standard carries a security policy Security policy & risk has published

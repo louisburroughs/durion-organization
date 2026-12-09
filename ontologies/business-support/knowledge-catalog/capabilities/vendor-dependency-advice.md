@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-022)
 ---
 
 # Vendor dependency advice
@@ -35,7 +36,7 @@ Subdomain **Vendor management advice**, in the **Procurement Advisory** domain o
 
 The graph relates the capability to three other places:
 
-- **Purchasing & outside services** (Product Team, Finance), "management of its own vendors; destination of the advice and the decision on what to prepare". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side; Vendor management advice has no row of its own to a Product Team (Open questions, 4). The Product Team's contract for Team vendor exit planning takes this advice as an input over that row, "when the team asks for it".
+- **Purchasing & outside services** (Product Team, Finance), "management of its own vendors; destination of the advice and the decision on what to prepare". Both teams' context maps carry one row, "sourcing and vendor advice", out to the team, and it names Sourcing & purchasing advice on the Business Support side; Vendor management advice has one row of its own to a Product Team for supplier-risk guidance and the checklist (open register bss-022: "Vendor management advice", on request, for a team's own vendor contract, out to the team, carried through this capability with Vendor security requirements guidance for the security part; the row is drawn in both context maps by the cartographer; the existing row "sourcing and vendor advice" is left as it is). The Product Team's contract for Team vendor exit planning takes this advice as an input over that row, "when the team asks for it".
 - **Procurement** (Management Team, Shared Operations), "supplier risk and exit planning for vendors every product depends on". No context-map row joins Vendor management advice and Procurement (Open questions, 5).
 - **Contract support** (Legal, Business Support), "drafting of the exit and data-return terms in the vendor contract". The Business Support context map's row "vendor contracts" joins Sourcing & purchasing advice and Contract support; no row joins Vendor management advice and Contract support (Open questions, 6).
 

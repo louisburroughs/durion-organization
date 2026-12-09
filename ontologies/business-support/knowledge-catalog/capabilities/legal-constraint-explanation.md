@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/legal-constraint-explanation]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 2)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 2)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)"]
 ---
 
 # Legal constraint explanation
@@ -48,6 +48,7 @@ Settled by a recorded source:
 - **Disputes and litigation** are owned by the Management Team's Disputes & claims; Legal advises and supports the case (domain map, Decisions from review).
 - **On request only; nothing waits for it** (People Enablement 3; Team Management 2). A revision of the people-practice materials does not wait for an explanation, and screening does not wait unless the screening role is unsure.
 - **Confirming a method's constraints is not approving the method** (Marketing & Analytics Enablement 2). Regulatory & compliance advisory confirms new or changed advertising and consent constraints; Privacy & data protection confirms privacy constraints; the method steward approves; reused confirmed constraints need no second confirmation.
+- **Not widened to financing documents, and no capability added** (open register, bss-120, confirmed 9 December 2026). This capability stays framed for a team's own work. Legal's contribution to a financing is limited to explaining Durion-side constraints (what a contract obliges, a compliant path), on request, through the existing row to Finance & Investor Relations, whose wording becomes "legal constraint explanation for a financing, on request" instead of "legal advice on financing documents". Legal does not draft financing documents (bss-119). Securities-offering law and which state's rules apply are evidence still needed (bss-111), not stated here.
 
 Not settled; each is an open question:
 

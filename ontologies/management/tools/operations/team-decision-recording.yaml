@@ -21,8 +21,8 @@ capability: "mgmt:capability/team-decision-recording"
 contract: "mgmt:catalog/contract/team-decision-recording"
 
 mode: "ai-assisted"
-mode_secondary: ["deterministic"]
 provider: "in-house"
+# The graph also carries mode_secondary: [deterministic] (stable ids, store and reopening rules); no tool-design key holds it.
 # Mode set by The Board on 9 December 2026: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-064).
 # The approvals below stay: a person enters or approves each entry and correction.
 

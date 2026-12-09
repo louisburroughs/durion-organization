@@ -17,6 +17,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management, open point 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-070)
+  - ontologies/management/domain-models/reviews/open-register/register-technical.md (tech-019)
 ---
 
 # Placed person admission: capability contract
@@ -83,12 +85,12 @@ None in the catalog. Guarantees rest on the recorded decisions of 9 December 202
 - Capability entry: [`../capabilities/placed-person-admission.md`](../capabilities/placed-person-admission.md)
 - Specification: [`../specifications/placed-person-admission.feature`](../specifications/placed-person-admission.feature)
 - Decisions: leftovers `OUTCOME.md`, L1 and L2; Technical decisions from the steward survey, Team Management, open point 1.
-- Cross-domain contracts it relies on: none written for the decline's crossing (open question 2).
+- Cross-domain contracts it relies on: [`membership-hiring-to-talent-acquisition-declined-placement.md`](membership-hiring-to-talent-acquisition-declined-placement.md) (draft; written under open register tech-019).
 
 ## Open questions
 
 1. How long decline records are kept (Records management & retention, with Data Management & Security).
-2. Whether the decline's crossing to Talent acquisition needs its own cross-domain contract; the context-map row exists.
+2. *Closed (open register tech-019):* the decline's crossing to Talent acquisition has its own cross-domain contract (see Links).
 3. Any limit or waiting period before a further ask: the Technical Team's policy content, not set.
 4. Where the record is kept: no source names it.
 5. Law on keeping a decline record: none is stated. US federal law first, then the states involved, which are not listed; Canada differs by province. The RAG holds no source.

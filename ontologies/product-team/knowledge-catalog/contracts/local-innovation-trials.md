@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-093)
 ---
 
 # Local innovation trials: capability contract
@@ -36,7 +37,7 @@ Promises the rest of Local innovation that a trial of an innovation ends in a pe
 | The choice to try it | That the innovation is to be tried, what is tried and at what scale | Innovation liaison (candidate role; graph mode reason). Open: whether the team decides instead (open question 4) | no | always, before a trial is recorded |
 | A sandbox for the trial | The Product Team's own non-production sandbox, where a trial runs (Experimentation & Innovation 14) | SRE (Product Development; graph contributing role "Provision of the non-production sandbox for a trial"). No context-map row into Local innovation | no | always, when a trial is run |
 | Business Support's privacy rules | What customer data, if any, a trial may use | Privacy & data protection, Business Support Team (published constraint) | no | when a trial would use customer data |
-| Funding for the trial | What the team has committed to pay for the trial | The R&D share, from Profit participation allocation, once a profit share exists, committed when the team agrees the split by consensus with no separate consensus for the trial; until then the team's operating budget, from Team budget & P&L (Product Evolution 6). No context-map row runs from either into Local innovation (open question 3) | no | always, before a trial is recorded |
+| Funding for the trial | What the team has committed to pay for the trial | The R&D share, from Profit participation allocation, once a profit share exists, committed when the team agrees the split by consensus with no separate consensus for the trial; until then the team's operating budget, from Team budget & P&L (Product Evolution 6). Both rows into Local innovation (trial funding) are decided and drawn by the cartographer (open register, pt-093) | no | always, before a trial is recorded |
 | The judgement of value | Whether the trial showed the innovation has value, as the Innovation liaison judges it | Innovation liaison (candidate role) | no | always, before a trial result is recorded |
 
 ## Outputs
@@ -110,7 +111,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `tech:journey/in
 
 1. *Settled (Experimentation & Innovation 14):* a trial runs in the Product Team's own sandbox and uses customer data only as Business Support's privacy rules allow.
 2. *Settled (Product Evolution 6):* from the R&D share once a profit share exists, committed when the team agrees the split; until then from the operating budget.
-3. Which rows carry a sandbox from SRE and funding from Profit participation allocation (or, before a profit share exists, Team budget & P&L) into Local innovation: none exists.
+3. Which rows carry a sandbox from SRE into Local innovation: none exists. *Settled (open register, pt-093):* funding enters Local innovation by two rows, from Profit participation allocation (the R&D share committed to a trial once a profit share exists) and from Team budget & P&L (the operating budget committed to a trial until a profit share exists).
 4. Whether the Innovation liaison or the team by consensus chooses what is tried, and what "small scale" bounds.
 5. *Settled (Experimentation & Innovation 14):* a trial is optional; when one is run, the shared write-up carries its result.
 6. What a trial result holds, and whether it may name members or hold customer information. *Proposed:* it names no person and no customer.

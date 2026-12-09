@@ -19,6 +19,7 @@ sources:
   - bss:catalog/policy/security-policies-published-once-for-every-team
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-098)
 ---
 
 # Technical standards approval
@@ -124,3 +125,4 @@ Laws: none is stated here. Where a standard must meet a regulatory obligation, t
 9. **When an approved standard binds**: on approval or on publication. The journey outcome names both together.
 10. **By when** Standards decides a proposal (cross-domain contract, open question 3).
 11. **Wording of the row.** The Technical and Management context maps word the Technical Team's standards row differently and disagree on its direction (cross-domain contract, open question 1).
+12. **The Technical Team's three pending proposals.** Decided (9 December 2026, mgmt-098): Standards takes the contract template, the error scheme and the graph types as three separate decisions, each by Management Team consensus with the CTO's agreement, after the check against Business Support's security policies and Compliance's obligations. The recommendation to approve the contract template and the error scheme as Technical Team proposals, with changes listed by the consensus, and to approve the graph types after `tech-knowledge-engineering` confirms that `ontologies/_schemas/README.md` and the JSON Schema agree, is a recommendation, not a decision. `tech-knowledge-engineering` has checked that the node-type and edge-type lists agree (11 and 11); the `props` conventions are not checked (the schema leaves them open). Until each is decided, it stays a proposal and not an approved standard.

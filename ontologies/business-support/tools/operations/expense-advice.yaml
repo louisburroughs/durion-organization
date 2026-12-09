@@ -23,19 +23,22 @@ realization: buy
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
 
 operations:
-  - id: "bss:operation/expense-advice/issue-expense-advice"
-    purpose: "Give a team advice on how a planned or recurring expense affects its product economics and its budget."
+  - id: "bss:operation/expense-advice/propose-expense-advice"
+    purpose: "Prepare, for a team that has asked, advice on how a planned or recurring expense affects its product economics and its budget, as proposed advice that is not yet given to the team."
     kind: command
     when_to_use: >-
       Use it when a team has asked how an expense affects it and has stated the expense and
       handed over its budget; in this journey, while its draft operating budget is reviewed.
-      It gives the effect on product economics and on the budget and, when the expense does
-      not fit, says so and offers alternatives.
+      It prepares the effect on product economics and on the budget and, when the expense does
+      not fit, the offer of alternatives. Nothing reaches the team until the proposal is
+      approved. Without product results or a forecast it prepares partial advice on the budget
+      effect alone, naming the missing inputs.
     when_not_to_use: >-
-      Do not use it when the team has not asked. It never approves or refuses an expense,
+      Do not use it when the team has not asked, or to give advice straight to the team: that
+      is the approve operation. It never approves or refuses an expense,
       never pays, reimburses or records one, and never works out the alternatives themselves;
       that is Funding and phasing options. For a review of the budget as a whole, use Budget
-      planning advice. Where there are no product results, stop and raise the question.
+      planning advice.
     inputs:
       - fact: "Request for advice: that a team asks for expense advice"
         from: "pt:subdomain/team-budget-pl"

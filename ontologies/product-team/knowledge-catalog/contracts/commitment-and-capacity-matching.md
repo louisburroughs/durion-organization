@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-039)
 ---
 
 # Commitment and capacity matching: capability contract
@@ -113,7 +114,7 @@ Not reported: an edge to `pt:capability/revenue-and-cost-forecasting`, `pt:capab
 1. Settled in part: what the matching yields feeds Revenue and cost forecasting, not the budget directly (steward survey, Finance 6). Still open: what exactly passes (the people the planned work needs, their cost, or a check of capacity), from which role, and over which link. The last error row waits on it. How people are costed is already open in [`operating-budget-planning`](operating-budget-planning.md) (open question 3) and needs agreement from `pt-finance`, `mgmt-human-resources` and `mgmt-finance-investor-relations`.
 2. What a member's capacity is, how it is measured and where it is read from.
 3. What follows for planned work that no member's commitment covers.
-4. Settled (conflict 9, `OUTCOME.md`, 9 December 2026): the member's agreement is the approval, as in the Technical Team (Technical steward survey, Team Management 4); the Work coordinator's approval is optional recording. Which role records a match is still open (question 7).
+4. Settled (conflict 9, `OUTCOME.md`, 9 December 2026): the member's agreement is the approval, as in the Technical Team (Technical steward survey, Team Management 4); the Work coordinator's approval is optional recording. Which role records a match is still open (question 7). The approval is recorded as the operation's approval with the approver stated as "the member concerned" (and the covering member's, for a cover arrangement) and no role id; the mode stays ai-led-human-approved (open register, pt-039). A role id for a team member as such is a role question (R), parked.
 5. What an AI agent may read of a TMLU to compare.
 6. How notice of a leave or a long absence reaches the team for planning (`mgmt:journey/leave-request`, stage 3); no context-map row carries it.
 7. Where a match is recorded, and for how long.

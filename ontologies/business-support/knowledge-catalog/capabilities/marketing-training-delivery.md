@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
 ---
 
 # Marketing training delivery

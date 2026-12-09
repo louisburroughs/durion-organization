@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 ---
 
 # Standard billing integration: capability contract
@@ -50,18 +51,18 @@ Customers' billing and payment data are neither an input nor an output: the Tech
 
 1. A billing provider has been selected for every product in Component sourcing (specification, first scenario, Given; `tech:catalog/contract/shared-vendor-selection`, guarantee 7). Open: whether the contract with the provider must be signed first (entry, open question 3).
 2. A change to the integration has been drafted (first scenario, Given).
-3. For a change to be in a release: the Component maintainer has approved it (first scenario; rests on the capability's candidate mode).
+3. For a change to be in a release: the Component maintainer has given the release approval in Component maintenance and release (first scenario; tech-048).
 
 ## Guarantees
 
-1. A change is in a release of the integration only once the Component maintainer has approved it ("A change to the integration is released only once the Component maintainer has approved it").
+1. A change is in a release of the integration only once the Component maintainer has given the release approval in Component maintenance and release, which is the one approval; this capability gives none of its own ("A change to the integration is released only once the Component maintainer has approved it"; tech-048).
 2. A drafted change that is not approved is in no release, and every product keeps the release it embeds ("A drafted change that is not approved is in no release").
 3. A declined change does not stand and the released integration is unchanged ("A declined change does not stand").
 4. A release is available to every Product Team for embedding (first scenario; context-map row "frameworks, standard billing integration").
 5. The integration is provided, not run: the Technical Team embeds, deploys and runs nothing in a product, configures nothing in the billing service and collects no revenue ("The integration is provided to Product Teams and run by them"; `tech:catalog/policy/one-standard-billing-service-for-every-product`, point 4).
 6. A release changes no product by itself: a product changes only by its own team's embedding of the release (same scenario; `pt:catalog/contract/billing-integration-operation`, guarantee 4).
 7. No integration is provided to a billing service other than the one standard billing service ("No integration is provided to a billing service other than the one standard billing service"; same policy, point 1).
-8. A release of the integration is made through Component maintenance and release, and the Component maintainer approves it once, not a second time at release; the released version is entered in the one register marked "required by policy" ("The integration is released through Component maintenance and release with one approval"; steward survey, Architecture & Standards 10). Which of the two approval operations carries the one approval is open (open question 8).
+8. A release of the integration is made through Component maintenance and release, and the Component maintainer approves it once, not a second time at release; the released version is entered in the one register marked "required by policy" ("The integration is released through Component maintenance and release with one approval"; steward survey, Architecture & Standards 10). The one approval is the release approval in `tech:capability/component-maintenance-and-release`; this capability builds and changes the integration and has no approval of its own, and its approve operation is removed (tech-048, 9 December 2026).
 
 It promises nothing about what was checked before approval, about when a Product Team takes a release, or about what data the integration handles once a product runs it (open questions 1, 2 and 4).
 
@@ -78,7 +79,7 @@ The first two codes exist in the team's `errors.md` or are proposed by Billing s
 | A drafted change is asked about, approved or declined and none exists | `tech.not-found.billing-integration-draft-not-found` | Nothing is changed | Has the change drafted |
 | A release is asked for and none has been published | `tech.not-found.no-billing-integration-released` | Nothing is returned as a release; a draft is not returned in its place | Waits for, or asks for, a release |
 | The capability is asked to embed, deploy or run the integration in a product, to configure the billing service, to give access to the provider's console, or to collect revenue | `tech.declined.integration-is-provided-not-run` | None of it is done here (guarantee 5) | The Product Team's DevOps embeds and runs; Revenue collection & billing operations configures and collects; Workplace technology & support for console access |
-| A change is to be approved and it is needed what must be checked first (billing requirements, security and privacy policy, approved standards, testing) | `tech.undecided.billing-integration-checks-before-release` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 1) |
+| A change is to be released and it is needed what must be checked first (billing requirements, security and privacy policy, approved standards, testing) | `tech.undecided.billing-integration-checks-before-release` | Nothing is treated as checked by assumption | Stops and raises the open question (entry, open question 1) |
 | It is needed whether, or by when, a Product Team must take a release, or how teams are told | `tech.undecided.billing-integration-release-uptake` | The release stays available; no product is changed (guarantee 6) | Stops and raises the open question (entry, open question 2) |
 | It is needed whether work on the integration may start before the provider's contract is signed | `tech.undecided.integration-before-contract-signed` | Nothing is released on an assumption | Stops and raises the open question (entry, open question 3) |
 | It is needed what billing and payment data the integration handles, or which security and privacy policy it must meet | `tech.undecided.billing-integration-data-handling` | Nothing is assumed about the data | Stops and raises the open question (entry, open question 4) |
@@ -120,4 +121,4 @@ No edge to Billing provider management or Company software administration (same 
 5. The billing requirements reach Reusable frameworks & components on no context-map row; the row to Product Teams ends in Product engineering while the capability that runs the integration sits in DevOps (entry, open question 5).
 6. What follows a faulty release (entry, open question 6).
 7. No law is stated. Card-data and sales-tax rules that bear on an integration (US: federal and the states involved, not listed; Canada differs federally and by province) have no source in the RAG.
-8. Where the one approval is given (entry, open question 9): this capability's tool design keeps its own approve and publish operations until it is decided whether the one approval is the change approval here or the release approval in Component maintenance and release.
+8. Decided (tech-048, 9 December 2026): the one approval is the release approval in Component maintenance and release; the approve operation of this capability's tool design is removed (entry, open question 9).

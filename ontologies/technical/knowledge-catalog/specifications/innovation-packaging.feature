@@ -9,7 +9,8 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
 #          tech:catalog/contract/cross-context-validation (guarantees 1, 2 and 4),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7;
-#          AI & Agent Engineering 11; Delivery Practices & Tooling 4)
+#          AI & Agent Engineering 11; Delivery Practices & Tooling 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046, tech-045)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/tools-development-sandboxes-are-non-production
 # Not covered, because undecided: what a package holds; where packaging falls relative to reuse readiness and the
@@ -47,6 +48,23 @@ Feature: Innovation packaging
     When it is put forward as a possible standard
     Then packaging drafts no standard proposal and sends nothing straight to Technical standards
     And the item can go towards a standard proposal only through the pattern catalog, once it is proven in use
+
+  Scenario: A packaged innovation outside the maintained reusable set is corrected only on approval
+    Given a packaged innovation is not in the maintained reusable set
+    And adopters have been told of a fault in it
+    When a correction is proposed
+    Then the packaged innovation is corrected only once the Innovation disseminator has approved the correction
+
+  Scenario: A packaged innovation outside the maintained reusable set is withdrawn only on approval
+    Given a packaged innovation is not in the maintained reusable set
+    When its withdrawal is proposed
+    Then it is withdrawn only once the Innovation disseminator has approved the withdrawal
+
+  Scenario: A packaged innovation in the maintained set is not corrected here
+    Given a packaged innovation is in the maintained reusable set
+    When a correction or withdrawal is asked for in Innovation packaging
+    Then nothing is corrected or withdrawn there
+    And the request goes through Component advisory and withdrawal
 
   Scenario: Agent tooling follows the full innovation path
     Given agent tooling built from a domain agent method or from another team's process has been validated beyond its origin

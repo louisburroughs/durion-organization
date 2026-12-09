@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/recruiting-partner-engagement-support]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, mgmt:rag/organizational-operating-model, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-074)]
 ---
 
 # Recruiting partner engagement support
@@ -38,7 +38,7 @@ Terms are agreed and a signed contract with the partner is in place. From then o
 
 - The contract is within delegated limits: it is signed under that authority (domain map, Contract support).
 - The contract is above delegated limits: it goes to the Management Team for signature (domain map, Contract support; Scope decisions, "Contract signature").
-- A partner who will handle personal data is engaged only once it has passed the privacy impact check and the vendor security check. A partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite. Otherwise another partner is sought. A changed requirement starts a re-check (decided 7 December 2026, steward survey People Enablement 10, as amended in review). Which security capability holds the vendor check is for Data Management & Security.
+- A partner who will handle personal data is engaged only once it has passed the privacy impact check and the vendor security check. A partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite. Otherwise another partner is sought. A changed requirement starts a re-check (decided 7 December 2026, steward survey People Enablement 10, as amended in review). The vendor security check is held in Security policy & risk (`bss:subdomain/security-policy-risk`) by `bss:capability/vendor-security-requirements`, with Privacy & data protection (`bss:subdomain/privacy-data-protection`) holding the privacy check; both results go to Procurement before signature (open register bss-041; `bss-data-management-security`, `mgmt-shared-operations`).
 - Drafting and negotiating the partner contract sits in Contract support, in the Legal domain, whose legal-advice capabilities are provided by a third-party expert service (domain map, Decisions from review). This capability asks for that work; it does not do it.
 
 ## Rules it depends on

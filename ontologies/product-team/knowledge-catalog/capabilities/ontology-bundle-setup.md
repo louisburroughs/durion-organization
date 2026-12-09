@@ -18,6 +18,7 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080)
 ---
 
 # Ontology bundle setup
@@ -96,7 +97,7 @@ Not settled (open questions):
 
 1. *Decided 7 December 2026 (steward survey, Product Ontology 1):* the team agrees its decision rights once by consensus here; the first model, the context map and agent tool exposures need team consensus; ordinary entries are approved under those rights. The bundle records them.
 2. Whether a steward is recorded as a role or as a named member: guide 8, step 2 (*Proposed*) names "a steward for each domain as an OKF actor (`human:<id>`)", which would be personal data in the bundle.
-3. No context-map row links Catalog stewardship & change control and Business Support's Intellectual property support, although the graph relates them. *Decided in part (Product Ontology 15):* the bundle is recorded as Durion IP by notice after the inventory (so IP recording moves from stage 4 to after stage 5) and the notice is updated when origin changes. Still open: whether licence advice is sought at setup, and the row itself.
+3. No context-map row links Catalog stewardship & change control and Business Support's Intellectual property support, although the graph relates them. *Decided in part (Product Ontology 15):* the bundle is recorded as Durion IP by notice after the inventory (so IP recording moves from stage 4 to after stage 5) and the notice is updated when origin changes. *Decided 9 December 2026 (open register pt-080):* in `pt:journey/existing-product-ontology-build` the use of `bss:capability/ip-recording` moves from stage 4 to stage 6, "Marking of historical and superseded material", after the inventory at stage 5, with no new stage. Still open: whether licence advice is sought at setup, and the row itself.
 4. No context-map row carries the team's consensus decision (Consensus decisions & escalation) or the allocation of stewardship (Responsibilities & TMLUs) into Product Ontology.
 5. Which Technical Team row, if any, carries the bundle layout, identifier and front-matter conventions to this subdomain.
 6. Whether a prefix must be unique across products and who keeps the list (guide 1 gives `wks` as an example; no register is recorded).

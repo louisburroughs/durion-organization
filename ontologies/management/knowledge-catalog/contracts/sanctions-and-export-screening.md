@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
 ---
 
@@ -59,6 +60,7 @@ Promises whoever refers a party (a Product Team for a prospective customer, Proc
 6. Every screening and every decision on a match is recorded (journey outcome, "the decision recorded"; scenario "What follows a match is decided by a person in Compliance").
 7. The screening result rests on a legal obligation, so the step that relies on it waits for it: no contract with the party is drafted before its result, and a team's own vendor is screened at selection, on the team's request to Compliance, before it is chosen ("A contract is not drafted before the party's screening result"; "A team's vendor is screened at selection on request"; steward survey Risk & Compliance 12). This is a legal constraint, not a routine approval gate.
 8. For a prospective customer, the screening result is a condition of signing and of activation, not of negotiation: negotiation may go on while a match awaits a decision; no contract is signed and no subscription activated before the party is cleared; a blocked result binds and closes the opportunity; Sales & customer contracts receives the result; and a self-service sign-up waits for a clear result before billing ("A pending match lets negotiation go on and signing waits for the result", "A blocked result closes the opportunity"; steward survey, Product Team, Go-to-Market 2). Drafting still waits for the result (guarantee 7).
+9. The message a blocked prospect is given is one fixed message, approved once by Compliance with Business Support's Legal advising: Durion cannot go ahead with the sale, with no reason, no screening detail and no result. Questions are referred to Compliance and Sales & customer contracts answers none of them. The wording is not fixed here, because what may be disclosed to a blocked party needs outside evidence ("A blocked prospect is given one fixed message"; open register, pt-023).
 
 ## Error behaviour
 
@@ -105,7 +107,7 @@ No edge is reported to `bss:capability/trade-compliance-advice` (same stage): no
 ## Open questions
 
 1. What the programme covers (entry, open question 1); until then precondition 2 cannot hold.
-2. *Decided for a prospective customer (steward survey, Product Team, Go-to-Market 2):* negotiation does not wait; signing and activation do; a blocked result closes the opportunity (guarantee 8), so the edge to customer terms negotiation stays `precedes`. Still open: what "blocked" obliges for a vendor, and what the prospect is told on a blocked result.
+2. *Decided for a prospective customer (steward survey, Product Team, Go-to-Market 2):* negotiation does not wait; signing and activation do; a blocked result closes the opportunity (guarantee 8), so the edge to customer terms negotiation stays `precedes`. *Decided 9 December 2026 (open register, pt-023):* the prospect is told one fixed message (guarantee 9). Still open: what "blocked" obliges for a vendor, and the wording of the message (an evidence question).
 3. What follows a true match, rescreening and live subscriptions (entry, open questions 3 and 4).
 4. The Product Team end of the context-map row (cross-domain contract, open question 1).
 5. The routes with no context-map row: vendors from Procurement, billing records, advice on a match, self-service sign-ups (entry, open questions 5, 7 and 10). *Decided (steward survey Risk & Compliance 12):* a team's own vendor is screened at selection on the team's request to Compliance, and contract drafting requires the party's result (guarantee 7); the result to Business Support's Legal has no row yet. The decision supports `requires` edges from `bss:capability/contract-drafting` and `pt:capability/outside-service-contracting` to this capability (steward-survey knock-on notes).

@@ -11,7 +11,7 @@ context_map_link:
   carries: legal requirements
   maps: [ontologies/business-support/domain-models/context-map.md]
 graph_nodes: [bss:subdomain/regulatory-compliance-advisory, bss:subdomain/privacy-data-protection]
-sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/contract/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)"]
+sources: [ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/contract/privacy-requirements-publication, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/legal-advice-from-third-party-expert-service, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-076)"]
 ---
 
 # Regulatory & compliance advisory to Privacy & data protection, legal requirements: cross-domain contract
@@ -68,7 +68,7 @@ Kind of interface: an agreed message between two domains in partnership.
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | Requirements are to be drafted and no legal requirements have been handed over for the matter | `bss.not-ready.privacy-legal-requirements-not-received` | Takes the matter to Regulatory & compliance advisory |
-| A change is relied on that the Regulatory advisor has not approved | `bss.not-ready.obligation-view-change-not-approved` | Waits; asks the Regulatory advisor |
+| A change is relied on that the Regulatory advisor has not approved | `bss.not-ready.obligation-change-not-approved` (renamed by open register bss-076) | Waits; asks the Regulatory advisor |
 | Regulatory & compliance advisory is asked to set or publish a privacy requirement | `bss.not-permitted.obligation-tracking-changes-only-the-view` | Sets it in Privacy & data protection |
 | A requirement depends on a US state or Canadian province not recorded as involved | `bss.undecided.jurisdictions-involved-not-listed` | Stops and raises the open question |
 | The outside service does not deliver its assessment | `bss.provider-unavailable.legal-expert-service-not-delivered` | Open |

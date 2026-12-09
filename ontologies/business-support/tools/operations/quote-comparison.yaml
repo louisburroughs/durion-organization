@@ -30,9 +30,9 @@ operations:
       Use it when a team has asked for help comparing vendor quotes, has provided them and
       has settled its purchase requirements: it sets the quotes side by side against the
       requirements and a short fixed set of elements, template or not, showing a quote that
-      does not fit as it is, its gaps flagged, with advice to query the vendor. Use it also
-      to issue a corrected comparison, with a notice, when one already handed over is found
-      wrong, even after the team has ordered.
+      does not fit as it is, its gaps flagged, with advice to query the vendor. A comparison
+      already handed over and found wrong is corrected through the corrected-comparison
+      operation, not this one.
     when_not_to_use: >-
       Do not use it when the team has not asked or has provided no quotes. It never chooses
       a vendor, accepts or refuses a quote, asks a vendor for a quote, places an order or
@@ -70,9 +70,6 @@ operations:
       - fact: "Quote comparison: the quotes the team provided, set side by side against its purchase requirements and the fixed elements, with any quote that does not fit shown as it is, its gaps flagged and advice to query the vendor"
         to: "pt:subdomain/purchasing-outside-services"
         personal_data: false
-      - fact: "Correction notice: that a comparison already handed over was found wrong, with the corrected comparison, even after the team has ordered"
-        to: "pt:subdomain/purchasing-outside-services"
-        personal_data: false
       - fact: "Compared quotes, for guidance on the team's choice of vendor (open: what passes and when is not recorded)"
         to: "bss:subdomain/vendor-management"
         personal_data: false
@@ -80,7 +77,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "bss.not-ready.quotes-not-provided"
       - "bss.not-ready.purchase-requirements-not-stated"
@@ -102,6 +99,51 @@ operations:
       what_is_approved: "That a sampled comparison handed to a team was sound; never the team's choice of vendor."
     open: true
     open_note: "Contract open questions 1 and 6: which elements make up the fixed set is not listed, and what a quote may hold and who may see it. The basis, a quote that does not fit, budget and limits, and correction after a wrong comparison are settled (Procurement Advisory 1 to 3)."
+
+  - id: "bss:operation/quote-comparison/issue-corrected-quote-comparison"
+    purpose: "Give a team a corrected comparison, with a notice, when a comparison already handed over was found wrong."
+    kind: command
+    when_to_use: >-
+      Use it when a comparison already handed to a team is found wrong, by the sampling
+      afterwards or otherwise, even after the team has ordered. The team is always told
+      (contract guarantee 9; Procurement Advisory 3; open register bss-091).
+    when_not_to_use: >-
+      Do not use it for a first comparison; that is the issue operation. It never chooses a
+      vendor, accepts or refuses a quote, undoes or changes the team's order, or pays; the
+      team's choice and order stay its own.
+    inputs:
+      - fact: "The comparison already handed over, found wrong"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: always
+        note: "Whether and where a comparison is recorded is open (contract open question 6)."
+      - fact: "The vendors' quotes and the purchase requirements the comparison was built on"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+        required: always
+        note: "As for the issue operation."
+    outputs:
+      - fact: "Correction notice: that a comparison already handed over was found wrong, with the corrected comparison, even after the team has ordered"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [2, 3, 4, 9]
+    errors:
+      - "bss.not-found.no-quote-comparison-given"
+      - "bss.declined.vendor-choice-stays-with-team"
+    permission: "bss:permission/quote-comparison/issue-corrected-quote-comparison"
+    callers:
+      roles:
+        - "bss:role/sourcing-advisor"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/sourcing-advisor"
+      moment: after_effect
+      what_is_approved: "That the corrected comparison handed to the team was sound; never the team's choice of vendor or its order."
+    open: true
+    open_note: "The record the corrected comparison is read from is open (contract open question 6). Whether a correction after an order has any further consequence for the order is the team's, not recorded here."
 
   - id: "bss:operation/quote-comparison/list-quote-comparisons"
     purpose: "List the quote comparisons handed to teams, for the sampling afterwards."
@@ -136,7 +178,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the sampling covers and how often is not recorded (contract open question 8); a comparison it finds wrong is corrected through the issue operation (guarantee 9); the record it reads is open (6)."
+    open_note: "What the sampling covers and how often is not recorded (contract open question 8); a comparison it finds wrong is corrected through the corrected-comparison operation (guarantee 9); the record it reads is open (6)."
 
 events:
   - id: "bss:event/quote-comparison/quote-comparison"
@@ -153,6 +195,6 @@ open_questions:
   - "The mode's rule puts a review after the effect on the command. It must not be built as a step the team waits on."
   - "No operation keeps the quote-comparison template: that is the Procurement guidance curator's contribution, with no contract line behind it, and none is written yet."
   - "No operation asks a vendor for a quote or for a missing figure: the request to vendors is the team's."
-  - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the issue operation carries the correction. Whether it should be a separate operation is for pass 2."
+  - "A comparison found wrong is corrected and the team notified, even after ordering (Procurement Advisory 3); the correction is its own operation, issue-corrected-quote-comparison (open register bss-091), and its permission is added when the permissions are regenerated."
   - "The vendors' quotes are marked as holding no personal data on an assumption that is to be reviewed (contract open question 6)."
   - "Other journeys use this capability; those uses are outside this design."

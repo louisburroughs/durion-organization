@@ -68,50 +68,16 @@ operations:
       required: true
       approver_role: "tech:role/component-maintainer"
       moment: before_effect
-      what_is_approved: "The drafted change, before any release contains it."
+      what_is_approved: "The drafted change, before any release contains it; the one approval is the release approval given at publish-integration-release (tech-048)."
     open: true
     open_note: "Whether work may start before the provider's contract is signed, and what data the integration handles, are open (contract open questions 3 and 4)."
 
-  - id: "tech:operation/standard-billing-integration/approve-integration-change"
-    purpose: "Approve a drafted change, so that it may be in a release of the integration."
-    kind: command
-    when_to_use: >-
-      Use it when a person holding the Component maintainer role has read the drafted change and
-      agrees it may go into a release every product can embed.
-    when_not_to_use: >-
-      Never called by an AI agent. It approves nothing in any product and changes no product. It
-      does not publish the release.
-    inputs:
-      - fact: "A drafted change to the integration"
-        from: "tech:subdomain/reusable-frameworks-components"
-        personal_data: false
-        required: always
-      - fact: "The approval or the decline of the change"
-        from: "tech:role/component-maintainer"
-        personal_data: false
-        required: always
-    outputs:
-      - fact: "The drafted change, awaiting approval"
-        to: "tech:subdomain/reusable-frameworks-components"
-        personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1]
-    errors:
-      - "tech.not-found.billing-integration-draft-not-found"
-      - "tech.undecided.billing-integration-checks-before-release"
-    permission: "tech:permission/standard-billing-integration/approve-integration-change"
-    callers:
-      roles:
-        - "tech:role/component-maintainer"
-      ai_agent: none
-      on_behalf_of: required
-    approval:
-      required: true
-      approver_role: "tech:role/component-maintainer"
-      moment: before_effect
-      what_is_approved: "That the drafted change may be in a release."
-    open: true
-    open_note: "What must be checked before a change is approved is open (contract open question 1)."
+# The operation approve-integration-change is removed (tech-048, FINAL-SET.md, 9 December 2026): the one approval
+# of the standard billing integration is the release approval in tech:capability/component-maintenance-and-release;
+# this capability builds and changes the integration and has no approval of its own. Its permission
+# tech:permission/standard-billing-integration/approve-integration-change goes with it (permissions.yaml is assembled
+# by generate_tools.py), and the error "tech.undecided.billing-integration-checks-before-release" moves to the
+# publish operation below.
 
   - id: "tech:operation/standard-billing-integration/decline-integration-change"
     purpose: "Decline a drafted change, so that no release contains it."
@@ -181,6 +147,7 @@ operations:
       - "tech.not-ready.billing-integration-release-not-approved"
       - "tech.not-found.no-shared-vendor-selected"
       - "tech.declined.integration-is-provided-not-run"
+      - "tech.undecided.billing-integration-checks-before-release"
       - "tech.undecided.billing-integration-release-uptake"
     permission: "tech:permission/standard-billing-integration/publish-integration-release"
     callers:
@@ -192,9 +159,9 @@ operations:
       required: true
       approver_role: "tech:role/component-maintainer"
       moment: before_effect
-      what_is_approved: "The release, before it is available to any Product Team."
+      what_is_approved: "The release, before it is available to any Product Team. This is the one approval of the standard billing integration: the release approval in Component maintenance and release (tech-048)."
     open: true
-    open_note: "Whether and by when a Product Team must take a release, and how teams are told, are open (contract open question 2). The release is made through Component maintenance and release with one approval (Architecture & Standards 10); whether this operation is folded into publish-component-release there is open (contract open question 8)."
+    open_note: "Whether and by when a Product Team must take a release, and how teams are told, are open (contract open question 2). The release is made through Component maintenance and release with one approval, the release approval there (Architecture & Standards 10; tech-048, 9 December 2026); the approve operation here is removed. Whether this operation is folded into publish-component-release there is for the owner of that tool design."
 
   - id: "tech:operation/standard-billing-integration/read-integration-release"
     purpose: "Read which release of the standard billing integration is current, and what it contains."

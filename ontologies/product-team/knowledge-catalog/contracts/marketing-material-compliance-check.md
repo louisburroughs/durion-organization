@@ -16,6 +16,7 @@ sources:
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-048)
 ---
 
 # Marketing material compliance check: capability contract
@@ -77,7 +78,7 @@ New codes are listed as "Code needed" until they are in the team's `contracts/er
 
 ## Open questions
 
-1. Mode, provider and accountable role are not in the graph; no tool design is written until they are.
+1. Settled for mode and provider (open register pt-048): AI-led and human-approved, secondary deterministic, in-house; the Product marketer approves release; the tool design is written. The accountable role stays open (pt-049, a role question).
 2. Which advertising and marketing-consent rules apply, by channel, US state and (if Canada is in scope) province; the RAG holds no source.
 3. Whether the check also covers material outside campaigns (sales material, launch messages).
 4. What happens to material in circulation that fails a re-check after a flag.

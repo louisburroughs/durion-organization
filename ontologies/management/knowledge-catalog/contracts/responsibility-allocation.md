@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 1, 5, 6, 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-069)
 ---
 
 # Responsibility allocation: capability contract
@@ -62,6 +63,7 @@ Promises the Management Team that a responsibility is allocated to a member only
 6. In a departure, who takes each responsibility is decided here, by the team's consensus; the departure handover records no reallocation of its own ("Who takes a departing member's responsibility is decided here, not by the handover"; steward survey decision, Team Management 5).
 7. A gap or unmatched work comes back here first; only a responsibility reallocation has not closed is passed to Membership & hiring, as a gap that names no person ("A responsibility reallocation has not closed goes to Membership & hiring"; steward survey decisions, Team Management 5 and 6).
 8. During an investigation of a complaint about a member, cover is allocated from the notice that the member's responsibilities need cover for a time; the allocation holds no complaint content ("During an open complaint the team plans cover from a notice without complaint content"; steward survey decision, Team Management 11).
+9. Used at stage 1 of `mgmt:journey/mgmt-member-hiring` as a "consider" use only: the team considers how a new member's responsibilities would be allocated when it states the need; nothing is allocated, accepted or recorded, and no hand-over edge is drawn ("Responsibility allocation is only considered when the need is stated"; open register mgmt-069).
 
 ## Error behaviour
 

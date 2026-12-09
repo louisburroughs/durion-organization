@@ -3,7 +3,7 @@
 # Written from tech:catalog/contract/ontology-rule-correction-method, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Scope: pt:journey/catalog-error-correction, stage 2, and the capability contract only.
+# Scope: pt:journey/catalog-error-correction, stage 5 (moved from stage 2, FINAL-SET.md pt-007), and the capability contract only.
 # Kept visible: no operation confirms, approves, corrects, traces or notifies anything in a
 # team's ontology, and none requires a team to follow the method. A drafted revision stands
 # only once the Ontology methodologist approves it.
@@ -164,8 +164,8 @@ operations:
     purpose: "Read the approved version of the correction method and what it changed."
     kind: query
     when_to_use: >-
-      Use it when a Product Team takes up the method to correct an entry found wrong, as at stage 2 of
-      correcting a wrong catalog entry, or when domain agent methods need how a corrected rule is picked up.
+      Use it when a Product Team takes up the method to correct an entry found wrong, as at stage 5 of
+      correcting a wrong catalog entry (moved from stage 2, FINAL-SET.md pt-007), or when domain agent methods need how a corrected rule is picked up.
     when_not_to_use: >-
       It never returns a drafted revision as the method, and it confirms, corrects or traces nothing in
       any ontology: the team does that in its own catalog stewardship.

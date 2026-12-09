@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
 ---
 
 # Readiness review: capability contract
@@ -106,6 +107,6 @@ No edge to Technical Team member selection, Member transfer handover, Membership
 3. Who may ask for a review, and the member's part (entry, open question 4): the third and fourth inputs are open. Who judges is decided (Talent Development 3).
 4. A disputed finding (entry, open question 5). The lapse is decided (guarantee 6); the period, and who sets it, are not (entry, open question 6). The lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
 5. The fourth output goes to the team's consensus (Talent Development 1); no context-map row carries it from Advancement & transfer pathways to Consensus decisions & escalation yet.
-6. `mgmt:journey/pay-change-after-advancement`, stage 1, uses this capability; no finding crosses to the Management Team (guarantee 8; Talent Development 5). Whether the capability should leave that stage is for the Management graph (entry, open question 8).
+6. *Closed (tech-063):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; no finding crosses to the Management Team (guarantee 8; Talent Development 5). The edge removal is for the Management graph.
 7. `tech.withdrawn.person-left-during-development` is reused; its wording in the error vocabulary names the assessment, the plan and the pairing, not the review.
 8. Precondition 3 rests on a candidate journey; whether a member not in development (an experienced member) can be reviewed is not recorded.

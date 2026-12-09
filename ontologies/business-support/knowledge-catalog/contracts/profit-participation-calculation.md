@@ -24,6 +24,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 10)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-027)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-081)
 ---
 
 # Profit participation calculation: capability contract
@@ -46,7 +48,7 @@ Promises a team that its profit participation is calculated under the profit par
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The team's profit participation | The team's share as calculated under the rules in force (context-map row "team P&L explained, profit participation"). The profit participation statement that would carry it is not defined (entry, open question 4) | Profit participation allocation (Product Team) | no: per team. Open whether it can ever name a member (entry, open question 7) |
+| The team's profit participation | The team's share as calculated under the rules in force (context-map row "team P&L explained, profit participation"). The profit participation statement that would carry it is not defined (entry, open question 4) | Team budget & P&L (Product Team), where Profit participation allocation reads it (Financial Advisory 3; open register bss-095) | no: per team. Open whether it can ever name a member (entry, open question 7) |
 | Calculated allocation | The same share, returned (glossary, "Calculated allocation"; context-map rows "profit rules ⇄ allocations" and "Profit participation rules out; calculated allocations back") | Accounting & financial reporting (Management Team) | no (same open point) |
 | A case returned as undecided | That a case arose which no rule in force covers, or which turns on a definition that is not set | Accounting & financial reporting (Management Team) | no |
 | A dispute about the rules, passed on | A team's dispute that turns on the rules, after Product economics & profit participation has taken it up (Financial Advisory 9) | Accounting & financial reporting (Management Team) | no |
@@ -58,7 +60,7 @@ Promises a team that its profit participation is calculated under the profit par
 2. A product-level P&L view has been built for the team's product. Made true by Product P&L reporting (`bss:capability/product-p-l-reporting`, guarantee 1); specification, Background.
 3. The costs in that view are assigned by the cost allocation method, the same for every product. Made true by Cost allocation (`bss:capability/cost-allocation`, guarantee 1).
 4. The product has profit (Financial Advisory 10). No figure is calculated for a proposed or pre-profit product.
-5. Before issue to the team: Accounting & financial reporting has confirmed the calculated allocation against the books (Financial Advisory 9). Made true by a Management Team step that no capability holds yet (listed in the survey knock-on notes).
+5. Before issue to the team: Accounting & financial reporting has confirmed the calculated allocation against the books (Financial Advisory 9). Made true by `mgmt:capability/calculated-allocation-confirmation` in Accounting & financial reporting (mode ai-led-human-approved, secondary deterministic, provider in-house: a person in Accounting & financial reporting confirms before the figures issue; open register bss-027, mgmt-077). The order is propose, review, confirmation, issue: the tool design has `approve-profit-participation` (returns the calculated allocation) and `issue-profit-participation` (runs only after the confirmation is consumed; open register bss-081).
 
 ## Guarantees
 
@@ -122,7 +124,7 @@ No edge is reported to `mgmt:capability/funding-envelope-accounting` or `mgmt:ca
 For the steward (the answer would change a stage or a specification outcome):
 
 1. *Decided 7 December 2026 (Financial Advisory 10):* no figure until the product has profit; stage 5 leaves `bss:journey/new-product-economics` (guarantee 8).
-2. *Decided 7 December 2026 (Financial Advisory 9):* Accounting & financial reporting confirms the figures against the books before issue (guarantee 2; precondition 5). The Management Team step is not yet a capability; needs agreement from `mgmt-finance-investor-relations`.
+2. *Decided 7 December 2026 (Financial Advisory 9):* Accounting & financial reporting confirms the figures against the books before issue (guarantee 2; precondition 5). *Decided 9 December 2026 (open register bss-027):* the step is `mgmt:capability/calculated-allocation-confirmation`, ai-led-human-approved (secondary deterministic), in-house; its entry, specification and contract are written by `mgmt-finance-investor-relations`.
 3. When and how often the calculation is made, and what counts as having profit (entry, open questions 5 and 6). It rests only on a closed period (Financial Advisory 1).
 
 Parked:

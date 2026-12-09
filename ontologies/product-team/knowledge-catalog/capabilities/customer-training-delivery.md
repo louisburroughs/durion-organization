@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-108)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-079)
 ---
 
 # Customer training delivery
@@ -108,5 +109,5 @@ Jurisdiction: training reaches customers' users, and whether it must meet a digi
 4. **Publication outside the team and the disclosure gate.** Where course material handed to customers becomes publishing catalog content (guidelines rule 15), and whether it passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance` on the gate.
 5. **Training and the agreed terms.** Whether training must be covered by the customer's plan or contract, and what follows a request beyond it.
 6. **Boundary with Help content currency.** Whether training is brought in step with the catalog by this capability's approval or by Help content currency's (`pt:catalog/contract/help-content-currency`, open question 9).
-7. **Order with setup.** Settled (Customer Experience 2): training follows acceptance in an expansion as for a new customer. The graph still puts both at stage 5 of `pt:journey/account-expansion`.
+7. **Order with setup.** Settled (Customer Experience 2; open register, pt-079): training follows acceptance in an expansion as for a new customer; in `pt:journey/account-expansion` setup is stage 4, the change of the subscription stage 5 and training stage 6.
 8. **Request from launch coordination.** No context-map row carries a request from Marketing (`pt:journey/release-education-readiness`, stage 2); same point as `pt.undecided.launch-readiness-handover-not-agreed`.

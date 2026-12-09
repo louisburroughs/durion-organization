@@ -1,0 +1,179 @@
+# Tool design for the capability "Marketing material compliance check". Draft.
+# Specification-first: nothing here is implemented or deployed.
+# Written from pt:catalog/contract/marketing-material-compliance-check, to the template
+# ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
+# Mode and provider are those set by the open register (pt-048, 9 December 2026).
+#
+# Kept visible: the check is the team's own; a piece that has not passed is not
+# released or used; Business Support gives guidance and checks nothing.
+
+id: "pt:tools/operations/marketing-material-compliance-check"
+status: draft
+steward: TBD
+version: 0.1.0
+
+capability: "pt:capability/marketing-material-compliance-check"
+contract: "pt:catalog/contract/marketing-material-compliance-check"
+
+mode: "ai-led-human-approved"
+mode_secondary: ["deterministic"]
+provider: "in-house"
+
+realization: not_decided
+realization_note: "Component sourcing has not yet proposed one for this capability (open-register pt-048)."
+
+operations:
+  - id: "pt:operation/marketing-material-compliance-check/propose-compliance-check-result"
+    purpose: "Check a drafted piece of marketing material against Business Support's marketing compliance guidance and fixed disclosure and consent checklists, and propose whether it passes."
+    kind: command
+    when_to_use: >-
+      Use it when a piece has been drafted for release or for a campaign, and when a method or template the team used is flagged as carrying a superseded constraint and the team re-checks its own material made with it.
+    when_not_to_use: >-
+      Never use it to ask Business Support to check the piece: Business Support checks none of the team's material.
+      What it proposes is not a passed check: nothing is released or used until the Product marketer approves the result.
+    inputs:
+      - fact: "The draft piece"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+        note: "As that contract: no personal data as Proposed; open (marketing-materials-production open question 6)."
+      - fact: "Marketing compliance guidance"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+      - fact: "Superseded-constraint flag"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: conditional
+        note: "When a method or template the team used is flagged."
+    outputs:
+      - fact: "The proposed check result"
+        to: "pt:role/product-marketer"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 3]
+    errors:
+      - "bss.declined.team-marketing-not-approved-by-business-support"
+      - "pt.undecided.marketing-compliance-check-before-release"
+    permission: "pt:permission/marketing-material-compliance-check/propose-compliance-check-result"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "The proposed check result, before the piece is recorded as having passed and may be released or used."
+    open: true
+    open_note: "Which advertising and marketing-consent rules apply, by channel and jurisdiction, is not recorded (contract open question 2). The accountable role is a parked role question (pt-049); the Product marketer is the role the decision names for approving release."
+
+  - id: "pt:operation/marketing-material-compliance-check/approve-compliance-check-result"
+    purpose: "Approve the proposed check result so that the piece is recorded as having passed and may be released or used."
+    kind: command
+    when_to_use: >-
+      Use it when the Product marketer has read the proposed result and agrees that the piece passes.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not release the piece and it does not replace the approval of the piece itself in Marketing materials production.
+    inputs:
+      - fact: "The proposed check result"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+      - fact: "The approval"
+        from: "pt:role/product-marketer"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The check result: passed"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [1, 2]
+    errors:
+      - "pt.not-ready.marketing-material-compliance-not-checked"
+    permission: "pt:permission/marketing-material-compliance-check/approve-compliance-check-result"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "That the piece passes the team's own check and may be released or used."
+    open: false
+    open_note: ""
+
+  - id: "pt:operation/marketing-material-compliance-check/decline-compliance-check-result"
+    purpose: "Decline the proposed check result: the piece has not passed and is changed or dropped."
+    kind: command
+    when_to_use: >-
+      Use it when the Product marketer finds that the piece does not pass the check.
+    when_not_to_use: >-
+      Never called by an AI agent.
+      It does not remove material already in circulation: what happens to such material after a failed re-check is open.
+    inputs:
+      - fact: "The proposed check result"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The check result: not passed"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.declined.marketing-material-not-accepted"
+    permission: "pt:permission/marketing-material-compliance-check/decline-compliance-check-result"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/product-marketer"
+      moment: before_effect
+      what_is_approved: "That the piece has not passed and is to be changed or dropped."
+    open: true
+    open_note: "What happens to material in circulation that fails a re-check is open (contract open question 4)."
+
+  - id: "pt:operation/marketing-material-compliance-check/read-compliance-check-result"
+    purpose: "Read whether a piece has passed the team's own check."
+    kind: query
+    when_to_use: >-
+      Use it before a piece is released or used in a campaign.
+    when_not_to_use: >-
+      It changes nothing and returns nothing for a piece that has not been checked.
+    inputs:
+      - fact: "The piece asked about"
+        from: "pt:subdomain/marketing"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The check result"
+        to: "pt:subdomain/marketing"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2]
+    errors:
+      - "pt.not-ready.marketing-material-compliance-not-checked"
+    permission: "pt:permission/marketing-material-compliance-check/read-compliance-check-result"
+    callers:
+      roles:
+        - "pt:role/product-marketer"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: ""
+
+open_questions:
+  - "The accountable role is a parked role question (pt-049); the approver is the Product marketer, a candidate role not agreed."
+  - "Which advertising and marketing-consent rules apply is not recorded; the RAG holds no source."
+  - "The personal-data flags have not been reviewed by Data Management & Security."

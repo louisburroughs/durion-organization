@@ -86,7 +86,6 @@ operations:
       - "pt.not-ready.campaign-funding-not-available"
       - "pt.declined.campaign-spend-beyond-marketing-fund"
       - "pt.undecided.marketing-compliance-check-before-release"
-      - "pt.undecided.corporate-brand-rules-for-product-marketing"
       - "pt.undecided.product-marketing-disclosure-gate"
     permission: "pt:permission/campaign-management/propose-campaign-plan"
     callers:
@@ -101,7 +100,7 @@ operations:
       moment: before_effect
       what_is_approved: "The campaign plan and its spend, before anything is sent or spent."
     open: true
-    open_note: "Settled: funding (Go-to-Market 13); published prices and channels as inputs (Go-to-Market 14); the Product marketer approves within the team's agreed approach and material is checked in Marketing material compliance check (Marketing & Analytics Enablement 8). Still open, contract open questions 3 and 6: which advertising and consent rules apply, corporate brand and disclosure gate."
+    open_note: "Settled: funding (Go-to-Market 13); published prices and channels as inputs (Go-to-Market 14); the Product marketer approves within the team's agreed approach and material is checked in Marketing material compliance check (Marketing & Analytics Enablement 8). Still open, contract open questions 3 and 6: which advertising and consent rules apply, and the disclosure gate. Corporate brand rules are settled (pt-110)."
 
   - id: "pt:operation/campaign-management/approve-campaign-plan"
     purpose: "Approve a proposed campaign plan and its spend after checking it; or decline it."

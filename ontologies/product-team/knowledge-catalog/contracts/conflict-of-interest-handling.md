@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
 ---
 
 # Conflict of interest handling: capability contract
@@ -58,6 +59,7 @@ Promises a Product Team that a member's personal stake in a matter is known to t
 5. No AI agent declares an interest for a member or judges whether a decision stands (graph mode reason, a candidate). No scenario.
 6. A member with a personal stake in a matter declares it and stands aside from the decision; the team decides by consensus without that member (scenario "A member with a personal stake stands aside"; steward survey, Management other 18).
 7. A decision every decider shares in, such as a bonus allocation, goes ahead once every decider has declared the stake; nobody stands aside for a shared stake (scenario "A decision every decider shares in goes ahead with every stake declared"; steward survey, Management other 18).
+8. A candidate stands aside from the decision on their own selection; the member whose removal is decided declares the stake, stands aside and is heard first; a member's own TMLU is not a stake to stand aside from, because the member takes part as a party to it, and no member is barred from a TMLU they are party to (open register, pt-099; the TMLU part stays a *Proposal*).
 
 ## Error behaviour
 
@@ -105,7 +107,7 @@ No edge to `pt:capability/tmlu-negotiation`: the graph names a TMLU review as a 
 
 1. Settled in part: a member with a personal stake declares it and stands aside (guarantee 6; steward survey, Management other 18). The rest of the rule's content (for example the code of conduct, open question 7) is not recorded; Governance's policy entry is `mgmt-strategy-governance`'s to update.
 2. Settled: a decision every decider shares in goes ahead with every stake declared (guarantee 7; steward survey, Management other 18).
-3. The member whose own TMLU or removal is being decided: whether and how they take part.
+3. Settled (pt-099): see guarantee 8. Governance's conflict-of-interest rule is recorded; the earlier statement that it is "not recorded anywhere" is out of date.
 4. What "known stakes" are, where they are held and for how long.
 5. No context-map row brings bonus allocations to be decided from Profit participation allocation to Consensus decisions & escalation.
 6. An undeclared stake, a stake found after the decision, and too few members remaining.

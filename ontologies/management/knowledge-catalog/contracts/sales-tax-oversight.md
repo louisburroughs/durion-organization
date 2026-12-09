@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
 ---
 
 # Sales tax oversight: capability contract
@@ -74,7 +75,7 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | A check or a difference is asked about and none is recorded | `mgmt.not-found.sales-tax-check-not-found` (*new*) | Nothing is returned | Checks whether a check was made for the period |
 | The rule of the check is needed and none is recorded | `mgmt.undecided.sales-tax-check-rule-not-defined` (*new*) | Nothing is recorded as agreeing or differing by guess | Stops and raises the open question (entry, open question 1) |
 | The check is called at the set-up of a new place and there are no figures to compare | `mgmt.undecided.sales-tax-oversight-at-set-up` | Nothing is recorded as checked | Stops and raises the open question (entry, open question 2). At a new plan's set-up the treatment is set by billing service configuration (guarantee 8); the call is taken there under `mgmt.not-permitted.not-part-of-sales-tax-oversight` |
-| A correction is asked for before Tax & statutory filings has decided the difference | Code to be added (see the knock-on notes for this domain) | The difference stays flagged; nothing is corrected (guarantee 9) | Takes the difference to Tax & statutory filings for its decision |
+| A correction is asked for before Tax & statutory filings has decided the difference | `mgmt.not-ready.sales-tax-difference-not-decided` | The difference stays flagged; nothing is corrected (guarantee 9) | Takes the difference to Tax & statutory filings for its decision |
 | It must be settled how sales tax work divides with billing provider management | `mgmt.undecided.sales-tax-work-division-with-oversight` | Nothing is taken up with the provider here (guarantee 4) | Stops and raises the open question (entry, open question 4) |
 | The check depends on a US state or a Canadian province and the places where customers are located are not listed | `mgmt.undecided.jurisdictions-not-listed` | No state or province is assumed | Stops and raises the open question (entry, open question 7) |
 

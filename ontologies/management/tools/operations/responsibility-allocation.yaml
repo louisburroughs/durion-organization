@@ -6,6 +6,10 @@
 # Kept visible: no operation here records an allocation a member has not accepted or the team
 # has not agreed by consensus, administers a leave, states a membership need, opens a vacancy
 # or plans work.
+# Used at stage 1 of mgmt:journey/mgmt-member-hiring as a "consider" use only (contract guarantee 9;
+# ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, mgmt-069): propose-allocation
+# may be used there to consider how a new member's responsibilities would be allocated; no record-
+# operation is used, nothing is allocated and nothing is handed over.
 
 id: "mgmt:tools/operations/responsibility-allocation"
 status: draft

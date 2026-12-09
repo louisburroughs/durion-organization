@@ -16,6 +16,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-088)
 ---
 
 # Executive decision list
@@ -74,9 +77,14 @@ Settled by a source:
 - **A claim decision above a delegated limit** (to pursue, settle or withdraw a claim, or agree an agency penalty) is the CEO's once Governance adds it to the list; until the change is decided and approved, it is not on the list in force (Risk & Compliance 13). The board decides material matters.
 - **A matter found on the list** is handed to the executive the list names, and the consensus journey ends for the team; the version of the list in force when the matter was checked holds (Team Management 13).
 
+Settled by the open register (9 December 2026):
+
+- **The list holds the decisions recorded and no others** (mgmt-088): the outcome of a complaint about a member below C-level (CEO and CTO jointly); the CTO's agreement to a shared vendor's risk assessment and exit plan; the CTO's agreement to a standard; the subjects on which the CEO's or the CTO's answer settles a Management Team deadlock; a termination (both); and binding emergency decisions by domain. Everything else outside the board's reserved set is decided by Management Team consensus. A later addition needs a recorded decision and the board's approval.
+- **Classification of the own-deadlock subjects** (mgmt-085, Option A): Governance keeps it on this list and the board approves a change. Technical matters (the CTO settles) are Standards and Shared services management where the matter is technical, plus the Technical Team's standards proposals; strategy and product direction (the CEO settles); people and hiring (direction only); the reserved debt, equity and sale of the company (both, no tie-breaker); finance and sales (direction only), which include a team's pricing or contract above the limit. A matter that fits no subject, or two (Governance's own operating rules, Risk & Compliance outside an emergency, Workplace technology, Procurement), is direction only and is never a tie-break inside the team. The reserved list may be policy content (P), noted by both agents.
+- **An emergency that touches both the CEO's and the CTO's domains** (mgmt-087): each decides the part in their own domain and they decide the shared part together by consensus, for the emergency's duration only, reviewed afterwards as for any emergency decision. If they cannot agree in the time the emergency allows, the shared part goes to the board, the tie-breaker for the founder-level pair (the C-suite may have tie-breakers, teams may not). Governance tells the board at once through [Board reporting](board-reporting.md). If one executive is unavailable, the other acts, as recorded.
+
 Not settled; each is an open question:
 
-- Which other decisions belong to the CEO or the CTO (open question 6 of the domain map, tabled).
 - Who decides a single-executive entry when that executive is a party to the matter: Team Management 12 says the party steps aside, but names a replacement only for the joint complaint outcome.
 
 ## Rules it depends on
@@ -107,7 +115,7 @@ None in the list: it names kinds of decision and roles, never people. A matter c
 
 ## Open questions
 
-1. **Which other decisions are on the list** (Management domain map, open question 6, tabled). Until it is answered the list holds one entry, and every other matter of the Management Team is a consensus decision.
+1. *Settled* (9 December 2026, open register mgmt-088): no other decisions are on the list than the recorded ones (see Exceptions); open question 6 of the domain map is closed apart from the both-domains emergency, which mgmt-087 settles. A later addition needs a recorded decision and the board's approval.
 2. *Settled* (Team Management 12): the Management Team decides a change by consensus and the board approves it.
 3. *Settled* (Team Management 12): each entry names one executive; the one joint entry is the outcome of a complaint about a member below C-level.
 4. *Partly settled* (Team Management 12): an executive who is a party steps aside. For the joint entry the other executive decides; for a single-executive entry, who decides in its place is not recorded.

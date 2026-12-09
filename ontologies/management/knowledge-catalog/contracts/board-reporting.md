@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
 ---
 
 # Board reporting: capability contract
@@ -61,6 +62,7 @@ Promises the board that what it receives as its reporting has been approved by t
 5. The outside auditor's findings reach the board ("The outside auditor's findings reach the board"; domain map, Decisions from review, "an outside auditor who reports to the board").
 6. Board reporting decides nothing: it does not take the board's decision, and it does not take or change the decision of the subdomain that puts the matter (graph description, "reports ... and brings back"; entry, How it is done; no scenario).
 7. A matter outside the board's reserved set is never put to the board for approval; it is decided by the Management Team's consensus and the board oversees it through its reporting ("A matter outside the reserved set is reported for oversight, not put for approval"; Strategy & Governance 1).
+8. Governance tells the board at once, through board reporting, when an emergency touches both the CEO's and the CTO's domains and the shared part goes to the board because the executives cannot agree it in the time the emergency allows ("A shared emergency decision the executives cannot agree goes to the board", executive decision list specification; open register mgmt-087). Board reporting only tells the board; the shared part is the board's to decide.
 
 ## Error behaviour
 

@@ -18,11 +18,13 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-075)
 ---
 
 # Product Team innovation intake
 
-Receiving innovations that Product Teams discover locally and investigating them through experiments. It receives and investigates; it approves nothing in a Product Team, offers nothing to other teams for reuse and runs nothing in production.
+Receiving innovations that Product Teams discover locally and investigating them through experiments, and sending the origin team the outcome of generalization and validation with the credit back to Local innovation (open register, tech-079 and pt-075). It receives, investigates and reports back; it approves nothing in a Product Team, offers nothing to other teams for reuse and runs nothing in production.
 
 ## Where it sits
 
@@ -33,7 +35,7 @@ One row carries what arrives, shown in both teams' context maps:
 - Technical context map, Product Teams: "Technology research & experiments | innovations discovered locally | Into the Technical Team".
 - Product Team context map, Technical Team: "Local innovation | innovations discovered locally | Out to the Technical Team".
 
-The coupling is recorded as "Product Teams to Experimentation & Innovation: ACL in Experimentation & Innovation. Innovations arrive in a team's own terms and are generalized before anyone else reuses them" (Technical context map, section 2). The row runs one way. Nothing recorded carries a reply from this subdomain to the origin team (Open questions 2).
+The coupling is recorded as "Product Teams to Experimentation & Innovation: ACL in Experimentation & Innovation. Innovations arrive in a team's own terms and are generalized before anyone else reuses them" (Technical context map, section 2). The reply to the origin team is carried by a row from Technical generalization & validation to Local innovation, drawn by the decision of open register tech-079 and pt-075; this capability is the one sender (Open questions 2).
 
 Inside the team, promising results pass from this subdomain to Generalization & validation (subdomain link "promising results"), and the sandboxes for experiments come from Tools-development sandboxes (subdomain link "sandboxes for experiments").
 
@@ -99,6 +101,7 @@ No rule was written for this capability. The operating model gives the lifecycle
 - `pt:journey/product-retirement`, "Retiring a product", stage 8, Harvest of reusable knowledge and innovations (this run).
 - `pt:journey/local-innovation-sharing`, "Sharing a local innovation with the Technical Team", stage 5, Handoff to the Technical Team.
 - `tech:journey/innovation-intake-and-experiment`, "Investigating an innovation a Product Team discovered", stage 2, Intake of the innovation.
+- `tech:journey/innovation-generalization-and-validation`, stage 5, "Report to the origin team": the reply and credit back (open register, tech-079 and pt-075).
 - `tech:journey/research-agenda-cycle`, "Setting the research agenda", stage 1, Collection of candidate topics.
 - `tech:journey/ontology-method-development`, stage 1, Identification of the method gap.
 - `tech:journey/generator-language-validation`, stage 1, Intake of the generator and its origin.
@@ -124,7 +127,7 @@ No law is stated here. Which rules bear on moving customer data or personal data
 ## Open questions
 
 1. **Where intake ends and Practical experimentation begins.** The graph description gives intake both receiving and "investigating them through experiments"; the candidate journey runs and records the experiment in Practical experimentation. Both sit in one subdomain with the same accountable role. The boundary under "Ends when" is proposed.
-2. **Reply to the origin team.** "No capability covers reporting the findings back to the origin team" (gap, `tech:journey/innovation-intake-and-experiment`, stage 6). The context-map row runs one way, into the Technical Team. The Product Team's journey ends with Innovation adoption reporting, which reports adoption and not an experiment's findings. Needs agreement from `pt-product-evolution`.
+2. **Reply to the origin team. Settled** (open register, tech-079 and pt-075, Option A/B, Board choice): this capability is widened to send the origin team the outcome of generalization and validation, and the credit back to Local innovation. It is used at stage 5 "Report to the origin team" of `tech:journey/innovation-generalization-and-validation`, which answers contract open question 2 of `innovation-generalization`. One sender; no new capability `innovation-outcome-reporting`. The row from Technical generalization & validation to Local innovation is drawn (cartographer). Still open for the gap of `tech:journey/innovation-intake-and-experiment`, stage 6: the report of an experiment's findings is not decided here, only the outcome of generalization and validation.
 3. **What the harvest of a retiring product holds. Decided in part** (Product Evolution 10): the harvest covers innovations and reusable knowledge (the ontology, lessons) and is received through this intake or the Shared semantic model registry; it comes before records are disposed of and the product is switched off. Which route takes which kind is still open. Earlier text: Stage 8 of `pt:journey/product-retirement` is named "Harvest of reusable knowledge and innovations"; this capability and the row behind it carry innovations only. Whether reusable knowledge that is not an innovation (the product's ontology, a semantic model the team built, lessons) comes through this intake, through the Shared semantic model registry (where the team that built a model governs it) or nowhere is not decided. Needs agreement from `tech-knowledge-engineering` and `pt-product-evolution`.
 4. **Trial before sharing. Settled** (Experimentation & Innovation 14): a local trial is optional; when run, it runs in the Product Team's own sandbox and the shared write-up carries the result.
 5. **The origin team after retirement.** "What happens to the team and its members after retirement is not decided" (gap, `pt:journey/product-retirement`, stage 9). The mode reason rests intake on "conversation and trust with that team"; with whom the conversation is held once the team no longer exists is not recorded. Needs agreement from `pt-product-evolution` and `mgmt-strategy-governance`.

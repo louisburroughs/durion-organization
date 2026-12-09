@@ -4,7 +4,9 @@
 # capability: bss:capability/marketing-training-delivery
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 6),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 7),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
+# No scenario states how long a retired training offer stays readable: the notice period is not recorded.
 # Roles named here are candidate roles from the graph; none is agreed.
 Feature: Marketing training delivery
   Team members are trained in the shared marketing methods they need, so
@@ -55,6 +57,15 @@ Feature: Marketing training delivery
     When its members have received the training
     Then the Management Team prepares its corporate communications itself with the shared methods
     And the corporate brand and corporate communications stay with the Management Team
+
+  Scenario: At the scheduled review the training offer is marked to keep, revise or retire
+    Given the scheduled review point has been reached
+    And usage and satisfaction evidence has been gathered
+    When the marketing methods steward approves the proposed marks
+    Then the marketing training offer is marked to keep, to revise or to retire
+    And training marked to revise stays available as last approved until a revised release is approved
+    And training marked to retire stays readable, marked retired, for a notice period
+    And Service catalog & service levels receives all three marks
 
   Scenario: Business Support trains and does not produce the team's marketing
     Given a team's members have received marketing training

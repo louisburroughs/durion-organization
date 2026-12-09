@@ -26,6 +26,10 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-083)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-084)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
 ---
 
 # Product purchasing: capability contract
@@ -45,7 +49,7 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 | A quote-comparison correction notice | That a quote comparison the team relied on was found wrong, and the corrected comparison (Procurement Advisory 3) | Sourcing & purchasing advice (Business Support Team), row "sourcing and vendor advice" | no | whenever a comparison is corrected, even after the order is placed |
 | The hosting or provider chosen as an architecture choice | The hosting or provider Product engineering chose, to be bought here (Product Development 16) | Product engineering (`pt:capability/architecture-and-framework-selection`). Open: no context-map row yet | no | when the purchase is for hosting or a provider chosen there |
 | The vendor failure notice and the published vendor services | That a vendor has failed or is failing, and which vendor services the product relies on (Product Development 11) | SRE (Product Team). Open: no context-map row inside the team carries it | no | when a vendor fails |
-| Licence advice | Business Support's licence clearance advice on a component, recorded on receipt and authoritative on the licence; it is an input to the purchase, never a precondition (Architecture & Standards 7; needs agreement from `bss-legal`) | Legal (Business Support Team) and Component sourcing (Technical Team), by their two records. Open: no context-map row carries it to this subdomain | no | when the purchase is of a component the licence applies to |
+| Licence advice | Business Support's licence clearance advice on a component, recorded on receipt and authoritative on the licence; it is an optional input to the purchase, recorded on receipt, never a precondition; the licence obligation binds whether or not advice was asked (Architecture & Standards 7; agreed with `bss-legal`, pt-084) | Legal (Business Support Team) and Component sourcing (Technical Team), by their two records. Open: no context-map row carries it to this subdomain | no | when the purchase is of a component the licence applies to |
 | The signed contract | That a contract with the provider has been signed | Open: defined by `pt:catalog/contract/outside-service-contracting` and Business Support's signature routing; which purchases need one is not recorded (question 5) | Open, as the need | Open |
 | The approval of the order | That the accountable role approves or declines the drafted order | Team purchasing coordinator. Open: whether the team's consensus is needed instead (question 1) | no | always, before an order is placed |
 
@@ -56,6 +60,7 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 | The order | What the team orders, from which supplier, for what amount | External party: outside service provider (row "services within limits", two-way). Open: suppliers of goods have no row (question 6) | Open, as the need |
 | The record of the order | That the order was placed, with the supplier, the amount and the team | Purchasing & outside services, for `pt:capability/purchase-submission-for-payment`; Team purchasing coordinator | Open, as the need |
 | The expected spend | What the order commits against the team budget | Team budget & P&L; Team finance steward (same domain) | no |
+| The adoption of a recommended component | That the team bought a component Durion has recommended (pt-085) | Technical Team, `recommendation-and-adoption-register` (Component sourcing). Open: no context-map row yet | no |
 
 ## Preconditions
 
@@ -75,9 +80,11 @@ Promises a Product Team that nothing is ordered for its product until the accoun
 7. Nothing commits spend until the agreed budget holds it (scenario "A purchase that does not fit the team budget is not ordered"; Finance 7).
 8. The team reads Procurement's list of shared vendors and considers a shared vendor that covers the need first, but is not bound to it (scenario "Shared vendors are considered first but do not bind the team's purchase"; Finance 13).
 9. A corrected quote comparison reaches the team even after an order is placed, and the team decides what follows (scenario "A corrected quote comparison reaches the team after ordering"; Procurement Advisory 3).
-10. Procurement's spend overview, built from Payables' records, puts no new reporting duty on the team: the team reports nothing more because of it (no scenario; Shared Operations 8; needs agreement from `mgmt-shared-operations`).
+10. Procurement's spend overview, built from Payables' records, puts no new reporting duty on the team: the team reports nothing more because of it (no scenario; Shared Operations 8; agreed with `mgmt-shared-operations`, pt-083).
+11. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement; a purchase from another vendor, or of what the shared contract does not cover, stays the team's own within its limits. Ordering under the shared contract adds no approval gate on the team's purchase (pt-085; Finance 13).
+12. A team's own purchase of a component Durion has recommended is recorded in the Technical Team's `recommendation-and-adoption-register` as an adoption, as for any adopter (pt-085; `tech-architecture-standards`).
 
-It promises nothing about the supplier's delivery or about signature of a contract.
+It promises nothing about the supplier's delivery or about signature of a contract. Licence advice never makes an order wait (pt-084).
 
 ## Error behaviour
 
@@ -96,7 +103,7 @@ Codes marked *new* are proposed in this run's notes for the team's `contracts/er
 | It must be known whether the order needs the team's consensus or the coordinator's approval alone | `pt.undecided.order-approval-route` (*new*) | Nothing is placed on an assumed authority | Stop and raise the open question (question 1) |
 | An order is to be placed with no person present, as a small routine buy | `pt.undecided.unattended-routine-buy` (*new*) | Nothing is placed without a person's approval | Stop and raise the open question (question 3) |
 | It must be known whether the purchase needs a signed contract before the order | `pt.undecided.purchase-contract-before-order` (*new*) | Open | Stop and raise the open question (question 5) |
-| The supplier is a vendor every product depends on | `pt.undecided.order-under-shared-vendor-contract` (*new*) | Open: the shared contract and the relationship stay with Procurement (Finance 13); whether the team orders under it or Procurement buys is not stated | Stop and raise the open question (entry, open question 6) |
+| The team is to hold its own separate contract with a vendor every product depends on, for what the shared contract covers | `pt.not-permitted.shared-vendor-stays-with-procurement` (existing; replaces `pt.undecided.order-under-shared-vendor-contract`, retired by pt-085) | No separate contract is held and nothing is ordered on it (guarantee 11) | Order under the shared contract through Procurement, or choose another vendor |
 | The build-or-buy position is to reach this subdomain from the Technical Team | `pt.undecided.vendor-contract-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (entry, open question 5) |
 
 Failures of the advice are defined by Business Support's contracts, not here.
@@ -108,7 +115,7 @@ Failures of the advice are defined by Business Support's contracts, not here.
 - `bss:catalog/policy/delegated-limits-set-by-the-management-team-published-in-the-service-catalog`: precondition 2; nothing here sets or waives a limit.
 - Product Team context map, "Purchases stay within the team budget" (no catalog entry): precondition 3 and guarantee 3.
 - Precondition 4 and guarantee 2 rest on the candidate mode in the graph, not on a catalog rule.
-- Guarantees 6 to 8 rest on the steward survey decisions Finance 11, 7 and 13 (Product Team, Decisions from review).
+- Guarantees 6 to 8 rest on the steward survey decisions Finance 11, 7 and 13 (Product Team, Decisions from review). Guarantees 10 to 12 rest on the open register decisions pt-083, pt-085 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`).
 
 ## Related capabilities
 

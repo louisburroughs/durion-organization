@@ -20,6 +20,7 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-080)
 ---
 
 # Ontology bundle setup: capability contract
@@ -90,7 +91,7 @@ Edges within `pt:journey/existing-product-ontology-build` only. Proposed; not in
 | --- | --- | --- | --- |
 | `pt:capability/ontology-bundle-setup` | requires | `pt:capability/consensus-decision-making` | Precondition 1: the name, prefix and decision rights are the team's consensus decision (graph relation; stage 4) |
 | `pt:capability/ontology-bundle-setup` | requires | `pt:capability/responsibility-allocation` | Precondition 2: the bundle records the stewardship allocated there (graph relation; stage 4) |
-| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | IP recording follows the inventory (Product Ontology 15); replaces the earlier `parallel_with` with this capability. Proposed; graph not yet changed |
+| `pt:capability/existing-knowledge-inventory` | precedes | `bss:capability/ip-recording` | IP recording follows the inventory (Product Ontology 15); replaces the earlier `parallel_with` with this capability. In `pt:journey/existing-product-ontology-build` the use of IP recording is at stage 6, after the inventory at stage 5 (open register pt-080); the opposite edge `bss:capability/ip-recording` precedes `pt:capability/existing-knowledge-inventory` is removed (pt-081, Business Support graph). Proposed; graph change listed in the open register apply notes |
 | `tech:capability/knowledge-graph-and-catalog-method` | precedes | `pt:capability/ontology-bundle-setup` | Stage 3 before stage 4. Order only: whether the conventions are a condition is open (open question 5) |
 | `pt:capability/ontology-bundle-setup` | precedes | `pt:capability/existing-knowledge-inventory` | Stage 4 before stage 5. Order only |
 

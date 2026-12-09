@@ -18,6 +18,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-088)
 ---
 
 # Executive decision list: capability contract
@@ -61,6 +64,9 @@ Promises the Management Team one list in force of the decisions that belong to t
 7. The list leaves the definition of reserved authority as it is; it stands beside it (Management glossary, "Executive decision list"). No scenario.
 8. A matter found on the list is answered with the executive it names, and the team's consensus journey ends for that matter; the answer rests on the version of the list in force when the matter was checked, even if the list changes afterwards ("A matter on the list goes to the named executive under the list checked"; Team Management 13).
 9. An executive the list names who is a party to the matter is not given the matter; for the joint complaint outcome, the other executive decides ("An executive who is a party steps aside"; Team Management 12).
+10. The list holds the recorded decisions and no others; a later addition needs a recorded decision and the board's approval ("The list holds the recorded decisions and no others"; open register mgmt-088).
+11. Governance keeps the classification of the subjects of the own-deadlock route on the list, and the board approves a change to it; a matter that fits no subject, or two, is direction only and is never a tie-break inside the team ("A matter that fits no subject, or two, is direction only in the own-deadlock route"; open register mgmt-085).
+12. An emergency decision belongs to the executive of its domain; one that touches both domains has each executive decide their own part and the shared part together by consensus, for the emergency's duration only; if they cannot agree in time the shared part goes to the board, and Governance tells the board at once through board reporting; if one executive is unavailable the other acts ("An emergency that touches both domains is decided together"; "A shared emergency decision the executives cannot agree goes to the board"; open register mgmt-087).
 
 ## Error behaviour
 

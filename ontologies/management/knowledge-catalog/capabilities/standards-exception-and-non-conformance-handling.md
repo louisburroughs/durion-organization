@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/contract/control-remediation-follow-up
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
 ---
 
 # Standards exception and non-conformance handling
@@ -87,7 +88,7 @@ No catalog rule yet. Recorded, not yet as catalog entries:
 
 1. **What follows an uncorrected shortfall.** Decided (Shared Operations 3): the team asks for an exception, the risk is entered in the enterprise risk register and the standard applies meanwhile; there is no gate and no escalation.
 2. **Exceptions to a security policy or a legal obligation.** Decided (Shared Operations 3): a security-policy shortfall is an exception request to Business Support's Security policy & risk; a legal obligation cannot be excepted. Still open: no context-map row carries such a request from Standards (or from the team) to Security policy & risk.
-3. No register of granted exceptions, and no review when they lapse (journey gap); whether an exception has conditions or an end date is not recorded. The risk is entered in the enterprise risk register (Shared Operations 3); a register of the exceptions themselves is not decided.
+3. **Register of exceptions.** Decided (9 December 2026, mgmt-068): no new capability. The exceptions register is the record kept by this capability (each decision, granted or declined, with its reasons: Shared Operations 1), and Enterprise risk's register holds only the risk entry each exception creates. Still open: whether an exception has conditions or an end date, and a review when one lapses (journey gap); not recorded.
 4. **Risk to Enterprise risk.** Decided (Shared Operations 3): the risk is entered in the enterprise risk register. Still open: no context-map row carries it from Standards to Enterprise risk.
 5. Checks are offered, not forced into pipelines (Shared Operations 3). No context-map row carries shortfall reports from the Technical Team's checks or from Compliance's control testing to Standards.
 6. Requests from the Business Support and Technical Teams have no context-map row.

@@ -19,6 +19,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-075)
 ---
 
 # Product Team innovation intake: capability contract

@@ -16,6 +16,8 @@ sources:
   - tech:catalog/contract/pipeline-tooling-provision
   - pt:catalog/contract/release-planning-and-rollback
   - pt:catalog/contract/release-deployment
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-075)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Release and roll-back practice
@@ -68,6 +70,8 @@ Not settled; each is an open question:
 - The route by which a practice reaches DevOps (Open questions 2).
 - How the team agrees a release carrying higher risk, consensus or a delegated call: the Product Team's own gap (`pt:journey/production-release`, stage 1), which no practice offered here settles (Open questions 4).
 
+Settled by the open register (9 December 2026): a lesson from a release or roll-back incident comes directly into this capability as an input on the DevOps row "pipeline tooling, CI checks", two-way (tech-075); the roll-back tooling is released as pipeline tooling, directly, versioned with Semantic Versioning and approved by a Pipeline tooling engineer other than the builder (Delivery Practices & Tooling 4; tech-033).
+
 ## Rules it depends on
 
 - [Tools-development sandboxes are non-production](../policies/tools-development-sandboxes-are-non-production.md) (Technical Team, draft), point 1: the roll-back tooling is built and tested only there; nothing runs in production.
@@ -95,9 +99,9 @@ None is needed. A practice describes how releases are planned, judged and rolled
 
 1. **Who accepts a practice.** *Proposed:* the Pipeline tooling engineer, the accountable role. The graph gives the Reliability practice engineer "deployment-risk judgement and roll-back criteria"; whether that role's agreement is needed before a practice is offered is not recorded. For the steward: it changes the outcome of the first scenario.
 2. **Route to DevOps.** The row "pipeline tooling, CI checks" carries tooling and checks; whether practices also travel on it is not recorded (also `pt:catalog/contract/release-planning-and-rollback`, open question 5). Needs agreement from `pt-product-development`.
-3. **Lessons from failed releases.** The adoption journey starts from a failed or risky release in a Product Team and "comes from" a post-incident review in SRE; no context-map row carries a lesson from SRE into CI/CD practices & pipeline tooling (compare `pt.undecided.incident-lessons-to-technical-team-not-agreed`).
+3. *Closed* (open register, tech-075): a lesson from a release or roll-back incident goes directly into this capability as an input, the same route Delivery Practices & Tooling 3 gives for reliability incidents, with no Product Team innovation intake. It arrives on the existing DevOps row "pipeline tooling, CI checks", marked two-way ("lessons from release incidents back"). Needs agreement from `pt-product-development`. Earlier text: The adoption journey starts from a failed or risky release in a Product Team and "comes from" a post-incident review in SRE; no context-map row carried a lesson from SRE into CI/CD practices & pipeline tooling.
 4. **Higher-risk releases.** How a Product Team agrees a release carrying higher risk is the Product Team's undecided gap; a practice may describe options but cannot decide it.
-5. **Roll-back tooling and Pipeline tooling provision.** Whether the roll-back tooling is released here or as a release of pipeline tooling through Pipeline tooling provision (same subdomain), and how it is versioned (`tech.undecided.pipeline-tooling-release-practice-not-defined`).
+5. *Closed* (Delivery Practices & Tooling 4, applied here under open register tech-033): the roll-back tooling is pipeline tooling. CI/CD practices & pipeline tooling releases it directly to Product Teams on the "pipeline tooling, CI checks" row, versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder. Earlier text: whether the roll-back tooling is released here or through Pipeline tooling provision, and how it is versioned (`tech.undecided.pipeline-tooling-release-practice-not-defined`, no longer used by this capability).
 6. **Line with Reliability practice guidance and Incident practice guidance** (Reliability & observability practices): roll-back during an incident is part of the team's incident handling; which capability's practice covers it is not recorded.
 7. **Withdrawing a superseded practice:** no source.
 8. **Role question, parked:** who holds the Pipeline tooling engineer role is for the Management domain map's open questions.

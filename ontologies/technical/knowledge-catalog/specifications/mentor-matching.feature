@@ -13,8 +13,9 @@
 # The order "assessment, then match, then plan" and the two acceptances as the only approval rest on
 # Talent Development 8; the service to Product Teams rests on Talent Development 10.
 # Not covered, because undecided: what the person does when no experienced mentor is available; what
-# makes a mentor experienced or suited; a pairing that ends or changes; what a match for a member a
-# Product Team hired directly is made from; whether a pairing touches the Mentor's TMLU.
+# makes a mentor experienced or suited; a pairing that ends or changes; whether a pairing touches the
+# Mentor's TMLU. What a match for a member a Product Team hired directly is made from is decided
+# (open-register/FINAL-SET.md, tech-060).
 # See Open questions in capabilities/mentor-matching.md.
 Feature: Mentor matching
 
@@ -59,3 +60,12 @@ Feature: Mentor matching
     When a pairing is proposed and the Mentor and the member accept it
     Then the member has a Technical Team mentor
     And the member remains a member of the Product Team
+
+  Scenario: A match for a member a Product Team hired directly is made from the request only
+    Given a Product Team has asked for a Technical Team mentor for a member it hired directly
+    And the request carries the member's role and responsibilities, what the team asks mentoring for, the team's availability and the member's own agreement
+    When a pairing is proposed
+    Then the pairing is made from the request only
+    And no TMLU content and no Technical Team assessment is used
+    And the member's own stated goals are used only if the member agrees
+    And a capability assessment is run only with the member's agreement

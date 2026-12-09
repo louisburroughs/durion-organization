@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
 ---
 
 # Key dependency tracking: capability contract
@@ -43,6 +44,7 @@ Promises the team that every place where its product's operation, knowledge or c
 | That a dependency is reduced | That a listed dependency is shared or documented and cover is in place | Product succession & continuity | no |
 | The critical accounts identified | Which critical accounts rest with one holder or one team | Workplace technology & support, Management Team (graph edge; `pt:journey/production-access`, stage 3). No context-map row carries it (open question 1) | Open: whether it names the holder |
 | The product's continuity risk | That support of the product depends on a single holder | Enterprise risk, Management Team (graph edge; `mgmt:journey/break-glass-access`, stage 2). No context-map row carries it (open question 1) | Open: whether it names the holder |
+| The residual key-person dependency | That support of the product still rests with a single holder after the agreed remedies; an aggregate, with no personal data and no member named (open register, pt-030) | Project management, as an input to the team's risk report (`pt:capability/team-risk-reporting`); the row Product succession & continuity to Project management is drawn by the cartographer | no |
 | What remains covered | Which responsibilities and product knowledge are still covered, and by how many members, when a team has lost most of its people | Portfolio steward, Product portfolio management, Management Team (`mgmt:catalog/contract/product-team-rebuilding`, Inputs). No context-map row carries it; what it holds is Open (open question 2) | yes (it concerns the remaining members) |
 
 ## Preconditions

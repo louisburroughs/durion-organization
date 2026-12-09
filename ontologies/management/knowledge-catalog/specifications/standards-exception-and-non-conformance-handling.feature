@@ -6,7 +6,8 @@
 #          ontologies/management/domain-models/context-map.md (Product Teams to Standards, exception requests; Technical
 #          Team to Standards, advice), ontologies/management/knowledge-graph/graph.yaml (description, relates_to edges),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-068)
 # Not covered, because undecided: conditions, end dates and review of exceptions; requests from teams other
 # than Product Teams.
 # See Open questions in capabilities/standards-exception-and-non-conformance-handling.md.
@@ -54,6 +55,12 @@ Feature: Standards exception and non-conformance handling
     When it asks for an exception
     Then the request is for Business Support's Security policy & risk
     And Standards does not decide it
+
+  Scenario: The exceptions register is the record Standards keeps
+    Given Standards has decided a team's request for an exception, granted or declined
+    When the decision is recorded
+    Then it is recorded in Standards with its reasons, as the exceptions register
+    And Enterprise risk's register holds only the risk entry the exception creates
 
   Scenario: A legal obligation cannot be excepted
     Given a team cannot meet a legal obligation that an approved standard carries

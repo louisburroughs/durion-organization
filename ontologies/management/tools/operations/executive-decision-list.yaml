@@ -35,7 +35,7 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [2, 3]
-    guarantees: [1, 2, 3, 4, 6, 8, 9]
+    guarantees: [1, 2, 3, 4, 6, 8, 9, 10, 11, 12]
     errors:
       - "mgmt.not-permitted.matter-on-executive-decision-list"
       - "mgmt.undecided.listed-decider-party-to-matter"
@@ -48,7 +48,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Who decides a single-executive entry when that executive is a party to the matter is open (entry open question 4); one executive per entry and the joint complaint outcome are settled (Team Management 12)."
+    open_note: "Who decides a single-executive entry when that executive is a party to the matter is open (entry open question 4); one executive per entry and the joint complaint outcome are settled (Team Management 12). The list holds the recorded decisions only, the own-deadlock classification is kept here, and an emergency touching both domains follows guarantee 12 (open register mgmt-085, mgmt-087, mgmt-088)."
 
   - id: "mgmt:operation/executive-decision-list/read-list"
     purpose: "Read the executive decision list in force."

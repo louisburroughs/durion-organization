@@ -122,7 +122,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, the flagged difference and what is to become of it."
     open: true
-    open_note: "Settled: Tax & statutory filings decides each difference, then the books or the billing service configuration are corrected (Finance & Investor Relations 13). Still open: the division with billing provider management, and an operation for Tax & statutory filings' decision (record-difference-decision), which needs a permission added with scripts/generate_tools.py."
+    open_note: "Settled: Tax & statutory filings decides each difference, then the books or the billing service configuration are corrected (Finance & Investor Relations 13). Still open: the division with billing provider management, The operation for Tax & statutory filings' decision is record-sales-tax-difference-decision (open register item mgmt-040); its permission is added with scripts/generate_tools.py."
 
   - id: "mgmt:operation/sales-tax-oversight/list-sales-tax-checks"
     purpose: "List the checks recorded for a period, with their results and the differences flagged."

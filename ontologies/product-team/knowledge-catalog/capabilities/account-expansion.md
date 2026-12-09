@@ -16,6 +16,7 @@ sources:
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-079)
 ---
 
 # Account expansion
@@ -56,7 +57,7 @@ Expansion signals go to Customer feedback & discovery (context map, section 1: "
 Settled by a recorded rule or decision:
 
 - A proposal to the customer agrees no terms. Terms are agreed in [Customer terms negotiation](customer-terms-negotiation.md), and agreed terms bind nobody until the contract is signed under the right authority ([contract signature rule](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md)).
-- The subscription is changed in [Subscription order handling](subscription-order-handling.md), as the plan's rules say, not here (*Expanding an existing customer account*, stage 4).
+- The subscription is changed in [Subscription order handling](subscription-order-handling.md), as the plan's rules say, not here (*Expanding an existing customer account*, stage 5 after the reorder of open register pt-079; setup is agreed first).
 - An expansion is proposed on the plans and prices the team has set ([pricing rule](../policies/prices-and-plans-within-the-team-pricing-limit.md)); this capability sets no price and designs no plan.
 - Findings from [Customer analysis](customer-analysis.md) are evidence and decide nothing (that contract's promise): an opportunity is pursued only by a person's decision.
 - **Setup for an expansion.** Only an expansion that needs new configuration, data migration or integration goes through setup. Customer success & accounts asks Customer onboarding & education for it, and the scope is confirmed there; the setup is agreed before the subscription changes (steward survey, Go-to-Market 15); training follows the customer's acceptance of the setup, as for a new customer (Decisions from review, steward survey, Customer Experience 2). An expansion that needs none is not set up, and the customer stays with Customer success & accounts throughout.
@@ -95,6 +96,6 @@ Not settled; each is an open question:
 2. Settled (steward survey, Go-to-Market 15): an upgrade a customer makes by itself under the plan's rules goes straight to Subscription order handling and does not pass through this capability.
 3. What happens to an opportunity that needs something no set plan offers: a matter for Plan and subscription design, a non-standard term, or closed.
 4. What use of a customer's usage data to propose an expansion is permitted, and what the customer must be told. Any privacy or marketing law on it (US federal and the customers' states, which are not listed; then Canada, federal and provincial) is not in the RAG, and no legal point is stated here. No privacy requirement is published to this subdomain.
-5. Settled (steward survey, Go-to-Market 15): pursuing an expansion that commits the team's capacity needs the team's consensus. Still open: which expansions commit capacity, and where the consensus is recorded (additional setup and training follow in *Expanding an existing customer account*, stage 5; the graph puts setup after the subscription change, which Go-to-Market 15 reverses).
+5. Settled (steward survey, Go-to-Market 15): pursuing an expansion that commits the team's capacity needs the team's consensus. Still open: which expansions commit capacity, and where the consensus is recorded (in *Expanding an existing customer account* the additional setup is now stage 4, the change of the subscription stage 5 and training stage 6, as Go-to-Market 15 fixes; open register, pt-079).
 6. What follows when a customer accepts a proposal and then withdraws.
 7. Settled (steward survey, Go-to-Market 15): an expansion that falls at a renewal is one request with the renewal, through Sales & customer contracts.

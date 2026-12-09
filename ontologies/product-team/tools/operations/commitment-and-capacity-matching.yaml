@@ -161,11 +161,11 @@ operations:
       on_behalf_of: required
     approval:
       required: true
-      approver_role: "pt:role/work-coordinator"
+      approver: "the member concerned"
       moment: before_effect
-      what_is_approved: "The member's own agreement to the match is the approval before effect (conflict 9, OUTCOME.md). The graph has no role id for a team member as such, so the role named here is only the one that may record the match: its recording is optional, approves nothing and overrides no member."
+      what_is_approved: "The agreement of the member whose commitment it is (and of the covering member, for a cover arrangement) is the approval before effect (conflict 9, OUTCOME.md; open register, pt-039). The approver is stated as 'the member concerned' with no role id: a role id for a team member as such is a role question (R), parked in Management open question 7. The Work coordinator may record the match; recording is optional, approves nothing and overrides no member. The mode stays ai-led-human-approved."
     open: true
-    open_note: "Settled by conflict 9 (ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md): the member's agreement is the approval. Which role records a match is still open (contract open question 7)."
+    open_note: "Settled by conflict 9 (ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md) and pt-039 (open register): the member's agreement is the approval, recorded with the approver 'the member concerned' and no role id. Which role records a match is still open (contract open question 7)."
 
 open_questions:
   - "No event is written: who does what comes from Responsibilities & TMLUs and the matches stay in Project management, both inside the Management domain; no cross-domain contract is involved."

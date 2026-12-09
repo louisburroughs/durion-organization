@@ -10,11 +10,11 @@
 #          mgmt:journey/cross-team-emergency),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 2),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
 # rules: mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk,
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name
-# Not covered, because undecided: the criteria for declaring; who takes a binding decision when an emergency
-# touches both the CEO's and the CTO's domain; what the binding decisions may cover beyond their duration;
+# Not covered, because undecided: the criteria for declaring; what the binding decisions may cover beyond their duration;
 # where the review afterwards sits; what a notice of a loss must hold.
 # See Open questions in capabilities/emergency-declaration-and-coordination.md.
 Feature: Emergency declaration and coordination
@@ -62,6 +62,22 @@ Feature: Emergency declaration and coordination
     When the one whose domain it is is unavailable
     Then the other takes the binding decision
     And the record shows who took it
+
+  Scenario: An emergency that touches both domains is decided part by part, and the shared part together
+    Given an emergency is declared and recorded in Enterprise risk
+    And it touches both the CEO's and the CTO's domains
+    When binding decisions are needed
+    Then the CEO and the CTO each decide the part in their own domain
+    And they decide the shared part together by consensus, for the emergency's duration only
+    And Governance tells the board at once
+    And the decisions are reviewed afterwards as for any emergency decision
+
+  Scenario: A shared part the founders cannot agree in time goes to the board
+    Given an emergency touches both the CEO's and the CTO's domains
+    And the CEO and the CTO cannot agree the shared part in the time the emergency allows
+    When the shared part is still to be decided
+    Then it goes to the board, which is the tie-breaker for the founder-level pair
+    And nothing is recorded as binding on the shared part until the board decides
 
   Scenario: A binding decision cannot require the Technical Team to run anything in production
     Given an emergency is declared and recorded in Enterprise risk

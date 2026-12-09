@@ -16,6 +16,8 @@ sources:
   - bss:catalog/contract/tmlu-negotiation
   - bss:catalog/contract/tmlu-record-keeping
   - bss:catalog/contract/tmlu-commitment-mediation
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-073)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-085)
   - bss:catalog/contract/escalation-process-history
   - mgmt:catalog/invariant/only-management-ends-employment
   - ontologies/business-support/domain-models/domain-map.md
@@ -109,7 +111,8 @@ Edges to capabilities of `bss:journey/unfulfilled-commitment-resolution` only. P
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/tmlu-negotiation` | requires | `bss:capability/tmlu-review` | Stage 1 before stage 2: a missed commitment is renegotiated only after a held review (guarantee 9; TMLU negotiation contract, precondition 4; steward survey, Team Management 7). Replaces the earlier `precedes`; listed for the graph |
-| `bss:capability/tmlu-review` | precedes | `bss:capability/tmlu-commitment-mediation` | Stage 1 before stage 3 ("after direct discussion and renegotiation", context map, section 1). Mere order: whether the earlier steps are a condition of conflict coaching is undecided (`bss:catalog/contract/tmlu-commitment-mediation`, precondition 3 and open question 1) |
+| `bss:capability/tmlu-review` | precedes | `bss:capability/disagreement-mediation` | Stage 1 before stage 3 ("after direct discussion and renegotiation", context map, section 1). Mere order, not `requires`. The edge moves from `bss:capability/tmlu-commitment-mediation`, folded into `disagreement-mediation` (steward survey, Coaching & Advice 8; FINAL-SET.md, bss-085). Whether the earlier steps are a condition of conflict coaching stays open (`bss:catalog/capability/disagreement-mediation`, open question 9) |
+| `pt:capability/tmlu-review` | precedes | `pt:capability/deadlock-escalation` | For an unfulfilled commitment only, not `requires`; the edge the other way round is not drawn (FINAL-SET.md, pt-073). Direct discussion in the review, then renegotiation, then consensus facilitation and escalation (steward survey, Team Management 7). Listed for the Product Team graph |
 
 Not reported, because the sources show no more than the order of the stages: an edge to `bss:capability/escalation-to-management-team`, `bss:capability/unresolved-issue-handover` or `mgmt:capability/escalated-deadlock-resolution` (stage 4; the review escalates nothing, guarantee 5), to `bss:capability/escalation-process-history` (how it learns that a direct discussion was held is open), or to `bss:capability/tmlu-record-keeping` (stage 5; it records the outcome of the journey, not the review's result, and whether the result is part of the record is open).
 

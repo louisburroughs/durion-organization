@@ -16,6 +16,7 @@ sources:
   - bss:catalog/capability/access-provisioning
   - bss:catalog/capability/access-revocation
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-058)
 ---
 
 # Privileged access register
@@ -98,6 +99,6 @@ No rule in a catalog says that privileged access must be recorded, or that a sin
 5. **Shared secrets on departure.** Decided (Data Management & Security 9): the team names them in its handover, and Identity & access management changes them at revocation. The register only records holders.
 6. **Access left with no holder.** Decided (Data Management & Security 9): the team finds a second holder before the access is removed. What the register shows if that fails is not recorded.
 7. **Whether the register holds the secrets themselves.** The graph says it records who holds them. Where shared secrets are kept is not recorded.
-8. **Who may read the register.** Decided (Data Management & Security 9): the holding team and Workplace technology & support (for break-glass). Which roles in the holding team is a role question, not recorded.
+8. **Who may read the register.** Decided (Data Management & Security 9): the holding team and Workplace technology & support (for break-glass). Which roles in the holding team is a role question, not recorded. **Where the flag goes** (open register bss-058, decided 9 December 2026): the single-holder flag from this capability goes to Membership & hiring in the Product Team, the Technical Team and the Management Team (the team's side of a departure and its handover); the Management Team's break-glass reader is Workplace technology & support.
 9. **Order at stage 6.** No source orders the register's update against the retirement of the identity or the team's handover.
 10. No outside evidence has been gathered on recording privileged access (US first, then Canada), and no security standard's requirement is cited; see the run notes, `evidence_needed`.

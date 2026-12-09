@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-108)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-079)
 ---
 
 # Customer training delivery: capability contract
@@ -100,7 +101,7 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/subscription-order-handling` | precedes | `pt:capability/customer-training-delivery` | Stage 4 before stage 5. Mere order; no source makes the changed subscription a condition of training |
+| `pt:capability/subscription-order-handling` | precedes | `pt:capability/customer-training-delivery` | Stage 5 (change of the subscription) before stage 6 (training) of `pt:journey/account-expansion`, after the reorder of open register pt-079. Mere order; no source makes the changed subscription a condition of training |
 | `pt:capability/customer-onboarding` | precedes | `pt:capability/customer-training-delivery` | Training follows acceptance in an expansion as for a new customer (steward survey, Customer Experience 2); replaces the earlier `parallel_with`; reported once, from Customer onboarding's contract |
 
 ## Links
@@ -119,5 +120,5 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 4. Where course material becomes publishing catalog content outside the team, and whether it passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance` on the gate.
 5. Whether training must be covered by the customer's agreed terms.
 6. The boundary with Help content currency for revising training.
-7. Settled (Customer Experience 2): training follows acceptance; the graph's stage 5 of `pt:journey/account-expansion` still holds both.
+7. Settled (Customer Experience 2; open register, pt-079): training follows acceptance; in `pt:journey/account-expansion` setup is stage 4, the change of the subscription stage 5 and training stage 6.
 8. A request for training from Product launch coordination; no context-map row. Needs agreement from `pt-go-to-market`.

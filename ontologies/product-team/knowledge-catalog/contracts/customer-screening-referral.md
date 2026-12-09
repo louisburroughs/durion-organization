@@ -18,11 +18,13 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-023)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-066)
 ---
 
 # Customer screening referral: capability contract
 
-Promises Compliance (Management Team) that a prospective customer is referred to it for trade screening before terms are agreed, and that a blocked result binds the team; promises the team that the result is recorded in Sales & customer contracts and tells it whether signature and activation may go ahead. It screens nobody and states no law. The grouping of inputs and outputs is *Proposed*.
+Promises Compliance (Management Team) that a prospective customer is referred to it for trade screening before the contract is signed or the subscription activated (terms may be negotiated while the result is pending), and that a blocked result binds the team; promises the team that the result is recorded in Sales & customer contracts and tells it whether signature and activation may go ahead. It screens nobody and states no law. The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -41,7 +43,7 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 
 ## Preconditions
 
-1. A prospective customer is known to Sales & customer contracts and terms are not yet agreed with it (entry, "Starts when"; scenario "A prospective customer is referred to Compliance for trade screening").
+1. A prospective customer is known to Sales & customer contracts and no contract is yet signed or subscription activated for it (entry, "Starts when"; scenario "A prospective customer is referred to Compliance for trade screening").
 2. Compliance runs the screening (`mgmt:capability/sanctions-and-export-screening`; Product Team domain map, Decisions from review, trade compliance).
 
 ## Guarantees
@@ -52,6 +54,7 @@ Promises Compliance (Management Team) that a prospective customer is referred to
 4. A pending or missing result does not stop negotiation, but no contract is signed and no subscription is activated until the result is clear ("Negotiation may go on while a match is pending"; steward survey, Go-to-Market 2).
 5. A blocked result binds the team: the opportunity is closed and nothing is signed or activated for the prospect ("A blocked result closes the opportunity"; steward survey, Go-to-Market 2).
 6. A self-service sign-up is not billed and no subscription is activated for it until its result is clear ("A self-service sign-up is not billed until its result is clear"; steward survey, Go-to-Market 2).
+7. When the result is blocked, Sales & customer contracts tells the prospect one fixed message: Durion cannot go ahead with the sale. It gives no reason, no screening detail and no result. Any question from the prospect is referred to Compliance and not answered by Sales. The opportunity is closed ("A blocked prospect is told one fixed message"; open register pt-023). Compliance approves the wording once, Business Support's Legal advises on it, and the Product Team does not set it alone. The wording is not fixed here: what may be disclosed to a blocked party is a legal question that needs outside evidence (open register, E).
 
 ## Error behaviour
 

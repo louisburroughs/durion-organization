@@ -230,6 +230,51 @@ operations:
     open: false
     open_note: ""
 
+  - id: "mgmt:operation/supplier-risk-and-exit-planning/record-vendor-return"
+    purpose: "Record that a vendor every product depends on is returned to the Technical Team, either because a vendor check failed or because the vendor will not sign on acceptable terms, and why."
+    kind: command
+    when_to_use: >-
+      Use it when a vendor every product depends on has failed the supplier risk assessment, the exit plan or the
+      vendor security and privacy check ("returned: checks failed"), or has passed the checks but will not sign on terms
+      the corporation can accept ("returned: terms not agreed"). The two reasons are recorded apart.
+    when_not_to_use: >-
+      Do not use it for a Product Team's own vendor or for the corporation's own purchase (that returns to selection).
+      It selects no replacement, contracts nothing and decides no exit; a vendor Procurement would merely prefer to replace is
+      offered to the Technical Team only as a candidate, never as a return.
+    inputs:
+      - fact: "The vendor returned"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+      - fact: "The reason: the failed check, or terms not agreed, and why"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The return of the vendor, with the failed check or the terms not agreed and why"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
+        note: "Carried on the existing Procurement row to the Technical Team (Component sourcing, build or buy) and its cross-domain contract; received by the re-recommendation path of tech:capability/shared-vendor-selection. No new event (mgmt-060)."
+    preconditions: [1, 2]
+    guarantees: [5, 11]
+    errors:
+      - "mgmt.not-permitted.product-team-own-vendor"
+      - "mgmt.not-permitted.shared-vendor-not-evaluated-by-technical-team"
+      - "mgmt.not-ready.vendor-checks-not-passed"
+    permission: "mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return"
+    callers:
+      roles:
+        - "mgmt:role/corporate-buyer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "mgmt:role/corporate-buyer"
+      moment: before_effect
+      what_is_approved: "That the vendor is returned to the Technical Team, for the reason recorded."
+    open: false
+    open_note: ""
+
   - id: "mgmt:operation/supplier-risk-and-exit-planning/read-supplier-risk-position"
     purpose: "Tell what supplier risk assessment and exit plan stand as accepted for a vendor, or what they are waiting for."
     kind: query

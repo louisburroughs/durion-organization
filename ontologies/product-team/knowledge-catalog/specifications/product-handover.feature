@@ -11,10 +11,11 @@
 #          "Handing a product to cover when the team cannot run it");
 #          ontologies/management/domain-models/journey-map.md ("Rebuilding a Product Team", stage 4);
 #          ontologies/product-team/knowledge-graph/graph.yaml (candidate capability and its mode);
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11, 14 and 15)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 11, 14 and 15);
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-059)
 # The rebuild scenario rests on the candidate journey mgmt:journey/product-team-rebuild alone: the graph's description of
 #          the capability names a transfer and cover, not a rebuild (capability entry, open question 1).
-# Not specified because undecided: who confirms that receivers are ready; whether customer contracts, vendor arrangements,
+# Not specified because undecided: which role holds the confirmation that receivers are ready (a role question); whether customer contracts, vendor arrangements,
 #          budget and profit participation pass by this capability; how long the on-call and access overlap lasts; the
 #          hand-back from cover; a handover to a buyer outside Durion; what personal data may pass.
 Feature: Product handover
@@ -59,6 +60,14 @@ Feature: Product handover
     When a person confirms that the receivers are ready
     Then the handover is confirmed
     And if any of the four is missing, the handover is not confirmed
+
+  # Open register, pt-059. Which role holds the confirmation stays a parked role question (R).
+  Scenario: Product handover records the confirmation and Product portfolio management records only the completed transfer
+    Given the Management Team has decided to transfer the product to a receiving team
+    When a person confirms in Product handover that the receivers are ready on the four conditions
+    Then Product handover records the confirmation
+    And Product portfolio management records only that the transfer is complete, at stage 7 of the product transfer journey
+    And Product portfolio management does not confirm that the receivers are ready
 
   Scenario: On-call and access overlap during a transfer
     Given the Management Team has decided to transfer the product to a receiving team

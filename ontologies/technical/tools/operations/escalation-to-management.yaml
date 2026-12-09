@@ -153,7 +153,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the team resolves the issue itself or still cannot reach consensus after the matter is returned is open (contract open question 9). The outcome is direction for every matter (Team Management 3)."
+    open_note: "What follows when the team resolves the issue itself is open (contract open question 9). If the team still cannot reach consensus after the matter is returned, there is no second escalation: the status quo stands and the matter goes to The Board with each member's position (open register tech-066; no operation records that hand-over to The Board). The outcome is direction for every matter (Team Management 3)."
 
   - id: "tech:operation/escalation-to-management/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."

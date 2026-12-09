@@ -59,7 +59,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "No measure of experienced or suited is recorded (contract open question 1); what happens when nobody is available is open (contract open question 2); what a match for a member a Product Team hired directly is made from is open (contract open question 4)."
+    open_note: "No measure of experienced or suited is recorded (contract open question 1); what happens when nobody is available is open (contract open question 2). A match for a member a Product Team hired directly is made from the team's request only (tech-060, FINAL-SET.md)."
 
   - id: "tech:operation/mentor-matching/propose-pairing"
     purpose: "Propose a pairing of a person in development with a Mentor, for the acceptance of both."

@@ -12,6 +12,9 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - mgmt:rag/research-note-background-checks
   - mgmt:rag/research-note-employment-eligibility
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-093)
 ---
 
 # Offer of employment
@@ -47,11 +50,11 @@ A team has handed over the person it has selected for a published role, and inta
 
 The selected person has accepted the offer, and intake has been told so; or the person has declined it.
 
-## Proposed order
+## Order
 
-**To be decided.** The steward left the order open on 4 December 2026: it does not change much in the journey. `mgmt:journey/new-hire-employment` lists the offer as stage 2 without fixing whether it comes before or after the checks and approval. What follows is the proposal and its alternative, kept for when the order is decided.
+**Decided (open register mgmt-094, confirmed 9 December 2026): the offer is conditional and comes first.** The order is: new-hire intake receives the selected person; the offer of employment, conditional on the published conditions of employment, and its acceptance; eligibility verification and the background check; hire approval on the published conditions only; the employment agreement; hand-over to the team on the first day. The list below was the earlier proposal (checks and approval, agreement, then eligibility); where it differs from this order, this order holds. The stage numbers of `mgmt:journey/new-hire-employment` are for the Management steward to set (see the notes of this apply).
 
-**Proposal.** The decision leaves open where the offer falls. Proposed order for `mgmt:journey/new-hire-employment` (nine stages; today the journey has eight and no offer stage):
+**Earlier proposal (superseded in the details above, kept for its evidence).** Proposed order for `mgmt:journey/new-hire-employment` (nine stages; today the journey has eight and no offer stage):
 
 1. Receipt of the selected hire from the team.
 2. **Offer of employment on the team's selection, conditional on the published conditions of employment, and its acceptance** (new).
@@ -78,13 +81,15 @@ What the evidence says about the order (evidence, not policy and not legal advic
 - Canada (federal): no US-style disclosure and pre-adverse-action sequence was found, and meaningful consent to collection is generally needed (`mgmt:rag/research-note-background-checks`, finding 16); the employer asks for the Social Insurance Number within three days after employment begins (`mgmt:rag/research-note-employment-eligibility`, finding 20). Neither fixes the order of offer and check. Provincial law, which governs most employment, was not researched.
 - Beyond the US and Canada the order would need its own check; not researched.
 
-The alternative order: receipt, checks and approval, then an unconditional offer, then the agreement, then eligibility. It keeps every recorded decision too. It makes the offer and the agreement nearly one step, runs the background check on a person who holds no offer, and depends on the state rules noted above. Neither order is decided.
+The alternative order (receipt, checks and approval, then an unconditional offer, then the agreement, then eligibility) is not taken (mgmt-094).
 
 ## Exceptions
 
 Settled by a recorded decision:
 
-- A published condition of employment is not met after the offer is made: intake declines the hire on that condition and on no other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)), and no employment agreement is prepared. *Proposed:* the offer is conditional on the published conditions, so it then does not lead to employment.
+- A published condition of employment is not met after the offer is made: intake declines the hire on that condition and on no other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md)), and no employment agreement is prepared. The offer is conditional on the published conditions, so it lapses by its own condition (open register mgmt-095).
+- Eligibility is not verified: intake declines the hire on that published condition and on no other ground; the conditional offer lapses by its own condition; no employment agreement is prepared and nothing is handed to the team. The team is told the hire does not proceed and its hiring journey returns to selection, then sourcing (Product Team route). The legal effect on an offer already accepted is evidence, not decided here (open register mgmt-095).
+- Every journey that reaches new-hire intake for a person new to Durion as an employee (any team's hire, a new venture's first members, a team rebuild, a placed new hire) uses the offer, the published conditions and eligibility verification. A transfer between teams or a member exchange involves no new employment and uses none of them; it goes through Advancement outcome intake (open register mgmt-093).
 
 Not settled; each is an open question:
 
@@ -131,13 +136,13 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 ## Open questions
 
-1. Where the offer falls in the order of checks, approval and agreement. The decision leaves it open; the order above is a proposal and the alternative is set out beside it.
-2. The decision on order says the employment agreement is signed only for an approved hire "so no agreement exists that might have to be undone". In the proposed order an accepted conditional offer exists before the approval. Whether such an offer counts, in law, as an agreement that would have to be undone when a condition is not met is not in the RAG and depends on the US state (and, in Canada, the province). A point for the steward, not resolved here.
+1. **Closed** (open register mgmt-094): the offer is conditional and comes first; see Order.
+2. The decision on order says the employment agreement is signed only for an approved hire "so no agreement exists that might have to be undone". In the decided order an accepted conditional offer exists before the approval. Whether such an offer counts, in law, as an agreement that would have to be undone when a condition is not met is not in the RAG and depends on the US state (and, in Canada, the province). A point for the steward, not resolved here.
 3. Whether the offer is a capability of its own (proposed) or part of intake or of employment agreements.
 4. Which role may make an offer that binds the corporation. The list of who may sign for or bind the company sits with Governance; a role question (Management domain map, open question 7). Needs agreement from `mgmt-strategy-governance`.
 5. What the offer states beyond the published role, base pay and conditions (a start date, the team, the work location, benefits), and how long it stays open.
 6. What the team is told and when: that the offer was made, accepted or declined. The acceptance is personal data held in Talent acquisition.
 7. What happens when the person declines, does not answer, or asks for other terms, and what then happens to the vacancy and the team's selection.
 8. Whether an offer can be made while no condition of employment is published (the same question is open for the approval).
-9. Whether the other journeys that use intake (the other teams' hiring, a new venture's first members, a team rebuild, a transfer or member exchange) use this capability.
+9. **Closed** (open register mgmt-093): every journey that reaches intake for a person new to Durion as an employee uses it; a transfer or member exchange does not.
 10. No state model is written: the states of an offer (made, accepted, declined, lapsed) are not recorded.

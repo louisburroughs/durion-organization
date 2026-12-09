@@ -28,6 +28,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-079)
 ---
 
 # Customer onboarding: capability contract
@@ -125,7 +126,7 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `pt:capability/subscription-order-handling` | precedes | `pt:capability/customer-onboarding` | Stage 4 before stage 5. Not `requires`: precondition 1 also holds for a new account, and how the changed subscription reaches this subdomain is open |
+| `pt:capability/customer-onboarding` | precedes | `pt:capability/subscription-order-handling` | In `pt:journey/account-expansion` the additional setup is stage 4 and the change of the subscription stage 5: setup is agreed before the subscription changes (steward survey, Go-to-Market 15; open register, pt-079). Replaces the earlier edge in the other direction ("Stage 4 before stage 5"). Not `requires`: the setup is only agreed first, and an expansion goes through setup only when it needs it |
 | `pt:capability/customer-onboarding` | precedes | `pt:capability/customer-training-delivery` | Training follows acceptance in an expansion as for a new customer (steward survey, Customer Experience 2); replaces the earlier `parallel_with` report. Not `requires`: training also starts from other journeys |
 
 ## Links
@@ -143,7 +144,7 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 3. Settled (Customer Experience 1): at acceptance plus first training.
 4. How the agreed terms reach Customer onboarding & education; no context-map row from Sales & customer contracts or Pricing & subscriptions.
 5. Which rules govern the customer's data on its way to migration. No law is stated; US federal and state law (states not listed) and Canadian federal and provincial law would bear on it and no source is in the RAG.
-6. Settled (Customer Experience 2): training follows acceptance in both journeys; the graph's stage 5 of `pt:journey/account-expansion` still holds both.
+6. Settled (Customer Experience 2; open register, pt-079): training follows acceptance in both journeys, and in `pt:journey/account-expansion` the stages are now setup (4), change of the subscription (5) and training (6), as Go-to-Market 15 fixes.
 7. What Product engineering hands back. Settled (steward survey, Product Development 9): an integration is approved by the Product engineer role and deployed by DevOps through Release deployment before it is handed back. Still open: what the hand-back carries.
 8. Who grants the customer's users access to the environment.
 9. No context-map row from Customer onboarding & education to Customers.

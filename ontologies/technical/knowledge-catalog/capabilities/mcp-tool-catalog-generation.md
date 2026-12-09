@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
 ---
 
 # MCP tool catalog generation
@@ -108,7 +109,7 @@ None is needed. A generator reads the descriptions and permission entries of a p
 
 1. **An operation with no permissions entry.** Decided: the generator leaves it out and reports it without stopping delivery (decisions-steward-survey, AI & Agent Engineering 4). To whom the report goes beyond the team running the generator is not recorded.
 2. **Security check before release.** Decided: MCP tool generation tests each version against the permission-mapping rules of an approved standard, and release waits on it (decisions-steward-survey, AI & Agent Engineering 3). Still open: no such standard is approved yet; drafting it is a proposal for Technical standards and Standards. The graph's stage 3 of `tech:journey/mcp-generator-release` still uses Security policy incorporation and keeps its gap. Needs agreement from `bss-data-management-security`.
-3. **Who releases.** Decided: the owning capability approves the build and the release, and every released version is entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Still open: the graph's stage 5 of `tech:journey/mcp-generator-release` still uses Component maintenance and release, and no context-map row carries the register entry or the referral to Business Support. Needs agreement from `tech-architecture-standards`.
+3. **Who releases.** Decided: the owning capability approves the build and the release, and every released version is entered in the one register (decisions-steward-survey, AI & Agent Engineering 8 and 1). Still open: the graph's stage 5 of `tech:journey/mcp-generator-release` still uses Component maintenance and release, and no context-map row carries the register entry (the referral to Business Support's Security operations & incident response and the hand-over of `permissions.yaml` and the access capabilities to Identity & access management are decided as rows, open-register tech-052, still to be drawn in both maps). Needs agreement from `tech-architecture-standards`.
 4. **How the team's exposure decision reaches the generator.** Agent tool exposure decides which capabilities become tools; whether that decision reaches the generator through `permissions.yaml`, another input or the generated catalog's later filtering is not recorded. Needs agreement from `pt-product-ontology`.
 5. **The MCP specification itself is not in the RAG.** What the published specification requires of a tool description is not held as evidence.
 6. **Role question, parked:** who holds the MCP generator maintainer role is a role question for the Management domain map's open questions.

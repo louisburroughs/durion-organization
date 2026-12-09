@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-060)
 ---
 
 # Mentor matching: capability contract
@@ -32,7 +33,7 @@ Promises a person in development, and the Mentor paired with the person, that a 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The recorded assessment | The person's recorded capability assessment, which the match is made from (Talent Development 8) | Onboarding & capability assessment (Capability assessment; the Capability assessor role; `tech:catalog/contract/capability-assessment`, guarantee 4) | yes | always, for a person placed in the Technical Team |
-| A Product Team's request for a mentor | That a Product Team asks for a Technical Team mentor for a member it hired directly (Talent Development 10). No context-map row carries it yet | Membership & hiring (Product Team) | yes | for a member a Product Team hired directly |
+| A Product Team's request for a mentor | That a Product Team asks for a Technical Team mentor for a member it hired directly (Talent Development 10). The request carries the member's role and the responsibilities held in the team, what the team asks mentoring for, the team's availability and the member's own agreement; no TMLU content and no Technical Team assessment (tech-060). The member's own stated goals may be added, if the member agrees. No context-map row carries it yet | Membership & hiring (Product Team) | yes | for a member a Product Team hired directly |
 | Mentors' skills and availability | Which experienced mentors could take the person on, and whether each has availability | Mentor (role); Mentoring & skill growth (mentor capacity, from the Mentors' notices of load and availability) | yes | always |
 | The Mentor's acceptance of the pairing | That the Mentor accepts the proposed pairing | Mentor (role) | yes | to approve |
 | The person's acceptance of the pairing | That the person in development accepts the proposed pairing | The person in development (no role in a graph; entry, open question 8) | yes | to approve |
@@ -61,6 +62,7 @@ Promises a person in development, and the Mentor paired with the person, that a 
 5. Whether each person in development has a mentor is known to Mentor capacity monitoring ("Whether each person in development has a mentor is known"; `tech:catalog/contract/mentor-capacity-monitoring`, precondition 2).
 6. A pairing never makes, changes or ends the employment or placement of the person or of the Mentor ("A pairing leaves employment as the Management Team set it").
 7. A member a Product Team hired directly is matched only on that Product Team's request, as a service; the member stays a member of the Product Team, and matching is not a stage of the Product Team's journey ("A member a Product Team hired directly is matched only on that team's request"; "A Product Team's request for a mentor is served"; Talent Development 10).
+8. A match for a member a Product Team hired directly is made from that team's request only; it uses no TMLU content and no Technical Team assessment, and a Capability assessment is run only with the member's agreement ("A match for a member a Product Team hired directly is made from the request only"; tech-060).
 
 ## Error behaviour
 
@@ -107,7 +109,7 @@ Outside this journey, and so not reported as an edge: Mentor capacity monitoring
 1. What makes a mentor experienced or suited (entry, open question 1). Guarantee 1 names the inputs and no measure.
 2. What happens when no experienced mentor is available (entry, open question 2). `tech.not-found.no-mentor-available` leaves the person without a mentor and promises nothing more.
 3. *Closed (Talent Development 8):* no role other than the Mentor and the person approves a pairing.
-4. *Closed (Talent Development 10):* a member a Product Team hired directly is matched only on that team's request, as a service. Still open: what the match is made from (the member has no Technical Team assessment), and the context-map row and cross-domain contract for the request. Needs agreement from `pt-management`.
+4. *Closed (Talent Development 10):* a member a Product Team hired directly is matched only on that team's request, as a service. *Closed (tech-060):* the match is made from the request only (guarantee 8). Still open: the context-map row and cross-domain contract for the request. Needs agreement from `pt-management`.
 5. Whether a pairing is recorded in the Mentor's TMLU (entry, open question 5).
 6. When a pairing ends or changes (entry, open question 6). The contract covers the first match; release and rematching have no operation.
 7. Whether any law bears on mentoring pairings or their records (entry, open question 10). No source is in the RAG, so no check is in this contract.

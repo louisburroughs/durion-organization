@@ -55,7 +55,7 @@ operations:
     preconditions: [1, 2, 4]
     guarantees: [2, 6]
     errors:
-      - "bss.not-ready.obligation-view-change-not-approved"
+      - "bss.not-ready.obligation-change-not-in-register"
       - "bss.undecided.jurisdictions-involved-not-listed"
       - "bss.undecided.legal-awareness-training-handover-message"
       - "bss.provider-unavailable.legal-expert-service-not-delivered"
@@ -145,7 +145,7 @@ operations:
     guarantees: [1, 4, 5]
     errors:
       - "bss.not-ready.legal-training-content-not-checked"
-      - "bss.not-ready.obligation-view-change-not-approved"
+      - "bss.not-ready.obligation-change-not-in-register"
       - "bss.not-permitted.mandatory-change-declared-in-shared-services-management"
       - "bss.not-permitted.legal-awareness-training-as-a-condition"
       - "bss.undecided.legal-change-to-mandatory-change"

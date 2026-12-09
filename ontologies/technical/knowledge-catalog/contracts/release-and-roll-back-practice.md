@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-075)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Release and roll-back practice: capability contract
@@ -35,7 +37,7 @@ Promises every Product Team that a practice for planning a release, judging its 
 | Deployment-risk judgement and roll-back criteria | Reliability practice's view of how deployment risk is judged and when a roll-back is called for | Reliability practice engineer (`tech:role/reliability-practice-engineer`; graph contributing role; same domain, shared model) | no | Open: whether needed before acceptance (open question 1) |
 | Release health signals | Which signals show that a release is failing, for roll-back decisions | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph contributing role; same domain) | no | when the practice relies on them |
 | The ready sandbox | A tools-development sandbox for building and testing the roll-back tooling | Tools-development sandboxes (`tech:catalog/policy/tools-development-sandboxes-are-non-production`). Open: no context-map row to this subdomain, as in `tech:catalog/contract/pipeline-tooling-provision` | no | when the practice carries tooling |
-| A lesson from a failed or risky release | What a team's release showed about release practice (journey trigger) | Open: no context-map row from the Product Team's SRE (open question 3) | Open | Open |
+| A lesson from a failed or risky release | What a team's release showed about release practice (journey trigger) | DevOps, Product Team, on the existing row "pipeline tooling, CI checks", marked two-way ("lessons from release incidents back"); a direct input, with no Product Team innovation intake (open register, tech-075; needs agreement from `pt-product-development`) | no | when a team shares one |
 | The acceptance or the decline of the practice | The decision on the drafted practice | Pipeline tooling engineer (`tech:role/pipeline-tooling-engineer`; *Proposed*, accountable role) | no | always, before a practice is offered |
 | That the offered practices are asked for | A Product Team looks for the practice and tooling on offer | DevOps, Product Team (`pt:journey/production-release`, stage 1) | no | when a team asks |
 
@@ -45,7 +47,7 @@ Promises every Product Team that a practice for planning a release, judging its 
 | --- | --- | --- | --- |
 | The drafted practice, awaiting acceptance | The draft | Pipeline tooling engineer | no |
 | An offered release and roll-back practice | A practice a Product Team may use to plan, judge and roll back its own releases | Product Teams' DevOps. Open: by which route (open question 2) | no |
-| The release and roll-back tooling | Roll-back tooling the team runs in its own pipeline | DevOps (Product Team), on the row "pipeline tooling, CI checks" (`tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`) | no |
+| The release and roll-back tooling | Roll-back tooling the team runs in its own pipeline, released directly, versioned with Semantic Versioning (Delivery Practices & Tooling 4) | DevOps (Product Team), on the row "pipeline tooling, CI checks" (`tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`) | no |
 | That a practice is offered to no team | That the draft was declined or is not accepted | Whoever drafted or asked for it | no |
 
 ## Preconditions
@@ -64,7 +66,10 @@ Promises every Product Team that a practice for planning a release, judging its 
 5. The release decisions stay with the team: the Technical Team plans, accepts the deployment risk of, deploys and rolls back no release in any product; those are done in the Product Team's Release planning and rollback and Release deployment (scenario "The Product Team plans, accepts the risk of and rolls back its own releases"; `pt:catalog/contract/release-planning-and-rollback`, preconditions 2 and 4, guarantee 6; `pt:catalog/contract/release-deployment`).
 6. An offered practice binds no team; a team uses it by its own choice, and no risk level or roll-back rule in it binds a team unless a standard approved in Standards does (scenario "An offered practice binds no team"; Technical domain map, purpose and Decisions from review, "Who approves technical standards?").
 
-It promises nothing about who must agree a practice besides the accepting role, the route of a practice to DevOps, how lessons from failed releases come in, how a team agrees a higher-risk release, or withdrawing a superseded practice (open questions 1 to 4 and 7).
+7. A lesson from a release or roll-back incident comes into this capability directly as an input, on the row "pipeline tooling, CI checks" marked two-way; it does not pass through Product Team innovation intake (open register, tech-075).
+8. Roll-back tooling a practice carries is released as pipeline tooling: directly to Product Teams, versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder; a tooling release without a Semantic Versioning number is not available (Delivery Practices & Tooling 4; open register, tech-033; `tech.not-ready.pipeline-tooling-release-not-versioned`, `tech.declined.pipeline-tooling-release-approved-by-builder`).
+
+It promises nothing about who must agree a practice besides the accepting role, the route of a practice (as distinct from its tooling) to DevOps, how a team agrees a higher-risk release, or withdrawing a superseded practice (open questions 1, 2, 4 and 7).
 
 ## Error behaviour
 
@@ -82,9 +87,9 @@ Codes marked (existing) are defined in a team's `contracts/errors.md`; the other
 | The capability is asked to require a team to use a practice, or to treat a risk level or roll-back rule in it as binding | `tech.declined.release-practice-is-not-a-requirement` | No team is required to use it (guarantee 6) | A requirement on every team comes only from a standard approved in Standards, proposed through Technical standards |
 | A practice is to be accepted and it is needed whether the Reliability practice engineer must agree first | `tech.undecided.release-practice-checks-before-acceptance` | No practice is offered on an assumed agreement | Stops and raises the open question (open question 1) |
 | A practice is to reach DevOps and it is not recorded whether practices travel on the row "pipeline tooling, CI checks" | `tech.undecided.release-practice-route-to-devops` | The practice stays accepted and unoffered on any unrecorded route; its tooling may travel on the row (guarantee 3) | Stops and raises the open question (open question 2) |
-| A lesson from a team's failed or risky release is to come in and no context-map row carries it | `pt.undecided.incident-lessons-to-technical-team-not-agreed` (existing) | Nothing is taken in on an unrecorded link | Stops and raises the open question (open question 3) |
 | A practice would settle who approves a release, or how a higher-risk release is agreed, in a team | `pt.undecided.release-approval-not-defined` (existing) | Nothing is settled for the team by the practice (guarantee 5) | Stops and raises the open question with the Product Team (open question 4) |
-| It is needed how a release of the roll-back tooling is versioned, or whether it goes through Pipeline tooling provision | `tech.undecided.pipeline-tooling-release-practice-not-defined` (existing) | No tooling is made available on an assumed practice | Stops and raises the open question (open question 5) |
+| A release of the roll-back tooling carries no Semantic Versioning number | `tech.not-ready.pipeline-tooling-release-not-versioned` (existing) | The release is not available (guarantee 8) | Gives it a Semantic Versioning number |
+| The engineer who built the roll-back tooling is asked to approve its release | `tech.declined.pipeline-tooling-release-approved-by-builder` (existing) | The release is not approved (guarantee 8) | Another Pipeline tooling engineer approves |
 
 ## Rules enforced
 
@@ -115,9 +120,9 @@ Not reported: edges with Delivery pipeline operation, Release deployment or Reli
 
 1. Whether the Reliability practice engineer must agree how deployment risk is judged, and the roll-back criteria, before a practice is offered (entry, open question 1; for the steward).
 2. Whether practices, as distinct from tooling, reach DevOps on the row "pipeline tooling, CI checks" (entry, open question 2). Needs agreement from `pt-product-development`.
-3. How a lesson from a team's failed or risky release reaches this subdomain (entry, open question 3).
+3. *Closed* (open register, tech-075): a lesson arrives directly on the row "pipeline tooling, CI checks", two-way (guarantee 7).
 4. How a team agrees a higher-risk release: the Product Team's own gap, which no practice settles (entry, open question 4).
-5. Whether the roll-back tooling is released here or through Pipeline tooling provision, and how it is versioned (entry, open question 5).
+5. *Closed* (Delivery Practices & Tooling 4; open register, tech-033): released as pipeline tooling, directly, Semantic Versioning, approver other than the builder (guarantee 8).
 6. The line with Reliability practice guidance and Incident practice guidance for roll-back during an incident (entry, open question 6).
 7. Withdrawing a superseded practice (entry, open question 7).
 8. No law is stated: whether any law (US federal, the states involved; Canada) or customer contract requires a recorded risk acceptance or roll-back plan for a production release has no source in the RAG.

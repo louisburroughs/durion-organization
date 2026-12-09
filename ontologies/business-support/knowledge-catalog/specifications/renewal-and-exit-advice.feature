@@ -8,7 +8,9 @@
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/contract-renewal-renegotiation-termination, stage 2;
 #          bss:journey/vendor-renewal-or-exit-advice),
 #          bss:catalog/contract/contract-obligation-advice (guarantee 2), pt:catalog/contract/team-vendor-management (guarantee 4),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3 and 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3, 8 and 10),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051, bss-086, bss-091)
 # How long before the notice date the warning is given is not recorded; the last scenario does not state it.
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
@@ -69,3 +71,18 @@ Feature: Renewal and exit advice
     When renewal and exit advice is prepared for the team
     Then the advice takes account of the summary
     And the incident record itself is not read
+
+  Scenario: Advice on exit and data-return terms is given here and the terms are drafted in Contract support
+    Given a team is preparing for the loss of a vendor it depends on
+    And it has asked how to secure exit and data-return terms with that vendor
+    When renewal and exit advice is prepared for the team
+    Then the advice says how to secure exit and data-return terms
+    And Contract support drafts and negotiates the terms
+    And Data loss recovery support takes no part in securing them
+    And what to prepare and whether to ask the vendor stay the team's decision
+
+  Scenario: A vendor that is already failing is advised on the way out
+    Given a team's vendor is already failing
+    When the team asks the Business Support Team for advice on the vendor relationship
+    Then the team receives advice on whether and how to end or move away from the relationship
+    And the team's own dependency and exit plans are drafted and approved in the team's Team vendor exit planning, not here

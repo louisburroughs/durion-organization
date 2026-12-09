@@ -154,7 +154,94 @@ operations:
     open: false
     open_note: "Settled: templates reach the Management Team's Brand & corporate communications too (Marketing & Analytics Enablement 5). A retired template is shown marked retired during its notice period (Marketing & Analytics Enablement 4)."
 
+  - id: "bss:operation/marketing-template-provision/propose-review-outcome"
+    purpose: "At the library's scheduled review, mark each published marketing template to keep, to revise or to retire, for approval."
+    kind: command
+    when_to_use: >-
+      Use it when the scheduled review point is reached and the usage and satisfaction
+      evidence has been gathered. It proposes marks only; no mark stands until a person
+      approves it. A template marked to retire stays readable, marked retired, for a notice period.
+    when_not_to_use: >-
+      It revises no template itself (a revision goes through a new release), adapts no team's
+      template and does not change the service catalog. It does not review methods or
+      training: their own capabilities do that at the same stage.
+    inputs:
+      - fact: "Usage and satisfaction evidence"
+        from: "bss:subdomain/service-usage-demand-reporting"
+        personal_data: false
+        required: always
+        note: "Counts and summaries only. No context-map row carries it to this subdomain."
+      - fact: "Feedback on adapting the templates"
+        from: "bss:role/marketing-analytics-trainer"
+        personal_data: false
+        required: conditional
+        note: "When there is any; about a template, nothing about an individual."
+    outputs:
+      - fact: "Proposed review outcome"
+        to: "bss:role/marketing-methods-steward"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "bss.not-ready.method-review-evidence-not-gathered"
+    permission: "bss:permission/marketing-template-provision/propose-review-outcome"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+        - "bss:role/marketing-analytics-trainer"
+      ai_agent: unattended
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-methods-steward"
+      moment: before_effect
+      what_is_approved: "The marks to keep, to revise or to retire for each published marketing template at the scheduled review."
+    open: true
+    open_note: "The notice period for a retired template (open register bss-106) and who marks a template to retire (contract open question 1) are open. Marking at review is decided (Marketing & Analytics Enablement 4 and 5)."
+
+  - id: "bss:operation/marketing-template-provision/approve-review-outcome"
+    purpose: "Approve the proposed marks of a scheduled review of the marketing templates."
+    kind: command
+    when_to_use: >-
+      Use it when a person holding the approving role has read the proposed marks and the
+      evidence behind them. A template marked to revise stays published as last approved
+      until a revised release is approved; a template marked to retire stays readable,
+      marked retired, for a notice period.
+    when_not_to_use: >-
+      An AI agent never calls it. It approves marks only; it does not update the service
+      catalog itself, which receives the marks.
+    inputs:
+      - fact: "Proposed review outcome"
+        from: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Approved review outcome"
+        to: "bss:subdomain/marketing-methods-training"
+        personal_data: false
+      - fact: "Approved review outcome"
+        to: "bss:subdomain/service-catalog-service-levels"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [5]
+    errors:
+      - "bss.declined.marketing-template-review-not-accepted"
+    permission: "bss:permission/marketing-template-provision/approve-review-outcome"
+    callers:
+      roles:
+        - "bss:role/marketing-methods-steward"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/marketing-methods-steward"
+      moment: before_effect
+      what_is_approved: "The marks to keep, to revise or to retire for each published marketing template at the scheduled review."
+    open: true
+    open_note: "Service catalog & service levels receives all three marks (Marketing & Analytics Enablement 4), but no context-map row carries them yet (contract open question 3), so no event is written."
+
 open_questions:
-  - "No operation marks a template at the library's review (Marketing & Analytics Enablement 4 and 5): an operation to propose and approve the review marks is needed, as the Marketing method library has."
+  - "The review marks are carried by propose-review-outcome and approve-review-outcome (Marketing & Analytics Enablement 4 and 5; open register bss-089); the notice period of a retired template is not recorded (open register bss-106)."
   - "No operation tells teams using a template that it changed or carries a superseded constraint: the route is not set out (contract open question 2)."
   - "No event is written: the rows 'marketing methods, training' carry templates (Marketing & Analytics Enablement 5), but the event needs the cross-domain contracts to list templates first."

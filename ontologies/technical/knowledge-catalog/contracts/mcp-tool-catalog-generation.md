@@ -27,6 +27,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
 ---
 
 # MCP tool catalog generation: capability contract
@@ -51,7 +52,7 @@ Promises every Product Team that uses it that a released generator version turns
 | The released generator version | The version Product Teams may run to generate their own MCP tool catalog | Contracts & MCP tool catalog (Product Team), by the "MCP generators" row; CI/CD practices & pipeline tooling, by the "tool-catalog refresh" row | no |
 | That no version is released | That the release was declined, the permission-mapping test failed, or the approval was withdrawn after a failed validation or packaging | MCP generator maintainer | no |
 | The register entry of a released version | The generator version released, for the one register with the teams that adopt it | Reusable frameworks & components (decisions-steward-survey, AI & Agent Engineering 1). Open: no context-map row yet | no |
-| The referral of an over-granting mapping | That a version's mapping grants more than `permissions.yaml` allows | Business Support's Data Management & Security (decisions-steward-survey, AI & Agent Engineering 3). Open: no context-map row yet | no |
+| The referral of an over-granting mapping | That a version's mapping grants more than `permissions.yaml` allows | Business Support's Security operations & incident response (decisions-steward-survey, AI & Agent Engineering 3; row decided, open-register tech-052, message "Referral of a mapping that grants more than permissions.yaml allows", customer-supplier; to be drawn in both maps). A second hand-over carries `permissions.yaml` and the access capabilities to Identity & access management (same decision; row to be drawn) | no |
 | The report of operations left out | Which operations the generator left out for lacking documentation or a `permissions.yaml` entry, each named, with the catalog marked incomplete | The Product Team running the generator, in its own pipeline (decisions-steward-survey, AI & Agent Engineering 4; Product Team decisions-steward-survey, Product Ontology 8) | no |
 
 ## Preconditions

@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/recruiting-partner-engagement-support
 graph_nodes: [bss:capability/recruiting-partner-engagement-support]
-sources: [bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/specification/recruiting-partner-engagement-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12)]
+sources: [bss:catalog/capability/recruiting-partner-engagement-support, bss:catalog/specification/recruiting-partner-engagement-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10 and 12), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-041), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-074)]
 ---
 
 # Recruiting partner engagement support: capability contract
@@ -24,7 +24,7 @@ Promises a team that has chosen a recruiting partner help to engage it, through 
 | Partner contract draft | The drafted contract | Contract support (Legal), provided by a third-party expert service | no | always |
 | Delegated signature and outside-buying limits | The limits a contract and an order must fit; values not yet defined | Governance (Management Team), published in Service catalog & service levels | no | always |
 | Privacy impact check result | Whether the partner's handling of personal data passed | Privacy & data protection (`bss:capability/data-protection-impact-checks`; People Enablement 10) | no | when the partner will handle personal data |
-| Vendor security check result | Whether the partner meets the vendor security requirements | Data Management & Security; which capability holds the check is for `bss-data-management-security` (People Enablement 10) | no | when the partner will handle personal data |
+| Vendor security check result | Whether the partner meets the vendor security requirements | Security policy & risk (`bss:capability/vendor-security-requirements`; People Enablement 10; open register bss-041) | no | when the partner will handle personal data |
 | Risk acceptance or exception | The owning team's written, time-limited acceptance of the risk within appetite where the policy allows it, or an exception recorded in Security policy & risk | The owning team; Security policy & risk | no | only when a check has failed |
 
 ## Outputs
@@ -75,9 +75,8 @@ No rule entry of People Enablement's own (entry, "Rules it depends on"). The rul
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `bss:capability/recruiting-partner-search` | precedes | `bss:capability/recruiting-partner-engagement-support` | Search ends with the team's choice; engagement starts from a chosen partner |
-| `bss:capability/recruiting-partner-engagement-support` | requires | `bss:capability/data-protection-impact-checks` | *Proposed for the graph (People Enablement 10):* precondition 3. Not yet a graph edge |
-
-The matching `requires` edge to the vendor security check waits until `bss-data-management-security` names the capability that holds it.
+| `bss:capability/recruiting-partner-engagement-support` | requires | `bss:capability/data-protection-impact-checks` | Precondition 3 (People Enablement 10); a graph edge |
+| `bss:capability/recruiting-partner-engagement-support` | requires | `bss:capability/vendor-security-requirements` | Precondition 3; the capability that holds the vendor security check is named (open register bss-041). Edge to add to the graph |
 
 The specification of `bss:capability/preliminary-candidate-screening` has "a recruiting partner the team has engaged" sending a shortlist. That is the partner's output, not this capability's, so no edge to screening is reported.
 
@@ -96,4 +95,4 @@ The specification of `bss:capability/preliminary-candidate-screening` has "a rec
 3. Who is the contracting party on Durion's side, and whether one partner contract can serve several teams (entry, open question 3).
 4. What a partner contract must say about candidates' personal data: privacy requirements not written; outside law not in the RAG (entry, open question 4). That the checks are conditions of engagement is decided (precondition 3).
 5. What happens when the partner withdraws, or Contract support's outside provider cannot deliver: no source.
-6. Which capability holds the vendor security check (People Enablement 10 leaves it to `bss-data-management-security`), and the error code for a failed check.
+6. *Closed (open register bss-041 and bss-074):* the vendor security check is held by `bss:capability/vendor-security-requirements` in Security policy & risk, and the code for a failed check is `bss.declined.recruiting-partner-failed-checks` (defined). A partner who fails is not engaged unless the owning team accepts the risk in writing, or an exception is recorded; nobody accepts a risk above appetite.

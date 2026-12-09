@@ -186,6 +186,6 @@ open_questions:
   - "No event is defined: the context-map row 'readiness' runs between two subdomains of Talent Development, which may share a model, so no cross-domain contract exists or is needed."
   - "No operation can give a finding today: no advancement and transfer criteria are published (contract open question 1)."
   - "No role exists in a graph for the member concerned, so the member's part is an input fact with no caller, and no operation lets a member ask for a review or dispute a finding."
-  - "Nothing passes to the Management Team: findings stay in the Technical Team's own record (Talent Development 5); mgmt:journey/pay-change-after-advancement stage 1 still uses the capability (contract open question 6)."
+  - "Nothing passes to the Management Team: findings stay in the Technical Team's own record (Talent Development 5); the capability leaves stage 1 of mgmt:journey/pay-change-after-advancement (tech-063; the graph edge is the Management steward's to remove)."
   - "A finding lapses after a set period (Talent Development 3); no operation records the lapse, because the period is not set and the code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary (contract open question 4)."
   - "No review of the personal-data flags by Data Management & Security has been done."

@@ -17,6 +17,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-064)
 ---
 
 # Transfer candidate availability
@@ -75,7 +76,7 @@ Not settled; each is an open question:
 
 - Forming the first members of a new Product Team, where no team yet exists to select (Open questions 1).
 - The member does not confirm the profile, or does not want to be put forward (Open questions 4).
-- A ready member stays unselected for a long time: handled in `tech:journey/unselected-ready-member`; what counts as a long time is not defined there.
+- A ready member stays unselected for a long time: handled in `tech:journey/unselected-ready-member`. Decided (tech-064): a ready member left unselected for long is one whose readiness finding still stands (not lapsed), who is listed as available here, and whom no team has selected for the whole of the set period; Advancement and transfer reporting gives the count to the Management Team, not by name. The period is policy content (`tech-089`), not set.
 - A listed member is no longer ready, or leaves the team (Open questions 5).
 
 ## Rules it depends on

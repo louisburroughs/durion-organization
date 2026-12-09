@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/contract-negotiation-support]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/journey-map.md, ontologies/product-team/domain-models/context-map.md, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 5)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)"]
 ---
 
 # Contract negotiation support
@@ -49,7 +49,9 @@ Settled by a recorded source:
 
 Not settled; each is an open question:
 
-- The negotiation is of a sale or spin-off, or of financing documents.
+- The negotiation is of a sale or spin-off.
+
+Settled by the open register (bss-119, confirmed 9 December 2026): Contract support does not support the negotiation of financing documents; financing counsel, instructed by the named Finance & Investor Relations subdomain, handles them, and Legal advises on request and does not instruct. `bss.undecided.transaction-contract-support-scope` is retired for this capability; the sale and spin-off half stays an open question with no code.
 - The outside service cannot deliver a position in time for the negotiation.
 - The counterparty withdraws, or no agreement is reached.
 - The team acts against a position it was given.

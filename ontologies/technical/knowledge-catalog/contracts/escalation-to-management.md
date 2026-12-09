@@ -8,6 +8,7 @@ contract_kind: capability
 capability: tech:capability/escalation-to-management
 graph_nodes: [tech:capability/escalation-to-management]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - tech:catalog/capability/escalation-to-management
   - tech:catalog/specification/escalation-to-management
   - tech:catalog/capability/consensus-decision-making
@@ -64,6 +65,7 @@ Promises the Technical Team's members that an issue they cannot resolve by conse
 6. It resolves nothing itself: the resolution sits in Governance (`mgmt:capability/escalated-deadlock-resolution`; Management domain map, Governance, "resolving escalated deadlocks"). No scenario.
 7. An urgent cross-team issue that cannot wait for consensus is not escalated here; it stays in Emergency referral and response (`tech:capability/emergency-referral-and-response`; Team Management 3). No scenario.
 8. Nothing is escalated on which the team has not failed to reach consensus: a persistent mentor shortfall is carried to the Management Team by Advancement and transfer reporting, not here (Talent Development 6).
+10. If the team still cannot reach consensus after an escalation has returned a matter, there is no second escalation to Governance: nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; Business Support's consensus facilitation may be offered again. It applies to every matter ("A team that still cannot agree after the matter is returned goes to The Board"; open register tech-066).
 9. A failed consensus on a new research agenda takes the same route: the previous agenda stands meanwhile, Business Support's consensus facilitation advises, then Governance gives a new perspective and returns the matter to the team, which must agree itself (Experimentation & Innovation 12).
 
 ## Error behaviour
@@ -120,5 +122,5 @@ No edge to `tech:capability/advancement-and-transfer-reporting`: the persistent 
 6. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.
 7. Which Management role receives and resolves a Technical Team escalation.
 8. How the members' judgement that consensus has failed is reached, and whether one member may escalate.
-9. What happens when the team resolves the issue itself after escalating, and what happens if the team still cannot reach consensus after a hiring decision is returned to it.
+9. What happens when the team resolves the issue itself after escalating. *The second half is closed (open register tech-066):* if the team still cannot reach consensus after a matter is returned to it, there is no second escalation; the status quo stands and the matter goes to The Board with each member's position (guarantee 10).
 10. Guarantee 6 has no scenario.

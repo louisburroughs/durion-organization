@@ -13,6 +13,7 @@ sources:
   - bss:catalog/policy/marketing-and-analytics-methods-and-training-only
   - pt:catalog/contract/marketing-materials-production
   - pt:catalog/contract/campaign-management
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-048)
 ---
 
 # Marketing material compliance check
@@ -25,11 +26,11 @@ Marketing subdomain, Go-to-Market domain, Product Team, by decision: "Checking a
 
 ## Roles
 
-Not set in the graph. The decision names the Product marketer (`pt:role/product-marketer`) as the role that approves campaigns; which role is accountable for this check is a role question, parked.
+Not set in the graph. The decision names the Product marketer (`pt:role/product-marketer`) as the role that approves campaigns and, by the open register (pt-048), approves the release of a checked piece; "Product marketer" is a role name and is not agreed. Which role is accountable for this check is a role question (pt-049), parked.
 
 ## How it is done
 
-Mode and provider are not set in the graph (open question 1). No reason is recorded.
+Mode: AI-led and human-approved, with `deterministic` as a secondary mode. Provider: in-house (open register pt-048, 9 December 2026). The checks run against Business Support's guidance and fixed disclosure and consent checklists; the Product marketer approves release. Mode reason (proposed wording for the graph): "AI checks material against Business Support's advertising and consent guidance and fixed checklists; the Product marketer approves release because published claims bind the team." The realization is not yet proposed by Component sourcing.
 
 ## Starts when
 
@@ -70,7 +71,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Mode, provider and accountable role are not in the graph; no tool design is written until they are.
+1. Settled for mode and provider (open register pt-048): see "How it is done"; the tool design is written (`tools/operations/marketing-material-compliance-check.yaml`). The accountable role stays open (pt-049, a role question).
 2. Which advertising and marketing-consent rules apply, by channel and jurisdiction; the RAG holds no source.
 3. Whether the check also covers material outside campaigns (sales material, launch messages).
 4. What happens to material in circulation that fails a re-check after a flag.

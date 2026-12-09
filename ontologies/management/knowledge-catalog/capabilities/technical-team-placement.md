@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L1)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-062)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-063)
 ---
 
 # Technical Team placement
@@ -55,6 +57,7 @@ Settled by recorded decisions:
 - The role holder decides the placement (unchanged). The Technical Team then admits the placed person by consensus, as "admission to the team"; admission is not a selection and carries no comparison, vacancy, applicant record or screening (conflict 7).
 - A declined placement returns to this capability, as an uncompleted placement (point 1). The role holder decides again: another placement, or the person stays where they are. The person's employment is unchanged, and Employment & separation holds the record only. The Technical Team records the decline with a team-level reason and no comparison of people, in its capability *Placed person admission* (`tech:capability/placed-person-admission`, Membership & hiring), which reaches the decision through consensus decision making and gives a decline to this capability (L1). The decline record is the team-level reason only, not a profile of the person, and a declined person is not marked unfit. No applicant record is created, and the person is not put on a Technical journey on a decline. A further placement into the same team is a new admission consensus, not an appeal.
 - The Technical Team's record of a decline states whether it would consider another ask and what would have to change (L2). This capability does not put the same person to the same team again unless the ask states what has changed against that record; the role holder may still place the person in another team or leave the person where they are. The rule limits the asking, not the person, and keeps no count of declines. Any limit or waiting period is the Technical Team's policy content and is not set here.
+- The graph keeps `mgmt:journey/technical-team-placement` linear, with no new edge or property type: the return of a declined placement is stated in the text of stage 2, which says a decline returns the person to stage 1 and starts nothing, and that a further ask follows the repeat-ask rule above (open register mgmt-062). This capability `precedes` `tech:capability/placed-person-admission`; the Technical graph keeps admission `triggers` this capability for the decline (mgmt-063).
 - A placed person needs no further selection by the Technical Team; a hire the Technical Team selected itself reaches new-hire intake by the Product Team's route and skips placement (steward survey Human Resources 8).
 - Graduates go to Talent acquisition (steward survey Human Resources 8).
 - The Technical Team's assessments, plans and findings about a placed person stay with that team; only outcomes that change the person's role cross to Human Resources by name (steward survey Human Resources 9).
