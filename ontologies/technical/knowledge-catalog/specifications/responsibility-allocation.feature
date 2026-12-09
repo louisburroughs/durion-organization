@@ -60,7 +60,7 @@ Feature: Responsibility allocation
     And the development plan is weighed there, not in the allocation
 
   Scenario: Nothing is allocated to a placed person the team has not admitted
-    Given the Management Team has proposed a person's placement in the Technical Team
+    Given the role holder has decided a person's placement in the Technical Team
     And the Technical Team has not admitted the person by consensus
     When a responsibility is to be allocated to the person
     Then nothing is allocated to the person

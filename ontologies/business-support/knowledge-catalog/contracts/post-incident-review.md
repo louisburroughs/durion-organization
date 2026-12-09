@@ -84,7 +84,7 @@ Edges to capabilities of `mgmt:journey/cross-team-emergency` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Emergency declaration and coordination (`mgmt:capability/emergency-declaration-and-coordination`) | precedes | Post-incident review | Stage 6 (closure) before stage 7. Mere order: closure is undefined (`mgmt.undecided.emergency-closure`), and the review rests on the incident's recovery, not on the closure |
+| Emergency declaration and coordination (`mgmt:capability/emergency-declaration-and-coordination`) | precedes | Post-incident review | Stage 6 (closure) before stage 7. Mere order: Enterprise risk closes the emergency (steward survey Risk & Compliance 1; open register mgmt-099), and the review rests on the incident's recovery, not on the closure |
 | Post-incident review | parallel_with | Post-incident review (Product Team) (`pt:capability/post-incident-review`) | "Joint post-incident review" (`pt:journey/security-incident-product-side`, stage 7); both at stage 7 here and in `bss:journey/security-incident-response` |
 
 Not reported as edges: Enterprise risk register and Continuity plan exercising share stage 7, but no row or source carries lessons from this review to them (entry, open question 2).

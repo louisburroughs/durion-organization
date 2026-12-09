@@ -78,8 +78,8 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   }
   CUST -> SA [label="orders, contracts", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  CUST -> SU [label="support requests", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  CUST -> CS [label="renewals, reviews", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  CUST -> SU [label="support requests; feedback outcomes", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  CUST -> CS [label="renewals, reviews; feedback outcomes", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   PROS -> MK [label="interest, leads", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   PRAC -> KA [label="interviews, observation", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   REF -> KA [label="reference material", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
@@ -89,6 +89,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   BILL -> PS [label="subscriptions, invoices", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   HOST -> DO [label="hosting, services", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   CUST -> OE [label="help content, one source to help centre & in-product help", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=back];
+  CUST -> OE [label="contact with a new customer's people,\narranged for an integration", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   CSYS -> PD [label="integration with a new customer's systems", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   { rank=min; CUST PROS PRAC REF MCH OSP CAND BILL HOST CSYS }
   { rank=same; PD DO RI MK SA PS BA SU CS FD DM KA CA CT UX OE }

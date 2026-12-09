@@ -100,7 +100,6 @@ operations:
       - "bss.declined.conflict-coach-not-a-go-between"
       - "bss.declined.resolution-stays-with-the-people"
       - "bss.undecided.conflict-coaching-engagement-end"
-      - "pt.undecided.resolution-before-removal"
     permission: "bss:permission/disagreement-mediation/record-conflict-coaching-given"
     callers:
       roles:

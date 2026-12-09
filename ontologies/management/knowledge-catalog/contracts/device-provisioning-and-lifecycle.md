@@ -8,6 +8,7 @@ contract_kind: capability
 capability: mgmt:capability/device-provisioning-and-lifecycle
 graph_nodes: [mgmt:capability/device-provisioning-and-lifecycle]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
   - mgmt:catalog/capability/device-provisioning-and-lifecycle
   - mgmt:catalog/specification/device-provisioning-and-lifecycle
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
@@ -61,7 +62,7 @@ Promises the joiner setup that a new employee is issued a working workplace devi
 | The security and access policies for workplace devices are not published | `mgmt.undecided.security-and-access-policies-not-defined` | Open | Stops and raises the open question (entry, open question 5) |
 | The device has to reach a remote worker and no agreed message carries the work location | `mgmt.undecided.device-delivery-location` | Open | Stops and raises the open question (entry, open question 1) |
 | The device is not with the new employee by the first day | `mgmt.undecided.not-equipped-by-first-day` | The hand-over to the team does not wait for the device (Human Resources 6). Open: what follows for the device | Raises the open question (entry, open question 2) |
-| The hire does not go ahead after the device is issued | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.undecided.eligibility-unverified-after-agreement` (existing), passed on | Open: recovery of the device is not covered by this draft | Open (entry, open question 3) |
+| The hire does not go ahead after the device is issued | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.declined.published-condition-not-met` (existing), passed on | Open: recovery of the device is not covered by this draft | Open (entry, open question 3) |
 
 ## Rules enforced
 

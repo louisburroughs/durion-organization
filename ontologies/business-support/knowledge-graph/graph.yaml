@@ -685,17 +685,6 @@ nodes:
       provider: in-house
       mode_reason: "People in conflict need a trusted person, and confidential coaching content should not pass through AI."
     sources: ["bss:catalog/capability/disagreement-mediation", "bss:catalog/contract/disagreement-mediation"]
-  - id: bss:capability/tmlu-commitment-mediation
-    type: Capability
-    label: "TMLU commitment conflict coaching"
-    description: "Coaches and advises the people concerned when a TMLU commitment is not fulfilled, after direct discussion and renegotiation, so they settle it themselves. It is the conflict coaching step before escalation to the Management Team."
-    props:
-      status: candidate
-      basis: map
-      mode: human-only
-      provider: in-house
-      mode_reason: "A last step before escalation, it depends on trust, judgement and confidentiality that need a person."
-    sources: ["bss:catalog/capability/tmlu-commitment-mediation", "bss:catalog/contract/tmlu-commitment-mediation"]
   - id: bss:capability/unresolved-issue-handover
     type: Capability
     label: "Unresolved issue handover"
@@ -1097,10 +1086,10 @@ nodes:
     props:
       status: candidate
       basis: map
-      mode: ai-autonomous
+      mode: ai-led-human-approved
       mode_secondary: [deterministic]
       provider: in-house
-      mode_reason: "Limits and budgets are published rules that can be checked by code; AI explains how a purchase fits within them."
+      mode_reason: "AI prepares the explanation of how a purchase fits within published limits and the team's budget; a person reviews the guidance before it reaches the team (Product Team decision Finance other 16); the limits and budget are checked by code."
     sources: ["bss:catalog/capability/budget-and-limit-guidance", "bss:catalog/contract/budget-and-limit-guidance"]
   - id: bss:capability/purchase-requirements-definition
     type: Capability
@@ -2267,6 +2256,7 @@ nodes:
           gap: "For a remote US workforce the form of a 'walk' (visit to where the work happens) is not defined."
         - name: "Hosting of the walk"
           roles: ["bss:role/improvement-walk-host", "pt:role/work-coordinator", "tech:role/work-coordinator", "mgmt:role/management-work-coordinator", "bss:role/bss-work-coordinator"]
+          gap: "A walk shows only the process: no coaching content and nothing that identifies a member, unless that member agrees (open register bss-049)."
         - name: "Each team's decision on what to adopt"
           roles: ["pt:role/consensus-facilitator", "tech:role/consensus-facilitator", "mgmt:role/management-consensus-facilitator", "bss:role/bss-consensus-steward"]
           gap: "There is no central quality function; adoption is each team's own decision."
@@ -2408,7 +2398,7 @@ nodes:
           roles: ["bss:role/tmlu-facilitator", "pt:role/tmlu-steward", "tech:role/tmlu-steward", "mgmt:role/management-responsibilities-steward", "bss:role/bss-tmlu-record-keeper"]
         - name: "Recording by the team"
           roles: ["pt:role/tmlu-steward", "tech:role/tmlu-steward", "bss:role/bss-tmlu-record-keeper"]
-          gap: "No Management Team TMLU record-keeping capability is in the graph."
+          gap: "The Management Team's own record is kept by mgmt:capability/member-tmlu-record-keeping, a candidate not yet agreed (open register bss-035)."
   - id: bss:journey/quarterly-tmlu-review
     type: Journey
     label: "Quarterly TMLU review"
@@ -4057,9 +4047,8 @@ nodes:
       stages:
         - name: "Search for a provider and programme"
           roles: ["bss:role/marketing-analytics-trainer", "bss:role/people-practice-trainer", "bss:role/sourcing-advisor"]
-          gap: "Whether Business Support buys for itself under its own team budget or through the Management Team's corporate buying is not stated for this case."
         - name: "Contract with the provider"
-          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "bss:role/vendor-security-liaison"]
+          roles: ["bss:role/contract-counsel", "bss:role/delegated-contract-signatory", "bss:role/vendor-security-liaison", "bss:role/people-practice-trainer"]
         - name: "Adaptation of the programme to Durion's methods"
           roles: ["bss:role/marketing-analytics-trainer", "bss:role/marketing-methods-steward", "bss:role/analytics-methods-steward"]
         - name: "Review of the provider's results"
@@ -4909,7 +4898,7 @@ nodes:
         - name: Business Support's decision on the change
           roles:
             - bss:role/bss-consensus-steward
-          gap: A change that would move a responsibility a decision from review assigned goes to the steward first; nothing is withdrawn before the steward decides
+          gap: A change that would move a responsibility a decision from review assigned goes to the steward first; nothing is withdrawn before the steward decides. When the agreement owner does not accept the change, the current agreement stays in force and the disagreement goes to escalation (Governance), which returns it to the two sides; stage 3 follows only after the matter is settled (open register bss-100)
         - name: Update of the service agreements
           roles:
             - mgmt:role/shared-services-agreement-owner
@@ -5042,11 +5031,13 @@ nodes:
             - bss:role/sourcing-advisor
             - bss:role/contract-counsel
             - bss:role/delegated-contract-signatory
+          gap: Spend is confirmed in bss:capability/operating-budget-management, which does not place orders; the order is placed by the capability that owns the affected service (open register bss-040).
         - name: Reallocation or outside help
           roles:
             - bss:role/bss-work-coordinator
             - bss:role/self-management-coach
             - bss:role/regulatory-advisor
+          gap: A provider that does not deliver returns the matter to stage 3, Choice of remedy (open register bss-100).
         - name: Hiring where the shortfall is lasting
           roles:
             - bss:role/bss-membership-coordinator
@@ -5580,6 +5571,7 @@ nodes:
           roles: ["bss:role/bss-work-coordinator"]
         - name: "Sharing through kaizen and gemba walks"
           roles: ["bss:role/bss-work-coordinator", "bss:role/improvement-walk-host", "mgmt:role/management-work-coordinator"]
+          gap: "A walk shows only the process: no coaching content and nothing that identifies a member, unless that member agrees (open register bss-049)."
   - id: bss:journey/team-records-retention-and-hold
     type: Journey
     label: "Applying retention and legal holds to the team's own records"
@@ -9304,13 +9296,6 @@ nodes:
       status: draft
       kind: specification
     sources: ["bss:catalog/specification/records-production"]
-  - id: bss:specification/tmlu-commitment-mediation
-    type: Document
-    label: "TMLU commitment conflict coaching (specification)"
-    props:
-      status: draft
-      kind: specification
-    sources: ["bss:catalog/specification/tmlu-commitment-mediation"]
   - id: bss:contract/credit-and-refund-advice
     type: Document
     label: "Credit and refund advice: capability contract"
@@ -9335,14 +9320,6 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["bss:catalog/contract/records-production"]
-  - id: bss:contract/tmlu-commitment-mediation
-    type: Document
-    label: "TMLU commitment conflict coaching: capability contract"
-    props:
-      status: draft
-      kind: contract
-      contract_kind: capability
-    sources: ["bss:catalog/contract/tmlu-commitment-mediation"]
   - id: bss:contract/vendor-performance-review-guidance
     type: Document
     label: "Vendor performance review guidance: capability contract"
@@ -11099,6 +11076,9 @@ nodes:
     props:
       status: candidate
       basis: proposal
+      mode: ai-assisted
+      provider: in-house
+      mode_reason: "Feedback collection is routine, but identifying the training gap and what to change needs the people-practice trainer; AI helps and the role decides (open register bss-030)."
   - id: bss:capability/training-provider-review
     type: Capability
     label: Training provider review
@@ -11111,6 +11091,33 @@ nodes:
         - deterministic
       provider: in-house
       mode_reason: Mode and provider mirror Recruiting partner performance review (steward survey People Enablement 8).
+
+  - id: bss:capability/delegated-contract-signing
+    type: Capability
+    label: "Delegated contract signing"
+    description: "A person holding a Contract support role on Governance's list of signatories signs, for the corporation, a final contract found within the delegated signature limit, and hands the signed result to the team that asked."
+    props:
+      status: candidate
+      basis: proposal
+      mode: human-only
+      provider: in-house
+      mode_reason: "Signing binds the corporation, so a person signs; the deterministic check stays in Signature routing."
+    sources: ["bss:catalog/capability/delegated-contract-signing", "bss:catalog/contract/delegated-contract-signing"]
+  - id: bss:specification/delegated-contract-signing
+    type: Document
+    label: "Delegated contract signing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["bss:catalog/specification/delegated-contract-signing"]
+  - id: bss:contract/delegated-contract-signing
+    type: Document
+    label: "Delegated contract signing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["bss:catalog/contract/delegated-contract-signing"]
 
 edges:
   - from: bss:domain/service-management
@@ -11628,19 +11635,6 @@ edges:
   - from: bss:capability/disagreement-mediation
     to: bss:subdomain/mediation-conflict-resolution
     type: part_of
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:subdomain/mediation-conflict-resolution
-    type: part_of
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:subdomain/tmlu-facilitation
-    type: relates_to
-    props:
-      role: "source of the hand-over of unfulfilled commitments"
-  - from: bss:capability/tmlu-commitment-mediation
-    to: pt:subdomain/responsibilities-tmlus
-    type: relates_to
-    props:
-      role: "team whose TMLU commitment is in dispute"
   - from: bss:capability/unresolved-issue-handover
     to: bss:subdomain/mediation-conflict-resolution
     type: part_of
@@ -13553,9 +13547,6 @@ edges:
   - from: bss:capability/disagreement-mediation
     to: bss:role/mediator
     type: owned_by
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:role/mediator
-    type: owned_by
   - from: bss:role/tmlu-facilitator
     to: bss:capability/disagreement-mediation
     type: relates_to
@@ -14970,6 +14961,11 @@ edges:
     props:
       stage: 4
   - from: bss:journey/tmlu-establishment-for-new-member
+    to: mgmt:capability/member-tmlu-record-keeping
+    type: uses
+    props:
+      stage: 4
+  - from: bss:journey/tmlu-establishment-for-new-member
     to: bss:domain/coaching-mediation
     type: relates_to
     props:
@@ -15215,7 +15211,7 @@ edges:
     props:
       stage: 3
   - from: bss:journey/personal-data-breach-notification
-    to: pt:capability/support-request-handling
+    to: pt:capability/customer-breach-notice-delivery
     type: uses
     props:
       stage: 3
@@ -16110,7 +16106,7 @@ edges:
     props:
       stage: 5
   - from: bss:journey/retention-and-disposal-cycle
-    to: pt:capability/live-product-maintenance
+    to: pt:capability/backup-and-restore-operation
     type: uses
     props:
       stage: 5
@@ -16396,11 +16392,6 @@ edges:
       stage: 5
   - from: bss:journey/person-access-lifecycle
     to: mgmt:capability/joiner-and-leaver-setup
-    type: uses
-    props:
-      stage: 5
-  - from: bss:journey/person-access-lifecycle
-    to: pt:capability/member-departure-handling
     type: uses
     props:
       stage: 5
@@ -17281,6 +17272,11 @@ edges:
       stage: 3
   - from: bss:journey/contract-request-to-signature
     to: bss:capability/privacy-requirements-publication
+    type: uses
+    props:
+      stage: 3
+  - from: bss:journey/contract-request-to-signature
+    to: bss:capability/data-classification
     type: uses
     props:
       stage: 3
@@ -25204,15 +25200,6 @@ edges:
   - from: bss:capability/records-production
     to: mgmt:policy/disclosure-gate-for-what-leaves-the-company
     type: governed_by
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:policy/coaching-content-stays-behind-confidentiality-wall
-    type: governed_by
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:policy/tmlu-facilitation-holds-no-tmlu-record
-    type: governed_by
-  - from: bss:capability/tmlu-commitment-mediation
-    to: pt:policy/team-keeps-its-own-tmlu-records
-    type: governed_by
   - from: bss:capability/vendor-performance-review-guidance
     to: bss:policy/procurement-advice-is-advisory
     type: governed_by
@@ -25243,9 +25230,6 @@ edges:
   - from: bss:capability/records-production
     to: bss:specification/records-production
     type: documented_by
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:specification/tmlu-commitment-mediation
-    type: documented_by
   - from: bss:capability/credit-and-refund-advice
     to: bss:contract/credit-and-refund-advice
     type: documented_by
@@ -25254,9 +25238,6 @@ edges:
     type: documented_by
   - from: bss:capability/records-production
     to: bss:contract/records-production
-    type: documented_by
-  - from: bss:capability/tmlu-commitment-mediation
-    to: bss:contract/tmlu-commitment-mediation
     type: documented_by
   - from: bss:capability/vendor-performance-review-guidance
     to: bss:contract/vendor-performance-review-guidance
@@ -25331,7 +25312,7 @@ edges:
     to: bss:capability/disagreement-mediation
     type: precedes
     props:
-      basis: "graph edge bss:role/tmlu-facilitator relates_to bss:capability/tmlu-commitment-mediation; context-map row 'TMLU facilitation | Conflict coaching & advice | unfulfilled commitments'"
+      basis: "graph edge bss:role/tmlu-facilitator relates_to bss:capability/disagreement-mediation; context-map row 'TMLU facilitation | Conflict coaching & advice | unfulfilled commitments'"
       note: "Stage 2 before stage 3; where the renegotiation was facilitated the TMLU facilitator hands the unfulfilled commitment over without the TMLU record. Mere order: a team may renegotiate without facilitation. Moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey Coaching & Advice 8)."
   - from: bss:capability/disagreement-mediation
     to: pt:capability/tmlu-record-keeping
@@ -25878,7 +25859,7 @@ edges:
     to: bss:capability/disagreement-mediation
     type: precedes
     props:
-      basis: "Business Support context map, section 1, row 'unfulfilled commitments'; bss:catalog/contract/tmlu-commitment-mediation precondition 3 and open question 1"
+      basis: "Business Support context map, section 1, row 'unfulfilled commitments'; the former contract tmlu-commitment-mediation (folded into disagreement-mediation, steward survey Coaching & Advice 8) precondition 3 and open question 1"
       note: "Stage 1 before stage 3, 'after direct discussion and renegotiation'. Mere order: whether the earlier steps are a condition of conflict coaching is undecided. Moved from the folded TMLU commitment conflict coaching, now one case of conflict coaching (steward survey Coaching & Advice 8)."
   - from: bss:capability/licence-clearance-recording
     to: bss:capability/open-source-licence-advice
@@ -26300,7 +26281,7 @@ edges:
     type: triggers
     props:
       basis: "bss:journey/legal-hold stage 1; context-map row 'Regulatory & compliance advisory | Records management & retention | Legal hold requests'; bss:catalog/contract/legal-hold-handling precondition 1"
-      note: "The Legal domain's approved request starts the placing of a hold, and its request to lift starts the release, in Records management & retention."
+      note: "The Legal domain's approved request starts the placing of a hold, and its request to lift starts the release, in Records management & retention. Only the requester that placed a hold may ask to lift it (Data Management & Security 13; open register bss-048)."
   - from: bss:contract/regulatory-compliance-advisory-to-records-management-retention-legal-hold-requests
     to: bss:term/legal-hold
     type: relates_to
@@ -27235,7 +27216,7 @@ edges:
     to: mgmt:subdomain/workplace-technology-support
     type: relates_to
     props:
-      role: "source of leaver signals (joiner and leaver setup triggers revocation)"
+      role: "joiner and leaver setup (mgmt:capability/joiner-and-leaver-setup) is the one source of the leaver signal and triggers revocation (open register bss-003)"
   - from: bss:capability/vulnerability-tracking
     to: pt:capability/shipped-component-inventory
     type: requires
@@ -27771,3 +27752,82 @@ edges:
   - from: bss:capability/service-satisfaction-measurement
     to: bss:policy/coaching-content-stays-behind-confidentiality-wall
     type: governed_by
+  - from: bss:capability/delegated-contract-signing
+    to: bss:subdomain/contract-support
+    type: part_of
+  - from: bss:capability/delegated-contract-signing
+    to: bss:role/delegated-contract-signatory
+    type: owned_by
+  - from: bss:role/contract-counsel
+    to: bss:capability/delegated-contract-signing
+    type: relates_to
+    props:
+      role: "Preparation of the final contract for signature"
+  - from: bss:capability/delegated-contract-signing
+    to: mgmt:subdomain/governance
+    type: relates_to
+    props:
+      role: "the list of signatories within the delegated limits; Governance adds no capability"
+  - from: bss:capability/delegated-contract-signing
+    to: bss:capability/signature-routing
+    type: requires
+    props:
+      basis: "bss:catalog/contract/delegated-contract-signing precondition 1; open register bss-013"
+      note: "Signing within the limit follows the check in Signature routing."
+  - from: bss:capability/delegated-contract-signing
+    to: mgmt:capability/signing-authority-register
+    type: requires
+    props:
+      basis: "bss:catalog/contract/delegated-contract-signing precondition 3; open register bss-013"
+      note: "The signer is read from Governance's list of signatories."
+  - from: bss:capability/delegated-contract-signing
+    to: pt:capability/customer-contract-register
+    type: precedes
+    props:
+      basis: "bss:journey/contract-request-to-signature stages 7 and 8; open register bss-013"
+      note: "Stages 7 before 8. Order only."
+  - from: bss:journey/contract-request-to-signature
+    to: bss:capability/delegated-contract-signing
+    type: uses
+    props:
+      stage: 7
+  - from: bss:capability/delegated-contract-signing
+    to: bss:specification/delegated-contract-signing
+    type: documented_by
+  - from: bss:capability/delegated-contract-signing
+    to: bss:contract/delegated-contract-signing
+    type: documented_by
+  - from: bss:capability/delegated-contract-signing
+    to: bss:policy/contract-signature-by-delegated-authority-or-the-management-team
+    type: governed_by
+  - from: bss:capability/delegated-contract-signing
+    to: mgmt:policy/contracts-above-delegated-limits-signed-in-governance
+    type: governed_by
+  - from: bss:capability/contract-ending-and-transfer-support
+    to: pt:capability/vendor-data-recovery
+    type: relates_to
+    props:
+      role: "what a vendor contract obliges on data return, passed to the capability that recovers the data (Legal 11)"
+  - from: pt:capability/member-departure-handling
+    to: bss:capability/access-revocation
+    type: precedes
+    props:
+      basis: "open register pt-074 (FINAL-SET.md)"
+      note: "The team's handover comes first; the team sends no leaver signal."
+  - from: bss:capability/vulnerability-tracking
+    to: tech:capability/component-advisory-and-withdrawal
+    type: triggers
+    props:
+      basis: "open register bss-057"
+      note: "Read as an offer of one notice, passed on inside the team."
+  - from: bss:capability/profit-participation-calculation
+    to: pt:subdomain/team-budget-pl
+    type: relates_to
+    props:
+      role: "destination of the issued profit participation, read there by Profit participation allocation"
+  - from: bss:capability/recruiting-partner-engagement-support
+    to: bss:capability/vendor-security-requirements
+    type: requires
+    props:
+      basis: "open register bss-041"
+      note: "The vendor security check is a condition of engaging a recruiting partner that will handle personal data."

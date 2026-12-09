@@ -18,13 +18,14 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 2)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)
 ---
 
 # Innovation adoption reporting
 
 Passes each packaged innovation the Technical Team has recommended, and the teams that adopted it, to the one register kept in Reusable frameworks & components; and, where the innovation started in a Product Team, sends that origin team an adoption report (steward survey decision, Experimentation & Innovation 2).
 
-The graph id keeps the older slug `innovation-adoption-register`; the label is "Innovation adoption reporting". This capability keeps no register of its own.
+The graph id keeps the older slug `innovation-adoption-register`; the label is "Innovation adoption reporting". This capability keeps no register of its own. The register is the source that Portability pattern capture reads to show that a pattern has been used in a product: the adopting team's own record of the shipped component, read in the one register (open register, tech-054). A Product Team's architecture decision record, once the team has chosen to share it, may be added as an optional supplementary source and is never the only record.
 
 ## Where it sits
 

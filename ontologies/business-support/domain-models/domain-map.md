@@ -33,6 +33,8 @@ Advice that helps each Product Team run its business; the Product Team decides. 
 | Product economics & profit participation | Explaining each team's numbers: product-level P&L with consistent cost allocation, built from the books the Management Team keeps, and calculating each team's profit participation under the Management Team's rules |
 | Pricing, budgeting & expense advisory | Advice on pricing within limits, expenses, budgets and funding, phasing or cost alternatives when a plan doesn't fit. Also advising on the financial effect of a service credit or refund. |
 
+No team-triggered service from Financial Advisory is drawn as a link in any map: a team's request for advice, with the spend report the team itself shares, is carried by the existing two-way row "pricing, expense, budget and funding advice" between Team budget & P&L and Pricing, budgeting & expense advisory, and no new row is added. No link exists between a team pricing limit and the operating budget or profit share; only the notice of a change to the limit is drawn, as the row to Team budget & profit-share allocation (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`, bss-010, bss-055, bss-069).
+
 ### Legal
 Helps teams design compliant paths. External contracts are signed, and IP assigned, by the Management Team.
 

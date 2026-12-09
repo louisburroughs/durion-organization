@@ -15,7 +15,7 @@ sources:
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - bss:catalog/contract/tmlu-negotiation
   - bss:catalog/contract/tmlu-record-keeping
-  - bss:catalog/contract/tmlu-commitment-mediation
+  - bss:catalog/contract/disagreement-mediation
   - bss:catalog/contract/escalation-process-history
   - mgmt:catalog/invariant/only-management-ends-employment
   - pt:catalog/capability/tmlu-review

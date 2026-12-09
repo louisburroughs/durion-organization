@@ -53,7 +53,7 @@ A security incident handled in Security operations & incident response, or a pro
 ## Ends when
 
 - The Management Team decides not to declare: the incident stays with Security operations & incident response below that level ([cross-domain contract](../../../management/knowledge-catalog/contracts/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination.md), Exposed).
-- The Management Team declares an emergency: the security response goes on under its coordination until the emergency is closed and returned to the teams. How an emergency is closed is not defined (gap in `mgmt:journey/cross-team-emergency`, stage 6; `mgmt.undecided.emergency-closure`).
+- The Management Team declares an emergency: the security response goes on under its coordination until the emergency is closed and returned to the teams. Enterprise risk closes the emergency (Management domain map, Decisions from review, steward survey Risk & Compliance 1; open register mgmt-099).
 
 ## Exceptions
 

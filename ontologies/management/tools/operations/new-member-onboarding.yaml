@@ -135,7 +135,7 @@ operations:
     errors:
       - "mgmt.undecided.onboarding-completion-not-defined"
       - "mgmt.withdrawn.selected-person-withdrew"
-      - "mgmt.undecided.eligibility-unverified-after-agreement"
+      - "mgmt.declined.published-condition-not-met"
     permission: "mgmt:permission/new-member-onboarding/record-onboarding-completion"
     callers:
       roles:

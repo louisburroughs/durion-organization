@@ -61,7 +61,7 @@ Promises the Technical Team's members that each responsibility considered is hel
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). The four below are new with this contract. After the steward survey (Talent Development 7 and 9), `tech.undecided.placement-or-own-selection` and `tech.undecided.development-plan-and-first-tmlu-relation` are no longer used here.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). The four below are new with this contract. After the steward survey (Talent Development 7 and 9), `tech.undecided.development-plan-and-first-tmlu-relation` is no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

@@ -62,7 +62,7 @@ Feature: TMLU negotiation
     Then no negotiation is opened
 
   Scenario: A placed person is not negotiated with before the team admits the person
-    Given the Management Team has proposed a person's placement in the Technical Team
+    Given the role holder has decided a person's placement in the Technical Team
     And the Technical Team has not admitted the person by consensus
     When a first TMLU is to be negotiated with the person
     Then no negotiation is opened

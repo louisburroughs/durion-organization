@@ -15,7 +15,7 @@ sources:
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - bss:catalog/contract/tmlu-negotiation
   - bss:catalog/contract/tmlu-record-keeping
-  - bss:catalog/contract/tmlu-commitment-mediation
+  - bss:catalog/contract/disagreement-mediation
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-073)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-085)
   - bss:catalog/contract/escalation-process-history
@@ -122,7 +122,7 @@ Not reported, because the sources show no more than the order of the stages: an 
 - Specification: [`../specifications/tmlu-review.feature`](../specifications/tmlu-review.feature)
 - Rules: [`business-support-team-keeps-its-own-tmlu-records`](../policies/business-support-team-keeps-its-own-tmlu-records.md), [`tmlu-facilitation-holds-no-tmlu-record`](../policies/tmlu-facilitation-holds-no-tmlu-record.md), [`coaching-content-stays-behind-confidentiality-wall`](../policies/coaching-content-stays-behind-confidentiality-wall.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md)
 - Decisions: Business Support domain map, Decisions from review, "Who keeps TMLU records?", "What is shared on escalation?" and "Does Business Support act as a neutral go-between (a mediator) inside a team?"; Management domain map, Decisions from review, "Who owns the TMLU procedures?".
-- Capability contracts it follows or hands to: [`tmlu-record-keeping.md`](tmlu-record-keeping.md), [`tmlu-negotiation.md`](tmlu-negotiation.md), [`tmlu-commitment-mediation.md`](tmlu-commitment-mediation.md), [`escalation-process-history.md`](escalation-process-history.md).
+- Capability contracts it follows or hands to: [`tmlu-record-keeping.md`](tmlu-record-keeping.md), [`tmlu-negotiation.md`](tmlu-negotiation.md), [`disagreement-mediation.md`](disagreement-mediation.md), [`escalation-process-history.md`](escalation-process-history.md).
 - Cross-domain contracts it relies on: none exists, and none was written. No context-map row links the team's own Responsibilities & TMLUs with Conflict coaching & advice or with Consensus facilitation & escalation support (Coaching & Advice), or brings the TMLU procedures from Governance. The links to Project management and Consensus decisions & escalation are inside Team Management, where a model may be shared. The Product Team's capability of the same name is [`pt:catalog/contract/tmlu-review`](../../../product-team/knowledge-catalog/contracts/tmlu-review.md), for comparison.
 
 ## Open questions

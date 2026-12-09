@@ -51,7 +51,7 @@ Feature: Commitment matching
     And the full match is made after the person's first TMLU is recorded
 
   Scenario: Nothing is matched for a placed person the team has not admitted
-    Given the Management Team has proposed a person's placement in the Technical Team
+    Given the role holder has decided a person's placement in the Technical Team
     And the Technical Team has not admitted the person by consensus
     When work is to be matched for the person
     Then nothing is matched for the person

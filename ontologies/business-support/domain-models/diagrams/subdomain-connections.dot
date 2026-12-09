@@ -116,6 +116,7 @@ access management", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   VM -> PT [label="training provider\nadvice", color="#2b4c78", fontcolor="#1c2e48"];
   TMB -> PT [label="budget for outside\nprogrammes", color="#2b4c78", fontcolor="#1c2e48"];
   PV -> RP [label="privacy impact\ncheck result", color="#2b4c78", fontcolor="#1c2e48"];
+  SR -> RP [label="vendor security\ncheck result", color="#2b4c78", fontcolor="#1c2e48"];
   RM -> SS [label="retention and holds\nfor applicant records", color="#2b4c78", fontcolor="#1c2e48"];
   SS -> TMM [label="applicants and\napplicant record", color="#2b4c78", fontcolor="#1c2e48"];
   SR -> CS [label="vendor security terms", color="#2b4c78", fontcolor="#1c2e48"];

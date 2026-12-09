@@ -76,7 +76,7 @@ Promises the Management Team's Enterprise risk that a security incident which cr
 | It must be known which part of the security response is run where under a declared emergency | `bss.undecided.security-response-under-declared-emergency` (new) | The response goes on as before the declaration; nothing is handed over by assumption | Stops and raises the open question (entry, open question 2) |
 | An outside message is to be approved here | `bss.not-permitted.outside-message-not-approved-in-security-operations` (new) | Nothing is approved (guarantee 5) | Takes it to Brand & corporate communications through the coordination |
 
-On the Management Team's side, `mgmt.declined.incident-not-declared-an-emergency` and `mgmt.undecided.emergency-closure` are raised by Enterprise risk (Management Team's `errors.md`); here they are received as facts, not raised.
+On the Management Team's side, `mgmt.declined.incident-not-declared-an-emergency` is raised by Enterprise risk (Management Team's `errors.md`); here it is received as a fact, not raised. Enterprise risk closes the emergency (steward survey Risk & Compliance 1; open register mgmt-099).
 
 ## Rules enforced
 

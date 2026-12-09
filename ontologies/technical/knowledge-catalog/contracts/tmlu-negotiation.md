@@ -70,7 +70,7 @@ Promises a Technical Team member and the team that the member's commitments are 
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` is new with the Responsibility allocation contract and used here; the other three are new with this contract. After the steward survey (Talent Development 7 and 9), `tech.undecided.placement-or-own-selection` and `tech.undecided.development-plan-and-first-tmlu-relation` are no longer used here.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` is new with the Responsibility allocation contract and used here; the other three are new with this contract. After the steward survey (Talent Development 7 and 9), `tech.undecided.development-plan-and-first-tmlu-relation` is no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

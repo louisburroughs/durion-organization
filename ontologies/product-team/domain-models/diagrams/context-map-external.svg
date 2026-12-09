@@ -13,8 +13,8 @@
 <text text-anchor="middle" x="798" y="-2892.8" font-family="Helvetica,sans-Serif" font-size="34.00" fill="#1c2e48"> </text>
 <g id="clust1" class="cluster">
 <title>cluster_ext</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" stroke-dasharray="5,2" d="M119,-1308C119,-1308 509,-1308 509,-1308 515,-1308 521,-1314 521,-1320 521,-1320 521,-2152 521,-2152 521,-2158 515,-2164 509,-2164 509,-2164 119,-2164 119,-2164 113,-2164 107,-2158 107,-2152 107,-2152 107,-1320 107,-1320 107,-1314 113,-1308 119,-1308"/>
-<text text-anchor="middle" x="314" y="-2139.2" font-family="Helvetica,sans-Serif" font-size="26.00" fill="#1c2e48">External parties</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" stroke-dasharray="5,2" d="M119,-1303C119,-1303 509,-1303 509,-1303 515,-1303 521,-1309 521,-1315 521,-1315 521,-2147 521,-2147 521,-2153 515,-2159 509,-2159 509,-2159 119,-2159 119,-2159 113,-2159 107,-2153 107,-2147 107,-2147 107,-1315 107,-1315 107,-1309 113,-1303 119,-1303"/>
+<text text-anchor="middle" x="314" y="-2134.2" font-family="Helvetica,sans-Serif" font-size="26.00" fill="#1c2e48">External parties</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_bst</title>
@@ -58,14 +58,14 @@
 </g>
 <g id="clust13" class="cluster">
 <title>cluster_legend</title>
-<path fill="#ffffff" stroke="#d7d9dd" d="M20,-2461C20,-2461 608,-2461 608,-2461 614,-2461 620,-2467 620,-2473 620,-2473 620,-2571 620,-2571 620,-2577 614,-2583 608,-2583 608,-2583 20,-2583 20,-2583 14,-2583 8,-2577 8,-2571 8,-2571 8,-2473 8,-2473 8,-2467 14,-2461 20,-2461"/>
-<text text-anchor="middle" x="314" y="-2563" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#1c2e48">Legend</text>
+<path fill="#ffffff" stroke="#d7d9dd" d="M20,-2462C20,-2462 608,-2462 608,-2462 614,-2462 620,-2468 620,-2474 620,-2474 620,-2572 620,-2572 620,-2578 614,-2584 608,-2584 608,-2584 20,-2584 20,-2584 14,-2584 8,-2578 8,-2572 8,-2572 8,-2474 8,-2474 8,-2468 14,-2462 20,-2462"/>
+<text text-anchor="middle" x="314" y="-2564" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#1c2e48">Legend</text>
 </g>
 <!-- CUST -->
 <g id="node1" class="node">
 <title>CUST</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M374,-2103C374,-2103 254,-2103 254,-2103 248,-2103 242,-2097 242,-2091 242,-2091 242,-2075 242,-2075 242,-2069 248,-2063 254,-2063 254,-2063 374,-2063 374,-2063 380,-2063 386,-2069 386,-2075 386,-2075 386,-2091 386,-2091 386,-2097 380,-2103 374,-2103"/>
-<text text-anchor="middle" x="314" y="-2078" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Customers</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M374,-2098C374,-2098 254,-2098 254,-2098 248,-2098 242,-2092 242,-2086 242,-2086 242,-2070 242,-2070 242,-2064 248,-2058 254,-2058 254,-2058 374,-2058 374,-2058 380,-2058 386,-2064 386,-2070 386,-2070 386,-2086 386,-2086 386,-2092 380,-2098 374,-2098"/>
+<text text-anchor="middle" x="314" y="-2073" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Customers</text>
 </g>
 <!-- SA -->
 <g id="node16" class="node">
@@ -77,10 +77,10 @@
 <!-- CUST&#45;&gt;SA -->
 <g id="edge1" class="edge">
 <title>CUST&#45;&gt;SA</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M395.32,-2087.42C459.01,-2087.85 548.84,-2081.43 620,-2049 675.53,-2023.7 666.17,-1982.79 721,-1956 905,-1866.1 1146.87,-1845.91 1286.87,-1842.39"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="395.15,-2084.27 386.12,-2087.31 395.08,-2090.57 395.15,-2084.27"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1287.02,-1845.54 1295.94,-1842.19 1286.87,-1839.24 1287.02,-1845.54"/>
-<text text-anchor="middle" x="937.5" y="-1961" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">orders, contracts</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M395.43,-2083.94C459.57,-2085.27 549.95,-2079.34 620,-2044 678.97,-2014.25 662.39,-1965.44 721,-1935 817.04,-1885.12 1119.4,-1859.69 1286.58,-1849.13"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="395.24,-2080.78 386.16,-2083.69 395.07,-2087.08 395.24,-2080.78"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1287.12,-1852.26 1295.91,-1848.55 1286.73,-1845.97 1287.12,-1852.26"/>
+<text text-anchor="middle" x="937.5" y="-1940" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">orders, contracts</text>
 </g>
 <!-- SU -->
 <g id="node19" class="node">
@@ -91,10 +91,10 @@
 <!-- CUST&#45;&gt;SU -->
 <g id="edge2" class="edge">
 <title>CUST&#45;&gt;SU</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M338.95,-2110.28C391.66,-2170.7 520.91,-2321 620,-2454 668.02,-2518.45 653.68,-2560.09 721,-2604 893.4,-2716.44 1140.28,-2732.93 1284.13,-2731.6"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="341.2,-2108.07 332.91,-2103.36 336.46,-2112.21 341.2,-2108.07"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1284.49,-2734.74 1293.45,-2731.48 1284.41,-2728.44 1284.49,-2734.74"/>
-<text text-anchor="middle" x="937.5" y="-2731" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">support requests</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M338.48,-2105.37C390.76,-2166.65 520.02,-2320.15 620,-2455 667.65,-2519.27 653.92,-2560.4 721,-2604 893.45,-2716.09 1140.04,-2732.73 1283.88,-2731.51"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="340.73,-2103.15 332.49,-2098.36 335.94,-2107.25 340.73,-2103.15"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1284.24,-2734.66 1293.2,-2731.41 1284.17,-2728.36 1284.24,-2734.66"/>
+<text text-anchor="middle" x="937.5" y="-2731" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">support requests; feedback outcomes</text>
 </g>
 <!-- CS -->
 <g id="node20" class="node">
@@ -106,10 +106,10 @@
 <!-- CUST&#45;&gt;CS -->
 <g id="edge3" class="edge">
 <title>CUST&#45;&gt;CS</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M343.81,-2109.47C407.77,-2167.2 568.06,-2306.38 721,-2395 926.83,-2514.26 988.94,-2526.95 1215,-2601 1236.92,-2608.18 1260.64,-2614.78 1283.55,-2620.59"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="345.64,-2106.87 336.85,-2103.16 341.41,-2111.54 345.64,-2106.87"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1282.79,-2623.65 1292.28,-2622.78 1284.32,-2617.54 1282.79,-2623.65"/>
-<text text-anchor="middle" x="937.5" y="-2585" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">renewals, reviews</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M343.29,-2104.4C406.83,-2162.65 567.31,-2304.14 721,-2394 926.5,-2514.16 988.84,-2526.71 1215,-2601 1236.91,-2608.2 1260.63,-2614.81 1283.54,-2620.62"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="345.14,-2101.82 336.39,-2098.04 340.88,-2106.45 345.14,-2101.82"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1282.78,-2623.68 1292.27,-2622.81 1284.31,-2617.57 1282.78,-2623.68"/>
+<text text-anchor="middle" x="937.5" y="-2585" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">renewals, reviews; feedback outcomes</text>
 </g>
 <!-- OE -->
 <g id="node22" class="node">
@@ -121,15 +121,24 @@
 <!-- CUST&#45;&gt;OE -->
 <g id="edge12" class="edge">
 <title>CUST&#45;&gt;OE</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M380.84,-2106.11C567.51,-2171.63 1100.35,-2358.65 1312.14,-2432.99"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="381.75,-2103.09 372.21,-2103.08 379.66,-2109.03 381.75,-2103.09"/>
-<text text-anchor="middle" x="937.5" y="-2376" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">help content, one source to help centre &amp; in&#45;product help</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M380.06,-2101.13C566.31,-2167.36 1101.74,-2357.76 1313.14,-2432.94"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="380.99,-2098.12 371.45,-2098.07 378.88,-2104.06 380.99,-2098.12"/>
+<text text-anchor="middle" x="937.5" y="-2375" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">help content, one source to help centre &amp; in&#45;product help</text>
+</g>
+<!-- CUST&#45;&gt;OE -->
+<g id="edge13" class="edge">
+<title>CUST&#45;&gt;OE</title>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M395.54,-2077.38C582.88,-2077.6 1040.62,-2088.19 1154,-2184 1225.63,-2244.53 1152.25,-2316.3 1215,-2386 1231.34,-2404.15 1252.6,-2418.21 1274.86,-2429.05"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="395.28,-2074.23 386.28,-2077.38 395.28,-2080.53 395.28,-2074.23"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1273.61,-2431.94 1283.1,-2432.9 1276.28,-2426.23 1273.61,-2431.94"/>
+<text text-anchor="middle" x="937.5" y="-2206" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">contact with a new customer&#39;s people,</text>
+<text text-anchor="middle" x="937.5" y="-2189" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">arranged for an integration</text>
 </g>
 <!-- PROS -->
 <g id="node2" class="node">
 <title>PROS</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M368.5,-1783C368.5,-1783 259.5,-1783 259.5,-1783 253.5,-1783 247.5,-1777 247.5,-1771 247.5,-1771 247.5,-1755 247.5,-1755 247.5,-1749 253.5,-1743 259.5,-1743 259.5,-1743 368.5,-1743 368.5,-1743 374.5,-1743 380.5,-1749 380.5,-1755 380.5,-1755 380.5,-1771 380.5,-1771 380.5,-1777 374.5,-1783 368.5,-1783"/>
-<text text-anchor="middle" x="314" y="-1758" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Prospects</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M368.5,-1869C368.5,-1869 259.5,-1869 259.5,-1869 253.5,-1869 247.5,-1863 247.5,-1857 247.5,-1857 247.5,-1841 247.5,-1841 247.5,-1835 253.5,-1829 259.5,-1829 259.5,-1829 368.5,-1829 368.5,-1829 374.5,-1829 380.5,-1835 380.5,-1841 380.5,-1841 380.5,-1857 380.5,-1857 380.5,-1863 374.5,-1869 368.5,-1869"/>
+<text text-anchor="middle" x="314" y="-1844" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Prospects</text>
 </g>
 <!-- MK -->
 <g id="node15" class="node">
@@ -140,16 +149,16 @@
 <!-- PROS&#45;&gt;MK -->
 <g id="edge4" class="edge">
 <title>PROS&#45;&gt;MK</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M389.9,-1763C588.24,-1763 1125.47,-1763 1324.76,-1763"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="389.86,-1759.85 380.86,-1763 389.86,-1766.15 389.86,-1759.85"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1324.99,-1766.15 1333.99,-1763 1324.99,-1759.85 1324.99,-1766.15"/>
-<text text-anchor="middle" x="937.5" y="-1768" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">interest, leads</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M390,-1844.71C536.82,-1836.09 872.41,-1815.31 1154,-1790 1211.3,-1784.85 1275.95,-1777.72 1324.66,-1772.08"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="389.41,-1841.59 380.61,-1845.26 389.78,-1847.88 389.41,-1841.59"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1325.3,-1775.18 1333.87,-1771.01 1324.57,-1768.92 1325.3,-1775.18"/>
+<text text-anchor="middle" x="937.5" y="-1827" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">interest, leads</text>
 </g>
 <!-- PRAC -->
 <g id="node3" class="node">
 <title>PRAC</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M424.5,-1943C424.5,-1943 203.5,-1943 203.5,-1943 197.5,-1943 191.5,-1937 191.5,-1931 191.5,-1931 191.5,-1915 191.5,-1915 191.5,-1909 197.5,-1903 203.5,-1903 203.5,-1903 424.5,-1903 424.5,-1903 430.5,-1903 436.5,-1909 436.5,-1915 436.5,-1915 436.5,-1931 436.5,-1931 436.5,-1937 430.5,-1943 424.5,-1943"/>
-<text text-anchor="middle" x="314" y="-1918" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Domain practitioners</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M424.5,-2029C424.5,-2029 203.5,-2029 203.5,-2029 197.5,-2029 191.5,-2023 191.5,-2017 191.5,-2017 191.5,-2001 191.5,-2001 191.5,-1995 197.5,-1989 203.5,-1989 203.5,-1989 424.5,-1989 424.5,-1989 430.5,-1989 436.5,-1995 436.5,-2001 436.5,-2001 436.5,-2017 436.5,-2017 436.5,-2023 430.5,-2029 424.5,-2029"/>
+<text text-anchor="middle" x="314" y="-2004" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Domain practitioners</text>
 </g>
 <!-- KA -->
 <g id="node24" class="node">
@@ -161,46 +170,46 @@
 <!-- PRAC&#45;&gt;KA -->
 <g id="edge5" class="edge">
 <title>PRAC&#45;&gt;KA</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M445.84,-1936.21C499.86,-1942.13 563.04,-1949.66 620,-1958 665.12,-1964.6 675.81,-1969.9 721,-1976 816.76,-1988.93 1075.54,-1959.59 1154,-2016 1208.45,-2055.15 1163.55,-2110.99 1215,-2154 1228.21,-2165.04 1243.69,-2173.45 1259.99,-2179.85"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="445.85,-1933.04 436.56,-1935.2 445.16,-1939.31 445.85,-1933.04"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1259.04,-2182.86 1268.57,-2183.02 1261.22,-2176.95 1259.04,-2182.86"/>
-<text text-anchor="middle" x="937.5" y="-2021" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">interviews, observation</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M445.84,-2011.69C666.39,-2017.15 1094.08,-2031.99 1154,-2066 1195.39,-2089.49 1175.76,-2127.08 1215,-2154 1228.6,-2163.33 1243.93,-2170.74 1259.8,-2176.61"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="445.87,-2008.54 436.79,-2011.47 445.71,-2014.84 445.87,-2008.54"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1259.12,-2179.71 1268.66,-2179.72 1261.21,-2173.77 1259.12,-2179.71"/>
+<text text-anchor="middle" x="937.5" y="-2071" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">interviews, observation</text>
 </g>
 <!-- REF -->
 <g id="node4" class="node">
 <title>REF</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M485,-2034C485,-2034 143,-2034 143,-2034 137,-2034 131,-2028 131,-2022 131,-2022 131,-1984 131,-1984 131,-1978 137,-1972 143,-1972 143,-1972 485,-1972 485,-1972 491,-1972 497,-1978 497,-1984 497,-1984 497,-2022 497,-2022 497,-2028 491,-2034 485,-2034"/>
-<text text-anchor="middle" x="314" y="-2009" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Industry reference sources</text>
-<text text-anchor="middle" x="314" y="-1987" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">standards · manuals · regulations</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M485,-1960C485,-1960 143,-1960 143,-1960 137,-1960 131,-1954 131,-1948 131,-1948 131,-1910 131,-1910 131,-1904 137,-1898 143,-1898 143,-1898 485,-1898 485,-1898 491,-1898 497,-1904 497,-1910 497,-1910 497,-1948 497,-1948 497,-1954 491,-1960 485,-1960"/>
+<text text-anchor="middle" x="314" y="-1935" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Industry reference sources</text>
+<text text-anchor="middle" x="314" y="-1913" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">standards · manuals · regulations</text>
 </g>
 <!-- REF&#45;&gt;KA -->
 <g id="edge6" class="edge">
 <title>REF&#45;&gt;KA</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M497.18,-2018.53C725.85,-2038.91 1095.39,-2075.12 1154,-2101 1186.85,-2115.51 1183.09,-2137.52 1215,-2154 1229.16,-2161.31 1244.55,-2167.47 1260.2,-2172.64"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1259.39,-2175.68 1268.92,-2175.41 1261.3,-2169.68 1259.39,-2175.68"/>
-<text text-anchor="middle" x="937.5" y="-2106" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">reference material</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M497.06,-1941.35C739.87,-1958.16 1140.96,-1987.28 1154,-1997 1214.02,-2041.74 1158.68,-2104.69 1215,-2154 1228.06,-2165.43 1243.54,-2174.07 1259.9,-2180.58"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1258.99,-2183.6 1268.53,-2183.79 1261.19,-2177.7 1258.99,-2183.6"/>
+<text text-anchor="middle" x="937.5" y="-2002" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">reference material</text>
 </g>
 <!-- MCH -->
 <g id="node5" class="node">
 <title>MCH</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M417,-1874C417,-1874 211,-1874 211,-1874 205,-1874 199,-1868 199,-1862 199,-1862 199,-1824 199,-1824 199,-1818 205,-1812 211,-1812 211,-1812 417,-1812 417,-1812 423,-1812 429,-1818 429,-1824 429,-1824 429,-1862 429,-1862 429,-1868 423,-1874 417,-1874"/>
-<text text-anchor="middle" x="314" y="-1849" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Marketing channels</text>
-<text text-anchor="middle" x="314" y="-1827" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">&amp; agencies</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M417,-1800C417,-1800 211,-1800 211,-1800 205,-1800 199,-1794 199,-1788 199,-1788 199,-1750 199,-1750 199,-1744 205,-1738 211,-1738 211,-1738 417,-1738 417,-1738 423,-1738 429,-1744 429,-1750 429,-1750 429,-1788 429,-1788 429,-1794 423,-1800 417,-1800"/>
+<text text-anchor="middle" x="314" y="-1775" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Marketing channels</text>
+<text text-anchor="middle" x="314" y="-1753" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">&amp; agencies</text>
 </g>
 <!-- MCH&#45;&gt;MK -->
 <g id="edge7" class="edge">
 <title>MCH&#45;&gt;MK</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M438.21,-1835.95C601.84,-1826.32 899.82,-1807.85 1154,-1787 1211.27,-1782.3 1275.92,-1775.97 1324.64,-1770.99"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="437.87,-1832.82 429.07,-1836.49 438.24,-1839.11 437.87,-1832.82"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1325.22,-1774.09 1333.85,-1770.04 1324.58,-1767.83 1325.22,-1774.09"/>
-<text text-anchor="middle" x="937.5" y="-1822" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">campaigns</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M438.2,-1768.32C664.42,-1767.07 1139.75,-1764.44 1324.65,-1763.42"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="438.1,-1765.17 429.12,-1768.37 438.13,-1771.47 438.1,-1765.17"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1324.78,-1766.57 1333.76,-1763.37 1324.75,-1760.27 1324.78,-1766.57"/>
+<text text-anchor="middle" x="937.5" y="-1771" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">campaigns</text>
 </g>
 <!-- OSP -->
 <g id="node6" class="node">
 <title>OSP</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M397,-1623C397,-1623 231,-1623 231,-1623 225,-1623 219,-1617 219,-1611 219,-1611 219,-1573 219,-1573 219,-1567 225,-1561 231,-1561 231,-1561 397,-1561 397,-1561 403,-1561 409,-1567 409,-1573 409,-1573 409,-1611 409,-1611 409,-1617 403,-1623 397,-1623"/>
-<text text-anchor="middle" x="314" y="-1598" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Outside service</text>
-<text text-anchor="middle" x="314" y="-1576" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">providers</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M397,-1618C397,-1618 231,-1618 231,-1618 225,-1618 219,-1612 219,-1606 219,-1606 219,-1568 219,-1568 219,-1562 225,-1556 231,-1556 231,-1556 397,-1556 397,-1556 403,-1556 409,-1562 409,-1568 409,-1568 409,-1606 409,-1606 409,-1612 403,-1618 397,-1618"/>
+<text text-anchor="middle" x="314" y="-1593" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Outside service</text>
+<text text-anchor="middle" x="314" y="-1571" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">providers</text>
 </g>
 <!-- PU -->
 <g id="node33" class="node">
@@ -212,16 +221,16 @@
 <!-- OSP&#45;&gt;PU -->
 <g id="edge8" class="edge">
 <title>OSP&#45;&gt;PU</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M418.26,-1581.24C477.73,-1573.94 553.61,-1562.71 620,-1547 863.17,-1489.44 932,-1485.73 1154,-1371 1183.93,-1355.53 1184.51,-1340.33 1215,-1326 1239.55,-1314.46 1267.34,-1305.6 1293.8,-1298.89"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="417.79,-1578.13 409.23,-1582.34 418.55,-1584.38 417.79,-1578.13"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1294.73,-1301.9 1302.71,-1296.69 1293.22,-1295.78 1294.73,-1301.9"/>
-<text text-anchor="middle" x="937.5" y="-1527" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">services within limits</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M418.31,-1576.45C477.79,-1569.22 553.68,-1557.99 620,-1542 863.61,-1483.25 925.58,-1464.06 1154,-1361 1182.49,-1348.14 1186,-1337.65 1215,-1326 1239.9,-1316 1267.57,-1307.73 1293.79,-1301.09"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="417.84,-1573.34 409.28,-1577.54 418.59,-1579.59 417.84,-1573.34"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1294.64,-1304.12 1302.61,-1298.9 1293.12,-1298.01 1294.64,-1304.12"/>
+<text text-anchor="middle" x="937.5" y="-1521" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">services within limits</text>
 </g>
 <!-- CAND -->
 <g id="node7" class="node">
 <title>CAND</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M376,-1532C376,-1532 252,-1532 252,-1532 246,-1532 240,-1526 240,-1520 240,-1520 240,-1504 240,-1504 240,-1498 246,-1492 252,-1492 252,-1492 376,-1492 376,-1492 382,-1492 388,-1498 388,-1504 388,-1504 388,-1520 388,-1520 388,-1526 382,-1532 376,-1532"/>
-<text text-anchor="middle" x="314" y="-1507" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Candidates</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M376,-1527C376,-1527 252,-1527 252,-1527 246,-1527 240,-1521 240,-1515 240,-1515 240,-1499 240,-1499 240,-1493 246,-1487 252,-1487 252,-1487 376,-1487 376,-1487 382,-1487 388,-1493 388,-1499 388,-1499 388,-1515 388,-1515 388,-1521 382,-1527 376,-1527"/>
+<text text-anchor="middle" x="314" y="-1502" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Candidates</text>
 </g>
 <!-- MB -->
 <g id="node28" class="node">
@@ -232,17 +241,17 @@
 <!-- CAND&#45;&gt;MB -->
 <g id="edge9" class="edge">
 <title>CAND&#45;&gt;MB</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M397.59,-1519.68C462.16,-1521.86 552.06,-1516.22 620,-1478 684.07,-1441.95 656.96,-1383.1 721,-1347 889.71,-1251.89 1007.86,-1425.09 1154,-1298 1236.07,-1226.63 1135.62,-1135.35 1215,-1061 1230.49,-1046.49 1250.01,-1037.09 1270.53,-1031.13"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="397.37,-1516.52 388.25,-1519.3 397.12,-1522.81 397.37,-1516.52"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1271.49,-1034.13 1279.38,-1028.78 1269.87,-1028.04 1271.49,-1034.13"/>
-<text text-anchor="middle" x="937.5" y="-1352" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">applications, interviews</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M397.47,-1515C462.17,-1517.4 552.3,-1511.9 620,-1473 685.28,-1435.49 655.58,-1374.27 721,-1337 805.06,-1289.12 1080.52,-1354.92 1154,-1292 1234.66,-1222.94 1137.27,-1133.35 1215,-1061 1230.53,-1046.54 1250.08,-1037.16 1270.61,-1031.21"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="397.24,-1511.84 388.11,-1514.59 396.96,-1518.13 397.24,-1511.84"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1271.56,-1034.21 1279.46,-1028.86 1269.95,-1028.12 1271.56,-1034.21"/>
+<text text-anchor="middle" x="937.5" y="-1342" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">applications, interviews</text>
 </g>
 <!-- BILL -->
 <g id="node8" class="node">
 <title>BILL</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M389,-1714C389,-1714 239,-1714 239,-1714 233,-1714 227,-1708 227,-1702 227,-1702 227,-1664 227,-1664 227,-1658 233,-1652 239,-1652 239,-1652 389,-1652 389,-1652 395,-1652 401,-1658 401,-1664 401,-1664 401,-1702 401,-1702 401,-1708 395,-1714 389,-1714"/>
-<text text-anchor="middle" x="314" y="-1689" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Billing service</text>
-<text text-anchor="middle" x="314" y="-1667" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">provider</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M389,-1709C389,-1709 239,-1709 239,-1709 233,-1709 227,-1703 227,-1697 227,-1697 227,-1659 227,-1659 227,-1653 233,-1647 239,-1647 239,-1647 389,-1647 389,-1647 395,-1647 401,-1653 401,-1659 401,-1659 401,-1697 401,-1697 401,-1703 395,-1709 389,-1709"/>
+<text text-anchor="middle" x="314" y="-1684" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Billing service</text>
+<text text-anchor="middle" x="314" y="-1662" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">provider</text>
 </g>
 <!-- PS -->
 <g id="node17" class="node">
@@ -254,17 +263,17 @@
 <!-- BILL&#45;&gt;PS -->
 <g id="edge10" class="edge">
 <title>BILL&#45;&gt;PS</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M410.24,-1683C616.63,-1683 1103.01,-1683 1307.43,-1683"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="410.08,-1679.85 401.08,-1683 410.08,-1686.15 410.08,-1679.85"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1307.65,-1686.15 1316.65,-1683 1307.65,-1679.85 1307.65,-1686.15"/>
-<text text-anchor="middle" x="937.5" y="-1688" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">subscriptions, invoices</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M410.24,-1678.44C616.63,-1679.39 1103.01,-1681.63 1307.43,-1682.57"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="410.1,-1675.29 401.08,-1678.4 410.07,-1681.59 410.1,-1675.29"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1307.64,-1685.72 1316.65,-1682.61 1307.67,-1679.42 1307.64,-1685.72"/>
+<text text-anchor="middle" x="937.5" y="-1686" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">subscriptions, invoices</text>
 </g>
 <!-- HOST -->
 <g id="node9" class="node">
 <title>HOST</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M418,-1463C418,-1463 210,-1463 210,-1463 204,-1463 198,-1457 198,-1451 198,-1451 198,-1413 198,-1413 198,-1407 204,-1401 210,-1401 210,-1401 418,-1401 418,-1401 424,-1401 430,-1407 430,-1413 430,-1413 430,-1451 430,-1451 430,-1457 424,-1463 418,-1463"/>
-<text text-anchor="middle" x="314" y="-1438" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Cloud &amp; technology</text>
-<text text-anchor="middle" x="314" y="-1416" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">providers</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M418,-1458C418,-1458 210,-1458 210,-1458 204,-1458 198,-1452 198,-1446 198,-1446 198,-1408 198,-1408 198,-1402 204,-1396 210,-1396 210,-1396 418,-1396 418,-1396 424,-1396 430,-1402 430,-1408 430,-1408 430,-1446 430,-1446 430,-1452 424,-1458 418,-1458"/>
+<text text-anchor="middle" x="314" y="-1433" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Cloud &amp; technology</text>
+<text text-anchor="middle" x="314" y="-1411" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">providers</text>
 </g>
 <!-- DO -->
 <g id="node12" class="node">
@@ -275,16 +284,16 @@
 <!-- HOST&#45;&gt;DO -->
 <g id="edge11" class="edge">
 <title>HOST&#45;&gt;DO</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M439.42,-1432.79C497.26,-1428.49 565.2,-1416.51 620,-1387 679.31,-1355.06 669.28,-1317.15 721,-1274 894.25,-1129.46 1015.37,-1187.01 1154,-1009 1210.06,-937.02 1156.85,-883.3 1215,-813 1246.11,-775.4 1295.31,-750.07 1335.23,-734.45"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="438.99,-1429.66 430.22,-1433.41 439.42,-1435.94 438.99,-1429.66"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1336.57,-737.31 1343.86,-731.17 1334.33,-731.42 1336.57,-737.31"/>
-<text text-anchor="middle" x="937.5" y="-1279" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">hosting, services</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M439.48,-1427.89C497.33,-1423.62 565.27,-1411.63 620,-1382 679.53,-1349.78 668.97,-1311.3 721,-1268 893.71,-1124.26 1015.08,-1183.61 1154,-1007 1209.88,-935.96 1157.29,-882.56 1215,-813 1246.16,-775.44 1295.37,-750.11 1335.27,-734.48"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="439.05,-1424.77 430.28,-1428.51 439.47,-1431.05 439.05,-1424.77"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1336.6,-737.34 1343.89,-731.2 1334.36,-731.46 1336.6,-737.34"/>
+<text text-anchor="middle" x="937.5" y="-1273" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">hosting, services</text>
 </g>
 <!-- CSYS -->
 <g id="node10" class="node">
 <title>CSYS</title>
-<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M421,-1372C421,-1372 207,-1372 207,-1372 201,-1372 195,-1366 195,-1360 195,-1360 195,-1344 195,-1344 195,-1338 201,-1332 207,-1332 207,-1332 421,-1332 421,-1332 427,-1332 433,-1338 433,-1344 433,-1344 433,-1360 433,-1360 433,-1366 427,-1372 421,-1372"/>
-<text text-anchor="middle" x="314" y="-1347" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Customers&#39; systems</text>
+<path fill="#ffffff" stroke="#727986" stroke-width="2" d="M421,-1367C421,-1367 207,-1367 207,-1367 201,-1367 195,-1361 195,-1355 195,-1355 195,-1339 195,-1339 195,-1333 201,-1327 207,-1327 207,-1327 421,-1327 421,-1327 427,-1327 433,-1333 433,-1339 433,-1339 433,-1355 433,-1355 433,-1361 427,-1367 421,-1367"/>
+<text text-anchor="middle" x="314" y="-1342" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Customers&#39; systems</text>
 </g>
 <!-- PD -->
 <g id="node11" class="node">
@@ -293,12 +302,12 @@
 <text text-anchor="middle" x="1401.5" y="-640" font-family="Helvetica,sans-Serif" font-size="20.00" fill="#121213">Product engineering</text>
 </g>
 <!-- CSYS&#45;&gt;PD -->
-<g id="edge13" class="edge">
+<g id="edge14" class="edge">
 <title>CSYS&#45;&gt;PD</title>
-<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M340.83,-1325.35C441.75,-1222.98 823.2,-852.12 1215,-680 1233.43,-671.9 1253.69,-665.68 1273.84,-660.89"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="338.38,-1323.35 334.32,-1331.98 342.88,-1327.77 338.38,-1323.35"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1274.7,-663.93 1282.78,-658.86 1273.3,-657.79 1274.7,-663.93"/>
-<text text-anchor="middle" x="937.5" y="-990" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">integration with a new customer&#39;s systems</text>
+<path fill="none" stroke="#2b4c78" stroke-width="2.2" d="M341.21,-1320.22C442.81,-1218.16 824.37,-850.77 1215,-680 1233.44,-671.94 1253.71,-665.73 1273.87,-660.95"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="338.76,-1318.22 334.66,-1326.83 343.23,-1322.66 338.76,-1318.22"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="2.2" points="1274.72,-663.99 1282.8,-658.92 1273.33,-657.84 1274.72,-663.99"/>
+<text text-anchor="middle" x="937.5" y="-988" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#2b4c78">integration with a new customer&#39;s systems</text>
 </g>
 <!-- RI -->
 <g id="node13" class="node">
@@ -409,8 +418,8 @@
 <!-- lg -->
 <g id="node38" class="node">
 <title>lg</title>
-<text text-anchor="start" x="28" y="-2518.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#2b4c78">━━ &#160;External interface (always through an anti&#45;corruption layer)</text>
-<text text-anchor="start" x="28" y="-2486.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#3a3a3e">Arrow points from provider to consumer; two heads = two&#45;way</text>
+<text text-anchor="start" x="28" y="-2519.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#2b4c78">━━ &#160;External interface (always through an anti&#45;corruption layer)</text>
+<text text-anchor="start" x="28" y="-2487.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#3a3a3e">Arrow points from provider to consumer; two heads = two&#45;way</text>
 </g>
 </g>
 </svg>

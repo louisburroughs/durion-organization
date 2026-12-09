@@ -148,6 +148,11 @@ Open (9 December 2026, from the leftover decisions L1 and L2, `ontologies/manage
 - Is there a limit or waiting period before a further ask to place a person the Technical Team has declined? It is the Technical Team's policy content and is not set.
 - How long are decline records kept? It stays open (Records management & retention).
 
+Recorded from the open register (9 December 2026, `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`):
+
+- The Technical Team's proposals to Standards (mgmt-098): the 11 node types and 11 edge types listed in `ontologies/_schemas/README.md` are the same lists as in `ontologies/_schemas/knowledge-graph.schema.json` (checked), so the graph types can go to Standards after that check. The `props` conventions are not checked, because the schema leaves them open.
+- Vocabulary rule for retired error codes (mgmt-099): an error code is retired when no contract or tool design uses it. A mention in `competency-questions.md` or a review note is historical and does not block retiring. A retired code keeps its row in `knowledge-catalog/contracts/errors.md`, marked retired, with the deciding record and the code that replaces it, and the competency question that cites it is flagged for retest. The same rule holds for all four teams.
+
 ## Connections and coupling
 
 How the subdomains connect, the coupling between domains, and the interfaces with external parties and the other Durion teams are in [`context-map.md`](context-map.md).

@@ -128,7 +128,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   SR -> MT [label="security risk ⇄ risk insight", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   PV -> MT [label="privacy obligations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   RA -> MT [label="legal advice and case support on disputes", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
-  RA -> MT [label="legal advice on financing documents, on request", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  RA -> MT [label="legal constraint explanation for a financing, on request", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   CS -> MT [label="contract drafting for shared vendors", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   SO -> MT [label="emergency referrals (incl. unanswered\nalerts), declaration and coordination", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TMC -> MT [label="code of conduct, conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
@@ -162,10 +162,15 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   IP -> PTM [label="advice on reuse of a registered model", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   SS -> PTM [label="notice of hand-over", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=back];
   RP -> PTM [label="recruiting-partner services", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  SO -> PTM [label="incident outcome summary and notification\ndecision, for team vendor management", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  CS -> PTM [label="what a vendor contract obliges\non data return", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  VM -> PTM [label="vendor management advice:\nsupplier risk, checklist", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  RA -> PTM [label="compliant alternatives to a legal\nquestion raised in method help", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
+  IP -> PTM [label="licence advice for a team purchase", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   CF -> TT [label="TMLU facilitation when\nnegotiation stalls", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   SO -> TT [label="dependency-watch findings", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   SO -> TT [label="security findings from fault reports", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
-  SO -> TT [label="single vulnerability notice", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  SO -> TT [label="single vulnerability notice\nto Reusable frameworks", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   AM -> TT [label="single-holder flags", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   AM -> TT [label="lab access to a sandbox", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   RM -> TT [label="suspend disposal, hold check", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
@@ -174,6 +179,11 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   IP -> TT [label="licence advice", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   TMR -> TT [label="transfer with first TMLU pending", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   TMM -> TT [label="views on advancement\nand transfer criteria", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  TF -> TT [label="TMLU facilitation (advice only)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  SO -> TT [label="referral of a mapping beyond permissions.yaml", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  AM -> TT [label="permissions.yaml and access capabilities", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  SO -> TT [label="security-event format (published constraint)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  PV -> TT [label="privacy referral of assessment stores", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   TC -> MT [label="aggregate-only policy", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TC -> MT [label="coaching for a peer disagreement", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TC -> MT [label="coaching patterns after a privacy check", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
@@ -181,7 +191,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   AM -> MT [label="single-holder flags", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   AM -> MT [label="privileged access register", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   RM -> MT [label="suspend disposal, hold check;\nleaver hold check cleared", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
-  DG -> MT [label="corporate data quality assessment", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  DG -> MT [label="HR/payroll data quality assessment", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   PV -> MT [label="privacy referral of research work", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   PV -> MT [label="privacy review in an inquiry", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   SR -> MT [label="security policies for Standards' check", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
@@ -211,6 +221,14 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMB -> MT [label="actuals from the books", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TMB -> MT [label="confirmed orders, claims, card spend", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   TMB -> MT [label="bonus allocations", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  TF -> MT [label="TMLU facilitation (advice only)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  SC -> MT [label="service review reports ⇄\nadoption or decline", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  SR -> MT [label="vendor security requirements\nand result (advice, not a gate)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  PV -> MT [label="vendor privacy check result\n(advice, not a gate)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  DG -> MT [label="financial-records data quality assessment", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  PV -> MT [label="privacy referral of HR/payroll store", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  RA -> MT [label="compliant alternatives to a legal\nquestion raised in method help", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  TMM -> MT [label="hire handed over on the first day", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   { rank=same; SC IC PE FA CS RA IP TC MD CF TF }
   { rank=same; PT SS RP MM AN SP VM DG PV RM SR SO AM TMC TMM TMR TMP TMB }
   { rank=max; PTM TT MT }

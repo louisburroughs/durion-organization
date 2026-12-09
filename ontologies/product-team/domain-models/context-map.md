@@ -21,7 +21,7 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 81 links between 27 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 87 links between 27 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -108,6 +108,12 @@ Click the diagram to open it full size.
 | Catalog stewardship & change control | Product roadmap & improvement | A rule needing remodeling, as a scope change | Steward survey decision Product Ontology 13 |
 | DevOps | Catalog stewardship & change control | A rollback, with whether its meaning is withdrawn | Steward survey decision Product Ontology 14 |
 | Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways | Steward survey decision Product Ontology 3 |
+| Product succession & continuity | Project management | The residual key-person dependency, an aggregate with no personal data, an input to the team's risk report | Open register decision pt-030 |
+| Team budget & P&L | Project management | Financial risk report, an input to the team's risk report | Open register decision pt-031 |
+| SRE | Project management | Periodic AI-agent risk (from production AI agent oversight), an input to the team's risk report | Open register decision pt-029 |
+| Sales & customer contracts | Customer support | Service levels promised to each customer, read from the contract register | Steward survey decision Customer Experience 6; open register item pt-092 |
+| Profit participation allocation | Local innovation | Trial funding: the R&D share committed to a trial once a profit share exists | Open register decision pt-093 |
+| Team budget & P&L | Local innovation | Trial funding: the operating budget committed to a trial until a profit share exists | Open register decision pt-093 |
 
 ## 2. Domain coupling
 
@@ -156,8 +162,8 @@ Click the diagram to open it full size.
 | External party | Subdomain | What flows | Direction |
 | --- | --- | --- | --- |
 | Customers | Sales & customer contracts | orders, contracts | Two-way |
-| Customers | Customer support | support requests | Two-way |
-| Customers | Customer success & accounts | renewals, reviews | Two-way |
+| Customers | Customer support | support requests; feedback outcomes, told to the customer | Two-way |
+| Customers | Customer success & accounts | renewals, reviews; feedback outcomes, told to the customer | Two-way |
 | Prospects | Marketing | interest, leads | Two-way |
 | Domain practitioners | Knowledge acquisition & practitioner research | interviews, observation | Two-way |
 | Industry reference sources standards · manuals · regulations | Knowledge acquisition & practitioner research | reference material | Into the Product Team |
@@ -167,6 +173,7 @@ Click the diagram to open it full size.
 | Billing service provider | Pricing & subscriptions | subscriptions, invoices | Two-way |
 | Cloud & technology providers | DevOps | hosting, services | Two-way |
 | Customers | Customer onboarding & education | help content, from one source to the help centre and in-product help | Out to the external party |
+| Customers | Customer onboarding & education | contact with a new customer's people, arranged for an integration | Two-way |
 | Customers' systems | Product engineering | integration with a new customer's systems | Two-way |
 
 ## 4. Other Durion teams
@@ -196,7 +203,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Product succession & continuity | Cover for a product whose team cannot run it | Into the Product Team |
 | Customer support | Approved outside messages in a declared emergency, which the team delivers to its own customers | Into the Product Team |
 | Project management | Mandatory cross-team changes and their dates from the Management Team; progress back | Two-way |
-| Purchasing & outside services | Contracts with vendors every product depends on, and the published list of shared vendors | Into the Product Team |
+| Purchasing & outside services | Contracts with vendors every product depends on, and the published list of shared vendors; the team orders under a shared vendor's contract through Procurement and holds no separate contract with that vendor for what it covers (no approval gate added) | Into the Product Team |
 | Product engineering | Trade-compliance programme and screening from the Management Team; the product's classification back | Two-way |
 | Customer support | Status of service stopped or resumed for non-payment, for the team to see | Into the Product Team |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Product Team |
@@ -229,6 +236,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Membership & hiring | Requests for an unpublished role | Out to the Management Team |
 | Membership & hiring | Members' objections to a rebuild, with reasons; answers on record | Two-way |
 | Membership & hiring | Notice of any departure (in a termination, when the member is told) | Into the Product Team |
+| Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into the Product Team |
 | Responsibilities & TMLUs | The fact of a long absence, and notice of return or non-return (never the reason) | Into the Product Team |
 
 ### Business Support Team
@@ -277,7 +285,7 @@ The team is Business Support's customer. Everything here is a service the team r
 | Sales & customer contracts | Contracts for the signature-limit check; signature within the limit, or routing above it to the Management Team | Two-way |
 | Purchasing & outside services | Vendor contracts for the signature-limit check, which confirms only that the results that apply to the route are on record, without judging them; a team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2); signature within the limit, and the signature result back | Two-way |
 | Purchasing & outside services | Requests for support with a single team vendor's exit | Out to the Business Support Team |
-| DevOps | Legal holds to preserve before a product's switch-off | Into the Product Team |
+| DevOps | Notice to suspend disposal and the hold check at disposal (one list of holders per team), including legal holds to preserve before a product's switch-off | Into the Product Team |
 | Product succession & continuity | Signed contract-ending notices | Into the Product Team |
 | Product succession & continuity | Approved data rules for a retirement | Into the Product Team |
 | Product succession & continuity | Receivers' access granted, and the handing-over team's revoked | Into the Product Team |
@@ -287,6 +295,13 @@ The team is Business Support's customer. Everything here is a service the team r
 | Domain modeling & context mapping | Advice on authorizing reuse of a registered model | Two-way |
 | Membership & hiring | Notice of the hand-over, which triggers the applicant-record transfer | Out to the Business Support Team |
 | Membership & hiring | Recruiting-partner services | Into the Product Team |
+| Purchasing & outside services | Summary of an incident's outcome and the notification decision, without the incident record, from Security operations & incident response and Privacy & data protection; a conditional input, never a precondition | Into the Product Team |
+| DevOps | What the vendor contract obliges on the return of data, from Contract ending and transfer support | Into the Product Team |
+| Purchasing & outside services | Vendor management advice: supplier-risk guidance and checklist, on request, for the team's own vendor contract (advice only, no gate) | Into the Product Team |
+| Purchasing & outside services | Licence advice, an optional input to a team's purchase (advice only, never a gate) | Into the Product Team |
+| Membership & hiring | The single-holder flag from the privileged access register, for the team's side of a departure and its handover | Into the Product Team |
+| Product design & UX | Notice to suspend disposal and the hold check at disposal (one list of holders per team) | Into the Product Team |
+| DevOps | Quality expectations (advice) and data-problem assessments for customer data inside the product | Into the Product Team |
 
 ### Technical Team
 
@@ -308,8 +323,8 @@ The Technical Team runs nothing for the team. It provides practices, tooling, re
 | Product engineering | frameworks, standard billing integration | Into the Product Team |
 | Product design & UX | design methods & systems | Into the Product Team |
 | Domain modeling & context mapping | shared model registry; originating team governs; registry and data catalog difference notice to the governing team | Two-way |
-| DevOps | pipeline tooling, CI checks | Into the Product Team |
-| SRE | observability practices & tooling | Into the Product Team |
+| DevOps | pipeline tooling, CI checks; lessons from release incidents back (DevOps capacity planning reaches the reliability and observability practices through this row and the SRE row) | Two-way |
+| SRE | reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back | Two-way |
 | Membership & hiring | members available for selection | Into the Product Team |
 | Customer success & accounts | Tools that automate customer off-boarding | Into the Product Team |
 | Product engineering | Notice when an AI model provider changes a model or ends support | Into the Product Team |

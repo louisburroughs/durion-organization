@@ -8,6 +8,7 @@ contract_kind: capability
 capability: mgmt:capability/financial-fraud-investigation
 graph_nodes: [mgmt:capability/financial-fraud-investigation]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
   - mgmt:catalog/capability/financial-fraud-investigation
   - mgmt:catalog/specification/financial-fraud-investigation
   - mgmt:catalog/contract/financial-fraud-controls
@@ -70,7 +71,7 @@ All codes are *new*, proposed in this run's notes, except `mgmt.undecided.vendor
 | --- | --- | --- | --- |
 | An investigation is to be opened with no fraud alert and no report of suspected fraud | `mgmt.not-ready.fraud-suspicion-not-recorded` | No investigation is opened | Brings the alert or the report |
 | The suspicion concerns an area the capability does not cover (payroll, for example) | `mgmt.undecided.fraud-investigation-outside-named-areas` | Nothing is assumed about the area | Stops and raises the open question (entry, open question 10) |
-| The suspicion implicates the Financial controller or anyone else in Accounting & financial reporting | Code to be added (see the knock-on notes for this domain) | It is not investigated here (guarantee 8) | Hands it to Compliance by name; Compliance has an outside investigator investigate |
+| The suspicion implicates the Financial controller or anyone else in Accounting & financial reporting | `mgmt.not-permitted.controller-fraud-investigated-in-finance` | It is not investigated here (guarantee 8) | Hands it to Compliance by name; Compliance has an outside investigator investigate |
 | The investigation involves an employee, and how it joins HR's investigation is not stated | `mgmt.undecided.fraud-investigation-employee-joining-hr` | No facts about the employee are passed to HR over an assumed route | Stops and raises the open question (entry, open question 2) |
 | Records are to be preserved and Accounting & financial reporting may not request a legal hold | `mgmt.undecided.fraud-records-preservation-route` | No hold is requested over an assumed route | Stops and raises the open question (entry, open question 4) |
 | Findings are to reach Employment & separation or Enterprise risk and no agreed link carries them (Compliance and Disputes & claims have one: Finance & Investor Relations 9; Risk & Compliance 15) | `mgmt.undecided.fraud-findings-handover-not-agreed` | The findings stay with the Financial controller (guarantee 7) | Stops and raises the open question (entry, open question 3) |

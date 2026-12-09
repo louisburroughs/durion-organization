@@ -8,6 +8,7 @@ contract_kind: capability
 capability: mgmt:capability/joiner-and-leaver-setup
 graph_nodes: [mgmt:capability/joiner-and-leaver-setup]
 sources:
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-095)
   - mgmt:catalog/capability/joiner-and-leaver-setup
   - mgmt:catalog/specification/joiner-and-leaver-setup
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
@@ -92,7 +93,7 @@ Promises that, on the signal that a selected person has been taken on, the new e
 | A licence the standard bundle needs is missing | `mgmt.not-ready.licence-not-bought` | The set-up waits; a corporate purchase has been started (guarantee 5) | Waits for corporate purchasing |
 | Leaver steps are asked for a person for whom no leaver signal has been given | `mgmt.not-ready.no-leaver-signal` (existing) | Nothing is revoked or taken into custody | Waits for the leaver signal |
 | An account is to be closed, a licence released or a device wiped for a leaver and the legal hold check has not cleared | `mgmt.not-ready.legal-hold-check-not-cleared` | Nothing is closed, released or wiped; access stays revoked (guarantees 6 and 11) | Waits for the legal hold check |
-| The hire does not go ahead after the setup has started | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.undecided.eligibility-unverified-after-agreement` (existing), passed on | Access revocation is triggered in Identity & access management (guarantee 7). Open: what happens to the device and the accounts already created | Open (entry, open question 7) |
+| The hire does not go ahead after the setup has started | `mgmt.withdrawn.selected-person-withdrew` (existing), or `mgmt.declined.published-condition-not-met` (existing), passed on | Access revocation is triggered in Identity & access management (guarantee 7). Open: what happens to the device and the accounts already created | Open (entry, open question 7) |
 
 ## Rules enforced
 

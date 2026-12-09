@@ -91,8 +91,8 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   RF -> PTM [label="frameworks, standard billing integration", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   DX -> PTM [label="design methods & systems", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
   SM -> PTM [label="shared model registry; originating team governs; catalog difference notice", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
-  CI -> PTM [label="pipeline tooling, CI checks", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=forward];
-  OB -> PTM [label="reliability and observability practices & tooling ⇄ lessons from incidents", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  CI -> PTM [label="pipeline tooling, CI checks ⇄ lessons from release incidents", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
+  OB -> PTM [label="reliability and observability practices & tooling (SRE; DevOps via SRE and CI rows) ⇄ lessons from incidents", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   AP -> PTM [label="members available for selection ⇄ views on criteria", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   AP -> BST [label="members available for selection ⇄ views on criteria", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   CO -> MT [label="billing requirements ⇄ standard billing service", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
@@ -101,7 +101,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   AU -> BST [label="access requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   MS -> BST [label="coaching", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   PK -> BST [label="service catalog", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
-  PK -> MT [label="service agreements: research, tools, methods", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
+  PK -> MT [label="service agreements: research, tools, methods (single contact point)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TS -> MT [label="proposed ⇄ approved or returned standards (Standards)", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TR -> MT [label="technical priorities", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   AD -> MT [label="technical risk ⇄ risk insight", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
@@ -134,12 +134,20 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   MS -> PTM [label="mentor for a directly hired member, on request", color="#158f83", fontcolor="#158f83", penwidth=2.2, dir=both];
   CI -> BST [label="dependency-watch findings", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   PK -> BST [label="security-relevant findings from adopters' fault reports", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
-  MG -> BST [label="referral of a mapping beyond permissions.yaml", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  MG -> BST [label="referral of a mapping beyond permissions.yaml\n(to Security operations)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   CO -> BST [label="licence advice; pointer to the licence clearance record", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   TMB -> BST [label="effect of a profit-rule or pricing-limit change", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   AP -> BST [label="transfer reported with the first TMLU pending", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   OA -> BST [label="lab access to an existing sandbox", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   TMR -> BST [label="TMLU facilitation when negotiation or review stalls", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  TMR -> BST [label="TMLU facilitation (advice only)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  MG -> BST [label="permissions.yaml and access capabilities\n(to Identity & access management)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
+  RF -> BST [label="single vulnerability notice", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  TMM -> BST [label="single-holder flags", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  LB -> BST [label="notice to suspend disposal, hold check", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  AU -> BST [label="notice to suspend disposal, hold check", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  OB -> BST [label="security-event format (published constraint)", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
+  OA -> BST [label="privacy referral of assessment stores", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=forward];
   TMM -> MT [label="places offered to people affected by a collective measure", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   TMM -> MT [label="exit feedback in aggregate", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TMM -> MT [label="selected hire, by the Product Team's route", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
@@ -156,7 +164,10 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMP -> MT [label="mandatory-change method or tooling not ready by the date", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   AU -> MT [label="AI model provider account ⇄ provider selection", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   CO -> MT [label="supplier-risk findings for the watch", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
-  CO -> MT [label="a failing vendor returned with the failed check and why; nothing contracted meanwhile", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  CO -> MT [label="a failing vendor, or one whose terms are not agreed, returned with the reason; nothing contracted meanwhile", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  TMM -> MT [label="hire handed over on the first day", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
+  AP -> MT [label="agreed advancement criteria, missing-role requests", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  PK -> MT [label="service review reports ⇄ adoption or decline", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   { rank=same; TR GV PK PO LB OM SM PR SC OQ DA MG AU }
   { rank=same; RA AD TS RF CO CI OB AC OA MS AP DX TMC TMM TMR TMP TMB }
   { rank=max; PTM BST MT }

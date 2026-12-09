@@ -139,4 +139,10 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   CA -> RM [label="a rule needing remodeling, as\na scope change", color="#2b4c78", fontcolor="#1c2e48", constraint=false];
   DO -> CA [label="a rollback, with whether its\nmeaning is withdrawn", color="#2b4c78", fontcolor="#1c2e48"];
   DM -> PD [label="links between Domain Decision\nRecords and ADRs, both ways", color="#2b4c78", fontcolor="#1c2e48", dir=both];
+  SC -> PJ [label="residual key-person dependency,\naggregate, for the risk report", color="#2b4c78", fontcolor="#1c2e48"];
+  BU -> PJ [label="financial risk report, an input\nto the risk report", color="#2b4c78", fontcolor="#1c2e48"];
+  RI -> PJ [label="periodic AI-agent risk, an input\nto the risk report", color="#2b4c78", fontcolor="#1c2e48"];
+  SA -> SU [label="service levels promised,\nread from the contract register", color="#2b4c78", fontcolor="#1c2e48"];
+  PP -> LI [label="trial funding: R&D share\nonce a profit share exists", color="#2b4c78", fontcolor="#1c2e48"];
+  BU -> LI [label="trial funding: operating budget\nuntil a profit share exists", color="#2b4c78", fontcolor="#1c2e48"];
 }

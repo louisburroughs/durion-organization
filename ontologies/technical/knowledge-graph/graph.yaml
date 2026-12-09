@@ -165,7 +165,7 @@ nodes:
   - id: tech:capability/product-team-innovation-intake
     type: Capability
     label: "Product Team innovation intake"
-    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments."
+    description: "Receiving innovations that Product Teams discover locally and investigating them through experiments. Sends the origin team the outcome of generalization and validation and the credit back to Local innovation."
     props:
       status: candidate
       basis: map
@@ -645,8 +645,8 @@ nodes:
     sources: ["tech:catalog/capability/capability-and-cross-domain-contract-method", "tech:catalog/contract/capability-and-cross-domain-contract-method"]
   - id: tech:capability/adr-and-ddr-practice
     type: Capability
-    label: "ADR and DDR practice"
-    description: "Maintains the practice for recording architecture and domain decisions alongside specifications."
+    label: "DDR practice"
+    description: "Maintains the practice for recording domain decisions (DDRs) alongside specifications; ADR practice sits in Architecture decision practice (ADRs)."
     props:
       status: candidate
       basis: map
@@ -2265,9 +2265,11 @@ nodes:
           roles: ["tech:role/agent-methods-engineer", "tech:role/ontology-methodologist"]
         - name: "Trial of the method in a tools-development sandbox"
           roles: ["tech:role/agent-methods-engineer", "tech:role/sandbox-steward", "tech:role/technology-researcher"]
+        - name: "Missed-ambiguity test of the ambiguity-detection method"
+          roles: ["tech:role/agent-methods-engineer", "tech:role/ontology-methodologist"]
         - name: "Check that stewards, not agents, decide meaning"
           roles: ["tech:role/agent-methods-engineer", "pt:role/catalog-steward"]
-          gap: "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use."
+          gap: "The trial in the sandbox (stage 4) tries each of the four domain agent method capabilities; the missed-ambiguity test applies to ambiguity detection only; no test is invented for research or rule proposal."
         - name: "Documentation and publication of the method to Product Teams"
           roles: ["tech:role/innovation-disseminator", "tech:role/agent-methods-engineer"]
         - name: "Application of the method by the Product Team to its own ontology"
@@ -2458,7 +2460,7 @@ nodes:
       - name: Referral of a security effect to security operations
         roles:
         - bss:role/security-incident-responder
-        gap: When a wrong permission mapping counts as a security incident is for Business Support's security policy to say; not recorded.
+        gap: "Whether an over-granting mapping is a security incident is decided by Business Support's Security operations & incident response on triage; the Technical Team only refers it (AAE 3). The classification rule is not recorded."
       - name: Identification of adopting teams
         roles:
         - tech:role/component-maintainer
@@ -2612,7 +2614,7 @@ nodes:
       trigger: Approved AI agent requirements, or a Product Team's request, call for a way to evaluate an agent's actions
       outcome: A Product Team runs the evaluation tooling on its own agent in its pipeline and in production
       stages:
-      - name: Intake of the requirements to evaluate against
+      - name: "Intake of the criteria the Product Team supplies"
         roles:
         - tech:role/agent-tooling-engineer
         - tech:role/standards-proposer
@@ -2700,8 +2702,14 @@ nodes:
         - name: "Check against privacy requirements for data return and deletion"
           roles: ["bss:role/privacy-officer"]
           gap: "Which US state privacy laws apply to a customer's data depends on where the customer is; not recorded."
+        - name: "Validation beyond the originating team"
+          roles: []
+        - name: "Reuse readiness, licence check and component intake"
+          roles: []
         - name: "Release and documentation for Product Teams"
           roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
+        - name: "Documentation and adoption support"
+          roles: []
         - name: "Fitting into the product's off-boarding steps"
           roles: ["pt:role/customer-success-partner", "pt:role/delivery-engineer"]
   - id: tech:journey/off-boarding-automation-revision
@@ -2765,7 +2773,7 @@ nodes:
           gap: "No capability carries post-incident findings about agents from a Product Team to the Technical Team; the innovation intake is the nearest route."
         - name: "Analysis against tooling, methods and integrations"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/agent-methods-engineer"]
-        - name: "Correction of tooling and notice to adopters"
+        - name: "Hand-over of a confirmed fault to the correction of agent tooling"
           roles: ["tech:role/agent-tooling-engineer"]
         - name: "Input to revised AI agent requirements"
           roles: ["tech:role/agent-tooling-engineer", "tech:role/standards-proposer"]
@@ -3090,6 +3098,8 @@ nodes:
           roles: ["tech:role/sourcing-analyst", "mgmt:role/corporate-buyer"]
         - name: "Selection of the replacement vendor"
           roles: ["tech:role/sourcing-analyst", "tech:role/component-maintainer"]
+        - name: "Decision to exit the vendor, by Management Team consensus after Enterprise risk checks the continuity plan"
+          roles: ["mgmt:role/corporate-buyer", "mgmt:role/chief-technology-officer", "mgmt:role/management-consensus-facilitator"]
         - name: "Contracting with the replacement vendor"
           roles: ["mgmt:role/corporate-buyer", "bss:role/contract-counsel"]
         - name: "Integration to the new vendor's service"
@@ -3623,7 +3633,7 @@ nodes:
       stages:
         - name: "Confirmation of the fault"
           roles: ["tech:role/pipeline-tooling-engineer", "tech:role/observability-tooling-engineer", "tech:role/api-contract-steward"]
-          gap: "No fault-notification capability exists for delivery tooling, unlike components, generators and agent tooling."
+          gap: "A fault in delivery tooling is warned about by the subdomain that supplied it, through the one register, not through Adopter fault notification (Experimentation & Innovation 4)"
         - name: "Identification of adopters"
           roles: ["tech:role/component-maintainer"]
         - name: "Warning of adopters"
@@ -3730,7 +3740,6 @@ nodes:
           gap: "The evidence that counts as 'ready' is not defined."
         - name: "Report to the origin team"
           roles: ["tech:role/innovation-generalizer", "pt:role/innovation-liaison"]
-          gap: "No capability covers telling the origin team the outcome and crediting its discovery."
   - id: tech:journey/innovation-packaging-and-release
     type: Journey
     label: "Packaging and releasing a validated innovation"
@@ -3877,7 +3886,7 @@ nodes:
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
         - name: "Support during the transfer"
           roles: ["tech:role/portability-method-steward"]
-        - name: "Check of the product ontology after the transfer"
+        - name: "Check of the product ontology after the transfer is released"
           roles: ["tech:role/ontology-quality-toolsmith", "pt:role/catalog-steward"]
         - name: "Capture of lessons"
           roles: ["tech:role/portability-method-steward", "tech:role/innovation-disseminator"]
@@ -4916,7 +4925,6 @@ nodes:
           roles: ["tech:role/capability-assessor", "tech:role/mentor", "tech:role/talent-pathway-steward"]
         - name: "Collection of member feedback"
           roles: ["bss:role/people-practice-trainer", "mgmt:role/reward-and-retention-specialist"]
-          gap: "No Technical Team capability covers collecting members' feedback on their development."
         - name: "Agreement on changes to the approach"
           roles: ["tech:role/consensus-facilitator", "tech:role/work-coordinator"]
         - name: "Sharing of improvements with other teams"
@@ -4999,7 +5007,7 @@ nodes:
   - id: tech:journey/graduate-and-developing-employee-placement
     type: Journey
     label: Taking in a placed graduate or developing employee
-    description: Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team.
+    description: "Admits a graduate or developing employee whom Talent acquisition places with the Technical Team as a member of the team. Stage 3 (Admission to the team): if the team declines, nothing starts; the matter returns to Talent acquisition, and any further ask must state what has changed."
     props:
       status: candidate
       basis: proposal
@@ -10864,6 +10872,41 @@ nodes:
       glossary: tech:catalog/glossary
     sources: ["tech:catalog/glossary"]
 
+  - id: tech:capability/ambiguity-criteria-writing
+    type: Capability
+    label: "Ambiguity criteria writing"
+    description: "Writes the criteria by which a domain agent recognizes a term or rule as ambiguous or as conflicting with another, before a version of the ambiguity-detection method is designed."
+    props:
+      status: candidate
+      basis: proposal
+      mode: ai-led-human-approved
+      provider: in-house
+      mode_reason: "AI drafts the criteria; a role holder approves them before Domain agent methods uses them."
+    sources: ["tech:catalog/capability/ambiguity-criteria-writing", "tech:catalog/contract/ambiguity-criteria-writing", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)"]
+  - id: tech:specification/ambiguity-criteria-writing
+    type: Document
+    label: "Ambiguity criteria writing (specification)"
+    props:
+      status: draft
+      kind: specification
+    sources: ["tech:catalog/specification/ambiguity-criteria-writing"]
+  - id: tech:contract/ambiguity-criteria-writing
+    type: Document
+    label: "Ambiguity criteria writing: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["tech:catalog/contract/ambiguity-criteria-writing"]
+  - id: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
+    type: Document
+    label: "Data governance & stewardship to Shared semantic model registry, data catalog and stewardship: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"]
+
 edges:
   - from: tech:domain/experimentation-innovation
     to: tech:team
@@ -14293,37 +14336,37 @@ edges:
     to: tech:capability/rule-proposal-for-stewards
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/meaning-approval
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/domain-agent-method-release
     to: tech:capability/adoption-documentation
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: tech:journey/domain-agent-method-release
     to: tech:capability/adoption-support
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/rag-source-curation
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/strategic-domain-modeling
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: tech:journey/domain-agent-method-release
     to: pt:capability/meaning-approval
     type: uses
     props:
-      stage: 7
+      stage: 8
   - from: tech:journey/domain-agent-method-release
     to: tech:domain/ai-agent-engineering
     type: relates_to
@@ -14956,11 +14999,6 @@ edges:
     props:
       home: true
   - from: tech:journey/agent-evaluation-tooling-release
-    to: tech:capability/agent-requirements-drafting
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/agent-evaluation-tooling-release
     to: tech:capability/standards-check-definition
     type: uses
     props:
@@ -15139,17 +15177,17 @@ edges:
     to: tech:capability/adoption-documentation
     type: uses
     props:
-      stage: 5
+      stage: 7
   - from: tech:journey/off-boarding-automation-release
     to: pt:capability/customer-off-boarding
     type: uses
     props:
-      stage: 6
+      stage: 9
   - from: tech:journey/off-boarding-automation-release
     to: pt:capability/customer-environment-closure
     type: uses
     props:
-      stage: 6
+      stage: 9
   - from: tech:journey/off-boarding-automation-release
     to: tech:domain/ai-agent-engineering
     type: relates_to
@@ -15240,11 +15278,6 @@ edges:
     type: uses
     props:
       stage: 1
-  - from: tech:journey/agent-incident-learning
-    to: pt:capability/innovation-sharing
-    type: uses
-    props:
-      stage: 2
   - from: tech:journey/agent-incident-learning
     to: tech:capability/agent-evaluation-tooling
     type: uses
@@ -15789,42 +15822,42 @@ edges:
     to: mgmt:capability/shared-vendor-contract-ownership
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/shared-vendor-reselection
     to: bss:capability/contract-drafting
     type: uses
     props:
-      stage: 3
+      stage: 4
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/component-maintenance-and-release
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/standard-billing-integration
     type: uses
     props:
-      stage: 4
+      stage: 5
   - from: tech:journey/shared-vendor-reselection
     to: mgmt:capability/mandatory-cross-team-change-coordination
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/cross-team-migration-method
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/shared-vendor-reselection
     to: tech:capability/mandatory-change-tooling
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: tech:journey/shared-vendor-reselection
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: tech:journey/shared-vendor-reselection
     to: tech:domain/architecture-standards
     type: relates_to
@@ -22670,8 +22703,8 @@ edges:
     to: tech:capability/work-coordination
     type: precedes
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md (team-work-planning-cycle); tech.undecided.work-plan-agreement-not-defined"
-      note: "Stage 4 ('Team agreement of the plan') before stage 5; order only, because whether a plan needs consensus is undecided."
+      basis: "ontologies/technical/domain-models/journey-map.md (team-work-planning-cycle); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)"
+      note: "Stage 4 ('Team agreement of the plan') before stage 5; order only."
   - from: tech:capability/work-coordination
     to: tech:capability/progress-tracking
     type: precedes
@@ -25534,7 +25567,7 @@ edges:
     to: pt:capability/mandatory-change-planning
     type: uses
     props:
-      stage: 6
+      stage: 7
   - from: tech:capability/placed-person-admission
     to: tech:subdomain/membership-hiring
     type: part_of
@@ -25576,3 +25609,165 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: tech:journey/domain-agent-method-release
+    to: tech:capability/ambiguity-criteria-writing
+    type: uses
+    props:
+      stage: 2
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)"
+  - from: tech:journey/domain-agent-method-release
+    to: tech:capability/ambiguity-detection
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/cross-context-validation
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/reuse-readiness-assessment
+    type: uses
+    props:
+      stage: 6
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/vendor-and-licence-assessment
+    type: uses
+    props:
+      stage: 6
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/component-intake
+    type: uses
+    props:
+      stage: 6
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/adoption-documentation
+    type: uses
+    props:
+      stage: 8
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/off-boarding-automation-release
+    to: tech:capability/component-adoption-support
+    type: uses
+    props:
+      stage: 8
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-071)"
+  - from: tech:journey/delivery-tooling-fault-response
+    to: tech:capability/pipeline-tooling-provision
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/delivery-tooling-fault-response
+    to: tech:capability/monitoring-tooling-provision
+    type: uses
+    props:
+      stage: 3
+  - from: tech:journey/reference-architecture-lifecycle
+    to: tech:capability/pattern-catalog-curation
+    type: uses
+    props:
+      stage: 6
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/recommendation-and-adoption-register
+    type: uses
+    props:
+      note: "Reads the adopting teams at retirement (stage 6 of tech:journey/reference-architecture-lifecycle)"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)"
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/pattern-catalog-curation
+    type: triggers
+    props:
+      note: "Notice of retirement of an architecture; pattern catalog curation decides to revise or withdraw the matching pattern"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-049)"
+  - from: tech:capability/product-ontology-guideline-drafting
+    to: tech:capability/standards-proposal-drafting
+    type: precedes
+    props:
+      note: "The draft is handed to Standards proposal drafting, which submits it"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)"
+  - from: tech:capability/backup-and-recovery-practice
+    to: tech:capability/backup-and-recovery-requirements-proposal
+    type: precedes
+    props:
+      note: "The draft is submitted by the proposal capability"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)"
+  - from: tech:capability/design-system-maintenance
+    to: tech:capability/component-maintenance-and-release
+    type: precedes
+    props:
+      note: "Design quality is checked before the release approval"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)"
+  - from: tech:capability/adopter-fault-notification
+    to: tech:capability/innovation-packaging
+    type: precedes
+    props:
+      note: "For a packaged innovation outside the maintained reusable set"
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-046)"
+  - from: tech:capability/portability-pattern-capture
+    to: tech:capability/innovation-adoption-register
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-054)"
+  - from: tech:journey/shared-vendor-reselection
+    to: tech:capability/technology-transfer-experiments
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-073)"
+  - from: tech:journey/innovation-generalization-and-validation
+    to: tech:capability/product-team-innovation-intake
+    type: uses
+    props:
+      stage: 5
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-079)"
+  - from: tech:journey/talent-practice-review
+    to: tech:capability/learning-effectiveness-review
+    type: uses
+    props:
+      stage: 2
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)"
+  - from: tech:capability/team-work-planning
+    to: tech:capability/commitment-matching
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)"
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:subdomain/ontology-engineering-methods
+    type: part_of
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:role/ontology-methodologist
+    type: owned_by
+  - from: tech:role/agent-methods-engineer
+    to: tech:capability/ambiguity-criteria-writing
+    type: relates_to
+    props:
+      role: "Contributing to the ambiguity criteria (Proposal)"
+  - from: tech:capability/ambiguity-detection
+    to: tech:capability/ambiguity-criteria-writing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-040)"
+      note: "The detection method is tested against these criteria and cannot be approved without them"
+  - from: tech:capability/ambiguity-criteria-writing
+    to: pt:policy/domain-agents-propose-stewards-decide
+    type: governed_by
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:policy/product-teams-stay-accountable-for-their-ontologies
+    type: governed_by
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:specification/ambiguity-criteria-writing
+    type: documented_by
+  - from: tech:capability/ambiguity-criteria-writing
+    to: tech:contract/ambiguity-criteria-writing
+    type: documented_by
+  - from: tech:subdomain/shared-semantic-model-registry
+    to: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
+    type: documented_by
+  - from: bss:subdomain/data-governance-stewardship
+    to: tech:contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship
+    type: documented_by

@@ -35,7 +35,7 @@ Promises the Support specialist, Customer support and, through them, the product
 | The customer's question | What a customer asked, as held in a customer support request | Customer support (Support request handling; context map, section 3, row "support requests" from Customers) | yes, possibly: the request may carry the customer contact's details; held in Customer support | when a question is to be answered |
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([grounded answers](catalog-stewardship-change-control-to-customer-support-grounded-answers.md), Exposed) | no | always |
 | That the published language has changed | A fact about the published language | Catalog stewardship & change control (same contract, Exposed; `pt:catalog/contract/approved-knowledge-publishing`, guarantee 4) | no | when an entry changes |
-| The correction notice | What was wrong in an approved entry and since when, approved by the Catalog steward | Catalog error correction, Catalog stewardship & change control (`pt:catalog/contract/catalog-error-correction`, output to Customer support, row "grounded answers"). Open: the grounded-answers contract does not expose it (open question 2) | no | in `pt:journey/catalog-error-correction`, stage 7 |
+| The correction notice | What was wrong in an approved entry and since when, approved by the Catalog steward | Catalog error correction, Catalog stewardship & change control (`pt:catalog/contract/catalog-error-correction`, output to Customer support, row "grounded answers"). The grounded-answers contract exposes it (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13) | no | in `pt:journey/catalog-error-correction`, stage 7 |
 | Reusable answers held | Answers kept for reuse across requests, with the entries and versions each rests on (*Proposed*) | Customer support; drafted with the Education content author (graph contributing edge) | no, as *Proposed* | always |
 
 ## Outputs
@@ -77,7 +77,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | A reusable answer is looked for and none is held | `pt.not-found.reusable-answer-not-found` (*new*) | Nothing is returned or changed | Check which answer or entry is meant |
 | Answering is asked to change or correct the meaning of a catalog entry | `pt.not-permitted.answering-changes-no-meaning` (*new*) | No meaning is changed (guarantee 6) | Take the finding to Catalog stewardship & change control |
 | A meaning found wrong or missing is to pass from Customer support to Catalog stewardship & change control and no context-map row carries it | `pt.undecided.support-patterns-to-catalog-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (entry, open question 4) |
-| What was wrong and since when is needed and the grounded-answers row is not recorded as carrying the correction notice | `pt.undecided.correction-notice-on-grounded-answers-row` (*new*) | Reusable answers are found on the change of the published language; nothing is said of "since when" on a guess | Stop and raise the open question (entry, open question 2) |
 | Customers given an answer resting on a corrected entry are to be found | `pt.undecided.answers-traced-to-customers` (*new*) | No customer is identified on an assumed trace | Stop and raise the open question (entry, open question 1) |
 | Customers given a wrong answer are to be told, and no rule says whether or how | `pt.undecided.customers-told-of-wrong-answers` (*new*) | Nobody is told on a guess; reusable answers still follow the correction | Stop and raise the open question (entry, open question 1) |
 | Answers are to be sampled and no role, frequency or follow-up is recorded | `pt.undecided.answer-sampling-not-defined` (*new*) | Answers are still given; none is presented as sampled | Stop and raise the open question (entry, open question 3) |
@@ -97,7 +96,7 @@ Edges within `pt:journey/catalog-error-correction` only. Proposed; not in a grap
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | `pt:capability/ontology-grounded-answering` | requires | `pt:capability/catalog-error-correction` | Precondition 3: reusable answers follow a correction only because Catalog error correction approved it and told Customer support (its guarantees 1 and 3) |
-| `pt:capability/catalog-error-correction` | triggers | `pt:capability/ontology-grounded-answering` | Its correction notice goes to Customer support (its output table, row "grounded answers"); whether the row carries it is open (open question 2) |
+| `pt:capability/catalog-error-correction` | triggers | `pt:capability/ontology-grounded-answering` | Its correction notice goes to Customer support (its output table, row "grounded answers"); the row carries it (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`)) |
 | `pt:capability/ontology-grounded-answering` | parallel_with | `pt:capability/help-content-currency` | Both at stage 7, "Correction of support answers and help content"; one follows the correction in support answers, the other in help content |
 
 Outside this journey, answering requires Approved knowledge publishing (precondition 2); that edge belongs to `pt:journey/support-request-resolution` and is not reported here.
@@ -113,7 +112,7 @@ Outside this journey, answering requires Approved knowledge publishing (precondi
 ## Open questions
 
 1. Whether and how customers given a wrong answer are told, which capability tells them, and how the customers who received an answer resting on a given entry are found (gap on stage 7 of `pt:journey/catalog-error-correction`; gap on stage 2 of `pt:journey/wrong-answer-correction`).
-2. Whether the correction notice, with what was wrong and since when, crosses on the row "grounded answers"; the cross-domain contract exposes only "That the published language has changed".
+2. *Settled (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13):* the correction notice, with what was wrong and since when, crosses on the row "grounded answers"; the cross-domain contract exposes it.
 3. Which role samples answers, how often, and what follows a wrong answer found in a sample.
 4. How Customer support reports a meaning it finds wrong or missing; no context-map row runs back to Catalog stewardship & change control.
 5. Whether reusable answers are kept in Customer support or are help content in Customer onboarding & education.

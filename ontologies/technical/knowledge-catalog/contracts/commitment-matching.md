@@ -66,7 +66,7 @@ Promises the Technical Team's members that planned work is matched to a member's
 
 ## Error behaviour
 
-Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` exists there; the others were new with this contract. After the steward survey (Team Management 4 and 5), three are no longer used here (`tech.undecided.commitment-match-before-first-tmlu`, `tech.not-ready.commitment-match-not-approved`, `tech.undecided.unmatched-work-not-defined`), nor, after Talent Development 7, `tech.undecided.placement-or-own-selection`.
+Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](errors.md). `tech.not-ready.person-not-a-team-member` exists there; the others were new with this contract. After the steward survey (Team Management 4 and 5), three are no longer used here (`tech.undecided.commitment-match-before-first-tmlu`, `tech.not-ready.commitment-match-not-approved`, `tech.undecided.unmatched-work-not-defined`).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
