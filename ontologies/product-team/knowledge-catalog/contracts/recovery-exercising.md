@@ -100,6 +100,6 @@ Question 4 was for the steward; the rest are parked.
 1. **Recovery results to Enterprise risk**: no context-map row, and stage 8 of the assurance journey uses no capability.
 2. **The approved requirements are not written.** Until they are, the team's own recorded targets are used (Product Development 6).
 3. **Whether a rehearsal may touch production** or runs in a copy or a non-production environment.
-4. **Whether a failed or missing first rehearsal stops the product going live.** Settled on 7 December 2026 (Product Development 6): yes; a go-live readiness check in SRE requires a passed recovery rehearsal and working monitoring. That check has no capability in the graph yet.
+4. **Whether a failed or missing first rehearsal stops the product going live.** Settled on 7 December 2026 (Product Development 6): yes; a go-live readiness check in SRE requires a passed recovery rehearsal and working monitoring. That check is the capability `pt:capability/go-live-readiness-check` (open register, pt-043; contract [`go-live-readiness-check.md`](go-live-readiness-check.md)).
 5. **How often recovery is rehearsed**, and **recovery from loss of service**, which no scenario covers.
 6. **Guarantee 4 has no scenario.**

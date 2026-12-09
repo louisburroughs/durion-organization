@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Reliability monitoring
@@ -33,7 +34,7 @@ The graph relates the capability to three other subdomains:
 
 - **DevOps** (Product Team, same domain): source of operational signals. The context-map row is "DevOps | SRE | operational signals". The domain shares a model ("Release, environment, incident").
 - **Sales & customer contracts** (Product Team, Go-to-Market): the record of service levels promised to customers, read in SRE. The context-map row is "Sales & customer contracts | SRE | Service levels promised to each customer"; its cross-domain contract is `pt:catalog/contract/sales-customer-contracts-to-sre-service-levels-promised-to-each-customer`.
-- **Reliability & observability practices** (Technical Team): source of observability practices and tooling. The context-map row is "SRE | observability practices & tooling | Into the Product Team"; it is to become "reliability and observability practices & tooling", carrying recovery, incident and capacity-planning practice as well (Delivery Practices & Tooling 1). The Technical Team runs nothing for the team (Product Team context map, section 4).
+- **Reliability & observability practices** (Technical Team): source of observability practices and tooling. The context-map row is "SRE | observability practices & tooling | Into the Product Team"; it is to become "reliability and observability practices & tooling", carrying recovery, incident and capacity-planning practice as well (Delivery Practices & Tooling 1). Decided (open register, tech-074; confirmed 9 December 2026): the Technical end is Reliability & observability practices and the Product Team end is SRE only, renamed and made two-way; DevOps has no end of this row and uses the "pipeline tooling, CI checks" row, and the route by which DevOps capacity planning reaches the practices (through the SRE row and that row) is to be stated in both context maps. The Technical Team runs nothing for the team (Product Team context map, section 4).
 - **Security operations & incident response** (Business Support Team): the product's observability forwards the security events agreed with it to Security monitoring (Data Management & Security 1).
 
 ## Roles
