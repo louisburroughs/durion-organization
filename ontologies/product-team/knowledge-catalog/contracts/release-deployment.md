@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
 ---
 
 # Release deployment: capability contract
@@ -55,6 +56,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 4. A switch-over to a replacement vendor is deployed by the team in its own product; the Technical Team deploys nothing in it (scenario "The team switches its own product to a replacement vendor's integration"; mandatory change policy, points 2 and 3; shared vendor policy, point 4).
 5. It does not roll a failed release back, track a mandatory change to its date or select a vendor (capability entry, Exceptions; no scenario).
 6. Every change bound for production, customer integrations and mandatory changes included, goes through this capability; it is handed back or reported as carried out only once deployed here, and afterwards DevOps runs it and SRE supports it like the rest of the product (scenarios "Every change bound for production counts as done only once deployed here" and "A change not yet deployed is not handed back or reported as carried out"; Product Development 9).
+7. For a contract change, the Documentation and permissions checks run in the team's own pipeline after the documentation is updated and before the release is deployed (scenario "For a contract change the documentation and permissions checks run before deployment"; Delivery Practices & Tooling 5). Whether a check's result blocks the release is not decided here: it blocks only under an approved standard or a check the team adopted (Product Ontology 10).
 
 It promises nothing about how a higher-risk release is agreed, what delivery risk is reported, or what happens when the date will be missed (open questions 1, 2 and 4).
 

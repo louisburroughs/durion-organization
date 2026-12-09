@@ -84,6 +84,9 @@ Promises a customer with agreed terms that the customer-specific setup those ter
 9. Onboarding of a new customer is recorded as ended at acceptance plus first training, and the relationship then sits with Customer success & accounts; an existing customer stays with Customer success & accounts throughout ("Onboarding of a new customer ends at acceptance and first training").
 10. An expansion passes through setup only when it needs new configuration, data migration or integration and Customer success & accounts has asked for it; one that needs none is not set up here ("Only an expansion that needs setup goes through it, on a request from Customer success & accounts"; "An expansion that needs no setup does not pass through onboarding").
 
+11. Customer onboarding & education leads and arranges contact with the customer's people for the setup; Product engineering connects to the customer's systems on its own external-party row, through an anti-corruption layer ("Contact with the customer's people is led and arranged in onboarding"; steward survey, Product Development 10).
+12. An integration counts as handed back only after the Product engineer role has approved it and DevOps has deployed it through Release deployment, so nothing is put to the customer for acceptance before then ("An integration is handed back only after it is deployed"; steward survey, Product Development 9).
+
 It promises nothing about how the customer's data is handled on its way to migration (entry, open question 5).
 
 ## Error behaviour
@@ -141,6 +144,6 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 4. How the agreed terms reach Customer onboarding & education; no context-map row from Sales & customer contracts or Pricing & subscriptions.
 5. Which rules govern the customer's data on its way to migration. No law is stated; US federal and state law (states not listed) and Canadian federal and provincial law would bear on it and no source is in the RAG.
 6. Settled (Customer Experience 2): training follows acceptance in both journeys; the graph's stage 5 of `pt:journey/account-expansion` still holds both.
-7. What Product engineering hands back, and whether an integration is approved first.
+7. What Product engineering hands back. Settled (steward survey, Product Development 9): an integration is approved by the Product engineer role and deployed by DevOps through Release deployment before it is handed back. Still open: what the hand-back carries.
 8. Who grants the customer's users access to the environment.
 9. No context-map row from Customer onboarding & education to Customers.

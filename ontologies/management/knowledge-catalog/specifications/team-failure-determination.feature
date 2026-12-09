@@ -9,7 +9,9 @@
 #          Team; Terminating employment)
 # rules: mgmt:catalog/policy/team-failure-determination-reserved-to-the-management-team,
 #        mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: the criteria for "failing"; how the determination is reached; whether the
+# Decided in Strategy & Governance 11 (decisions-steward-survey.md): the determination and the response are reached
+# by the Management Team's consensus.
+# Not covered, because undecided: the criteria for "failing"; whether the
 # team is heard first or may contest it; whether a determination of failing refers members to a termination
 # case. See Open questions in capabilities/team-failure-determination.md.
 Feature: Team failure determination

@@ -9,7 +9,8 @@
 #          "Onboarding a new customer", stages 1 to 7; "Preparing a new customer's environment", stages 1 and 6);
 #          pt:catalog/policy/customer-specific-setup-led-in-customer-onboarding-education;
 #          pt:catalog/contract/customer-environment-and-data-migration (guarantee 2);
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1 and 2)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1 and 2;
+#          Go-to-Market 15; Product Development 9 and 10)
 # Not specified because undecided: how the agreed terms reach Customer onboarding & education.
 #          See Open questions in capabilities/customer-onboarding.md.
 Feature: Customer onboarding
@@ -31,6 +32,18 @@ Feature: Customer onboarding
     Given a part of the setup asked of DevOps or Product engineering has not been handed back, or the Delivery engineer has not approved the migration result
     When the setup is to be put to the customer for acceptance
     Then it is not put to the customer
+
+  Scenario: Contact with the customer's people is led and arranged in onboarding
+    Given the setup calls for contact with the customer's people
+    When Product engineering or DevOps needs to reach them
+    Then Customer onboarding & education leads and arranges the contact
+    And Product engineering connects to the customer's systems on its own row through an anti-corruption layer
+
+  Scenario: An integration is handed back only after it is deployed
+    Given Product engineering has built an integration the setup asked for
+    When the integration is to be handed back
+    Then the Product engineer role has approved it and DevOps has deployed it through Release deployment
+    And until then it is not counted as handed back and the setup is not put to the customer for acceptance
 
   Scenario: Onboarding agrees no terms
     Given a customer is being onboarded

@@ -97,7 +97,7 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: [2]
-    guarantees: [1, 2, 6]
+    guarantees: [1, 2, 6, 11]
     errors:
       - "pt.not-ready.onboarding-plan-not-recorded"
       - "pt.not-permitted.setup-part-done-in-devops-or-product-engineering"
@@ -111,7 +111,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 5 and 8: handling rules for the customer's data on its way to migration, and the customer's users' access."
+    open_note: "Contract open questions 5 and 8: handling rules for the customer's data on its way to migration, and the customer's users' access. Contact with the customer's people is led here; an integration is handed back only after the Product engineer role approves it and DevOps deploys it through Release deployment (steward survey, Product Development 9 and 10)."
 
   - id: "pt:operation/customer-onboarding/record-configuration"
     purpose: "Record that the product has been configured for the customer as the setup requirements state."
