@@ -22,7 +22,7 @@ mode: "deterministic"
 provider: "in-house"
 
 realization: build
-realization_note: "Not yet proposed by the Technical Team (Component sourcing); modelled on the team TMLU record store of the other teams."
+realization_note: "Modelled on the team TMLU record store of the other teams. Realization build unconfirmed: not yet reviewed by Component sourcing (CONFIRMATIONS.md point 26)."
 
 operations:
   - id: "mgmt:operation/member-tmlu-record-keeping/record-agreed-member-tmlu"

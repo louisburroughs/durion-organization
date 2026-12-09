@@ -10,6 +10,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 3)
   - mgmt:catalog/capability/bonus-payout
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-050)
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 25)
 ---
 
 # Corporate bonus rule setting
@@ -22,7 +23,7 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates; none is agreed. The accountable role is a role question, parked in the Management domain map's open questions (*Proposal*: Governance rules steward, `mgmt:role/governance-rules-steward`).
+Accountable role confirmed by The Board on 9 December 2026 (point 25): Governance rules steward, `mgmt:role/governance-rules-steward`.
 
 ## How it is done
 

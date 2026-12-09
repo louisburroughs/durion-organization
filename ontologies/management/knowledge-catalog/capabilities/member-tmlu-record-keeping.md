@@ -15,6 +15,7 @@ sources:
   - tech:catalog/capability/tmlu-record-keeping
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 26)
 ---
 
 # Member TMLU record keeping
@@ -31,7 +32,7 @@ The graph relates the capability to Governance ("the TMLU procedures and termina
 
 ## Roles
 
-Candidates; none is agreed.
+Accountable role confirmed by The Board on 9 December 2026 (point 26).
 
 - **Accountable:** Management Team responsibilities steward (`mgmt:role/management-responsibilities-steward`), who is also accountable for [Member TMLU agreement](member-tmlu-agreement.md).
 - **Contributing:** Governance rules steward (`mgmt:role/governance-rules-steward`), for the original in a termination case.

@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/delegated-limit-setting
   - mgmt:catalog/capability/board-reporting
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 23)
 ---
 
 # Risk appetite setting
@@ -25,7 +26,7 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed.
+Accountable role confirmed by The Board on 9 December 2026 (point 23).
 
 - Accountable: Governance rules steward (`mgmt:role/governance-rules-steward`).
 - Contributing: Enterprise risk officer (`mgmt:role/enterprise-risk-officer`), as the source of the input on the risk position and on a risk that cannot be brought within the appetite; Board member (`mgmt:role/board-member`), who approves.

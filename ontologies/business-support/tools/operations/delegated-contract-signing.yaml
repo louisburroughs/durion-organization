@@ -16,7 +16,7 @@ mode: "human-only"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing) for Signature routing, not decided for this capability: a corporate records and signing application."
+realization_note: "Realization buy unconfirmed: not yet reviewed by Component sourcing for this capability (a corporate records and signing application is proposed for Signature routing). The role stands in as owner until bss-014 is answered (CONFIRMATIONS.md point 27)."
 
 operations:
   - id: "bss:operation/delegated-contract-signing/record-within-limit-signature"

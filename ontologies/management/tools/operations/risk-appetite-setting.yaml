@@ -12,7 +12,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposal, not decided: use of the publishing application proposed for the delegated limits; not sourced by the Technical Team."
+realization_note: "Use of the publishing application proposed for the delegated limits. Realization buy unconfirmed: not yet reviewed by Component sourcing (CONFIRMATIONS.md point 23)."
 
 operations:
   - id: "mgmt:operation/risk-appetite-setting/propose-risk-appetite"

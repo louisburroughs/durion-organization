@@ -12,7 +12,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposal, not decided: the corporate records and signing application proposed for above-limit signature; not sourced by the Technical Team."
+realization_note: "The corporate records and signing application proposed for above-limit signature. Realization buy unconfirmed: not yet reviewed by Component sourcing (CONFIRMATIONS.md point 24)."
 
 operations:
   - id: "mgmt:operation/above-limit-price-decision/propose-price-review"

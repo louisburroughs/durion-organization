@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-120)
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 22)
 ---
 
 # Financing counsel instruction
@@ -35,7 +36,7 @@ Capital planning subdomain, Finance & Investor Relations domain, Management Team
 
 Candidates; none is agreed. The role that instructs financing counsel is a parked role question (open register item mgmt-111).
 
-- Accountable (candidate in the graph): Treasurer (`mgmt:role/treasurer`), the accountable role of the neighbouring credit facility management.
+- Accountable: Treasurer (`mgmt:role/treasurer`), the accountable role of the neighbouring credit facility management; the Treasurer stands in as the graph's owner until open register `mgmt-111` is answered (The Board, 9 December 2026, point 22).
 - Contributing: Corporate buyer (`mgmt:role/corporate-buyer`) for the engagement as a purchase; Investor relations officer (`mgmt:role/investor-relations-officer`) where the matter is a raise.
 - Legal advises on request through Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) and does not instruct (open register items mgmt-057, bss-119 and bss-120).
 
