@@ -14,6 +14,7 @@ sources:
   - pt:catalog/contract/team-vendor-exit-planning
   - bss:catalog/policy/access-follows-access-policy
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
 ---
 
 # Customer environment and data migration
@@ -103,7 +104,7 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 
 ## Open questions
 
-1. **What the capability does at a vendor exit.** The graph describes it as setting up a *new customer's* environment and migrating *the customer's* data in. Stage 4 of "Exiting or replacing a team vendor" is "Return of data and closure of the contract": recovering the team's data from a leaving vendor, and presumably moving it to the replacement. Whether that is this capability (its meaning widened), another DevOps capability, or a capability that does not yet exist is not recorded. For the steward: it changes the stage's capability or this capability's description. No scenario is written for it.
+1. **What the capability does at a vendor exit.** The graph describes it as setting up a *new customer's* environment and migrating *the customer's* data in. Stage 4 of "Exiting or replacing a team vendor" is "Return of data and closure of the contract": recovering the team's data from a leaving vendor, and presumably moving it to the replacement. *Partly settled* (open register, bss-037 and pt-046; confirmed 9 December 2026): the recovery of the team's data from a leaving vendor is [Vendor data recovery](vendor-data-recovery.md), another DevOps capability, not this one widened. Whether this capability does anything at stage 4 (moving the recovered data into the replacement vendor's service) is not decided, and the graph's `uses` edge at stage 4 is not changed by the register. No scenario is written for it.
 2. **Data handling rules for migrated customer data** (classification, privacy) are not linked to the capability (journey gap, `pt:journey/customer-environment-setup`, stage 3). No law is stated here: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG. Needs agreement from `bss-data-management-security`.
 3. **Customer user accounts.** Whether the customer's users' access to its environment falls under Identity & access management or the Product Team alone (the same gap as in customer off-boarding, `pt:catalog/contract/customer-off-boarding`, open question 9).
 4. **What the Delivery engineer approves**: the migrated result only, or also the environment before data goes in; and whether the Onboarding specialist's view is a condition.
