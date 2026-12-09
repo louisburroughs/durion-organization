@@ -11,7 +11,7 @@ context_map_link:
   carries: grounded answers
   maps: [ontologies/product-team/domain-models/context-map.md]
 graph_nodes: [pt:subdomain/catalog-stewardship-change-control, pt:subdomain/customer-support]
-sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/capability/approved-knowledge-publishing, pt:catalog/specification/approved-knowledge-publishing, pt:catalog/contract/approved-knowledge-publishing]
+sources: [ontologies/product-team/domain-models/context-map.md, ontologies/product-team/domain-models/domain-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/product-team/knowledge-graph/graph.yaml, pt:catalog/capability/approved-knowledge-publishing, pt:catalog/specification/approved-knowledge-publishing, pt:catalog/contract/approved-knowledge-publishing, ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13), ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-106)]
 ---
 
 # Catalog stewardship & change control to Customer support, grounded answers: cross-domain contract
@@ -35,6 +35,7 @@ Catalog stewardship & change control (Product Team, Product Ontology) owns the m
 | --- | --- | --- | --- |
 | The published language | The approved catalog, as the product's language | no | When an entry is approved and its version recorded (`pt:catalog/contract/approved-knowledge-publishing`, preconditions 1 and 2, guarantee 1) |
 | That the published language has changed | A fact about the published language | no | When approved meaning changes (the same contract, guarantee 4) |
+| The correction notice | That a catalog entry was corrected: what was wrong in the approved entry, since when, and which answers given from it were wrong; approved by the Catalog steward | no | When a catalog correction is made (`pt:catalog/contract/catalog-error-correction`, output to Customer support; steward survey, Product Ontology 13; open register, pt-106) |
 
 ## Required
 
@@ -48,8 +49,8 @@ A **published language**, as the context map names the pattern.
 
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
-| Catalog stewardship & change control | Make the approved catalog available as the published language | Publish an entry that is not approved; add, reword or correct meaning in publishing (capability contract, guarantees 2 and 3) |
-| Customer support | Interpret customers' questions and answer from the published language | Treat evidence, a proposal or a draft as a rule of the product; change the meaning of an entry. A meaning it finds wrong goes to Catalog stewardship & change control; by what route is Open (question 2) |
+| Catalog stewardship & change control | Make the approved catalog available as the published language; send the correction notice on this row when an entry is corrected | Publish an entry that is not approved; add, reword or correct meaning in publishing (capability contract, guarantees 2 and 3) |
+| Customer support | Interpret customers' questions and answer from the published language; on the correction notice, tell the customers given an answer from the corrected entry (Support request handling, guarantee 10) | Treat evidence, a proposal or a draft as a rule of the product; change the meaning of an entry. A meaning it finds wrong goes to Catalog stewardship & change control; by what route is Open (question 2) |
 
 ## Shared meaning
 

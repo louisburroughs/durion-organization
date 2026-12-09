@@ -21,6 +21,7 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
 ---
 
 # Experiment-based learning
@@ -76,7 +77,6 @@ Not settled; each is an open question:
 
 - No experiment fits the member's plan. A skill that mentoring and experiments do not cover is the case for External training and certification (`tech:capability/external-training-and-certification`, graph description); whether this capability passes the gap on, and how, is not recorded.
 - The experiment ends, or is set aside, before the member has shown the growth sought.
-- Whether the member's own agreement is needed before the member joins an experiment.
 - The member needs access to the experiment's sandbox: whether access is granted in Sandbox provisioning or in Business Support's Access provisioning is open (`tech.undecided.sandbox-access-for-a-person`).
 - The member leaves, or the placement ends, during the learning (`tech:journey/departure-during-development`).
 
@@ -110,7 +110,7 @@ Which member works on which experiment, the development plan the choice is made 
 
 ## Open questions
 
-1. Partly settled (Talent Development 8): the Technology researcher agrees to host. Whether the member's own agreement is needed stays open.
+1. *Closed (Talent Development 8 and tech-061):* the Technology researcher agrees to host, and the member's own agreement is needed. Joining an experiment is a revision of the development plan, so the member and the Mentor agree it in Development planning, and the researcher agrees to host.
 2. What the Sandbox steward contributes here, and whether the Technology researcher gets a `relates_to` edge to the capability for the agreement to host. Neither has one.
 3. What happens when no experiment fits the plan: whether the gap passes to External training and certification, to Research agenda setting, or to a revision of the plan.
 4. What happens when an experiment ends or is set aside before the growth sought is shown.

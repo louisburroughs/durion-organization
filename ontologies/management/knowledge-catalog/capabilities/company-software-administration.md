@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/policy/corporate-buying-sits-in-procurement
   - mgmt:catalog/contract/joiner-and-leaver-setup
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-081)
 ---
 
 # Company software administration
@@ -42,7 +43,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-led and human-approved, with a deterministic secondary mode. Provider: in-house. Reason given in the graph: routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval. A new employee's standard software bundle needs no per-joiner approval (decisions-steward-survey.md, Shared Operations 13), so the candidate mode no longer matches the set-up for a new employee: see Open questions.
+Candidate. Mode: deterministic, with AI-led and human-approved as the secondary mode (confirmed 9 December 2026, mgmt-081). Provider: in-house. Reason given in the graph: routine administration can be scripted, but changes to access on payroll, finance and billing systems need a role holder's approval. A new employee's standard software bundle needs no per-joiner approval (decisions-steward-survey.md, Shared Operations 13); the approval blocks stay only on changes to payroll, finance or billing access, which Business Support's Identity & access management approves.
 
 ## Starts when
 
@@ -89,7 +90,7 @@ Settled by a recorded decision:
 
 ## Open questions
 
-1. **Whether setting up a new employee's ordinary company software needs a role holder's approval.** The graph's primary mode is AI-led and human-approved, but its reason names approval only for "changes to access on payroll, finance and billing systems" and calls routine administration scriptable. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval, and the specification now follows that. The graph's mode is not yet changed; the tool design keeps its approval blocks until it is.
+1. **Whether setting up a new employee's ordinary company software needs a role holder's approval.** The graph's primary mode is AI-led and human-approved, but its reason names approval only for "changes to access on payroll, finance and billing systems" and calls routine administration scriptable. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval, and the specification follows that. Closed on 9 December 2026 (mgmt-081): the graph's mode is deterministic with secondary ai-led-human-approved, and the tool design drops the approval blocks on the propose and record operations; approval stays only on changes to payroll, finance or billing access.
 2. **Whose work the set-up is.** [Joiner and leaver setup](joiner-and-leaver-setup.md) promises that the new employee "has the company software" when the setup is complete, and this capability is a stage of its own in *Equipping a new joiner* but is not listed in stage 8 of *Employing a person a team has selected* (that entry's open question 8). This draft reads the joiner setup as the checklist and this capability as the work on the software.
 3. **Which company software a new employee gets**: a standard bundle (Shared Operations 13). What the bundle holds, and whether anything outside it is set up, is not recorded.
 4. **Whether set-up waits for a licence**: decided, it waits (Shared Operations 13). What happens when none is available by the first day is not recorded.

@@ -4034,8 +4034,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that the team has decided by consensus to admit a placed person, and hand the person on to onboarding and first TMLU agreement. Never with no person present.
+  described: true
 - id: tech:permission/placed-person-admission/record-decline
   capability: tech:capability/placed-person-admission
   kind: command
@@ -4044,8 +4044,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: Record that the team has decided by consensus to decline a placed person, with a team-level reason that compares no people, and give the decline to Talent acquisition as an uncompleted placement.
+  described: true
 - id: tech:permission/placed-person-admission/read-admission-status
   capability: tech:capability/placed-person-admission
   kind: query
@@ -4054,8 +4054,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: none
-  description: TODO
-  described: false
+  description: See whether a placed person's admission is awaiting the team's decision, admitted or declined. No count of declines and no profile of the person.
+  described: true
 - id: tech:permission/portability-pattern-capture/propose-portability-pattern
   capability: tech:capability/portability-pattern-capture
   kind: command

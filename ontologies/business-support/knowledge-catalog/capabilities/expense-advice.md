@@ -14,6 +14,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Expense advice
@@ -43,7 +44,7 @@ All roles are candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate, from the graph: mode **AI-autonomous**, provider **in-house**. Reason given there: "Showing an expense's effect on product economics and budget is routine and low-risk, and the team makes the decision anyway." It was decided on 7 December 2026 (Financial Advisory 4) that expense advice, like budget planning advice, is reviewed by a Business Support role **before** issue. The graph's mode is therefore to change to AI-led and human-approved (listed in the survey knock-on notes); until it does, the tool design still shows the review after issue.
+Candidate, from the graph: mode **AI-led and human-approved**, provider **in-house**. Reason given there: "AI drafts the advice on an expense's effect on product economics and budget, and a Business Support role reviews it before issue; the team makes the decision (steward survey Financial Advisory 4)." Expense advice, like budget planning advice, is reviewed by a Business Support role **before** issue (Financial Advisory 4). The tool design shows this as two operations, `propose-expense-advice` (AI prepares, nothing reaches the team) and `approve-expense-advice` (a Business Support role accepts and issues, approval before the effect), decided on 9 December 2026 (open register bss-080).
 
 ## Starts when
 
@@ -89,7 +90,7 @@ Only the first was examined for this draft.
 ## Open questions
 
 1. *Decided 7 December 2026 (Financial Advisory 4):* two capabilities. Expense advice covers one spend decision; Budget planning advice covers the whole plan.
-2. *Decided 7 December 2026 (Financial Advisory 4):* both are reviewed by a Business Support role before issue. The graph's mode (AI-autonomous) and the tool design (review after issue) are still to follow.
+2. *Decided 7 December 2026 (Financial Advisory 4):* both are reviewed by a Business Support role before issue. The graph's mode is now ai-led-human-approved and the tool design shows the review before issue (propose and approve operations; open register bss-080).
 3. *Decided 7 December 2026 (Financial Advisory 7):* recorded spend is used when the team shares it with its request; Financial Advisory reads no spend report directly, and no standing link from Payables is added.
 4. **What a "recurring expense" is, and what the effect "on product economics" is measured in.** Both phrases come from the graph description; neither is defined. The second depends on the cost allocation method, which is not defined (Product P&L reporting entry, open question 2).
 5. **Which budget the effect is shown against** outside this journey: the draft operating budget (here) or the team's agreed operating budget. Not recorded.

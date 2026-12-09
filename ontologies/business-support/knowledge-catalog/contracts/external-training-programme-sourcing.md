@@ -18,7 +18,7 @@ Promises the people-practice training that teams receive an outside training pro
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| Training gap | What people-practice training is asked for and in-house material does not cover | People-practice training & materials: the new capability for feedback on the materials and their upkeep, which identifies gaps (People Enablement 6 and 7; no graph node yet) | no | always |
+| Training gap | What people-practice training is asked for and in-house material does not cover | People-practice training & materials: the new capability for feedback on the materials and their upkeep, which identifies gaps (`bss:capability/people-practice-materials-feedback`; People Enablement 6 and 7) | no | always |
 | Sourcing options and comparison of quotes | The sourcing routes open for the need, and the providers' quotes on a like-for-like basis | Open: Sourcing & purchasing advice holds both; no context-map row carries them to this subdomain (entry, open question 5) | no | when providers are compared; nothing requires the advice to be asked for |
 | Provider's programmes and materials | What training providers offer, and the programme and materials obtained | Training & coaching providers (external party, through an anti-corruption layer; context map, section 3, "programmes, materials") | no | when providers are compared, and always for adaptation |
 | That the programme has been obtained | That the provider's programme and materials are available to Durion to adapt | The people-practice trainer's purchase at stage 4, from the Business Support Team's agreed budget within the Management Team's limits (People Enablement 9) | no | always for adaptation |
@@ -86,7 +86,7 @@ Edges within `bss:journey/external-training-programme-adoption`. This capability
 | `bss:capability/external-training-programme-sourcing` | parallel_with | `bss:capability/quote-comparison` | Both at stage 2; no source orders them |
 | `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-security-requirements-guidance` | Search and comparison at stage 2 before the provider's check at stage 3 |
 | `bss:capability/external-training-programme-sourcing` | parallel_with | `bss:capability/role-and-pay-framework-alignment` | Both at stage 5; no source orders them |
-| `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-performance-review-guidance` | Adaptation at stage 5 before the review of the provider's results at stage 6. *Proposed for the graph (People Enablement 8):* also `precedes` the new training provider review capability |
+| `bss:capability/external-training-programme-sourcing` | precedes | `bss:capability/vendor-performance-review-guidance` | Adaptation at stage 5 before the review of the provider's results at stage 6. *Proposed for the graph (People Enablement 8):* also `precedes` `bss:capability/training-provider-review` (now in the graph) |
 
 The graph's edges `parallel_with` `bss:capability/demand-and-capacity-planning` (stage 1) and `precedes` `bss:capability/sourcing-options-advice` (the gap stated before the advice) no longer hold once gap identification leaves this capability (People Enablement 7); their replacement by edges from the new materials feedback capability is listed for the graph.
 
@@ -102,10 +102,10 @@ Outside this journey: the capability requires `mgmt:capability/role-and-pay-fram
 
 ## Open questions
 
-1. *Decided 7 December 2026 (People Enablement 7):* two capabilities; gap identification moves to the materials feedback and upkeep work. The new capability has no graph node, entry or contract yet.
+1. *Decided 7 December 2026 (People Enablement 7):* two capabilities; gap identification moves to the materials feedback and upkeep work. The new capability now has its node, entry, specification, contract and tool design (open register bss-031).
 2. *Decided (People Enablement 9):* the people-practice trainer decides adoption (guarantee 8).
 3. *Decided (People Enablement 9):* the people-practice trainer buys from the Business Support Team's agreed budget; the outside-buying limits still have no values.
-4. What a training gap is belongs to the new materials feedback capability (entry, open question 4).
+4. What a training gap is belongs to the materials feedback capability (entry, open question 4); `bss.undecided.training-gap-not-defined` is now raised by that capability's contract, not this one.
 5. Sourcing advice and the quote comparison reach this subdomain on no context-map row (entry, open question 5).
 6. Whether the provider's check and the contract are conditions of adaptation (entry, open question 6). Precondition 4 says only that the programme has been obtained.
 7. What the provider permits Durion to change (entry, open question 7). United States federal law first, then Canada; no source in the RAG.

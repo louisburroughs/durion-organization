@@ -12,6 +12,7 @@ sources:
   - mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
   - mgmt:catalog/contract/joiner-and-leaver-setup
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-082)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
@@ -42,7 +43,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous, with an AI-assisted secondary mode. Provider: in-house. Reason given in the graph: AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards. The limits are not set anywhere in the repository.
+Candidate. Mode: AI-autonomous, with AI-assisted and AI-led and human-approved secondary modes (confirmed 9 December 2026, mgmt-082). The rule that an AI-autonomous capability allows only review after effect is kept for reversible, inward effects; a person's confirmation before an irreversible or outward effect (disposal, payment, account closure, device wipe) is shown as the AI-led and human-approved secondary mode, with an approve operation before the effect. Provider: in-house. Reason given in the graph: AI can resolve most support requests within set limits; a person takes the cases it cannot, and outcomes are reviewed afterwards. The limits are not set anywhere in the repository.
 
 ## Starts when
 

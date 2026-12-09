@@ -61,6 +61,18 @@ Feature: Product Team innovation intake
     Then the innovation is received either way
     And when a trial was run, its result is recorded with the received innovation as the shared write-up carries it
 
+  Scenario: The origin team is told the outcome and given credit
+    Given an innovation a Product Team shared has been generalized and validated, or has not
+    And Innovation generalization has reported the outcome
+    When the outcome is reported to the origin team
+    Then the origin team is sent the outcome and the credit back to Local innovation by Product Team innovation intake
+    And no other capability sends it
+
+  Scenario: No outcome is reported before generalization and validation has reported one
+    Given Innovation generalization has reported no outcome for an innovation
+    When the outcome is to be reported to the origin team
+    Then nothing is sent to the origin team
+
   Scenario: A post-incident finding is not received through intake
     Given a lesson has come out of an incident
     When the lesson is put forward to product team innovation intake

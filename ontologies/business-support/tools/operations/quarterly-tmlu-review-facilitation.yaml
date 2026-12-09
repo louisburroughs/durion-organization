@@ -41,7 +41,6 @@ operations:
       - "bss.not-ready.tmlu-procedures-not-received"
       - "bss.undecided.confidential-request-record"
       - "bss.undecided.service-request-withdrawn-or-changed"
-      - "bss.undecided.tmlu-facilitation-for-team-without-link"
     permission: "bss:permission/quarterly-tmlu-review-facilitation/request-review-support"
     callers:
       roles:

@@ -109,7 +109,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. *Settled in part (7 December 2026, steward survey Risk & Compliance 1):* Enterprise risk declares and closes; the CEO or the CTO takes the binding decisions by the emergency's domain. Still open: who decides when an emergency touches both domains, and which role in Enterprise risk declares (domain map, open questions 6 and 7).
+1. *Settled in part (7 December 2026, steward survey Risk & Compliance 1):* Enterprise risk declares and closes; the CEO or the CTO takes the binding decisions by the emergency's domain. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, each founder role decides its own part and they decide the shared part together, or the board does if they cannot agree in time. Still open: which role in Enterprise risk declares (domain map, open question 7).
 2. The criteria for "crosses teams or cannot wait for consensus" (parked as policy content in the steward survey).
 3. *Settled in part (same decision):* the emergency is closed in Enterprise risk, and its binding decisions stop binding then and are reviewed afterwards. Still open: where the review sits (gap, stage 7), and what a closure must record.
 4. What the binding decisions may cover beyond their duration and the Technical Team's production limit, and how they sit with a team's autonomy over its own product.

@@ -64,7 +64,7 @@ The agreed commitments and the TMLU are **not** outputs of this capability. They
 | Something of the negotiation is to be noted in TMLU facilitation and it cannot be told whether the note would be a TMLU record | `bss.undecided.tmlu-facilitation-note-content` | Nothing of what was said is noted | Raises the open question (open question 4) |
 | The request is to be recorded at intake as a request for a confidential service | `bss.undecided.confidential-request-record` (exists) | As that code states | Raises the open question |
 | The team withdraws or changes its request | `bss.undecided.service-request-withdrawn-or-changed` (exists) | As that code states | Raises the open question |
-| The request comes from the Technical Team, or from the Management Team for one of its own members, for which no context-map row carries TMLU facilitation | `bss.undecided.tmlu-facilitation-for-team-without-link` | Open. Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Raises the open question (open question 6) |
+| The request comes from the Technical Team, or from the Management Team for one of its own members | none: the row exists (FINAL-SET.md, bss-065); `bss.undecided.tmlu-facilitation-for-team-without-link` is retired | Served through the row TMLU facilitation to Responsibilities & TMLUs (customer-supplier, advice only, no approval). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13) | Proceeds as for a Product Team (open question 6, closed) |
 
 ## Rules enforced
 
@@ -96,7 +96,7 @@ No edge to the capabilities of stages 3, 4 or 6 is reported: only the order of t
 3. What the TMLU procedures require (entry, open question 3). Precondition 3 can be checked only as "received", not for content.
 4. What an engagement note of a facilitated negotiation may hold (entry, open question 4; policy, open question 1).
 5. A rebuilt team: who "the team" is, the order of the negotiations and whether needs are identified first (entry, open question 5).
-6. Requests from the Technical Team and the Management Team: no context-map row (entry, open question 6). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
+6. Closed (FINAL-SET.md, bss-065): requests from the Technical Team and the Management Team go through the row TMLU facilitation to Responsibilities & TMLUs (advice only; entry, open question 6). Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
 7. Whether the agreed commitments are an "agreed outcome" that may cross the wall (entry, open question 7).
 8. AI in the negotiation: the operating model's proposals are not decisions, and no law is in the RAG (entry, open question 8).
 9. Whether "Business Support is never a neutral go-between within a team" (domain map, Conflict coaching & advice) bears on a facilitator placed between a member and the team in a negotiation. The decision was taken for conflict; the graph's mode reason calls this role "a trusted facilitator". No source says how the two fit.

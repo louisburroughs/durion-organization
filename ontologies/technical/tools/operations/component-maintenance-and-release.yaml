@@ -253,7 +253,7 @@ events:
 
 open_questions:
   - "The cross-domain contract the event refers to still marks its 'Frameworks' row open; the event rests on the context-map row 'frameworks, standard billing integration' it realizes (contract open question 7)."
-  - "Standard billing integration has its own propose, approve, decline and publish operations for the integration. The integration is released here with one approval (Architecture & Standards 10); which operations are folded together is open (contract open question 1), and removing one needs permissions.yaml regenerated."
+  - "Standard billing integration keeps its propose, decline and publish operations for the integration; its approve operation is removed (tech-048, 9 December 2026), the one approval being the release approval given here. Removing the permission needs permissions.yaml regenerated (generate_tools.py)."
   - "No operation withdraws a release or warns adopters: that sits in Component advisory and withdrawal, which has no entry yet. No operation retires a healthy component (contract open question 6)."
   - "Every released version is entered in the register (Architecture & Standards 10): publish-component-release hands the version to record-recommendation in the register's tool design; no event is written because both sides are in the same subdomain."
   - "The secondary mode is deterministic (pipelines version and build); which steps run by rule alone is not recorded."

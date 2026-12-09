@@ -106,7 +106,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this set-up is carried out for the new employee."
     open: true
-    open_note: "The standard bundle needs no per-joiner approval (Shared Operations 13). This operation remains only for software outside the bundle, which is open, and because the graph's candidate mode still requires approvals (contract open question 1)."
+    open_note: "The standard bundle needs no per-joiner approval (Shared Operations 13; mgmt-081). This operation remains only for software outside the bundle, which is open, and for a change to payroll, finance or billing access, which Business Support's Identity & access management approves; no role id for that approver is named, so the approver here is unchanged."
 
   - id: "mgmt:operation/company-software-administration/decline-software-setup"
     purpose: "Decline a proposed set-up, so that it is not carried out."
@@ -221,6 +221,5 @@ events: []
 
 open_questions:
   - "Only the set-up for a new employee is designed. Day-to-day running, system changes, platform work on the HR/payroll, finance and billing systems, retention and legal holds on workplace mail and chat, and the leaver side have no contract yet."
-  - "The mode's rule puts an approval block on record-software-setup; it repeats the approval given in approve-software-setup and is not a second approval."
-  - "Shared Operations 13: the standard bundle needs no per-joiner approval, and only payroll, finance or billing access needs one, granted in Identity & access management. The approval blocks stay until the graph's mode for this capability changes (reported in the knock-on notes); the graph's secondary mode (deterministic) is not designed."
+  - "mgmt-081 (9 December 2026) confirmed the mode pair: deterministic, with ai-led-human-approved as secondary. The standard bundle needs no per-joiner approval, so the approval blocks on propose-software-setup and record-software-setup are removed; only payroll, finance or billing access needs approval, granted in Identity & access management."
   - "No event is defined: what passes to Joiner and leaver setup, the asset register and Procurement stays inside Shared Operations, and the security and access policies cross from Business Support with no context-map row. The three context-map rows to Payroll & benefits, Accounting & financial reporting and Revenue collection & billing operations have no cross-domain contract."

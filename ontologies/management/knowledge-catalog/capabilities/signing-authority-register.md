@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)
 ---
 
 # Signing authority register

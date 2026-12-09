@@ -29,6 +29,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-092)
 ---
 
 # Support request handling: capability contract
@@ -42,7 +43,7 @@ Promises a customer that its support request is triaged and answered, or guided 
 | The support request | A customer's question or problem, and who raised it for the customer | External party: customers, through a support channel (context map, section 3, "support requests", two-way, through an anti-corruption layer) | yes (the customer contact; the request may describe a person); held in Customer support | always |
 | A support case raised for the customer | A case Customer success & accounts opens for the customer with its agreement, marked as raised by Customer success & accounts | Customer success & accounts, Customer success partner (same domain; steward survey, Customer Experience 4) | yes (the customer contact) | when Customer success & accounts raises one |
 | The agreed support service design | The AI answering limits and what makes a case escalated, disputed or sensitive, designed against the service levels promised to each customer | Support service design (same subdomain; Customer Experience 6) | no | always, to let AI answer; until one is agreed, a person handles every request |
-| The service levels promised to the customer | What the customer's contract promises | Sales & customer contracts (contract register). Open: the read link needs agreement from `pt-go-to-market` and has no context-map row yet (Customer Experience 6) | Open: yes where the customer is a person | for the design; Open for single requests |
+| The service levels promised to the customer | What the customer's contract promises | Sales & customer contracts (contract register). The context-map row "service levels promised (read)" is to be drawn (open register, pt-092; the agreement of `pt-go-to-market` is not recorded) (Customer Experience 6) | Open: yes where the customer is a person | for the design; Open for single requests |
 | The published language | The approved catalog, as the product's language | Catalog stewardship & change control ([grounded answers contract](catalog-stewardship-change-control-to-customer-support-grounded-answers.md)) | no | always, to answer |
 | Reusable answers and help content | Answers and help content for common requests | Education content author (graph, contributing role) | no | when there are any |
 | The approved outside message | What Durion says outside about a declared emergency, approved for the team's customers | Brand & corporate communications (Management Team) ([emergency messages contract](../../../management/knowledge-catalog/contracts/brand-corporate-communications-to-customer-support-emergency-messages.md)) | no | in a declared emergency |

@@ -22,6 +22,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-080)
 ---
 
 # Expense advice: capability contract
@@ -66,7 +67,7 @@ Promises a team that asks for it a view of how a planned or recurring expense af
 6. It never goes beyond the Management Team's limits for outside buying, pricing and delegated signature (policy `financial-advice-is-advisory`, "What it does not change").
 7. Without product results or a forecast, the team still receives partial advice on the effect on its budget alone, naming the missing inputs. Scenario: "Without product results or a forecast, partial advice still goes out" (Financial Advisory 5).
 8. The advice rests only on what the team shared with its request; the Business Support Team reads no forecast or spend report of the team directly. Scenario: "The advisor works from what the team shares" (Financial Advisory 7).
-9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4). The tool design cannot show this until the graph's mode changes from AI-autonomous.
+9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4). The tool design shows it as two operations, `propose-expense-advice` (AI prepares, nothing reaches the team) and `approve-expense-advice` (a Business Support role accepts and issues, approval before the effect), the same as Budget planning advice; `bss.declined.expense-advice-not-accepted` belongs to the approve operation (open register bss-080). The graph's mode is ai-led-human-approved.
 
 "Does not fit" is an output (guarantee 4), not an error; so is partial advice (guarantee 7), which replaces the error `bss.undecided.no-product-results-baseline` here.
 

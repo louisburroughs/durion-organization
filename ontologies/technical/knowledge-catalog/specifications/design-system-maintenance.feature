@@ -8,10 +8,11 @@
 #          ontologies/management/domain-models/domain-map.md (Brand & corporate communications),
 #          ontologies/technical/domain-models/context-map.md and ontologies/product-team/domain-models/context-map.md
 #          ("design methods & systems"), ontologies/technical/knowledge-graph/graph.yaml (description, mode, owner),
-#          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change, stage 5)
+#          ontologies/management/domain-models/journey-map.md (mgmt:journey/corporate-brand-change, stage 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-048)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions (not settled for design systems)
 # Not covered, because undecided: whether and how an approved corporate brand change is carried into the Technical
-# Team's design systems (journey gap, stage 5); whether the Component maintainer also approves a release; recording
+# Team's design systems (journey gap, stage 5); recording
 # in the one register; withdrawing a released version. See Open questions in capabilities/design-system-maintenance.md.
 Feature: Design system maintenance
 
@@ -20,6 +21,12 @@ Feature: Design system maintenance
     When the Design system steward approves it for design quality and consistency
     Then a new design system version containing the change is released
     And it is available to every Product Team's Product design & UX
+
+  Scenario: The design system is released in Component maintenance and release after its design quality is checked
+    Given a change to a reusable design system has been drafted and its design quality checked in Design systems & UX practices
+    When the Component maintainer gives the release approval in Component maintenance and release
+    Then the design system is released there
+    And Design system maintenance gives no release approval of its own
 
   Scenario: A drafted change that is not approved is in no release
     Given a change to a reusable design system has been drafted with AI help

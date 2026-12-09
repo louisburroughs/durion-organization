@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/onboarding-and-feedback-materials]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5; 6)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5; 6), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-031)]
 ---
 
 # Onboarding and feedback training and materials
@@ -48,7 +48,7 @@ The team has been trained and holds onboarding and feedback materials it uses it
 - The capability holds no record of what members say to each other in feedback, and nothing about an individual: it trains and publishes. (Repository rule: no coaching content or personnel records.)
 - Privacy: the people-practice trainer works from Privacy & data protection's published requirements, asks the Privacy officer when unsure, and checks each release against them at approval; revision may go ahead while none is published (People Enablement 4).
 - Publication: People-practice training & materials publishes and versions each release, marks a release "under revision" when an obligation it rests on changes, and tells teams and screeners what changed; Service catalog publication only lists the service (People Enablement 5).
-- Collecting feedback on the materials from teams and screeners sits in a new People-practice training & materials capability, not here and not in Service satisfaction measurement; the Technical Team collects its own members' feedback (People Enablement 6).
+- Collecting feedback on the materials from teams and screeners sits in [People-practice materials feedback](people-practice-materials-feedback.md), not here and not in Service satisfaction measurement; the Technical Team collects its own members' feedback (People Enablement 6).
 
 ## Rules it depends on
 

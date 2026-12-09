@@ -17,6 +17,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-003)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-052)
 ---
 
 # Identity lifecycle management
@@ -100,7 +102,7 @@ No rule in a catalog says when an identity is created or retired, or what an ide
 ## Open questions
 
 1. **Identity and account.** Decided 7 December 2026 (Data Management & Security 2): an identity is the one durable record of who or what acts; Identity & access management creates and retires it; Workplace technology & support creates the accounts linked to it, at or before the new-hire account stage. Still open: the agreement of `mgmt-shared-operations`, and the wording of the context-map row "The joiner signal and the accounts created", which has the accounts arrive first.
-2. **What starts retirement.** Decided (Data Management & Security 8): retirement requires access revocation, which Joiner and leaver setup triggers for a leaver. Still open: no context-map row yet carries the leaver signal from Workplace technology & support to Identity & access management.
+2. **What starts retirement.** Decided (Data Management & Security 8): retirement requires access revocation, which Joiner and leaver setup triggers for a leaver. Closed by the open register (bss-003, decided 9 December 2026): the leaver signal comes from Joiner and leaver setup on the context-map row to Identity & access management, Human Resources publishing to it. **Also (tech-052, decided 9 December 2026):** a row from the Technical Team's MCP tool generation to Identity & access management carries `permissions.yaml` and the access capabilities that identity scoping for an AI agent or service reads (`bss:journey/agent-and-service-identity-lifecycle`, stage 2); the cartographer draws it in both maps.
 3. **Order with access revocation.** Decided (Data Management & Security 8): retirement requires revocation, so stage 5 must end before stage 6 retires the identity.
 4. **What is kept of a retired identity, and for how long.** The retention schedule reaches it (Decisions from review); no period is set. Stage 6 names the Records manager; what that role does at this stage beyond the graph's "identity requirements for access to restricted records" is not recorded.
 5. **Maintenance.** What "maintains" covers when a person changes team or responsibilities (stage 3 uses provisioning and revocation, not this capability) is not recorded.

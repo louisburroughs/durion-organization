@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/onboarding-and-feedback-materials
 graph_nodes: [bss:capability/onboarding-and-feedback-materials]
-sources: [bss:catalog/capability/onboarding-and-feedback-materials, bss:catalog/specification/onboarding-and-feedback-materials, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)]
+sources: [bss:catalog/capability/onboarding-and-feedback-materials, bss:catalog/specification/onboarding-and-feedback-materials, bss:catalog/policy/people-practice-materials-follow-management-frameworks, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-090)]
 ---
 
 # Onboarding and feedback training and materials: capability contract

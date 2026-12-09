@@ -40,7 +40,7 @@ Candidate. Mode: deterministic, with AI-assisted as a secondary mode. Provider: 
 
 ## Starts when
 
-A prospective customer is known and terms are not yet agreed: a qualified opportunity (*Winning a customer*, stage 2) or a self-service sign-up (*Self-service sign-up to an active subscription*, stage 2).
+A prospective customer is known and nothing is yet signed or activated for it: a qualified opportunity (*Winning a customer*, stage 2) or a self-service sign-up (*Self-service sign-up to an active subscription*, stage 2).
 
 ## Ends when
 
@@ -55,10 +55,11 @@ Settled by a recorded decision:
 - Negotiation may go on while a match is pending; the contract is not signed and the subscription is not activated until the result is clear (steward survey, Go-to-Market 2).
 - A blocked result binds the team, a legal obligation it accepts as it is: the opportunity is closed (steward survey, Go-to-Market 2).
 - A self-service sign-up is screened too, and is not billed until its result is clear (steward survey, Go-to-Market 2).
+- When screening blocks a prospect, Sales & customer contracts tells the prospect one fixed message: Durion cannot go ahead with the sale, with no reason, no screening detail and no result; any question is referred to Compliance; the opportunity is closed (`pt.declined.prospect-blocked-by-screening`). Compliance approves the wording once and Business Support's Legal advises on it; the Product Team does not set it alone (open register pt-023).
 
 Not settled; each is an open question:
 
-- What the prospect is told on a blocked result.
+- The wording of that message and what may lawfully be disclosed to a blocked party (needs outside evidence; Compliance and Legal).
 - A customer already under contract whose screening result changes.
 
 ## Rules it depends on
@@ -83,8 +84,8 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled (steward survey, Go-to-Market 2): a screening result is a condition of signing and of activating a subscription, not of agreeing terms. The graph's description ("before terms are agreed") and mode reason still state the old reading.
-2. Settled in part (steward survey, Go-to-Market 2): a blocked result binds and the opportunity is closed. What the prospect is told is not recorded.
+1. Settled (steward survey, Go-to-Market 2): a screening result is a condition of signing and of activating a subscription, not of agreeing terms. The graph's description and mode reason are reworded to this (open register pt-066).
+2. Settled (steward survey, Go-to-Market 2; open register pt-023): a blocked result binds, the opportunity is closed and the prospect is told one fixed message. Still open: the wording and what may be disclosed (evidence needed).
 3. The link that carries the referral: by decision Sales & customer contracts receives the result, so the trade-compliance row moves to Sales & customer contracts; the Product Team context map still lands it in Product engineering.
 4. Settled in part (steward survey, Go-to-Market 2): self-service sign-ups are screened and are not billed until the result is clear. Whether the screening runs inside the sign-up or billing flow, and whether existing customers are screened again, are not recorded.
 5. Which details of a prospect are passed, and what US federal law (and the law of the states involved, which are not listed), then Canadian law, requires. Not in the Product Team's sources; no rule is stated.

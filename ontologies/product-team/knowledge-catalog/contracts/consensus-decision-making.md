@@ -18,6 +18,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-123)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-124)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
 ---
 
 # Consensus decision-making: capability contract
@@ -108,9 +111,9 @@ No longer hold (decision of 5 December 2026: the need is not agreed by a consens
 1. What counts as consensus, and who must take part for a decision to stand, are not defined. Guarantee 1 cannot be checked more closely until they are.
 2. The escalation procedure and the criteria for persistent deadlock are still to define (domain map, open question 2). The decision of 5 December 2026 on where a failed hiring consensus goes (guarantee 8) sets the route only and leaves both open.
 3. Settled for a member with a personal stake (declares it and stands aside) and for a stake every decider shares (goes ahead with every stake declared): guarantee 9, steward survey, Management other 18. Still open: whether a candidate for membership takes part, and whether the member whose own TMLU or removal is decided counts as having a personal stake.
-4. Whether the team may delegate opening a vacancy or the selection to one member under agreed delegated authority (policy `team-selects-its-own-members`, note on point 3). Settled; no longer open, for the need: it is not a consensus decision of its own (decision of 5 December 2026).
+4. Settled (open register, pt-124): the need's approval sits with the membership role (a role, not one person; who holds it is a role question), the role description is agreed inside the consensus to open the vacancy, and selection is always collective and never delegated; only preparing (screening, interviewing, drafting) may be delegated, the consensus then covering the result. The need is not a consensus decision of its own (decision of 5 December 2026).
 5. No time limit is recorded for any decision, hiring included.
 6. Guarantee 6 and the "reserved outside the team" row have no scenario in the specification.
 7. No error code is defined for a decision on opening a vacancy asked for before the result of the budget check is known (the common contract has none either).
-8. What the team does after a budget result of "does not fit" is not recorded: the decision of 5 December 2026 says only that the vacancy cannot be opened until the hire fits the existing budget, and that opening anyway, and changing the budget first so that the hire fits, were not chosen (Operating budget planning (common) contract, open questions 9 to 11).
-9. What happens if the team still cannot reach consensus after the matter has returned to it with direction is not recorded. The decision of 5 December 2026 says only that nothing proceeds until the team itself reaches consensus. It speaks of hiring decisions only; whether it holds for other matters the team decides is not recorded either.
+8. Settled (open register, pt-123): after "does not fit", Budget tracking records a deferral or refusal, a revised draft budget goes to the team's consensus, extra funding is a separate request to Product portfolio management, and the vacancy is not opened while the hire does not fit (Product Team decisions-steward-survey Finance 9 and Management 2; Management decisions of 5 December 2026). The decision of 5 December 2026 that the vacancy cannot be opened until the hire fits the existing budget stands.
+9. Settled (open register, tech-066, Board choice): if the team still cannot agree after an escalation returns a matter, there is no second escalation; nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; facilitation may be offered again. It applies to every matter.

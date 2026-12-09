@@ -10,6 +10,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
 ---
 
 # Corporate restructuring and transactions
@@ -47,7 +49,7 @@ Settled by a recorded decision:
 - The move concerns one product only: it is not handled here but in Product portfolio management ([policy](../policies/product-level-and-company-level-moves.md)).
 - A termination is asked of the restructuring itself: it ends nobody's employment; collective measures sit in Employment & separation ([invariant](../invariants/only-management-ends-employment.md); policy, point 4).
 - Every company-level transaction is in the board's reserved set (Strategy & Governance 1). It is signed only on the board's resolution and any required vote, certified (Strategy & Governance 9).
-- Outside counsel advises Governance on whether a vote is needed and drafts the transaction contracts (Strategy & Governance 9).
+- Outside counsel advises Governance on whether a vote is needed and drafts the transaction contracts (Strategy & Governance 9). This is for company-level transactions and product sales, not financings: Governance never instructs financing counsel, which the named Finance & Investor Relations subdomain instructs (`mgmt:capability/financing-counsel-instruction`); the board's resolution and certified vote for a financing stay in Governance (open register mgmt-056, mgmt-057, bss-119).
 - Diligence on the counterparty (a target, a buyer or a merger partner) is led from here, using Due diligence support (Strategy & Governance 9).
 - Notices are prepared during negotiation and sent only after signing; nothing is announced before signature (Strategy & Governance 9).
 - A failed vote or signature ends the move as abandoned, with the reasons in the corporate records; prepared items are withdrawn (Strategy & Governance 9).

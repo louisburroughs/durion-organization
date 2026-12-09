@@ -18,6 +18,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-057)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-119)
 ---
 
 # Corporate restructuring and transactions: capability contract
@@ -33,7 +35,7 @@ Promises the Management Team that a company-level restructuring, merger, acquisi
 | The capital position and funding for a transaction | A view of capital. Open: no context-map row carries it | Capital planning | no | Open |
 | The decision on the restructuring or transaction | The board's resolution, on the Management Team's consensus proposal, and any required vote, certified (Strategy & Governance 1, 9) | Governance (Board reporting; Shareholder vote administration) | no | always, before anything is recorded as decided |
 | Counterparty diligence | The findings of diligence on the counterparty | Due diligence support (`mgmt:capability/due-diligence-support`; Strategy & Governance 9) | Open | for a merger, acquisition or exit |
-| Outside counsel's advice and drafts | Whether a vote is needed; the drafted transaction contracts (Strategy & Governance 9) | Governance, from outside counsel (an external party through an anti-corruption layer) | no | for a transaction |
+| Outside counsel's advice and drafts | Whether a vote is needed; the drafted transaction contracts (Strategy & Governance 9) | Governance, from outside counsel (an external party through an anti-corruption layer). This covers company-level transactions and product sales only; a financing is not instructed by Governance but by the one named Finance & Investor Relations subdomain, and Business Support's Contract support does not draft financing documents (open register mgmt-057, bss-119). The board's resolution and certified vote for a financing stay in Governance | no | for a transaction |
 | The signed transaction documents | That the corporation is bound. Open: who may sign (entry, open question 2) | Governance | no | before completion of a transaction |
 
 ## Outputs

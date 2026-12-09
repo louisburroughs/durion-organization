@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-081)
 ---
 
 # Company software administration: capability contract
@@ -31,7 +32,7 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 | The company software the new employee is to have | The standard software bundle (Shared Operations 13). Open: what the bundle holds (entry, open question 3) | Open | no | always |
 | The security and access policies | Published policies | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries them to the Management Team | no | always |
 | Whether a licence is available | For software that needs one, whether the corporation holds a licence the new employee can use | Procurement (Renewal and licence tracking; same domain) | no | when the software needs a licence |
-| The approval of the set-up | That the proposed set-up may be carried out | Workplace technology administrator | no | Not for the standard bundle (Shared Operations 13). Kept only because the graph's candidate mode still requires an approval; see open question 1 |
+| The approval of the set-up | That the proposed set-up may be carried out | Workplace technology administrator | no | Not for the standard bundle (Shared Operations 13). Approval stays only for software outside the bundle and for payroll, finance or billing access (mgmt-081); see open question 1 |
 
 ## Outputs
 
@@ -98,7 +99,7 @@ Promises that, once the joiner setup has started for a new employee, the new emp
 
 ## Open questions
 
-1. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval. The graph's candidate mode (AI-led and human-approved) still puts an approval on every command; a mode change is reported in the knock-on notes. Until then the tool design keeps the approval blocks.
+1. Decided (Shared Operations 13): the standard bundle needs no per-joiner approval. Closed (9 December 2026, mgmt-081): the mode pair is deterministic with secondary ai-led-human-approved; approval stays only on changes to payroll, finance or billing access, approved in Identity & access management; the tool design has no approval block on the propose and record operations.
 2. What the standard bundle holds, and whether software outside it is set up for a new employee (entry, open question 3).
 3. Decided (Shared Operations 13): set-up waits for a missing licence. What follows when none is available by the first day is open (entry, open question 4).
 4. Whether a new employee is set up on the HR/payroll, finance or billing platforms in this journey; the cross-domain contracts for those three context-map rows are still to be written (entry, open question 5).

@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-092)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations other 19)
 ---
 
@@ -43,7 +44,7 @@ Promises the Support specialist, the team and Support request handling that the 
 | The agreed customer experience design | The experience support is to deliver | Customer success & accounts (`pt:journey/customer-experience-design`, stage 5; same domain) | no | when carrying a customer experience design into support |
 | What a release changes | What a launch or major release changes for customers | Support specialist (`pt:journey/release-education-readiness`, stage 1) | no | when preparing for a release |
 | The team's decision on the support service | Whether the team agreed the proposed design | Consensus decisions & escalation (journey stage 5). Open: no context-map row (open question 3) | no | to record an agreed design |
-| Promised service levels | The service levels promised to each customer, which the design is designed against | Sales & customer contracts (contract register), on a read link to Customer support (steward survey, Customer Experience 6). Open: the read link needs agreement from `pt-go-to-market` and has no context-map row yet (open question 1) | no | always, once the read link is recorded |
+| Promised service levels | The service levels promised to each customer, which the design is designed against | Sales & customer contracts (contract register), on a read link to Customer support (steward survey, Customer Experience 6). The context-map row "service levels promised (read)" from Sales & customer contracts to Customer support is to be drawn (open register, pt-092; the agreement of `pt-go-to-market` is not recorded: if it objects, the row becomes a question again) | no | always |
 
 ## Outputs
 
@@ -115,7 +116,7 @@ Edges within `pt:journey/support-service-review` only.
 
 ## Open questions
 
-1. Settled that the design is made against the promised service levels, read from the contract register (steward survey, Customer Experience 6). Still open: the read link from Sales & customer contracts to Customer support has no context-map row and needs agreement from `pt-go-to-market`.
+1. Settled that the design is made against the promised service levels, read from the contract register (steward survey, Customer Experience 6). The read link from Sales & customer contracts to Customer support is to be drawn as a context-map row (open register, pt-092); `pt-go-to-market`'s agreement is not recorded, and if it objects the row is a question again.
 2. Settled (Customer Experience 6): the design sets the AI limits and what makes a case escalated, disputed or sensitive. No approved AI standard is written, and the limits a team agrees are not recorded.
 3. No context-map row carries a proposed design from Customer support to Consensus decisions & escalation, or the team's decision back.
 4. No row carries the alignment of support escalation procedures with SRE's incident handling; only reported incidents have one.

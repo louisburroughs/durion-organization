@@ -60,7 +60,7 @@ Settled by the sources:
 - A flag is treated as a decision on the account. It is not: renewal, expansion, a credit or refund, recovery actions and off-boarding each sit in their own capability with their own approvals (graph; *Recovering an at-risk account*, stages 2 to 4).
 - Account health is asked for as the product's health. It is not: the health judgement of the product is the Continuity steward's, in Product health assessment (`pt:catalog/contract/product-health-assessment`; glossary, *Health judgement*).
 
-- **Account health reaches the roadmap only aggregated.** It crosses into Product roadmap & improvement aggregated, without personal data (steward survey, Product Evolution 19; needs agreement from `pt-product-evolution`).
+- **Account health reaches the roadmap only aggregated.** It crosses into Product roadmap & improvement aggregated, without personal data (steward survey, Product Evolution 19; `pt-product-evolution` agrees to the context-map row, open register pt-096).
 
 Not settled; each is an open question:
 

@@ -11,8 +11,8 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        mgmt:catalog/invariant/only-management-ends-employment, mgmt:catalog/policy/published-roles-and-base-pay
-# Not covered, because undecided: whether the member's own agreement is needed before the member joins an
-# experiment; what happens when no experiment fits the plan or an experiment ends early; what the
+# Decided (open-register/FINAL-SET.md, tech-061): the member's own agreement is needed before the member joins.
+# Not covered, because undecided: what happens when no experiment fits the plan or an experiment ends early; what the
 # Mentor's evidence of growth holds; access to the experiment's sandbox; a member a Product Team hired directly.
 # See Open questions in capabilities/experiment-based-learning.md.
 Feature: Experiment-based learning
@@ -39,6 +39,12 @@ Feature: Experiment-based learning
   Scenario: A member joins an experiment only when its researcher agrees to host
     Given a Mentor has chosen an experiment for a member's learning
     And the Technology researcher who owns the experiment has not agreed to host the member
+    When it is asked which experiments the member is learning on
+    Then the member is not shown as learning on the experiment
+
+  Scenario: A member joins an experiment only with the member's own agreement
+    Given a Mentor has chosen an experiment for a member's learning
+    And the member and the Mentor have not agreed the joining as a revision of the development plan
     When it is asked which experiments the member is learning on
     Then the member is not shown as learning on the experiment
 

@@ -18,6 +18,7 @@ sources:
   - pt:catalog/capability/operating-budget-planning
   - tech:catalog/contract/reliability-observability-practices-to-sre-observability-practices-tooling
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Capacity planning practice
@@ -35,7 +36,7 @@ The graph relates the capability to three Product Team subdomains:
 - **SRE** (Product Development), "forecasting and monitoring of the product's load".
 - **DevOps** (Product Development), "planning and running of the product's production capacity". The Product Team's Capacity and cost planning sits there (`pt:catalog/capability/capacity-and-cost-planning`).
 
-The row from this subdomain to SRE and DevOps becomes "reliability and observability practices & tooling" and carries capacity-planning practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). The two context maps still word the row "observability practices & tooling" and end it in SRE only until they are updated.
+The row from this subdomain becomes "reliability and observability practices & tooling" and carries capacity-planning practice (decision, Delivery Practices & Tooling 1; needs agreement from `pt-product-development`). Its Product Team end is SRE only, and it is two-way; DevOps has no end of this row and reaches the practice through SRE and through the "pipeline tooling, CI checks" row (open register, tech-074, Option B, 9 December 2026). The two context maps may still word the row "observability practices & tooling" until the cartographer updates them.
 - **Team budget & P&L** (Finance), "destination of infrastructure cost forecasts". No row joins this subdomain to Team budget & P&L, and none is needed for what is offered here: the team's own cost forecast reaches its budget inside the Product Team (`pt:catalog/capability/capacity-and-cost-planning`, open question 5).
 
 The interface to Product Teams is an **open host service**: "Tooling the teams run themselves" (Technical context map, domain coupling).
@@ -70,7 +71,7 @@ Settled by a recorded decision or a catalog rule:
 - **Offered, not required.** "Demonstrate, don't police ... Only standards approved by the Management Team's Standards subdomain are binding" (Technical domain map, purpose). A practice binds no team; a team may plan capacity without it.
 - **A practice sets no budget.** A team's operating budget changes only by the team's consensus ([invariant](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md); `pt:catalog/contract/capacity-and-cost-planning`, guarantee 3). A practice may say how a cost forecast is made; it does not agree, commit or change a budget.
 - **A drafted practice is not an offered one.** A person decides whether what AI drafts is offered (graph mode and reason; candidate).
-- **Route to the Product Teams.** The practice reaches SRE and DevOps on the row "reliability and observability practices & tooling", so stage 1 of the journey hands to stage 2 on it (decision, Delivery Practices & Tooling 1).
+- **Route to the Product Teams.** The practice reaches SRE on the row "reliability and observability practices & tooling", and DevOps (Capacity and cost planning) reads it through SRE and the "pipeline tooling, CI checks" row, so stage 1 of the journey hands to stage 2 on those (decisions, Delivery Practices & Tooling 1; open register, tech-074).
 
 Not settled; each is an open question:
 
@@ -108,7 +109,7 @@ None is held here. A practice says how a team forecasts load and plans capacity;
 ## Open questions
 
 1. *Closed* (Delivery Practices & Tooling 1): stage 1 hands to stage 2 on the row renamed "reliability and observability practices & tooling". Still needs agreement from `pt-product-development` (also `pt:catalog/contract/capacity-and-cost-planning`, open question 7).
-2. *Closed* (Delivery Practices & Tooling 1): the same row carries the practice to SRE and DevOps.
+2. *Closed* (Delivery Practices & Tooling 1; ends fixed by open register tech-074): the same row carries the practice to SRE; DevOps has no end of it and reads it through SRE and the "pipeline tooling, CI checks" row.
 3. **Line with Monitoring tooling provision.** The Observability tooling engineer contributes "load and usage metrics for comparison with the forecast". Whether that tooling is offered here or as part of the monitoring tooling (`tech:capability/monitoring-tooling-provision`) is not recorded.
 4. **What prompts a practice.** The journey is a request: a team plans growth, a launch or a cost review. Whether a practice is drafted once for every team, or in answer to one team's request, and whether that request reaches here on any row, is not recorded.
 5. **What is checked before approval.** The graph names approval, not its checks.

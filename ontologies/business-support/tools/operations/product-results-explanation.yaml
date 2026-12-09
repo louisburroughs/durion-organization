@@ -8,8 +8,9 @@
 # Scope: bss:journey/profit-rule-or-limit-change-impact, stage 3, and the
 # capability contract only. The capability's other journeys were not examined.
 # Kept visible: the explanation is a service to the team and never a gate. The
-# approval block below is the Product economics analyst's review AFTER the
-# effect, of the explanation only, never of anything the team decides.
+# approval blocks below are the Product economics analyst's review BEFORE the
+# explanation reaches the team, of the explanation only, never of anything the
+# team decides.
 
 id: "bss:tools/operations/product-results-explanation"
 status: draft
@@ -26,18 +27,20 @@ realization: build
 realization_note: "Proposed by the Technical Team (Component sourcing), not decided: a team budget application."
 
 operations:
-  - id: "bss:operation/product-results-explanation/issue-product-results-explanation"
-    purpose: "Gives a team an explanation of its numbers: what drove the period's results, how its profit participation was derived and, after a change of rule or limit, what the change does to them."
+  - id: "bss:operation/product-results-explanation/propose-results-explanation"
+    purpose: "Prepares an explanation of a team's numbers: what drove the period's results, how its profit participation was derived and, after a change of rule or limit, what the change does to them, as a proposal that is not yet given to the team."
     kind: command
     when_to_use: >-
       Use it when a team's reported figures are to be explained to it; in this journey, after
       the Management Team has changed a profit participation rule or the team pricing limit
       and the effect has been modelled, before the effective date, for every affected team.
-      It explains from figures that already exist or from a modelled figure that states the
-      effective date, and states the rule or limit as the Management Team set it.
+      It prepares the explanation from figures that already exist or from a modelled figure
+      that states the effective date, and states the rule or limit as the Management Team set
+      it. Nothing reaches the team until the proposal is approved.
     when_not_to_use: >-
-      Do not use it when the figures do not exist yet, or the participation is not approved
-      and confirmed by Accounting & financial reporting. It never changes a figure, the books,
+      Do not use it to give an explanation straight to the team: that is the approve
+      operation. Do not use it when the figures do not exist yet, or the participation is not
+      approved and confirmed by Accounting & financial reporting. It never changes a figure, the books,
       a rule or a limit, and never says what the team should do about its prices, its budget
       or its share. A disputed figure goes first to Product economics & profit participation,
       then to Accounting & financial reporting on the rules.
@@ -68,11 +71,11 @@ operations:
         required: conditional
         note: "An input fact, not a command with an approval. A dispute comes first here, then goes to Accounting & financial reporting on the rules (survey decision, Financial Advisory 9)."
     outputs:
-      - fact: "Team P&L explained: what drove the period's results and how the team's profit participation was derived"
-        to: "pt:subdomain/team-budget-pl"
+      - fact: "Proposed explanation: what drove the period's results and how the team's profit participation was derived, awaiting approval"
+        to: "bss:role/product-economics-analyst"
         personal_data: false
-      - fact: "The effect of a change, explained on a modelled figure that states the effective date, with the rule or limit stated as the Management Team set it"
-        to: "pt:subdomain/team-budget-pl"
+      - fact: "Proposed explanation of the effect of a change, on a modelled figure that states the effective date, with the rule or limit stated as the Management Team set it, awaiting approval"
+        to: "bss:role/product-economics-analyst"
         personal_data: false
     preconditions: [1, 2, 3]
     guarantees: [1, 2, 3, 4, 5, 7, 8, 10]
@@ -84,7 +87,7 @@ operations:
       - "bss.undecided.delegated-limit-values"
       - "bss.not-ready.effect-of-change-not-modelled"
       - "bss.undecided.results-explanation-for-other-teams"
-    permission: "bss:permission/product-results-explanation/issue-product-results-explanation"
+    permission: "bss:permission/product-results-explanation/propose-results-explanation"
     callers:
       roles:
         - "bss:role/product-economics-analyst"
@@ -95,9 +98,51 @@ operations:
       required: true
       approver_role: "bss:role/product-economics-analyst"
       moment: before_effect
-      what_is_approved: "That the explanation given matched the reported figures and the rule or limit as set; never a figure, a rule, a limit or the team's decision."
+      what_is_approved: "The proposed explanation and its assumptions, before any of it is given to the team; never a figure, a rule, a limit or the team's decision."
     open: true
-    open_note: "Decided (survey decisions, Financial Advisory 3, 9 and 11): it lands in Team budget & P&L; every affected team is told of a change before the effective date; a dispute's route; and an explanation of figures that feed pay is reviewed before issue. Still open in this design: the review must move before the effect, which waits on the graph's mode changing from ai-autonomous; outputs and events for the Technical, Business Support and Management Teams wait on their context-map rows; and what stage 2 hands over (contract open question 1)."
+    open_note: "Decided (survey decisions, Financial Advisory 3, 9 and 11; open register bss-080): it lands in Team budget & P&L; every affected team is told of a change before the effective date; a dispute's route; review before issue as propose and approve operations. Still open in this design: outputs and events for the Technical, Business Support and Management Teams wait on their context-map rows (the receiving subdomain is Team budget & profit-share allocation in each, open register bss-069); and what stage 2 hands over (contract open question 1)."
+
+  - id: "bss:operation/product-results-explanation/approve-results-explanation"
+    purpose: "A person in Business Support accepts the proposed explanation, and with that it is given to the team."
+    kind: command
+    when_to_use: >-
+      Use it once a proposed explanation exists and a person holding the approving role has
+      checked it against the reported figures and the rule or limit as set. It gives the
+      team the explanation. Not accepting it leaves nothing given to the team and the
+      explanation is prepared again.
+    when_not_to_use: >-
+      It never approves a figure, a rule, a limit or the team's decision: what the team does
+      about its numbers stays with the team. An AI agent may not call it.
+    inputs:
+      - fact: "Proposed explanation, and the proposed explanation of the effect of a change"
+        from: "bss:subdomain/product-economics-profit-participation"
+        personal_data: false
+        required: always
+        note: ""
+    outputs:
+      - fact: "Team P&L explained: what drove the period's results and how the team's profit participation was derived"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+      - fact: "The effect of a change, explained on a modelled figure that states the effective date, with the rule or limit stated as the Management Team set it"
+        to: "pt:subdomain/team-budget-pl"
+        personal_data: false
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 10]
+    errors:
+      - "bss.declined.results-explanation-not-accepted"
+    permission: "bss:permission/product-results-explanation/approve-results-explanation"
+    callers:
+      roles:
+        - "bss:role/product-economics-analyst"
+      ai_agent: none
+      on_behalf_of: not_applicable
+    approval:
+      required: true
+      approver_role: "bss:role/product-economics-analyst"
+      moment: before_effect
+      what_is_approved: "That the explanation given matched the reported figures and the rule or limit as set, so that it may be given to the team."
+    open: true
+    open_note: "Open register bss-080: split from the propose operation. Where the explanation lands in the Technical, Business Support and Management Teams waits on the context-map rows (open question 3 of the contract)."
 
   - id: "bss:operation/product-results-explanation/list-product-results-explanations"
     purpose: "Lists the explanations given to teams, for the review afterwards."
@@ -140,11 +185,11 @@ events:
     personal_data: false
     cross_domain_contract: "bss:catalog/contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation"
     counterpart: "pt:subdomain/team-budget-pl"
-    operation: "bss:operation/product-results-explanation/issue-product-results-explanation"
+    operation: "bss:operation/product-results-explanation/approve-results-explanation"
 
 open_questions:
   - "The event now lands in Team budget & P&L (survey decision, Financial Advisory 3), but still names the cross-domain contract whose row ends in Profit participation allocation; that contract is to be re-pointed or replaced once the context maps carry the new row."
   - "No operation for a team's question or dispute: a dispute arrives as an input fact and comes first here, then goes to Accounting & financial reporting on the rules (survey decision, Financial Advisory 9). No hand-over operation to Accounting & financial reporting is designed."
-  - "The mode's rule puts the review after the effect. It was decided that an explanation of figures that feed pay is reviewed before issue (survey decision, Financial Advisory 9); the operation is to become propose and approve once the graph's mode changes."
+  - "An explanation of figures that feed pay is reviewed before issue (survey decision, Financial Advisory 9); the operations are propose and approve (open register bss-080). Whether an explanation with no pay-related figure is also reviewed before issue is not stated: both operations apply to every explanation until it is."
   - "No operation or event explains to the Technical, Business Support or Management Team, although every affected team is to be told of a change (survey decision, Financial Advisory 11): their context-map rows do not exist yet."
   - "The limits have no values and the profit rules are in no knowledge catalog, so the effect of a change cannot be stated yet."

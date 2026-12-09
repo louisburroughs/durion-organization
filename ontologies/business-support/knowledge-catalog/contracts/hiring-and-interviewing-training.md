@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/hiring-and-interviewing-training
 graph_nodes: [bss:capability/hiring-and-interviewing-training]
-sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5)]
+sources: [bss:catalog/capability/hiring-and-interviewing-training, bss:catalog/specification/hiring-and-interviewing-training, bss:catalog/policy/people-practice-materials-follow-management-frameworks, bss:catalog/policy/screening-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/product-team/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3; 4; 5), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-090)]
 ---
 
 # Hiring and interviewing training and materials: capability contract
@@ -91,4 +91,4 @@ The graph's `precedes` edges from `bss:capability/legal-constraint-explanation` 
 2. Whether training is required or offered (entry, open question 2). This contract treats it as offered.
 3. What the materials must say about lawful interviewing and selection: outside sources not in the RAG; depends on the US states involved, which are not listed; Canada after (entry, open question 3).
 4. The corporate hiring procedures the training must reflect are not defined (entry, open question 4).
-5. No error code says that a release is under revision when a team picks it up, or that a release was relied on without the privacy check at approval; both are listed for the error vocabulary. No operation yet marks a release "under revision" or sends the notice of what changed (entry, open question 5).
+5. No error code says that a release is under revision when a team picks it up, or that a release was relied on without the privacy check at approval; both are listed for the error vocabulary. The operation `record-release-under-revision` now marks a release "under revision" (open register bss-090); none yet sends the notice of what changed, which approval carries (entry, open question 5).

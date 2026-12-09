@@ -2661,9 +2661,9 @@ access_capabilities:
   - tech:role/innovation-generalizer
   - tech:role/innovation-disseminator
 - id: tech:access/placed-person-admission
-  label: TODO
-  description: TODO
-  described: false
+  label: Recording the admission or decline of a placed person
+  description: Record the team's consensus to admit or decline a person Talent acquisition has placed with it, hand an admission on, give a decline back with a team-level reason, and see where the admission stands.
+  described: true
   permissions:
   - tech:permission/placed-person-admission/record-admission
   - tech:permission/placed-person-admission/record-decline

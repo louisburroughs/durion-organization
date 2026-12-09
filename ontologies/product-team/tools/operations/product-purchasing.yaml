@@ -95,12 +95,27 @@ operations:
         personal_data: false
         required: open
         note: "Which purchases need a signed contract first is not recorded (contract open question 5)."
+      - fact: "Licence advice on a component"
+        from: "bss:subdomain/intellectual-property-support"
+        personal_data: false
+        required: conditional
+        note: "An optional input, recorded on receipt, never a precondition; the licence obligation binds whether or not advice was asked (pt-084). Also from the Technical Team's Component sourcing licence clearance record. No context-map row carries it."
+      - fact: "A quote-comparison correction notice"
+        from: "bss:subdomain/sourcing-purchasing"
+        personal_data: false
+        required: conditional
+        note: "Whenever a comparison is corrected, even after the order is placed; the team decides what follows (Procurement Advisory 3)."
+      - fact: "The list of shared vendors, published by Procurement"
+        from: "mgmt:subdomain/procurement"
+        personal_data: false
+        required: conditional
+        note: "Read first. For what a shared contract covers the team orders under it through Procurement and holds no separate contract; no approval gate is added (pt-085)."
     outputs:
       - fact: "The drafted order, awaiting approval"
         to: "pt:role/team-purchasing-coordinator"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 11]
     errors:
       - "pt.not-ready.purchase-need-not-stated"
       - "pt.not-ready.budget-headroom-not-confirmed"
@@ -108,7 +123,7 @@ operations:
       - "mgmt.undecided.outside-buying-limit-not-defined"
       - "bss.undecided.purchase-above-outside-buying-limit"
       - "pt.undecided.purchase-contract-before-order"
-      - "pt.undecided.order-under-shared-vendor-contract"
+      - "pt.not-permitted.shared-vendor-stays-with-procurement"
       - "pt.undecided.vendor-contract-handover-not-agreed"
     permission: "pt:permission/product-purchasing/propose-order"
     callers:
@@ -154,8 +169,11 @@ operations:
       - fact: "The expected spend the order commits against the team budget"
         to: "pt:subdomain/team-budget-pl"
         personal_data: false
+      - fact: "That the team bought a component Durion has recommended, as an adoption"
+        to: "tech:subdomain/component-sourcing-build-or-buy"
+        personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [1, 3, 4, 5]
+    guarantees: [1, 3, 4, 5, 12]
     errors:
       - "pt.not-found.order-not-found"
       - "pt.not-ready.budget-headroom-not-confirmed"

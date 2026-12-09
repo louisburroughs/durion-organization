@@ -96,10 +96,10 @@ operations:
         required: always
         note: "Decided (Talent Development 8)."
       - fact: "The member's agreement to join"
-        from: "open"
+        from: "tech:role/mentor"
         personal_data: true
-        required: open
-        note: "Open: whether the member's own agreement is needed (contract open question 1)."
+        required: always
+        note: "Decided (tech-061): joining is a revision of the development plan, agreed by the member and the Mentor in Development planning."
     outputs:
       - fact: "The learning experiment"
         to: "tech:subdomain/mentoring-skill-growth"
@@ -107,15 +107,15 @@ operations:
       - fact: "The learning experiment"
         to: "tech:subdomain/technology-research-experiments"
         personal_data: true
-    preconditions: [1, 2, 3, 4, 6]
-    guarantees: [1, 2, 3, 4, 6, 8]
+    preconditions: [1, 2, 3, 4, 6, 7]
+    guarantees: [1, 2, 3, 4, 6, 8, 9]
     errors:
       - "tech.not-ready.development-plan-not-agreed"
       - "tech.not-ready.member-has-no-mentor"
       - "tech.not-ready.learning-experiment-not-chosen-by-mentor"
       - "tech.not-found.experiment-not-found"
       - "tech.not-ready.experiment-sandbox-not-ready"
-      - "tech.undecided.member-joining-experiment-agreement-not-defined"
+      - "tech.not-ready.member-has-not-agreed-to-join-experiment"
       - "tech.undecided.sandbox-access-for-a-person"
       - "tech.declined.outside-experiment-based-learning"
       - "tech.withdrawn.person-left-during-development"
@@ -126,7 +126,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The researcher agrees to host (Talent Development 8); whether the member's own agreement is needed is open (contract open question 1). The code for a researcher who has not agreed (`tech.not-ready.researcher-has-not-agreed-to-host`) is in the error vocabulary."
+    open_note: "The researcher agrees to host (Talent Development 8); the member's own agreement is needed (tech-061, FINAL-SET.md; the code `tech.not-ready.member-has-not-agreed-to-join-experiment` is to be defined). The code for a researcher who has not agreed (`tech.not-ready.researcher-has-not-agreed-to-host`) is in the error vocabulary."
 
   - id: "tech:operation/experiment-based-learning/record-evidence-of-growth"
     purpose: "Record the Mentor's evidence of the member's growth from the work on a learning experiment, for the check of progress against the plan."

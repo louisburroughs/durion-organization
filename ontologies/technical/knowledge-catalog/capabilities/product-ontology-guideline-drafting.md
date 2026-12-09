@@ -18,6 +18,7 @@ sources:
   - tech:catalog/capability/ontology-practice-assessment
   - mgmt:catalog/capability/standards-publication-and-versioning
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 ---
 
 # Product-ontology guideline drafting
@@ -96,7 +97,7 @@ None. Guidelines are rules for every product ontology; a draft names no person.
 
 ## Open questions
 
-1. **Route to Standards.** Settled 7 December 2026 (Architecture & Standards 4): through Technical standards, which submits the draft (Exceptions). Still open: the graph relates the capability to Standards directly and no context-map row carries a draft from Ontology engineering methods to Technical standards (inside the team); which Technical standards capability submits it is not named in the decision.
+1. **Route to Standards.** Settled 7 December 2026 (Architecture & Standards 4): through Technical standards, which submits the draft (Exceptions). Decided 9 December 2026 (`FINAL-SET.md` tech-043): `tech:capability/standards-proposal-drafting` is the capability that submits product ontology guideline proposals, with this capability handing its draft to it, and the context-map row Ontology engineering methods to Technical standards (customer-supplier) is drawn in the Technical map only. Still open: the graph relates the capability to Standards directly (to be changed to the Technical standards route by the steward).
 2. **Hearing Product Teams first.** "How Product Teams' ontology stewards are heard before approval is not set" (gap, `mgmt:journey/product-ontology-guideline-approval`, stage 2); existing code `tech.undecided.standards-consultation-before-submission`. Needs agreement from `pt-product-ontology`.
 3. **A draft left Proposed.** Standards may leave a guideline "Proposed with reasons" (outcome, `mgmt:journey/product-ontology-guideline-approval`); whether and how it is redrafted is not recorded (existing code `tech.undecided.standard-proposal-resubmission-after-decline`).
 4. **Retiring a guideline.** The Technical Team proposes a standard's retirement (Technical domain map, Decisions from review), and the graph description says "drafts and revises"; whether a guideline's retirement is drafted here or in Technical standards is not recorded (new code `tech.undecided.guideline-retirement-drafting-not-defined`).

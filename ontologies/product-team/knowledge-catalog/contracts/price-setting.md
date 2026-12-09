@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
 ---
 
 # Price setting: capability contract
@@ -65,6 +66,7 @@ Promises the team that the product's prices are the ones it has agreed by consen
 6. While the limit has no value, agreed prices stand and are re-checked once Governance publishes a value ("Prices stand while the limit has no value and are re-checked once it has one"; Go-to-Market 7).
 7. A revised price leaves existing customers on their terms until renewal ("A revised price leaves existing customers on their terms until renewal"; Go-to-Market 14).
 8. Each plan's prices are agreed together with the discount range a role may grant on them, both by the team's consensus; a discount range stands only once agreed, and Customer terms negotiation grants nothing outside it without consensus ("Prices and the discount range are agreed together by consensus"; steward survey, Legal 10).
+9. Governance's answer to a request for a price outside the limit approves that one price (or credit or refund) as a recorded exception and does not change the team pricing limit. A change of the limit is a separate act under reserved authority (`mgmt:capability/delegated-limit-setting`), published through `bss:capability/delegated-limits-publication`, after which prices are re-checked ("Governance's answer to a price request approves one price only"; open register pt-022). The decision is taken in `mgmt:capability/above-limit-price-decision` (Governance, proposed in the same answer).
 
 ## Error behaviour
 
@@ -111,7 +113,7 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 ## Open questions
 
 1. The limit's value and what it measures (entry, open question 1).
-2. Settled in part (steward survey, Go-to-Market 7): a price outside the limit goes to Governance as a request. What Governance's answer does, and the context-map row that carries the request, are open. Needs agreement from `mgmt-strategy-governance`.
+2. Settled (steward survey, Go-to-Market 7; open register pt-022): a price outside the limit goes to Governance as a request, and Governance's answer approves that one price as a recorded exception without changing the limit (guarantee 9). Still open: the context-map row that carries the request from Pricing & subscriptions (the answer of pt-021 concerns the contract row only).
 3. Settled (steward survey, Go-to-Market 6): every new price and price change needs the team's consensus.
 4. No rows land the advice or the limit in Pricing & subscriptions (entry, open question 4). Needs agreement from `bss-financial-advisory` and `bss-service-management`.
 5. Settled (steward survey, Go-to-Market 14): existing customers keep their terms until renewal. The law on price changes is not stated (entry, open question 5).

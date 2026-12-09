@@ -19,6 +19,7 @@ sources:
   - pt:catalog/capability/live-product-maintenance
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-060)
 ---
 
 # Data quality management
@@ -109,7 +110,7 @@ Nothing in the RAG covers a duty to keep business or customer data accurate, or 
 3. **How a problem is reported.** No context-map row carries a quality problem from a Product Team (Business analytics, among others), the Technical Team or the Management Team into Data governance & stewardship (`pt:catalog/capability/analytics-data-preparation`, open question 5).
 4. **Who the users of the data are and how they are told.** The journey outcome says users of the data know; no row carries the notice and the users are not identified (perhaps from the data catalog; not recorded).
 5. **What starts an expectation** (a new asset, onboarding of an asset under governance, a found problem) and how expectations are kept current.
-6. **Corporate business data.** "Owners of corporate business data (finance, people) are Management Team subdomains; no capability there names fixing data quality" (stage 4 gap). Decided (Data Management & Security 16): Management data is fixed in its owning subdomain. Which capability there does it, and the context-map row that carries the assessment, are still to be added.
+6. **Corporate business data.** "Owners of corporate business data (finance, people) are Management Team subdomains; no capability there names fixing data quality" (stage 4 gap). Decided (Data Management & Security 16): Management data is fixed in its owning subdomain. **Decided 9 December 2026 (open register bss-060):** the Data governance & stewardship link goes, in the Management Team, to Payroll & benefits (HR/payroll data) and Accounting & financial reporting (financial records), each for the data it owns; in each Product Team, to DevOps for customer data inside the product. Product ontologies stay with their teams and are not a target. Which capability in those subdomains does the fixing, and the cross-domain contracts for the rows, are still to be added; more Management data sets may need more rows once catalogued.
 7. **A suspected security breach.** The journey is for problems without a breach; how a problem that looks like a breach leaves this journey for Security operations & incident response is not recorded here.
 8. **Personal data in the evidence.** A report or assessment may carry examples of the faulty data, which may include personal data. Treated as personal data until Privacy & data protection says otherwise (*Proposed*).
 9. **What a quality expectation consists of** (kinds of check, thresholds) is not recorded; no threshold is stated here.

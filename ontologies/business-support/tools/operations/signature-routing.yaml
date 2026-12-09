@@ -104,7 +104,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Who signs within the limit is decided (Legal 1: a Contract support role on Governance's list of signatories); the result goes to the team that asked, and for requesters with no context-map row the hand-over is still open (contract open question 3)."
+    open_note: "Who signs within the limit is decided (Legal 1: a Contract support role on Governance's list of signatories; the signing is the capability bss:capability/delegated-contract-signing, bss-013); the result goes to the team that asked, and for requesters with no context-map row the hand-over is still open (contract open question 3)."
 
   - id: "bss:operation/signature-routing/hand-over-contract-for-management-signature"
     purpose: "Send a final contract found above the delegated signature limit to the Management Team's Governance for signature."
@@ -235,7 +235,7 @@ events:
     operation: "bss:operation/signature-routing/hand-over-contract-for-management-signature"
 
 open_questions:
-  - "No operation signs a contract within the limit. Legal 1 places signature within the limit with a Contract support role on Governance's list of signatories, so a human-only signing step is missing; the capability's mode is deterministic, and whether signing is a separate capability is for the graph (survey knock-on notes, bss-legal)."
+  - "No operation here signs a contract within the limit, and none should: signing is the separate human-only capability bss:capability/delegated-contract-signing (open register, bss-013, 9 December 2026), which requires the routing result recorded here."
   - "The delegated signature limit has no value and no measure, so the check has nothing to run against."
   - "Whether renewals, amendments and endings are tested against the same limits is open; five journeys of those kinds use this capability."
   - "The signature decision coming back from Governance is an input fact here; no context-map row or cross-domain contract carries it."

@@ -44,7 +44,7 @@ Source capabilities: `tech:capability/observability-pattern-adoption` (observabi
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| Nothing is recorded as flowing back on this row | The row is one-way, out to the Product Team | no | Open: whether a team reports a monitoring need, which practices it has taken up, or a fault (open question 3). The Technical Team's one register of what it has recommended and who adopted it sits in Reusable frameworks & components (Technical domain map, Decisions from review), which is another capability's |
+| Lessons from post-incident reviews | The row is two-way (open register, tech-074; decision Delivery Practices & Tooling 3): a team may send a lesson from a post-incident review back, as a direct input to Incident practice guidance | no | When the team chooses to share one. Nothing else is recorded as flowing back; open: whether a team reports a monitoring need, which practices it has taken up, or a fault (open question 3). The Technical Team's one register of what it has recommended and who adopted it sits in Reusable frameworks & components (Technical domain map, Decisions from review), which is another capability's |
 
 ## Permitted interactions
 
@@ -84,7 +84,7 @@ Kind of interface: a **service** the Technical Team publishes once for every Pro
 ## Open questions
 
 1. The tooling half of the row: nothing is promised for it here until the line between Monitoring tooling provision and Observability pattern adoption is drawn.
-5. *From the decision (Delivery Practices & Tooling 1):* the decision names "SRE and DevOps"; whether the row gains a second end in DevOps (`pt:subdomain/devops`) or DevOps reads it through SRE is for the context-map update, with `pt-product-development`.
+5. *Closed* (open register, tech-074, Option B): the decision named "SRE and DevOps"; the row has one Product Team end, SRE, and is two-way; DevOps has no end of it and reads it through SRE, and uses the "pipeline tooling, CI checks" row. Context-map rename and two-way marking are the cartographer's.
 2. The row ends in SRE; the Product Team's contract of Reliability monitoring names the Product engineer as contributing "instrumentation of the product code" in Product engineering, where no row brings observability practices.
 3. Whether anything comes back: a team's monitoring need (which triggers `tech:journey/monitoring-tooling-lifecycle`), which practices a team has taken up, or a fault it has found.
 4. Needs agreement from `pt-product-development`: the Product Team side is stated only as its context map and its contract of Reliability monitoring state it.

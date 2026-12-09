@@ -24,6 +24,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
 ---
 
 # Experiment-based learning: capability contract
@@ -39,7 +40,7 @@ Promises a member in development, and the check of progress that works from the 
 | Experiments members can join | An experiment set up in Technology research & experiments, with what it is to prove and its ready sandbox | Technology research & experiments (Practical experimentation; the Technology researcher role), by the context-map row "learning through experiments" | no | always |
 | The Mentor's choice | That a person holding the Mentor role has chosen the experiment as fitting the member's plan | Mentor (role) | yes | to record a learning experiment |
 | The researcher's agreement to host | That the Technology researcher who owns the experiment agrees to host the member (Talent Development 8) | Technology researcher (role) | yes | to record a learning experiment |
-| The member's agreement to join | That the member agrees to join the experiment. Open: whether it is needed (entry, open question 1) | The member (no role in a graph) | yes | Open |
+| The member's agreement to join | That the member agrees to join the experiment. Joining is a revision of the development plan, so the member and the Mentor agree it in Development planning (tech-061) | The member (no role in a graph); the Mentor (role) | yes | to record a learning experiment |
 | Evidence of growth | What the Mentor observed of the member's growth in the work on the experiment. Open: what it holds (entry, open question 5) | Mentor (role) | yes | to record evidence |
 | Whose learning is asked about | Which member, or which experiment, the learning is read for | Whoever reads; held in Mentoring & skill growth | yes | when learning is read |
 
@@ -59,6 +60,7 @@ Promises a member in development, and the check of progress that works from the 
 4. To record a learning experiment: a person holding the Mentor role has chosen the experiment as fitting the plan ("An experiment an AI agent suggests is not a choice"). Rests on the candidate mode reason.
 5. To record evidence of growth: the member has a recorded learning experiment (first scenario).
 6. To record a learning experiment: the Technology researcher who owns the experiment has agreed to host the member ("A member joins an experiment only when its researcher agrees to host"; Talent Development 8).
+7. To record a learning experiment: the member and the Mentor have agreed the joining as a revision of the development plan in Development planning (`tech:capability/development-planning`; "A member joins an experiment only with the member's own agreement"; tech-061).
 
 ## Guarantees
 
@@ -70,6 +72,7 @@ Promises a member in development, and the check of progress that works from the 
 6. Learning on an experiment never makes, changes or ends the member's employment or placement, sets no published role and no base pay, and is not a readiness finding ("Learning on an experiment leaves employment, role and base pay as the Management Team set them").
 7. This capability records no experiment findings and no recommendation: what the member's work adds to an experiment is recorded in Practical experimentation only on the Technology researcher's confirmation (entry, Exceptions; `tech:catalog/contract/practical-experimentation`, guarantees 2 and 4).
 8. A member is shown as learning on an experiment only once the Technology researcher who owns it has agreed to host the member ("A member joins an experiment only when its researcher agrees to host"; Talent Development 8).
+9. A member is shown as learning on an experiment only once the member and the Mentor have agreed the joining as a revision of the development plan ("A member joins an experiment only with the member's own agreement"; tech-061).
 
 ## Error behaviour
 
@@ -84,7 +87,7 @@ Promises a member in development, and the check of progress that works from the 
 | Evidence of growth is to be recorded for a member with no recorded learning experiment | `tech.not-ready.no-learning-experiment-recorded` | Nothing is recorded | Records the learning experiment first |
 | The capability is asked to run the work in production, record findings or a recommendation, judge readiness or progress, or change the member's TMLU, role, pay or employment | `tech.declined.outside-experiment-based-learning` | Nothing of it is done (guarantees 4, 6 and 7) | Practical experimentation for findings; Learning effectiveness review for progress; Readiness review for readiness; the Management Team for employment |
 | The Technology researcher who owns the experiment has not agreed to host the member | `tech.not-ready.researcher-has-not-agreed-to-host` | The member is not shown as learning on it (guarantee 8) | Asks the Technology researcher |
-| It is needed whether the member's own agreement is required before the member joins | `tech.undecided.member-joining-experiment-agreement-not-defined` (meaning narrowed to the member's agreement; Talent Development 8 settled the researcher's) | The member is not recorded as joining on an assumption | Stops and raises the open question (entry, open question 1) |
+| The member has not agreed to join the experiment, or the joining is not agreed as a revision of the plan | `tech.not-ready.member-has-not-agreed-to-join-experiment` (*new*) | The member is not shown as learning on it (guarantee 9) | Has the member and the Mentor agree the revision in Development planning |
 | The experiment ends or is set aside before the growth sought is shown | `tech.undecided.experiment-ends-during-learning` | The evidence already recorded stands; the plan stands | Stops and raises the open question (entry, open question 4) |
 | The member needs access to the experiment's sandbox | `tech.undecided.sandbox-access-for-a-person` (existing) | No access is granted here | Stops and raises the open question |
 | The member is one a Product Team hired directly and that team has not asked for a Technical Team mentor | `tech.declined.mentoring-not-requested-by-product-team` | No experiment is chosen; with no matched Mentor, guarantee 3 holds (Talent Development 10) | Leaves it to the Product Team to ask for a mentor |
@@ -122,7 +125,7 @@ No edge is reported to Business Support's coaching (stage 3): coaching is supple
 
 ## Open questions
 
-1. Partly settled (Talent Development 8): the Technology researcher agrees to host (precondition 6). Whether the member's own agreement is needed stays open; `tech.undecided.member-joining-experiment-agreement-not-defined` stands in for that answer only. No context-map row yet carries the researcher's agreement from Technology research & experiments.
+1. *Closed (Talent Development 8 and tech-061):* the Technology researcher agrees to host (precondition 6), and the member's own agreement is needed: joining is a revision of the development plan, agreed by the member and the Mentor (precondition 7). No context-map row yet carries the researcher's agreement from Technology research & experiments.
 2. Where a gap goes when no experiment fits the plan (entry, open question 3).
 3. What happens when an experiment ends before the growth sought is shown (entry, open question 4). No operation ends a learning experiment.
 4. What the Mentor's evidence of growth holds and how often it is given (entry, open question 5). Guarantee 5 names no content or frequency.

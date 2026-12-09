@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/README.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-043)
 ---
 
 # Product-ontology guideline drafting: capability contract
@@ -106,7 +107,7 @@ Edges to other capabilities of `pt:journey/guideline-change-adoption` only. Repo
 
 ## Open questions
 
-1. Route to Standards: settled 7 December 2026 (Architecture & Standards 4), through Technical standards (precondition 4, guarantee 5). Still open: the context-map row inside the team and which Technical standards capability submits (entry, open question 1).
+1. Route to Standards: settled 7 December 2026 (Architecture & Standards 4), through Technical standards (precondition 4, guarantee 5). Settled 9 December 2026 (`FINAL-SET.md` tech-043): `tech:capability/standards-proposal-drafting` submits, receiving the approved draft from this capability, and the Technical-map-only row Ontology engineering methods to Technical standards (customer-supplier) carries it (entry, open question 1).
 2. Hearing Product Teams' ontology stewards first (entry, open question 2): precondition 5. Needs agreement from `pt-product-ontology`.
 3. Redrafting a change left Proposed (entry, open question 3).
 4. Retiring a guideline (entry, open question 4): precondition 6.

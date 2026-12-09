@@ -21,6 +21,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-074)
 ---
 
 # Capacity planning practice: capability contract
@@ -34,14 +35,14 @@ Promises every Product Team that a capacity planning practice and its tooling of
 | A drafted capacity planning practice | A practice for forecasting a product's load, planning its capacity and cost and comparing actual use with the forecast, with its tooling, drafted with AI | Reliability & observability practices, same subdomain (graph mode reason) | no | always |
 | Load and usage metrics tooling | Tooling that gives a team its load and usage metrics for comparison with the forecast | Observability tooling engineer (`tech:role/observability-tooling-engineer`; graph, contributing role), same subdomain | no | Open: whether offered here or in Monitoring tooling provision (entry, open question 3) |
 | The approval or the decline of the practice | The Reliability practice engineer's decision on the drafted practice | Reliability practice engineer (`tech:role/reliability-practice-engineer`) | no | always, before a practice is offered |
-| That the offered practices are asked for | A Product Team that plans growth, a launch or a cost review looks for the capacity planning practices on offer (journey trigger) | SRE and DevOps, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1) | no | when a team asks |
+| That the offered practices are asked for | A Product Team that plans growth, a launch or a cost review looks for the capacity planning practices on offer (journey trigger) | SRE, Product Teams, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); DevOps asks through SRE and the "pipeline tooling, CI checks" row (open register, tech-074) | no | when a team asks |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The drafted practice, awaiting approval | The draft and its tooling | Reliability practice engineer | no |
-| An offered capacity planning practice | A practice and its tooling a Product Team may use to forecast its product's load, plan its capacity and cost and compare actual use with the forecast, in its own environment | Product Teams' SRE and DevOps, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1); used in Capacity and cost planning (DevOps) and Reliability monitoring (SRE) | no |
+| An offered capacity planning practice | A practice and its tooling a Product Team may use to forecast its product's load, plan its capacity and cost and compare actual use with the forecast, in its own environment | Product Teams' SRE, on the row "reliability and observability practices & tooling" (decision, Delivery Practices & Tooling 1), and through SRE and the "pipeline tooling, CI checks" row to DevOps (open register, tech-074); used in Capacity and cost planning (DevOps) and Reliability monitoring (SRE) | no |
 | That a practice is offered to no team | That the draft was declined or is not approved | Reliability & observability practices | no |
 
 ## Preconditions
@@ -54,7 +55,7 @@ Promises every Product Team that a capacity planning practice and its tooling of
 
 1. A practice is offered only once the Reliability practice engineer has approved it (scenario "A capacity planning practice is offered only once the Reliability practice engineer has approved it").
 2. A drafted practice that is not approved, or is declined, is offered to no team, and the practices already offered are unchanged (scenario "A drafted practice that is not approved, or is declined, is offered to no team").
-3. An approved practice and its tooling are offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE and DevOps (decision, Delivery Practices & Tooling 1).
+3. An approved practice and its tooling are offered to every Product Team, as a service published once (first scenario; Technical context map, domain coupling, open host service), on the row "reliability and observability practices & tooling" to SRE (decision, Delivery Practices & Tooling 1), DevOps reading it through SRE and the "pipeline tooling, CI checks" row (open register, tech-074).
 4. Provided, not run: the Technical Team forecasts no product's load, plans no product's capacity, computes no product's comparison of actual use with the forecast, buys or changes no capacity and runs nothing in production (scenario "A Product Team forecasts its load and plans its capacity itself"; `tech:catalog/policy/tools-development-sandboxes-are-non-production`, point 1; Technical domain map, scope decisions "DevOps, CI/CD & reliability" and "Production operations"; Product Team context map, section 4).
 5. An offered practice binds no team; only a standard approved in Standards binds (scenario "An offered practice binds no team and sets no budget"; Technical domain map, purpose).
 6. A practice agrees, commits and changes no team's budget; the operating budget changes only by the team's consensus (same scenario; `pt:catalog/invariant/consensus-not-voting`; `pt:catalog/contract/capacity-and-cost-planning`, guarantee 3).
@@ -107,7 +108,7 @@ Not reported: an edge with Reliability monitoring (`pt:capability/reliability-mo
 
 ## Open questions
 
-1. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE and DevOps. Still needs agreement from `pt-product-development`.
+1. *Closed* (Delivery Practices & Tooling 1): the row renamed "reliability and observability practices & tooling" carries the practice to SRE; DevOps has no end of it and reads it through SRE and the "pipeline tooling, CI checks" row (open register, tech-074). Still needs agreement from `pt-product-development`.
 2. The line with Monitoring tooling provision for load and usage metrics (entry, open question 3).
 3. What prompts a practice, and what is checked before approval (entry, open questions 4 and 5).
 4. What a practice may say on the Product Team's undecided points (entry, open question 6).

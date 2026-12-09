@@ -91,7 +91,6 @@ operations:
       - "bss.not-permitted.tmlu-record-not-held-in-business-support"
       - "bss.undecided.tmlu-procedure-explanation-record"
       - "bss.undecided.tmlu-procedure-change-after-explanation"
-      - "bss.undecided.tmlu-facilitation-for-team-without-link"
     permission: "bss:permission/tmlu-procedure-guidance/issue-procedure-explanation"
     callers:
       roles:

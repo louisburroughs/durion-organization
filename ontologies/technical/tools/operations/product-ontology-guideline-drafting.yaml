@@ -183,6 +183,7 @@ operations:
     outputs:
       - fact: "The approved guideline change"
         to: "tech:subdomain/technical-standards"
+        # received by tech:capability/standards-proposal-drafting (FINAL-SET.md tech-043)
         personal_data: false
     preconditions: [1, 4, 5]
     guarantees: [1, 3, 5]
@@ -204,7 +205,7 @@ operations:
       moment: before_effect
       what_is_approved: "That this approved guideline change is handed to Technical standards for submission now."
     open: true
-    open_note: "Contract open question 2: hearing Product Teams' ontology stewards first. The route (through Technical standards) is decided, but no context-map row inside the team carries it and the submitting capability is not named (contract open question 1)."
+    open_note: "Contract open question 2: hearing Product Teams' ontology stewards first. The route is decided: through Technical standards, submitted by tech:capability/standards-proposal-drafting (FINAL-SET.md tech-043)."
 
   - id: "tech:operation/product-ontology-guideline-drafting/read-guideline-change"
     purpose: "Read an approved guideline change, with its case for change and the source of each rule."
@@ -244,5 +245,5 @@ operations:
     open_note: "Contract open question 5: whether anything goes to the Product Teams from here, and on which row."
 
 open_questions:
-  - "The route is decided: through Technical standards, which submits to Standards (Architecture & Standards 4). No context-map row carries a guideline from Ontology engineering methods to Technical standards, and the submitting capability is not named (contract open question 1)."
+  - "The route is decided: through Technical standards, which submits to Standards (Architecture & Standards 4). The submitting capability is tech:capability/standards-proposal-drafting and the row Ontology engineering methods to Technical standards (customer-supplier, Technical map only) is decided (FINAL-SET.md tech-043; contract open question 1)."
   - "Whether Product Teams' ontology stewards are heard before a guideline change is put forward is not set (contract open question 2)."

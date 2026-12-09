@@ -24,7 +24,7 @@ Promises new-hire intake one answer about a selected person, whether the publish
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The hire approved on condition | The selected person's identity, and that the hire is approved on condition that eligibility is verified | New-hire intake (Talent acquisition); held in Employment & separation (candidate placement) | yes | always |
+| The selected person, with the conditional offer accepted | The selected person's identity, and that the person holds an accepted offer conditional on the published conditions (conditional offer first; open register mgmt-094) | New-hire intake (Talent acquisition); held in Employment & separation | yes | always |
 | That the offer is accepted | A fact about the hire. The Management Team makes the offer, in Talent acquisition, on the team's selection (decision of 4 December 2026) | Offer of employment (Talent acquisition; proposed capability), through new-hire intake | yes | always |
 | The published condition on the right to work | What the verification tests | Conditions of employment publication (Talent acquisition) | no | always |
 | The jurisdiction where the person will work | The place the right to work is tested for. Open: the US states are not listed | Open: the work-location record sits in Employment & separation | yes | always |

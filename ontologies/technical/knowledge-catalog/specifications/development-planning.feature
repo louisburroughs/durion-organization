@@ -44,6 +44,13 @@ Feature: Development planning
     When a revision of the plan is drafted
     Then the revision stands only once the person and the matched Mentor have agreed it
 
+  Scenario: Joining an experiment is a revision of the plan, agreed by the member and the Mentor
+    Given a member has an agreed development plan
+    And a Mentor has chosen an experiment for the member's learning
+    When the member's joining of the experiment is drafted as a revision of the plan
+    Then the joining stands only once the member and the matched Mentor have agreed it
+    And the Technology researcher who owns the experiment agrees to host the member separately
+
   Scenario: No plan is drafted without an assessment
     Given a person placed in the Technical Team has no recorded assessment
     When a development plan is asked for the person

@@ -25,6 +25,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-092)
 ---
 
 # Support request handling
@@ -70,7 +71,7 @@ Settled by a recorded source:
 
 - **Answers come from the approved catalog.** Customer support answers from the published language and treats nothing unapproved as a rule of the product ([grounded answers contract](../contracts/catalog-stewardship-change-control-to-customer-support-grounded-answers.md)).
 - **A person takes escalated, disputed or sensitive cases** (graph mode reason). What makes a case so, and what AI may answer on its own, is set by the agreed support service design; until it is agreed, a person handles every request (Customer Experience 6).
-- **The design is made against the service levels promised to each customer**, kept in the contract register in Sales & customer contracts, which Customer support reads (Customer Experience 6; the read link needs agreement from `pt-go-to-market` and has no context-map row yet).
+- **The design is made against the service levels promised to each customer**, kept in the contract register in Sales & customer contracts, which Customer support reads (Customer Experience 6; the context-map row "service levels promised (read)" is to be drawn, open register pt-092; `pt-go-to-market`'s agreement is not recorded).
 - **A complaint is a support request marked as a complaint.** It is recorded through the same intake, not in a separate capability; Support performance measurement reports complaints separately, with the remedy chosen or the dispute referral, and Customer feedback & discovery turns them into needs (Customer Experience 5).
 - **Whether a breach is notified is not decided here, and no breach notice goes out from here.** The Privacy officer decides in Breach notification, Privacy & data protection (Business Support), on outside legal expertise ([`bss:catalog/contract/breach-notification`](../../../business-support/knowledge-catalog/contracts/breach-notification.md), guarantee 2). Notices are approved there, and the decision travels on a new row to Customer success & accounts, which tells its customers (steward survey, Data Management & Security 7).
 - **A customer's security report.** In hours it goes to SRE as a reported incident; out of hours it goes straight to Security operations & incident response (Business Support), where triage decides whether incident response starts (Data Management & Security 5).

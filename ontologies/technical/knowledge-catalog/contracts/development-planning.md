@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - tech:catalog/contract/tmlu-review
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-061)
 ---
 
 # Development planning: capability contract
@@ -65,6 +66,7 @@ Promises a person placed in the Technical Team, and the mentoring that works fro
 4. No plan is drafted for a person who has no recorded assessment, or before a mentor is matched ("No plan is drafted without an assessment"; "No plan is drafted before a mentor is matched").
 5. A development plan never makes, changes or ends the person's employment or placement, and sets no published role and no base pay ("A development plan leaves employment, role and base pay as the Management Team set them").
 6. The plan is kept in the Technical Team's own record and is not reported to the Management Team (Talent Development 5).
+7. A member's joining of an experiment is a revision of the plan: it stands only once the member and the matched Mentor have agreed it in this capability; the Technology researcher's agreement to host is separate and is Experiment-based learning's precondition ("Joining an experiment is a revision of the plan, agreed by the member and the Mentor"; tech-061).
 
 ## Error behaviour
 

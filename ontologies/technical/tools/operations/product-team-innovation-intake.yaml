@@ -111,7 +111,6 @@ operations:
       - "tech.not-found.received-innovation-not-found"
       - "tech.not-ready.innovation-receipt-not-confirmed"
       - "tech.undecided.origin-team-after-retirement-not-defined"
-      - "tech.undecided.findings-reply-to-origin-team-not-defined"
       - "tech.withdrawn.innovation-withdrawn-by-origin-team"
       - "tech.declined.outside-product-team-innovation-intake"
     permission: "tech:permission/product-team-innovation-intake/record-early-generalization-view"
@@ -122,7 +121,46 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Where intake ends and Practical experimentation begins, the reply to the origin team and withdrawal are open (contract open questions 2 and 4; entry, open question 7)."
+    open_note: "Where intake ends and Practical experimentation begins and withdrawal are open (contract open question 4; entry, open question 7)."
+
+  - id: "tech:operation/product-team-innovation-intake/hand-over-outcome-and-credit"
+    purpose: "Hand the origin team the outcome of generalization and validation of its innovation, with the credit back to Local innovation."
+    kind: command
+    when_to_use: >-
+      Use it at stage 5, "Report to the origin team", of tech:journey/innovation-generalization-and-validation,
+      once Innovation generalization has reported the outcome of an innovation a Product Team shared
+      (open register, tech-079 and pt-075). It is the one sender of the reply and the credit.
+    when_not_to_use: >-
+      Do not use it before an outcome has been reported, or for the findings of an experiment. It asks the
+      origin team for no approval, changes nothing in its product and offers nothing to other teams.
+    inputs:
+      - fact: "The received innovation"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: always
+      - fact: "The outcome of generalization and validation"
+        from: "tech:subdomain/generalization-validation"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The outcome and credit back"
+        to: "pt:subdomain/local-innovation"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [3, 5, 8]
+    errors:
+      - "tech.not-found.received-innovation-not-found"
+      - "tech.not-ready.innovation-outcome-not-reported"
+      - "tech.withdrawn.innovation-withdrawn-by-origin-team"
+    permission: "tech:permission/product-team-innovation-intake/hand-over-outcome-and-credit"
+    callers:
+      roles:
+        - "tech:role/technology-researcher"
+        - "tech:role/innovation-generalizer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: ""
 
   - id: "tech:operation/product-team-innovation-intake/read-received-innovation"
     purpose: "Read one received innovation, with its origin team and any early view of generalization."
@@ -194,7 +232,7 @@ events: []
 
 open_questions:
   - "No event is defined: the shared innovation crosses on the context-map row 'innovations discovered locally', for which no cross-domain contract exists; Local innovation (Product Team) owns what is exposed and would emit. It is named here as an input fact only."
-  - "No operation replies to the origin team: no capability covers reporting the findings back and the row runs one way (contract open question 2)."
+  - "The outcome and credit back are handed over by hand-over-outcome-and-credit (open register, tech-079 and pt-075); no operation reports the findings of an experiment (contract open question 2)."
   - "No operation runs or records an experiment: where intake ends and Practical experimentation begins is open (contract open question 4)."
   - "No operation handles a withdrawal by the origin team: what then happens is open (entry, open question 7)."
   - "No operation takes in reusable knowledge that is not an innovation (contract open question 3)."

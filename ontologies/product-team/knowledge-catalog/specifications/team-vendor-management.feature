@@ -57,6 +57,14 @@ Feature: Team vendor management
     And what the contract obliges on the return of data passes to the capability that recovers the data
     And Contract support ends nothing for the team
 
+  # Decision: pt-082 (open register, ontologies/management/domain-models/reviews/open-register/FINAL-SET.md; agreed with bss-data-management-security)
+  Scenario: An incident summary is taken in and holds nothing up
+    Given a vendor of the team is failing because of a security incident
+    When Business Support sends the summary of the incident's outcome and the notification decision, without the incident record
+    Then the team records the summary against the vendor
+    And nothing in the team's handling of the vendor waits for the summary
+    And no incident record reaches the team
+
   # Rule: bss policies/retention-schedule-and-legal-holds-reach-everything
   Scenario: Vendor records under a legal hold are kept
     Given a legal hold covers the team's vendor and purchase records

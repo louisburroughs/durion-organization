@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 7)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-053)
 ---
 
 # Roadmap prioritization: capability contract
@@ -36,7 +37,7 @@ Promises a Product Team, and whoever plans or budgets from its roadmap, that the
 | Usage insights | Analysis of how the product is used and of its results | Business analytics; Business analyst (context-map row "usage insights") | no (*Proposed*, as above) | Open (open question 4) |
 | The R&D fund | What the team has committed from its profit share to R&D | Profit participation allocation; Profit participation steward (context-map row "R&D fund") | no | when the team has committed one |
 | The improvements to order | Candidate improvements to the product within its existing scope | Product roadmap & improvement; Roadmap steward | no | always |
-| The assessment of an imposed change | Product engineering's report of what a mandatory cross-team change, a retired standard or an ending AI model does to the product, with any binding date | Product engineering, Product Development (Product Evolution 3). Which Product engineering capability makes it, and the row that carries it, are not recorded (open question 9) | no | always, when the roadmap is re-ordered for an imposed change |
+| The assessment of an imposed change | Product engineering's report of what a mandatory cross-team change, a retired standard or an ending AI model does to the product, with any binding date | Product engineering, Product Development (Product Evolution 3), made by the new candidate capability `pt:capability/imposed-change-assessment` (open register, pt-053), which reports to Roadmap prioritization. The row that carries it is not recorded (open question 9) | no | always, when the roadmap is re-ordered for an imposed change |
 | The team's decision on the proposed order | That the team reached consensus on the order, or did not | Consensus decisions & escalation (context-map row "team decisions"; `pt:capability/consensus-decision-making`) | no | always, before a proposed order is the roadmap |
 
 Portfolio decisions, funding and capacity from the Management Team reach the subdomain over the two-way row "product results ⇄ portfolio decisions, funding, capacity", but the graph does not relate this capability to it, so they are not an input here (open question 5).
@@ -102,6 +103,7 @@ Edges within `pt:journey/operating-budget-setting` only.
 | --- | --- | --- | --- |
 | `pt:capability/roadmap-prioritization` | parallel_with | `pt:capability/revenue-expectation-forecasting` | Both in stage 1, "Gathering of revenue expectations and planned spend"; no source shows either using the other's output |
 | `pt:capability/roadmap-prioritization` | precedes | `pt:capability/revenue-and-cost-forecasting` | The agreed roadmap feeds the forecast (guarantee 7; Finance 6). Replaces the earlier `parallel_with`; to be applied in the graph |
+| `pt:capability/imposed-change-assessment` | precedes | `pt:capability/roadmap-prioritization` | Stage 2 before stage 3 of `pt:journey/external-change-into-roadmap`: the assessment of an imposed change is the required input to re-prioritization (precondition 3; open register, pt-053); to be applied in the graph |
 | `pt:capability/roadmap-prioritization` | parallel_with | `pt:capability/capacity-and-cost-planning` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/roadmap-prioritization` | precedes | `pt:capability/commitment-and-capacity-matching` | Stage 1 before stage 2. Mere order |
 | `pt:capability/roadmap-prioritization` | precedes | `bss:capability/team-usage-reporting` | Stage 1 before stage 2. Mere order |
@@ -131,4 +133,4 @@ Parked:
 6. **No context-map row carries the prioritization proposal** from Product roadmap & improvement to Consensus decisions & escalation; the row between them runs the other way ("team decisions").
 7. **Whether a stated need or a usage insight can identify a customer or a person.** If so, the personal-data columns above change.
 8. **What follows when the team still cannot reach consensus on the roadmap**: the escalation procedure and deadlock criteria are open (domain map, open question 2), and the decision of 5 December 2026 on failed consensus speaks of hiring decisions only.
-9. **How an agreed roadmap is revisited or replaced**, and how long earlier roadmaps are kept. *Partly settled (Management 7):* only by a new consensus decision; retention is still open. With it: which Product engineering capability assesses an imposed change, and the row that carries its report to Product roadmap & improvement (Product Evolution 3 places the assessment in Product engineering but names no capability). Needs `pt-product-development`.
+9. **How an agreed roadmap is revisited or replaced**, and how long earlier roadmaps are kept. *Partly settled (Management 7):* only by a new consensus decision; retention is still open. With it: *settled (open register, pt-053):* the Product engineering capability that assesses an imposed change is the candidate `pt:capability/imposed-change-assessment`; the row that carries its report to Product roadmap & improvement is still to be drawn.
