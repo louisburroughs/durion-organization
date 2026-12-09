@@ -43,7 +43,7 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "When a recommendation is confirmed, changed or withdrawn."
+        note: "When a recommendation is confirmed, changed or withdrawn; or, for a vendor every product depends on, stands as 'returned: checks failed' until Build-or-buy evaluation confirms or changes it (L4, 9 December 2026)."
       - fact: "A released version"
         from: "tech:subdomain/reusable-frameworks-components"
         personal_data: false

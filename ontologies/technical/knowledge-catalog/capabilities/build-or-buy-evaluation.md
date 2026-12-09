@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 4)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Build-or-buy evaluation
@@ -68,6 +69,7 @@ Settled by a recorded decision or a catalog rule:
 - **A comparison prepared with AI is not an outcome.** The accountable role decides (graph mode reason; candidate).
 - **A withdrawn outcome stops pending intake and starts a review.** When an outcome is withdrawn, pending Component intake of that component stops, and a review of components already in the maintained set starts; nothing is removed automatically (steward survey, Architecture & Standards 8).
 - **A changed recommendation is approved here.** Recommended component watch finds; this capability approves a changed recommendation, keeping one sourcing decision point (steward survey, Architecture & Standards 13).
+- **A returned vendor is confirmed again or replaced here.** When Procurement returns a vendor every product depends on because it failed the supplier risk assessment, the exit plan or the vendor security and privacy check, the recommendation stands as "returned: checks failed" and nothing is contracted. This capability either confirms the same vendor once the failure is remedied or approves a changed recommendation, which comes back to Procurement on the existing selection row and restarts the checks. Procurement may suggest another vendor only as a candidate for evaluation; the Technical Team decides whether to evaluate it (L4, 9 December 2026).
 
 Not settled; each is an open question:
 

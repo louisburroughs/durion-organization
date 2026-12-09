@@ -22,6 +22,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
 # Recommendation and adoption register: capability contract
@@ -33,7 +34,7 @@ Promises the Technical Team, and whoever must reach the teams that adopted somet
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | A recommendation | That the Technical Team recommends a component, a framework or a packaged innovation, and which one | Component sourcing (build or buy), Sourcing analyst (graph: "Sourcing recommendations for entry in the register"); Packaging & dissemination, for packaged innovations; Reusable frameworks & components itself | no | always, to enter an item |
-| A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
+| A change to a recommendation | That a recommendation is confirmed, changed or withdrawn, and why (`tech:journey/recommended-component-watch`, outcome); or, for a vendor every product depends on, that it stands as "returned: checks failed" with the failed check named, until Build-or-buy evaluation confirms the same vendor or approves a changed recommendation (L4, 9 December 2026) | Component sourcing (build or buy); Reusable frameworks & components | no | when a recommendation changes |
 | A product's shipped-component record | Which recommended items a product embeds, and so which team adopted them (steward survey, Architecture & Standards 9); for ontology quality tooling, the team's own dependency record (Knowledge Engineering 4) | Product engineering, Product Team (`pt:capability/shipped-component-inventory`); no context-map row carries it in yet (entry, open question 5) | no | always, to record an adoption |
 | A released version | A version of an item released through Component maintenance and release, or by the domain that builds it (steward survey, Architecture & Standards 10) | Reusable frameworks & components; the releasing domain | no | when a version is released |
 | The retention and legal-hold rules | How long an entry is kept; that a legal hold covers entries, or no longer does | Records management & retention, Business Support (no context-map row; entry, open question 5) | no | Open: no period is set |

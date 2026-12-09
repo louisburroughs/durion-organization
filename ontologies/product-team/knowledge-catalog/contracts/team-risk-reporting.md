@@ -1,0 +1,112 @@
+---
+id: pt:catalog/contract/team-risk-reporting
+status: draft
+steward: TBD
+version: 0.1.0
+supersedes:
+contract_kind: capability
+capability: pt:capability/team-risk-reporting
+graph_nodes: [pt:capability/team-risk-reporting]
+sources:
+  - pt:catalog/capability/team-risk-reporting
+  - pt:catalog/specification/team-risk-reporting
+  - mgmt:catalog/contract/enterprise-risk-register
+  - pt:catalog/contract/financial-risk-reporting
+  - pt:catalog/contract/team-vendor-exit-planning
+  - pt:catalog/invariant/consensus-not-voting
+  - ontologies/product-team/domain-models/domain-map.md
+  - ontologies/product-team/domain-models/context-map.md
+  - ontologies/management/domain-models/context-map.md
+  - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+---
+
+# Team risk reporting: capability contract
+
+Promises the Management Team that what reaches Enterprise risk as the Product Team's risk report has been agreed by the team's own consensus, is in the team's own terms, is one report per cycle and names no member; and promises the team's members that reporting decides nothing about a risk and changes no budget, plan or TMLU. It sits in **Project management** (Product Team, Management domain). The grouping of inputs and outputs is *Proposed*.
+
+## Inputs
+
+| Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
+| --- | --- | --- | --- | --- |
+| The team's financial risks | The approved financial risk report (`pt:capability/financial-risk-reporting`; L3) | Team budget & P&L; Team finance steward | no | when there is one |
+| The team's own vendor risk result | The supplier risk result the team made and keeps for its own vendors, including exit planning (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`; open point 2) | Purchasing & outside services; Team purchasing coordinator | no | when the team has vendors |
+| The residual key-person dependency and continuity input | Where the product rests on a single holder, as aggregates (`pt:capability/key-dependency-tracking`; Risk & Compliance 5) | Product succession & continuity (Product Evolution) | Open: may point to one member in a small team; never reported as a named member | when there is one |
+| A reporting cycle | That a reporting cycle for enterprise risk has opened. An input fact, not a request to approve | Enterprise risk (Management Team); no context-map row carries it back to the team yet | no | always |
+| The team's agreement | That the team has agreed the report by consensus (`pt:capability/consensus-decision-making`) | Consensus decisions & escalation | no | always |
+
+## Outputs
+
+| Output | Kind of fact | To (subdomain or role) | Personal data |
+| --- | --- | --- | --- |
+| A drafted team risk report, awaiting the team's agreement | The risks found for the cycle, from the inputs; it reports nothing | The team (Work coordinator puts it to the team) | no |
+| The team risk report | The one agreed report for the cycle, in the team's own terms, saying it comes from the Product Team, or saying "no risk" | Enterprise risk (Management Team), taken up in `mgmt:capability/enterprise-risk-register` | no |
+| That nothing was sent | That no agreed report exists | Whoever asked | no |
+
+## Preconditions
+
+1. A reporting cycle for enterprise risk has opened (specification, first scenario).
+2. A team risk report has been assembled from the inputs, or the team has found no risk (scenarios 1 and 3).
+3. The team has agreed the report by consensus (scenario 2; [`consensus-not-voting`](../invariants/consensus-not-voting.md)).
+
+## Guarantees
+
+1. Nothing is sent to Enterprise risk until the team has agreed the report by consensus; a draft reports nothing ("A drafted report reports nothing until the team has agreed it").
+2. One report is sent for each cycle, and it says "no risk" when there is none ("One report is given each cycle and says no risk when there is none"; Risk & Compliance 5).
+3. Nobody outside the team approves the report, including the vendor risk result in it ("A team vendor's risk result is an input and is approved by nobody outside the team"; open point 2).
+4. The financial risks reach Enterprise risk only through this report, not on their own ("The financial risks reach Enterprise risk only through the team's report"; L3).
+5. An event-driven report (customer data loss, emergency referral) keeps its own route and is not replaced by this report ("An event-driven report keeps its own route"; L3).
+6. The report is in the team's own terms; the team does not translate it into the enterprise risk taxonomy (`mgmt:catalog/contract/enterprise-risk-register`, guarantee 2).
+7. The report names no member and holds no fact about one person ("A report names no member"; same contract, guarantee 4). *Proposed shape*, resting on the register's draft contract.
+8. Reporting decides nothing about a risk and changes no budget, plan or TMLU ("Reporting decides nothing and changes no budget, plan or TMLU"; same contract, guarantee 7).
+
+## Error behaviour
+
+All codes are new with this contract and are reported for the Product Team's `errors.md`.
+
+| When | Code | What is guaranteed afterwards | What the caller does next |
+| --- | --- | --- | --- |
+| The report is to be sent, or read as reported, and the team has not agreed it | `pt.not-ready.team-risk-report-not-agreed` | Nothing is sent (guarantee 1) | Puts the draft to the team; if consensus fails, the Product Team's escalation route |
+| The report is to be agreed and none has been assembled | `pt.not-ready.team-risk-report-not-assembled` | Nothing is agreed or sent | Assembles the report from the inputs |
+| A report is asked about and none exists | `pt.not-found.team-risk-report-not-found` | Nothing is returned; a draft is not returned in its place | Checks which cycle is meant |
+| A draft or report names a member or holds a fact about one person | `pt.not-permitted.member-named-in-team-risk-report` | Nothing about the person is sent (guarantee 7) | Puts the risk as a responsibility or piece of work, without the member |
+| The capability is asked to assess, rank, treat or accept a risk, or to change a budget, plan or TMLU | `pt.declined.outside-team-risk-reporting` | Nothing changes (guarantee 8) | Enterprise risk for assessment; the team's consensus for its own treatment; the owning capability for a change |
+| An event-driven report is put forward to be carried as the periodic report | `pt.declined.event-risk-not-carried-in-team-risk-report` | It keeps its own route (guarantee 5) | Sends it by its own route |
+| It is needed what makes something a team risk, or what the report holds, and nothing is defined | `pt.undecided.team-risk-not-defined` | Open | Stops and raises the open question (entry, open question 2) |
+| It is needed how long a cycle is, and Enterprise risk's policy content has not set it | `pt.undecided.team-risk-reporting-cycle-not-defined` | Open | Stops and raises the open question (entry, open question 1) |
+| The register cannot take the report because the taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
+
+## Rules enforced
+
+- [Consensus, not voting](../invariants/consensus-not-voting.md): guarantee 1.
+- `mgmt:catalog/contract/enterprise-risk-register`, guarantees 2, 4 and 7: guarantees 6, 7 and 8.
+- Management decisions steward survey, Risk & Compliance 5: guarantees 2 and 7.
+- Leftover decision L3 and open point 2 (9 December 2026): guarantees 3, 4 and 5.
+
+## Related capabilities
+
+Edges proposed in the notes file for the knowledge steward.
+
+| This capability | Edge | Other capability | Why |
+| --- | --- | --- | --- |
+| Team risk reporting (`pt:capability/team-risk-reporting`) | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Stage 1 before stage 2 of `mgmt:journey/enterprise-risk-reporting-cycle`; the register takes the report in |
+| Financial risk reporting (`pt:capability/financial-risk-reporting`) | precedes | Team risk reporting | Its approved report is an input (L3) |
+| Team vendor exit planning (`pt:capability/team-vendor-exit-planning`) | precedes | Team risk reporting | The vendor risk result is an input (open point 2) |
+| Team risk reporting | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | The team's agreement is a precondition |
+
+## Links
+
+- Capability entry: [`../capabilities/team-risk-reporting.md`](../capabilities/team-risk-reporting.md)
+- Specification: [`../specifications/team-risk-reporting.feature`](../specifications/team-risk-reporting.feature)
+- Receiving side: [Enterprise risk register contract](../../../management/knowledge-catalog/contracts/enterprise-risk-register.md)
+- Decisions: Management decisions steward survey, Risk & Compliance 5; leftovers `OUTCOME.md` (L3).
+- Cross-domain contracts: none written. The context-map row from Project management to Enterprise risk is implied and drawn in stage 2.
+
+## Open questions
+
+1. The cycle's length and the report's content are Enterprise risk's policy content (L3).
+2. What a team risk is; the enterprise risk taxonomy is not defined.
+3. Which role records the team's consensus and sends the report (role question, parked).
+4. Whether delivery and AI-agent risk join the periodic report: for their owners.
+5. What comes back from Enterprise risk (risk insight) and how it reaches the team.
