@@ -208,7 +208,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Onboarding & capability assessment | new hires placed | Into the Technical Team |
 | Advancement & transfer pathways | advancement & transfer outcomes, including a persistent mentor shortfall | Out to the team |
 | Technical standards | AI agent and backup-and-recovery requirements proposed for approval | Out to the team |
-| Component sourcing (build or buy) | Selection of vendors every product depends on | Out to the team |
+| Component sourcing (build or buy) | Recommendation of vendors every product depends on: the Technical Team's choice binds on technical fit; Procurement confirms the vendor checks and contracts with the vendor (decided 9 December 2026, open point 4) | Out to the team |
 | Consensus decisions & escalation | Emergency referrals to the Management Team; its emergency declaration and coordination back | Two-way |
 | Consensus decisions & escalation | Code of conduct and conflict-of-interest rule | Into the Technical Team |
 | Team budget & profit-share allocation | Expense, company-card and supplier spend reported against the team's budget | Into the Technical Team |
@@ -221,6 +221,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Membership & hiring | Exit feedback in aggregate | Into the Technical Team |
 | Membership & hiring | The selected hire, by the Product Team's route | Out to the team |
 | Membership & hiring | A request for an unpublished role | Out to the team |
+| Membership & hiring | A declined placement, returned to Talent acquisition as an uncompleted placement with a team-level reason and no comparison of people (decided 9 December 2026, open point 1) | Out to the team |
 | Onboarding & capability assessment | Role-changing outcomes, by name | Out to the team |
 | Onboarding & capability assessment | The technical skills framework, read to check its fit | Out to the team |
 | Advancement & transfer pathways | The published role and pay framework | Into the Technical Team |

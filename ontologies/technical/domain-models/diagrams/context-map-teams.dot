@@ -111,7 +111,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   AU -> BST [label="customer off-boarding process the tools automate", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=back];
   TMP -> BST [label="kaizen and gemba walks between teams; walk requests", color="#6a4fa0", fontcolor="#6a4fa0", penwidth=2.2, dir=both];
   TS -> MT [label="AI agent and backup-and-recovery requirements proposed", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
-  CO -> MT [label="selection of vendors every product depends on", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  CO -> MT [label="recommendation of vendors every product depends on; Procurement confirms the checks and contracts", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   TMC -> MT [label="emergency referrals ⇄ declaration and coordination", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=both];
   TMC -> MT [label="code of conduct and conflict-of-interest rule", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TMB -> MT [label="expense, company-card and supplier spend against the team's budget", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
@@ -144,6 +144,7 @@ autonomous enterprises", fillcolor="#ffffff", color="#158f83", fontcolor="#12121
   TMM -> MT [label="exit feedback in aggregate", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];
   TMM -> MT [label="selected hire, by the Product Team's route", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   TMM -> MT [label="request for an unpublished role", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
+  TMM -> MT [label="declined placement, returned to Talent acquisition", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   OA -> MT [label="role-changing outcomes, by name", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   OA -> MT [label="technical skills framework, read to check its fit", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=forward];
   AP -> MT [label="published role and pay framework", color="#a06a1a", fontcolor="#a06a1a", penwidth=2.2, dir=back];

@@ -182,7 +182,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   PY -> BST [label="supplier, expense & card spend\nagainst team budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   TMP -> BST [label="kaizen & gemba walks,\nrequests for a walk", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SD -> TT [label="AI agent & backup-and-recovery\nrequirements for approval", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
-  PRC -> TT [label="selection of vendors every\nproduct depends on", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  PRC -> TT [label="vendors every product depends on:\nrecommendation; checks confirmed,\ncontract by Procurement", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   ER -> TT [label="emergency referrals ⇄\ndeclaration & coordination", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> TT [label="code of conduct,\nconflict-of-interest rule", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   PY -> TT [label="supplier, expense & card spend\nagainst team budget", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
@@ -212,7 +212,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   TR -> PT [label="exit feedback in aggregate ⇄\nagreed moves between teams", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TA -> PT [label="requests for an unpublished role", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PB -> PT [label="fact of a long absence\n& of the return", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
-  ER -> PT [label="risk report per cycle,\ninsurable losses ⇄ risk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  ER -> PT [label="risk report per cycle (incl. team vendor risk),\ninsurable losses ⇄ risk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   DC -> PT [label="service-credit decision requests ⇄\ndecisions, customer claims", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   CO -> PT [label="vendor screening\nat selection ⇄ result", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> PT [label="corporate bonus rules", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
@@ -235,9 +235,12 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   ES -> BST [label="coaching for a peer disagreement ⇄\nplaces offered in a collective measure", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   PB -> BST [label="fact of a long absence ⇄\nbonus allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ER -> BST [label="risk report per cycle,\ninsurable losses ⇄ risk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  NIR -> BST [label="legal advice on financing documents,\non request", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  CP -> BST [label="legal advice on financing documents,\non request", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
+  EIR -> BST [label="legal advice on financing documents,\non request", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PRC -> BST [label="vendor security & privacy\ncheck results", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   SSM -> BST [label="service reviews, Technical Team services\nfor the catalog ⇄ adoption or decline", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  TA -> TT [label="role & pay framework ⇄ selected hires,\nunpublished-role requests, skills framework", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
+  TA -> TT [label="role & pay framework ⇄ selected hires,\nunpublished-role requests, skills framework,\ndeclined placement", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   TR -> TT [label="exit feedback in aggregate", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   ES -> TT [label="places offered in a\ncollective measure", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PB -> TT [label="fact of a long absence ⇄\nbonus allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
