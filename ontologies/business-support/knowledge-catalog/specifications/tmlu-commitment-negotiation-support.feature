@@ -5,7 +5,7 @@
 # Roles named here are candidate roles from the graph; none is agreed.
 # Written for mgmt:journey/product-team-rebuild, stage 5. A negotiation without agreement
 # follows the steward survey, Coaching & Advice 1 and 12, and the Business Support Team's own
-# case Coaching & Advice 6. No scenario covers a request from the Technical or Management
+# case Coaching & Advice 6. Who must agree follows ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20). No scenario covers a request from the Technical or Management
 # Teams: an open question in the capability entry.
 Feature: TMLU commitment negotiation support
   The negotiation of TMLU commitments between a member and the team is facilitated
@@ -38,10 +38,11 @@ Feature: TMLU commitment negotiation support
     Then the member and the team choose the wording, or none of it
     And neither the facilitator nor AI sets, agrees or decides a commitment
 
-  Scenario: A negotiation without agreement records nothing and goes to consensus facilitation
+  Scenario: A negotiation without agreement of those affected records nothing and goes to consensus facilitation
     Given a facilitated TMLU negotiation is under way
-    When the member and the team do not reach agreement
-    Then nothing is recorded, since a TMLU is agreed by consensus before it is recorded
+    When the member and the colleagues the TMLU affects do not reach agreement
+    Then nothing is recorded, since a TMLU is recorded only after agreement of those affected
+    And whole-team consensus applies only to a dispute
     And the matter goes to consensus facilitation, then to escalation to Governance
     And neither the facilitator nor AI decides the commitments
 

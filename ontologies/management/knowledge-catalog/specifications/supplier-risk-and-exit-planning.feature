@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/journey-map.md (Contracting a vendor every product depends on,
 #          stage 2; Exiting or replacing a critical vendor, stages 1 and 4),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, Shared Operations 6),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13 and 15)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13 and 15),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's acceptance rests on the capability's candidate mode. The CTO's agreement, the risk
 # appetite, the exit decided by Management Team consensus after the continuity check, and the check as a
@@ -20,7 +21,7 @@
 Feature: Supplier risk and exit planning
 
   Scenario: The risk of losing a vendor every product depends on is assessed and accepted
-    Given the Technical Team has selected a vendor that every product will depend on
+    Given the Technical Team has recommended a vendor that every product will depend on and Procurement has selected it among the vendors the Technical Team evaluated
     When a supplier risk assessment is prepared for the vendor while vendors are assessed
     And the Corporate buyer accepts it
     And the CTO agrees
@@ -66,11 +67,18 @@ Feature: Supplier risk and exit planning
     When the supplier risk position of the vendor is asked for
     Then no assessment or plan stands as accepted for the vendor
 
-  Scenario: A replacement for a vendor every product depends on is not chosen in Procurement
+  Scenario: A replacement for a vendor every product depends on comes from the Technical Team's evaluation
     Given an exit plan is being prepared for a vendor every product depends on
     When a replacement vendor is to be evaluated and selected
-    Then no replacement is selected in Procurement
-    And the replacement is selected in the Technical Team's Component sourcing
+    Then the Technical Team's Component sourcing evaluates and recommends the replacement
+    And Procurement selects only among the vendors the Technical Team has evaluated
+    And a vendor that fails the supplier risk assessment or exit plan returns to the Technical Team
+
+  Scenario: Supplier risk is recorded as a result and the enterprise risk register assesses no individual vendor
+    Given a vendor contract is to be signed
+    When the supplier risk assessment has been accepted
+    Then Procurement records the supplier risk among its vendor check results
+    And Enterprise risk does not assess the individual vendor
 
   Scenario: A Product Team's own vendor is not assessed in Procurement
     Given a vendor is a Product Team's own, within its limits
