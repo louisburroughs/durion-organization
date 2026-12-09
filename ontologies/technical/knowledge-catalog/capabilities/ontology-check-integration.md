@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Ontology check integration

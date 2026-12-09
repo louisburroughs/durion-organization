@@ -17,7 +17,7 @@ sources:
 
 # Backup and restore operation
 
-Backing up the product's production data and configuration and restoring them when needed, including after customer data is lost or corrupted, to the approved backup and recovery requirements. In the journey "Establishing the product's production environment" it sets up the product's backups (stage 4, "Set-up of backups and the first recovery rehearsal"), beside Recovery exercising.
+Backing up the product's production data and configuration and restoring them when needed, including after customer data is lost or corrupted, to the approved backup and recovery requirements. It also disposes of the product records held in production, including backups, to the retention schedule and after a fresh check for legal holds (decided, open register, bss-039; confirmed 9 December 2026); the disposal of a closed customer's data stays in Customer environment closure. In the journey "Establishing the product's production environment" it sets up the product's backups (stage 4, "Set-up of backups and the first recovery rehearsal"), beside Recovery exercising.
 
 This is a candidate capability (`props.status: candidate`, `basis: map` in the graph). Nothing in this entry is agreed until its steward approves it.
 

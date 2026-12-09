@@ -684,6 +684,8 @@ The questions below are for the journey *Allocating capital and funding envelope
 
 ## `mgmt-capital-02` Where do the cash forecast, the credit facilities, the board's reporting and the finance system's configuration sit, which role is accountable for each, who approves, and which operations are closed to AI agents?
 
+- **Retested 9 December 2026 (open register item mgmt-045):** the codes `mgmt.undecided.configuration-and-posting-segregation` and `mgmt.undecided.borrowing-approval-not-defined` cited below are superseded by Finance & Investor Relations 2 and 3: borrowing is agreed by Management Team consensus and approved by the board, and whoever configures the finance system does not post entries (`mgmt.not-permitted.configurer-posting-entries`). Two operations were added to finance system configuration, `record-configuration-change-test` (an agent unattended, with the Financial controller approving) and `withdraw-configuration-change` (closed to AI agents). Result unchanged: partly (no role is agreed).
+
 - **Kind:** accountability
 - **Asked by:** an agent setting up permissions for stages 2, 5 and 6, or a person asking who to go to
 - **Answered today:** partly
@@ -710,6 +712,8 @@ The questions below are for the journey *Allocating capital and funding envelope
 - **Gap:** Most crossings are one-sided or unwritten. No operations file names the financial exposure event but the one that emits it, so nothing in Enterprise risk is designed to receive it, and a covenant at risk is reported by no operation. No context-map row carries a covenant report to the disclosure gate, and how the gate works for a lender is undecided (mgmt.undecided.disclosure-gate-for-lender-reporting); whether a board pack passes it is undecided too. The rows from Governance (signing authority and the bank mandate) and from Workplace technology & support (platform administration) have no cross-domain contract, and the second runs one way, so a need for platform work has no route. No row carries the drafted allocation from Capital planning to Governance or the board's decision back, and at stage 6 no capability or row gives a team notice of its funding envelope.
 
 ## `mgmt-capital-05` What happens to the funding envelopes and to the finance system when the capital allocation is not approved at stage 5, or when nobody can say where its approval sits?
+
+- **Retested 9 December 2026 (open register item mgmt-045):** `mgmt.undecided.capital-allocation-approval-not-defined` is no longer raised: the allocation is agreed by Management Team consensus and approved by the board through Board reporting (Finance & Investor Relations 1 and 2). A finance system change is made only after the allocation is approved (`mgmt.not-ready.capital-allocation-not-decided`; `requires` edge from finance system configuration to capital allocation), so the "configured for envelopes never approved" point of the gap below no longer holds. Still open: what follows a board refusal. Result unchanged: partly.
 
 - **Kind:** exception
 - **Asked by:** mgmt:role/treasurer, mgmt:role/financial-controller (or an agent automating stages 4 to 6)
@@ -1080,6 +1084,8 @@ The questions below are for the journey *Running a payroll* (`mgmt:journey/payro
 
 ## `mgmt-payroll-05` What happens when the payroll due does not fit within the cash plan, or the payment run for a payroll is declined: are employees still paid on time, and which payments wait?
 
+- **Retested 9 December 2026 (open register item mgmt-045):** `mgmt.undecided.forecast-shortfall-escalation` is no longer raised: a shortfall above the risk appetite is reported at once (Finance & Investor Relations 4 and other 19; cash flow and treasury management, guarantees 7 and 8). The payroll route is settled in Human Resources 14 (funding approved in Capital planning, released in Treasury controls administration, paid by Payables). Still open: which payments wait. Result unchanged: no.
+
 - **Kind:** exception
 - **Asked by:** mgmt:role/treasurer, mgmt:role/payroll-and-benefits-administrator (or an agent automating stage 4)
 - **Answered today:** no
@@ -1263,6 +1269,8 @@ The questions below are for the journey *Raising capital from new investors* (`m
 
 ## `mgmt-raise-02` For the eight capabilities written for stages 3 to 8, where does each sit, which role is accountable, who approves the submission of an offering filing, and what may an AI agent do there?
 
+- **Retested 9 December 2026 (open register item mgmt-045):** `mgmt.undecided.offering-filing-submission-route` is no longer raised: New investor relations submits after outside counsel prepares the filing and the compliance gate clears it; Compliance takes over any regulator inquiry (Finance & Investor Relations 14; operation `hand-over-regulator-inquiry`). Stage 5 now names the Investor relations officer, the Chief executive officer, the Corporate buyer and the Regulatory advisor, not Contract counsel, and its gap reads "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded." (open register items mgmt-058 and L5). Stage 6 drops Regulatory filings and inspections unless another notice falls due. Result unchanged: partly (who signs is not recorded).
+
 - **Kind:** accountability
 - **Asked by:** an agent setting up permissions for the journey, or a person asking who to go to
 - **Answered today:** partly
@@ -1281,6 +1289,8 @@ The questions below are for the journey *Raising capital from new investors* (`m
 
 ## `mgmt-raise-04` What crosses a boundary once an investor has committed (stages 6 to 8): what reaches Existing investor relations, Capital planning, Accounting & financial reporting and Governance, by which operation, and which of it is personal data?
 
+- **Retested 9 December 2026 (open register item mgmt-045):** `mgmt.undecided.investor-commitment-not-defined` is no longer raised: an investor is committed once the financing documents are signed, and the handover to Existing investor relations is stage 8, after the receipt of the capital at stage 7 (Finance & Investor Relations 15; offering filings `requires` treasury controls administration for the handover). Still open: the agreed message, the receiving side for the receipt, and where shareholders are registered. Result unchanged: partly.
+
 - **Kind:** hand-over
 - **Asked by:** mgmt:role/investor-relations-officer, mgmt:role/treasurer, mgmt:role/corporate-secretary (or an agent wiring stages 6 to 8 together)
 - **Answered today:** partly
@@ -1292,7 +1302,8 @@ The questions below are for the journey *Raising capital from new investors* (`m
 
 - **Kind:** exception
 - **Asked by:** mgmt:role/treasurer, mgmt:role/investor-relations-officer (or an agent automating stages 6 and 7)
-- **Answered today:** no
+- **Retested 9 December 2026 (open register item mgmt-045):** `mgmt.undecided.regulator-response-to-offering-filing` is no longer raised: the regulator's question or non-acceptance is passed to Compliance unanswered (`hand-over-regulator-inquiry`; `mgmt.not-permitted.regulator-inquiry-answered-outside-compliance`). An investor is handed over only after the capital is received, and stays with New investor relations if capital falls short (Finance & Investor Relations 15), so "an investor handed over who then does not pay" no longer arises. Still open: what follows a shortfall never made good, and which filings an offering needs. Result changed from no to partly (the tally of this section is updated).
+- **Answered today:** partly
 - **How:** Error behaviour and Open questions of contracts/treasury-controls-administration.md and contracts/offering-filings.md; `errors` of record-capital-receipt and issue-offering-filing and the `open_questions` of tools/operations/offering-filings.yaml; the `precedes` edges from mgmt:capability/offering-filings and mgmt:capability/regulatory-filings-and-inspections to mgmt:capability/treasury-controls-administration, with their `note`; the journey's `props.outcome`; a search of the Management RAG manifest for a source on offering filings.
 - **Answer:** The ontology gives stops and no outcome. Capital that does not arrive, arrives in part or cannot be matched stops at mgmt.undecided.capital-receipt-not-matched: nothing is given as received that the bank has not confirmed, and the caller raises the open question. A regulator that questions or does not accept the filing stops at mgmt.undecided.regulator-response-to-offering-filing; what is guaranteed afterwards is open, and no operation takes a regulator's response. A filing the outside legal service has not handed back submits nothing (mgmt.provider-unavailable.offering-filing-not-prepared), with what follows when a date is at risk open.
 - **Gap:** Nothing says what becomes of the raise. No scenario in the two specifications covers a failed or partial receipt or a regulator's response, and the journey's outcome ("capital is received, the offering is filed and the new investors are on the register") has no alternative. The order of stages 6 and 7 rests on the journey map alone: both edges into treasury controls administration are `precedes`, order only, so the graph cannot say whether a filing waits for the receipt of capital, the receipt for the filing, or neither. An investor handed over on commitment who then does not pay has no way back in any contract. Which filings a raise needs, with which regulators and by when, and whether any rule binds how capital paid in is held before securities are issued, are listed as evidence still needed (US federal and the states where investors are, not listed; Canadian provincial securities law); nothing on them is in the RAG.

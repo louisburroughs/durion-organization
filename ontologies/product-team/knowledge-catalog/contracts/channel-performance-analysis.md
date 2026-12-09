@@ -73,7 +73,7 @@ Promises Sales & customer contracts and Marketing that findings on how each sale
 - `bss:catalog/policy/marketing-and-analytics-methods-and-training-only`: the team measures its own channels; a supplied method sets no measure.
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: named for the undecided error.
 - Product Team domain map, Decisions from review, sales partners out of scope: the undecided partner-channel error.
-- Guarantee 3 rests on the graph's mode reason (candidate).
+- Guarantee 3 rests on the graph's mode reason (candidate; reworded to "baselines recorded as starting values", open register pt-068).
 - Product Team steward-survey decision, Go-to-Market 8: guarantees 5, 6 and 7. Not yet a catalog rule.
 
 ## Related capabilities

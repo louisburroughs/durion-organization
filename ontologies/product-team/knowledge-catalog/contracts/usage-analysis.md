@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-070)
 ---
 
 # Usage analysis: capability contract
@@ -95,4 +96,4 @@ The edges with Customer analysis (`parallel_with`) and to Plan and subscription 
 1. Usage data and personal data in insights; no law is stated (entry, open question 1). Needs agreement from `bss-data-management-security`.
 2. Whether "usage insights" includes results (entry, open question 2).
 3. No rows to SRE or the Customer Experience subdomains (entry, open question 3). Needs agreement from `pt-product-development` and `pt-customer-experience`.
-4. Settled (Go-to-Market 9): routine insights are reviewed afterwards, and insights that inform a decision are approved before use (guarantee 5).
+4. Settled (Go-to-Market 9): routine insights are reviewed afterwards, and insights that inform a decision are approved before use (guarantee 5). The approval is recorded by the operation `approve-insight-for-decision` (open register pt-070).

@@ -15,6 +15,8 @@ sources:
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 9)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-069)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-070)
 ---
 
 # Usage analysis
@@ -35,7 +37,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: AI can analyse usage data continuously and report insights; the team judges them when it uses them for the roadmap.
+Candidate. Mode: AI-autonomous. Provider: in-house. Reason (graph, reworded to Go-to-Market 9; open register pt-069): AI can analyse usage data continuously and report insights; routine usage insights are reviewed afterwards, and insights that inform a decision are approved by the Business analyst before use. The approval is the operation `approve-insight-for-decision` (open register pt-070).
 
 ## Starts when
 
@@ -92,4 +94,4 @@ Not settled; each is an open question:
 2. The glossary defines usage insights as analysis "of how the product is used and of its results"; the graph description of this capability covers usage only, and results are reported by another capability (Commercial results reporting). Which capability produces the "results" part of the term is open.
 3. No context-map row carries usage insights to SRE (capacity planning), Customer success & accounts, Customer feedback & discovery or Knowledge acquisition & practitioner research; the journeys and the graph relate them. Inside Go-to-Market (Pricing & subscriptions, Marketing) a shared model is allowed.
 4. No capability covers delivering findings or keeping a shared record of analyses (journey gap, analysis request journey, stage 4).
-5. Settled (Go-to-Market 9): routine insights are reviewed afterwards and insights that inform a decision are approved before use. The graph's mode reason, which names only the team's judgement at the point of use, is to be brought into line.
+5. Settled (Go-to-Market 9): routine insights are reviewed afterwards and insights that inform a decision are approved before use. The graph's mode reason is brought into line (open register pt-069), and the tool design has an operation recording the approval before use (pt-070).

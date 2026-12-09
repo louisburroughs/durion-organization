@@ -190,7 +190,7 @@ operations:
       required: true
       approver_role: "tech:role/pipeline-tooling-engineer"
       moment: before_effect
-      what_is_approved: "That the approved steps are offered to the Product Teams."
+      what_is_approved: "That the approved steps are offered to the Product Teams, directly, with a Semantic Versioning number; the approver is a Pipeline tooling engineer other than the builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
     open: false
     open_note: ""
 

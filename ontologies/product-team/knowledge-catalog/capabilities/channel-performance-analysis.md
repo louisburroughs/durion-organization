@@ -15,6 +15,7 @@ sources:
   - pt:catalog/capability/analytics-data-preparation
   - pt:catalog/capability/commercial-results-reporting
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-068)
 ---
 
 # Channel performance analysis
@@ -34,7 +35,7 @@ Candidates from the graph; none is agreed.
 
 ## How it is done
 
-Candidate. Mode: AI-autonomous. Provider: in-house. Reason given in the graph: channel measurement against agreed measures is recurring analysis; the team reviews the findings when it receives them.
+Candidate. Mode: AI-autonomous. Provider: in-house. Reason (graph, reworded to Go-to-Market 8; open register pt-068): channel measurement against baselines recorded as starting values is recurring analysis; the team reviews the findings when it receives them.
 
 *Proposed* (shape only): the output is called **channel findings**.
 
@@ -89,7 +90,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. **Baselines before measures are agreed.** Settled (steward survey, Go-to-Market 8): baselines are recorded as starting values without judgement; for a new product, stage 1 of the channel review produces market evidence and baselines. The graph's mode reason still says "against agreed measures".
+1. **Baselines before measures are agreed.** Settled (steward survey, Go-to-Market 8): baselines are recorded as starting values without judgement; for a new product, stage 1 of the channel review produces market evidence and baselines. The graph's mode reason now says "against baselines recorded as starting values" (open register pt-068).
 2. **What a channel is and what "performance" holds**: which channels (direct sales, self-service sign-up, each marketing channel) and which measures. Not recorded.
 3. **Personal data.** Whether a finding may concern a customer or prospect who is a person, and what US federal and state law, and Canadian law, require. Not in the RAG. Needs agreement from `bss-data-management-security`.
 4. **Channel data from outside channels and agencies** (context map, section 3, "Marketing channels & agencies | Marketing | campaigns") and from the billing service (self-service sign-ups): no row brings it to Business analytics.
