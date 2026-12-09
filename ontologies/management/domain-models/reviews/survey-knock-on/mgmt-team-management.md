@@ -100,13 +100,13 @@ Domain agent `mgmt-team-management`. Decisions: `ontologies/management/domain-mo
 
 | Decision | From (team, subdomain) | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| TM 5 | Management, Responsibilities & TMLUs | Management, Workplace technology & support | Access a departing member holds that nobody else holds | Customer/supplier |
-| TM 11 | Management, Employment & separation | Management, Responsibilities & TMLUs; Project management | Notice that responsibilities need cover for a time (no complaint content) | Published notice |
-| TM 8, 9 | Management, Consensus decisions & escalation | Management, Governance | Complaint, unsettled conduct concern or disputed stake referred to intake | Customer/supplier |
-| TM 8, 9 | Management, Consensus decisions & escalation | Management, Employment & separation | Complaint or concern about a Governance person or the whole team, to complaint intake | Customer/supplier |
-| TM 14 | Board of directors & advisors (external, through an anti-corruption layer) | Management, Membership & hiring; Team budget & profit-share allocation | Founder-role need, vacancy and selection; the team's budget view back to the board | Anti-corruption layer |
-| TM 13 | Management, Consensus decisions & escalation | Management, Governance (executive decision list) | A matter on the list handed to the named executive | Conformist to a published list |
-| TM 6 | Management, Responsibilities & TMLUs | Management, Membership & hiring | A gap reallocation could not close | Shared model inside the domain (no cross-domain row needed; list for confirmation) |
+| TM 5 | Management, Responsibilities & TMLUs | Management, Workplace technology & support | Access a departing member holds that nobody else holds | Customer/supplier (applied, already present) |
+| TM 11 | Management, Employment & separation | Management, Responsibilities & TMLUs; Project management | Notice that responsibilities need cover for a time (no complaint content) | Published notice (applied, already present) |
+| TM 8, 9 | Management, Consensus decisions & escalation | Management, Governance | Complaint, unsettled conduct concern or disputed stake referred to intake | Customer/supplier (applied, already present) |
+| TM 8, 9 | Management, Consensus decisions & escalation | Management, Employment & separation | Complaint or concern about a Governance person or the whole team, to complaint intake | Customer/supplier (applied, already present) |
+| TM 14 | Board of directors & advisors (external, through an anti-corruption layer) | Management, Membership & hiring; Team budget & profit-share allocation | Founder-role need, vacancy and selection; the team's budget view back to the board | Anti-corruption layer (applied: management, already present) |
+| TM 13 | Management, Consensus decisions & escalation | Management, Governance (executive decision list) | A matter on the list handed to the named executive | Conformist to a published list (applied, already present) |
+| TM 6 | Management, Responsibilities & TMLUs | Management, Membership & hiring | A gap reallocation could not close | Shared model inside the domain (no cross-domain row needed; list for confirmation) (not applied: inside one domain, shared model; the row says no cross-domain row is needed) |
 
 ## Domain map
 

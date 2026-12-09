@@ -7,7 +7,7 @@
 #          ontologies/business-support/domain-models/journey-map.md (Checking a plan for privacy impact; Finding and
 #          engaging a recruiting partner for a team, stage 3),
 #          ontologies/business-support/knowledge-graph/graph.yaml,
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12, 18)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12, 18; People Enablement 10)
 # rules: bss:catalog/policy/privacy-requirements-published-once-for-every-team,
 #        bss:catalog/policy/procurement-advice-is-advisory
 # Roles named here are candidate roles from the graph; none is agreed.
@@ -43,6 +43,13 @@ Feature: Data protection impact checks
     When the handling has been checked against the published privacy requirements and the Privacy officer has approved the result
     Then the team has the approved result for the partner before it chooses
     And no recruiting partner has been chosen and no purchase approved or refused by the check
+
+  Scenario: A recruiting partner who fails the check is not engaged unless an exception is recorded
+    Given a recruiting partner who handles personal data has failed the privacy impact check or the vendor security check
+    When the owning team has neither accepted the risk in writing, for a limited time and within appetite where the policy allows it, nor had an exception recorded in Security policy & risk
+    Then the partner is not engaged and another partner is sought
+    And nobody accepts a risk above appetite
+    And a changed requirement starts a re-check
 
   Scenario: A vendor's privacy check comes before the choice and reaches contract drafting as recommended terms
     Given a team is considering a vendor that would handle personal data

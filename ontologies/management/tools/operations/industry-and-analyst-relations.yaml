@@ -102,11 +102,6 @@ operations:
         personal_data: false
         required: always
         note: "Compliance's half of the gate comes from mgmt:subdomain/compliance; how the halves combine is open."
-      - fact: "The approval of the briefing"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Whether an approval beyond the gate is needed, and whose, is open (entry open question 1)."
     outputs:
       - fact: "The briefing given"
         to: "external party: industry analysts & associations"
@@ -118,7 +113,6 @@ operations:
     guarantees: [1, 2, 3, 4]
     errors:
       - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
-      - "mgmt.undecided.communication-approver-by-kind"
       - "mgmt.undecided.analyst-briefing-link-not-agreed"
       - "mgmt.undecided.communication-correction-or-withdrawal"
     permission: "mgmt:permission/industry-and-analyst-relations/publish-briefing"
@@ -129,7 +123,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether a briefing needs approval beyond the gate is open, and no context-map row carries a briefing out to analysts (entry open questions 1 and 3)."
+    open_note: "No context-map row carries a briefing out to analysts (entry open question 3). A briefing a person gives needs nothing beyond the gate (Strategy & Governance 10)."
 
   - id: "mgmt:operation/industry-and-analyst-relations/withdraw-briefing"
     purpose: "Withhold a prepared briefing with reasons, and record that it was not given."

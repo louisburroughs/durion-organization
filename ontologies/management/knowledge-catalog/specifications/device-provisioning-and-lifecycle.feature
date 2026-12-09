@@ -5,11 +5,12 @@
 # sources: ontologies/management/domain-models/domain-map.md (Shared Operations; Workplace technology & support, Procurement),
 #          ontologies/management/domain-models/context-map.md (Procurement to Workplace technology & support, devices and software),
 #          ontologies/management/domain-models/journey-map.md (Employing a person a team has selected, stage 8;
-#          Equipping a new joiner, stage 2)
+#          Equipping a new joiner, stage 2),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2, Human Resources 6)
 # rules: mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: the issue of a device to a new employee only (journey mgmt:journey/new-hire-employment).
 # Not covered, because undecided or outside this journey: delivery to a remote worker (the work-location
-# data flow is not modelled); a device that is not with the new employee by the first day; a hire that
+# data flow is not modelled); a hire that
 # does not go ahead after the device is issued; maintaining, replacing and recovering devices.
 # See Open questions in capabilities/device-provisioning-and-lifecycle.md.
 Feature: Device provisioning and lifecycle
@@ -25,6 +26,12 @@ Feature: Device provisioning and lifecycle
     Given Business Support's security and access policies apply to workplace devices
     When a workplace device is issued to a new employee
     Then the device is set up within those policies
+
+  Scenario: A device that has not arrived is not a condition of the first day
+    Given the joiner setup has asked for a workplace device for a new employee
+    And the device has not arrived
+    When the new employee's first day comes after eligibility is verified
+    Then the hand-over to the team does not wait for the device
 
   Scenario: A device that has to be bought is bought through Procurement
     Given the joiner setup has asked for a workplace device for a new employee

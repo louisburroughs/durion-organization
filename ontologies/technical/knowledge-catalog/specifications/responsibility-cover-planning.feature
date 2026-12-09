@@ -7,7 +7,8 @@
 #          (member-hiring stage 1; single-holder-cover-review; long-absence-cover),
 #          ontologies/technical/knowledge-graph/graph.yaml (mode reason and relations of the capability),
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 5 December 2026),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
 # rules: none in a catalog; the decisions are cited in capabilities/responsibility-cover-planning.md
 # Not covered, because undecided: whether an unsettled refusal to cover is by itself a cover gap; what counts
 # as a long absence; how notice of a leave reaches the team; where the view of tool and sandbox access
@@ -40,6 +41,7 @@ Feature: Responsibility cover planning
     Given a single-holder dependency that no present member is able to cover
     When it is recorded as a cover gap
     Then the cover gap is recorded once and, in the same act, passed to Membership & hiring as a cover gap that needs a new member
+    And nobody confirms the cover gap first and no separate approval is needed before it reaches Membership & hiring
     And no vacancy is opened
     And the staffing need, the budget check and the decision to open a vacancy remain to be done
 

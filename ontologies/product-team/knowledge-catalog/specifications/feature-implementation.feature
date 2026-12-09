@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/feature-implementation
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; guidelines/product-ontology/README.md (rule 3, Established); pt:catalog/contract/project-management-to-product-engineering-planned-work; mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; ontologies/technical/domain-models/journey-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3, 7, 9, 14)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; guidelines/product-ontology/README.md (rule 3, Established); pt:catalog/contract/project-management-to-product-engineering-planned-work; mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management; ontologies/technical/domain-models/journey-map.md; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3, 7, 9, 14); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
 # Roles are candidates from the Product Team graph. No times, dates or thresholds are stated because none is recorded.
 # The Product engineer's approval rests on the graph's candidate mode (AI-led and human-approved) and its reason.
 # Not specified because undecided: how the method and the tooling reach Product engineering; how progress goes back to
@@ -39,6 +39,12 @@ Feature: Feature implementation
     When the team builds the change in its own product
     Then the team decides whether to use the method or the tooling
     And only Management-approved standards bind the team
+
+  # Product Team decisions-steward-survey.md, Product Ontology 7.
+  Scenario: The MCP tool catalog is generated only after implementation
+    Given an operation of the product is planned but not yet implemented
+    When the MCP tool catalog is generated in the pipeline
+    Then the operation is not in the catalog until it is implemented
 
   # Domain map, Product engineering; guidelines rule 3 (Established); journey pt:journey/catalog-first-behavior-change.
   Scenario: Behaviour is built only once the approved catalog and contracts describe it

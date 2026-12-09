@@ -1083,20 +1083,23 @@ nodes:
     sources: ["tech:catalog/capability/standards-check-definition", "tech:catalog/contract/standards-check-definition"]
   - id: tech:capability/standards-publication-and-guidance
     type: Capability
-    label: "Standards publication and guidance"
-    description: "Publishing approved standards to teams with help to meet them, and keeping unapproved proposals clearly marked as advice."
+    label: Standards publication and guidance
+    description: Helping teams meet approved standards, and keeping unapproved proposals clearly marked as advice.
     props:
       status: candidate
       basis: proposal
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard."
-    sources: ["tech:catalog/capability/standards-publication-and-guidance", "tech:catalog/contract/standards-publication-and-guidance"]
+      mode_reason: Publishing approved text and marking proposals as advice is rule-driven; AI can answer teams' questions on meeting a standard.
+    sources:
+    - tech:catalog/capability/standards-publication-and-guidance
+    - tech:catalog/contract/standards-publication-and-guidance
   - id: tech:capability/ai-agent-standards-proposal
     type: Capability
     label: AI agent standards proposal
-    description: Proposing for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked.
+    description: Proposing for approval, through Technical standards, the requirements for how product AI agents behave, how much autonomy they have and how they are checked.
     props:
       status: candidate
       basis: map
@@ -1108,15 +1111,17 @@ nodes:
     - tech:catalog/contract/ai-agent-standards-proposal
   - id: tech:capability/backup-and-recovery-requirements-proposal
     type: Capability
-    label: "Backup and recovery requirements proposal"
-    description: "Drafting and proposing for approval the backup and recovery requirements every product must meet, in a form each Product Team can test against."
+    label: Backup and recovery requirements proposal
+    description: Proposing for approval, through Technical standards, the backup and recovery requirements every product must meet, in a form each Product Team can test against.
     props:
       status: candidate
       basis: map
       mode: ai-led-human-approved
       provider: in-house
-      mode_reason: "AI can draft testable requirements from established practice; a role owns the proposal since every product must meet it."
-    sources: ["tech:catalog/capability/backup-and-recovery-requirements-proposal", "tech:catalog/contract/backup-and-recovery-requirements-proposal"]
+      mode_reason: AI can draft testable requirements from established practice; a role owns the proposal since every product must meet it.
+    sources:
+    - tech:catalog/capability/backup-and-recovery-requirements-proposal
+    - tech:catalog/contract/backup-and-recovery-requirements-proposal
   - id: tech:capability/standards-exception-advice
     type: Capability
     label: "Standards exception advice"
@@ -1247,16 +1252,19 @@ nodes:
     sources: ["tech:catalog/capability/shared-vendor-selection", "tech:catalog/contract/shared-vendor-selection"]
   - id: tech:capability/recommended-component-watch
     type: Capability
-    label: "Recommended component watch"
-    description: "Watching the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and reviewing the recommendation when one occurs."
+    label: Recommended component watch
+    description: Watching the components the Technical Team has recommended for vulnerabilities, licence changes and end of support, and starting a build-or-buy evaluation when one occurs.
     props:
       status: candidate
       basis: proposal
       mode: ai-autonomous
-      mode_secondary: [deterministic, ai-led-human-approved]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation."
-    sources: ["tech:catalog/capability/recommended-component-watch", "tech:catalog/contract/recommended-component-watch"]
+      mode_reason: Scanning feeds for vulnerabilities, licence changes and end of support needs nobody per case; a role approves any changed recommendation.
+    sources:
+    - tech:catalog/capability/recommended-component-watch
+    - tech:catalog/contract/recommended-component-watch
   - id: tech:capability/licence-clearance-record-keeping
     type: Capability
     label: "Licence clearance record keeping"
@@ -2772,36 +2780,59 @@ nodes:
           roles: ["tech:role/sandbox-steward", "bss:role/records-manager"]
   - id: tech:journey/technical-standard-proposal
     type: Journey
-    label: "Proposing a new technical standard"
-    description: "Takes a need for an architectural or coding standard from a request or a proven pattern to a proposal decided in Standards and, once approved, published with help to meet it and checks teams can run."
+    label: Proposing a new technical standard
+    description: Takes a need for an architectural or coding standard from a request or a proven pattern to a proposal decided in Standards and, once approved, published with help to meet it and checks teams can run.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A team asks for a standard, or a pattern or recurring architecture decision shows one is needed"
-      outcome: "The proposal is decided in Standards; if approved, teams have the standard, guidance to meet it and testable checks"
-      hands_from: ["Reference architecture lifecycle (this domain)", "Architecture decision recording (this domain)"]
-      hands_to: ["Standards approval and publication (mgmt Shared Operations / Standards)", "Pipeline check provision (tech-delivery-practices-tooling)"]
+      trigger: A team asks for a standard, or a pattern or recurring architecture decision shows one is needed
+      outcome: The proposal is decided in Standards; if approved, teams have the standard, guidance to meet it and testable checks
+      hands_from:
+      - Reference architecture lifecycle (this domain)
+      - Architecture decision recording (this domain)
+      hands_to:
+      - Standards approval and publication (mgmt Shared Operations / Standards)
+      - Pipeline check provision (tech-delivery-practices-tooling)
       stages:
-        - name: "Intake of the request or candidate pattern"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
-          gap: "No capability for receiving and triaging standards requests from any team; the domain map says any team may ask but not how a request arrives."
-        - name: "Drafting of the proposed standard"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect"]
-        - name: "Incorporation of security and privacy policy"
-          roles: ["tech:role/standards-proposer", "bss:role/security-risk-architect", "bss:role/privacy-officer"]
-        - name: "Consultation with the teams the standard would bind"
-          roles: ["tech:role/standards-proposer", "pt:role/product-engineer"]
-          gap: "No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided."
-        - name: "Submission and decision in Standards"
-          roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer", "tech:role/standards-proposer"]
-        - name: "Publication and versioning of the approved standard"
-          roles: ["mgmt:role/standards-steward", "tech:role/standards-proposer"]
-          gap: "Two publication capabilities (Management's publication and versioning, Technical's publication with guidance); the boundary between them is not stated."
-        - name: "Definition of testable checks for the standard"
-          roles: ["tech:role/standards-proposer", "tech:role/pipeline-tooling-engineer", "tech:role/api-contract-steward"]
-        - name: "Help for teams working within the standard"
-          roles: ["tech:role/standards-proposer", "tech:role/reference-architect", "pt:role/product-engineer"]
+      - name: Intake of the request or candidate pattern
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/reference-architect
+        gap: No capability for receiving and triaging standards requests from any team; the domain map says any team may ask but not how a request arrives.
+      - name: Drafting of the proposed standard
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/reference-architect
+      - name: Incorporation of security and privacy policy
+        roles:
+        - tech:role/standards-proposer
+        - bss:role/security-risk-architect
+        - bss:role/privacy-officer
+      - name: Consultation with the teams the standard would bind
+        roles:
+        - tech:role/standards-proposer
+        - pt:role/product-engineer
+        gap: No capability covers consulting Product Teams on a draft before submission; whether consultation is required is not decided.
+      - name: Submission and decision in Standards
+        roles:
+        - mgmt:role/standards-steward
+        - mgmt:role/chief-technology-officer
+        - tech:role/standards-proposer
+      - name: Publication and versioning of the approved standard
+        roles:
+        - mgmt:role/standards-steward
+        - tech:role/standards-proposer
+      - name: Definition of testable checks for the standard
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/pipeline-tooling-engineer
+        - tech:role/api-contract-steward
+      - name: Help for teams working within the standard
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/reference-architect
+        - pt:role/product-engineer
   - id: tech:journey/technical-standard-revision
     type: Journey
     label: "Revising an approved technical standard"
@@ -2849,53 +2880,80 @@ nodes:
           gap: "No capability records exceptions granted so their pattern can inform a revision."
   - id: tech:journey/ai-agent-requirements-proposal
     type: Journey
-    label: "Proposing requirements for product AI agents"
-    description: "Takes the requirements for product AI agents' behaviour, autonomy and checks through the standards path so each Product Team can own and oversee its agent against them."
+    label: Proposing requirements for product AI agents
+    description: Takes the requirements for product AI agents' behaviour, autonomy and checks through the standards path so each Product Team can own and oversee its agent against them.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Product AI agents need requirements, or agent tooling, model changes or experience show the current ones need revising"
-      outcome: "Approved AI agent requirements are published with tooling and checks teams can use"
-      hands_to: ["Agent tooling provision (tech-ai-agent-engineering)", "Agent oversight (pt-product-development)"]
+      trigger: Product AI agents need requirements, or agent tooling, model changes or experience show the current ones need revising
+      outcome: Approved AI agent requirements are published with tooling and checks teams can use
+      hands_to:
+      - Agent tooling provision (tech-ai-agent-engineering)
+      - Agent oversight (pt-product-development)
       stages:
-        - name: "Drafting of agent behaviour, autonomy and check requirements"
-          roles: ["tech:role/agent-tooling-engineer", "tech:role/standards-proposer", "tech:role/agent-methods-engineer"]
-          gap: "Two capabilities (Automation & agent tooling's drafting, Technical standards' proposal) cover overlapping work; the hand-off between them is not stated."
-        - name: "Incorporation of security and privacy policy"
-          roles: ["tech:role/standards-proposer", "bss:role/security-risk-architect"]
-        - name: "Decision in Standards"
-          roles: ["mgmt:role/standards-steward", "mgmt:role/chief-technology-officer"]
-        - name: "Definition of testable agent checks"
-          roles: ["tech:role/standards-proposer", "tech:role/agent-tooling-engineer"]
-        - name: "Oversight of the product agent within the requirements"
-          roles: ["pt:role/site-reliability-engineer", "pt:role/product-engineer"]
+      - name: Drafting of agent behaviour, autonomy and check requirements
+        roles:
+        - tech:role/agent-tooling-engineer
+        - tech:role/standards-proposer
+        - tech:role/agent-methods-engineer
+      - name: Incorporation of security and privacy policy
+        roles:
+        - tech:role/standards-proposer
+        - bss:role/security-risk-architect
+      - name: Decision in Standards
+        roles:
+        - mgmt:role/standards-steward
+        - mgmt:role/chief-technology-officer
+      - name: Definition of testable agent checks
+        roles:
+        - tech:role/standards-proposer
+        - tech:role/agent-tooling-engineer
+      - name: Oversight of the product agent within the requirements
+        roles:
+        - pt:role/site-reliability-engineer
+        - pt:role/product-engineer
   - id: tech:journey/reference-architecture-lifecycle
     type: Journey
-    label: "Reference architecture from proven pattern to retirement"
-    description: "Turns a pattern proven in use into a demonstrated, observable reference architecture that Product Teams can choose to adopt, and retires it when superseded."
+    label: Reference architecture from proven pattern to retirement
+    description: Turns a pattern proven in use into a demonstrated, observable reference architecture that Product Teams can choose to adopt, and retires it when superseded.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A pattern is proven in a product, an experiment or a technology transfer"
-      outcome: "A published, demonstrated reference architecture with its observability pattern is available for adoption, or a superseded one is retired"
-      hands_from: ["Packaging & dissemination of innovations (tech-experimentation-innovation)", "Technology transfer (tech-experimentation-innovation)"]
-      hands_to: ["Technical standard proposal (this domain)", "Observability practice (tech-delivery-practices-tooling)"]
+      trigger: A pattern is proven in a product, an experiment or a technology transfer
+      outcome: A published, demonstrated reference architecture with its observability pattern is available for adoption, or a superseded one is retired
+      hands_from:
+      - Packaging & dissemination of innovations (tech-experimentation-innovation)
+      - Technology transfer (tech-experimentation-innovation)
+      hands_to:
+      - Technical standard proposal (this domain)
+      - Observability practice (tech-delivery-practices-tooling)
       stages:
-        - name: "Capture of the proven pattern"
-          roles: ["tech:role/reference-architect", "tech:role/portability-method-steward"]
-        - name: "Working demonstration of the architecture"
-          roles: ["tech:role/reference-architect", "tech:role/component-maintainer", "tech:role/sandbox-steward"]
-        - name: "Design of how to observe the architecture"
-          roles: ["tech:role/reference-architect", "tech:role/observability-tooling-engineer"]
-        - name: "Publication of the reference architecture"
-          roles: ["tech:role/reference-architect", "tech:role/design-system-steward"]
-        - name: "Adoption by choice in a product"
-          roles: ["pt:role/product-engineer", "tech:role/component-maintainer"]
-        - name: "Retirement of a superseded architecture"
-          roles: ["tech:role/reference-architect"]
-          gap: "No capability covers withdrawing a reference architecture and telling the teams that adopted it."
+      - name: Capture of the proven pattern
+        roles:
+        - tech:role/reference-architect
+        - tech:role/portability-method-steward
+      - name: Working demonstration of the architecture
+        roles:
+        - tech:role/reference-architect
+        - tech:role/component-maintainer
+        - tech:role/sandbox-steward
+      - name: Design of how to observe the architecture
+        roles:
+        - tech:role/reference-architect
+        - tech:role/observability-tooling-engineer
+      - name: Publication of the reference architecture
+        roles:
+        - tech:role/reference-architect
+        - tech:role/design-system-steward
+      - name: Adoption by choice in a product
+        roles:
+        - pt:role/product-engineer
+        - tech:role/component-maintainer
+      - name: Retirement of a superseded architecture
+        roles:
+        - tech:role/reference-architect
   - id: tech:journey/architecture-decision-recording
     type: Journey
     label: "Recording an architecture decision"
@@ -15093,11 +15151,6 @@ edges:
     props:
       stage: 6
   - from: tech:journey/technical-standard-proposal
-    to: tech:capability/standards-publication-and-guidance
-    type: uses
-    props:
-      stage: 6
-  - from: tech:journey/technical-standard-proposal
     to: tech:capability/standards-check-definition
     type: uses
     props:
@@ -15194,11 +15247,6 @@ edges:
       home: true
   - from: tech:journey/ai-agent-requirements-proposal
     to: tech:capability/agent-requirements-drafting
-    type: uses
-    props:
-      stage: 1
-  - from: tech:journey/ai-agent-requirements-proposal
-    to: tech:capability/ai-agent-standards-proposal
     type: uses
     props:
       stage: 1
@@ -21128,18 +21176,6 @@ edges:
     to: pt:contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally
     type: documented_by
   - from: tech:capability/component-maintenance-and-release
-    to: tech:capability/standard-billing-integration
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md, Sourcing and integrating the standard billing service, stage 5"
-      note: "Same stage (5); no source makes one wait for the other, and how they divide the work is open."
-  - from: tech:capability/component-maintenance-and-release
-    to: tech:capability/recommendation-and-adoption-register
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md, stages 5 and 7"
-      note: "Order only: stage 5 before stage 7."
-  - from: tech:capability/component-maintenance-and-release
     to: pt:capability/billing-integration-operation
     type: precedes
     props:
@@ -21364,24 +21400,6 @@ edges:
     props:
       basis: "tech:catalog/contract/licence-clearance-record-keeping precondition 1; graph mode reason"
       note: "A licence record is kept only for an assessment the Sourcing analyst approved; that capability produces it."
-  - from: tech:capability/licence-clearance-record-keeping
-    to: bss:capability/licence-clearance-recording
-    type: parallel_with
-    props:
-      basis: "tech:journey/build-or-buy-decision stage 5 gap"
-      note: "Same stage (5); no source orders them; whether they are one record is open."
-  - from: tech:capability/licence-clearance-record-keeping
-    to: tech:capability/component-intake
-    type: precedes
-    props:
-      basis: "tech:journey/build-or-buy-decision"
-      note: "Order only: stage 5 before stage 6; no source makes a licence record a condition of intake."
-  - from: tech:capability/build-or-buy-evaluation
-    to: tech:capability/component-intake
-    type: precedes
-    props:
-      basis: "tech:journey/build-or-buy-decision; tech:catalog/contract/component-intake"
-      note: "Order only: stage 3 before stage 6; packaged innovations are taken in with no build-or-buy outcome."
   - from: tech:capability/component-intake
     to: tech:capability/recommendation-and-adoption-register
     type: precedes
@@ -21538,12 +21556,6 @@ edges:
     props:
       basis: "ontologies/technical/domain-models/journey-map.md (Reselecting the vendor for a shared component, stage 1)"
       note: "Same stage 1 of tech:journey/shared-vendor-reselection; no source says either waits for or gives the other anything."
-  - from: tech:capability/recommended-component-watch
-    to: tech:capability/shared-vendor-selection
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md; tech:catalog/contract/shared-vendor-selection precondition 2 (open)"
-      note: "Order only: stage 1 before stage 2; not requires or triggers because who decides that a vendor must be replaced is not set."
   - from: tech:capability/cross-team-migration-method
     to: tech:capability/mandatory-change-tooling
     type: precedes
@@ -25214,3 +25226,63 @@ edges:
     type: uses
     props:
       stage: 6
+  - from: tech:capability/standards-check-definition
+    to: tech:capability/standards-publication-and-guidance
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 5)
+  - from: tech:capability/component-intake
+    to: tech:capability/licence-clearance-record-keeping
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 8)
+  - from: tech:capability/component-intake
+    to: tech:capability/build-or-buy-evaluation
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 8)
+  - from: tech:capability/licence-clearance-record-keeping
+    to: tech:capability/build-or-buy-evaluation
+    type: requires
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 8)
+  - from: tech:journey/billing-service-sourcing-and-integration
+    to: pt:capability/shipped-component-inventory
+    type: uses
+    props:
+      stage: 7
+  - from: tech:capability/standard-billing-integration
+    to: tech:capability/component-maintenance-and-release
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 10)
+  - from: tech:capability/component-maintenance-and-release
+    to: tech:capability/recommendation-and-adoption-register
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 10)
+  - from: tech:role/observability-tooling-engineer
+    to: tech:capability/observability-pattern-design
+    type: relates_to
+    props:
+      role: Consulted on the pattern before the Reference architect approves it
+  - from: tech:capability/reference-architecture-publication
+    to: tech:capability/observability-pattern-design
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 12)
+  - from: tech:capability/recommended-component-watch
+    to: tech:capability/build-or-buy-evaluation
+    type: triggers
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 13)
+  - from: tech:capability/build-or-buy-evaluation
+    to: tech:capability/shared-vendor-selection
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (A&S 13)
+  - from: tech:journey/shared-vendor-reselection
+    to: tech:capability/build-or-buy-evaluation
+    type: uses
+    props:
+      stage: 1

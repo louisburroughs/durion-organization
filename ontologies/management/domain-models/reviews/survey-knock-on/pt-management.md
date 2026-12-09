@@ -139,13 +139,13 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | Management 3 | PT Membership & hiring | BSS Candidate screening support | Notice of the hand-over (triggers the applicant-record transfer) | Published language (applied: product-team) (applied: business-support) |
-| Management 3 | BSS Candidate screening support | MGMT Human Resources (Talent acquisition, to confirm) | The selected person's applicant record | Customer-supplier (applied: business-support) |
+| Management 3 | BSS Candidate screening support | MGMT Human Resources (Talent acquisition, to confirm) | The selected person's applicant record | Customer-supplier (applied: business-support) (applied: management) |
 | Management 4 | BSS Recruiting-partner sourcing | PT Membership & hiring | Recruiting-partner services | Customer-supplier (service) (applied: product-team) (applied: business-support) |
-| Management 5 | PT Membership & hiring | MGMT Product portfolio management | Members' objections to a rebuild, with reasons; answers on record (two-way) | Partnership (applied: product-team) |
+| Management 5 | PT Membership & hiring | MGMT Product portfolio management | Members' objections to a rebuild, with reasons; answers on record (two-way) | Partnership (applied: product-team) (applied: management, already present) |
 | Management 9 | PT Responsibilities & TMLUs | BSS TMLU facilitation | Fact-only "first TMLU recorded" (may sit on the existing "TMLU negotiation & reviews" row) | Published language (applied: product-team) (applied: business-support) |
 | Management 11 | PT Consensus decisions & escalation | BSS Consensus facilitation & escalation support | Requests for consensus facilitation and for a check of remaining steps | Customer-supplier (service) (applied: product-team) (applied: business-support) |
-| Management 15 | MGMT Employment & separation | PT Membership & hiring | Notice of any departure (in a termination, when the member is told) | Published language (applied: product-team) |
-| Management 16 | MGMT Payroll & benefits (leave administration, to confirm) | PT Responsibilities & TMLUs | Notice of return or non-return, never the reason | Published language (applied: product-team) |
+| Management 15 | MGMT Employment & separation | PT Membership & hiring | Notice of any departure (in a termination, when the member is told) | Published language (applied: product-team) (applied: management, already present) |
+| Management 16 | MGMT Payroll & benefits (leave administration, to confirm) | PT Responsibilities & TMLUs | Notice of return or non-return, never the reason | Published language (applied: product-team) (applied: management, already present) |
 
 ## Domain map
 

@@ -72,7 +72,7 @@ operations:
         to: "mgmt:role/standards-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [4, 5, 6, 7, 9]
+    guarantees: [4, 5, 6, 7, 9, 10]
     errors:
       - "mgmt.not-found.standard-not-published"
       - "mgmt.undecided.shortfall-report-link-not-agreed"

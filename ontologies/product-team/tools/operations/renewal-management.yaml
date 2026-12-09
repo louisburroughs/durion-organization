@@ -86,7 +86,7 @@ operations:
         to: "pt:role/customer-success-partner"
         personal_data: true
     preconditions: [1, 2]
-    guarantees: [1, 4]
+    guarantees: [1, 4, 7]
     errors:
       - "pt.not-ready.no-renewal-approaching"
       - "pt.not-found.customer-contract-not-in-register"
@@ -101,7 +101,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Whether a subscription that renews under the plan's rules passes through here is open (contract open question 3)."
+    open_note: "Whether a subscription that renews under the plan's rules passes through here is open (contract open question 3). An existing customer keeps its terms until renewal and is told of a changed price, plan or channel, and moved at renewal, in this preparation (steward survey, Go-to-Market 14)."
 
   - id: "pt:operation/renewal-management/record-renewal-outcome"
     purpose: "Record the outcome of the renewal conversation the Customer success partner held: a renewal to be agreed, or a non-renewal."

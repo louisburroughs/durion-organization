@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/contract/certification-and-external-audits
   - mgmt:catalog/contract/control-remediation-follow-up
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
 ---
 
 # Standards exception and non-conformance handling
@@ -55,6 +56,7 @@ Settled by Shared Operations 3 (decisions-steward-survey.md):
 - The shortfall is against a Business Support security policy: it is an exception request to Business Support's Security policy & risk, not to Standards.
 - The shortfall is against a legal obligation: no exception can be granted.
 - A certification finding: it goes to Compliance.
+- A failed packaged ontology check or a stale catalog entry is a finding the Product Team weighs, and the team sets whether it blocks its own pipeline; it is a non-conformance here only where an approved standard requires the check (Technical decisions, Knowledge Engineering 2).
 
 Open:
 

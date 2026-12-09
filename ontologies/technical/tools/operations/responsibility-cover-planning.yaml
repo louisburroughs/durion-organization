@@ -183,7 +183,7 @@ operations:
       required: true
       approver_role: "tech:role/tmlu-steward"
       moment: before_effect
-      what_is_approved: "That the dependency is recorded once as a cover gap that needs a new member and, in the same act, passed to Membership & hiring (Team Management 4). Which role records it stays parked (Management open question 7)."
+      what_is_approved: "That the dependency is recorded once as a cover gap that needs a new member and, in the same act, passed to Membership & hiring (Team Management 4). The recording is the act: nobody confirms the gap first and no separate approval comes before it reaches Membership & hiring (Management steward survey, Team Management 7). Which role records it stays parked (Management open question 7)."
     open: true
     open_note: "What makes a cover gap one that needs a new member, and whether an unsettled refusal to cover is by itself one, are open (contract open questions 5 and 6)."
 

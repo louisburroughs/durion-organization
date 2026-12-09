@@ -61,7 +61,7 @@ operations:
         to: "pt:role/education-content-author"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [3, 5]
+    guarantees: [3, 5, 9]
     errors:
       - "pt.not-ready.help-content-need-not-stated"
       - "pt.not-found.published-language-entry-not-found"
@@ -81,7 +81,7 @@ operations:
       moment: before_effect
       what_is_approved: "The draft guide or piece of help content, before it is published."
     open: true
-    open_note: "Contract open questions 2, 3, 5 and 7: the launch request, the release notice, publishing catalog content, personal data in content."
+    open_note: "Contract open questions 2, 3, 5 and 7: the launch request, the release notice, publishing catalog content, personal data in content. Content Help content currency found lagging is rewritten here, approved in step with the catalog and published at release (steward survey, Product Ontology 14)."
 
   - id: "pt:operation/user-guide-and-help-content-authoring/approve-content"
     purpose: "Approve a drafted guide or piece of help content after checking it, so that it can be published; or decline it."
@@ -197,7 +197,7 @@ operations:
     open_note: ""
 
   - id: "pt:operation/user-guide-and-help-content-authoring/check-release-content-readiness"
-    purpose: "State whether the help content asked for a release being launched has been approved."
+    purpose: "Confirm explicitly whether the help content asked for a release being launched has been approved."
     kind: query
     when_to_use: >-
       Use it within release education readiness, whose result the launch's readiness check across sales, support and education calls.
@@ -227,7 +227,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2: what ready means, and the context-map row for the answer. The answer reaches the launch through the result of release education readiness (steward survey, Customer Experience 10)."
+    open_note: "Contract open question 2: what ready means, and the context-map row for the answer. The answer reaches the launch through the result of release education readiness (steward survey, Customer Experience 10); education confirms its own readiness explicitly (Go-to-Market 10)."
 
 events: []
 

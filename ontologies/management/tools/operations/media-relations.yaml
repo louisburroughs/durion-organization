@@ -115,11 +115,6 @@ operations:
         personal_data: false
         required: always
         note: "Compliance's half of the gate comes from mgmt:subdomain/compliance; how the halves combine is open."
-      - fact: "The approval of the answer"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "Whether an approval beyond the gate is needed, and whose, is open (entry open question 1)."
     outputs:
       - fact: "The answer given"
         to: "external party: journalists"
@@ -128,11 +123,10 @@ operations:
         to: "mgmt:subdomain/brand-corporate-communications"
         personal_data: true
     preconditions: [2, 3, 4]
-    guarantees: [1, 2, 3, 5]
+    guarantees: [1, 2, 3, 5, 7]
     errors:
       - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
       - "mgmt.not-ready.communication-not-approved"
-      - "mgmt.undecided.communication-approver-by-kind"
       - "mgmt.undecided.communication-correction-or-withdrawal"
     permission: "mgmt:permission/media-relations/publish-answer"
     callers:
@@ -143,7 +137,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether an answer needs approval beyond the gate is open, and no row names the press as an external party (entry open questions 1 and 4)."
+    open_note: "No row names the press as an external party (entry open question 4). An answer a person gives needs no approval beyond the gate (Strategy & Governance 10)."
 
   - id: "mgmt:operation/media-relations/decline-enquiry"
     purpose: "Decline to comment on an enquiry, and record that it was declined."

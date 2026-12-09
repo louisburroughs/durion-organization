@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
 ---
 
 # Billing service configuration
@@ -99,8 +100,8 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 
 ## Open questions
 
-1. **The split with the Product Team's capability of the same name.** Both graphs hold a billing service configuration capability; the domain map puts the configuration and data here, and the Product Team sets prices and plans. Who may change a plan's configuration is not stated (Management journey map, *Setting up billing for a new product*, stage 2; Product Team journey map, stage 6). The contract stops on `mgmt.undecided.billing-configuration-split-with-team-plan-setup`.
-2. What happens when a price or plan to be configured is outside the team pricing limit, and what is checked while the limit has no value. Whether configuration checks the limit at all is not stated.
+1. **The split with the Product Team's capability of the same name.** Both graphs hold a billing service configuration capability; the domain map puts the configuration and data here, and the Product Team sets prices and plans. *Settled* (Go-to-Market 5): the team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over, and this capability configures them in the billing service as a service, without re-checking the price. What the Product Team's capability of the same name still does is for `pt-go-to-market`.
+2. *Settled* (Go-to-Market 5): configuration does not re-check the price, so the limit is not checked here. The limit's value is still not defined.
 3. Whether, and how, a change is tested before it is approved (the graph's reason says AI can prepare and test; no source says what a test must show).
 4. Who may approve a change, and whether the Financial controller's view on consistency with the finance system is needed before approval.
 5. What happens when a change is wrong after it took effect, and how customers charged wrongly are put right.

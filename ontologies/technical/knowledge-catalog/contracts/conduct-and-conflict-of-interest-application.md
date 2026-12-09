@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # Conduct and conflict-of-interest application: capability contract
@@ -60,6 +61,7 @@ The content of the code and of the rule is not in a catalog. Wherever this contr
 4. Declaring an interest and standing aside are the member's own acts: nobody, and no AI agent, declares or stands aside for a member ("No AI agent declares an interest or stands aside for a member"; graph mode, candidate).
 5. It never decides the matter, and in hiring it never selects, ranks or rejects a candidate: the decision stays with the team's consensus and the selection stays the team's own ("An interest in a candidate is declared when the team selects a new member"; entry, Ends when).
 6. It never investigates a conduct complaint and never decides its outcome: both sit in Human Resources, mainly Employment & separation (entry, Exceptions; Management domain map, Decisions from review; no scenario).
+8. The shape is the same as the Management Team's decision conflict handling: anyone may raise a stake, the member declares it and stands aside, and the handling is judged and recorded only if the stake is disputed ("Anyone may raise a member's interest; the member declares it and stands aside"; "Handling of a stake is judged and recorded only if the stake is disputed"; Management steward survey, Team Management 10; the rule itself is Governance's).
 
 ## Error behaviour
 
@@ -72,7 +74,7 @@ Codes with the prefix `tech` are to be defined in the Technical Team's [`errors.
 | A member has declared an interest in a matter other than a selection and no source says what follows: whether it must be declared, whether the member stands aside, whether the member may still inform the discussion (in a selection, guarantee 7 applies) | `mgmt.undecided.personal-stake-in-decision` | Open: the declaration stands as made; whether the decision may proceed is not recorded | Stop and raise the open question with Governance, which sets the conflict-of-interest rule (open question 1) |
 | A standing-aside is recorded for a member who has declared no interest | `tech.not-ready.interest-not-declared` | Nobody is recorded as having stood aside | The member declares the interest first |
 | A declaration or a standing-aside is made by an AI agent, or by anyone other than the member concerned | `tech.not-permitted.declaration-not-by-the-member` | Nothing is declared and nobody has stood aside (guarantee 4) | The member acts personally |
-| An interest of a member is raised by someone else and the member has not declared it | `tech.undecided.interest-identified-not-declared` | Open: no source says who may raise it or what follows | Stop and raise the open question (entry, open question 3) |
+| An interest of a member is raised by someone else and the member has not declared it | No code is defined: `tech.undecided.interest-identified-not-declared` is no longer used here | Anyone may raise it; the member declares it and stands aside (guarantee 8); the handling is judged and recorded only if the stake is disputed | The member declares the interest (Team Management 10) |
 | A conduct concern in the matter is to be passed on as a complaint | `tech.undecided.conduct-complaint-hand-over-not-defined` | Open: no context-map row carries it; this capability does not investigate it (guarantee 6) | Stop and raise the open question (open question 3). Complaint intake sits in Employment & separation, Management Team |
 | So many members have stood aside from a selection that it cannot be completed | No code is defined (see the notes of the survey knock-on) | The selection is not made; the matter goes to Business Support's consensus facilitation, then Governance, and returns to the team (guarantee 7) | Take the failed-hiring route |
 | So many members have stood aside from a matter other than a selection that the decision cannot be completed, or an interest comes to light after the decision | Open: no code is defined | Open | Stop and raise the open question (entry, open question 5) |

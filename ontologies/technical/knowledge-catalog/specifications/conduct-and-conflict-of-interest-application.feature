@@ -9,9 +9,10 @@
 #          ontologies/technical/domain-models/context-map.md (Management Team table, "Code of conduct and conflict-of-interest rule");
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: "Who sets the code of conduct and the
 #          conflict-of-interest rule for consensus decisions?"; "Who owns employee relations ...?");
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
 # Not specified because undecided: what counts as an interest and, outside a selection, when the rule requires a member
-#          to stand aside (the rule's content is not recorded); an interest identified by someone other than the member;
+#          to stand aside (the rule's content is not recorded);
 #          a candidate's side of a tie to a member; too few members remaining outside a selection; a decision taken
 #          before an interest came to light; how a
 #          conduct complaint reaches Employment & separation (no context-map row). See Open questions in the entry.
@@ -61,6 +62,19 @@ Feature: Conduct and conflict-of-interest application
     Then the matter goes to Business Support's consensus facilitation, then to Governance
     And the outcome returns the matter to the team, which must then agree itself
     And nobody is selected on the outcome of the escalation alone
+
+  Scenario: Anyone may raise a member's interest; the member declares it and stands aside
+    Given a matter is before the Technical Team for a consensus decision
+    And someone other than the member raises the member's interest in the matter
+    When the member declares the interest to the team
+    Then the member stands aside
+    And the declaration and the standing aside remain the member's own acts
+
+  Scenario: The handling of a stake is judged and recorded only if the stake is disputed
+    Given a member has declared an interest and stood aside
+    When nobody disputes the stake
+    Then the handling of the stake is neither judged nor recorded
+    And when the stake is disputed the handling is judged and recorded
 
   Scenario: No AI agent declares an interest or stands aside for a member
     Given a matter is before the Technical Team for a consensus decision

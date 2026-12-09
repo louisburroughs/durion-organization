@@ -88,13 +88,13 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | From (team, subdomain) | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| 12 | Business Support, Marketing methods & training | Management, Strategy | Market and competitor research methods | Open host service (applied: business-support) |
-| 10 | Business Support, Business analytics methods & training | Management, Standards | Reporting standards needed for company-wide reporting, for approval | Customer-supplier (applied: business-support) |
+| 12 | Business Support, Marketing methods & training | Management, Strategy | Market and competitor research methods | Open host service (applied: business-support) (applied: management, already present) |
+| 10 | Business Support, Business analytics methods & training | Management, Standards | Reporting standards needed for company-wide reporting, for approval | Customer-supplier (applied: business-support) (applied: management, already present) |
 | 4 | Business Support, Marketing methods & training; Business analytics methods & training | Business Support, Service catalog & service levels | Review marks (keep, revise, retire) | Shared within team; agreed message (applied) |
 | 4, 5 | Business Support, Service usage & demand reporting | Business Support, Marketing methods & training; Business analytics methods & training | Usage evidence for the review | Agreed message (applied) |
 | 2 | Business Support, Privacy & data protection; Regulatory & compliance advisory | Business Support, Marketing methods & training | Confirmation of new or changed constraints | Agreed message (applied) |
 | 15 | Business Support, Marketing methods & training; Business analytics methods & training | Business Support, Regulatory & compliance advisory | Legal question referral | Agreed message (applied) |
-| 5 | Business Support, Marketing methods & training | Product Teams, Marketing; Management, Brand & corporate communications | Existing rows reworded to "marketing methods, templates, training" (both teams' maps) | Open host service (applied: business-support) (applied: product-team) |
+| 5 | Business Support, Marketing methods & training | Product Teams, Marketing; Management, Brand & corporate communications | Existing rows reworded to "marketing methods, templates, training" (both teams' maps) | Open host service (applied: business-support) (applied: product-team) (applied: management, already present) |
 | 15 | Business Support, Regulatory & compliance advisory | The team subdomain that asked | Compliant-path design lands in the asking subdomain, not Product roadmap & improvement | Service (applied: business-support, already present) (not applied: product-team: names no exact subdomain ("the team subdomain that asked")) |
 
 ## Domain map

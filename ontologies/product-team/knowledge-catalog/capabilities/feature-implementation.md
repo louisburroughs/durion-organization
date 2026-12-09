@@ -23,6 +23,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
 ---
 
 # Feature implementation

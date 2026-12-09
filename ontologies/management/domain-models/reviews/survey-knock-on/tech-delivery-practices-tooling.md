@@ -85,7 +85,7 @@ Pass 1 notes for the decisions in `ontologies/technical/domain-models/decisions-
 | DPT 1 | tech Reliability & observability practices | pt DevOps | Reliability and observability practices & tooling (capacity planning, recovery) | Open host service (applied: technical) |
 | DPT 3 | pt SRE | tech Reliability & observability practices | Lessons from post-incident reviews | Voluntary input (applied: technical) |
 | DPT 7 | tech Reliability & observability practices | bss Security operations & incident response | Export of observed agent activity (tooling a team uses) | As Business Support decides (needs agreement from `bss-data-management-security`) (not applied: technical: no coupling pattern agreed; the row needs agreement from bss-data-management-security) (not applied: business-support, no coupling pattern is given) |
-| DPT 6 | pt Project management | mgmt Shared services management | Evidence of a mandatory change, on the existing row "progress back" | Wording check only |
+| DPT 6 | pt Project management | mgmt Shared services management | Evidence of a mandatory change, on the existing row "progress back" | Wording check only (applied: management, already present) |
 
 ## Domain map
 

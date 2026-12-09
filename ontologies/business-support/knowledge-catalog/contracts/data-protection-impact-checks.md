@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/data-protection-impact-checks
 graph_nodes: [bss:capability/data-protection-impact-checks]
-sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)"]
+sources: [bss:catalog/capability/data-protection-impact-checks, bss:catalog/specification/data-protection-impact-checks, bss:catalog/policy/privacy-requirements-published-once-for-every-team, bss:catalog/policy/procurement-advice-is-advisory, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 18)", "ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10)"]
 ---
 
 # Data protection impact checks: capability contract
@@ -48,6 +48,7 @@ Promises a team that asks an approved result of how its plan, or a vendor it is 
 5. A check of a vendor or a recruiting partner chooses nobody and approves or refuses no purchase (scenario "A recruiting partner's handling of candidate data is checked before the team chooses"; `bss:catalog/policy/procurement-advice-is-advisory`).
 6. For a vendor, the approved result reaches the team before it chooses, and reaches contract drafting as recommended terms; the team decides which it adopts (scenario "A vendor's privacy check comes before the choice and reaches contract drafting as recommended terms"; Data Management & Security 12).
 7. A privacy referral of a team's research or assessment work runs alongside the work and does not stop it (scenario "A privacy referral runs alongside the work and does not stop it"; Data Management & Security 18).
+8. For a recruiting partner who handles personal data, the approved result is a condition of engaging the partner, with the vendor security check: a partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite; otherwise another partner is sought; a changed requirement starts a re-check (scenario "A recruiting partner who fails the check is not engaged unless an exception is recorded"; People Enablement 10).
 
 ## Error behaviour
 

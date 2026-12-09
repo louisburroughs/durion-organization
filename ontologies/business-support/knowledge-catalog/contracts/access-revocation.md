@@ -19,6 +19,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
 ---
 
 # Access revocation: capability contract
@@ -68,6 +70,7 @@ Identity & access management "grants, reviews and revokes access under the acces
 9. Shared secrets the team named in its handover are changed at revocation ("Shared secrets are changed at revocation"; Data Management & Security 9).
 10. Revocation reallocates no responsibility and records no membership change: the team does both, by consensus and in Membership & hiring ("Responsibilities and membership stay with the team"; Data Management & Security 8).
 11. On a transfer, the former team's access is revoked only when the overlap ends, after the new team's access is granted in Access provisioning ("On a transfer, the former team's access is revoked after the overlap"; Product Team steward survey, Product Evolution 15).
+12. On a departure, revocation is not held back by the legal hold check: access is revoked at once, while closing accounts, releasing licences and wiping devices wait for the hold check to clear; a sole-held account goes into break-glass custody in Workplace technology & support first ("On a departure access is revoked at once and the hold check waits only for accounts, licences and devices"; Shared Operations 14). The leaver signal is the one Offboarding sends through Joiner and leaver setup (Human Resources 2).
 
 ## Error behaviour
 

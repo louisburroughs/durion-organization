@@ -14,7 +14,7 @@ How the Management Team's subdomains depend on each other, how each pair of doma
 
 Arrows point from the subdomain that provides something (upstream) to the one that relies on it (downstream). A two-headed arrow is a two-way partnership.
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 53 links between the 28 subdomains across six domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Management Team subdomain connections: 98 links between the 28 subdomains across six domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -157,7 +157,7 @@ Click the diagram to open it full size.
 
 ## 3. External parties and other Durion teams
 
-<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: external parties on the left, Management Team domains and subdomains in the centre, other Durion teams on the right" width="100%"></a>
+<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 25 external parties on the left with 42 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 139 interfaces (45 with the Product Teams, 61 with the Business Support Team, 33 with the Technical Team)" width="100%"></a>
 
 Click the diagram to open it full size. Blue arrows are external interfaces, and teal arrows are interfaces with the other Durion teams. Links between Management Team subdomains are in section 1.
 

@@ -17,6 +17,8 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
 ---
 
 # Access revocation
@@ -50,6 +52,8 @@ Decided 7 December 2026 (Data Management & Security 8):
 - **Joiner and leaver setup** in the Management Team's Workplace technology & support triggers revocation for a leaver, for a move between teams and for a hire that does not go ahead.
 - **Review findings and system retirement** use revocation directly, without a signal from Joiner and leaver setup.
 - **The team's handover comes first**, then revocation.
+- For a leaver, the signal is the one Offboarding sends: Offboarding triggers Joiner and leaver setup, device recovery and access revocation (Management steward survey, Human Resources 2, decided 7 December 2026).
+- On a departure, access is revoked at once; no account is closed, licence released or device wiped until the legal hold check clears, and a sole-held account goes into break-glass custody in Workplace technology & support first (Management steward survey, Shared Operations 14). The hold check therefore does not delay revocation; how "at once" sits with the handover coming first is not stated by either decision.
 
 In the transfer journey the capability is used at the last stage, after the role, pay and agreement are updated (stage 2) and the employee record and payroll are updated (stage 4). Which fact Joiner and leaver setup sends, and on which context-map row, is not yet recorded (Open questions 1 and 2).
 

@@ -7,6 +7,7 @@ graph_nodes: [mgmt:capability/media-relations]
 sources:
   - ontologies/management/domain-models/domain-map.md (Brand & corporate communications; Decisions from review, "Who owns the corporate brand and corporate communications?" and "Who coordinates and approves what Durion says outside during a declared emergency?")
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate communications; section 3, External parties and Other Durion teams)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - ontologies/management/domain-models/journey-map.md (Communicating during a declared emergency, stage 5; Answering a media enquiry; Releasing a corporate communication, stage 4)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
@@ -60,7 +61,6 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - How a team member who is approached directly passes the enquiry on (journey gap, `mgmt:journey/media-enquiry` stage 1).
-- Whether an answer to a journalist needs a role holder's approval beyond the disclosure gate, as a corporate communication does, and whose (open question 1).
 - Who speaks for which enquiry beyond the graph's candidate split (open question 2).
 - A given answer turns out to be wrong, or the facts change.
 
@@ -89,7 +89,7 @@ A journalist's identity and contact details are personal data, kept in Brand & c
 
 ## Open questions
 
-1. **Approval of an answer.** Whether an answer to a journalist is a corporate communication that needs a role holder's approval before it is given ([Corporate communications](corporate-communications.md), guarantee 1), or whether passing the disclosure gate and being given by a person is enough; and if approval is needed, who gives it (`mgmt.undecided.communication-approver-by-kind`). For the steward: it changes the specification's outcome.
+1. Settled (Strategy & Governance 10): a media answer a person gives needs nothing beyond the disclosure gate, and in an emergency the approved outside message governs.
 2. **Spokesperson.** Who speaks for which enquiry. The graph gives the Chief executive officer the corporation and the Chief technology officer technology topics (candidates); who assigns a spokesperson, and for a topic that is neither, is not recorded. A role question; parked.
 3. **Routing from a member.** How a team member approached directly passes the enquiry on (journey gap). It touches every team.
 4. **The press as an external party.** No row in the Management context map names journalists; external parties connect through an anti-corruption layer.

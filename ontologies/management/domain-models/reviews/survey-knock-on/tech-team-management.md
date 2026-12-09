@@ -114,11 +114,11 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | TM9 | Business Support, Consensus facilitation & escalation support | Technical, Responsibilities & TMLUs | TMLU facilitation when negotiation or review stalls | Service (customer–supplier) (applied: technical) (applied: business-support) |
-| TM10 | Management, Governance | Technical, Responsibilities & TMLUs | TMLU procedures and their changes | Published constraint (applied: technical) |
-| TM10 | Technical, Responsibilities & TMLUs | Management, Governance | The original TMLU when a termination case opens (the team keeps a copy) | Agreed message (applied: technical) |
-| TM14 | Technical, Project management | Management, Shared services management | A method or tooling for a mandatory change cannot be ready by the fixed date | Agreed message (applied: technical) |
+| TM10 | Management, Governance | Technical, Responsibilities & TMLUs | TMLU procedures and their changes | Published constraint (applied: technical) (applied: management, already present) |
+| TM10 | Technical, Responsibilities & TMLUs | Management, Governance | The original TMLU when a termination case opens (the team keeps a copy) | Agreed message (applied: technical) (applied: management, already present) |
+| TM14 | Technical, Project management | Management, Shared services management | A method or tooling for a mandatory change cannot be ready by the fixed date | Agreed message (applied: technical) (applied: management, already present) |
 | TM3 | Business Support, Consensus facilitation & escalation support | Technical, Consensus decisions & escalation | Consensus facilitation for every matter (the existing row covers hiring only) | Service, two-way (applied: technical) (applied: business-support) |
-| TM3 | Technical, Consensus decisions & escalation | Management, Governance | Any matter escalated after facilitation, and the outcome back to the team (the existing row covers hiring only, out only) | Agreed message, two-way (applied: technical) |
+| TM3 | Technical, Consensus decisions & escalation | Management, Governance | Any matter escalated after facilitation, and the outcome back to the team (the existing row covers hiring only, out only) | Agreed message, two-way (applied: technical) (applied: management, already present) |
 
 ## Domain map
 
@@ -151,3 +151,32 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 | TM3 | What happens if the team still cannot agree after an escalation returns a matter is not decided. |
 | TM1 to TM14 | Role questions stay parked in the Management domain map's open question 7; approver roles in the tool designs remain the candidate recording roles. |
 | TM1 to TM14 | New error codes are not in `errors.md` (out of scope for pass 1), so their rows say "No code is defined". |
+
+## Pass 2: rows from other domains
+
+Paths under `ontologies/technical/`. `validate_catalog.py` and `validate_tools.py` could not be run (no shell in this run); edits were checked by reading: no new code in backticks, no operation id changed, every guarantee number an operation lists exists in its contract. Rows already carried by the earlier, interrupted run were checked and left alone.
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| bss-coaching-advice | CA 5 | responsibility-allocation (entry, contract, specification, tool design) | Already there: needs identification precedes allocation (input, edge, scenario, operation note). Nothing added. |
+| bss-coaching-advice | CA 12 (legal hold) | tmlu-record-keeping (entry, contract, specification, tool design) | Added: a legal hold needs no TMLU steward approval (guarantee 6, scenario, entry, record-legal-hold note, source). |
+| bss-coaching-advice | CA 12 (consensus before recording) | tmlu-record-keeping | Not applied: conflicts with Team Management 1 (decided for the Technical Team: the agreement of those affected, whole-team consensus only for a dispute). |
+| bss-coaching-advice | CA 10 | cross-team-improvement-sharing (entry, contract, specification, tool design) | Added: only an offered change that is "in use" reaches a walk (input, guarantee 8, scenario, entry, hand-over note and guarantee). "Walk optional" and `triggers` were already there (Team Management 13). |
+| bss-coaching-advice | CA 8 | catalog and tool files citing `tmlu-commitment-mediation` | Not applied: no Technical catalog or tool file cites it (only the graph and a review note do). |
+| bss-financial-advisory | FA 11 | operating-budget-planning, profit-share-allocation | Already there (entries and contract input). Nothing added. |
+| mgmt-human-resources | HR 8, 9 | new-hire-onboarding, member-selection, hiring-within-corporate-procedures, advancement-and-transfer-reporting, responsibility-allocation, tmlu-negotiation, commitment-matching | Already there (no further selection for a placed person; self-selected hire skips placement; `tech.undecided.placement-or-own-selection` no longer used in the contracts). |
+| mgmt-human-resources | HR 10 | membership-change-handling | Already there (reported to Advancement outcome intake, with consent). |
+| mgmt-human-resources | HR 13 | profit-share-allocation | Already there (one route to Bonus payout; nothing while consensus fails). |
+| mgmt-human-resources | HR 15 | staffing-needs-planning | Already there (the plan informs and binds no one). |
+| tech-talent-development | TD4, TD6, TD7, TD8, TD9 | tmlu-record-keeping, escalation-to-management, member-selection, budget-tracking, tmlu-negotiation, responsibility-allocation | Already there (closing on transfer; escalation only after failed consensus; admission by consensus; training cost check; plan and mentor match into the first TMLU). |
+| tech-talent-development | other 12 | tmlu-review (entry, contract, tool design); tmlu-negotiation tool design | Added: only the member, the affected colleagues and whoever holds the TMLU record read a TMLU or a review (guarantee 4, open question 8, notes); allocation first (negotiation note). Other files already had it. |
+| tech-talent-development | other 16 | operating-budget-planning | Already there (agreed budget written to the Management Team's books). |
+| tech-talent-development | TD7 (admission capability) | member-selection | Already there; the capability that records admission is still not named in the graph (see open points). |
+| tech-experimentation-innovation | E&I 12 | team-work-planning, consensus-decision-making, escalation-to-management | Already there (reserved share; previous agenda stands; route widened beyond hiring). |
+| mgmt-risk-compliance | Risk & Compliance 5 | team-risk-reporting (entry, contract, specification, tool design) | Added: one approved report per cycle, "no risk" when there is none, residual key-person dependency and continuity input, no member named (guarantee 8, scenario, entry, open questions 3 and 4, source). The context-map row is the cartographer's. Not applied to technical-risk-reporting (Architecture & Standards). |
+| mgmt-team-management | Team Management 7 (cover gap half) | responsibility-cover-planning (entry, contract, specification, tool design) | Added: a cover gap is raised in one act, nobody confirms it first, no separate approval before it reaches Membership & hiring. The tool design keeps its approval block because the capability's mode (AI-led, human-approved) requires one before effect; the block now says the recording is the act. |
+| mgmt-team-management | Team Management 10 (one conflict-of-interest shape) | conduct-and-conflict-of-interest-application (entry, contract, specification, tool design) | Added: anyone may raise a stake, the member declares it and stands aside, handling judged and recorded only if disputed (guarantee 8, two scenarios, entry, error row, record-interest-declaration). `tech.undecided.interest-identified-not-declared` is no longer used here. |
+| mgmt-team-management | Team Management 7 (conflict-of-interest standing aside) | conduct-and-conflict-of-interest-application, member-selection | Already there from pass 1 (standing aside in a selection, failed-hiring route). |
+| bss-coaching-advice, mgmt-team-management, pt-management, others | rows from this domain's own notes (CA TM9, TM11; Mgmt TM2; pt-management TM4) | n/a | No action: they are other domains' applications of this file's rows. |
+
+Open points from pass 2: the code `tech.undecided.interest-identified-not-declared` is now unused in this domain's files (candidate for removal in `errors.md`); `tech.not-found.no-team-risk-to-report` is no longer raised for a cycle's report (its `errors.md` text still says whether a report is given is open); the capability that records admission to membership is still unnamed (Talent Development 7); whether the team agrees its risk report by consensus first stays open (Risk & Compliance 5 says only "the team's own rules").

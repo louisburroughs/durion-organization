@@ -21,11 +21,13 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
 ---
 
 # Billing service configuration: capability contract
 
-Promises everyone who relies on the standard billing service that its configuration changes only by a change prepared for a stated need and approved by a role holder, that the billing service stays separate from the finance system, and promises a Product Team that configuration never weighs the prices and plans the team has agreed. Written for `pt:journey/price-and-plan-change`, stage 6. Which part of putting prices and plans live belongs to this contract and which to the Product Team's capability of the same name is open (open question 1). The grouping of inputs and outputs is *Proposed*.
+Promises everyone who relies on the standard billing service that its configuration changes only by a change prepared for a stated need and approved by a role holder, that the billing service stays separate from the finance system, and promises a Product Team that configuration never weighs the prices and plans the team has agreed. Written for `pt:journey/price-and-plan-change`, stage 6. The team agrees and publishes its prices and plans in Pricing & subscriptions and hands them over; this capability configures them in the billing service as a service, without re-checking the price (Go-to-Market 5). The grouping of inputs and outputs is *Proposed*.
 
 ## Inputs
 
@@ -65,7 +67,7 @@ The data in the billing service (customers' identities and payment records) is n
 3. A declined change does not stand and the configuration is unchanged ("A declined change does not stand").
 4. Nothing configured here changes the configuration or data of the finance system ("The billing service stays separate from the finance system").
 5. No account on, or access to, the billing provider's console is granted here ("Access to the billing provider's console is not granted here").
-6. Configuration never weighs, approves or refuses the prices and plans a Product Team has agreed: they arrive as a fact (entry, Exceptions; no scenario, because the split with the team's plan setup is open).
+6. Configuration never weighs, approves, refuses or re-checks the prices and plans a Product Team has agreed and handed over: they arrive as a fact (entry, Exceptions; "A team's handed-over prices and plans are configured without re-checking the price"; Go-to-Market 5).
 7. Nothing here holds or changes the contract with the billing provider (entry, Exceptions; no scenario).
 8. No new plan goes live without its sales tax treatment, and no sales tax difference is corrected before Tax & statutory filings has decided it (Finance & Investor Relations 13).
 9. Billing for a product being wound down ends only after its unused prepayments are refunded (Finance & Investor Relations 7).
@@ -77,8 +79,8 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A change is to be prepared and no need has been stated | `mgmt.not-ready.billing-service-change-not-stated` (*new*) | Nothing is prepared | States the need, then starts again |
-| It must be settled whether a change to a plan or a price is the team's own plan setup or the Management Team's configuration | `mgmt.undecided.billing-configuration-split-with-team-plan-setup` (*new*) | Nothing is assumed about who makes the change; the configuration is unchanged | Stops and raises the open question (entry, open question 1) |
-| The price or plan to be configured is outside the team pricing limit, or the limit has no value and a check is asked for | `mgmt.undecided.pricing-limit-check-at-configuration` (*new*) | Nothing is treated as within or outside a limit by assumption (guarantee 6) | Stops and raises the open question (entry, open question 2) |
+| (Settled, Go-to-Market 5: the team agrees and publishes its prices and plans and hands them over; configuration is made here as a service) | `mgmt.undecided.billing-configuration-split-with-team-plan-setup` (*new*) is no longer raised here | The configuration is made here from the handed-over prices and plans | None |
+| (Settled, Go-to-Market 5: the price is not re-checked here) | `mgmt.undecided.pricing-limit-check-at-configuration` (*new*) is no longer raised here | Nothing is treated as within or outside a limit here (guarantee 6) | None |
 | A change is to take effect, or is asked for as the configuration, and no role holder has approved it | `mgmt.not-ready.billing-service-change-not-approved` (*new*) | The configuration in effect is unchanged (guarantee 2) | Takes the prepared change to approval |
 | The role holder declines a prepared change | `mgmt.declined.billing-service-change-not-accepted` (*new*) | The change does not stand; the configuration is unchanged (guarantee 3) | Changes the need or has the change prepared again |
 | A change is asked about, approved or declined and none has been prepared | `mgmt.not-found.billing-service-change-not-found` (*new*) | Nothing is returned as a change | Checks whether a need was stated |
@@ -119,8 +121,8 @@ No edge is reported to delegated limit setting or delegated limits publication (
 
 ## Open questions
 
-1. The split with `pt:capability/billing-service-configuration` (entry, open question 1). Until it is decided this contract promises how a change takes effect, not which changes are made here.
-2. Whether configuration checks the team pricing limit (entry, open question 2). Guarantee 6 says it does not weigh the team's prices; a check against a published limit might still be wanted and no source says.
+1. *Settled* (Go-to-Market 5): the team agrees and publishes prices and plans in Pricing & subscriptions and hands them over; this capability configures them in the billing service as a service. Which handed-over changes the Product Team's own capability of the same name still makes is for `pt-go-to-market` (entry, open question 1).
+2. *Settled* (Go-to-Market 5): configuration does not re-check the price (guarantee 6).
 3. Testing before approval, and who approves (entry, open questions 3 and 4).
 4. A wrong change and its effect on customers; notice to and migration of existing subscribers (entry, open question 5).
 5. The care of the billing data has no guarantee here beyond where it is held (entry, open question 6): the capability's description covers it and no source says what it requires.

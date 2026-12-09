@@ -947,10 +947,11 @@
 <!-- AC&#45;&gt;PT -->
 <g id="edge114" class="edge">
 <title>AC&#45;&gt;PT</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1634.55,-3595.45C1666.68,-3601.72 1698.82,-3614.76 1719.5,-3640.4 1800.03,-3740.23 1688.12,-5858.89 1780,-5948.4 1813.98,-5981.5 2171.54,-5979.92 2207,-5948.4 2407.99,-5769.75 2500.11,-3705.4 2513.32,-3382.7"/>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1643.57,-3597.4C1672.6,-3604.28 1700.76,-3617.16 1719.5,-3640.4 1800.03,-3740.23 1688.12,-5858.89 1780,-5948.4 1813.98,-5981.5 2171.54,-5979.92 2207,-5948.4 2407.99,-5769.75 2500.11,-3705.4 2513.32,-3382.7"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1644.01,-3594.27 1634.55,-3595.45 1642.68,-3600.43 1644.01,-3594.27"/>
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2516.47,-3382.79 2513.69,-3373.67 2510.18,-3382.53 2516.47,-3382.79"/>
-<text text-anchor="middle" x="1993.5" y="-5991.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">actuals, including</text>
-<text text-anchor="middle" x="1993.5" y="-5976.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">credits &amp; refunds</text>
+<text text-anchor="middle" x="1993.5" y="-5991.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">actuals, incl. credits &amp; refunds</text>
+<text text-anchor="middle" x="1993.5" y="-5976.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">⇄ agreed budget</text>
 </g>
 <!-- AC&#45;&gt;BST -->
 <g id="edge36" class="edge">
@@ -975,7 +976,7 @@
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1644.01,-3605.63 1634.51,-3606.49 1642.48,-3611.74 1644.01,-3605.63"/>
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="2360.68,-3255.19 2368.87,-3250.29 2359.42,-3249.01 2360.68,-3255.19"/>
 <text text-anchor="middle" x="1993.5" y="-3774.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">own actuals, cost allocation</text>
-<text text-anchor="middle" x="1993.5" y="-3759.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">method ⇄ advice on it</text>
+<text text-anchor="middle" x="1993.5" y="-3759.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">method ⇄ advice on it, agreed budget</text>
 </g>
 <!-- PY&#45;&gt;PT -->
 <g id="edge58" class="edge">
@@ -1053,8 +1054,8 @@
 <title>TA&#45;&gt;BST</title>
 <path fill="none" stroke="#158f83" stroke-width="2.2" d="M1639.01,-2627.13C1667.92,-2621.86 1697.16,-2611.55 1719.5,-2592.4 1781.02,-2539.65 1713.87,-2467.23 1780,-2420.4 1818.72,-2392.97 2171.92,-2388.46 2207,-2420.4 2338.55,-2540.15 2160.28,-3087.67 2282,-3217.4 2304.63,-3241.51 2336.17,-3254.1 2368.74,-3260.03"/>
 <polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1638.42,-2624.04 1630.05,-2628.61 1639.44,-2630.25 1638.42,-2624.04"/>
-<text text-anchor="middle" x="1993.5" y="-2439.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">selected hires, requests</text>
-<text text-anchor="middle" x="1993.5" y="-2424.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">for an unpublished role</text>
+<text text-anchor="middle" x="1993.5" y="-2439.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">selected hires, applicant record,</text>
+<text text-anchor="middle" x="1993.5" y="-2424.2" font-family="Helvetica,sans-Serif" font-size="14.00" fill="#0f6b62">requests for an unpublished role</text>
 </g>
 <!-- TA&#45;&gt;TT -->
 <g id="edge56" class="edge">

@@ -86,14 +86,14 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Finance 3 | Management, Governance | Product Team, Profit participation allocation | Corporate bonus rules | Published constraint (applied: product-team) |
-| Finance 3 | Management, Payroll & benefits | Product Team, Profit participation allocation | Failing bonus item, with reasons (the existing bonus-allocations row becomes two-way) | Agreed message (applied: product-team) |
-| Finance 8, 10 | Product Team, Team budget & P&L | Management, Accounting & financial reporting | Agreed team budget | Agreed message (applied: product-team) |
-| Finance 8, 10 | Management, Accounting & financial reporting | Product Team, Team budget & P&L | Actuals, including issued credits and refunds as costs | Agreed message (applied: product-team) |
-| Finance 9 | Product Team, Team budget & P&L | Management, Product portfolio management | Funding request, and the decision back | Agreed message (two-way) (applied: product-team) |
-| Finance 12 | Management, Governance (above limit); Business Support, Contract support (within limit) | Product Team, Purchasing & outside services | Signature result | Agreed message (applied: product-team) (applied: business-support) |
-| Finance 13 | Management, Procurement | Product Team, Purchasing & outside services | Published list of shared vendors (may widen the existing row) | Published constraint (applied: product-team) |
-| Finance 11 | Product Team, Purchasing & outside services; Team budget & P&L | Management, Governance | Above-limit purchases and budget items for decision | Agreed message (escalation, not a routine gate) (applied: product-team) |
+| Finance 3 | Management, Governance | Product Team, Profit participation allocation | Corporate bonus rules | Published constraint (applied: product-team) (applied: management, already present) |
+| Finance 3 | Management, Payroll & benefits | Product Team, Profit participation allocation | Failing bonus item, with reasons (the existing bonus-allocations row becomes two-way) | Agreed message (applied: product-team) (applied: management, already present) |
+| Finance 8, 10 | Product Team, Team budget & P&L | Management, Accounting & financial reporting | Agreed team budget | Agreed message (applied: product-team) (applied: management) |
+| Finance 8, 10 | Management, Accounting & financial reporting | Product Team, Team budget & P&L | Actuals, including issued credits and refunds as costs | Agreed message (applied: product-team) (applied: management, already present) |
+| Finance 9 | Product Team, Team budget & P&L | Management, Product portfolio management | Funding request, and the decision back | Agreed message (two-way) (applied: product-team) (applied: management, already present) |
+| Finance 12 | Management, Governance (above limit); Business Support, Contract support (within limit) | Product Team, Purchasing & outside services | Signature result | Agreed message (applied: product-team) (applied: business-support) (applied: management, already present) |
+| Finance 13 | Management, Procurement | Product Team, Purchasing & outside services | Published list of shared vendors (may widen the existing row) | Published constraint (applied: product-team) (applied: management, already present) |
+| Finance 11 | Product Team, Purchasing & outside services; Team budget & P&L | Management, Governance | Above-limit purchases and budget items for decision | Agreed message (escalation, not a routine gate) (applied: product-team) (applied: management, already present) |
 | Finance 6 | Product Team, DevOps | Product Team, Team budget & P&L | Capacity cost | Agreed message (applied) |
 | Finance 6 | Product Team, Product roadmap & improvement | Product Team, Team budget & P&L | Agreed roadmap | Agreed message (applied) |
 | Finance 6 | Product Team, Membership & hiring | Product Team, Team budget & P&L | People the work needs | Agreed message (applied) |

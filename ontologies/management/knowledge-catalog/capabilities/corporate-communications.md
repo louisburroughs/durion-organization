@@ -9,6 +9,7 @@ sources:
   - ontologies/management/domain-models/context-map.md (section 1, Enterprise risk to Brand & corporate communications; section 3, External parties and Other Durion teams)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/product-sale-or-spin-off, stage 7; mgmt:journey/corporate-communication-release)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9, Strategy & Governance 10)
   - mgmt:catalog/policy/outside-communications-in-the-corporations-name
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
 ---
@@ -55,7 +56,7 @@ Not settled; each is an open question:
 - The approver withholds a draft: it is not released; what else follows is not recorded.
 - A released communication turns out to be wrong, or the matter behind it changes.
 - Which channel is "the right channel", and how a release is recorded.
-- In the sale journey: whether the sale may be announced before the transaction contracts are signed or the transaction is closed, and what the buyer must agree to.
+- In the sale journey: what the buyer must agree to (the timing is settled: after signature, Strategy & Governance 9).
 
 ## Rules it depends on
 
@@ -80,7 +81,7 @@ Not settled; each is an open question:
 ## Open questions
 
 1. Who approves which kind of message. The graph makes the Brand and communications steward accountable and gives the Chief executive officer "approval and delivery of statements"; the journey records the gap. A role question; none is agreed.
-2. In the sale journey: when a sale or spin-off may be announced (before signature, after signature, after closing) and whether the announcement rests on the recorded decision or on the closing. For the steward: it changes the specification's outcome and possibly the journey's stage order.
+2. Settled (Strategy & Governance 9): a notice about a sale or spin-off is prepared during negotiation and sent only after signature; nothing is announced before signature.
 3. Whether the role whose matter is communicated (in the sale journey the Portfolio steward) confirms the draft says what was decided.
 4. Which channel is the right one for which audience, and where a release is recorded. Media relations and industry and analyst relations are separate candidate capabilities in the same subdomain.
 5. How a released communication is corrected or withdrawn.

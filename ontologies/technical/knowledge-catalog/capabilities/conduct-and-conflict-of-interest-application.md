@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/capability/common-member-selection
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # Conduct and conflict-of-interest application
@@ -73,7 +74,7 @@ Settled by a source:
 Not settled; each is an open question:
 
 - What counts as an interest, and, outside a selection, when a member must stand aside: the rule's content is not recorded (Open questions 1).
-- An interest that is identified by someone other than the member who holds it (the journey's stage 1 is named "Declaration or identification of the interest"; nothing says what follows) (Open questions 3).
+- **An interest raised by someone other than the member.** Anyone may raise a member's stake; the member declares it and stands aside, and the handling is judged and recorded only if the stake is disputed. The shape is the same as the Management Team's decision conflict handling; the rule is Governance's (Management steward survey, Team Management 10).
 - A candidate for membership who has a tie to a member, seen from the candidate's side (the common contract's error row speaks of "a member, or a candidate for membership") (Open questions 4).
 - Outside a selection, whether the decision can still be completed when so many members stand aside that few or none remain (Open questions 5).
 - A decision already taken when an interest comes to light (Open questions 5).

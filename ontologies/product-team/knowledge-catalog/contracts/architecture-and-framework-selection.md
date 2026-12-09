@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
 ---
 
 # Architecture and framework selection: capability contract

@@ -10,7 +10,7 @@
 #          critical accounts, stages and outcome),
 #          ontologies/technical/domain-models/journey-map.md (Handling a member's resignation, stage 4),
 #          ontologies/management/knowledge-graph/graph.yaml (the capability's mode and relates_to edges),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14; Team Management 5)
 # rules: bss:catalog/policy/emergency-access-not-held-in-identity-access-management,
 #        mgmt:catalog/policy/workplace-technology-within-security-and-access-policies
 # Scope: a critical account that a departing Technical Team member holds alone

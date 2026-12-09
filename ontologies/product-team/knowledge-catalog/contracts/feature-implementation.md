@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 14)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 7)
 ---
 
 # Feature implementation: capability contract
@@ -51,6 +52,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 | The built change, awaiting approval | A change built to planned work, not yet standing | Product engineer | no |
 | A release | An approved change, ready for deployment | DevOps (row "Product engineering \| DevOps \| releases") | no |
 | A change sent back to catalog change | That the planned work needs behaviour the approved catalog and contracts do not describe | Catalog stewardship & change control, through the journey *Changing product behavior through the catalog first*. Open: no context-map row runs from Product engineering to it (open question 7) | no |
+| The implemented operations | That an operation is implemented, so that its documentation (OpenAPI.yaml) and permissions (permissions.yaml) can feed the generation of the MCP tool catalog in the pipeline | Contracts & MCP tool catalog (MCP catalog generation), after implementation (Product Ontology 7). Open: no context-map row runs from Product engineering to it | no |
 | How far the change has come | The state of the work in the product, for Project management and the mandatory change's progress | Project management. Open: no row carries it back (open question 3) | no |
 
 ## Preconditions
@@ -73,6 +75,7 @@ Promises the Product Team, and the Management Team tracking a mandatory change, 
 7. It changes no catalog entry, contract, plan or roadmap and tracks no mandatory change to its date (capability entry, Exceptions; cross-domain contract *planned work*, Permitted interactions). No scenario.
 8. When a design is revised during building, the build follows the new version (scenario "The build follows a design revised during building"; Product Development 14).
 9. A Technical Team method or tooling, for a mandatory change or otherwise, is an optional input the team fits to its own choices; only Management-approved standards bind (scenario "A Technical Team method or tooling for a mandatory change is an optional input"; Product Development 3).
+10. The MCP tool catalog is generated only after the operations it holds are implemented; implementation comes first (scenario "The MCP tool catalog is generated only after implementation"; Product Ontology 7).
 
 It promises nothing about how progress goes back, or what follows a missed date (open questions 3 and 4).
 

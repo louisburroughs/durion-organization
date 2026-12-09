@@ -12,7 +12,8 @@
 #          graph node bss:capability/access-revocation (description and mode reason, candidate),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management &
 #          Security 8, 9), ontologies/product-team/domain-models/decisions-steward-survey.md
-#          (Product Evolution 15)
+#          (Product Evolution 15), ontologies/management/domain-models/decisions-steward-survey.md
+#          (Human Resources 2; Shared Operations 14)
 # rules: bss:catalog/policy/access-follows-access-policy, bss:catalog/policy/emergency-access-not-held-in-identity-access-management
 # Scope: an employee who moves from one team to another (mgmt:journey/employee-transfer-between-teams,
 # stage 5), and the triggers and order decided on 7 December 2026 for a leaver, a move, a hire that does
@@ -89,6 +90,15 @@ Feature: Access revocation
     When the team's responsibilities and membership change
     Then the team reallocates the responsibilities by consensus
     And the membership change is recorded in Membership & hiring, not in access revocation
+
+  # Management steward survey, Shared Operations 14; Human Resources 2.
+  Scenario: On a departure access is revoked at once and the hold check waits only for accounts, licences and devices
+    Given Offboarding has triggered Joiner and leaver setup for a person who leaves
+    And a legal hold check on the person's records has not yet cleared
+    When access revocation runs for the person
+    Then the person's access is revoked at once
+    And no account is closed, licence released or device wiped until the hold check clears
+    And a sole-held account has first gone into break-glass custody in Workplace technology & support
 
   # Product Team steward survey, Product Evolution 15.
   Scenario: On a transfer, the former team's access is revoked after the overlap

@@ -8,6 +8,7 @@
 #          for renewal or expansion), pt:catalog/contract/customer-terms-negotiation (guarantee 3)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        pt:catalog/policy/team-keeps-its-customer-contract-register
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
 # Not covered, because undecided: how far ahead a renewal approaches and what notice the customer is owed;
 # a subscription that renews under the plan's rules with no conversation; a non-renewal the team wants;
 # a customer who changes its mind after the outcome is recorded. See Open questions in
@@ -37,3 +38,11 @@ Feature: Renewal management
     Given the outcome of a renewal conversation is recorded
     When the customer has said what it values or why it leaves
     Then those renewal signals are passed to Customer feedback & discovery
+
+  Scenario: An existing customer keeps its terms until renewal, then is told and moved
+    Given the team has changed a price, a plan or a sales channel
+    And an existing customer's subscription has not yet reached its renewal
+    When the customer's renewal approaches
+    Then the customer keeps its current terms until renewal
+    And Customer success & accounts tells the customer of the change and moves it to the new terms at renewal
+    And Pricing & subscriptions makes the subscription change

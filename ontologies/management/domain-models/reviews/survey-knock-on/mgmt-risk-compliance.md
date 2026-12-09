@@ -92,28 +92,28 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: technical, already present) (applied: product-team, already present) (applied: business-support) |
-| Risk & Compliance 2 | Security operations & incident response (Business Support) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: business-support, already present) |
-| Risk & Compliance 3 | Any team or subdomain | Enterprise risk | Notice of a loss that may be insured | open host service |
-| Risk & Compliance 3 | Enterprise risk | Talent acquisition | Insurers' conditions for the published conditions of employment | customer/supplier |
-| Risk & Compliance 4 | Product Team (the domain that reports data loss) | Enterprise risk | First and final report of customer data loss | customer/supplier (applied: product-team) |
+| Risk & Compliance 2 | Consensus decisions & escalation (Management; and each team's Team Management) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: technical, already present) (applied: product-team, already present) (applied: business-support) (applied: management, already present) |
+| Risk & Compliance 2 | Security operations & incident response (Business Support) | Enterprise risk | Referral of a possible emergency | customer/supplier (applied: business-support, already present) (applied: management, already present) |
+| Risk & Compliance 3 | Any team or subdomain | Enterprise risk | Notice of a loss that may be insured | open host service (applied, already present) |
+| Risk & Compliance 3 | Enterprise risk | Talent acquisition | Insurers' conditions for the published conditions of employment | customer/supplier (applied, already present) |
+| Risk & Compliance 4 | Product Team (the domain that reports data loss) | Enterprise risk | First and final report of customer data loss | customer/supplier (applied: product-team) (applied: management, already present) |
 | Risk & Compliance 5 | Each team's Team Management; the Technical Team's technical risk reporting | Enterprise risk | One approved risk report per cycle ("no risk" when none), with key-person dependency and continuity input | customer/supplier (applied: technical) (not applied: product-team: names no Product Team subdomain for the risk report) |
-| Risk & Compliance 6 | Enterprise risk | Every reporting team | Risk insight back to the reporter | open host service (applied: product-team, already present) |
-| Risk & Compliance 8 | Compliance | Governance | A remediation disagreement that does not rest on a legal obligation | customer/supplier |
-| Risk & Compliance 9 | Standards | Compliance | Certification findings, refusal or loss, as shortfalls | customer/supplier |
-| Risk & Compliance 9 | Compliance | Governance | Control status, for the board | customer/supplier |
-| Risk & Compliance 10 | Compliance | Records management & retention (Business Support) | Requests to widen or release a legal hold | customer/supplier (existing hold row widened) (applied: business-support) |
-| Risk & Compliance 11 | Privacy & data protection (Business Support) | Compliance | Privacy review when personal data is found in an inquiry | customer/supplier (applied: business-support) |
-| Risk & Compliance 12 | Compliance | Regulatory & compliance advisory (Business Support, Contract drafting) | The party's screening result | published language (applied: business-support) |
-| Risk & Compliance 12 | Purchasing & outside services (Product Team) | Compliance | A request to screen a vendor at selection | customer/supplier (applied: product-team) |
-| Risk & Compliance 13 | Disputes & claims | Governance | A settlement or pursuit above a limit for the CEO's decision and signature; a material matter for the board | customer/supplier |
-| Risk & Compliance 13 | Disputes & claims | Customer success & accounts (Product Team) | Request for a service-credit decision in a settlement; the decision back | customer/supplier (a service to the team, not a gate) (applied: product-team) |
-| Risk & Compliance 14 | Disputes & claims | Procurement | Engagement of outside counsel as a corporate purchase | customer/supplier |
-| Risk & Compliance 14 | Compliance | Disputes & claims | Request for counsel in a government inquiry | shared kernel (same domain; no context-map row needed) |
-| Risk & Compliance 15 | Customer success & accounts (Product Team) | Disputes & claims | A customer dispute that has become a claim | customer/supplier (applied: product-team) |
-| Risk & Compliance 15 | Employment & separation | Disputes & claims | A claim by an employee or former employee | customer/supplier |
-| Risk & Compliance 15 | Accounting & financial reporting | Disputes & claims | A fraud finding that caused a loss | customer/supplier |
-| Risk & Compliance 15 | Compliance | Outside investigator (external party) | Instruction to investigate fraud implicating the Financial controller | anti-corruption layer |
+| Risk & Compliance 6 | Enterprise risk | Every reporting team | Risk insight back to the reporter | open host service (applied: product-team, already present) (applied: management, already present) |
+| Risk & Compliance 8 | Compliance | Governance | A remediation disagreement that does not rest on a legal obligation | customer/supplier (applied, already present) |
+| Risk & Compliance 9 | Standards | Compliance | Certification findings, refusal or loss, as shortfalls | customer/supplier (applied, already present) |
+| Risk & Compliance 9 | Compliance | Governance | Control status, for the board | customer/supplier (applied, already present) |
+| Risk & Compliance 10 | Compliance | Records management & retention (Business Support) | Requests to widen or release a legal hold | customer/supplier (existing hold row widened) (applied: business-support) (applied: management, already present) |
+| Risk & Compliance 11 | Privacy & data protection (Business Support) | Compliance | Privacy review when personal data is found in an inquiry | customer/supplier (applied: business-support) (applied: management, already present) |
+| Risk & Compliance 12 | Compliance | Regulatory & compliance advisory (Business Support, Contract drafting) | The party's screening result | published language (applied: business-support) (applied: management, already present) |
+| Risk & Compliance 12 | Purchasing & outside services (Product Team) | Compliance | A request to screen a vendor at selection | customer/supplier (applied: product-team) (applied: management, already present) |
+| Risk & Compliance 13 | Disputes & claims | Governance | A settlement or pursuit above a limit for the CEO's decision and signature; a material matter for the board | customer/supplier (applied, already present) |
+| Risk & Compliance 13 | Disputes & claims | Customer success & accounts (Product Team) | Request for a service-credit decision in a settlement; the decision back | customer/supplier (a service to the team, not a gate) (applied: product-team) (applied: management, already present) |
+| Risk & Compliance 14 | Disputes & claims | Procurement | Engagement of outside counsel as a corporate purchase | customer/supplier (applied, already present) |
+| Risk & Compliance 14 | Compliance | Disputes & claims | Request for counsel in a government inquiry | shared kernel (same domain; no context-map row needed) (not applied: same domain, shared kernel; the row says no row is needed) |
+| Risk & Compliance 15 | Customer success & accounts (Product Team) | Disputes & claims | A customer dispute that has become a claim | customer/supplier (applied: product-team) (applied: management, already present) |
+| Risk & Compliance 15 | Employment & separation | Disputes & claims | A claim by an employee or former employee | customer/supplier (applied, already present) |
+| Risk & Compliance 15 | Accounting & financial reporting | Disputes & claims | A fraud finding that caused a loss | customer/supplier (applied, already present) |
+| Risk & Compliance 15 | Compliance | Outside investigator (external party) | Instruction to investigate fraud implicating the Financial controller | anti-corruption layer (applied: management, already present) |
 
 ## Domain map
 

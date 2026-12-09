@@ -14,6 +14,9 @@ sources:
   - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
   - tech:catalog/contract/incident-practice-guidance
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 1)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 10)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 14)
 ---
 
 # Release planning and rollback
@@ -65,6 +68,8 @@ Settled by a recorded decision or a catalog source:
 - **The team handles its own incident.** Below the level of a declared emergency, the product incident is handled in the team, coordinated by the Incident coordinator; a person commands a serious incident and decides its trade-offs (`pt:catalog/contract/incident-response`, guarantees 1 and 5; Product Team domain map, Decisions from review, "What is reserved to the Management Team in an emergency?"). A roll-back during an incident is part of that handling; referral to the Management Team is not done here.
 - **Practices are offers.** The Technical Team's release and roll-back practices are adopted by the team on demonstrated value; the Technical Team runs nothing in production (Product Team context map, design principle 2; `tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks`, Permitted interactions; `tech:catalog/contract/incident-practice-guidance`).
 - **A roll-back during a product incident** is decided by the Incident coordinator and carried out by the Delivery engineer (decided 7 December 2026, Product Development 1).
+- **The pre-release report is weighed, not blocking.** Catalog stewardship & change control gathers its findings into one report for the release; the team weighs it, and only an approved standard can make a check blocking (Product Ontology 10 and 11).
+- **A roll-back is reported to Catalog stewardship & change control.** Help content reverts with the release, and the catalog reverts only if the meaning is withdrawn (Product Ontology 14).
 
 Not settled; each is an open question:
 

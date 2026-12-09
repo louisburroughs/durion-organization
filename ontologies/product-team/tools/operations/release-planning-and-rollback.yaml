@@ -51,12 +51,17 @@ operations:
         personal_data: false
         required: open
         note: "No context-map row links Project management with DevOps."
+      - fact: "The pre-release report"
+        from: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+        required: conditional
+        note: "When the release carries a change to the catalog or documentation (Product Ontology 10 and 11). Weighed, not blocking, unless an approved standard says so."
     outputs:
       - fact: "The drafted release plan, awaiting acceptance of its deployment risk"
         to: "pt:role/delivery-engineer"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2]
+    guarantees: [1, 2, 8]
     errors:
       - "pt.not-found.release-not-found"
       - "pt.undecided.release-approval-not-defined"
@@ -231,8 +236,11 @@ operations:
       - fact: "The roll-back"
         to: "pt:subdomain/sre"
         personal_data: false
+      - fact: "Notice of a roll-back"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
     preconditions: [3, 4]
-    guarantees: [3, 4]
+    guarantees: [3, 4, 9]
     errors:
       - "pt.not-ready.roll-back-not-approved"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"

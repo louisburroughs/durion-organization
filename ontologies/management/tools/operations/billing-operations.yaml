@@ -70,10 +70,10 @@ operations:
     callers:
       roles:
         - "mgmt:role/billing-operations-specialist"
-      ai_agent: with_person
+      ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What billing does when a self-service order is taken, whether it waits for trade screening, and when fees fall due are open (contract open questions 1, 2 and 4)."
+    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4). What billing does when a self-service order is taken, whether it waits for trade screening, and when fees fall due are open (contract open questions 1, 2 and 4)."
 
   - id: "mgmt:operation/billing-operations/record-payment-collection"
     purpose: "Collect an invoiced fee from the card on file or the prepayment and record whether it was collected or failed."
@@ -113,10 +113,10 @@ operations:
     callers:
       roles:
         - "mgmt:role/billing-operations-specialist"
-      ai_agent: with_person
+      ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Whether a subscription is active before its first fee is collected is open (contract open question 1). Where payment details are held is not recorded (contract open question 6)."
+    open_note: "A self-service first fee by card or prepayment runs with no person present (Go-to-Market 4). Whether a subscription is active before its first fee is collected is open (contract open question 1). Where payment details are held is not recorded (contract open question 6)."
 
   - id: "mgmt:operation/billing-operations/check-billing-readiness"
     purpose: "Check whether a subscription can be billed: its billing data has arrived, its plan and price are set up and it has a way of paying."

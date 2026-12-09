@@ -129,7 +129,7 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 | AAE3 | Technical standards (Technical) | MCP tool generation (Technical) | Approved permission-mapping rules | Conformist to an approved standard (applied) |
 | AAE5 | Automation & agent tooling (Technical) | Technical standards (Technical) | Confirmed AI agent requirements draft, via AI agent standards proposal | Customer–supplier (applied) |
 | AAE6 | Automation & agent tooling (Technical) | Reliability & observability practices (Technical) | Released trail tooling and its reader | Customer–supplier (applied) |
-| AAE7 | Automation & agent tooling (Technical) | Procurement (Management) | AI model provider account under the shared contract; provider selection | Customer–supplier (applied: technical) |
+| AAE7 | Automation & agent tooling (Technical) | Procurement (Management) | AI model provider account under the shared contract; provider selection | Customer–supplier (applied: technical) (applied: management, already present) |
 | AAE9 | Automation & agent tooling (Technical) | Component sourcing (build or buy) (Technical) | Candidate for the vendor, licence and security checks; checks and licence clearance back | Customer–supplier (applied) |
 | AAE9 | Automation & agent tooling (Technical) | Packaging & dissemination, Adoption support (Technical) | Recommendation for demonstration and adoption help | Customer–supplier (applied) |
 | AAE11 | Automation & agent tooling (Technical) | Generalization & validation (Technical) | Approved tooling for validation beyond its origin; failure back | Customer–supplier (applied) |

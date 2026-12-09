@@ -13,6 +13,7 @@ sources:
   - mgmt:catalog/capability/common-need-identification
   - mgmt:catalog/contract/common-need-identification
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 7)
 ---
 
 # Responsibility cover planning
@@ -68,7 +69,7 @@ Stating the staffing need from a cover gap, the budget check, the decision to op
 
 Settled by a source:
 
-- **No present member can cover.** The gap is recorded and passed to Membership & hiring as a cover gap that needs a new member (graph relation; `tech:journey/single-holder-cover-review`, stage 4). Passing it opens no vacancy and decides nothing: the need goes to the team's own budget check and then to the consensus on opening a vacancy (Management domain map, Decisions from review, 5 December 2026).
+- **No present member can cover.** The gap is recorded and passed to Membership & hiring as a cover gap that needs a new member (graph relation; `tech:journey/single-holder-cover-review`, stage 4), in one act, with no separate approval or confirmation before it arrives (Management steward survey, Team Management 7). Passing it opens no vacancy and decides nothing: the need goes to the team's own budget check and then to the consensus on opening a vacancy (Management domain map, Decisions from review, 5 December 2026).
 - **The leave itself.** Not this capability: administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities and planning cover sit in the member's own team, in Responsibilities & TMLUs (Technical and Management domain maps, Decisions from review, "Where does a team member's long absence sit?").
 - **Critical accounts held by one person.** Emergency access to them is held in Workplace technology & support (graph relation; `mgmt:capability/break-glass-access-custody`), not here.
 - **A company-wide view of key-person dependency.** There is none: each team manages its own (Technical and Management domain maps, Decisions from review).

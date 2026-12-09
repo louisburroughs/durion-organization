@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
 ---
 
 # Standards exception and non-conformance handling: capability contract
@@ -58,6 +59,7 @@ Promises a team that its request for an exception to an approved standard is dec
 7. Checks are offered to teams, not forced into their pipelines ("Checks are offered, not forced"; Shared Operations 3).
 8. Standards does not decide an exception to a Business Support security policy: that request is for Security policy & risk. No exception to a legal obligation is granted ("A shortfall against a security policy goes to Security policy & risk"; "A legal obligation cannot be excepted"; Shared Operations 3).
 9. Certification findings go to Compliance and are not handled here as shortfalls ("Certification findings go to Compliance"; Shared Operations 3).
+10. A failed packaged ontology check or a stale catalog entry is a non-conformance here only where an approved standard requires the check; otherwise it is a finding the Product Team weighs ("A failed ontology check is a non-conformance only where a standard requires it"; Knowledge Engineering 2, Technical).
 
 ## Error behaviour
 

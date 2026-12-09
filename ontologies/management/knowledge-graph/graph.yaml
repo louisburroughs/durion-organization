@@ -29983,12 +29983,6 @@ edges:
     props:
       basis: "ontologies/management/knowledge-catalog/contracts/pay-and-reward-decisions.md precondition 1; mgmt:catalog/policy/published-roles-and-base-pay"
       note: "A decision stays within the published pay rates, which exist only because the frameworks publish them."
-  - from: mgmt:capability/workforce-planning
-    to: mgmt:capability/collective-separation-measures
-    type: precedes
-    props:
-      basis: "graph relates_to edge to mgmt:subdomain/talent-acquisition ('source of the workforce plan behind the measure'); contracts/collective-separation-measures.md precondition 1"
-      note: "The workforce plan is the cause behind a measure in this journey (stages 4 and 6); not requires, because a signal from Product portfolio management or Strategy can also be the cause. Inbound edge: workforce-planning is written by run mgmt-human-resources-2, which may report it too."
   - from: mgmt:capability/consensus-decision-making
     to: mgmt:capability/pay-and-reward-decisions
     type: precedes
@@ -36656,3 +36650,10 @@ edges:
     props:
       basis: "ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13)"
       note: "A sale's assignments wait for the decision to sell and the draft IP clauses."
+
+  - from: mgmt:capability/workforce-planning
+    to: mgmt:capability/collective-separation-measures
+    type: triggers
+    props:
+      basis: "ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 3)"
+      note: "The signal goes to workforce planning, which sizes the measure in aggregate; the measure then names the people."

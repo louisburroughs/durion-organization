@@ -5,7 +5,8 @@
 # sources: ontologies/management/domain-models/domain-map.md (Standards; Decisions from review, retirement and exceptions),
 #          ontologies/management/domain-models/context-map.md (Product Teams to Standards, exception requests; Technical
 #          Team to Standards, advice), ontologies/management/knowledge-graph/graph.yaml (description, relates_to edges),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2)
 # Not covered, because undecided: conditions, end dates and review of exceptions; requests from teams other
 # than Product Teams.
 # See Open questions in capabilities/standards-exception-and-non-conformance-handling.md.
@@ -58,6 +59,12 @@ Feature: Standards exception and non-conformance handling
     Given a team cannot meet a legal obligation that an approved standard carries
     When it asks for an exception
     Then no exception is granted
+
+  Scenario: A failed ontology check is a non-conformance only where a standard requires it
+    Given a packaged ontology check has failed or a catalog entry is stale
+    When it is reported to Standards as a shortfall
+    Then it is handled as a non-conformance only if an approved standard requires the check
+    And otherwise it is a finding the Product Team weighs
 
   Scenario: Certification findings go to Compliance
     Given a certification audit has findings

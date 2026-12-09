@@ -85,17 +85,17 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
 | TM1 | Candidate screening support (People Enablement) | Membership & hiring (Team Management) | Applicants and applicant record from the first application; screened shortlist only on request | Customer-supplier, inside Business Support (applied) |
-| TM3 | Membership & hiring (Team Management) | Talent acquisition (Management Team) | The team's selected hire, handed over by the team only | Customer-supplier (if not already a row) (applied: business-support) |
+| TM3 | Membership & hiring (Team Management) | Talent acquisition (Management Team) | The team's selected hire, handed over by the team only | Customer-supplier (if not already a row) (applied: business-support) (applied: management, already present) |
 | TM6 | Responsibilities & TMLUs (Team Management) | Consensus facilitation & escalation support (Coaching & Advice) | A first TMLU not agreed, for mediation by a member outside the debate | Customer-supplier, inside Business Support (applied) |
-| TM6 | Consensus decisions & escalation (Team Management) | Governance (Management Team) | A first TMLU still not agreed after mediation; the outcome returns to the team | Escalation, published route (applied: business-support) |
+| TM6 | Consensus decisions & escalation (Team Management) | Governance (Management Team) | A first TMLU still not agreed after mediation; the outcome returns to the team | Escalation, published route (applied: business-support) (applied: management, already present) |
 | TM6 | Responsibilities & TMLUs (Team Management) | Technical Team (transfer pathway) | Transfer reported with the first TMLU marked pending | Published fact (applied: technical) (applied: business-support) |
 | TM16 | TMLU facilitation (Coaching & Advice) | Responsibilities & TMLUs (Team Management) | Facilitation of the team's own TMLUs by a member not party | Customer-supplier, inside Business Support (applied) |
 | TM7, TM16 | Responsibilities & TMLUs (Team Management) | Conflict coaching & advice (Coaching & Advice) | An unmet commitment of the team's own member, for coaching by a member not party | Customer-supplier, inside Business Support (applied) |
 | TM16 | Team & individual coaching (Coaching & Advice) | Membership & hiring (Team Management) | Coaching for a new member, on request | Customer-supplier, inside Business Support (applied) |
 | TM14 | Project management (Team Management) | Team & individual coaching (Coaching & Advice) | A process improvement to show at a walk, process only | Customer-supplier, inside Business Support (applied) |
-| TM11 | Team budget & profit-share allocation (Team Management) | Accounting & financial reporting (Management Team) | The agreed operating budget, as a fact the team owns | Published language (applied: business-support) |
-| TM11 | Accounting & financial reporting (Management Team) | Team budget & profit-share allocation (Team Management) | All the team's actuals from the books (payroll cost, supplier, expense, card spend) | Published language (applied: business-support) |
-| TM12 | Team budget & profit-share allocation (Team Management) | Payables (Management Team) | Orders, claims and card spend the team has confirmed against its budget, for payment | Customer-supplier (applied: business-support) |
+| TM11 | Team budget & profit-share allocation (Team Management) | Accounting & financial reporting (Management Team) | The agreed operating budget, as a fact the team owns | Published language (applied: business-support) (applied: management) |
+| TM11 | Accounting & financial reporting (Management Team) | Team budget & profit-share allocation (Team Management) | All the team's actuals from the books (payroll cost, supplier, expense, card spend) | Published language (applied: business-support) (applied: management, already present) |
+| TM12 | Team budget & profit-share allocation (Team Management) | Payables (Management Team) | Orders, claims and card spend the team has confirmed against its budget, for payment | Customer-supplier (applied: business-support) (applied: management, already present) |
 
 ## Domain map
 

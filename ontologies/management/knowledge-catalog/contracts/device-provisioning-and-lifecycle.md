@@ -50,6 +50,7 @@ Promises the joiner setup that a new employee is issued a working workplace devi
 2. The device is set up within Business Support's security and access policies ("An issued device is set up within the security and access policies").
 3. A device that has to be bought is asked of Procurement; no order is placed from Workplace technology & support ("A device that has to be bought is bought through Procurement").
 4. The joiner setup is told that the device is issued ("A new employee is issued a workplace device").
+5. A device is usual for the first day, not a condition of it: the hand-over to the team does not wait for the device ("A device that has not arrived is not a condition of the first day"; Human Resources 6).
 
 ## Error behaviour
 

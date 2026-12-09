@@ -117,22 +117,22 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 
 | Decision | From | To | Message or service | Pattern |
 | --- | --- | --- | --- | --- |
-| 1 | Payables (Mgmt) | Pricing, budgeting & expense advisory (BSS) | The team's spend report (supplier, expense and card spend) | Published language (applied: business-support) |
-| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language (applied: technical) (applied: product-team) (applied: business-support) |
-| 2 | Capital planning; New investor relations (Mgmt) | Governance (Mgmt) | Allocation, borrowing and raise terms for board approval, after consensus | Customer/supplier |
-| 2, 14 | New investor relations (Mgmt) | External legal counsel | Financing documents and offering filings prepared by counsel | ACL |
-| 5 | Revenue collection & billing operations (Mgmt) | DevOps (PT) | The stop or resumption to apply, with the integration's report back | Customer/supplier (two-way) |
-| 6 | Revenue collection & billing operations (Mgmt) | Customer success & accounts (PT) | End of a subscription stopped past the set period, for off-boarding | Published language (applied: product-team) |
-| 6 | Customer support (PT) | Revenue collection & billing operations (Mgmt) | A customer's dispute of a stop | Customer/supplier (applied: product-team) |
-| 7 | Product portfolio management (Mgmt) | Revenue collection & billing operations; Accounting & financial reporting (Mgmt) | Retirement decision with end date; discretionary credits once the team is gone | Published language |
-| 8 | Product succession & continuity (PT) | Payables (Mgmt) | Final invoices of ended vendors, and the cards that pay them | Customer/supplier (applied: product-team) |
-| 9 | Accounting & financial reporting (Mgmt) | Compliance (Mgmt) | Fraud findings without names; named hand-over when Accounting is implicated | Published language |
-| 10 | Product economics & profit participation (BSS) | Accounting & financial reporting (Mgmt) | Advice on the cost allocation method in, the method as set out | Customer/supplier (two-way) (applied: business-support) |
-| 10 | Accounting & financial reporting (Mgmt) | External auditors | Material accounting policies | ACL |
-| 11 | Tax & statutory filings (Mgmt) | Outside tax firm | Records supplied; returns and planning advice back | ACL |
-| 12 | Financial statement preparation, Accounting & financial reporting (Mgmt) | Tax & statutory filings (Mgmt) | Board-approved statements (inside the domain; no row needed, listed for completeness) | Shared model |
-| 14 | New investor relations; Existing investor relations (Mgmt) | Compliance (Mgmt) | Material for the compliance gate and the result back; regulator inquiries handed over | Customer/supplier |
-| other 18 | Procurement (Mgmt) | Payables (Mgmt) | Check clearance on each purchase | Published language |
+| 1 | Payables (Mgmt) | Pricing, budgeting & expense advisory (BSS) | The team's spend report (supplier, expense and card spend) | Published language (applied: business-support) (applied: management, already present) |
+| 1 | Payables (Mgmt) | Product Teams, Technical Team, BSS (team budget) | Existing rows "Expense and company-card spend" widen to include supplier spend | Published language (applied: technical) (applied: product-team) (applied: business-support) (applied: management, already present) |
+| 2 | Capital planning; New investor relations (Mgmt) | Governance (Mgmt) | Allocation, borrowing and raise terms for board approval, after consensus | Customer/supplier (applied, already present) |
+| 2, 14 | New investor relations (Mgmt) | External legal counsel | Financing documents and offering filings prepared by counsel | ACL (applied: management, already present) |
+| 5 | Revenue collection & billing operations (Mgmt) | DevOps (PT) | The stop or resumption to apply, with the integration's report back | Customer/supplier (two-way) (applied: management, already present) |
+| 6 | Revenue collection & billing operations (Mgmt) | Customer success & accounts (PT) | End of a subscription stopped past the set period, for off-boarding | Published language (applied: product-team) (applied: management, already present) |
+| 6 | Customer support (PT) | Revenue collection & billing operations (Mgmt) | A customer's dispute of a stop | Customer/supplier (applied: product-team) (applied: management, already present) |
+| 7 | Product portfolio management (Mgmt) | Revenue collection & billing operations; Accounting & financial reporting (Mgmt) | Retirement decision with end date; discretionary credits once the team is gone | Published language (applied, already present) |
+| 8 | Product succession & continuity (PT) | Payables (Mgmt) | Final invoices of ended vendors, and the cards that pay them | Customer/supplier (applied: product-team) (applied: management, already present) |
+| 9 | Accounting & financial reporting (Mgmt) | Compliance (Mgmt) | Fraud findings without names; named hand-over when Accounting is implicated | Published language (applied, already present) |
+| 10 | Product economics & profit participation (BSS) | Accounting & financial reporting (Mgmt) | Advice on the cost allocation method in, the method as set out | Customer/supplier (two-way) (applied: business-support) (applied: management, already present) |
+| 10 | Accounting & financial reporting (Mgmt) | External auditors | Material accounting policies | ACL (applied: management, already present) |
+| 11 | Tax & statutory filings (Mgmt) | Outside tax firm | Records supplied; returns and planning advice back | ACL (applied: management, already present) |
+| 12 | Financial statement preparation, Accounting & financial reporting (Mgmt) | Tax & statutory filings (Mgmt) | Board-approved statements (inside the domain; no row needed, listed for completeness) | Shared model (not applied: inside one domain; the row says no row is needed) |
+| 14 | New investor relations; Existing investor relations (Mgmt) | Compliance (Mgmt) | Material for the compliance gate and the result back; regulator inquiries handed over | Customer/supplier (applied, already present) |
+| other 18 | Procurement (Mgmt) | Payables (Mgmt) | Check clearance on each purchase | Published language (applied: management, already present) |
 
 ## Domain map
 

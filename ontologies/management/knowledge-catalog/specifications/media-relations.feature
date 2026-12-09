@@ -7,8 +7,8 @@
 #          mgmt:journey/emergency-communications, stage 5), ontologies/management/knowledge-graph/graph.yaml (candidate)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
 #        mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: whether an answer needs a role holder's approval beyond the gate, and whose;
-# who is the spokesperson for an enquiry; how a member approached directly passes an enquiry on;
+# Decided in Strategy & Governance 10 (decisions-steward-survey.md): an answer a person gives needs no approval beyond the gate.
+# Not covered, because undecided: who is the spokesperson for an enquiry; how a member approached directly passes an enquiry on;
 # correcting an answer already given. See Open questions in capabilities/media-relations.md.
 Feature: Media relations
 
@@ -19,6 +19,12 @@ Feature: Media relations
     When a spokesperson gives the answer to the journalist
     Then the enquiry is answered in the corporation's name
     And the enquiry and the answer given are recorded
+
+  Scenario: A media answer a person gives needs no approval beyond the disclosure gate
+    Given a journalist has asked Durion for comment about the corporation
+    And the answer has passed the disclosure gate
+    When a person gives the answer
+    Then no further approval is needed
 
   Scenario: An answer that has not passed the disclosure gate does not reach the journalist
     Given a journalist has asked Durion for comment

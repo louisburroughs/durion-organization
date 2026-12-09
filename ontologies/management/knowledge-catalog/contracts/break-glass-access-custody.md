@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
 ---
 
 # Break-glass access custody: capability contract
@@ -33,7 +34,7 @@ Promises a team whose member holds a critical account alone that emergency acces
 | The request to use emergency access, and its authorisation | That the use of emergency access for an account is asked for and authorised | Open: who may ask and who authorises is not set (Management journey map, stage 3 gap) | Open | before emergency access is used |
 | The authorised holder | Who is to hold the recovered account from now on | Open: who names them (entry, open question 5) | yes | before the hand-over |
 | The access policy | Published policy | Security policy & risk and Identity & access management (Business Support Team). Open: no context-map row carries it to the Management Team | no | always |
-| A sole-held account for custody | An account only a departing person held, to be taken into custody before anything is closed (Shared Operations 14) | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`, same subdomain) | no | on a departure |
+| A sole-held account for custody | An account only a departing person held, to be taken into custody before anything is closed (Shared Operations 14; for a departing Management Team member, the access its handover names as held by nobody else, Team Management 5) | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`, same subdomain) | no | on a departure |
 
 ## Outputs
 
