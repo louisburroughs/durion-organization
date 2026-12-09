@@ -12,7 +12,7 @@ mode: "ai-assisted"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposal, not decided: use of the publishing application proposed for operating rules; not sourced by the Technical Team."
+realization_note: "Use of the publishing application proposed for operating rules. Realization buy unconfirmed: not yet reviewed by Component sourcing (CONFIRMATIONS.md point 25)."
 
 operations:
   - id: "mgmt:operation/corporate-bonus-rule-setting/propose-bonus-rules"

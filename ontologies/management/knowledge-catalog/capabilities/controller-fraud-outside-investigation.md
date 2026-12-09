@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/capability/fraud-prevention-strategy
   - mgmt:catalog/policy/fraud-controls-operated-in-finance-under-compliance-strategy
   - mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 21)
 ---
 
 # Outside investigation of fraud implicating the Financial controller

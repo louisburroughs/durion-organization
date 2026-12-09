@@ -6,7 +6,7 @@
 # Kept visible: the export and transfer are scripted and AI maps the data; the
 # role approves the result before the team leaves the vendor. No operation
 # reads the vendor contract or disposes of the vendor's copies.
-# The approver role is a Proposal (accountable role: a role question, parked).
+# The approver role is a Proposal (accountable role: the Delivery engineer, 9 December 2026).
 
 id: "pt:tools/operations/vendor-data-recovery"
 status: draft
@@ -69,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted recovery result, before the data is taken as recovered and the team leaves the vendor."
     open: true
-    open_note: "Approver role is a Proposal (open register, pt-047, parked). Running the scripted export is not gated; only the result is."
+    open_note: "Approver role is a Proposal; the accountable role is the Delivery engineer (open register confirmations, point 3, 9 December 2026). Running the scripted export is not gated; only the result is."
 
   - id: "pt:operation/vendor-data-recovery/approve-vendor-data-recovery"
     purpose: "Approve a drafted recovery result so that the data is taken as recovered."
@@ -109,7 +109,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted recovery result."
     open: true
-    open_note: "Approver role is a Proposal (open register, pt-047, parked)."
+    open_note: "Approver role is a Proposal; the accountable role is the Delivery engineer (open register confirmations, point 3, 9 December 2026)."
 
   - id: "pt:operation/vendor-data-recovery/decline-vendor-data-recovery"
     purpose: "Decline a drafted recovery result so that it does not stand."
@@ -182,5 +182,5 @@ events: []
 
 open_questions:
   - "No event is written: the Legal 11 row has no cross-domain contract on the Product Team side yet."
-  - "The accountable and approving roles are role questions (open register, pt-047), parked."
+  - "The accountable role is the Delivery engineer (open register confirmations, point 3, 9 December 2026); the approving role is still a Proposal."
   - "The recovered data may include personal data; the flag is not reviewed by Data Management & Security."

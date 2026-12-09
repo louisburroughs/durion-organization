@@ -4,7 +4,9 @@
 Checks the JSON Schema, that node ids use the file's prefix and are unique,
 that every edge points at a node defined in some graph, and that every concrete
 journey that is_a an abstract journey matches its shape or lists the difference
-in props.deviations (see "Abstract and concrete journeys" in _schemas/README.md).
+in props.deviations (see "Abstract and concrete journeys" in _schemas/README.md),
+and that a journey's branches, branched uses edges and stage variants agree
+(see "Branches" in the same README).
 Usage: python3 scripts/validate_graphs.py   (needs PyYAML; uses jsonschema if installed)
 """
 import glob, json, pathlib, sys
@@ -51,7 +53,8 @@ for e in edges:
         is_a.setdefault(e["from"], []).append(e["to"])
 uses = {}
 for e in edges:
-    if e.get("type") == "uses" and ":journey/" in e.get("from", ""):
+    # A branched edge is a case inside a journey, not a difference from its shape (see "Branches").
+    if e.get("type") == "uses" and ":journey/" in e.get("from", "") and not (e.get("props") or {}).get("branch"):
         uses.setdefault(e["from"], []).append((e["to"], (e.get("props") or {}).get("stage"), bool((e.get("props") or {}).get("optional"))))
 DEVIATIONS = {"add-capability", "omit-capability", "add-stage", "omit-stage", "move-stage", "slot-unfilled"}
 
@@ -146,6 +149,83 @@ for nid, n in nodes.items():
     for i, d in enumerate(devs):
         if i not in used_devs and d.get("kind") in DEVIATIONS:
             errors.append(f"{nid}: deviation {i + 1} ({d.get('kind')} at '{d.get('stage')}') matches no real difference")
+
+# Branches inside a journey ---------------------------------------------------------
+import re
+journey_uses = {}
+for e in edges:
+    if e.get("type") == "uses" and ":journey/" in e.get("from", ""):
+        journey_uses.setdefault(e["from"], []).append({**(e.get("props") or {}), "to": e["to"]})
+for nid, n in nodes.items():
+    if n["type"] != "Journey":
+        continue
+    props = n.get("props") or {}
+    stages = props.get("stages") or []
+    branches = {}
+    for b in props.get("branches") or []:
+        k = b.get("key", "")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", k) or k in branches:
+            errors.append(f"{nid}: branch key '{k}' is not a unique slug")
+            continue
+        lo, hi = b.get("from_stage"), b.get("to_stage", len(stages))
+        if not b.get("when"):
+            errors.append(f"{nid}: branch {k} has no 'when'")
+        if not (isinstance(lo, int) and isinstance(hi, int) and 1 <= lo <= hi <= len(stages)):
+            errors.append(f"{nid}: branch {k}: stages {lo} to {hi} do not fit the journey's {len(stages)} stages")
+            continue
+        rj = b.get("rejoins", False)
+        if rj is not False and not (isinstance(rj, int) and hi < rj <= len(stages)):
+            errors.append(f"{nid}: branch {k}: rejoins must be false or a stage after {hi}")
+        if not b.get("decision"):
+            warnings.append(f"{nid}: branch {k} is proposed, no decision yet")
+        branches[k] = (lo, hi)
+    used_keys = set()
+    eu = journey_uses.get(nid, [])
+    plain = {(p.get("stage"), p["to"]) for p in eu if not p.get("branch")}
+    for p in eu:
+        k = p.get("branch")
+        if not k:
+            continue
+        if not branches:
+            warnings.append(f"{nid}: uses {p['to']} with branch text but the journey declares no branches")
+            continue
+        if k not in branches:
+            errors.append(f"{nid}: uses {p['to']}: branch '{k}' is not declared")
+            continue
+        used_keys.add(k)
+        lo, hi = branches[k]
+        if not (isinstance(p.get("stage"), int) and lo <= p["stage"] <= hi):
+            errors.append(f"{nid}: uses {p['to']}: stage {p.get('stage')} is outside branch {k} ({lo} to {hi})")
+        if bool(p.get("replaces")) == bool(p.get("adds")):
+            errors.append(f"{nid}: uses {p['to']} on branch {k}: needs exactly one of 'replaces' or 'adds: true'")
+        elif p.get("replaces") and (p.get("stage"), p["replaces"]) not in plain:
+            errors.append(f"{nid}: uses {p['to']} on branch {k}: replaces {p['replaces']}, which is not used unbranched at stage {p.get('stage')}")
+    for k, b in ((b.get("key"), b) for b in props.get("branches") or []):
+        for c in b.get("omits") or []:
+            used_keys.add(k)
+            if k in branches and not any(st is not None and branches[k][0] <= st <= branches[k][1] and to == c for st, to in plain):
+                errors.append(f"{nid}: branch {k} omits {c}, which is not used unbranched in its stages")
+    for num, s in enumerate(stages, 1):
+        seen = set()
+        for v in s.get("variants") or []:
+            k = v.get("branch")
+            if k not in branches:
+                errors.append(f"{nid}: stage {num}: variant for undeclared branch '{k}'")
+                continue
+            used_keys.add(k)
+            if k in seen:
+                errors.append(f"{nid}: stage {num}: two variants for branch {k}")
+            seen.add(k)
+            if not branches[k][0] <= num <= branches[k][1]:
+                errors.append(f"{nid}: stage {num}: variant for branch {k} is outside its stages")
+            for r in v.get("roles") or []:
+                if nodes.get(r, {}).get("type") != "Actor":
+                    errors.append(f"{nid}: stage {num}: variant role {r} is not an Actor node")
+            if sorted(v.get("roles") or []) == sorted(s.get("roles") or []):
+                warnings.append(f"{nid}: stage {num}: variant for branch {k} changes nothing")
+    for k in branches:
+        if k not in used_keys:
+            errors.append(f"{nid}: branch {k} is used by no edge, variant or omits")
 
 for msg in warnings:
     print("warning:", msg)

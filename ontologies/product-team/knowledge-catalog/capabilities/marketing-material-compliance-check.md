@@ -26,7 +26,7 @@ Marketing subdomain, Go-to-Market domain, Product Team, by decision: "Checking a
 
 ## Roles
 
-Not set in the graph. The decision names the Product marketer (`pt:role/product-marketer`) as the role that approves campaigns and, by the open register (pt-048), approves the release of a checked piece; "Product marketer" is a role name and is not agreed. Which role is accountable for this check is a role question (pt-049), parked.
+Accountable: the Product marketer (`pt:role/product-marketer`) (The Board, 9 December 2026: open register confirmations, point 3). The decision names the Product marketer (`pt:role/product-marketer`) as the role that approves campaigns and, by the open register (pt-048), approves the release of a checked piece; "Product marketer" is a role name and is not agreed.
 
 ## How it is done
 
@@ -71,7 +71,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. Settled for mode and provider (open register pt-048): see "How it is done"; the tool design is written (`tools/operations/marketing-material-compliance-check.yaml`). The accountable role stays open (pt-049, a role question).
+1. Settled for mode and provider (open register pt-048): see "How it is done"; the tool design is written (`tools/operations/marketing-material-compliance-check.yaml`). The accountable role (pt-049) was answered on 9 December 2026: the Product marketer.
 2. Which advertising and marketing-consent rules apply, by channel and jurisdiction; the RAG holds no source.
 3. Whether the check also covers material outside campaigns (sales material, launch messages).
 4. What happens to material in circulation that fails a re-check after a flag.

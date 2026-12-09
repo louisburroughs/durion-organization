@@ -14,6 +14,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md (Preparing customers and support for a release)
   - pt:catalog/capability/support-service-design
   - pt:catalog/capability/user-guide-and-help-content-authoring
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 17)
 ---
 
 # Support launch readiness confirmation
@@ -26,13 +27,13 @@ Customer support subdomain, Customer Experience domain, Product Team. (A subdoma
 
 ## Roles
 
-Candidates from the graph; none is agreed.
+Accountable role confirmed by The Board on 9 December 2026 (point 17).
 
 - Accountable: Support specialist (`pt:role/support-specialist`).
 
 ## How it is done
 
-Proposed. Mode: AI-led and human-approved, with deterministic as secondary mode. Provider: in-house. Reason: the checks (the design is agreed, help content is published, the limits are set) run from records; a person confirms readiness, because the launch depends on it.
+Mode: AI-led and human-approved, with deterministic as secondary mode. Provider: in-house. Confirmed by The Board on 9 December 2026 (point 17); realization left to Component sourcing. Reason: the checks (the design is agreed, help content is published, the limits are set) run from records; a person confirms readiness, because the launch depends on it.
 
 ## Starts when
 
@@ -54,7 +55,7 @@ Settled by the decision (open register, pt-109):
 Not settled; each is an open question:
 
 - What "ready" means in full (`pt.undecided.launch-readiness-criteria`; policy content).
-- Which mode and realization the team finally chooses: both are proposals here.
+- Realization is left to Component sourcing (mode, provider and accountable role were confirmed by The Board on 9 December 2026, point 17).
 
 ## Rules it depends on
 

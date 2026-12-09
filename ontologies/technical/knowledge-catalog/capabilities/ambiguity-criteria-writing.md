@@ -14,11 +14,12 @@ sources:
   - tech:catalog/capability/product-ontology-guideline-drafting
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - pt:catalog/policy/domain-agents-propose-stewards-decide
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 28)
 ---
 
 # Ambiguity criteria writing
 
-**Proposal; a candidate capability added by the decision of 9 December 2026 (`FINAL-SET.md` tech-040, Option A).** The role and mode below are Proposals, as that decision's condition requires. Nothing here is agreed.
+**Proposal; a candidate capability added by the decision of 9 December 2026 (`FINAL-SET.md` tech-040, Option A).** The role and mode below are Proposals, as that decision's condition requires. Nothing here is agreed. The Board kept it as `tech-040` set it, role and mode marked as Proposals, on 9 December 2026 (point 28).
 
 Writes the criteria by which a domain agent recognizes an ambiguous or conflicting term or rule (a term with two meanings, two rules that contradict, two maps that disagree), from the ontology engineering methods, so that the ambiguity-detection method has criteria to be tested against. It writes criteria only: it resolves no ambiguity, decides no meaning and approves nothing in any team's catalog.
 

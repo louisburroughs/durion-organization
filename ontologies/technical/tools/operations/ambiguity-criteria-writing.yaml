@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: build
-realization_note: "Proposed by the Technical Team, not decided and not reviewed by Component sourcing: kept with the methods the Technical Team publishes."
+realization_note: "Realization build unconfirmed: not yet reviewed by Component sourcing; kept with the methods the Technical Team publishes. Role and mode stay Proposals as tech-040 set them (CONFIRMATIONS.md point 28)."
 
 operations:
   - id: "tech:operation/ambiguity-criteria-writing/propose-ambiguity-criteria"

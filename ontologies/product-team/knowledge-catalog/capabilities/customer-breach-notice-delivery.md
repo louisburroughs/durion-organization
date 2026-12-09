@@ -16,6 +16,7 @@ sources:
   - bss:catalog/contract/breach-notification
   - pt:catalog/capability/support-request-handling
   - pt:catalog/capability/service-credit-and-refund-decisions
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 16)
 ---
 
 # Customer breach notice delivery
@@ -28,14 +29,14 @@ Customer success & accounts subdomain, Customer Experience domain, Product Team.
 
 ## Roles
 
-Candidates from the graph; none is agreed.
+Accountable role confirmed by The Board on 9 December 2026 (point 16); no role is agreed otherwise.
 
 - Accountable: Customer success partner (`pt:role/customer-success-partner`).
 - Contributing: Support specialist (`pt:role/support-specialist`), who delivers through Customer support and handles customers' replies.
 
 ## How it is done
 
-Proposed. Mode: AI-led and human-approved. Provider: in-house. Reason: AI can prepare the delivery to each affected customer; a person approves that the approved notice goes out as approved, because a wrong or altered notice has legal and customer consequences.
+Mode: AI-led and human-approved. Provider: in-house. Mode, provider and accountable role confirmed by The Board on 9 December 2026 (point 16); realization left to Component sourcing. Reason: AI can prepare the delivery to each affected customer; a person approves that the approved notice goes out as approved, because a wrong or altered notice has legal and customer consequences.
 
 ## Starts when
 

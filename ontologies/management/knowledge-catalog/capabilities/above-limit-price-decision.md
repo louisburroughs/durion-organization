@@ -11,6 +11,7 @@ sources:
   - mgmt:catalog/capability/delegated-limit-setting
   - mgmt:catalog/capability/above-limit-contract-signature
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022)
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 24)
 ---
 
 # Above-limit price decision
@@ -23,9 +24,9 @@ Governance subdomain, Strategy & Governance domain, Management Team. (A subdomai
 
 ## Roles
 
-Candidates from the graph; none is agreed. Which role is accountable is a role question, parked in the Management domain map's open questions.
+Accountable role confirmed by The Board on 9 December 2026 (point 24).
 
-- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`), as for above-limit contract signature (*Proposal*, same reasoning).
+- Accountable: Chief executive officer (`mgmt:role/chief-executive-officer`), as for above-limit contract signature (same reasoning; confirmed by The Board, point 24).
 - Contributing: Corporate secretary (`mgmt:role/corporate-secretary`), for the record of the exception.
 
 ## How it is done

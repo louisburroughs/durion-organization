@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/delegated-contract-signing]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, bss:catalog/capability/signature-routing, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)"]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/context-map.md, bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team, mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance, bss:catalog/capability/signature-routing, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-013)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-017)", ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 27)]
 ---
 
 # Delegated contract signing
@@ -21,7 +21,7 @@ Contract support, in the Legal domain of the Business Support Team (`bss:subdoma
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Delegated contract signatory (`bss:role/delegated-contract-signatory`), "signing external contracts that fall within delegated limits". Which role holds the "Contract support role on Governance's list" is a parked role question (open register, bss-014).
+- Accountable: Delegated contract signatory (`bss:role/delegated-contract-signatory`), "signing external contracts that fall within delegated limits". Which role holds the "Contract support role on Governance's list" is a parked role question (open register, bss-014); this role stands in as owner until bss-014 is answered (The Board, 9 December 2026, point 27).
 - Contributing: Contract counsel (`bss:role/contract-counsel`), "Preparation of the final contract for signature".
 
 ## How it is done

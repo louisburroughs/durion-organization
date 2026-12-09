@@ -92,7 +92,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the calculated allocation is confirmed against the books and may be issued."
     open: true
-    open_note: "Added from open register items mgmt-077 and bss-027. The role that confirms is a candidate (the Financial controller)."
+    open_note: "Added from open register items mgmt-077 and bss-027. The Financial controller is accountable (open register confirmations, point 3, 9 December 2026); whether it also confirms each allocation is open."
 
   - id: "mgmt:operation/calculated-allocation-confirmation/decline-calculated-allocation"
     purpose: "Decline to confirm a calculated allocation, so that nothing is issued and the calculation is made again."

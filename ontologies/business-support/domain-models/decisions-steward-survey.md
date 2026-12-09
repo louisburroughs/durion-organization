@@ -271,3 +271,17 @@ Every unsettled item after the survey knock-on was gathered into one register (`
 | bss-118 | Whether a renegotiation after a held TMLU review needs consensus (Team Management 7) | Yes. A renegotiation after a held TMLU review needs the consensus of the member and the team, as the first TMLU does, and is recorded in Responsibilities & TMLUs. If they cannot agree, the route is the TM 6 route: mediation by a Coaching & Advice member who steps outside the debate, then Governance, then back to the team. (`bss-team-management`) |
 | bss-119 | Whether Contract support drafts financing documents (`bss.undecided.transaction-contract-support-scope`) | Contract support does not draft financing documents; financing counsel, instructed by the named Finance & Investor Relations subdomain, drafts them, Legal advises on request and does not instruct, and `bss.undecided.transaction-contract-support-scope` is retired (`bss-legal`, `mgmt-strategy-governance`). |
 | bss-120 | Whether `bss:capability/legal-constraint-explanation` is widened to advice on financing documents, or a new capability is proposed | Neither widen nor add. `bss:capability/legal-constraint-explanation` stays framed for a team's own work. Legal's contribution to a financing is limited to explaining Durion-side constraints (what a contract obliges, a compliant path), given on request through the existing row to Finance & Investor Relations, whose wording becomes "legal constraint explanation for a financing, on request" instead of "legal advice on financing documents". (`bss-legal`) |
+
+## The open register: points confirmed (9 December 2026)
+
+The Board answered the open register's points to confirm on 9 December 2026 (`ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md`); the rows below are those that touch this team's files.
+
+| Point | Question | Decision |
+| --- | --- | --- |
+| 1 | `validate_tools.py`: an operation may name one of its capability's declared secondary modes (`mode:` on the operation) and is checked against that mode (`mgmt-082`). | Confirmed (A). |
+| 4 | The per-mode approval rule of the tool design. | A: stays a Technical Team proposal awaiting the Standards subdomain; the decisions resting on it (`mgmt-064`, `bss-078`, `pt-070`) stand. |
+| 6 | `record-official-mail-item` names the deterministic secondary mode (`mgmt-083`), `issue-walk-invitation` the ai-autonomous one (`bss-047`), `approve-irreversible-or-outward-effect` the ai-led-human-approved one (`mgmt-082`). | Confirmed for all three (A). |
+| 9 | `pt:capability/tmlu-negotiation precedes` re-pointed to `bss:capability/disagreement-mediation` (`bss-085`). | Confirmed (A). |
+| 15 | The owning agents' readings for `pt-079`, `pt-077`, `pt-111`, `bss-103`, `bss-102`, `bss-049`, `bss-035`. | Confirmed for all seven (A). |
+| 27 | `bss:capability/delegated-contract-signing`: `bss:role/delegated-contract-signatory` as owner. | A: stands in until `bss-014` is answered; realization buy unconfirmed. |
+| 3 (roles) | Accountable role of `mgmt:capability/calculated-allocation-confirmation` (bss-028, raised here). | `mgmt:role/financial-controller` (A); the role stays a candidate. |

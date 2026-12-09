@@ -18,7 +18,7 @@ mode: "human-only"
 provider: "third-party"
 
 realization: manual
-realization_note: "Not proposed by the Technical Team (Component sourcing) yet: written by Risk & Compliance with the capability; a sourcing proposal is still to be made."
+realization_note: "Realization manual confirmed by The Board on 9 December 2026 (CONFIRMATIONS.md point 21)."
 
 operations:
   - id: "mgmt:operation/controller-fraud-outside-investigation/hand-over-engagement-request"

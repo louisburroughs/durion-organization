@@ -29,7 +29,7 @@ Accounting & financial reporting subdomain, Finance & Investor Relations domain,
 
 Candidates from the graph; none is agreed.
 
-- Accountable: Financial controller (`mgmt:role/financial-controller`), the owner of the neighbouring profit participation rule-setting. Candidate only: no source names who confirms.
+- Accountable: Financial controller (`mgmt:role/financial-controller`) (The Board, 9 December 2026: open register confirmations, point 3). The role itself is a candidate and not agreed.
 - Business Support's Profit participation calculator reviews and returns the calculated allocation; it does not confirm.
 
 ## How it is done
@@ -56,7 +56,7 @@ Not settled; each is an open question:
 - What "confirmed against the books" tests: no source records the comparison.
 - Whether a declined confirmation needs a stated reason, and how long the calculation may be repeated.
 - Whether an allocation ever names a member (cross-domain contract, open question 3).
-- Who confirms, as a role (the Financial controller is the graph's candidate owner only).
+- Whether the Financial controller (accountable, chosen 9 December 2026) also confirms each allocation, or another role does.
 
 ## Rules it depends on
 

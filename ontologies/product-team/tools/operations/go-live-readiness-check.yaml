@@ -6,8 +6,8 @@
 # Kept visible: no operation rehearses recovery, sets a requirement or target,
 # or changes monitoring. The checks run without an approval; only the go-live
 # itself is approved, before the product serves its first customers.
-# The approver role is a Proposal (the accountable and approving roles are role
-# questions, parked).
+# The approver role is a Proposal (the accountable role is the Site reliability
+# engineer, 9 December 2026).
 
 id: "pt:tools/operations/go-live-readiness-check"
 status: draft
@@ -78,7 +78,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted go-live, before the product serves its first customers."
     open: true
-    open_note: "The approver role is a Proposal (open register, pt-044, parked). Running the checks is not gated; only the go-live is."
+    open_note: "The approver role is a Proposal; the accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026). Running the checks is not gated; only the go-live is."
 
   - id: "pt:operation/go-live-readiness-check/approve-go-live"
     purpose: "Approve a drafted go-live so that the product may serve its first customers."
@@ -121,7 +121,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted go-live."
     open: true
-    open_note: "Approver role is a Proposal (open register, pt-044, parked)."
+    open_note: "Approver role is a Proposal; the accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026)."
 
   - id: "pt:operation/go-live-readiness-check/decline-go-live"
     purpose: "Decline a drafted go-live so that the product does not serve its first customers."
@@ -195,6 +195,6 @@ operations:
 events: []
 
 open_questions:
-  - "The accountable and approving roles are role questions (open register, pt-044), parked."
+  - "The accountable role is the Site reliability engineer (open register confirmations, point 3, 9 December 2026); the approving role is still a Proposal."
   - "The approved backup and recovery requirements are not written; until they are, the check runs against the team's own recorded targets, whose place is open."
   - "Realization is for Component sourcing to propose."

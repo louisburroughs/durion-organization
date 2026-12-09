@@ -233,3 +233,18 @@ Every unsettled item after the survey knock-on was gathered into one register (`
 | tech-078 | A&S 14: being told of a late method is not extended to late tooling (`mandatory-change-tooling` open question 8) | Extend: when the tooling for a mandatory change (`tech:capability/mandatory-change-tooling`) cannot be ready by the date, Shared services management is told on the same row as for a late method, and open question 8 of that contract is closed; the tooling still binds only if approved as a standard (`tech-architecture-standards`, `tech-delivery-practices-tooling`). |
 | tech-079 | PE 5: the reply to the origin team when `innovation-generalization` reports the outcome and credit back to Local innovation | Option B (decided together with pt-075): the reply to the origin team and the credit back to Local innovation are sent by `tech:capability/product-team-innovation-intake`, used at stage 5 of `tech:journey/innovation-generalization-and-validation`, which answers contract open question 2 of `innovation-generalization`. One sender; no new capability `innovation-outcome-reporting`. Decided by The Board's choice. |
 | tech-081 | Two-sided hand-offs: the `parallel_with` edge between `pt:capability/contract-signature-routing` and `bss:capability/signature-routing`, and the Technical service-agreements row (SO 10) with no cross-domain contract | Same as mgmt-076, Option B: the party to the service-agreements row (SO 10) is `tech:subdomain/packaging-dissemination` through `tech:capability/technical-service-offering`, with one cross-domain contract naming that capability as the Technical side; the agreement names the subdomain that provides each service; Business Support's side stays `bss:subdomain/service-catalog-service-levels`. Decided by The Board's choice. |
+
+## The open register: points confirmed (9 December 2026)
+
+The Board answered the open register's points to confirm on 9 December 2026 (`ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md`); the rows below are those that touch this team's files.
+
+| Point | Question | Decision |
+| --- | --- | --- |
+| 1 | `validate_tools.py`: an operation may name one of its capability's declared secondary modes (`mode:` on the operation) and is checked against that mode (`mgmt-082`). | Confirmed (A). |
+| 2 | `validate_tools.py`: an approver may be stated in words with no role id (`pt-039`); also used on `mgmt:operation/sales-tax-oversight/record-sales-tax-difference-decision`. | Confirmed (A). |
+| 4 | The per-mode approval rule of the tool design. | A: stays a Technical Team proposal awaiting the Standards subdomain; the decisions resting on it (`mgmt-064`, `bss-078`, `pt-070`) stand. |
+| 7 | `tech:operation/mandatory-change-tooling/query-tooling-check-result` renamed `read-tooling-check-result`. | Confirmed (A). |
+| 12 | `mgmt-065`: the branch of `mgmt:journey/suspected-financial-fraud` held as `props.branch` on an edge and in the stage gaps of stages 4 to 6. | A: kept; the Technical Team (Knowledge Engineering) is asked to propose a way to show a branch in a journey. |
+| 14 | Stages inserted with no roles (`mgmt-032`, `tech-071`, `tech-072 (b)`). | A: kept with no roles; their roles are added to the parked role questions (Management domain map open question 13). |
+| 28 | `tech:capability/ambiguity-criteria-writing`. | A: kept as `tech-040` set it (role and mode marked as Proposals); realization build unconfirmed. |
+| 12 (follow-up) | How to show a branch in a journey (`reviews/journey-branches.md`). | A: option B adopted as a Technical Team proposal, not an approved standard; applied to `mgmt:journey/suspected-financial-fraud` only; the other candidate journeys are unchanged. |

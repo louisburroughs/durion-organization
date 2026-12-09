@@ -12,6 +12,7 @@ sources:
   - pt:catalog/capability/product-launch-coordination
   - pt:catalog/contract/product-launch-coordination
   - pt:catalog/contract/billing-service-configuration
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 18)
 ---
 
 # Sales readiness confirmation
@@ -24,13 +25,13 @@ Sales & customer contracts subdomain (`pt:subdomain/sales-customer-contracts`), 
 
 ## Roles
 
-Candidates; none is agreed.
+Accountable role confirmed by The Board on 9 December 2026 (point 18).
 
 - Accountable: Account executive (`pt:role/account-executive`), which the graph already names for "Sales readiness for the release" on Product launch coordination.
 
 ## How it is done
 
-Candidate. Mode: AI-assisted. Provider: in-house. Mode reason (**Proposal**): "Sales readiness is a person's explicit confirmation that the team can sell the release; AI tracks the checklist of conditions (agreed plans and prices, accepted billing hand-over, approved material) and drafts nothing that stands as the confirmation." Component sourcing has not been asked for a realization.
+Mode: AI-assisted. Provider: in-house. Confirmed by The Board on 9 December 2026 (point 18); realization left to Component sourcing. Mode reason: "Sales readiness is a person's explicit confirmation that the team can sell the release; AI tracks the checklist of conditions (agreed plans and prices, accepted billing hand-over, approved material) and drafts nothing that stands as the confirmation." Component sourcing has not yet reviewed a realization.
 
 ## Starts when
 
@@ -72,5 +73,5 @@ Not settled; each is an open question:
 ## Open questions
 
 1. What conditions beyond the accepted billing hand-over make sales ready.
-2. Which role confirms sales readiness (the graph names the Account executive as a candidate).
+2. (Answered: the Account executive is accountable, confirmed by The Board on 9 December 2026, point 18.)
 3. How a launch that does not sell (for example a release with no new plan or price) is recognised, so that the billing condition does not apply to it.

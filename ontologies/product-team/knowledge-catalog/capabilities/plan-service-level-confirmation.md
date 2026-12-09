@@ -12,6 +12,7 @@ sources:
   - pt:catalog/capability/plan-and-subscription-design
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-052)
+  - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 19)
 ---
 
 # Plan service level confirmation
@@ -26,11 +27,11 @@ Subdomain **SRE** (`pt:subdomain/sre`), in the Product Team's **Product Developm
 
 ## Roles
 
-All roles are candidates. None is agreed. *Proposal:* the Site reliability engineer (`pt:role/site-reliability-engineer`), accountable and approver, as for Reliability monitoring.
+Confirmed by The Board on 9 December 2026 (point 19): the Site reliability engineer (`pt:role/site-reliability-engineer`), accountable and approver, as for Reliability monitoring.
 
 ## How it is done
 
-*Proposal* (the open register fixes the capability, its place and its edge; mode and provider are proposed here):
+Mode and provider confirmed by The Board on 9 December 2026 (point 19); the open register fixes the capability, its place and its edge:
 
 - **Mode:** AI-led and human-approved, with deterministic as the secondary mode.
 - **Provider:** in-house.
@@ -78,5 +79,5 @@ No journey stage uses it in the graph yet; it is a precondition of `pt:capabilit
 
 1. **How the confirmation reaches Pricing & subscriptions.** The decision draws the edge but no context-map row. Needs agreement from `pt-go-to-market`.
 2. **What the confirmation holds.**
-3. **The roles and the mode** are Proposals.
-4. **Realization** is for Component sourcing to propose.
+3. **The roles and the mode** were confirmed by The Board on 9 December 2026 (point 19).
+4. **Realization** is left to Component sourcing (not yet reviewed).

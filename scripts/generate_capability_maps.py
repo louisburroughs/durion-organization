@@ -268,10 +268,14 @@ def render_journeys(g, nodes, team, used):
     journeys = [n for n in g["nodes"] if n["type"] == "Journey" and n not in shapes]
     shape_of = {e["from"]: e["to"] for gg in ALL.values() for e in gg["edges"] if e["type"] == "is_a" and ":journey/" in e["from"]}
     home = {e["from"]: e["to"] for e in g["edges"] if e["type"] == "relates_to" and e["from"].startswith(f"{prefix}:journey/") and (e.get("props") or {}).get("home")}
-    uses = {}
+    uses, branched = {}, {}
     for e in g["edges"]:
         if e["type"] == "uses" and e["from"].startswith(f"{prefix}:journey/"):
-            uses.setdefault((e["from"], (e.get("props") or {}).get("stage")), []).append(e["to"])
+            ep = e.get("props") or {}
+            if ep.get("branch"):
+                branched.setdefault((e["from"], ep.get("stage")), []).append((ep["branch"], e["to"], ep.get("replaces")))
+            else:
+                uses.setdefault((e["from"], ep.get("stage")), []).append(e["to"])
 
     def name(i):
         n = nodes[i]
@@ -314,9 +318,18 @@ def render_journeys(g, nodes, team, used):
             else:
                 out += [f"- **Shape:** {cell(nodes[shape]['label'])} (`{shape}`). Differences from the shape are listed per stage: *decided* or *proposed* (no decision yet).",
                         "", "| # | Stage | Capabilities | Roles | Differences from the shape |", "| --- | --- | --- | --- | --- |"]
+            for b in pr.get("branches") or []:
+                to = f"stages {b['from_stage']} to {b.get('to_stage', len(pr.get('stages') or []))}"
+                back = f", then rejoins at stage {b['rejoins']}" if b.get("rejoins") else ""
+                state = "decided: " + cell(b["decision"]) if b.get("decision") else "proposed"
+                out.append(f"- **Branch** *{b['key']}*: {cell(b['when'])} ({to}{back}; {state}). Its route is shown in the stages as *{b['key']}:*.")
             for i, s in enumerate(pr.get("stages") or [], 1):
                 cs = ", ".join(name(c) for c in uses.get((j["id"], i), [])) or "–"
+                for key, c, rep in branched.get((j["id"], i), []):
+                    cs += f"<br>*{key}:* {name(c)}" + (f" in place of {name(rep)}" if rep else " as well")
                 rs = ", ".join(name(r) for r in s.get("roles") or []) or "–"
+                for v in s.get("variants") or []:
+                    rs += f"<br>*{v['branch']}:* " + (", ".join(name(r) for r in v.get("roles") or []) or "–")
                 st = cell(s["name"]) + (f"<br>*Gap:* {cell(s['gap'])}" if s.get("gap") else "")
                 if not shape:
                     out.append(f"| {i} | {st} | {cs} | {rs} |")

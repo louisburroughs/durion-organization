@@ -3,7 +3,7 @@
 # Written from pt:catalog/contract/plan-service-level-confirmation, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
-# Mode, provider and roles are Proposals (the open register fixes the capability,
+# Mode, provider and roles confirmed by The Board on 9 December 2026, point 19 (the open register fixes the capability,
 # its place in SRE and its edge). Kept visible: no operation measures
 # reliability, sets a target or agrees a plan.
 
@@ -19,7 +19,7 @@ mode: "ai-led-human-approved"
 provider: "in-house"
 
 realization: not_decided
-realization_note: "Component sourcing gives the proposal; none made yet."
+realization_note: "Not yet reviewed by Component sourcing: realization left to Component sourcing (confirmed by The Board on 9 December 2026, point 19)."
 
 operations:
   - id: "pt:operation/plan-service-level-confirmation/propose-plan-service-level-confirmation"
@@ -67,7 +67,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted confirmation, before it counts as the plan's confirmation."
     open: true
-    open_note: "Proposal: mode and approver role. Contract open question 1: no context-map row from Pricing & subscriptions to SRE."
+    open_note: "Mode and approver role confirmed by The Board (point 19). Contract open question 1: no context-map row from Pricing & subscriptions to SRE."
 
   - id: "pt:operation/plan-service-level-confirmation/approve-plan-service-level-confirmation"
     purpose: "Approve a drafted confirmation so that the plan's service levels count as confirmed."
@@ -104,7 +104,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted confirmation."
     open: true
-    open_note: "Proposal: approver role."
+    open_note: "Approver role confirmed by The Board (point 19)."
 
   - id: "pt:operation/plan-service-level-confirmation/decline-plan-service-level-confirmation"
     purpose: "Decline a drafted confirmation so that the plan's service levels are not confirmed."
@@ -178,4 +178,4 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row carries the confirmation from SRE to Pricing & subscriptions (option B was not chosen)."
-  - "Mode, provider and roles are Proposals."
+  - "Mode, provider and roles confirmed by The Board on 9 December 2026 (point 19)."
