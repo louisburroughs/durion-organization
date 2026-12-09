@@ -25,6 +25,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15)
 ---
 
 # Non-payment service stop: capability contract

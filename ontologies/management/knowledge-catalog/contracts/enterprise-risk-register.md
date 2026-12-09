@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 ---
 
 # Enterprise risk register: capability contract
@@ -34,6 +35,7 @@ Promises every domain and team that a risk it reports in its own terms is record
 | A risk report | A risk in the reporter's own terms: delivery, financial, technical, security or aggregate people risk; a Product Team's AI agent risk; supplier, continuity or fraud risk | The reporting domain or team (context-map rows into Enterprise risk; graph edges). Open: which links are agreed (entry, open question 5) | no; people risk in aggregate only | always |
 | The report after customer data loss without a security breach | A first report as soon as the loss is known, and a final report at the end with the actions the Product Team has taken (steward survey Risk & Compliance 4) | SRE (Product Team) (context map; decision) | Open: flagged yes until it is decided whether the report may identify a customer | when such a loss has happened |
 | A team's approved risk report for the cycle | The team's own risk for the cycle, or "no risk" when there is none, with its residual key-person dependency and its continuity input (responsibilities only), approved under the team's own rules and pushed on approval | Each team's Team Management, and the Technical Team's technical risk reporting (steward survey Risk & Compliance 5). The rows are not yet in the context maps | no; people risk only in this report and in aggregate | once per cycle |
+| The risk of an accepted exception or an open shortfall | That an exception to an approved standard, or a shortfall against one, carries a risk (steward survey Shared Operations 3) | Standards (`mgmt:capability/standards-exception-and-non-conformance-handling`). Open: no context-map row yet | no | when Standards accepts an exception or records a shortfall |
 | Financial exposure | A funding gap or commitment an approved cash forecast shows | Capital planning (cross-domain contract) | no | when reported |
 | Product and delivery risk | The risk that comes with a determination that a team is failing | Product portfolio management (cross-domain contract) | no | when reported |
 | Revenue concentration exposure | The exposure from dependence on large clients and key accounts | Enterprise risk (`mgmt:capability/revenue-concentration-monitoring`) | Open, as that contract | when measured |
@@ -66,6 +68,7 @@ Promises every domain and team that a risk it reports in its own terms is record
 9. Each team's approved report for the cycle is recorded once, and a report that says "no risk" is recorded as such, so the register tells a team with no risk from a team that has not reported; the team's residual key-person dependency and continuity input are recorded from that report only ("A team's approved report for the cycle is recorded, including one that says no risk"; steward survey Risk & Compliance 5).
 10. People risk enters the register only through a team's approved report or Aggregate people-risk reporting, in aggregate; a group too small to hide a person arrives merged into a larger one, or withheld with the reason, and the reason is recorded; named health and safety evidence and named control-test evidence are never recorded here, since they are kept inside Human Resources ("A group too small to hide a person is recorded only as merged or withheld with its reason"; steward survey Risk & Compliance 7).
 11. Every risk to be assessed, a candidate limit or a revenue concentration included, is entered here first (steward survey Risk & Compliance 6; `mgmt:catalog/contract/risk-assessment-and-treatment`).
+12. The risk of an exception to an approved standard that Standards has accepted, or of a shortfall against one that stays open, is entered here when Standards reports it ("The risk of an accepted exception is entered in the register"; steward survey Shared Operations 3).
 
 ## Error behaviour
 

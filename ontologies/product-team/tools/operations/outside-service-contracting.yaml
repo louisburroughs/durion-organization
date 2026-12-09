@@ -51,12 +51,17 @@ operations:
         personal_data: false
         required: always
         note: "Read first; a shared vendor that covers the need is considered first, but the team is not bound to it (steward survey, Finance 13)."
+      - fact: "The hosting or provider Product engineering chose as an architecture choice, to be bought here"
+        from: "pt:subdomain/product-engineering"
+        personal_data: false
+        required: conditional
+        note: "When the contract is for hosting or a provider chosen there (steward survey, Product Development 16). No context-map row yet."
     outputs:
       - fact: "The request for a contract, with the deal facts"
         to: "open"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 5, 7]
+    guarantees: [1, 5, 7, 9]
     errors:
       - "pt.not-ready.outside-service-engagement-not-decided"
       - "pt.undecided.vendor-contract-handover-not-agreed"
@@ -147,7 +152,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: the limit has no value. Decided (Finance 11): this operation calls the one check of the limit against the value in the service catalog and keeps no check of its own; which capability holds that check is not recorded."
+    open_note: "Contract open question 4: the limit has no value. Decided (Finance 11; Service Management 7): this operation calls the one check of the limit in bss:capability/signature-routing, against the value in the service catalog, and keeps no check of its own."
 
   - id: "pt:operation/outside-service-contracting/hand-over-contract-for-signature"
     purpose: "Pass the agreed contract on for signature: under the delegated authority within the limit, to the Management Team above it."
@@ -178,7 +183,6 @@ operations:
     errors:
       - "pt.not-ready.contract-terms-not-agreed"
       - "bss.undecided.delegated-limit-values"
-      - "pt.undecided.delegated-signatory-not-named"
       - "pt.undecided.vendor-contract-handover-not-agreed"
     permission: "pt:permission/outside-service-contracting/hand-over-contract-for-signature"
     callers:
@@ -187,7 +191,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 and 3: which subdomain routes a vendor contract for signature, who signs within the limits, and the route above them."
+    open_note: "Contract open question 3: the route above the limits. Settled (Legal 1; Service Management 7): signature routing in Contract support (bss:capability/signature-routing) holds the one check and returns the draft; within the limit a Contract support role on Governance's list of signatories signs, so the signatory-not-named error no longer applies."
 
   - id: "pt:operation/outside-service-contracting/withdraw-contract"
     purpose: "Record that the team or the provider has withdrawn before signature."

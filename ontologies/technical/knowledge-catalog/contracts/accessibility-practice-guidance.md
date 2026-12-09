@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
 ---
 
 # Accessibility practice guidance: capability contract

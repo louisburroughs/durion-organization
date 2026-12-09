@@ -168,7 +168,6 @@ operations:
       - "bss.declined.own-hire-does-not-fit-budget"
       - "mgmt.not-found.role-not-published"
       - "mgmt.undecided.hiring-procedures-not-defined"
-      - "bss.undecided.own-hire-outside-corporate-procedures"
       - "bss.undecided.own-vacancy-opening-step"
     permission: "bss:permission/vacancy-definition/request-vacancy-opening"
     callers:

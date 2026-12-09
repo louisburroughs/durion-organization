@@ -11,8 +11,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate capability and mode)
 # rules: mgmt:catalog/policy/outside-communications-in-the-corporations-name,
 #        mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
-# Not covered, because undecided: who approves a breach notice outside a declared emergency; whether a notice
-# to an authority is approved here or is Compliance's dealing with regulators; who approves (the Brand and
+# Decided in Data Management & Security 7 (ontologies/business-support/domain-models/decisions-steward-survey.md):
+# a breach notice is approved in Privacy and data protection; only public messages are approved here.
+# Not covered, because undecided: who approves (the Brand and
 # communications steward or the CEO); how the two halves of the disclosure gate combine; whether a team may
 # adapt the approved message; correction of a released message; what law requires of a breach notice.
 # See Open questions in capabilities/emergency-communications-coordination.md.
@@ -21,9 +22,8 @@ Feature: Emergency communications coordination
 
   Scenario: In a declared emergency, what Durion says outside is coordinated and approved for every audience
     Given Enterprise risk has declared an emergency
-    And a personal data breach is part of the emergency
-    When notices and messages are prepared for the outside audiences that need them
-    Then each message is coordinated and approved in Brand & corporate communications
+    When public messages are prepared for the outside audiences that need them
+    Then each public message is coordinated and approved in Brand & corporate communications
     And a record of what was said, and to which audience, is kept for the review of the emergency
 
   Scenario: A message that is not approved, or has not passed the disclosure gate, does not leave
@@ -45,9 +45,9 @@ Feature: Emergency communications coordination
     Then no approval is sought from Brand & corporate communications
     And the message stays the team's own
 
-  Scenario: Approving a breach notice does not decide whether to notify
+  Scenario: A breach notice is approved in Privacy and data protection, not here
     Given a personal data breach is part of a declared emergency
-    And the Privacy officer has not recorded a decision to notify
-    When a notice is brought for approval
-    Then no notice is approved as a notification
+    When a notice to an authority or to affected individuals is brought for approval
+    Then no notice is approved here
+    And the notice is approved in Privacy and data protection
     And whether to notify stays the Privacy officer's decision

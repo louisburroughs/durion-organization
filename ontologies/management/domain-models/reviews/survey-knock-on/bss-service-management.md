@@ -93,3 +93,21 @@ Pass 1 for `bss-service-management`, from the rows "Service Management 1" to "Se
 | Service Management 3 | No file this domain owns changes (outside coaching sits in Coaching & Advice). |
 | Service Management 8, 9 | Same as Data Management & Security 6 and Financial Advisory 19, which carry them. |
 | All | Neither `scripts/validate_catalog.py` nor `scripts/validate_tools.py` was run, because this agent has no shell. The edits add no error codes, keep every guarantee number used in a tool design defined in its contract (guarantee 7 was added to `service-catalog-publication`), and cite only existing paths. Pass 2 should run both checks. |
+
+## Pass 2: rows from other domains
+
+Rows addressed to `bss-service-management` in the other agents' notes files. Paths are relative to `ontologies/business-support/`. The earlier run had already carried most rows; this run read each file and found them in place. The ` (applied)` marks were not written into the other agents' notes files (this run edits only Service Management's files and this file), so the main session should copy the outcomes below into those rows.
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| `bss-coaching-advice` | CA 4 | knowledge-catalog/{capabilities,specifications,contracts}/service-request-intake.*; tools/operations/service-request-intake.yaml; service-catalog-publication.* | Coaching & Advice services listed with request routes; requests routed; a person asks and AI only drafts; new team accepts start-up facilitation by asking; request closes when help ends. Already in place from the earlier run (applied) |
+| `bss-marketing-analytics-enablement` | MAE 13, 14 | knowledge-catalog/{capabilities,specifications,contracts}/service-level-definition.*; tools/operations/service-level-definition.yaml | Level requires an approved review (exception, precondition 2, guarantee 7, scenario, tool note); provisional level before the agreement is in force (guarantee 8, scenario). Already in place (applied) |
+| `bss-people-enablement` | PE 1 | service-request-intake.* | Screening does not pass through intake; scenario and guarantee 8 in place (applied) |
+| `bss-people-enablement` | PE 1 | service-usage-recording.* | Records a screening after delivery with no candidate data; scenario, guarantee 7, tool input in place (applied) |
+| `bss-people-enablement` | PE 5 | service-catalog-publication.* | Lists the service only; no publishing or versioning of materials; scenario, guarantee 4, tool note in place (applied) |
+| `bss-people-enablement` | PE 6 | service-satisfaction-measurement.* | Not used for feedback on the people-practice materials; screeners out of scope; scenario, guarantee 4, tool note in place (applied) |
+| `bss-team-management` | TM17 to TM20 | Service Management's own files | Not applied: the row names no file or exact change; usage records already take the team and the service only (Team Management other 17, in place in service-usage-recording.* and service-satisfaction-measurement.*) |
+| `mgmt-shared-operations` | SO10 | service-catalog-publication.*, service-level-definition.* | Technical Team drafts its service levels and is a party; the catalog lists its services; in place (applied). Needs agreement from `tech-experimentation-innovation` |
+| `mgmt-shared-operations` | SO11 | none | Not applied: the row names the Team process improvement contracts, which sit in Team Management, and no exact change in a Service Management file; the adopt-or-decline step is the providing team's. The reports' own context-map row is for the cartographers |
+| `pt-finance` | Finance 11 | delegated-limits-publication.* | Publishes the limit values the one check reads; guarantee 8 and tool note in place (applied) |
+| `bss-marketing-analytics-enablement` and `bss-people-enablement` | MAE 13 (graph row 13); PE 6 (graph row) | none | Graph edges for the Business Support knowledge-steward, not files of this domain; not applied here |

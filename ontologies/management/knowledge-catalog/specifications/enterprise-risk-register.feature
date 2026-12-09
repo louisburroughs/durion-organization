@@ -8,7 +8,8 @@
 #          ontologies/management/knowledge-graph/graph.yaml,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 4),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
 # rules: none in the catalog; the context-map pattern and the decisions above
 # Not covered, because undecided: the enterprise risk taxonomy itself; what the review afterwards tests and
 # what happens to an entry found wrong; a report over a link no context map records; risk signals passed out
@@ -73,3 +74,9 @@ Feature: Enterprise risk register
     Then the group is recorded only as merged into a larger one, or as withheld
     And when it is withheld, the reason given to Enterprise risk is recorded
     And no named health and safety or control-test evidence is recorded in the register
+
+  Scenario: The risk of an accepted exception is entered in the register
+    Given Standards has accepted a team's exception to an approved standard
+    When Standards reports the risk of the exception to Enterprise risk
+    Then the risk is recorded in the enterprise risk taxonomy
+    And the report is kept as Standards gave it

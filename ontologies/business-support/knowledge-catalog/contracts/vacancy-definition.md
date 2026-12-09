@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
 ---
 
 # Vacancy definition: capability contract
@@ -74,7 +75,6 @@ Promises the Business Support Team that a vacancy is opened for it only on its o
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
 | The vacancy is asked to be opened and the team has not agreed the role description | `bss.not-ready.role-description-not-approved` | The vacancy is not asked to be opened (guarantee 3) | Take the draft to the team's consensus decision |
 | The team does not agree the role description | `bss.declined.role-description-not-accepted` | The draft does not stand | Change the draft and propose it again |
-| The vacancy does not fit corporate personnel and budget procedures | `bss.undecided.own-hire-outside-corporate-procedures` | Open: the procedures are not defined | Stops and raises the open question |
 | It is not decided whether opening the vacancy needs a Management Team step, or of whom the opening is asked | `bss.undecided.own-vacancy-opening-step` | Open: no context-map row and no cross-domain contract carries a Business Support vacancy | Stops and raises the open question (Open questions, 1 and 2) |
 | A vacancy is looked for and none has been opened for the team | `bss.not-ready.own-vacancy-not-opened` | Nothing is returned as an opened vacancy | Define the vacancy and ask for it to be opened |
 | The team withdraws or changes a vacancy, or a framework changes while it is open | `bss.undecided.own-vacancy-withdrawn-or-changed` | Open | Stops and raises the open question (entry, open question 8) |

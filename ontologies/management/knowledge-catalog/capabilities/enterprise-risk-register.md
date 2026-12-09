@@ -9,6 +9,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 7)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/domain-map.md (Risk & Compliance, Enterprise risk; Organizational well-being; Decisions from review, customer data loss report and AI agents' risk)
   - ontologies/management/domain-models/context-map.md (rows into Enterprise risk; All domains to Risk & Compliance)
   - ontologies/management/domain-models/journey-map.md
@@ -53,6 +54,8 @@ Settled by a recorded statement or decision:
 - People risk is taken in aggregate only; a fact about one person is not recorded (domain map, Organizational well-being).
 - A Product Team's report of its own AI agents' risk is recorded as its other product risk is (Decisions from review, "Who watches the risk from AI agents...").
 - A Product Team's report after customer data is lost or corrupted without a security breach is received here (Decisions from review, "Which Management subdomain receives the report...").
+
+- The risk of an exception to an approved standard that Standards accepts, or of a shortfall against one that stays open, is entered here when Standards reports it (steward survey Shared Operations 3). No context-map row carries it yet.
 
 Not settled; each is an open question:
 

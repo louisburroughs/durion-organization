@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
 ---
 
 # Hiring under corporate procedures: capability contract
@@ -67,7 +68,6 @@ Promises the Business Support Team that the person it selected for itself, and n
 | A hand-over is asked for and the team has not selected a candidate by consensus | `bss.not-ready.own-member-not-selected` | Nobody is handed over | Take the selection to the team's consensus decision. Where a selection the team cannot reach by consensus then goes is in the Consensus decision-making contract, guarantee 8 (decision of 5 December 2026: Business Support's consensus facilitation first, then escalation to the Management Team). Settled; no longer open: an outcome reached that way cannot be handed over as the team's selection. It only returns the matter to the team, as direction, and nobody is handed over for employment on the outcome of an escalation alone: the team must first reach consensus on a candidate itself (guarantee 2). What happens if the team still cannot reach consensus is not recorded (that contract, open question 10) |
 | No vacancy has been opened within corporate hiring procedures | `bss.not-ready.own-vacancy-not-opened` | Nobody is handed over | Define the vacancy (`bss:capability/vacancy-definition`) and have it opened within the hiring procedures |
 | The role is not in the published role and pay frameworks | `mgmt.not-found.role-not-published` | Nobody is handed over | See the Management Team's role and pay frameworks contract |
-| The hire does not fit corporate personnel and budget procedures | `bss.undecided.own-hire-outside-corporate-procedures` | Open: the procedures are not defined | Stops and raises the open question |
 | No hiring procedures are published yet | `mgmt.undecided.hiring-procedures-not-defined` | Open | Stops and raises the open question |
 | After the hand-over, a published condition of employment is not met | `mgmt.declined.published-condition-not-met`, passed on from intake | The person is not placed in the team (guarantee 4) | The team decides what to do with its vacancy; Open |
 | After the hand-over, the selected person withdraws or declines the offer | `mgmt.withdrawn.selected-person-withdrew`, passed on from intake | Open | Open (entry, open question 6) |
@@ -106,7 +106,7 @@ Dependencies on Member selection, Consensus decision-making and Vacancy definiti
 1. No context-map row carries the selected hire from Membership & hiring (Business Support Team) to Talent acquisition, or the hire approval and the employee back. No cross-domain contract was written and the tool design has no event.
 2. Settled; no longer open: there is no budget confirmation to carry (decision of 5 December 2026, Management domain map, Decisions from review). The number is kept so that references to the questions below still hold.
 3. Settled; no longer open: no budget confirmation is a condition of the hand-over (same decision; precondition 3 was removed). The number is kept so that references to the questions below still hold.
-4. Corporate personnel and budget procedures are not defined, so a hire that does not fit them has no outcome.
+4. Settled; no longer open as an error of this capability: corporate procedures bind at intake only once published as conditions, and a hire that fails one is declined there (`mgmt.declined.published-condition-not-met`, above). The code `bss.undecided.own-hire-outside-corporate-procedures` is withdrawn here, as the Product Team's mirror is (steward survey, Product Team Management 2, carried by `pt-management`). The number is kept so that references still hold.
 5. What the team does when a hire is declined at intake, the person withdraws, or the team changes its selection after the hand-over.
 6. What the team is told with a decline beyond the condition it rests on is open in the intake contract; guarantee 4 assumes only that the decline and its condition reach the team.
 7. When a person counts as placed in the team (hand-back, start date, first day) is not recorded (New-hire intake entry, open question 7).

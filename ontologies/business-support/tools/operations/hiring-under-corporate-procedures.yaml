@@ -59,7 +59,6 @@ operations:
       - "bss.not-ready.own-member-not-selected"
       - "bss.not-ready.own-vacancy-not-opened"
       - "mgmt.not-found.role-not-published"
-      - "bss.undecided.own-hire-outside-corporate-procedures"
       - "mgmt.undecided.hiring-procedures-not-defined"
     permission: "bss:permission/hiring-under-corporate-procedures/check-hire-readiness"
     callers:
@@ -68,7 +67,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 4: corporate personnel and budget procedures are not defined, so fit with them cannot be checked."
+    open_note: "Corporate procedures bind at intake only once published as conditions (Product Team Management 2); this operation no longer reports a fit with them. No hiring procedures are published yet."
 
   - id: "bss:operation/hiring-under-corporate-procedures/hand-over-selected-hire"
     purpose: "Hand the team's selected hire over to the Management Team for employment."
@@ -104,7 +103,6 @@ operations:
       - "bss.not-ready.own-member-not-selected"
       - "bss.not-ready.own-vacancy-not-opened"
       - "mgmt.not-found.role-not-published"
-      - "bss.undecided.own-hire-outside-corporate-procedures"
       - "mgmt.undecided.hiring-procedures-not-defined"
       - "bss.undecided.own-hire-handover-message"
     permission: "bss:permission/hiring-under-corporate-procedures/hand-over-selected-hire"

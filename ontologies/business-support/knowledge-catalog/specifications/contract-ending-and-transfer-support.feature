@@ -8,7 +8,8 @@
 #          service), ontologies/management/domain-models/domain-map.md (Product portfolio management),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 12)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
@@ -66,6 +67,13 @@ Feature: Contract ending and transfer support
     When the contract does not require a written notice of non-renewal
     Then no notice is prepared here
     And the non-renewal is recorded in Sales & customer contracts' register and goes to off-boarding
+
+  Scenario: A retirement ends a contract only on a prepared, approved and signed notice
+    Given a notice has been prepared for an affected contract in a product's retirement
+    And the Contract counsel has approved it
+    When it has not yet been signed
+    Then it has not been handed to Product retirement execution to end the contract
+    And nothing prepared here ends the contract
 
   Scenario: The product's intellectual property does not pass by an assignment of a contract
     Given a product is sold or spun off
