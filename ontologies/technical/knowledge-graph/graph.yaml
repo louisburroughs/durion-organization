@@ -2958,26 +2958,34 @@ nodes:
         - tech:role/reference-architect
   - id: tech:journey/architecture-decision-recording
     type: Journey
-    label: "Recording an architecture decision"
-    description: "Lets a team record an architecture decision with the ADR method, linked to the business decision it implements, and passes on what matters for standards."
+    label: Recording an architecture decision
+    description: Lets a team record an architecture decision with the ADR method, linked to the business decision it implements, and passes on what matters for standards.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "A team makes an architecture decision for its product or tooling"
-      outcome: "The decision is recorded, traced to its business decision, and passed on as input to standards where it recurs or matters"
-      hands_to: ["Technical standard proposal (this domain)", "Technical risk reporting (this domain)"]
+      trigger: A team makes an architecture decision for its product or tooling
+      outcome: The decision is recorded, traced to its business decision, and passed on as input to standards where it recurs or matters
+      hands_to:
+      - Technical standard proposal (this domain)
+      - Technical risk reporting (this domain)
       stages:
-        - name: "Supply of the ADR method and templates"
-          roles: ["tech:role/reference-architect", "tech:role/specification-practice-coach"]
-          gap: "ADR practice appears in both Architecture decision practice and Specification & contract methods; the capability map marks it as an overlap to settle."
-        - name: "Recording of the decision by the team"
-          roles: ["pt:role/product-engineer"]
-          gap: "pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs."
-        - name: "Linking to the business decision implemented"
-          roles: ["tech:role/reference-architect", "tech:role/specification-practice-coach"]
-        - name: "Passing of recurring decisions to standards"
-          roles: ["tech:role/reference-architect", "tech:role/standards-proposer"]
+      - name: Supply of the ADR method and templates
+        roles:
+        - tech:role/reference-architect
+        - tech:role/specification-practice-coach
+      - name: Recording of the decision by the team
+        roles:
+        - pt:role/product-engineer
+        gap: pt:capability/model-decision-record may concern model (DDR) decisions rather than architecture decisions; no Product Team capability explicitly records ADRs.
+      - name: Linking to the business decision implemented
+        roles:
+        - tech:role/reference-architect
+        - tech:role/specification-practice-coach
+      - name: Passing of recurring decisions to standards
+        roles:
+        - tech:role/reference-architect
+        - tech:role/standards-proposer
   - id: tech:journey/technical-risk-reporting
     type: Journey
     label: "Reporting technical risk found in architecture decisions"
@@ -3966,36 +3974,56 @@ nodes:
           roles: ["tech:role/technology-researcher"]
   - id: tech:journey/ontology-method-development
     type: Journey
-    label: "Developing an ontology engineering method"
-    description: "Takes a need or a promising practice from discovery to a tested, documented ontology engineering method that Product Teams can adopt by choice."
+    label: Developing an ontology engineering method
+    description: Takes a need or a promising practice from discovery to a tested, documented ontology engineering method that Product Teams can adopt by choice.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A gap in the ontology methods is found (from practice assessment, a Product Team's stated need or a Product Team's local innovation)"
-      outcome: "A new or revised method for domain modeling, context mapping, or moving meaning into the graph and catalog is documented and offered to Product Teams"
-      hands_from: ["Product Team local innovation capture and sharing (pt-product-evolution)"]
-      hands_to: ["Revision of the product-ontology guidelines (this domain), when the method should become a rule", "Domain agent method updates (tech-ai-agent-engineering)"]
+      trigger: A gap in the ontology methods is found (from practice assessment, a Product Team's stated need or a Product Team's local innovation)
+      outcome: A new or revised method for domain modeling, context mapping, or moving meaning into the graph and catalog is documented and offered to Product Teams
+      hands_from:
+      - Product Team local innovation capture and sharing (pt-product-evolution)
+      hands_to:
+      - Revision of the product-ontology guidelines (this domain), when the method should become a rule
+      - Domain agent method updates (tech-ai-agent-engineering)
       stages:
-        - name: "Identification of the method gap"
-          roles: ["tech:role/ontology-methodologist", "tech:role/innovation-disseminator", "pt:role/innovation-liaison"]
-        - name: "Experimentation with candidate practices"
-          roles: ["tech:role/ontology-methodologist", "tech:role/technology-researcher", "tech:role/sandbox-steward"]
-        - name: "Drafting of the method and templates"
-          roles: ["tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith"]
-        - name: "Alignment with domain agent methods"
-          roles: ["tech:role/agent-methods-engineer", "tech:role/ontology-methodologist"]
-          gap: "Needs agreement from tech-ai-agent-engineering on how a method change reaches the agent methods; the partnership exists in the context map but no hand-off step is defined."
-        - name: "Validation of the method beyond its origin"
-          roles: ["tech:role/innovation-generalizer", "tech:role/ontology-methodologist", "pt:role/domain-modeler"]
-          gap: "No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only."
-        - name: "Packaging and documentation of the method"
-          roles: ["tech:role/innovation-disseminator", "tech:role/ontology-methodologist"]
-        - name: "Offer of the method with coaching"
-          roles: ["tech:role/ontology-methodologist", "tech:role/innovation-disseminator"]
-        - name: "Retirement of a superseded method"
-          roles: ["tech:role/ontology-methodologist"]
-          gap: "No capability covers retiring a superseded ontology method or telling teams that still use it."
+      - name: Identification of the method gap
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/innovation-disseminator
+        - pt:role/innovation-liaison
+      - name: Experimentation with candidate practices
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/technology-researcher
+        - tech:role/sandbox-steward
+      - name: Drafting of the method and templates
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/ontology-quality-toolsmith
+      - name: Alignment with domain agent methods
+        roles:
+        - tech:role/agent-methods-engineer
+        - tech:role/ontology-methodologist
+      - name: Validation of the method beyond its origin
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/ontology-methodologist
+        - pt:role/domain-modeler
+        gap: No capability names piloting an ontology method with a Product Team; research-method-piloting covers practitioner research methods only.
+      - name: Packaging and documentation of the method
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/ontology-methodologist
+      - name: Offer of the method with coaching
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/innovation-disseminator
+      - name: Retirement of a superseded method
+        roles:
+        - tech:role/ontology-methodologist
+        gap: No capability covers retiring a superseded ontology method or telling teams that still use it.
   - id: tech:journey/product-ontology-guideline-revision
     type: Journey
     label: "Revising the product-ontology guidelines"
@@ -4187,46 +4215,64 @@ nodes:
           roles: ["tech:role/semantic-registry-curator"]
   - id: tech:journey/registry-data-catalog-alignment
     type: Journey
-    label: "Aligning the registry with the data catalog"
-    description: "Keeps the shared semantic model registry and Business Support's data catalog consistent in entries and knowledge formats."
+    label: Aligning the registry with the data catalog
+    description: Keeps the shared semantic model registry and Business Support's data catalog consistent in entries and knowledge formats.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A review point is reached, or either the registry or the data catalog changes"
-      outcome: "Registry entries and data catalog entries agree, and differences are resolved or listed"
+      trigger: A review point is reached, or either the registry or the data catalog changes
+      outcome: Registry entries and data catalog entries agree, and differences are resolved or listed
       stages:
-        - name: "Comparison of registry and data catalog entries"
-          roles: ["tech:role/semantic-registry-curator", "bss:role/data-steward"]
-        - name: "Check of data classification and ownership"
-          roles: ["bss:role/data-steward"]
-        - name: "Resolution of differences"
-          roles: ["tech:role/semantic-registry-curator", "bss:role/data-steward", "tech:role/ontology-methodologist"]
-          gap: "Which side changes when they disagree is not decided; the context map has no agreed message for this."
+      - name: Comparison of registry and data catalog entries
+        roles:
+        - tech:role/semantic-registry-curator
+        - bss:role/data-steward
+      - name: Check of data classification and ownership
+        roles:
+        - bss:role/data-steward
+      - name: Resolution of differences
+        roles:
+        - tech:role/semantic-registry-curator
+        - bss:role/data-steward
+        - tech:role/ontology-methodologist
   - id: tech:journey/practitioner-research-method-release
     type: Journey
-    label: "Releasing a practitioner research method"
-    description: "Takes an AI-assisted interview or observation method from design through privacy safeguards and piloting to an offered method."
+    label: Releasing a practitioner research method
+    description: Takes an AI-assisted interview or observation method from design through privacy safeguards and piloting to an offered method.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A need for a new or improved interview or observation method is found"
-      outcome: "The method and its safeguards are piloted, documented and offered for Product Teams and agents to run"
+      trigger: A need for a new or improved interview or observation method is found
+      outcome: The method and its safeguards are piloted, documented and offered for Product Teams and agents to run
       stages:
-        - name: "Design of the interview or observation method"
-          roles: ["tech:role/practitioner-research-methodologist", "tech:role/ontology-methodologist"]
-        - name: "Definition of safeguards"
-          roles: ["tech:role/practitioner-research-methodologist", "bss:role/privacy-officer", "bss:role/records-manager"]
-          gap: "Which US states' privacy and recording-consent rules apply depends on where practitioners are; the states are not listed. Canada would differ if practitioners there are interviewed."
-        - name: "Adaptation for agent-run sessions"
-          roles: ["tech:role/agent-methods-engineer", "tech:role/practitioner-research-methodologist"]
-        - name: "Pilot with domain practitioners"
-          roles: ["tech:role/practitioner-research-methodologist", "tech:role/agent-methods-engineer"]
-        - name: "Documentation and offer to Product Teams"
-          roles: ["tech:role/practitioner-research-methodologist", "tech:role/innovation-disseminator"]
-        - name: "Use by Product Teams"
-          roles: ["pt:role/practitioner-researcher"]
+      - name: Design of the interview or observation method
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - tech:role/ontology-methodologist
+      - name: Definition of safeguards
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - bss:role/privacy-officer
+        - bss:role/records-manager
+        gap: Which US states' privacy and recording-consent rules apply depends on where practitioners are; the states are not listed. Canada would differ if practitioners there are interviewed.
+      - name: Adaptation for agent-run sessions
+        roles:
+        - tech:role/agent-methods-engineer
+        - tech:role/practitioner-research-methodologist
+      - name: Pilot with domain practitioners
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - tech:role/agent-methods-engineer
+        - pt:role/practitioner-researcher
+      - name: Documentation and offer to Product Teams
+        roles:
+        - tech:role/practitioner-research-methodologist
+        - tech:role/innovation-disseminator
+      - name: Use by Product Teams
+        roles:
+        - pt:role/practitioner-researcher
   - id: tech:journey/practitioner-safeguard-update
     type: Journey
     label: "Updating practitioner research safeguards after an outside change"
@@ -4273,29 +4319,41 @@ nodes:
           roles: ["tech:role/specification-practice-coach", "pt:role/contract-and-tool-curator"]
   - id: tech:journey/ontology-quality-tool-release
     type: Journey
-    label: "Releasing ontology quality and validation tooling"
-    description: "Takes a coverage, freshness or consistency measurement from quality criteria to tooling that Product Teams run in their own pipelines."
+    label: Releasing ontology quality and validation tooling
+    description: Takes a coverage, freshness or consistency measurement from quality criteria to tooling that Product Teams run in their own pipelines.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A new quality criterion is set by the methods, or teams ask for a measurement they lack"
-      outcome: "Validated quality tooling is packaged as pipeline checks that Product Teams can adopt and run on their own ontologies"
-      hands_to: ["Pipeline tooling provision (tech-delivery-practices-tooling)"]
+      trigger: A new quality criterion is set by the methods, or teams ask for a measurement they lack
+      outcome: Validated quality tooling is packaged as pipeline checks that Product Teams can adopt and run on their own ontologies
+      hands_to:
+      - Pipeline tooling provision (tech-delivery-practices-tooling)
       stages:
-        - name: "Definition of the quality criteria"
-          roles: ["tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith"]
-        - name: "Development in the tools sandbox"
-          roles: ["tech:role/ontology-quality-toolsmith", "tech:role/sandbox-steward"]
-        - name: "Validation on more than one ontology"
-          roles: ["tech:role/innovation-generalizer", "tech:role/ontology-quality-toolsmith"]
-        - name: "Packaging as pipeline checks"
-          roles: ["tech:role/ontology-quality-toolsmith", "tech:role/pipeline-tooling-engineer"]
-        - name: "Adoption and running by Product Teams"
-          roles: ["pt:role/catalog-steward", "pt:role/delivery-engineer"]
-        - name: "Recording of the recommendation and adopters"
-          roles: ["tech:role/component-maintainer", "tech:role/innovation-disseminator"]
-          gap: "Whether validation tooling is listed in the one register in Reusable frameworks & components is not stated; needs agreement from tech-architecture-standards."
+      - name: Definition of the quality criteria
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/ontology-quality-toolsmith
+      - name: Development in the tools sandbox
+        roles:
+        - tech:role/ontology-quality-toolsmith
+        - tech:role/sandbox-steward
+      - name: Validation on more than one ontology
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/ontology-quality-toolsmith
+      - name: Packaging as pipeline checks
+        roles:
+        - tech:role/ontology-quality-toolsmith
+        - tech:role/pipeline-tooling-engineer
+      - name: Adoption and running by Product Teams
+        roles:
+        - pt:role/catalog-steward
+        - pt:role/delivery-engineer
+      - name: Recording of the recommendation and adopters
+        roles:
+        - tech:role/component-maintainer
+        - tech:role/innovation-disseminator
   - id: tech:journey/ontology-quality-tool-fault
     type: Journey
     label: "Correcting faulty ontology validation tooling"
@@ -4318,25 +4376,33 @@ nodes:
           roles: ["pt:role/catalog-steward"]
   - id: tech:journey/ontology-practice-assessment
     type: Journey
-    label: "Assessing the ontology practice across products"
-    description: "Reviews how well the methods and tooling are working across product ontologies and turns findings into method changes."
+    label: Assessing the ontology practice across products
+    description: Reviews how well the methods and tooling are working across product ontologies and turns findings into method changes.
     props:
       status: candidate
       basis: proposal
       kind: cycle
-      trigger: "A review point in the Technical Team's work plan is reached"
-      outcome: "An assessment of the practice, with method, tooling or guideline changes put on the team's plan"
-      hands_to: ["Ontology method development (this domain)", "Product-ontology guideline revision (this domain)"]
+      trigger: A review point in the Technical Team's work plan is reached
+      outcome: An assessment of the practice, with method, tooling or guideline changes put on the team's plan
+      hands_to:
+      - Ontology method development (this domain)
+      - Product-ontology guideline revision (this domain)
       stages:
-        - name: "Gathering of quality measurements"
-          roles: ["tech:role/ontology-quality-toolsmith"]
-          gap: "Product Teams run the tooling themselves; how results are shared back is not defined, and sharing would be by consent, not a gate."
-        - name: "Gathering of teams' experience with the methods"
-          roles: ["tech:role/innovation-disseminator", "pt:role/domain-modeler"]
-        - name: "Assessment of the practice"
-          roles: ["tech:role/ontology-methodologist", "tech:role/ontology-quality-toolsmith"]
-        - name: "Planning of method and tooling changes"
-          roles: ["tech:role/work-coordinator", "tech:role/technology-researcher"]
+      - name: Gathering of quality measurements
+        roles:
+        - tech:role/ontology-quality-toolsmith
+      - name: Gathering of teams' experience with the methods
+        roles:
+        - tech:role/innovation-disseminator
+        - pt:role/domain-modeler
+      - name: Assessment of the practice
+        roles:
+        - tech:role/ontology-methodologist
+        - tech:role/ontology-quality-toolsmith
+      - name: Planning of method and tooling changes
+        roles:
+        - tech:role/work-coordinator
+        - tech:role/technology-researcher
   - id: tech:journey/wrong-rule-lesson-feedback
     type: Journey
     label: "Learning from a rule found wrong"
@@ -25314,3 +25380,23 @@ edges:
     type: triggers
     props:
       basis: ontologies/technical/domain-models/decisions-steward-survey.md (E&I 2, 14)
+  - from: tech:journey/product-technology-transfer-support
+    to: tech:capability/ontology-coverage-measurement
+    type: uses
+    props:
+      stage: 5
+  - from: tech:capability/ontology-consistency-checking
+    to: tech:capability/ontology-coverage-measurement
+    type: parallel_with
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (KE12)
+  - from: tech:capability/ontology-practice-assessment
+    to: pt:subdomain/catalog-stewardship-change-control
+    type: relates_to
+    props:
+      role: quality results and method experience, shared when the Product Team chooses
+  - from: tech:capability/adr-and-ddr-practice
+    to: tech:capability/adr-method-and-templates
+    type: relates_to
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (KE10)

@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/product-succession-and-retirement]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11, Strategy & Governance other 20, Finance & Investor Relations 7)
   - ontologies/management/domain-models/domain-map.md (Product portfolio management; Decisions from review, who carries out a product retirement)
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
@@ -77,7 +78,7 @@ Not settled; each is an open question:
 
 ## Open questions
 
-1. How the decision is reached: the Management Team's consensus, a decision of the CEO or the CTO (Governance's list names only one such decision; Management domain map, open question 6), or with the board. Not recorded.
+1. Settled (Strategy & Governance 11, Strategy & Governance 1): the decision is reached by the Management Team's consensus; a succession case agreed by the team may propose retirement. The retirement decision goes with its end date to Revenue collection & billing operations and Accounting & financial reporting (Finance & Investor Relations 7); per-customer steps sit in customer off-boarding (Strategy & Governance other 20).
 2. What the decision is judged on, and what "a successful product must remain supported" requires: no criteria and no definition of "successful".
 3. Where the members of a retired product's team go next, and whether they are offered places in other teams first (gaps in `mgmt:journey/product-succession-or-retirement` stage 5 and `mgmt:journey/collective-separation` stage 2).
 4. No context-map row carries the signal of a retirement or transfer from Product portfolio management to Employment & separation; the only row to Human Resources carries team capacity needs to Talent acquisition.

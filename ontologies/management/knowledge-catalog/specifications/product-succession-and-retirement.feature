@@ -7,8 +7,9 @@
 #          ontologies/management/domain-models/context-map.md (section 2, Strategy & Governance to Human Resources),
 #          mgmt:rag/organizational-operating-model ("Product evolution and succession")
 # rules: mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team, mgmt:catalog/invariant/only-management-ends-employment
-# Not covered, because undecided: how the Management Team reaches the decision (consensus, the CEO or the CTO,
-# the board); what the decision is judged on; where the members of a retired product's team go next;
+# Decided in Strategy & Governance 11 and other 20, Finance & Investor Relations 7 (decisions-steward-survey.md):
+# consensus; end date to the money side; per-customer steps in customer off-boarding.
+# Not covered, because undecided: what the decision is judged on; where the members of a retired product's team go next;
 # a team that contests the decision. See Open questions in capabilities/product-succession-and-retirement.md.
 Feature: Product succession and retirement
 
@@ -18,6 +19,23 @@ Feature: Product succession and retirement
     Then the decision is recorded in Product portfolio management
     And the decision comes back to the product's team
     And the product's team carries out the retirement
+
+  Scenario: A succession case the team has agreed may propose retirement
+    Given a Product Team has agreed a succession case for its product
+    When the case proposes retirement
+    Then the proposal goes to the Management Team
+    And the Management Team decides by consensus
+
+  Scenario: The retirement decision reaches the money side with its end date
+    Given the Management Team has decided that a product is retired
+    When the decision is recorded
+    Then the decision and its end date are passed to Revenue collection and billing operations and to Accounting and financial reporting
+
+  Scenario: Per-customer steps of a retirement sit in customer off-boarding
+    Given the Management Team has decided that a product is retired
+    When a customer's steps are needed
+    Then those steps are carried out in customer off-boarding, not in this capability
+    And an unanswered customer's data follows the data rules after a set period
 
   Scenario: A Product Team's own agreement is not the decision
     Given a Product Team has agreed among its members that its product should be retired

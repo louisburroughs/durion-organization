@@ -149,3 +149,48 @@ None. No Product Team domain-map open question or text states the old position o
 | Customer Experience 9 | The per-customer closure call and approval in a retirement is `pt-customer-experience`'s row. Open question 2 in `customer-environment-closure` was left for that agent's pass. |
 | Product Evolution 13, 15; Architecture & Standards 2, 6, 15; Delivery Practices & Tooling 5 | Other domains' rows that need `pt-product-development`'s agreement, owned and carried by those agents. Not edited here. |
 | Product Development 3, 4, other 19, other 20 | They only confirm what the files say, or they sit on the Technical Team's side. Nothing else to change. |
+
+## Pass 2: rows from other domains
+
+All paths are under `ontologies/product-team/`. An earlier, interrupted run had already carried some rows; those were read and left as they were. `validate_catalog.py` and `validate_tools.py` were not run (no shell in this pass); `generate_tools.py` must be rerun because `live-product-maintenance`, `release-planning-and-rollback` and `shipped-component-inventory` operations changed.
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| bss-coaching-advice | CA 15 | billing-integration-operation (entry, contract) | Source added; the billing service is a bought product, and Revenue collection & billing operations carries out a non-payment stop in the billing service while this capability applies it in the product. Pricing & subscriptions puts subscriptions in place was already there (Go-to-Market 3). |
+| bss-data-management-security | DMS 1, 3 | production-ai-agent-oversight, reliability-monitoring (contracts) | Already carried by the earlier run (forward agreed security events; halt control first, restore on the Security incident responder's agreement). No change. |
+| bss-data-management-security | DMS 6 | shipped-component-inventory (entry, contract, specification, tool design) | Adopters of a shared component are found from the team's inventory for Security operations & incident response's single notice: output, guarantee 5 (old 4 renumbered), scenario, tool `check-component-shipped` guarantees [3, 4]. Its context-map row is not yet in the map (listed). |
+| bss-data-management-security | DMS 14 | live-product-maintenance (entry, contract) | Not applied as a change: the decision says a named Product Team capability disposes of product records but names none; open question 1 now says so. Which capability is for The Board or the steward. |
+| mgmt-finance-investor-relations | Finance & Investor Relations 5 | billing-integration-operation | Already carried by the earlier run (stop or resumption applied automatically and reported back). No change. |
+| mgmt-shared-operations | SO1 | recovery-exercising, backup-and-restore-operation (contracts) | Already carried by the earlier run (cites Shared Operations 1). The journey `pt:journey/backup-and-recovery-assurance` is the graph's. No change. |
+| mgmt-shared-operations | SO18 | none | Not applied: the row names no file or exact change ("routine confirmations of a fact stand on the role holder alone"). |
+| pt-customer-experience | CE 9 | customer-environment-closure (four files) | Already carried by the earlier run (closure called for and approved per customer). No change. |
+| pt-customer-experience | CE 1 | customer-environment-and-data-migration (contract, spec, tool, entry) | Contract, specification and tool already settled the unaccepted-setup half. Entry: source added, "customer does not accept" changed from a gap to settled, open question 5 narrowed to the failed migration. `pt.undecided.failed-migration-or-unaccepted-setup` stays for the failed-migration half. |
+| pt-finance | Finance 6, 7 | capacity-and-cost-planning | Already carried by the earlier run. No change. |
+| pt-finance | Finance other 18 | live-product-maintenance (entry, contract, specification, tool design) | The row names no capability; the capability that already cites the model change notice contract and sits at stages 1 and 2 of `pt:journey/ai-model-change` was used. Added the notice as an input, its passing on to Purchasing & outside services and SRE as outputs, guarantee 7, a scenario, and the tool `propose-live-product-change` input, outputs and guarantee 7. To be confirmed. |
+| pt-go-to-market | GTM 3 | billing-integration-operation | Already carried (keeps the integration running only). No change. |
+| pt-go-to-market | GTM 6 | none | Not applied for "an SRE capability confirms plan service levels": no SRE capability is named, and `pt-go-to-market`'s own entry records that it is not named. |
+| pt-go-to-market | GTM 19 | usability-testing | Not applied: "usability material stays in Product design & UX's store" differs from Product Development 15 (session material in the product research repository, restricted access, its own retention), which the files already carry; the row names no exact change. Findings already carry no personal data. |
+| pt-product-evolution | PE 3 | none | Not applied: Product Evolution 3 places the assessment of an imposed change in Product engineering but names no capability, and none of its capabilities describes it. Recorded in `roadmap-prioritization` open question 9 (owned by Product Evolution). Needs a capability named. |
+| pt-product-evolution | PE 13 | production-infrastructure-operation | Already carried by the earlier run (switch-off ordered by Product retirement execution, carried out here). No change. |
+| pt-product-evolution | PE 20 | billing-integration-operation | Already carried (one standard billing service, revenue collected centrally). No change. |
+| pt-product-ontology | PO 3 | architecture-and-framework-selection (entry, contract, specification) | Architecture decision records stay in Product engineering's own ADR set and link both ways to Domain Decision Records: guarantee 8, scenario, entry text, open question 3 narrowed. |
+| pt-product-ontology | PO 7 | feature-implementation (entry, contract, specification) | The MCP tool catalog is generated only after implementation: output "implemented operations", guarantee 10, scenario. No tool design change. |
+| pt-product-ontology | PO 10, 11 | release-planning-and-rollback (entry, contract, specification, tool design) | The pre-release report is an input the team weighs; it blocks only under an approved standard or an adopted check: input, guarantee 8, scenario, tool input on `propose-release-plan`. |
+| pt-product-ontology | PO 14 | release-planning-and-rollback (entry, contract, specification, tool design) | Notice of a roll-back goes to Catalog stewardship & change control; the catalog reverts only if the meaning is withdrawn: output, guarantee 9, scenario, tool output on `approve-roll-back`. Who decides that a meaning is withdrawn is not recorded (open question 5). |
+| tech-architecture-standards | A&S 2 | architecture-and-framework-selection | Sharing architecture decision records with the Technical Team is voluntary and feeds Decision input to standards: output, guarantee 9, scenario. I agree. The context-map row is still to be added. |
+| tech-architecture-standards | A&S 6 | user-experience-design (contract, tool design) | Already carried by the earlier run (Accessibility practice guidance at stage 3 of feature delivery, as advice). No change. |
+| tech-architecture-standards | A&S 15 | release-deployment | Not applied: "each team approves its switch-over release by consensus" conflicts with Product Development 9, which has the Product engineer approve every change bound for production, mandatory changes included. Both are recorded decisions. For The Board. |
+| tech-delivery-practices-tooling | DPT 3 | post-incident-review (entry, contract, specification, tool design) | Already carried by the earlier run (lessons go directly to Incident practice guidance). The pt `errors.md` is stage B's. No change. |
+| tech-delivery-practices-tooling | DPT 1, 2 | reliability-monitoring, on-call-and-operating-procedures, recovery-exercising, capacity-and-cost-planning | Already carried by the earlier run (renamed row; runbook practice from Reliability practice guidance). No change. |
+| tech-delivery-practices-tooling | DPT 5 | release-deployment (entry, contract, specification) | Documentation and permissions checks run in the team's own pipeline after the documentation update and before deployment: guarantee 7, scenario. Whether a result blocks stays with Product Ontology 10. `api-documentation` is `pt-product-ontology`'s file and was not edited. I agree. |
+
+### Open points from pass 2
+
+| Decision | Why it could not be carried through |
+| --- | --- |
+| DMS 14 | Which Product Team capability disposes of product records is not named. |
+| GTM 6 | The SRE capability that confirms a plan's service levels is not named. |
+| PE 3 | The Product engineering capability that assesses an imposed change is not named. |
+| A&S 15 | Conflicts with Product Development 9 on who approves a switch-over release. |
+| GTM 19 | Differs from Product Development 15 on where usability material is kept; no exact change named. |
+| DMS 6, A&S 2, PO 10, 11, 14 | The context-map rows are not checked here (the cartographer's pass). |

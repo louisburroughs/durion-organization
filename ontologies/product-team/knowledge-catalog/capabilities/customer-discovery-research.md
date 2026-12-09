@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - pt:catalog/capability/opportunity-assessment
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
 ---
 
 # Customer discovery research
@@ -55,13 +56,15 @@ Settled by the sources:
 - Findings are asked for as a need for the roadmap. They are not one: "feedback & needs" reach Product roadmap & improvement from this subdomain (context map), and needs are stated in Customer need synthesis.
 - Findings are treated as deciding a venture. They decide nothing: "The Management Team decides whether to authorize a new venture" (domain map, Product Evolution).
 
+- **Research into a new product idea sits here, including among non-customers.** Customer feedback & discovery applies the Research privacy safeguards (Knowledge acquisition & practitioner research), widened to cover it; Marketing studies the new market (steward survey, Product Evolution 9). The findings are the evidence of customer needs that New product & ontology proposals draws on.
+
 Not settled; each is an open question:
 
 - No customer agrees to take part, or too few to answer the research question.
 - A participant withdraws, or asks that what they said not be used.
 - What a customer says reveals a support matter, an incident or a complaint (whether and how it passes to Customer support).
-- The research would reach people who are not customers (prospects, or the customers a new product would serve who are not customers of the existing product). The context map connects Prospects to Marketing only, and Domain practitioners to Knowledge acquisition & practitioner research only.
-- The privacy safeguards for customer research: the journey map records the gap "No capability covers privacy safeguards for customer research; Research privacy safeguards covers practitioner research only."
+- How people who are not customers (prospects, or the customers a new product would serve who are not customers of the existing product) are approached: the context map connects Prospects to Marketing only, and Domain practitioners to Knowledge acquisition & practitioner research only.
+- What the widened Research privacy safeguards say for customer research: the safeguards are settled as the ones that apply (Product Evolution 9), but their content is not recorded.
 
 ## Rules it depends on
 

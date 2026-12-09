@@ -4442,33 +4442,54 @@ nodes:
           gap: Who makes hiring decisions before a new team has enough members to reach consensus is not decided.
   - id: bss:journey/purchase-advice
     type: Journey
-    label: "Advising a team on a purchase"
-    description: "Takes a Product Team's buying need to a purchase decision the team can make and place itself, within its budget and the outside-buying limits."
+    label: Advising a team on a purchase
+    description: Takes a Product Team's buying need to a purchase decision the team can make and place itself, within its budget and the outside-buying limits.
     props:
       status: candidate
       basis: proposal
       kind: request
-      trigger: "A Product Team asks Business Support for help buying a good or outside service for its product"
-      outcome: "The team holds clear requirements, compared options and guidance on its limits, and decides and places its own order"
-      hands_from: ["Product Team budget planning (pt-finance)"]
-      hands_to: ["vendor-selection-advice (this domain) when a new vendor must be chosen", "Vendor contract drafting and signature (bss-legal)", "Team purchase payment (mgmt-finance-investor-relations, Payables)"]
+      trigger: A Product Team asks Business Support for help buying a good or outside service for its product
+      outcome: The team holds clear requirements, compared options and guidance on its limits, and decides and places its own order
+      hands_from:
+        - Product Team budget planning (pt-finance)
+      hands_to:
+        - vendor-selection-advice (this domain) when a new vendor must be chosen
+        - Vendor contract drafting and signature (bss-legal)
+        - Team purchase payment (mgmt-finance-investor-relations, Payables)
       stages:
-        - name: "Intake of the request for buying advice"
-          roles: ["bss:role/service-request-coordinator", "bss:role/sourcing-advisor", "pt:role/team-purchasing-coordinator"]
-        - name: "Definition of the purchase requirements"
-          roles: ["bss:role/sourcing-advisor", "bss:role/vendor-security-liaison", "pt:role/team-purchasing-coordinator"]
-        - name: "Build-or-buy check for a technical component"
-          roles: ["tech:role/sourcing-analyst", "bss:role/sourcing-advisor"]
-          gap: "Only applies when the purchase is a technical component; the domain map does not say how a buying request is routed to the Technical Team's build-or-buy decision."
-        - name: "Review of sourcing options, including vendors every product already depends on"
-          roles: ["bss:role/sourcing-advisor", "bss:role/vendor-relationship-advisor", "mgmt:role/corporate-buyer"]
-        - name: "Guidance on budget and outside-buying limits"
-          roles: ["bss:role/sourcing-advisor", "bss:role/pricing-and-budget-advisor"]
-          gap: "The outside-buying limits are not yet defined (CLAUDE.md Known gaps)."
-        - name: "Comparison of vendor quotes"
-          roles: ["bss:role/sourcing-advisor", "pt:role/team-purchasing-coordinator"]
-        - name: "Team decision and placing of the order"
-          roles: ["pt:role/team-purchasing-coordinator", "pt:role/consensus-facilitator"]
+        - name: Intake of the request for buying advice
+          roles:
+            - bss:role/service-request-coordinator
+            - bss:role/sourcing-advisor
+            - pt:role/team-purchasing-coordinator
+        - name: Definition of the purchase requirements
+          roles:
+            - bss:role/sourcing-advisor
+            - bss:role/vendor-security-liaison
+            - pt:role/team-purchasing-coordinator
+        - name: Build-or-buy check for a technical component
+          roles:
+            - tech:role/sourcing-analyst
+            - bss:role/sourcing-advisor
+          gap: The team reaches the Technical Team's build-or-buy evaluation and vendor and licence assessment by service request.
+        - name: Review of sourcing options, including vendors every product already depends on
+          roles:
+            - bss:role/sourcing-advisor
+            - bss:role/vendor-relationship-advisor
+            - mgmt:role/corporate-buyer
+        - name: Comparison of vendor quotes
+          roles:
+            - bss:role/sourcing-advisor
+            - pt:role/team-purchasing-coordinator
+        - name: Guidance on budget and outside-buying limits
+          roles:
+            - bss:role/sourcing-advisor
+            - bss:role/pricing-and-budget-advisor
+          gap: The outside-buying limits are not yet defined (CLAUDE.md Known gaps).
+        - name: Team decision and placing of the order
+          roles:
+            - pt:role/team-purchasing-coordinator
+            - pt:role/consensus-facilitator
   - id: bss:journey/vendor-selection-advice
     type: Journey
     label: "Advising a team on choosing a vendor"
@@ -4566,26 +4587,39 @@ nodes:
           roles: ["bss:role/contract-counsel", "bss:role/vendor-relationship-advisor", "pt:role/team-purchasing-coordinator"]
   - id: bss:journey/vendor-dependency-preparation
     type: Journey
-    label: "Preparing a team for the loss of a critical vendor"
-    description: "Helps a Product Team spot the vendors its product cannot run without and prepare a fallback, data return and way out."
+    label: Preparing a team for the loss of a critical vendor
+    description: Helps a Product Team spot the vendors its product cannot run without and prepare a fallback, data return and way out.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "A team takes on a vendor its product depends on, or reviews its dependencies"
-      outcome: "The team knows its critical vendors and has a prepared fallback source, data-return terms and exit route for each"
-      hands_to: ["Product continuity planning (pt agent owning continuity)"]
+      trigger: A team takes on a vendor its product depends on, or reviews its dependencies
+      outcome: The team knows its critical vendors and has a prepared fallback source, data-return terms and exit route for each
+      hands_to:
+        - Product continuity planning (pt agent owning continuity)
       stages:
-        - name: "Identification of critical vendors"
-          roles: ["bss:role/vendor-relationship-advisor", "pt:role/team-purchasing-coordinator", "pt:role/continuity-steward"]
-        - name: "Separation from vendors every product depends on"
-          roles: ["mgmt:role/corporate-buyer", "mgmt:role/enterprise-risk-officer"]
-        - name: "Identification of a fallback source"
-          roles: ["bss:role/sourcing-advisor"]
-        - name: "Securing of exit and data-return terms"
-          roles: ["bss:role/contract-counsel", "bss:role/vendor-security-liaison", "bss:role/data-steward"]
-        - name: "Team decision on what to prepare"
-          roles: ["pt:role/team-purchasing-coordinator", "pt:role/consensus-facilitator"]
+        - name: Identification of critical vendors
+          roles:
+            - bss:role/vendor-relationship-advisor
+            - pt:role/team-purchasing-coordinator
+            - pt:role/continuity-steward
+        - name: Separation from vendors every product depends on
+          roles:
+            - mgmt:role/corporate-buyer
+            - mgmt:role/enterprise-risk-officer
+        - name: Identification of a fallback source
+          roles:
+            - bss:role/sourcing-advisor
+        - name: Securing of exit and data-return terms
+          roles:
+            - bss:role/contract-counsel
+            - bss:role/vendor-security-liaison
+            - bss:role/data-steward
+            - bss:role/vendor-relationship-advisor
+        - name: Team decision on what to prepare
+          roles:
+            - pt:role/team-purchasing-coordinator
+            - pt:role/consensus-facilitator
   - id: bss:journey/over-limit-purchase-advice
     type: Journey
     label: "Advising on a purchase that does not fit the team's budget or limits"
@@ -19400,22 +19434,22 @@ edges:
     to: bss:capability/budget-and-limit-guidance
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/purchase-advice
     to: bss:capability/delegated-limits-publication
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/purchase-advice
     to: bss:capability/expense-advice
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: bss:journey/purchase-advice
     to: bss:capability/quote-comparison
     type: uses
     props:
-      stage: 6
+      stage: 5
   - from: bss:journey/purchase-advice
     to: pt:capability/product-purchasing
     type: uses
@@ -19648,11 +19682,6 @@ edges:
       stage: 3
   - from: bss:journey/vendor-dependency-preparation
     to: bss:capability/contract-drafting
-    type: uses
-    props:
-      stage: 4
-  - from: bss:journey/vendor-dependency-preparation
-    to: bss:capability/data-loss-recovery-support
     type: uses
     props:
       stage: 4
@@ -24773,24 +24802,12 @@ edges:
   - from: bss:capability/restricted-repository-management
     to: bss:contract/restricted-repository-management
     type: documented_by
-  - from: bss:capability/purchase-requirements-definition
-    to: bss:capability/quote-comparison
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Stage 2 before stage 6; whether the requirements are the basis of the comparison is open, so not requires."
   - from: bss:capability/sourcing-options-advice
     to: bss:capability/quote-comparison
     type: precedes
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md"
       note: "Stage 4 before stage 6."
-  - from: bss:capability/budget-and-limit-guidance
-    to: bss:capability/quote-comparison
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md"
-      note: "Stage 5 before stage 6; no output of it is a precondition of the comparison."
   - from: bss:capability/quote-comparison
     to: pt:capability/product-purchasing
     type: precedes
@@ -25971,12 +25988,6 @@ edges:
     props:
       basis: "ontologies/business-support/domain-models/journey-map.md, reporting standard lifecycle"
       note: "Stage 3 (drafting and consultation) before stage 4; applies only where a reporting standard is ruled Management-approved"
-  - from: bss:capability/data-loss-recovery-support
-    to: bss:capability/contract-drafting
-    type: parallel_with
-    props:
-      basis: "bss:journey/vendor-dependency-preparation stage 4 (graph uses edges)"
-      note: "Both at stage 4, 'Securing of exit and data-return terms'; no source orders them or says what passes between them."
   - from: bss:capability/progress-tracking
     to: bss:capability/team-work-planning
     type: requires
@@ -27452,3 +27463,80 @@ edges:
     props:
       basis: ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-people-enablement.md
       note: The check is a condition of engaging a recruiting partner.
+  - from: bss:capability/quote-comparison
+    to: bss:capability/purchase-requirements-definition
+    type: requires
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 1); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: The requirements are the basis of the comparison; the team may also settle them on its own.
+  - from: bss:capability/quote-comparison
+    to: bss:capability/budget-and-limit-guidance
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Comparison of quotes (stage 5) before guidance on budget and limits (stage 6).
+  - from: bss:capability/budget-and-limit-guidance
+    to: pt:capability/product-purchasing
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Guidance on limits (stage 6) before the team places its order (stage 7).
+  - from: bss:capability/budget-and-limit-guidance
+    to: pt:capability/consensus-decision-making
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 2); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Guidance on limits (stage 6) before the team decides (stage 7).
+  - from: bss:journey/vendor-dependency-preparation
+    to: bss:capability/renewal-and-exit-advice
+    type: uses
+    props:
+      stage: 4
+  - from: bss:capability/security-incident-response
+    to: bss:capability/renewal-and-exit-advice
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Vendor failure advice, stage 2 before stage 4; the summary is a conditional input, not a precondition.
+  - from: bss:capability/security-incident-response
+    to: bss:capability/vendor-dependency-advice
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Vendor failure advice, stage 2 before stage 4; the summary is a conditional input, not a precondition.
+  - from: bss:capability/security-incident-response
+    to: bss:capability/sourcing-options-advice
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Vendor failure advice, stage 2 before stage 4; the summary is a conditional input, not a precondition.
+  - from: bss:capability/security-incident-response
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Stage 2 before stage 6; the summary is a conditional input, not a precondition.
+  - from: bss:capability/breach-notification
+    to: bss:capability/renewal-and-exit-advice
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Vendor failure advice, stage 2 before stage 4; the summary is a conditional input, not a precondition.
+  - from: bss:capability/breach-notification
+    to: bss:capability/vendor-dependency-advice
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Vendor failure advice, stage 2 before stage 4; the summary is a conditional input, not a precondition.
+  - from: bss:capability/breach-notification
+    to: bss:capability/sourcing-options-advice
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Vendor failure advice, stage 2 before stage 4; the summary is a conditional input, not a precondition.
+  - from: bss:capability/breach-notification
+    to: pt:capability/team-vendor-management
+    type: precedes
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10); ontologies/management/domain-models/reviews/survey-knock-on/bss-procurement-advisory.md
+      note: Stage 2 before stage 6; the summary is a conditional input, not a precondition.

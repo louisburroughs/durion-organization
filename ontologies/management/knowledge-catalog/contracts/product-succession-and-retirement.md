@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 11, Strategy & Governance other 20, Finance & Investor Relations 7)
 ---
 
 # Product succession and retirement: capability contract
@@ -38,7 +39,7 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 | --- | --- | --- | --- |
 | The succession decision | Which product; succession, transfer or retirement | Product Team (context-map row "decisions on new ventures, succession and failure"; entry, open question 5) | no |
 | The signal of the change that causes departures | Which product and which decision; no named person | Employment & separation. Open: no context-map row (entry, open question 4) | no |
-| The decision, for the money side of the product | Which product and which decision | Open: `mgmt:journey/product-financial-wind-down` starts on it; no context-map row carries it | no |
+| The decision, for the money side of the product | Which product, which decision and, for a retirement, its end date (Finance & Investor Relations 7) | Revenue collection & billing operations; Accounting & financial reporting. `mgmt:journey/product-financial-wind-down` starts on it; no context-map row carries it | no |
 
 ## Preconditions
 
@@ -100,7 +101,7 @@ Edges inside `mgmt:journey/collective-separation`.
 
 ## Open questions
 
-1. How the decision is reached (entry, open question 1): the Inputs table leaves the source of the decision open.
+1. Settled (Strategy & Governance 11): the Management Team's consensus reaches the decision.
 2. The signal to Employment & separation and the decision passed to the money side cross a domain boundary with no context-map row. Reported, not invented.
 3. Whether succession decisions get a cross-domain contract of their own, are added to the venture-decisions contract, and which Product Team subdomain is the other end (entry, open question 5). Needs agreement from `pt-product-evolution`.
 4. Precondition 1 rests on the trigger of a candidate journey.
