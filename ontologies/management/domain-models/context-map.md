@@ -165,7 +165,7 @@ Click the diagram to open it full size.
 
 ## 3. External parties and other Durion teams
 
-<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 25 external parties on the left with 42 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 143 interfaces (45 with the Product Teams, 63 with the Business Support Team, 35 with the Technical Team)" width="100%"></a>
+<a href="diagrams/context-map.svg"><img src="diagrams/context-map.svg" alt="Management Team context map: 25 external parties on the left with 44 interfaces, Management Team domains and subdomains in the centre, and on the right the other Durion teams with 143 interfaces (45 with the Product Teams, 63 with the Business Support Team, 35 with the Technical Team)" width="100%"></a>
 
 Click the diagram to open it full size. Blue arrows are external interfaces, and teal arrows are interfaces with the other Durion teams. Links between Management Team subdomains are in section 1.
 
@@ -211,7 +211,9 @@ Every external interface goes through an anti-corruption layer. Outside models (
 | Board of directors & advisors | Team budget & profit-share allocation | Larger items of the corporation's own capital spending, for approval; the team's budget view back to the board | Two-way |
 | Registered agent | Governance | Official mail and legal notices served on the corporation; the agent's appointment and contact details | Two-way |
 | Board of directors & advisors | Membership & hiring | Founder-role need, vacancy and selection | Two-way |
-| External legal counsel | New investor relations | Financing documents and offering filings prepared by counsel | Into the team |
+| External legal counsel | New investor relations | Instruction on a financing from the one named instructing subdomain; advice, drafts and filings back | Two-way |
+| External legal counsel | Capital planning | Instruction on a financing from the one named instructing subdomain; advice, drafts and filings back | Two-way |
+| External legal counsel | Existing investor relations | Instruction on a financing from the one named instructing subdomain; advice, drafts and filings back | Two-way |
 | Outside tax firm | Tax & statutory filings | Records supplied; returns and planning advice back | Two-way |
 | Outplacement providers | Employment & separation | Outplacement services | Into the team |
 | State tax and unemployment authorities | Payroll & benefits | Payroll tax registration | Out of the team |
@@ -350,7 +352,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Shared services management | The tooling for a mandatory change every team must make by a fixed date | Into the Management Team |
 | Technical Team | Governance | Any matter the Technical Team escalates when consensus is still not reached after facilitation (its hiring and research-agenda decisions among them); the outcome back to the team as direction, with notice that a matter has stalled | Two-way |
 | Technical Team | Talent acquisition | The team's selected hire, handed over by the team (the Product Team's route) | Into the Management Team |
-| Technical Team | Talent acquisition | A declined placement, returned as an uncompleted placement with a team-level reason and no comparison of people (decided 9 December 2026, open point 1) | Into the Management Team |
+| Technical Team | Talent acquisition | A declined placement (recorded by Placed person admission), returned as an uncompleted placement with a team-level reason, whether another ask would be considered and what would have to change, and no comparison of people (decided 9 December 2026, open point 1 and leftovers L1, L2) | Into the Management Team |
 | Technical Team | Talent acquisition | Requests for an unpublished role | Into the Management Team |
 | Technical Team | Talent acquisition | The skills framework, read to check its fit | Into the Management Team |
 | Technical Team | Talent acquisition | The published role and pay framework | Out to the team |
@@ -362,7 +364,7 @@ The Management Team publishes stable services and messages for the other teams. 
 | Technical Team | Enterprise risk | One approved risk report per cycle from the team's Team Management ("no risk" when none), with key-person dependency and continuity input; risk insight back | Two-way |
 | Technical Team | Procurement | AI model provider selection in; the provider account under the shared contract out | Two-way |
 | Technical Team | Procurement | Supplier-risk findings, for the watch in Component sourcing | Out to the team |
-| Technical Team | Procurement | A vendor that fails the supplier risk assessment or exit plan, or a different vendor Procurement wants, returned for a new recommendation | Out to the team |
+| Technical Team | Procurement | A vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check, with the failed check and why, returned to the Technical Team; nothing is contracted meanwhile (decided 9 December 2026, leftover L4) | Out to the team |
 | Technical Team | Governance | TMLU procedures and their changes | Out to the team |
 | Technical Team | Governance | The original TMLU when a termination case opens (the team keeps a copy) | Into the Management Team |
 | Technical Team | Shared services management | Service review reports and proposed improvements out; adoption or decline back | Two-way |

@@ -2836,7 +2836,7 @@ nodes:
         - name: "Due diligence by prospective investors"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/financial-controller", "mgmt:role/corporate-secretary"]
         - name: "Negotiation of the term sheet"
-          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/chief-executive-officer", "bss:role/contract-counsel"]
+          roles: ["mgmt:role/investor-relations-officer", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-buyer", "bss:role/regulatory-advisor"]
           gap: "No capability covers Legal's support of financing documents; bss:capability/contract-drafting is framed for product contracts. Signature authority for financing documents is not recorded."
         - name: "Offering filing with securities regulators"
           roles: ["mgmt:role/investor-relations-officer", "mgmt:role/compliance-officer"]
@@ -14525,6 +14525,11 @@ edges:
     type: relates_to
     props:
       role: "receipt and development of placed people"
+  - from: mgmt:capability/technical-team-placement
+    to: tech:capability/placed-person-admission
+    type: relates_to
+    props:
+      role: "Source of a declined placement (the Technical Team's decline with a team-level reason)"
   - from: mgmt:capability/pay-and-reward-decisions
     to: mgmt:subdomain/talent-retention
     type: part_of
@@ -22813,6 +22818,11 @@ edges:
       stage: 1
   - from: mgmt:journey/enterprise-risk-reporting-cycle
     to: pt:capability/financial-risk-reporting
+    type: uses
+    props:
+      stage: 1
+  - from: mgmt:journey/enterprise-risk-reporting-cycle
+    to: pt:capability/team-risk-reporting
     type: uses
     props:
       stage: 1

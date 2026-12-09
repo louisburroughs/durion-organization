@@ -82,6 +82,7 @@ ontology proposals", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   CD -> RM [label="team decisions", color="#2b4c78", fontcolor="#1c2e48"];
   PS -> BU [label="revenue expectations", color="#2b4c78", fontcolor="#1c2e48"];
   BU -> PU [label="spend within budget", color="#2b4c78", fontcolor="#1c2e48"];
+  PU -> PJ [label="the team's own vendor\nrisk result", color="#2b4c78", fontcolor="#1c2e48"];
   PP -> MK [label="marketing fund", color="#2b4c78", fontcolor="#1c2e48"];
   PP -> RM [label="R&D fund", color="#2b4c78", fontcolor="#1c2e48"];
   PP -> RT [label="bonus structure", color="#2b4c78", fontcolor="#1c2e48"];

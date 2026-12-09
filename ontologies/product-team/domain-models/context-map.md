@@ -21,7 +21,7 @@ Every interface with another Durion team here mirrors a link in that team's own 
 
 ## 1. Subdomain connections
 
-<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 80 links between 27 subdomains in seven domains" width="100%"></a>
+<a href="diagrams/subdomain-connections.svg"><img src="diagrams/subdomain-connections.svg" alt="Product Team subdomain connections: 81 links between 27 subdomains in seven domains" width="100%"></a>
 
 Click the diagram to open it full size.
 
@@ -53,6 +53,7 @@ Click the diagram to open it full size.
 | Consensus decisions & escalation | Product roadmap & improvement | team decisions | The roadmap is a collective decision |
 | Pricing & subscriptions | Team budget & P&L | revenue expectations | Prices drive revenue expectations |
 | Team budget & P&L | Purchasing & outside services | spend within budget | Purchases stay within the team budget |
+| Purchasing & outside services | Project management | the team's own vendor risk result | An input to the team's one risk report (decided 9 December 2026, leftover L3) |
 | Profit participation allocation | Marketing | marketing fund | The profit share can fund marketing |
 | Profit participation allocation | Product roadmap & improvement | R&D fund | The profit share can fund R&D |
 | Profit participation allocation | Responsibilities & TMLUs | bonus structure | The team sets its bonus structure within corporate rules |
@@ -221,7 +222,7 @@ The Management Team sets direction, limits and standards, keeps the books, and h
 | Customer support | A customer's dispute of a stop for non-payment | Out to the Management Team |
 | Product succession & continuity | Final invoices of ended vendors, and the cards that pay them | Out to the Management Team |
 | Purchasing & outside services | Requests to screen a vendor at selection | Out to the Management Team |
-| Purchasing & outside services | A team vendor's risk, carried in the team's own risk report (decided 9 December 2026, open point 2) | Out to the Management Team |
+| Project management | The team's one approved risk report per cycle ("no risk" when none), with the team's own vendor risk and the periodic financial risk inside; risk insight back (decided 9 December 2026, leftover L3; the Management map's row is unchanged) | Two-way |
 | Membership & hiring | Places offered to people affected by a collective measure | Out to the Management Team |
 | Membership & hiring | Exit feedback in aggregate | Into the Product Team |
 | Membership & hiring | An agreed move between teams, the member's agreement, or its withdrawal | Out to the Management Team |

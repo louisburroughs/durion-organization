@@ -109,4 +109,4 @@ Edges proposed in the notes file for the knowledge steward.
 2. What a team risk is; the enterprise risk taxonomy is not defined.
 3. Which role records the team's consensus and sends the report (role question, parked).
 4. Whether delivery and AI-agent risk join the periodic report: for their owners.
-5. What comes back from Enterprise risk (risk insight) and how it reaches the team.
+5. What comes back from Enterprise risk

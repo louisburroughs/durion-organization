@@ -202,7 +202,9 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   GV -> TT [label="outcome as direction, stall notice ⇄ any\nmatter escalated after facilitation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   BOARD -> TMB [label="larger items of the corporation's own capital\nspending, for approval ⇄ the team's budget view", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   BOARD -> TMM [label="founder-role need,\nvacancy, selection", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
-  LEGAL -> NIR [label="financing documents\n& offering filings", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
+  LEGAL -> NIR [label="financing: instruction ⇄\nadvice, drafts & filings", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  LEGAL -> CP [label="financing: instruction ⇄\nadvice, drafts & filings", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
+  LEGAL -> EIR [label="financing: instruction ⇄\nadvice, drafts & filings", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   TAXF -> TX [label="records ⇄ returns,\nplanning advice", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=both];
   OPL -> ES [label="outplacement services", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=forward];
   STAX -> PB [label="payroll tax registration", color="#2b4c78", fontcolor="#2b4c78", penwidth=2.2, dir=back];
@@ -245,7 +247,7 @@ screening support", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both
   ES -> TT [label="places offered in a\ncollective measure", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=back];
   PB -> TT [label="fact of a long absence ⇄\nbonus allocations", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   ER -> TT [label="risk report per cycle,\ninsurable losses ⇄ risk insight", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
-  PRC -> TT [label="a failing vendor returned for a\nnew recommendation", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
+  PRC -> TT [label="a failing vendor returned with the\nfailed check and why; nothing\ncontracted meanwhile", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=forward];
   PRC -> TT [label="provider accounts, supplier-risk findings\n⇄ AI model provider selection", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   GV -> TT [label="TMLU procedures ⇄ original\nTMLU for a termination case", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];
   SSM -> TT [label="service reviews ⇄ adoption or decline;\nnotice a method or tooling will be late", color="#158f83", fontcolor="#0f6b62", penwidth=2.2, dir=both];

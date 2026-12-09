@@ -221,7 +221,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Membership & hiring | Exit feedback in aggregate | Into the Technical Team |
 | Membership & hiring | The selected hire, by the Product Team's route | Out to the team |
 | Membership & hiring | A request for an unpublished role | Out to the team |
-| Membership & hiring | A declined placement, returned to Talent acquisition as an uncompleted placement with a team-level reason and no comparison of people (decided 9 December 2026, open point 1) | Out to the team |
+| Membership & hiring | A declined placement (recorded by Placed person admission), returned to Talent acquisition as an uncompleted placement with a team-level reason, whether another ask would be considered and what would have to change, and no comparison of people (decided 9 December 2026, open point 1 and leftovers L1, L2) | Out to the team |
 | Onboarding & capability assessment | Role-changing outcomes, by name | Out to the team |
 | Onboarding & capability assessment | The technical skills framework, read to check its fit | Out to the team |
 | Advancement & transfer pathways | The published role and pay framework | Into the Technical Team |
@@ -233,7 +233,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Project management | Notice that a method or tooling for a mandatory change cannot be ready by the fixed date | Out to the team |
 | Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
-| Component sourcing (build or buy) | A vendor that fails the supplier risk assessment or exit plan, or a different vendor Procurement wants, returned for a new recommendation | Into the Technical Team |
+| Component sourcing (build or buy) | A vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check, with the failed check and why, returned to the Technical Team; nothing is contracted meanwhile (decided 9 December 2026, leftover L4) | Into the Technical Team |
 
 ## Editing the diagrams
 

@@ -97,4 +97,5 @@ None is reported. Key-person dependency and continuity inputs can point to one m
 3. **The context-map row** from the Product Team's Project management to Enterprise risk is implied by Risk & Compliance 5 and L3; it is drawn in stage 2 of this change. Until then the register stops on `mgmt.undecided.risk-report-link-not-agreed`.
 4. **Which role records the team's consensus and sends the report** (Work coordinator is a candidate); role question, parked in the Management domain map.
 5. **Whether the other periodic inputs** (delivery risk, AI-agent risk) join the report is for their owners (`pt-product-development`, `pt-customer-experience`); L3 settles only the financial and vendor inputs.
+6. **Whether Key dependency tracking is an input by a typed edge**: the key-person input is named in Risk & Compliance 5, but L3 does not decide a `precedes` edge from `pt:capability/key-dependency-tracking` to this capability, and no such edge is in the graph. It is for `pt-evolution` and The Board; open.
 6. **What comes back**: risk insight returned to reporters (`mgmt:capability/risk-insight-sharing`) has no recorded route to this capability.
