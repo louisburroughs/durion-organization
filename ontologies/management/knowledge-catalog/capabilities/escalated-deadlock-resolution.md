@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6, Team Management 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10, Management other 18)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 3)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
 ---
 
 # Escalated deadlock resolution
@@ -44,7 +46,7 @@ Candidate. Mode: human-only, with an AI-assisted secondary mode. Provider: in-ho
 
 ## Starts when
 
-A Product, Business Support or Technical Team escalates a decision it could not reach by consensus (context map: "escalated deadlocks in" from Product Teams; own hiring decisions "escalated when consensus is still not reached after facilitation" from the Business Support and Technical Teams). Before it escalates, the team has tried direct discussion and Business Support's consensus facilitation (conflict coaching only where it applies), and any member may escalate once facilitation has failed; a service complaint between teams uses the same route (Strategy & Governance 7). In `mgmt:journey/escalated-deadlock-resolution` this is stage 6, after the escalation (stage 3), the consultation on the steps already taken (stage 4) and the check for conflicts of interest (stage 5).
+A Product, Business Support or Technical Team escalates a decision it could not reach by consensus (context map: "escalated deadlocks in" from Product Teams; own hiring decisions "escalated when consensus is still not reached after facilitation" from the Business Support and Technical Teams). Before it escalates, Business Support's consensus facilitation has been tried and has failed: it is the only step Business Support requires or reports as required (conflict 4). Governance expects direct discussion, asks the team about it and records it as information, but Business Support does not verify it and no escalation is blocked for want of it. Any member may escalate once facilitation has failed; a service complaint between teams uses the same route (Strategy & Governance 7). In `mgmt:journey/escalated-deadlock-resolution` this is stage 6, after the escalation (stage 3), the consultation on the steps already taken (stage 4) and the check for conflicts of interest (stage 5).
 
 ## Ends when
 

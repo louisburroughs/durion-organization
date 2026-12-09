@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
 ---
 
 # Budget tracking and variance
@@ -135,7 +136,7 @@ Other teams' journeys:
 2. **The budget period and the reporting period** are not recorded (the same gap as in `operating-budget-planning` and in the spend report's contract).
 3. Settled (Finance 8 and 10): revenue and cost actuals, including the cost of issued credits and refunds, come back from the books in Accounting & financial reporting. No context-map row or cross-domain contract carries them yet.
 4. **What the usage report adds**, given that usage is never a basis for charging a team.
-5. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting, and the team works out its remaining budget from the latest actuals. Whether Payables also reads the budget from the books for its spend report is the Management Team's (the spend report's cross-domain contract, question 1).
+5. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting, and the team works out its remaining budget from the latest actuals. Settled (conflict 6): the team registers its agreed budget once, in Accounting & financial reporting; Payables reads it there and compares all spend, supplier spend included, against it, and does not hold the budget.
 6. **Whether supplier spend and people costs are in the comparison.** The context-map row names "expense and company-card spend"; the graph adds purchase reports. Payroll cost against the budget is not carried by any row.
 7. **Personal data.** If the spend report shows which person claimed or spent, the comparison holds personal data (open in the spend report's contract, question 4).
 8. **Whether unspent profit-share funds carry over** (journey gap), and whether those funds are tracked inside the operating budget or beside it.

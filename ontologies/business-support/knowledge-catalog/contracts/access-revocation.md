@@ -21,6 +21,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
 ---
 
 # Access revocation: capability contract
@@ -35,7 +37,7 @@ Identity & access management "grants, reviews and revokes access under the acces
 | --- | --- | --- | --- | --- |
 | The leaver or move signal | That a person leaves, moves from one team to another, or was to be hired and will not be (Data Management & Security 8) | Joiner and leaver setup, Workplace technology & support (Management Team). Open: the context-map row that carries it (open question 1) | yes | for a leaver, a move or a hire that does not go ahead |
 | A review finding or a system retirement | That access is to be removed because a review found it, or because the system is being retired | Access review (same subdomain), or the system's retirement | yes where it names a person's access | when revocation runs on one |
-| That the team's handover is done | That the team has handed over the person's work, naming sole-held access and shared secrets (Data Management & Security 8, 9) | The person's team (Member departure handover) | yes | for a leaver or a move |
+| That the team's handover is done | That the team has handed over the person's work, naming sole-held access and shared secrets (Data Management & Security 8, 9) | The person's team (Member departure handover) | yes | for a leaver or a move, unless the departure is already effective (conflict 2) |
 | The employee's role in the new team | Which role the employee holds in the new team, as the fact the policy's rules are applied to. Open: whether the rules go by published role, by the responsibilities the team allocates, or both | Open; the published role is recorded in Human Resources (Management Team) | yes | always |
 | The access policy | The rules for which access a role carries | Security policy & risk | no | always |
 | The access the employee holds | Which access to Durion systems and data the employee's identity holds | Identity & access management | yes | always |

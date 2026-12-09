@@ -5,7 +5,8 @@
 # sources: ontologies/product-team/domain-models/domain-map.md (Sales & customer contracts; reserved decisions),
 #          ontologies/product-team/domain-models/journey-map.md (Getting an above-limit contract signed),
 #          mgmt:catalog/contract/above-limit-contract-signature,
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1, Go-to-Market 2)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 1, Go-to-Market 2),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance,
 #        mgmt:catalog/policy/signing-authority-kept-in-governance
@@ -14,12 +15,13 @@
 # follows a returned contract. See Open questions in capabilities/contract-signature-routing.md.
 Feature: Contract signature routing
 
-  Scenario: A customer contract within the delegated signature limit is signed in the team under the delegated authority
+  Scenario: A customer contract within the delegated signature limit is signed by a Contract support signatory and the result goes to Sales
     Given the customer and the team have agreed the terms of a customer contract
     And the customer's trade-screening result is clear
     And the contract is within the published delegated signature limit
     When the contract is routed for signature
-    Then it is signed in Sales & customer contracts under the delegated authority
+    Then it is signed by a Contract support role named on Governance's list of delegated signatories
+    And Sales & customer contracts receives the signed result
     And it is not sent to the Management Team
 
   Scenario: A customer contract above the delegated signature limit goes to the Management Team

@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 17)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 17)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
 ---
 
 # Outside counsel instruction
@@ -56,8 +57,11 @@ Settled by the sources:
 - Counsel's invoices are paid in Payables, not here (graph edge; journey stage 9).
 - There is one outside counsel relationship for the corporation; Disputes & claims instructs counsel within it and sets up none of its own (steward survey, Business Support, People Enablement 17 and Legal 17). Whether that means one firm is not stated.
 
+- Counsel for a financing (financing documents, offering filings) is not instructed here: it is engaged through Corporate purchasing, instructed by Finance & Investor Relations, and this capability is unchanged. A financing that becomes a dispute passes to Disputes & claims, and Compliance leads any regulator inquiry (decided 9 December 2026, conflict 26; no role id added).
+
 Not settled; each is an open question:
 
+- Which subdomain of Finance & Investor Relations instructs financing counsel (conflict 26, stays open).
 - Whether the engagement of counsel is always bought through Procurement, and how the need reaches Procurement (no context-map row; policy open question).
 - Who signs the engagement with the firm, and against which delegated limit (the limits have no values).
 - Whether the insurer chooses or approves counsel (gap in `mgmt:journey/insurance-claim`, stage 3).

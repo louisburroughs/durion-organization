@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 15)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
 ---
 
 # Offboarding: capability contract
@@ -43,7 +45,7 @@ Promises a person who leaves, and the team they leave, that the employment is cl
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The final pay hand-over, with the ending of the person's benefits | That the employment ends, for settlement of final pay; given by offboarding for every leaver (steward survey Human Resources 2). Open: the date | Payroll & benefits | yes |
-| The leaver signal | That the person is leaving; it triggers joiner-and-leaver setup, device recovery and access revocation (steward survey Human Resources 2). *Proposed term.* Open: its content; no context-map row carries it | Workplace technology & support; Identity & access management (Business Support) | yes |
+| The leaver signal | That the person is leaving; it goes to joiner-and-leaver setup, which sends the one signal to Identity & access management; offboarding sends nothing to Identity & access management directly (steward survey Human Resources 2; conflict 1). *Proposed term.* Open: its content | Workplace technology & support (joiner and leaver setup) | yes |
 | The approved close-out | That the person's employment is closed out | Employment & separation (the employment record) | yes |
 | The leaver signal, to Governance | That the person is leaving, so that any signing authority is removed at once (Strategy & Governance 8). No context-map row yet | Governance | yes |
 | Signals to others that act on a departure | Open: the company-card journey starts from a signal of offboarding; no context-map row | Open (Payables) | Open |

@@ -53,9 +53,9 @@ Decided 7 December 2026 (Data Management & Security 8):
 
 - **Joiner and leaver setup** in the Management Team's Workplace technology & support triggers revocation for a leaver, for a move between teams and for a hire that does not go ahead.
 - **Review findings and system retirement** use revocation directly, without a signal from Joiner and leaver setup.
-- **The team's handover comes first**, then revocation.
-- For a leaver, the signal is the one Offboarding sends: Offboarding triggers Joiner and leaver setup, device recovery and access revocation (Management steward survey, Human Resources 2, decided 7 December 2026).
-- On a departure, access is revoked at once; no account is closed, licence released or device wiped until the legal hold check clears, and a sole-held account goes into break-glass custody in Workplace technology & support first (Management steward survey, Shared Operations 14). The hold check therefore does not delay revocation; how "at once" sits with the handover coming first is not stated by either decision.
+- **The team's handover is planned to finish first**, then revocation, unless the departure is already effective (conflict 2, below).
+- For a leaver, the signal is the one Offboarding sends, through Joiner and leaver setup (Management steward survey, Human Resources 2, decided 7 December 2026). Identity & access management has one sender, Joiner and leaver setup in Workplace technology & support: Employment & separation and Talent acquisition publish the fact to it, and it sends the one signal on. No direct row or edge from Human Resources to this capability is drawn, and the identity-before-accounts order is kept (conflict 1, confirmed 9 December 2026).
+- On a departure, access is revoked when the departure takes effect; neither the handover nor the legal hold check delays it. No account is closed, licence released or device wiped until the legal hold check clears, and a sole-held account goes into break-glass custody in Workplace technology & support first (Management steward survey, Shared Operations 14). The handover is planned to finish before that moment; if it is unfinished, it continues from preserved records and break-glass custody (conflict 2, confirmed 9 December 2026).
 
 In the transfer journey the capability is used at the last stage, after the role, pay and agreement are updated (stage 2) and the employee record and payroll are updated (stage 4). Which fact Joiner and leaver setup sends, and on which context-map row, is not yet recorded (Open questions 1 and 2).
 
@@ -71,7 +71,7 @@ Settled by a recorded decision or the graph:
 - The removal runs by rule and waits for no role's approval (graph mode and reason, candidate).
 - Emergency (break-glass) access is not held in Identity & access management, so it is not removed here; it is held in Workplace technology & support, Management Team ([emergency access is not held in Identity & access management](../policies/emergency-access-not-held-in-identity-access-management.md)).
 - The employee's accounts are not closed here: the person has not left, and accounts and their administration sit in Workplace technology & support (Decisions from review, 4 December 2026, as read in the Management catalog).
-- Revocation waits for the team's handover (Data Management & Security 8).
+- Revocation follows the team's handover, unless the departure is already effective: then it does not wait for the handover (Data Management & Security 8; conflict 2).
 - Identity retirement requires revocation: the identity of a person who leaves is retired in [Identity lifecycle management](identity-lifecycle-management.md) only after revocation (Data Management & Security 8).
 - Shared secrets the person knew, named by the team in its handover, are changed in Identity & access management at revocation (Data Management & Security 9).
 - The team reallocates the person's responsibilities by consensus and records the membership change in Membership & hiring; neither happens here (Data Management & Security 8).

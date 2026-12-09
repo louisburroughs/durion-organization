@@ -54,7 +54,8 @@ Promises a team whose final contract is ready for signature a plain answer to on
 8. A contract with a required result missing is neither signed nor sent on, and the team that asked is told which result is missing; the check never judges a result (Legal 2; scenario "A contract with a required result missing is not routed for signature").
 9. Sending a contract above the limit to Management Team signature is routing, not an approval: the check reads the one limit Governance sets and Service catalog & service levels publishes, and approves or refuses no contract (Service Management 7; scenario "Routing above the limit is not an approval").
 10. For a Product Team's vendor contract, the signature outcome, signed or returned with reasons, goes to Outside service contracting in Purchasing & outside services (Finance 12; scenario "A vendor contract's signature outcome returns to Outside service contracting").
-11. For the Management Team's own purchases the vendor security, privacy and sanctions checks run during vendor assessment and are conditions of signature, so their results are on record before routing (guarantee 8); a failed check or an unsigned contract returns the purchase to selection, which this capability does not do (Shared Operations 6, Management Team; no scenario of its own). Supplier-risk checks, which that decision also names, are not among the results Legal 2 makes a condition of signature: left open (open question 10).
+11. For the Management Team's own purchases the vendor security, privacy and sanctions checks run during vendor assessment and are conditions of signature, so their results are on record before routing (guarantee 8); a failed check or an unsigned contract returns the purchase to selection, which this capability does not do (Shared Operations 6, Management Team; no scenario of its own). For a vendor contract, supplier risk is among the results Procurement records, and the check confirms only that it is on record, never judging it (conflict 12; scenario "Supplier risk is checked only for being on record"). Whether it covers team vendors, and who produces the result, stay open (open question 10).
+12. A contract signed within the limit is signed by a Contract support role on Governance's list, and Sales & customer contracts receives the signed result (conflict 10; scenario "Sales receives the signed result of a contract signed within the limit").
 
 ## Error behaviour
 
@@ -95,7 +96,7 @@ Only edges to capabilities of `bss:journey/contract-request-to-signature`.
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/shared-vendor-contract-ownership` | As above |
 | `bss:capability/signature-routing` | precedes | `mgmt:capability/corporate-records-keeping` | As above |
 
-After Legal 1, two edges follow that the graph does not yet hold (listed in the survey knock-on notes for `bss-legal`): `pt:capability/contract-signature-routing` requires this capability (the Product Team's routing calls the one check), and this capability requires `mgmt:capability/signing-authority-register` (the signer within the limit must be on Governance's list).
+After Legal 1 and conflict 10, edges follow that the graph does not yet hold (listed in `apply/bss-legal.md`): `pt:capability/contract-signature-routing` and `pt:capability/outside-service-contracting` each `require` this capability (they call the one check and have none of their own), and this capability requires `mgmt:capability/signing-authority-register` (the signer within the limit must be on Governance's list).
 
 ## Links
 
@@ -116,4 +117,4 @@ After Legal 1, two edges follow that the graph does not yet hold (listed in the 
 7. Guarantees 5 and 6 have no scenario; guarantee 6 rests on another team's contract.
 8. Personal data in a final contract, and whether the routing record is kept (entry, open questions 8 and 9).
 9. Which results each contract type requires before signature (Legal 2 names the kinds, not the list per type).
-10. Whether a supplier-risk check is a condition of signature: Shared Operations 6 (Management Team) says it is, Legal 2 lists only legal obligations, Business Support's security and privacy policies, vendor security, sanctions screening and trade advice. Left for the steward.
+10. Whether a supplier-risk check is a condition of signature: Shared Operations 6 (Management Team) says it is, Legal 2 lists only legal obligations, Business Support's security and privacy policies, vendor security, sanctions screening and trade advice. *Partly closed by conflict 12:* it is one more required result for vendor contracts, checked only for being on record. Still open: whether it covers team vendors, and who produces the result (`mgmt-risk-compliance`, `bss-procurement-advisory`).

@@ -18,11 +18,13 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 11)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
 ---
 
 # Team spend reporting
 
-Reports expense, card and supplier spend back to each team against its budget, in one spend report that goes to the team and to Business Support's Financial Advisory (decided 7 December 2026, Finance & Investor Relations 1). The report is information for the team it is about: the team owns its budget and decides what to do with what it reads.
+Reports expense, card and supplier spend back to each team against its budget, in one spend report that goes to the team, which shares it with Financial Advisory when it requests advice (decided 7 December 2026, Finance & Investor Relations 1; reworded by conflict 5, confirmed 9 December 2026). The report is information for the team it is about: the team owns its budget and decides what to do with what it reads. Payables sends no standing copy to Business Support.
 
 ## Where it sits
 

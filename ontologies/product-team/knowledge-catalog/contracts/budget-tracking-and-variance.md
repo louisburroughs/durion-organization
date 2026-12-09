@@ -127,6 +127,6 @@ Parked:
 3. Settled (Finance 8 and 10): revenue and cost actuals, with the cost of issued credits and refunds, come from Accounting & financial reporting. The context-map row and its cross-domain contract are not written yet; exactly how credits count in profit participation is `mgmt-finance-investor-relations`'s to confirm.
 4. **Whether the comparison may leave the team** (to Business Support's advisors, to Enterprise risk): no row carries it. Needs agreement from `bss-financial-advisory`.
 5. **What the usage report adds to the comparison.**
-6. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting and the team makes the comparison from the actuals. Whether Payables reads the budget from the books for its spend report is `mgmt-finance-investor-relations`'s (the spend report's contract, question 1).
+6. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting and the team makes the comparison from the actuals. Settled (conflict 6): the books register the agreed budget once; Payables reads it there and compares all spend, supplier spend included, against it, and does not hold it.
 7. **Who may state an unplanned need.**
 8. **Personal data** if the spend report shows spend by person; **people costs and supplier spend** in the comparison; **carry-over of unspent profit-share funds**.

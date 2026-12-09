@@ -54,6 +54,7 @@ No fact about a person is an input. Human Resources sends Risk & Compliance aggr
 | Legal obligations | The published version, which Regulatory & compliance advisory explains and never keeps a version of | Regulatory & compliance advisory (Business Support) | no |
 | Privacy obligations | The part that concerns privacy, read directly from the register (steward survey, Business Support, Legal 14) | Privacy & data protection (Business Support) | no |
 | Employment obligations | The part that bears on hiring and onboarding materials, read directly from the register; explanation is asked of Regulatory & compliance advisory only when needed (steward survey, Business Support, People Enablement 3) | People-practice training & materials (Business Support; `bss:capability/hiring-and-interviewing-training`, `bss:capability/onboarding-and-feedback-materials`) | no |
+| Declaration of a mandatory change | A change that comes from a legal obligation, declared mandatory with its date | Shared services management (publishes it to the teams, tracks progress, takes requests for a later date; conflict 13) | no |
 
 The named parts follow the context-map rows and the graph's `relates_to` edges; they are parts of one version, not separate publications (guarantee 2).
 
@@ -73,6 +74,7 @@ The named parts follow the context-map rows and the graph's `relates_to` edges; 
 6. A published version holds no personal data (Inputs; context map, section 2, "HR sends aggregates only").
 7. Translation of an obligation into working standards starts only after the obligation is published: Standards takes the published version, never a draft ("Translation into standards starts only after publication"; steward survey Risk & Compliance 12). In `mgmt:journey/obligation-adoption`, publication (stage 5) comes before translation (stage 4 today).
 8. The published register is the single source of the obligations that bind the corporation: no Business Support view stands beside it, Regulatory & compliance advisory's obligation tracking only feeds it, and Privacy & data protection and People-practice training & materials read it directly ("The register is the single source and is read directly"; steward survey, Business Support, Legal 14 and People Enablement 3).
+9. Compliance declares a mandatory change that comes from a legal obligation and fixes its date; it does not publish to the teams or track delivery, which Shared services management does, with requests for a later date ("Compliance declares a legal change and Shared services management carries it to the teams"; conflicts outcome, conflict 13).
 
 ## Error behaviour
 

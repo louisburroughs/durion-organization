@@ -51,7 +51,7 @@ Each piece of planned work considered is either matched to a commitment of a mem
 
 ## Exceptions
 
-- **A member does not accept a proposed match.** It does not stand; the matches already accepted and approved stand (graph mode reason).
+- **A member does not accept a proposed match.** It does not stand; the matches already accepted stand (graph mode reason; conflict 9: the member's agreement is the approval).
 - **Planned work no member's commitment covers.** It is shown as unmatched. What follows (a trade-off for the team's decision, a reallocation, a TMLU review, a membership need) is not recorded for this capability; the journeys put Trade-off reporting and Consensus decision-making after it (Open questions, 3).
 - **A match would need a member's commitments to change.** Matching changes no TMLU and no allocation of responsibilities: a member's commitments are negotiated and reviewed in TMLU negotiation and TMLU review, and responsibilities are allocated in Responsibility allocation ([`../policies/team-keeps-its-own-tmlu-records.md`](../policies/team-keeps-its-own-tmlu-records.md), point 4).
 - **A member is away.** Notice of a leave for planning reaches the capability in `mgmt:journey/leave-request` (stage 3), and the changed commitments of a long absence reach it from Long-absence cover (`pt:journey/long-absence-cover`, stage 3). No context-map row carries the notice of a leave from the Management Team (Open questions, 6).

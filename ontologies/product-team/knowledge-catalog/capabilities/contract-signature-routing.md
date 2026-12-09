@@ -87,8 +87,8 @@ Not settled; each is an open question:
 ## Open questions
 
 1. The delegated signature limit has no value, and how a customer contract is measured against it (its price, its term, its total value, its non-standard terms) is not recorded.
-2. Settled (steward survey, Go-to-Market 1): the delegated authority within the limit sits in Sales & customer contracts. Which role holds it is a role question, parked in the Management domain map; the graph's Business Support role Delegated contract signatory and the journey's stage 5 roles still show the old position.
-3. Settled (steward survey, Go-to-Market 1): for a customer contract this capability checks the limit and sends an above-limit contract to Governance; Business Support's Signature routing (`bss:capability/signature-routing`) only checks the draft and returns it.
+2. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; this replaces steward survey Go-to-Market 1 on where the delegated authority sits. Whether a signing capability exists is Governance's call.
+3. Settled (conflict 10): the one delegated-limit check is in Business Support's Signature routing (`bss:capability/signature-routing`), which this capability `requires`; this capability sends an above-limit contract to Governance.
 4. The route to the Management Team: the context map carries "limits, contract signature, escalations" on Consensus decisions & escalation, not on Sales & customer contracts, although the decision makes this capability the sender. Whether an above-limit signature request needs the team's consensus is not recorded. Needs agreement from `pt-management`.
 5. What makes a signature bind the corporation, and whether an electronic signature is enough for a customer contract (Delaware and US federal law, the customers' states, then Canada), is not in the RAG. The graph's mode reason flags it "jurisdiction to check".
 6. Whether amendments, renewals, notices and terminations follow the same limits as new contracts (also open in the Business Support policy).

@@ -3,6 +3,7 @@
 # Written from pt:catalog/contract/release-deployment, to the template
 # ontologies/_templates/tool-operations.yaml (a Technical Team proposal).
 #
+# Sources (added): ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
 # Kept visible: no operation here approves a release, rolls one back, tracks a
 # mandatory change to its date or selects a vendor.
 
@@ -61,6 +62,7 @@ operations:
       - "pt.not-found.release-not-found"
       - "pt.not-ready.release-not-approved-for-deployment"
       - "pt.not-ready.mandatory-change-not-declared"
+      - "pt.not-ready.switch-over-consensus-not-recorded"
       - "pt.undecided.release-approval-not-defined"
     permission: "pt:permission/release-deployment/check-release-ready"
     callers:
@@ -99,11 +101,12 @@ operations:
       - fact: "The deployment record"
         to: "pt:subdomain/devops"
         personal_data: false
-    preconditions: [1, 2]
-    guarantees: [1, 2, 4, 5, 6]
+    preconditions: [1, 2, 3]
+    guarantees: [1, 2, 4, 5, 6, 8]
     errors:
       - "pt.not-ready.release-not-approved-for-deployment"
       - "pt.not-ready.mandatory-change-not-declared"
+      - "pt.not-ready.switch-over-consensus-not-recorded"
       - "pt.not-ready.change-not-deployed"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
       - "pt.undecided.failed-deployment-state"

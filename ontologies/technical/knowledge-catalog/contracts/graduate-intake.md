@@ -37,7 +37,7 @@ Promises a graduate hire whose placement in the Technical Team the role holder d
 | --- | --- | --- | --- | --- |
 | The placed graduate hire | That the person is an employee of Durion, placed in the Technical Team as a new hire. Open: which further facts cross (placed-people contract, open question 3) | Talent acquisition (Management Team), by the context-map row "new hires placed"; held there | yes | always |
 | That the new hire is a graduate hire | That the person comes from a university or the research community. Open: what makes a hire a graduate hire, and where the fact comes from (entry, open question 4) | Open | yes | always |
-| The team's admission | That the Technical Team has admitted the graduate by consensus, after the placement was proposed (Talent Development 7). No context-map row carries it into Onboarding & capability assessment yet | Membership & hiring (Technical Team) | yes | always |
+| The team's admission | That the Technical Team has admitted the graduate by consensus, after the role holder decided the placement; admission carries no comparison (Talent Development 7; conflict 7). No context-map row carries it into Onboarding & capability assessment yet | Membership & hiring (Technical Team) | yes | always |
 | Facts from a university | Open: the external-party row carries "graduate hires"; what it carries about a person, if anything, is not recorded (entry, open question 2). A university graduates are hired from is a separate kind of party from a research partner, handled in Talent Development (Experimentation & Innovation 11) | External party: universities, through an anti-corruption layer | Open | Open |
 | That a Capability assessor can take the initial assessment | That an assessment can be scheduled | Capability assessor (`tech:role/capability-assessor`; graph: "Entry assessment of graduate hires") | no | always |
 
@@ -52,7 +52,7 @@ Promises a graduate hire whose placement in the Technical Team the role holder d
 ## Preconditions
 
 1. The person is an employee of Durion and has been handed to the Technical Team (`mgmt:catalog/policy/hiring-within-corporate-procedures`; `mgmt:catalog/contract/technical-team-placement`, precondition 1; specification, "Nobody is received who has not been handed to the team as an employee").
-2. The person's placement in the Technical Team as a new hire has been proposed (`mgmt:capability/technical-team-placement`, guarantees 1 and 4; `tech:journey/graduate-intake`, stage 2; specification, first scenario), and the Technical Team has admitted the person by consensus (specification, "A graduate not admitted by the team is not received"; Talent Development 7). Intake takes no part in identifying whom to place.
+2. The person's placement in the Technical Team as a new hire has been decided by the role holder, with no further selection (`mgmt:capability/technical-team-placement`, guarantees 1 and 4; `tech:journey/graduate-intake`, stage 2; specification, first scenario; conflict 7), and the Technical Team has admitted the person by consensus, with no comparison (specification, "A graduate not admitted by the team is not received"; Talent Development 7). Intake takes no part in identifying whom to place.
 3. The new hire is a graduate hire. Open: what makes one (entry, open question 4); until it is defined, a new hire whose kind is in doubt stops on `tech.undecided.graduate-hire-not-defined`.
 
 ## Guarantees
@@ -62,14 +62,14 @@ Promises a graduate hire whose placement in the Technical Team the role holder d
 3. Nobody is received who has not been handed to the Technical Team as an employee ("Nobody is received who has not been handed to the team as an employee").
 4. Intake hires nobody, selects nobody and places nobody, and never makes, changes or ends an employment or a placement ("Intake leaves hiring, placement and employment where they are").
 5. Nobody is received whom the Technical Team has not admitted by consensus ("A graduate not admitted by the team is not received"; Talent Development 7).
-6. Nothing about a graduate is told to a research partner unless the Management Team has agreed the partnership and a research agreement is in place; what is told comes from Talent Development's own facts ("Nothing goes to a research partner without an agreed partnership and a research agreement"; Talent Development 11).
+6. Nothing about a graduate is told to a research partner unless the Management Team has agreed the partnership and a research agreement is in place; what is told comes from Talent Development's own facts ("Nothing goes to a research partner without an agreed partnership and a research agreement"; Talent Development 11). A research partner is involved only where a recorded research partnership exists; a hiring university is not treated as one (conflict 17).
 
 ## Error behaviour
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A graduate is put to intake who has not been handed to the Technical Team as an employee | `tech.not-ready.person-not-handed-over` (existing code) | The graduate is not received (guarantee 3) | Waits for the hand-over from Talent acquisition; hiring stays within corporate procedures |
-| The graduate's placement has been proposed and the Technical Team has not admitted the graduate by consensus | `tech.not-ready.person-not-admitted-by-team` | The graduate is not received (guarantee 5) | Leaves the admission to the team's consensus in Membership & hiring |
+| The graduate's placement has been decided and the Technical Team has not admitted the graduate by consensus | `tech.not-ready.person-not-admitted-by-team` | The graduate is not received (guarantee 5) | Leaves the admission to the team's consensus in Membership & hiring |
 | Feedback on a graduate is to go to a research partner and the Management Team has not agreed the partnership, or no research agreement is in place | `tech.not-ready.research-partnership-not-agreed` | Nothing is told (guarantee 6) | Leaves the partnership to Research partnership coordination and the Management Team's agreement |
 | A new hire is put to intake and it is in doubt whether the person is a graduate hire | `tech.undecided.graduate-hire-not-defined` | Nothing is recorded under graduate intake; New-hire onboarding is not affected | Stops and raises the open question (entry, open question 4) |
 | Intake is to be recorded as ended and no Onboarding guide is assigned or no initial assessment is scheduled | `tech.not-ready.guide-or-initial-assessment-not-arranged` | The graduate hire is not passed on as received (guarantees 1 and 2) | Assigns a guide, or schedules the assessment with the Capability assessor |
@@ -107,7 +107,7 @@ No edge to Member selection (Technical Team), Employee record keeping, Employmen
 
 ## Open questions
 
-1. *Closed (Talent Development 7):* intake comes after the placement is proposed and the team admits the person; it takes no part in stage 1 identification. The Management graph still has it in stage 1.
+1. *Closed (Talent Development 7):* intake comes after the role holder decides the placement and the team admits the person by consensus, with no comparison (conflict 7; how a declined placement returns stays open, Management, Employment & separation); it takes no part in stage 1 identification. The Management graph still has it in stage 1.
 2. *Closed (Talent Development 7):* the team admits by consensus. Still open: which capability in Membership & hiring records the admission, for `tech-team-management` to name.
 3. What a graduate hire is, and where the fact comes from (entry, open question 4): precondition 3 and the second input are open.
 4. The external-party row (entry, open questions 2 and 5): partly settled. A university is a separate kind of party handled here (Experimentation & Innovation 11); feedback is given from Talent Development's facts, and to a research partner only after Management agreement and a research agreement (Talent Development 11; needs agreement from `mgmt-strategy-governance`). What may be shared about a named graduate stays open; `tech.undecided.graduate-source-exchange-not-defined` stands in for that only. No law is stated; evidence is needed for the US (federal and the states involved, not listed) and Canada.
