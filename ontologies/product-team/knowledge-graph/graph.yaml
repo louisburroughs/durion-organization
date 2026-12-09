@@ -1242,7 +1242,7 @@ nodes:
   - id: pt:capability/evidence-handoff
     type: Capability
     label: "Evidence handoff"
-    description: "Prepare gathered evidence, with its provenance, for the catalog to consider as approved knowledge."
+    description: "Prepare gathered evidence, with its provenance, and hand it over as evidence; it approves nothing."
     props:
       status: candidate
       basis: proposal
@@ -2908,9 +2908,6 @@ nodes:
           roles: ["bss:role/pricing-and-budget-advisor"]
         - name: "Decision on reprioritization within the budget"
           roles: ["pt:role/team-finance-steward", "pt:role/consensus-facilitator", "pt:role/work-coordinator"]
-        - name: "Request for additional funding from the Management Team"
-          roles: ["pt:role/roadmap-steward", "pt:role/team-finance-steward", "mgmt:role/portfolio-steward"]
-          gap: "How a team asks for funding beyond its budget, and which Management capability decides it, is not stated; the context map shows only 'funding' flowing into Product roadmap & improvement. Whether mgmt:capability/team-spending-decisions applies to Product Teams is unconfirmed."
         - name: "Recording of the revised budget"
           roles: ["pt:role/team-finance-steward"]
   - id: pt:journey/revenue-and-cost-forecast
@@ -5523,6 +5520,7 @@ nodes:
           gap: "The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it."
         - name: "Approval of first meaning"
           roles: ["pt:role/catalog-steward", "pt:role/practitioner-researcher"]
+          note: "The evidence handoff stays here, after the team's agreement of the model: it hands over evidence only and approves nothing (OUTCOME.md, conflict 19)."
         - name: "Building of the knowledge graph"
           roles: ["pt:role/domain-modeler", "pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
           gap: "The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema."
@@ -17470,15 +17468,10 @@ edges:
     props:
       stage: 3
   - from: pt:journey/budget-revision
-    to: mgmt:capability/capital-allocation
-    type: uses
-    props:
-      stage: 4
-  - from: pt:journey/budget-revision
     to: pt:capability/team-decision-record
     type: uses
     props:
-      stage: 5
+      stage: 4
   - from: pt:journey/budget-revision
     to: pt:domain/finance
     type: relates_to
@@ -22472,6 +22465,7 @@ edges:
     type: uses
     props:
       stage: 2
+      optional: true
   - from: pt:journey/catalog-error-correction
     to: pt:capability/catalog-version-history
     type: uses
@@ -25706,6 +25700,18 @@ edges:
     props:
       basis: "pt:catalog/contract/contract-signature-routing precondition 2; bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team point 4"
       note: "The limit a contract is tested against is the published one."
+  - from: pt:capability/contract-signature-routing
+    to: bss:capability/signature-routing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)"
+      note: "The one delegated-limit check is in Signature routing; this capability calls it and has no check of its own."
+  - from: pt:capability/outside-service-contracting
+    to: bss:capability/signature-routing
+    type: requires
+    props:
+      basis: "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)"
+      note: "The one delegated-limit check is in Signature routing; this capability has no check of its own."
   - from: pt:capability/contract-signature-routing
     to: bss:capability/signature-routing
     type: parallel_with
