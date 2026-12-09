@@ -20,11 +20,12 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 4)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 19)
 ---
 
 # Evidence handoff
 
-The team can prepare gathered evidence, with its provenance, for the catalog to consider as approved knowledge (graph description, meaning unchanged).
+The team can prepare gathered evidence, with its provenance, and hand it over as evidence. The handoff approves nothing: meaning is approved only in Meaning approval, after the team's agreement (conflict 19, B; the graph description is reworded by the knowledge steward).
 
 ## Where it sits
 
@@ -99,4 +100,4 @@ Not settled (open questions):
 2. What happens to evidence already handed over, and to the entries resting on it, when its RAG source is withdrawn (gap in the journey *Bringing a reference source into the RAG and keeping it current*, stage 6).
 3. What the Catalog steward's review after the handoff decides beyond intake, and what follows when it finds a package incomplete: no source says.
 4. *Decided (Product Ontology 1):* the meaning is approved under the team's decision rights (first model by consensus); this capability only hands the evidence over.
-5. *Decided (Product Ontology 2):* the handoff comes before the team's agreement of the model. `pt:journey/initial-ontology-establishment` still places it at the meaning-approval stage (14); the graph's stage needs moving.
+5. *Decided (Product Ontology 2; conflict 19, B):* the handoff comes before the team's agreement of the model, as evidence only. The stages of `pt:journey/initial-ontology-establishment` stay as they are; its stage note records that the handoff hands over evidence and approves nothing, and `meaning-approval` stays after the team's agreement.

@@ -21,11 +21,12 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
 ---
 
 # Shared vendor selection
 
-Selects, and when needed reselects, the vendor for a component every product depends on, and hands the choice over for contracting. It selects; it holds no contract, drafts and signs nothing, owns no relationship with the vendor and runs no change that follows from the choice.
+Recommends, and when needed re-recommends, the vendor for a component every product depends on (build or buy, technical fit), and hands the recommendation over for contracting. The Technical Team's choice binds on technical fit. It holds no contract, drafts and signs nothing, owns no relationship with the vendor and runs no change that follows from the choice. Procurement selects only among vendors the Technical Team has evaluated, holds the contract and signs; the supplier risk assessment and exit plan stay conditions of signing, and a vendor that fails them returns to the Technical Team (decided 9 December 2026, conflict 22; the verb on Procurement's step, "selects" or "recommends", is not decided). The capability keeps its name and the word "selection" for the Technical Team's choice.
 
 ## Where it sits
 

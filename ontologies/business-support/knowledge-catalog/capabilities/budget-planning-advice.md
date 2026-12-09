@@ -55,7 +55,7 @@ A team asks for advice on a draft or a change to its operating budget. It was de
 
 ## Ends when
 
-The team has its draft budget (here, with the planned hire in it) reviewed against its actual product results, and takes its own decision. The capability ends with advice handed back, never with an approval or a refusal. Once the team has agreed its budget, the team registers it with Payables (Management Team), whose spend report compares all spend, supplier spend included, against it (Financial Advisory 8); that registration is the team's, not this capability's.
+The team has its draft budget (here, with the planned hire in it) reviewed against its actual product results, and takes its own decision. The capability ends with advice handed back, never with an approval or a refusal. Once the team has agreed its budget, the team registers it once with Accounting & financial reporting (Management Team), the books; Payables (Management Team) reads the budget held there and its spend report compares all spend, supplier spend included, against it (Financial Advisory 8; conflict 6); that registration is the team's, not this capability's.
 
 ## Exceptions
 

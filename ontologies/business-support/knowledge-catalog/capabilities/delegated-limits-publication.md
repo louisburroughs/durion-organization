@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 11)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
 ---
 
 # Delegated limits publication

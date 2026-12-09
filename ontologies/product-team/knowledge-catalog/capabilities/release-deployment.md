@@ -16,6 +16,7 @@ sources:
   - tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 14)
 ---
 
 # Release deployment
