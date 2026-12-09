@@ -19,3 +19,7 @@ Follow-up outside the wording: the Management context map's "a team vendor's ris
 **Can live with** the candidate wording.
 
 Note: "Legal advises and does not instruct" and the handover to Disputes & claims are what Legal asked for, and one named instructing subdomain per engagement is recorded. Legal's contract support gives advice to the instructing subdomain on financing documents. The wording is silent on the earlier survey decision that a Business Support role approves fit to Durion's terms only. I take that decision as unchanged and not as a point to add here.
+
+## Round 3: P5
+
+**Can live with** the revised wording. Legal still advises and does not instruct, and the dispute handover to Disputes & claims stays. A regulator inquiry led by Compliance, with the instructing subdomain supplying facts and records, fits Legal's side: Legal advises the instructing subdomain or Compliance on request and does not lead the inquiry. The earlier note on the survey decision (a Business Support role approves fit to Durion's terms only) is unchanged.

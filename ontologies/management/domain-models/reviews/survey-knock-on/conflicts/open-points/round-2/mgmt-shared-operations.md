@@ -23,3 +23,7 @@ Speaks for Shared Operations only. Each answer is a proposal until The Board con
 ## P5: which subdomain instructs financing counsel
 
 **Can live with** the candidate wording. Note: Finance & Investor Relations decides which subdomain applies, and Procurement only needs one named per engagement, recorded on it, with the route through Corporate purchasing. Procurement does not choose counsel's strategy or see privileged content, and urgent engagements are not gated by the vendor checks.
+
+## Round 3: P5
+
+**Can live with** the revised wording. Note: it still names one instructing subdomain per engagement, recorded on it, through Corporate purchasing, which is all Procurement needs. A regulator inquiry led by Compliance is outside Procurement; the engagement record simply shows the named subdomain supplying facts and records.

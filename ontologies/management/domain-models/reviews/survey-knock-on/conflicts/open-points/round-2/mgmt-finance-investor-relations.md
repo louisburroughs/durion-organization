@@ -19,3 +19,7 @@ Note: it matches my round 1 answer. The approved offering bounds the first fee. 
 **Can live with** the candidate wording.
 
 Note: it names one instructing subdomain per engagement, recorded, and leaves the choice to Finance & Investor Relations, as I asked. Round 1 also proposed that where a matter spans two subdomains, the one holding the lead matter instructs and the other is consulted. The candidate is consistent with that, since it still names one subdomain. I do not need the sentence added. Securities-law specifics for the offering filing (US federal, and state notice filings) are not researched here. The `contract-counsel` use in the capital-raise journey stays until all four members and The Board agree.
+
+## Round 3: P5
+
+**Can live with** the revised wording. A regulator inquiry is led by Compliance (domain map, Compliance), so the instructing subdomain supplying facts and records is a role Finance & Investor Relations can work with. A financing that becomes a dispute is handed to Disputes & claims. The clause that one named instructing subdomain remains for a matter spanning two matches my round 1 answer.
