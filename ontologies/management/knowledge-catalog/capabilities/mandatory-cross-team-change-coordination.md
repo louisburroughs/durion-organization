@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
 ---
 
 # Mandatory cross-team change coordination
@@ -72,7 +73,7 @@ Settled by a recorded decision:
 - The vendor's exit has not been decided: nothing is declared on an exit plan alone; the exit is decided by Management Team consensus after Enterprise risk checks the continuity plan (Shared Operations 5).
 - A team cannot meet a change forced by an approved standard by the date: it asks Standards for an exception, the risk is entered in the enterprise risk register, and the standard applies meanwhile (Shared Operations 3).
 - How a team shows the change done: the Technical Team's tooling is optional; its check result is accepted evidence, or the team declares the change with its own proof, and either reaches Shared services management (Technical decisions, Delivery Practices & Tooling 6).
-- The Technical Team cannot have the method or tooling ready in time: it tells Shared services management at once, which decides what gives way (Technical decisions, Team Management 14).
+- The Technical Team cannot have the method or tooling ready in time: it tells Shared services management at once, which decides what gives way (Technical decisions, Team Management 14). When the tooling (`tech:capability/mandatory-change-tooling`) cannot be ready by the date, Shared services management is told on the same row as for a late method; the tooling still binds only if approved as a standard (open register tech-078, 9 December 2026).
 
 Not settled; each is an open question:
 

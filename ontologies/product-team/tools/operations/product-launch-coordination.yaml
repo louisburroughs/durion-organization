@@ -130,9 +130,9 @@ operations:
         from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: always
-        note: "Whether the billing setup is a condition is open (contract open question 2)."
+        note: "The billing setup is a condition of sales readiness for a launch that sells, not of the launch itself (open register pt-109)."
       - fact: "Sales readiness"
-        from: "pt:role/account-executive"
+        from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
         required: always
         note: ""
@@ -163,7 +163,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Settled: each area confirms its own readiness explicitly (steward survey, Go-to-Market 10). Still open, contract open question 2: whether the billing setup is a condition of readiness."
+    open_note: "Settled: each area confirms its own readiness explicitly (steward survey, Go-to-Market 10); sales readiness is given by `pt:capability/sales-readiness-confirmation`, and the billing setup is a condition of it for a launch that sells (open register pt-109). Still open, contract open question 4: how support and education readiness reach Marketing."
 
   - id: "pt:operation/product-launch-coordination/record-launch-decision"
     purpose: "Record the team's consensus that the launch goes, waits, or goes without an area that is not ready."

@@ -20,6 +20,7 @@ sources:
   - pt:catalog/contract/release-planning-and-rollback
   - pt:catalog/contract/release-deployment
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
 ---
 
 # Product launch coordination
@@ -70,7 +71,7 @@ Candidate, from the graph: mode **AI-assisted**; provider **in-house**. Reason g
 Settled by decision (steward survey, Go-to-Market 10):
 
 - **The launch decision** is the team's: it decides go or no-go by consensus, recorded in the Team decision record.
-- **Readiness.** Each area (sales, support, education) confirms its own readiness explicitly.
+- **Readiness.** Each area (sales, support, education) confirms its own readiness explicitly. Sales readiness is confirmed by `pt:capability/sales-readiness-confirmation`, which this capability `requires`; for a launch that sells it is not confirmed until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans (open register pt-109). Support readiness is confirmed by `pt:capability/support-launch-readiness-confirmation` in Customer Experience, reached through `pt:journey/release-education-readiness`.
 - **An area is not ready.** The team decides by consensus to wait or to go without it.
 - **The launch review** is run by this capability, on stage 6 of the journey.
 
@@ -120,7 +121,7 @@ This draft was written for the first row; the second was read for triggers only.
 ## Open questions
 
 1. Settled (Go-to-Market 10): the team decides go or no-go by consensus.
-2. Settled in part (Go-to-Market 10): each area confirms explicitly, and the team decides to wait or go without an area. Still open: whether the billing setup is a condition of readiness.
+2. Settled (Go-to-Market 10; open register pt-109): each area confirms explicitly, and the team decides to wait or go without an area. The billing setup is a condition of sales readiness for a launch that sells, confirmed by the new candidate `pt:capability/sales-readiness-confirmation`.
 3. Settled (Go-to-Market 10): this capability runs the review on stage 6. The graph's journey `pt:journey/product-launch` does not yet use it on stage 6.
 4. **No context-map rows** carry what is released and when from Product roadmap & improvement to Marketing; the readiness request and confirmation between Marketing and Customer support or Customer onboarding & education; or the launch review to Product roadmap & improvement. No cross-domain contract is written. Needs agreement from `pt-product-evolution` and `pt-customer-experience`.
 5. **Order of market launch and deployment.** Whether the market launch may happen before the release is deployed is not recorded. Needs agreement from `pt-product-development`.

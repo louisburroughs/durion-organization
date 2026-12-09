@@ -20,6 +20,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-078)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-124)
 ---
 
 # Member selection and hiring: capability contract
@@ -68,7 +70,7 @@ There is no budget condition on the selection or on the hand-over: the budget ch
 6. The selection is always the team's collective decision and is never delegated to one member (scenario "The selection is never delegated to one member"; steward survey, Management 1).
 7. Any reference check is part of the team's selection; no Business Support role takes part in the selection (scenario "A reference check is part of the team's selection"; steward survey, Management 4).
 8. A hire declined at intake on a published condition, or a selected person's withdrawal, returns the hiring to the selection among the remaining candidates, and to sourcing if none is left (scenario "A hire declined at intake or withdrawn returns to the selection"; steward survey, Management 2).
-9. The hand-over carries no applicant record; it triggers the direct transfer of the selected person's applicant record from Candidate screening support to Human Resources (scenario "The hand-over triggers the transfer of the applicant record"; steward survey, Management 3).
+9. The hand-over carries no applicant record; it triggers the direct transfer of the selected person's applicant record from Candidate screening support to Human Resources, received by Talent acquisition (`mgmt:subdomain/talent-acquisition`, through `mgmt:capability/new-hire-intake`; open register, mgmt-078) (scenario "The hand-over triggers the transfer of the applicant record"; steward survey, Management 3).
 
 ## Error behaviour
 

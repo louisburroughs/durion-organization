@@ -8,6 +8,7 @@
 # taxonomy, or names a member. Nothing is sent to Enterprise risk until the team has agreed
 # the report by consensus; nobody outside the team approves it.
 
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028, pt-029, pt-030, pt-031, pt-038)
 id: "pt:tools/operations/team-risk-reporting"
 status: draft
 steward: TBD

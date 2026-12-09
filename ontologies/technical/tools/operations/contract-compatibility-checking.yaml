@@ -49,7 +49,7 @@ operations:
         to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1]
+    guarantees: [1, 5]
     errors:
       - "tech.not-ready.api-tooling-sandbox-not-available"
       - "tech.not-ready.specification-method-not-approved"
@@ -63,8 +63,13 @@ operations:
         - "tech:role/api-contract-steward"
       ai_agent: with_person
       on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the release of the check is made available as pipeline tooling, with its Semantic Versioning number; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 5: the route to Product Teams, what counts as incompatible, versioning of deliberate breaking changes and who approves a release."
+    open_note: "Contract open questions 1, 2, 4 and 5: the route to Product Teams, what counts as incompatible, versioning of deliberate breaking changes and findings coming back. Who approves a release is settled (Delivery Practices & Tooling 4)."
 
   - id: "tech:operation/contract-compatibility-checking/check-contract-versions"
     purpose: "Compare two versions of a team's contract in the team's own pipeline and report each incompatible change the release detects."

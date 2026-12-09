@@ -8,7 +8,9 @@
 #          pt:catalog/invariant/consensus-not-voting; pt:catalog/contract/roadmap-item-handoff;
 #          pt:catalog/contract/release-deployment; pt:catalog/contract/release-planning-and-rollback;
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10; Customer Experience 10)
-# Not specified because undecided: whether the billing setup is a condition of readiness; whether the market launch
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109: the billing setup is a condition
+#          of sales readiness, see specifications/sales-readiness-confirmation.feature)
+# Not specified because undecided: whether the market launch
 #          waits for deployment; whether launch messages pass the disclosure gate. See Open questions in capabilities/product-launch-coordination.md.
 Feature: Product launch coordination
   Preparing and running the market launch of a product or major release,

@@ -19,6 +19,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
 ---
 
 # Recommendation and adoption register
@@ -71,6 +73,7 @@ Settled by a recorded decision or a catalog rule:
 - **Billing is entered marked "required by policy".** The standard billing integration is in the register, marked so that the non-binding rule above does not apply to it; its binding force comes from the billing policy, not from the register (steward survey, Architecture & Standards 9; [one standard billing service](../policies/one-standard-billing-service-for-every-product.md)).
 - **Products' AI model dependencies are not kept here.** Model provider watch reads them from each product's shipped-component record (steward survey, Architecture & Standards 9).
 - **Adoption counts from shipped-component records.** No team is asked to report an adoption (steward survey, Architecture & Standards 9).
+- **A team's own purchase of a recommended component is an adoption (pt-085, 9 December 2026).** When a team buys a component Durion has recommended, within its limits and on its own contract, it is recorded in the register as an adoption, as for any adopter. A team holds no separate contract with a shared vendor for what the shared contract covers and orders under it through Procurement; ordering under the shared contract adds no approval gate on the team's purchase.
 - **Ontology quality tooling is a component in the register.** Its adoption is shown by the team's own dependency record, with no report asked of the team (Technical steward-survey decisions, Knowledge Engineering 4).
 - **AI & Agent Engineering items.** Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with its adopters (AI & Agent Engineering 1).
 - **One owning record per fact.** The register owns only what was recommended and who adopted it; it refers to a product's shipped-component record, a shared semantic model and a data asset without owning them (Business Support steward-survey decisions, Data Management & Security 17). For a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Data Management & Security 6).

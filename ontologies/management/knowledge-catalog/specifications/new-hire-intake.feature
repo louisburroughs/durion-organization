@@ -6,11 +6,11 @@
 #          ontologies/management/domain-models/context-map.md (Product Teams and Talent acquisition;
 #          Talent acquisition and Talent retention, new-hire handover),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6, 8),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 3),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-094, mgmt-095)
 # rules: mgmt:catalog/policy/hire-approval-on-published-conditions, mgmt:catalog/policy/hiring-within-corporate-procedures, mgmt:catalog/policy/published-roles-and-base-pay
 # Not covered, because undecided: a selection that does not fit the procedures, the budget or the
-# published rate; a selected person who withdraws; eligibility and identity checks; where the offer falls
-# in the order of checks, approval and agreement.
+# published rate; a selected person who withdraws; identity checks other than eligibility.
 # Decided (4 December 2026): the Management Team, in Talent acquisition, makes the offer on the team's
 # selection; its scenarios are in offer-of-employment.feature (proposed capability).
 # See Open questions in capabilities/new-hire-intake.md.
@@ -59,11 +59,27 @@ Feature: New-hire intake
     When the hire is put forward for approval at intake
     Then the hire is not declined on any ground other than a published condition
 
-  Scenario: A hire is approved on condition that employment eligibility is verified
+  # Order decided (open register mgmt-094): conditional offer first; eligibility verification and the
+  # background check; hire approval on the published conditions only; the employment agreement;
+  # hand-over on the first day.
+  Scenario: A hire is approved on the published conditions once the checks are in
     Given a Product Team hands over the person it has selected
-    And every published condition that can be tested before the employment agreement is met
+    And the selected person has accepted the offer, conditional on the published conditions
+    And employment eligibility is verified and any background check a published condition calls for is met
     When the hire is put forward for approval at intake
-    Then the hire is approved on condition that employment eligibility is verified
+    Then the hire is approved on the published conditions only
+
+  # open register mgmt-095
+  Scenario: A hire whose eligibility is not verified is declined and nothing is handed to the team
+    Given a Product Team hands over the person it has selected
+    And the selected person has accepted the offer, conditional on the published conditions
+    And employment eligibility is not verified
+    When the hire is put forward for approval at intake
+    Then the hire is declined on that published condition and on no other ground
+    And the conditional offer lapses by its own condition
+    And no employment agreement is prepared
+    And nothing is handed to the team
+    And the team's hiring journey returns to selection, then sourcing
 
   Scenario: Intake waits until the conditions of employment are published
     Given a team hands over the person it has selected

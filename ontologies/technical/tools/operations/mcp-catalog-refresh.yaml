@@ -46,19 +46,26 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 5, 6, 8]
+    guarantees: [1, 2, 5, 6, 8, 9]
     errors:
       - "tech.not-ready.catalog-refresh-step-not-published"
       - "tech.not-found.catalog-refresh-step-not-found"
       - "tech.undecided.catalog-refresh-packaging-line-not-drawn"
       - "tech.undecided.catalog-refresh-api-version-not-defined"
       - "tech.declined.outside-mcp-catalog-refresh"
+      - "tech.not-ready.pipeline-tooling-release-not-versioned"
+      - "tech.declined.pipeline-tooling-release-approved-by-builder"
     permission: "tech:permission/mcp-catalog-refresh/publish-refresh-step"
     callers:
       roles:
         - "tech:role/pipeline-tooling-engineer"
       ai_agent: with_person
       on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That the step is offered to the Product Teams as pipeline tooling, with its Semantic Versioning number; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
     open: true
     open_note: "Contract open questions 1, 2 and 6: the line with Tool-catalog refresh in pipelines, the onward row to the teams (Proposed), and the API version refreshed against. Missing or stale inputs are settled (Product Ontology 8)."
 

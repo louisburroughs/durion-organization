@@ -8,6 +8,7 @@
 # decides what the team does about a responsibility nobody covers. A colleague covers
 # a responsibility only on the colleague's own agreement.
 
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-079); register-product-team.md (pt-097)
 id: "pt:tools/operations/long-absence-cover"
 status: draft
 steward: TBD

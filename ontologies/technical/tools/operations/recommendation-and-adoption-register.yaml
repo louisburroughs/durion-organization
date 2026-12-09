@@ -109,7 +109,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), but no context-map row carries the records in (contract open question 5), and the mode is deterministic while a role still calls the operation."
+    open_note: "A team's own purchase of a recommended component is recorded here as an adoption, as for any adopter (pt-085, 9 December 2026; contract guarantee 15). What makes an adoption count is decided (shipped-component records; Architecture & Standards 9), but no context-map row carries the records in (contract open question 5), and the mode is deterministic while a role still calls the operation."
 
   - id: "tech:operation/recommendation-and-adoption-register/list-adopting-teams"
     purpose: "List the teams the register shows as having adopted a recommended item."

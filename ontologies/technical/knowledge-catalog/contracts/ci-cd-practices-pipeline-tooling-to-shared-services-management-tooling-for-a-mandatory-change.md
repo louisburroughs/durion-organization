@@ -27,6 +27,7 @@ sources:
   - mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 4)"
   - "ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)"
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
 ---
 
 # The tooling for a mandatory change: cross-domain contract
@@ -86,6 +87,7 @@ This is a **service** from the Technical Team to the Management Team, not an app
 | Tooling is asked for a change that has not been declared mandatory | `tech.not-ready.mandatory-change-not-declared` | Declares the change first, or does not treat it as mandatory |
 | Tooling is asked before it has been approved | `tech.not-ready.mandatory-change-tooling-not-approved` | Waits for the approved tooling |
 | Tooling is asked for a change for which none is recorded | `tech.not-found.mandatory-change-tooling-not-found` | Checks which change is meant |
+| The tooling cannot be ready by the fixed date | `tech.not-ready.mandatory-change-tooling-late` | Has been told on this row, as for a late method (open register, tech-078; needs agreement from `mgmt-shared-operations`); decides what gives way |
 | The Technical Team is asked to make the change in a product or to cover a team | `tech.not-permitted.mandatory-change-run-by-technical-team` | Arranges cover in the Management Team; the Product Team makes the change |
 
 ## Links

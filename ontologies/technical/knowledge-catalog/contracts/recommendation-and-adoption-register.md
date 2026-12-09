@@ -22,6 +22,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 1)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-050)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 ---
 
@@ -71,6 +73,7 @@ The register names teams, never a person.
 11. A product's AI model dependencies are never entered; Model provider watch reads them from the shipped-component records ("A product's AI model dependencies are not kept in the register"; same decision).
 12. Every released version of an MCP generator, agent framework, automation tool or model integration is entered, with the teams that adopted it ("Every released version of an AI & Agent Engineering item is entered"; steward survey, Architecture & Standards 10, citing AI & Agent Engineering 1).
 13. Ontology quality tooling is entered as a component, and its adoption is shown by the adopting team's own dependency record, with no report asked of the team ("Ontology quality tooling is entered as a component"; Technical steward-survey decisions, Knowledge Engineering 4).
+15. A team's own purchase of a component Durion has recommended is recorded in the register as an adoption, as for any adopter; ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase ("A team's own purchase of a recommended component is recorded as an adoption"; pt-085, 9 December 2026).
 14. The register owns only what the Technical Team recommended and who adopted it. It refers to, and does not own, a product's shipped-component record, a shared semantic model or a data asset; for a vulnerability, Vulnerability tracking finds adopters from each team's shipped-component inventory, not from the register (Business Support steward-survey decisions, Data Management & Security 6 and 17). No scenario states it.
 
 It promises nothing about whether the register is complete: when the register is reconciled with what products ship is open (open question 3).

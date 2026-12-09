@@ -15,10 +15,18 @@
 # rules: mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: how the declared change and the method reach this subdomain; whether every
-# team or every Product Team receives it; what help a stuck team receives; what follows when the tooling cannot
-# be ready by the fixed date.
+# team or every Product Team receives it; what help a stuck team receives.
+# Open register tech-078 (9 December 2026): Shared services management is told when the tooling cannot be ready
+# by the fixed date, on the same row as for a late method.
 # See Open questions in capabilities/mandatory-change-tooling.md.
 Feature: Mandatory change tooling
+
+  Scenario: Shared services management is told when the tooling will be late
+    Given Shared services management has declared a mandatory cross-team change with its fixed date
+    When the tooling for the change cannot be ready by the fixed date
+    Then Shared services management is told on the same row as for a late method
+    And nothing unapproved is made available to save time
+    And the tooling still binds no team unless it is approved as a standard
 
   Scenario: Tooling is supplied for a declared mandatory change
     Given Shared services management has declared a mandatory cross-team change with its fixed date

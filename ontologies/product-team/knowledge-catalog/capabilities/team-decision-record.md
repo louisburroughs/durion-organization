@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 20)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 8)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-055)
 ---
 
 # Team decision record
@@ -60,6 +61,7 @@ Settled by the sources:
 - **Legal hold.** The retention schedule and legal holds reach "the records each team keeps itself"; "Records management & retention sets the rules and whoever holds the record carries them out" (Product Team domain map, Decisions from review, "How far do legal holds and the retention schedule reach?"). The decision record is not disposed of while a hold covers it.
 - **What the record holds.** Every decision that binds the team, including those it receives (such as a declared emergency's binding decision), each with a stable id others can link to; a received decision is marked as received and is not the team's own consensus (steward survey, Management 7, 7 December 2026).
 - **Reopening.** A recorded decision, including one found to rest on wrong information, is reopened only by the team's consensus (steward survey, Management 7).
+- **A pilot invitation from the Technical Team.** The team accepts or declines an open invitation to host a pilot (`tech:capability/research-method-piloting`) by its own consensus, with no gate and no obligation; the decision is recorded here, in Team decision record, and reached in Consensus decision-making. `pt-management` names this capability as the one that records the decision, as the final set asks (open register, tech-055); the hosting team keeps recordings and transcripts under `pt:capability/research-privacy-safeguards`.
 
 Not settled; each is an open question below:
 

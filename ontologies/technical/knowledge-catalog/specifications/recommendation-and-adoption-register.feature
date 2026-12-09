@@ -10,7 +10,8 @@
 #          stage 2),
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9 and 10;
-#          Knowledge Engineering 4)
+#          Knowledge Engineering 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085, tech-050)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/one-standard-billing-service-for-every-product,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
@@ -33,6 +34,13 @@ Feature: Recommendation and adoption register
     Then the register shows the team among the teams that adopted the item
     And the team was not asked to report the adoption
     And the teams that adopted the item can be given to whoever must reach them
+
+  Scenario: A team's own purchase of a recommended component is recorded as an adoption
+    Given the register shows a component Durion has recommended
+    And a team buys that component within its limits
+    When the adoption is recorded
+    Then the register shows the team among the teams that adopted the component, as for any adopter
+    And ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase
 
   Scenario: The standard billing integration is entered marked "required by policy"
     Given the standard billing integration is released through Component maintenance and release

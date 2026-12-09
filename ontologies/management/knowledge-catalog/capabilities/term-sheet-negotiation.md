@@ -36,7 +36,7 @@ Candidates from the graph; none is agreed.
 
 - Accountable: Investor relations officer (`mgmt:role/investor-relations-officer`).
 - Contributing: Chief executive officer (representation of the company in negotiation with prospective investors); Treasurer (assessment of terms against the capital plan).
-- In `mgmt:journey/capital-raise`, stage 5 uses the Investor relations officer, the Chief executive officer and the Corporate buyer (`mgmt:role/corporate-buyer`, for the counsel's engagement); Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) advises on request, replacing Contract counsel (leftover L5, confirmed 9 December 2026). Outside legal counsel supports the financing documents (Finance & Investor Relations 2).
+- In `mgmt:journey/capital-raise`, stage 5 uses the Investor relations officer, the Chief executive officer and the Corporate buyer (`mgmt:role/corporate-buyer`, for the counsel's engagement); Business Support's Regulatory advisor (`bss:role/regulatory-advisor`) advises on request, replacing Contract counsel (leftover L5, confirmed 9 December 2026). Outside legal counsel supports the financing documents (Finance & Investor Relations 2). The stage's gap reads "Legal advises on request through bss:role/regulatory-advisor. Signature authority for financing documents is not recorded." (open register item mgmt-058, confirmed 9 December 2026; Legal does not instruct counsel). Whether Legal drafts financing documents is not settled here (open register item bss-119).
 
 ## How it is done
 

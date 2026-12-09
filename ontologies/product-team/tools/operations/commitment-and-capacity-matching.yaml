@@ -7,6 +7,7 @@
 # work, states a cost or decides what follows for unmatched work. A match stands only
 # once the member whose commitment it is has accepted it.
 
+# Source: ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-039)
 id: "pt:tools/operations/commitment-and-capacity-matching"
 status: draft
 steward: TBD

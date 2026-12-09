@@ -57,7 +57,6 @@ operations:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-permitted.mandatory-change-run-by-technical-team"
       - "tech.undecided.mandatory-change-tooling-route"
-      - "tech.undecided.fixed-date-cannot-be-met"
     permission: "tech:permission/mandatory-change-tooling/propose-change-tooling"
     callers:
       roles:
@@ -200,6 +199,77 @@ operations:
       what_is_approved: "The tooling, with its Semantic Versioning version number, being made available directly to the Product Teams on the row 'pipeline tooling, CI checks' and to Shared services management, by a Pipeline tooling engineer other than its builder."
     open: true
     open_note: "Whether every team or every Product Team receives it is open (contract open question 5). Use is optional (decision, Delivery Practices & Tooling 6)."
+  - id: "tech:operation/mandatory-change-tooling/issue-late-tooling-notice"
+    purpose: "Tell Shared services management that the tooling for a declared mandatory change cannot be ready by the fixed date, on the same row as for a late method."
+    kind: command
+    when_to_use: >-
+      Use it when the tooling for a declared change cannot be ready by its fixed date. An AI agent may
+      prepare the notice; a Pipeline tooling engineer approves it before it is sent.
+    when_not_to_use: >-
+      It makes available no unapproved tooling to save time, decides nothing about what gives way (that is
+      Shared services management's) and binds no team to the tooling.
+    inputs:
+      - fact: "The declared mandatory change and its fixed date"
+        from: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Notice that the tooling cannot be ready by the fixed date"
+        to: "mgmt:subdomain/shared-services-management"
+        personal_data: false
+    preconditions: [1]
+    guarantees: [2, 9]
+    errors:
+      - "tech.not-ready.mandatory-change-not-declared"
+      - "tech.not-ready.mandatory-change-tooling-late"
+    permission: "tech:permission/mandatory-change-tooling/issue-late-tooling-notice"
+    callers:
+      roles:
+        - "tech:role/pipeline-tooling-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/pipeline-tooling-engineer"
+      moment: before_effect
+      what_is_approved: "That Shared services management is told the tooling cannot be ready by the fixed date (open register tech-078)."
+    open: false
+    open_note: ""
+
+  - id: "tech:operation/mandatory-change-tooling/query-tooling-check-result"
+    purpose: "Read the result of the tooling's check on a team's own product, which is accepted evidence that a declared mandatory change is made."
+    kind: query
+    when_to_use: >-
+      Use it in a Product Team's own pipeline after the team has made the declared change with the tooling,
+      to read the check result the team passes to Shared services management (decision, Delivery Practices & Tooling 6; open register tech-031).
+    when_not_to_use: >-
+      The Technical Team never runs it for a team and reads no team's result; the result stays with the team,
+      which passes it on. It does not say that any team must use the tooling.
+    inputs:
+      - fact: "The tooling for the mandatory change"
+        from: "pt:subdomain/devops"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "The tooling's check result"
+        to: "pt:subdomain/devops"
+        personal_data: false
+    preconditions: [3]
+    guarantees: [7, 8]
+    errors:
+      - "tech.not-found.mandatory-change-tooling-not-found"
+      - "tech.declined.mandatory-change-tooling-is-optional"
+    permission: "tech:permission/mandatory-change-tooling/query-tooling-check-result"
+    callers:
+      roles:
+        - "pt:role/delivery-engineer"
+        - "pt:role/product-engineer"
+        - "pt:role/work-coordinator"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: false
+    open_note: "Whether Shared services management accepts the result as decided needs agreement from mgmt-shared-operations."
+
   - id: "tech:operation/mandatory-change-tooling/read-change-tooling"
     purpose: "Read the approved tooling for a declared mandatory change, and which change it is for."
     kind: query
@@ -248,7 +318,7 @@ events:
     operation: "tech:operation/mandatory-change-tooling/publish-change-tooling"
 
 open_questions:
-  - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). A query operation for the check the team runs in its own pipeline (contract guarantee 8) is still to be added, with its permission assembled by scripts/generate_tools.py."
+  - "Completion evidence is the tooling's check result or the team's own declared proof; the team passes either to Shared services management, so no operation here passes it on (decision, Delivery Practices & Tooling 6). The query of the check result is query-tooling-check-result (open register tech-031); its permission and the permission of issue-late-tooling-notice are to be assembled by scripts/generate_tools.py."
   - "Whether Shared services management accepts the evidence as decided needs agreement from mgmt-shared-operations."
   - "No operation gives help to a stuck team: what help this capability gives is open (contract open question 6)."
   - "No operation takes in the declared change or the method by an agreed link: no context-map row carries either (contract open question 4)."

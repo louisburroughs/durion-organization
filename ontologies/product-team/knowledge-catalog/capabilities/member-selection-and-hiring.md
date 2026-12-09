@@ -16,6 +16,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 4)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-124)
 ---
 
 # Member selection and hiring

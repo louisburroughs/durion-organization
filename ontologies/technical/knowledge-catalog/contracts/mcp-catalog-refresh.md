@@ -23,6 +23,7 @@ sources:
   - guidelines/product-ontology/05-contracts-and-tools.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 19)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # MCP catalog refresh: capability contract
@@ -62,6 +63,7 @@ The refreshed MCP tool catalog is not an output of this capability: it is produc
 6. A step is offered only for a generator version MCP tool generation released after testing its permission mapping against an approved standard applying Business Support's security policy (decision, Product Ontology 19).
 7. When a generator version a step runs is found faulty, adopting teams are warned at once with the risk and a workaround, and are advised, not required, to move to a corrected version; no team's step is removed or replaced for it (decision, Product Ontology 19; the warning itself is AI & Agent Engineering's).
 8. In a team's run, an operation with a missing input (no permissions entry, no maintained documentation standard) is left out of the catalog, named, and the catalog is marked incomplete; an input out of step with the capability contract or `OpenAPI.yaml` counts as stale (decision, Product Ontology 8).
+9. A step is offered as pipeline tooling like any other release of it: directly to Product Teams on the row "pipeline tooling, CI checks", versioned with Semantic Versioning, approved by a Pipeline tooling engineer other than the builder (decision, Delivery Practices & Tooling 4; open register, tech-033).
 
 Not promised, because nothing recorded supports it: which generator versions count as supported, and what happens to the offer of a withdrawn version (open question 4); against which API version the catalog is refreshed (open question 6).
 
@@ -107,7 +109,7 @@ Outside this journey, and so not reported as edges: the step comes from *Tool-ca
 ## Open questions
 
 1. The line with *Tool-catalog refresh in pipelines* (entry, open question 1); precondition 2 is open. Needs agreement from `tech-ai-agent-engineering`.
-2. The onward row to a Product Team (entry, open question 2). Needs agreement from `pt-product-ontology`.
+2. *Partly closed* (Delivery Practices & Tooling 4; open register, tech-033): a step is released like any pipeline tooling, directly on the row "pipeline tooling, CI checks" (guarantee 9). Whether the row "MCP generators" also carries it stays with the entry's open question 2; needs agreement from `pt-product-ontology`.
 3. The graph's destination, Contracts & MCP tool catalog, has no row from this subdomain (entry, open question 3).
 4. What happens to the offer of a withdrawn generator version, and which versions count as supported (entry, open question 4). A fault is settled by guarantee 7 (Product Ontology 19).
 5. *Closed* (Product Ontology 8): guarantee 8.

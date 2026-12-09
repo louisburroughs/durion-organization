@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
 ---
 
 # Conditions of employment publication: capability contract
@@ -47,6 +48,7 @@ Promises the teams and new-hire intake one published set of conditions of employ
 2. A requirement that is not published is not tested at intake and no hire is declined on it ("Only a published condition can be tested at intake").
 3. Publishing a condition never moves the choice of person from the team ("Publishing a condition does not move the choice of person").
 4. A condition names no person and holds no result of a check: it is a rule, and personal data never appears in it.
+5. Compliance's obligations register is the single source for any condition required by law: this capability publishes such a condition citing its register entry (`mgmt:capability/obligations-register-publication`) without restating the legal text; a condition Durion sets itself is published here alone (open register mgmt-089).
 
 ## Error behaviour
 
@@ -65,6 +67,7 @@ Promises the teams and new-hire intake one published set of conditions of employ
 
 | Capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
+| Conditions of employment publication | relates_to | Obligations register publication (`mgmt:capability/obligations-register-publication`), role "source of a legally required condition" | Guarantee 5: the register is the single source for a condition the law requires (open register mgmt-089) |
 | New-hire intake (`mgmt:capability/new-hire-intake`) | requires | Conditions of employment publication | The approval tests the hire against published conditions only |
 | Pre-employment background check (`mgmt:capability/pre-employment-background-check`) | requires | Conditions of employment publication | The check starts only where a published condition calls for one |
 | Employment eligibility verification (`mgmt:capability/employment-eligibility-verification`) | requires | Conditions of employment publication | The verification starts only where a published condition calls for it |
@@ -80,6 +83,6 @@ Promises the teams and new-hire intake one published set of conditions of employ
 ## Open questions
 
 1. Guarantee 4 is *Proposed:* as the shape of the output; it follows the repository rule that personal data is never recorded, not a scenario.
-2. Runs into parked point (Management domain map, open question 8, first item): whether a condition the law requires is published here, in Compliance's obligations register, or in both. Needs agreement from `mgmt-risk-compliance`.
+2. Settled (open register mgmt-089; `mgmt-risk-compliance` agreed): Compliance's obligations register is the single source for a condition required by law; this capability publishes it citing the register entry (guarantee 5). Which retention and privacy rules cover the check records stays open (policy content).
 3. Whether teams know the conditions before they select or only meet them at intake (entry, open question 7); the context map sends them out with the procedures.
 4. Whether the conditions are one list or part of the hiring procedures, and where they are published (entry, open question 2).

@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-078)
 ---
 
 # Mandatory cross-team change coordination: capability contract
@@ -71,7 +72,7 @@ Promises every Product Team, and the Management Team, that a change binds the Pr
 7. A declaration starts the Technical Team's method for the change ("A change every Product Team must make is declared mandatory with its fixed date"; Shared Operations 4; needs agreement from `tech-experimentation-innovation`).
 8. For a change forced by an approved standard, a team that cannot make it by the date asks Standards for an exception; the risk is entered in the enterprise risk register and the standard applies meanwhile ("A team that cannot meet a change forced by a standard asks for an exception"; Shared Operations 3).
 9. A change is shown done by either of two kinds of evidence, both accepted: the check result of the Technical Team's tooling, which no team is made to use, or the team's own declaration with its own proof (Delivery Practices & Tooling 6; "A team shows the change done with the tooling's check or its own proof").
-10. When the Technical Team reports that the method or tooling a mandatory change counts on cannot be ready in time, Shared services management decides what gives way (Team Management 14, Technical; "Shared services management decides what gives way when the Technical Team cannot be ready").
+10. When the Technical Team reports that the method or tooling a mandatory change counts on cannot be ready in time (the tooling too, on the same row as for a late method; tech-078), Shared services management decides what gives way (Team Management 14, Technical; "Shared services management decides what gives way when the Technical Team cannot be ready").
 11. A change declared by Compliance on a legal obligation is published to the Product Teams and tracked here like any other; a request from a team for a later date is taken here. How such a request is decided is not recorded (conflict 13; "Compliance declares a change that comes from a legal obligation"; "A team asks for a later date").
 
 ## Error behaviour

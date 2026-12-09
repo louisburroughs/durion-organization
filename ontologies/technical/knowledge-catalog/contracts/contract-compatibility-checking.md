@@ -20,6 +20,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-033)
 ---
 
 # Contract compatibility checking: capability contract
@@ -55,6 +56,7 @@ Promises CI/CD practices & pipeline tooling a release of the contract compatibil
 2. When a team runs the check, the team has findings for the two versions, reporting each incompatible change the release can detect; the findings stay with the team (scenario "A Product Team checks a changed contract in its own pipeline"; guide 5, "Backend contracts", *Established*: "detect incompatible changes").
 3. The check changes nothing in the team's contracts, API documentation or permissions, approves or blocks nothing, and leaves the team accountable for its contracts and for what it does with a finding; the Technical Team runs no pipeline and nothing in production (scenario "The check changes nothing and decides nothing for the team"; `tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies`; Technical domain map, scope decisions).
 4. The same release gives the same findings on the same two versions (scenario "The same two versions give the same findings"). Rests on the graph's candidate mode.
+5. A release of the check reaches Product Teams as pipeline tooling, directly on the row "pipeline tooling, CI checks", versioned with Semantic Versioning and approved by a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register, tech-033).
 
 Not promised, because nothing recorded supports it: that a team's pipeline stops on an incompatible change, or what the finding means for the team's release decision (entry, open question 3); which kinds of change are incompatible (entry, open question 2); how a deliberate breaking change is versioned or announced (entry, open question 4); that findings come back to the Technical Team (entry, open question 5).
 
@@ -102,5 +104,5 @@ Edges within `pt:journey/catalog-first-behavior-change` only. Report only; propo
 2. What is compared and which kinds of change are incompatible (entry, open question 2).
 3. What follows an incompatible change (entry, open question 3), the same question as `pt.undecided.incompatible-contract-change` on the Product Team side.
 4. Versioning and announcing a deliberate breaking change (entry, open question 4).
-5. Missed or false findings coming back (entry, open question 5); which earlier version is compared (entry, open question 6); who approves a release (entry, open question 7).
+5. Missed or false findings coming back (entry, open question 5); which earlier version is compared (entry, open question 6). Closed: who approves a release (entry, open question 7; guarantee 5).
 6. Guarantee 4 rests on the graph's candidate mode.

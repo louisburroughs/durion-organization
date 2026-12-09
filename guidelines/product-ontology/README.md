@@ -18,7 +18,7 @@ Every Durion product is built on a **product ontology**: the integrated knowledg
 | --- | --- |
 | **Product Team** | Accountable for its product's ontology: builds it, maintains it, approves changes under its own decision rights. This is the [Product Ontology domain](../../ontologies/product-team/domain-models/domain-map.md) of every Product Team: domain modeling, practitioner research, catalog stewardship, and contracts and the MCP tool catalog. |
 | **Technical Team** | Owns the methods and tooling in these guidelines and proposes changes to them, through its Knowledge Engineering and AI & Agent Engineering domains. Runs nothing; coaches teams. |
-| **Management Team (Standards)** | Approves these guidelines. Only approved rules are binding. |
+| **Management Team (Standards)** | Approves these guidelines. Only approved rules are binding: an Established rule binds only after one Standards decision, taken by Management Team consensus with the CTO's agreement and recorded with its reasons (Management decisions, Shared Operations 1; carried through by open-register item mgmt-052). The Established or Proposed tag of each rule is unchanged. |
 | **Business Support Team** | Owns the security, privacy and records policies these guidelines refer to, and advises on contracts, licensing and IP |
 
 ## How to read the rules
