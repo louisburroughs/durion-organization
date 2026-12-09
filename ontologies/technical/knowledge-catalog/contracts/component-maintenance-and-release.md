@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
 ---
 
 # Component maintenance and release: capability contract

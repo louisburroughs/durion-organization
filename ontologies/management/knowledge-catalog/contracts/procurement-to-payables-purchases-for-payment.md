@@ -96,6 +96,6 @@ Kind of interface: an agreed message between two domains of one team.
 ## Open questions
 
 1. The context map's section 2 names no integration pattern between Shared Operations and Finance & Investor Relations, so whether Payables translates the purchase into its own terms through an anti-corruption layer is not recorded. Needs agreement from `mgmt-finance-investor-relations`.
-2. What the purchase for payment carries beyond the order (the price agreed, the budget it is charged to, whether what was ordered has been received). *Paying a supplier invoice* records as a gap who confirms receipt before payment.
+2. What the purchase for payment carries beyond the order (the price agreed, the budget it is charged to, whether what was ordered has been received). Who confirms receipt before payment is settled: the requester (Shared Operations 9); whether the confirmation travels with the purchase is still open.
 3. Whether Procurement needs anything back from Payables (for example that the supplier was paid, for vendor management). Nothing records it.
 4. "Supplier" and "vendor" are used for the same parties and neither is in a glossary.

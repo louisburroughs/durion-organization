@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 13)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 10)
 ---
 
 # Cross-team improvement sharing: capability contract
@@ -32,7 +33,7 @@ Promises the Technical Team's members, and the teams it walks with, that the Tec
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The planned walk | That a kaizen and gemba walk has been planned, and its plan | Team & individual coaching, Business Support (`bss:capability/kaizen-and-gemba-walk-organization`; Improvement walk host) | no | always |
-| The agreed process change | A change to how the Technical Team works that the team agreed by consensus | Project management (`tech:capability/team-process-improvement`, guarantee 4) | no; Open whether material about it may concern a member (open question 4) | to show an improvement |
+| The agreed process change | A change to how the Technical Team works that the team agreed by consensus, and that the team says is in use; "in use" is part of the offer, not a separate record (Coaching & Advice 10) | Project management (`tech:capability/team-process-improvement`, guarantee 4) | no; Open whether material about it may concern a member (open question 4) | to show an improvement |
 | An improvement another team showed | A process improvement another team showed at the walk | The other team's own Project management, through the walk (Team & individual coaching) | no | to bring a lesson back |
 
 ## Outputs

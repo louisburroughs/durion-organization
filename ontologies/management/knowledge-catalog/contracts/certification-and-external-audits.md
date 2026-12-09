@@ -47,7 +47,7 @@ Promises the Management Team, and every team whose work a certification covers, 
 
 ## Preconditions
 
-1. Durion has decided to seek the certification, or holds it and an audit of it falls due (trigger of *Gaining and keeping a certification*; "An audit that falls due is handed to the certification body", first two Givens). Who decides to seek one is open.
+1. Durion has decided to seek the certification, or holds it and an audit of it falls due (trigger of *Gaining and keeping a certification*; "An audit that falls due is handed to the certification body", first two Givens). The Management Team decides which to pursue, on Standards' proposal (Risk & Compliance 9).
 2. For an audit to be handed over: a certification body is engaged for the certification (journey stage 2, before stage 4; same scenario). How it is engaged is open.
 3. For evidence to be handed over: the Standards steward has reviewed it ("Evidence gathered with AI help is handed over only after the Standards steward has reviewed it"). Rests on the capability's candidate mode.
 4. For an outcome to be recorded: the audit has been handed to that certification body ("A certification stands as gained or kept only on the certification body's outcome", first Given).
@@ -61,6 +61,8 @@ Promises the Management Team, and every team whose work a certification covers, 
 5. No control status is set and no finding is closed here: control status is approved in Compliance (control testing contract) and findings are corrected in control remediation follow-up (journey stage 5). From the entry; no scenario.
 6. The audit's findings go to Compliance, and are not handled as shortfalls in Standards ("The audit's findings go to Compliance"; Shared Operations 3).
 7. The certification body is engaged through Procurement, which holds its contract ("The certification body is bought in Procurement"; Shared Operations 7).
+8. A refusal or a loss of a certification reaches Compliance as a shortfall that starts remediation and a retest, as the findings do ("A refusal or a loss of a certification goes to Compliance"; Risk & Compliance 9).
+9. Standards deals with the certification body; Compliance is not the single point of contact with it, and the Management Team decides which certifications to pursue on Standards' proposal ("Standards deals with the certification body"; Risk & Compliance 9).
 
 ## Error behaviour
 
@@ -74,8 +76,6 @@ Codes marked (existing) are in the Management `contracts/errors.md`; the others 
 | The status of a certification is asked for and none is recorded | `mgmt.not-found.certification-not-found` | Nothing is returned; the absence is not a finding that Durion holds no such certification elsewhere | Checks which certification is meant |
 | A certification's requirement is to bind a team without being approved as a standard | `mgmt.not-permitted.certification-requirement-binds-no-team` | The requirement binds no team (guarantee 4) | Takes the requirement through the standards path (the Technical Team proposes, Standards approves) |
 | The certification body does not take the audit, is late, or gives no outcome | `mgmt.provider-unavailable.certification-body-not-delivering` | The certification keeps the status it had; nothing is recorded as the body's outcome | Asks the body again; what follows is open (entry, open question 9) |
-| It is needed who decides to seek a certification | `mgmt.undecided.certification-decision-owner` | No certification is sought on an assumed decision | Stops and raises the open question (entry, open question 1) |
-| It is needed whether Compliance is the single point of contact with the certification body | `mgmt.undecided.certification-body-contact-point` | Open | Stops and raises the open question (entry, open question 2) |
 | It must be known whether a test belongs to the outside financial audit, a certification audit or control testing | `mgmt.undecided.audit-and-control-testing-split-not-defined` (existing) | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | The findings are to reach Compliance for follow-up and no agreed link carries them | `mgmt.undecided.audit-shortfall-link-not-agreed` (existing) | The findings stay recorded in Standards; nothing is passed on an assumed link | Stops and raises the open question (entry, open question 4) |
 | The engagement may need a signature, and who signs is not recorded | `mgmt.undecided.purchase-contract-and-signature` (existing) | Open; the delegated signature limits are not defined | Stops and raises the open question (entry, open question 5) |
@@ -110,8 +110,8 @@ Control testing and Outside auditor arrangement are in the same stage. Whether a
 
 ## Open questions
 
-1. Who decides to seek a certification (entry, open question 1).
-2. Whether Compliance is the single point of contact with a certification body (entry, open question 2).
+1. Decided (Risk & Compliance 9): the Management Team decides which certification to seek, on Standards' proposal. The codes `mgmt.undecided.certification-decision-owner` and `mgmt.undecided.certification-body-contact-point` are no longer used here.
+2. Decided (Risk & Compliance 9): Standards deals with the certification body; Compliance is not the single point of contact.
 3. How a certification audit, the outside audit and control testing divide one cycle (entry, open question 3). Needs agreement from `mgmt-risk-compliance` and `mgmt-strategy-governance`.
 4. The row that carries findings to Compliance (they go there: Shared Operations 3), and how records reach Standards from Business Support (entry, open questions 4 and 6). Needs agreement from `mgmt-risk-compliance` and `bss-data-management-security` (Records management & retention).
 5. Who signs the engagement; the body is bought in Procurement (Shared Operations 7; entry, open question 5).

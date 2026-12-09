@@ -7,6 +7,7 @@ graph_nodes: [mgmt:capability/disclosure-policy]
 sources:
   - ontologies/management/domain-models/domain-map.md (Governance; Existing investor relations)
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Existing investor relations; section 2, Finance & Investor Relations to investors and regulators; section 3, External parties)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
   - ontologies/management/domain-models/journey-map.md (mgmt:journey/product-sale-or-spin-off, stage 7; mgmt:journey/outbound-disclosure-check; mgmt:journey/corporate-communication-release)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company

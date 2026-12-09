@@ -11,8 +11,9 @@
 #          pt:catalog/contract/support-request-handling
 # rules: pt:catalog/invariant/consensus-not-voting,
 #        pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog
-# Not covered, because undecided: how recurring or unanswered questions reach competency testing (no
-# context-map row); whether a pattern may carry a customer's details; which role reviews patterns and when;
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
+# Not covered, because undecided: how unanswered questions are used in competency testing and the context-map
+# row that carries them to Catalog stewardship & change control; whether a pattern may carry a customer's details; which role reviews patterns and when;
 # the form of recorded patterns; what counts as recurring; how long patterns are kept.
 # See Open questions in capabilities/support-issue-pattern-capture.md.
 Feature: Support issue pattern capture
@@ -42,3 +43,10 @@ Feature: Support issue pattern capture
     When it is asked for as a stated need, as a decision on the roadmap or as a rule of the product
     Then it is not given as any of these
     And it is taken to Customer need synthesis for a need, to the team's consensus for the roadmap, or to the catalog for meaning
+
+  Scenario: A recurring unanswered question is sent as a gap for the pre-release report
+    Given a release of the product is being prepared
+    And a question recurs that the Support specialist could not answer from the approved catalog
+    When it has been recorded as a support issue pattern
+    Then it is sent to Catalog stewardship & change control as a gap
+    And Catalog stewardship & change control includes it in the one pre-release report for Release planning

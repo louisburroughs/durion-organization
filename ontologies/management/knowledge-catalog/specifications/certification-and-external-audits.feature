@@ -7,7 +7,8 @@
 #          certification bodies and Standards, "Certifications, audits"), ontologies/management/domain-models/
 #          journey-map.md (Gaining and keeping a certification, stages 2 and 4; Testing controls and closing
 #          shortfalls, stage 3),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3, Shared Operations 7)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3, Shared Operations 7,
+#          Risk & Compliance 9)
 # The review of evidence by the Standards steward rests on the capability's candidate mode and provider
 # (AI-assisted, third-party; the graph: "a Durion role holder works closely with them, with AI gathering the
 # evidence"). It is not a recorded decision.

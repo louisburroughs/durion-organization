@@ -44,3 +44,8 @@ Feature: Practical experimentation
     When the findings are recorded
     Then the framework is not recorded as recommended by the Technical Team
     And nothing has been bought and no team is asked to adopt it
+
+  Scenario: A learning member joins an experiment only when its researcher agrees to host
+    Given a learning member's plan includes joining an experiment
+    When the Technology researcher running the experiment has not agreed to host the member
+    Then the member does not join the experiment

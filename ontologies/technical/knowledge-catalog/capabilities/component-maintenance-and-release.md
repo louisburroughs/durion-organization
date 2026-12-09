@@ -15,6 +15,7 @@ sources:
   - tech:catalog/contract/standard-billing-integration
   - tech:catalog/contract/reusable-frameworks-components-to-product-engineering-frameworks-standard-billing-integration
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 8)
 ---
 
 # Component maintenance and release

@@ -23,6 +23,10 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Finance 8)
 ---
 
 # Team vendor exit planning: capability contract
@@ -34,7 +38,9 @@ Promises a Product Team, and those who rely on its preparation for losing or lea
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The team vendor | Which team vendor the plan is for, with its signed contract | Purchasing & outside services (team vendor record; `pt:capability/team-vendor-management`) | Open: yes where the vendor, its signatory or its contact is a person; held in Purchasing & outside services | always |
-| What the product's reliability depends on | Which vendor services the product's reliability depends on | SRE (Product Team; graph). Open: no context-map row carries it (question 4) | no | Open (question 5) |
+| What the product's reliability depends on | Which vendor services the product's reliability depends on: the published vendor services, and the notice that a vendor has failed or is failing (Product Development 11) | SRE (Product Team; graph). Open: no context-map row carries it (question 4) | no | Open (question 5); the failure notice, when a vendor fails |
+| Contract support's help with a single vendor's exit | Help ending the vendor's contract, and what the contract obliges on the return of data (Legal 11) | Contract support (Business Support Team), through Contract ending and transfer support. Open: no context-map row carries it (question 4) | Open, as above | when the plan is used to leave one vendor |
+| The chosen hosting or provider | The hosting or provider Product engineering chose as an architecture choice, so its dependency can be assessed (Product Development 16) | Product engineering. Open: no context-map row carries it (question 4) | no | when the vendor is hosting or a provider chosen there |
 | The cost of a second source or replacement vendor | What a second source or a replacement would cost | Team finance steward (graph contributing role); Team budget & P&L, same domain | no | when the plan names a second source or a replacement |
 | The drafted assessment and plan | How far the product depends on the vendor, and how it would be replaced, with a second source and the return of data, as drafted | Purchasing & outside services; Team purchasing coordinator | Open: the kinds of data the vendor holds may include personal data (question 8) | always |
 | The approval of the plan | That the accountable role approves or declines the drafted plan | Team purchasing coordinator (Finance 15, with Finance 7) | no | always, before a plan stands |
@@ -115,7 +121,7 @@ Not reported: an edge with `pt:capability/product-retirement-execution` (stage 2
 For the steward:
 
 1. Settled (Finance 15, with Finance 7): the accountable role approves the plan in this capability.
-2. **What the capability does when the product ends**, where nothing is replaced, and what it hands to Payables and Company card administration at stage 3. Shared vendors are left untouched (Finance 13). The answer could move the stage to another capability.
+2. **What the capability does when the product ends**, where nothing is replaced, and what it hands to Payables and Company card administration at stage 3. Shared vendors are left untouched (Finance 13). Settled in part (Management Finance 8): the product's retirement execution ends the vendors and hands final invoices and cards to Payables, so this plan hands Payables nothing itself (guarantee 5). Whether the stage moves to another capability is still open.
 3. **Who carries out the exit** (notice, ending of the contract, return of data): the Product Team or the Management Team, and where.
 
 Parked:

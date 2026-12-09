@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
 ---
 
 # Live product maintenance: capability contract
@@ -108,7 +109,7 @@ Not reported: an edge with `bss:capability/records-disposal` (stages 3, 5 and 6)
 
 Question 1 is for the steward; the rest are parked.
 
-1. Which Product Team capability disposes of records a product holds (customer data inside the product outside off-boarding and retirement). Would change which capability stage 5 names, or this contract's guarantees 3 to 5.
+1. Which Product Team capability disposes of records a product holds (Data Management & Security 14 decided that one is named but names none; customer data inside the product outside off-boarding and retirement). Would change which capability stage 5 names, or this contract's guarantees 3 to 5.
 2. No context-map row carries the retention schedule, legal hold notices or the disposal method to the Product Team.
 3. What evidence of disposal the team returns, and whether the approved disposal method binds a holder.
 4. No retention period is published, so precondition 2 cannot hold today.

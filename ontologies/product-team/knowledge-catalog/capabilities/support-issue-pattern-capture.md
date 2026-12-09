@@ -17,6 +17,7 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - bss:catalog/policy/privacy-requirements-published-once-for-every-team
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 11)
 ---
 
 # Support issue pattern capture
@@ -60,12 +61,13 @@ Each question or complaint that recurs is recorded as a support issue pattern (*
 
 Settled by the sources:
 
+- **A recurring question support could not answer from the approved catalog is a gap now.** It is sent to Catalog stewardship & change control, which gathers all findings into one pre-release report for Release planning; "no support input" is reported there as a separate gap (steward survey, Product Ontology 11).
 - A pattern is asked for as a stated need for the roadmap or as a decision. It is neither: needs are stated in Customer need synthesis, and the roadmap is the team's consensus (Customer insight steward's role description; context map, "The roadmap is a collective decision"; [consensus, not voting](../invariants/consensus-not-voting.md)).
 - A pattern is to be treated as a rule of the product, or as a correction of the catalog. It is evidence only; meaning changes only through the catalog ([evidence becomes knowledge only through the catalog](../policies/evidence-becomes-knowledge-only-through-the-catalog.md)).
 
 Not settled; each is an open question:
 
-- Recurring or unanswered questions are to reach competency testing, or a suspected catalog error is to reach Catalog stewardship & change control (no context-map row).
+- Recurring or unanswered questions are to be used in competency testing, or a suspected catalog error is to reach Catalog stewardship & change control (no context-map row; the pre-release gap is settled, above).
 - No form of recorded patterns has been agreed with the Customer insight steward.
 - A pattern would name a customer, a customer contact or what a person said.
 - What counts as "recurring" (no threshold is recorded).
@@ -104,7 +106,7 @@ This entry was written for the first journey; the others were read for inputs an
 
 ## Open questions
 
-1. **Hand-over to competency testing.** The graph makes Customer support the "source of unanswered questions as competency questions" for Bundle indexing and competency testing, and stage 5 of the pre-release check puts both capabilities together; no context-map row runs from Customer support to Catalog stewardship & change control (the same gap as `pt:catalog/capability/bundle-indexing-and-competency-testing`, open question 4). The same gap holds for a suspected catalog error in *Correcting a wrong catalog entry*, stage 1.
+1. **Hand-over to competency testing.** Partly settled (Product Ontology 11): unanswered recurring questions go to Catalog stewardship & change control as gaps for the pre-release report; the row that carries them and their use in competency testing stay open. The graph makes Customer support the "source of unanswered questions as competency questions" for Bundle indexing and competency testing, and stage 5 of the pre-release check puts both capabilities together; no context-map row runs from Customer support to Catalog stewardship & change control (the same gap as `pt:catalog/capability/bundle-indexing-and-competency-testing`, open question 4). The same gap holds for a suspected catalog error in *Correcting a wrong catalog entry*, stage 1.
 2. **Customer details.** Whether a pattern, or an unanswered question taken from one, may carry a customer's or a customer contact's details. No privacy requirement is published to Customer support for this.
 3. **Review.** The mode reason says outcomes are "reviewed in feedback and discovery"; which role reviews (the entry takes the Customer insight steward, *Proposed*) and when are not recorded.
 4. **The form of recorded patterns.** The graph gives the Customer insight steward "agreement on the form"; no form is recorded, and whether patterns may be recorded before one is agreed is not decided.

@@ -11,6 +11,7 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 14)
   - bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
   - bss:catalog/contract/records-disposal
   - bss:catalog/contract/legal-hold-handling
@@ -102,7 +103,7 @@ Other teams' journeys (from their graphs; not examined for this draft): `bss:jou
 
 ## Open questions
 
-1. **Which Product Team capability disposes of records a product holds.** The retention journey names this capability and Production AI agent oversight at stage 5; the graph description of this capability says nothing about records. Whether disposal of customer data inside a product (outside off-boarding and retirement) sits here, in Customer environment closure, or in a capability not yet named is not recorded. For the steward.
+1. **Which Product Team capability disposes of records a product holds.** Data Management & Security 14 decided that a named Product Team capability disposes of product records, but names none; the choice is still open. The retention journey names this capability and Production AI agent oversight at stage 5; the graph description of this capability says nothing about records. Whether disposal of customer data inside a product (outside off-boarding and retirement) sits here, in Customer environment closure, or in a capability not yet named is not recorded. For the steward.
 2. **How the schedule and holds reach the team.** No context-map row carries the retention schedule, a legal hold notice or the approved disposal method from Records management & retention to the Product Team, beyond "Data rules for customer off-boarding" (`bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`, open question 2). Needs agreement from `bss-data-management-security`.
 3. **Evidence of disposal.** What the team returns as evidence, and whether it is checked (journey gap on stage 6; `bss:catalog/contract/records-disposal`, open question 5).
 4. **No retention period is published** for customer data inside a product or for any other record the product holds.
