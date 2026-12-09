@@ -71,7 +71,7 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 | Finance 12 | Product Team | Add `bss:capability/signature-routing` precedes `pt:capability/outside-service-contracting` and `mgmt:capability/above-limit-contract-signature` precedes `pt:capability/outside-service-contracting` |
 | Finance 12 | Product Team | Add `pt:capability/outside-service-contracting` precedes `pt:capability/team-vendor-management` |
 | Finance 15 | Product Team | `pt:journey/team-vendor-exit` stage 2: replace `bss:capability/vendor-dependency-advice` with `bss:capability/renewal-and-exit-advice`; change the `pt:capability/key-dependency-tracking` precedes `bss:capability/vendor-dependency-advice` edge to match |
-| Finance 12 | Business Support | `bss:journey/recruiting-partner-engagement`: move `pt:capability/team-vendor-management` after the signature stage |
+| Finance 12 | Business Support | `bss:journey/recruiting-partner-engagement`: move `pt:capability/team-vendor-management` after the signature stage (applied) |
 
 ## Error codes needed
 

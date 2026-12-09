@@ -38,22 +38,22 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| TM3 | business-support | `bss:journey/member-hiring`, selection stage: interviewing by the team is part of Member selection; close the stage's gap. |
-| TM4 | business-support | Mode reasons that say "the team approves" or "approved by" (team capacity planning, team work planning, vacancy definition, team process improvement, budget-to-actuals tracking) to say the team's consensus agrees and a named role confirms the record's wording. |
-| TM4 | business-support | Consensus decision-making and Team decision log: recording a consensus and its log entry are one act (one stage, or a typed edge that says so). |
-| TM5 | business-support | `bss:journey/new-member-onboarding`: Consensus decision-making in stage 3 (allocation) and stage 4 (agreement of the first TMLU). |
-| TM5 | business-support | Typed edge: Responsibility allocation `requires` Consensus decision-making. |
+| TM3 | business-support | `bss:journey/member-hiring`, selection stage: interviewing by the team is part of Member selection; close the stage's gap. (applied) |
+| TM4 | business-support | Mode reasons that say "the team approves" or "approved by" (team capacity planning, team work planning, vacancy definition, team process improvement, budget-to-actuals tracking) to say the team's consensus agrees and a named role confirms the record's wording. (applied) |
+| TM4 | business-support | Consensus decision-making and Team decision log: recording a consensus and its log entry are one act (one stage, or a typed edge that says so). (applied) |
+| TM5 | business-support | `bss:journey/new-member-onboarding`: Consensus decision-making in stage 3 (allocation) and stage 4 (agreement of the first TMLU). (applied) |
+| TM5 | business-support | Typed edge: Responsibility allocation `requires` Consensus decision-making. (applied) |
 | TM5, TM6 | technical | `tech:journey/transfer-to-business-support`, stage 6: the Business Support Team's Responsibility allocation by consensus beside the first TMLU (needs agreement from the Technical agents). (applied: stage 5 after the readiness-review stage was removed under TD3) |
-| TM6 | business-support | TMLU negotiation `relates_to` Consensus facilitation & escalation support (a first TMLU not agreed, for mediation). |
-| TM7 | business-support | Typed edge: TMLU negotiation `requires` TMLU review (replaces `precedes`). |
-| TM7 | business-support | `bss:journey/unfulfilled-commitment-resolution`, stage 1: TMLU review covers the direct discussion; close the gap. |
-| TM8 | business-support | Work-to-commitment matching mode reason: the member accepts within the agreed plan and matching reads commitment facts only; `relates_to` Responsibilities & TMLUs for evidence of delivered work. |
-| TM9 | business-support | Team capacity planning and Responsibility cover planning `precedes` Operating budget management (budget check) before the team's consensus between a staffing need and outside help; in `bss:journey/capacity-shortfall-response`, `bss:journey/long-absence-cover` and `bss:journey/key-person-cover-planning`. |
-| TM10 | business-support | `bss:journey/operating-budget-cycle`, stage 5: Operating budget management beside Team work planning for a budget change by consensus. |
-| TM11 | business-support | Budget-to-actuals tracking `requires` `mgmt:capability/team-and-consolidated-bookkeeping`; Operating budget management `relates_to` Accounting & financial reporting (agreed budget as a fact the team owns). |
-| TM12 | business-support | A capability in Team budget & profit-share allocation for confirming the team's own orders, claims and card spend against its budget (`bss:journey/operating-budget-cycle`, stage 3 gap), or the description of Operating budget management widened to hold it. |
-| TM14 | business-support | Consensus decision-making in `bss:journey/service-performance-review`, stage 4, and in the kaizen sharing journey, where an improvement is adopted. |
-| TM16 | business-support | `bss:journey/new-member-onboarding`: coaching is on request, not a fixed stage. |
+| TM6 | business-support | TMLU negotiation `relates_to` Consensus facilitation & escalation support (a first TMLU not agreed, for mediation). (applied) |
+| TM7 | business-support | Typed edge: TMLU negotiation `requires` TMLU review (replaces `precedes`). (applied) |
+| TM7 | business-support | `bss:journey/unfulfilled-commitment-resolution`, stage 1: TMLU review covers the direct discussion; close the gap. (applied) |
+| TM8 | business-support | Work-to-commitment matching mode reason: the member accepts within the agreed plan and matching reads commitment facts only; `relates_to` Responsibilities & TMLUs for evidence of delivered work. (applied) |
+| TM9 | business-support | Team capacity planning and Responsibility cover planning `precedes` Operating budget management (budget check) before the team's consensus between a staffing need and outside help; in `bss:journey/capacity-shortfall-response`, `bss:journey/long-absence-cover` and `bss:journey/key-person-cover-planning`. (applied: the two `precedes` edges; the placement in the three journeys is not changed because no stage is named) |
+| TM10 | business-support | `bss:journey/operating-budget-cycle`, stage 5: Operating budget management beside Team work planning for a budget change by consensus. (applied) |
+| TM11 | business-support | Budget-to-actuals tracking `requires` `mgmt:capability/team-and-consolidated-bookkeeping`; Operating budget management `relates_to` Accounting & financial reporting (agreed budget as a fact the team owns). (applied) |
+| TM12 | business-support | A capability in Team budget & profit-share allocation for confirming the team's own orders, claims and card spend against its budget (`bss:journey/operating-budget-cycle`, stage 3 gap), or the description of Operating budget management widened to hold it. (applied: the description of Operating budget management is widened and the stage 3 gap is closed) |
+| TM14 | business-support | Consensus decision-making in `bss:journey/service-performance-review`, stage 4, and in the kaizen sharing journey, where an improvement is adopted. (not applied: `bss:journey/service-performance-review` is not a node of this graph and the kaizen journey is not named) |
+| TM16 | business-support | `bss:journey/new-member-onboarding`: coaching is on request, not a fixed stage. (applied) |
 
 ## Error codes needed
 
@@ -101,9 +101,9 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| TM6 | business-support | Team Management, "Consensus decisions & escalation": "Unresolved issues go to the Management Team" omits mediation by a Coaching & Advice member first and the return of the matter to the team. |
-| TM12 | business-support | Scope decisions, "Procurement": names Product Teams placing their own orders; the Business Support Team now does the same for its own purchases, and the Management Team does not buy for it. |
-| TM14 | business-support | Decisions from review, "Who measures and improves the company's own processes": "Who organizes the walks is an open question" is already answered by a later row; what a walk may show is now decided. |
+| TM6 | business-support | Team Management, "Consensus decisions & escalation": "Unresolved issues go to the Management Team" omits mediation by a Coaching & Advice member first and the return of the matter to the team. (applied) |
+| TM12 | business-support | Scope decisions, "Procurement": names Product Teams placing their own orders; the Business Support Team now does the same for its own purchases, and the Management Team does not buy for it. (applied) |
+| TM14 | business-support | Decisions from review, "Who measures and improves the company's own processes": "Who organizes the walks is an open question" is already answered by a later row; what a walk may show is now decided. (applied) |
 
 ## Other domains' files
 

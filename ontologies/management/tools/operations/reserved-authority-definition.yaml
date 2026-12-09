@@ -146,7 +146,6 @@ operations:
     errors:
       - "mgmt.not-permitted.matter-reserved-outside-team"
       - "mgmt.not-found.reserved-authority-definition-not-in-force"
-      - "mgmt.undecided.unnamed-matter-outside-product-team"
     permission: "mgmt:permission/reserved-authority-definition/check-matter"
     callers:
       roles:

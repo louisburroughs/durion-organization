@@ -100,24 +100,24 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | Team graph | Change (add/remove edge or node, exact ids) |
 | --- | --- | --- |
-| DMS 2, 8 | Business Support | Replace the existing `precedes` edge between `bss:capability/identity-lifecycle-management` and `bss:capability/access-revocation` with `bss:capability/identity-lifecycle-management` `requires` `bss:capability/access-revocation` |
-| DMS 3 | Business Support | Add `bss:capability/security-incident-response` `triggers` `bss:capability/identity-lifecycle-management` |
-| DMS 8 | Management, Business Support | Add `mgmt:capability/joiner-and-leaver-setup` `triggers` `bss:capability/access-revocation` (applied: Management graph) |
-| DMS 8 | Business Support | Add `bss:capability/member-departure-handover` `precedes` `bss:capability/access-revocation` |
-| DMS 8, 9 | Business Support | Add `bss:capability/access-review` `triggers` `bss:capability/access-revocation` |
-| DMS 8 | Business Support | Change the `relates_to` text of `bss:capability/access-revocation` to Employment & separation ("source of leaver signals"): the signal now comes from `mgmt:subdomain/workplace-technology-support` |
-| DMS 9 | Business Support | Remove or reword `bss:capability/privileged-access-register` `relates_to` `mgmt:subdomain/enterprise-risk` ("destination of single-holder dependencies"): flags go to the holding team |
-| DMS 6 | Technical, Business Support | Add `tech:capability/dependency-watch-tooling` `triggers` `bss:capability/vulnerability-tracking` (applied: technical graph: `parallel_with` changed to `triggers`; the edge starts at a Technical node) |
-| DMS 6 | Business Support | Add `bss:capability/vulnerability-tracking` `requires` `pt:capability/shipped-component-inventory` |
-| DMS 11 | Business Support | Replace `bss:capability/vulnerability-tracking` `parallel_with` `bss:capability/security-risk-assessment` with `precedes` |
-| DMS 11 | Business Support | Add `bss:capability/policy-non-conformance-handling` `triggers` `bss:capability/consensus-facilitation` |
-| DMS 12 | Business Support | Add `bss:capability/security-risk-assessment` `precedes` `bss:capability/contract-drafting` |
-| DMS 12 | Business Support | Replace `bss:capability/data-classification` `parallel_with` `bss:capability/vendor-security-requirements` with `bss:capability/data-classification` `precedes` `bss:capability/vendor-security-requirements` |
-| DMS 12 | Business Support | Add `bss:capability/data-protection-impact-checks` `precedes` `bss:capability/contract-drafting` |
-| DMS 7 | Business Support | Add `bss:capability/breach-notification` `relates_to` `pt:subdomain/customer-success-accounts` (breach decision for customers) |
-| DMS 7 | Business Support | Reword `bss:capability/breach-notification` `relates_to` Brand & corporate communications ("approval of outside messages") to public messages only |
-| DMS 16 | Business Support | Reword the mode reason of `bss:capability/data-quality-management` ("expectations that bind the data's owners"): expectations are advice |
-| DMS 17 | Business Support | Only if the steward reads "the Data steward approves catalog changes" as every change: `bss:capability/data-catalog-maintenance` `props.mode` from ai-autonomous to ai-led-human-approved (see Open points) |
+| DMS 2, 8 | Business Support | Replace the existing `precedes` edge between `bss:capability/identity-lifecycle-management` and `bss:capability/access-revocation` with `bss:capability/identity-lifecycle-management` `requires` `bss:capability/access-revocation` (applied) |
+| DMS 3 | Business Support | Add `bss:capability/security-incident-response` `triggers` `bss:capability/identity-lifecycle-management` (applied) |
+| DMS 8 | Management, Business Support | Add `mgmt:capability/joiner-and-leaver-setup` `triggers` `bss:capability/access-revocation` (applied: Management graph) (not applied: the edge is from a management node and sits in the management graph (already there)) |
+| DMS 8 | Business Support | Add `bss:capability/member-departure-handover` `precedes` `bss:capability/access-revocation` (applied) |
+| DMS 8, 9 | Business Support | Add `bss:capability/access-review` `triggers` `bss:capability/access-revocation` (applied) |
+| DMS 8 | Business Support | Change the `relates_to` text of `bss:capability/access-revocation` to Employment & separation ("source of leaver signals"): the signal now comes from `mgmt:subdomain/workplace-technology-support` (applied) |
+| DMS 9 | Business Support | Remove or reword `bss:capability/privileged-access-register` `relates_to` `mgmt:subdomain/enterprise-risk` ("destination of single-holder dependencies"): flags go to the holding team (applied) |
+| DMS 6 | Technical, Business Support | Add `tech:capability/dependency-watch-tooling` `triggers` `bss:capability/vulnerability-tracking` (applied: technical graph: `parallel_with` changed to `triggers`; the edge starts at a Technical node) (not applied: the edge is from a technical node and sits in the technical graph) |
+| DMS 6 | Business Support | Add `bss:capability/vulnerability-tracking` `requires` `pt:capability/shipped-component-inventory` (applied) |
+| DMS 11 | Business Support | Replace `bss:capability/vulnerability-tracking` `parallel_with` `bss:capability/security-risk-assessment` with `precedes` (applied) |
+| DMS 11 | Business Support | Add `bss:capability/policy-non-conformance-handling` `triggers` `bss:capability/consensus-facilitation` (applied) |
+| DMS 12 | Business Support | Add `bss:capability/security-risk-assessment` `precedes` `bss:capability/contract-drafting` (applied) |
+| DMS 12 | Business Support | Replace `bss:capability/data-classification` `parallel_with` `bss:capability/vendor-security-requirements` with `bss:capability/data-classification` `precedes` `bss:capability/vendor-security-requirements` (applied) |
+| DMS 12 | Business Support | Add `bss:capability/data-protection-impact-checks` `precedes` `bss:capability/contract-drafting` (applied) |
+| DMS 7 | Business Support | Add `bss:capability/breach-notification` `relates_to` `pt:subdomain/customer-success-accounts` (breach decision for customers) (applied) |
+| DMS 7 | Business Support | Reword `bss:capability/breach-notification` `relates_to` Brand & corporate communications ("approval of outside messages") to public messages only (applied) |
+| DMS 16 | Business Support | Reword the mode reason of `bss:capability/data-quality-management` ("expectations that bind the data's owners"): expectations are advice (applied) |
+| DMS 17 | Business Support | Only if the steward reads "the Data steward approves catalog changes" as every change: `bss:capability/data-catalog-maintenance` `props.mode` from ai-autonomous to ai-led-human-approved (see Open points) (not applied: conditional on how the steward reads the decision; no mode change recorded) |
 
 ## Error codes needed
 
@@ -184,8 +184,8 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| DMS 1 to 18 | Business Support | Decisions from review, last row: "Their knock-on effects ... are not yet carried through" is now partly out of date for Data Management & Security (catalog, specifications, contracts and tool designs carried; graph, errors and context maps left for pass 2) |
-| DMS 2 | Business Support | Decisions from review, access for a new employee: says joiner setup triggers access provisioning; DMS 2 adds that the identity is created at or before the account stage. Not contradictory, but the row is silent on identity |
+| DMS 1 to 18 | Business Support | Decisions from review, last row: "Their knock-on effects ... are not yet carried through" is now partly out of date for Data Management & Security (catalog, specifications, contracts and tool designs carried; graph, errors and context maps left for pass 2) (not applied: the row speaks for all four teams' carry-through, which pass 2 has not finished; the main session updates it at the end) |
+| DMS 2 | Business Support | Decisions from review, access for a new employee: says joiner setup triggers access provisioning; DMS 2 adds that the identity is created at or before the account stage. Not contradictory, but the row is silent on identity (applied) |
 
 ## Other domains' files
 

@@ -41,22 +41,22 @@ Pass 1 for the decisions Procurement Advisory 1 to 13 in `ontologies/business-su
 
 | Decision | Team graph | Change (add/remove edge or node, exact ids) |
 | --- | --- | --- |
-| Procurement Advisory 1 | Business Support | Remove `bss:capability/purchase-requirements-definition` precedes `bss:capability/quote-comparison` |
-| Procurement Advisory 1 | Business Support | Add `bss:capability/quote-comparison` requires `bss:capability/purchase-requirements-definition` (the requirements are the basis; the team may also settle them on its own) |
-| Procurement Advisory 2 | Business Support | Remove `bss:capability/budget-and-limit-guidance` precedes `bss:capability/quote-comparison` |
-| Procurement Advisory 2 | Business Support | Add `bss:capability/quote-comparison` precedes `bss:capability/budget-and-limit-guidance` |
-| Procurement Advisory 2 | Business Support | `bss:journey/purchase-advice`: swap stages 5 and 6 in `props.stages` ("Comparison of vendor quotes" becomes 5, "Guidance on budget and outside-buying limits" 6); `uses` edges: `bss:capability/quote-comparison` stage 5; `bss:capability/budget-and-limit-guidance`, `bss:capability/delegated-limits-publication`, `bss:capability/expense-advice` stage 6 |
-| Procurement Advisory 2 | Business Support | Add `bss:capability/budget-and-limit-guidance` precedes `pt:capability/product-purchasing` (stage 6 before 7) |
-| Procurement Advisory 2 | Business Support | Add `bss:capability/budget-and-limit-guidance` precedes `pt:capability/consensus-decision-making` (stage 6 before 7) |
-| Procurement Advisory 4 | Business Support | `bss:journey/purchase-advice` stage 3: replace the gap text with the route: the team reaches `tech:capability/build-or-buy-evaluation` and `tech:capability/vendor-and-licence-assessment` by service request |
-| Procurement Advisory 8 | Business Support | Remove `uses` `bss:journey/vendor-dependency-preparation` → `bss:capability/data-loss-recovery-support` (stage 4) |
-| Procurement Advisory 8 | Business Support | Add `uses` `bss:journey/vendor-dependency-preparation` → `bss:capability/renewal-and-exit-advice` (stage 4); add `bss:role/vendor-relationship-advisor` to stage 4's roles |
-| Procurement Advisory 8 | Business Support | Remove `bss:capability/data-loss-recovery-support` parallel_with `bss:capability/contract-drafting` (its basis is stage 4 of vendor dependency preparation); the existing `bss:capability/renewal-and-exit-advice` precedes `bss:capability/contract-drafting` stays |
-| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` precedes `bss:capability/renewal-and-exit-advice` (vendor failure advice, stage 2 before 4; the summary is a conditional input, not a precondition) |
-| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` precedes `bss:capability/vendor-dependency-advice` (as above) |
-| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` precedes `bss:capability/sourcing-options-advice` (as above) |
-| Procurement Advisory 10 | Business Support | Add `bss:capability/breach-notification` precedes `bss:capability/renewal-and-exit-advice`, `bss:capability/vendor-dependency-advice` and `bss:capability/sourcing-options-advice` (the notification decision, stage 2 before 4) |
-| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` and `bss:capability/breach-notification` precedes `pt:capability/team-vendor-management` (stage 2 before 6), where not already present |
+| Procurement Advisory 1 | Business Support | Remove `bss:capability/purchase-requirements-definition` precedes `bss:capability/quote-comparison` (applied) |
+| Procurement Advisory 1 | Business Support | Add `bss:capability/quote-comparison` requires `bss:capability/purchase-requirements-definition` (the requirements are the basis; the team may also settle them on its own) (applied) |
+| Procurement Advisory 2 | Business Support | Remove `bss:capability/budget-and-limit-guidance` precedes `bss:capability/quote-comparison` (applied) |
+| Procurement Advisory 2 | Business Support | Add `bss:capability/quote-comparison` precedes `bss:capability/budget-and-limit-guidance` (applied) |
+| Procurement Advisory 2 | Business Support | `bss:journey/purchase-advice`: swap stages 5 and 6 in `props.stages` ("Comparison of vendor quotes" becomes 5, "Guidance on budget and outside-buying limits" 6); `uses` edges: `bss:capability/quote-comparison` stage 5; `bss:capability/budget-and-limit-guidance`, `bss:capability/delegated-limits-publication`, `bss:capability/expense-advice` stage 6 (applied) |
+| Procurement Advisory 2 | Business Support | Add `bss:capability/budget-and-limit-guidance` precedes `pt:capability/product-purchasing` (stage 6 before 7) (applied) |
+| Procurement Advisory 2 | Business Support | Add `bss:capability/budget-and-limit-guidance` precedes `pt:capability/consensus-decision-making` (stage 6 before 7) (applied) |
+| Procurement Advisory 4 | Business Support | `bss:journey/purchase-advice` stage 3: replace the gap text with the route: the team reaches `tech:capability/build-or-buy-evaluation` and `tech:capability/vendor-and-licence-assessment` by service request (applied) |
+| Procurement Advisory 8 | Business Support | Remove `uses` `bss:journey/vendor-dependency-preparation` → `bss:capability/data-loss-recovery-support` (stage 4) (applied) |
+| Procurement Advisory 8 | Business Support | Add `uses` `bss:journey/vendor-dependency-preparation` → `bss:capability/renewal-and-exit-advice` (stage 4); add `bss:role/vendor-relationship-advisor` to stage 4's roles (applied) |
+| Procurement Advisory 8 | Business Support | Remove `bss:capability/data-loss-recovery-support` parallel_with `bss:capability/contract-drafting` (its basis is stage 4 of vendor dependency preparation); the existing `bss:capability/renewal-and-exit-advice` precedes `bss:capability/contract-drafting` stays (applied) |
+| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` precedes `bss:capability/renewal-and-exit-advice` (vendor failure advice, stage 2 before 4; the summary is a conditional input, not a precondition) (applied) |
+| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` precedes `bss:capability/vendor-dependency-advice` (as above) (applied) |
+| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` precedes `bss:capability/sourcing-options-advice` (as above) (applied) |
+| Procurement Advisory 10 | Business Support | Add `bss:capability/breach-notification` precedes `bss:capability/renewal-and-exit-advice`, `bss:capability/vendor-dependency-advice` and `bss:capability/sourcing-options-advice` (the notification decision, stage 2 before 4) (applied) |
+| Procurement Advisory 10 | Business Support | Add `bss:capability/security-incident-response` and `bss:capability/breach-notification` precedes `pt:capability/team-vendor-management` (stage 2 before 6), where not already present (applied) |
 
 ## Error codes needed
 

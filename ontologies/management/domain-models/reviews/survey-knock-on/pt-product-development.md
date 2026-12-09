@@ -51,7 +51,7 @@ Not carried, because the row only confirms what the files already say or belongs
 | Product Development 11 | product-team | Add `pt:capability/reliability-monitoring` `triggers` `pt:capability/team-vendor-exit-planning` (failure notice). |
 | Product Development 12 | product-team | Add `pt:capability/production-infrastructure-operation` `requires` `pt:capability/customer-environment-closure`. |
 | Product Development 12 | product-team | Add `pt:capability/production-infrastructure-operation` `requires` `bss:capability/legal-hold-handling`. |
-| Product Development 12 | business-support | Name `pt:role/product-engineer` beside the Site reliability engineer on stage 5 of `bss:journey/retention-and-disposal-cycle`. |
+| Product Development 12 | business-support | Name `pt:role/product-engineer` beside the Site reliability engineer on stage 5 of `bss:journey/retention-and-disposal-cycle`. (applied) |
 | Product Development 13 | product-team | Add `pt:capability/product-design-system-upkeep` `requires` `pt:capability/accessibility-design`, `pt:capability/usability-testing` and `pt:capability/customer-experience-design`. |
 | Product Development 13 | product-team | Add `pt:capability/product-design-system-upkeep` `precedes` `pt:capability/work-planning`, in a new step before stage 5 of `pt:journey/design-system-upkeep`. |
 | Product Development 14 | product-team | Add `pt:capability/feature-implementation` `requires` `pt:capability/accessibility-design`. |

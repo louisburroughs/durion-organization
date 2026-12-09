@@ -75,7 +75,7 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 | KE11 | Technical | Remove gap at tech:journey/ontology-method-development, stage 4 ("Alignment with domain agent methods") (applied) |
 | KE10 | Technical | Remove gap at tech:journey/architecture-decision-recording, stage 1; add `relates_to` tech:capability/adr-and-ddr-practice ↔ tech:capability/adr-method-and-templates; consider relabelling tech:capability/adr-and-ddr-practice to "DDR practice" (id unchanged) (applied in part: gap removed and `relates_to` added; not applied: relabelling to "DDR practice" (the row says "consider" and gives no decision)) |
 | KE7 | Technical | Add pt:role/practitioner-researcher to stage 4 of tech:journey/practitioner-research-method-release (applied) |
-| KE5 | Business Support | Add `uses` bss:journey/business-data-asset-onboarding → tech:capability/registry-and-data-catalog-alignment at stage 7 |
+| KE5 | Business Support | Add `uses` bss:journey/business-data-asset-onboarding → tech:capability/registry-and-data-catalog-alignment at stage 7 (applied) |
 
 ## Error codes needed
 

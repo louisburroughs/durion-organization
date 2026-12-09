@@ -13,8 +13,8 @@
 #        mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
 #        mgmt:catalog/policy/contracts-above-delegated-limits-signed-in-governance
-# Not covered, because undecided: which list is the definition; whether the residual rule holds for teams
-# other than Product Teams.
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 19)
+# Not covered, because undecided: which list is the definition.
 # See Open questions in capabilities/reserved-authority-definition.md.
 Feature: Reserved authority definition
 
@@ -29,6 +29,12 @@ Feature: Reserved authority definition
     When a Product Team asks whether a matter of that kind is its own to decide
     Then the team is told the matter is the team's to decide by consensus
     And the definition asks for no approval of the team's decision
+
+  Scenario: Inside another team a role holder's approval suffices for routine internal work
+    Given a team other than a Product Team does routine internal work
+    When the work is approved by the role holder concerned
+    Then no consensus of the team is needed
+    And what the team reports or commits outward needs the team's consensus, recorded in its decision record
 
   Scenario: A drafted change to the definition is not in force until it is agreed
     Given the Governance rules steward has drafted a change to the reserved and delegated decision rights

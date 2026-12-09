@@ -45,7 +45,7 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| 1 | Product Team (and Business Support) | `bss:capability/signature-routing` `precedes` `pt:capability/contract-signature-routing`, replacing `parallel_with` |
+| 1 | Product Team (and Business Support) | `bss:capability/signature-routing` `precedes` `pt:capability/contract-signature-routing`, replacing `parallel_with` (applied: business-support) |
 | 1 | Product Team | `pt:journey/lead-to-signed-contract` stage 5: roles and gap (the within-limit signature is decided) |
 | 2 | Product Team | `pt:capability/contract-signature-routing` `requires` `pt:capability/customer-screening-referral` |
 | 2 | Product Team | `pt:capability/subscription-order-handling` `requires` `pt:capability/customer-screening-referral` |
@@ -57,7 +57,7 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 | 5 | Product Team and Management | `mgmt:capability/billing-service-configuration` `requires` `pt:capability/billing-service-configuration`, replacing `parallel_with` (applied: Management graph) |
 | 5, 6 | Product Team | Relabel `pt:capability/billing-service-configuration` (for example "Agreed price and plan handover"); description and mode reason |
 | 6 | Product Team | Edge from the SRE capability that confirms plan service levels to `pt:capability/plan-and-subscription-design` (which capability is open) |
-| 7 | Product Team and Business Support | `bss:capability/delegated-limits-publication` `triggers` `pt:capability/price-setting`, replacing Price setting `requires` it |
+| 7 | Product Team and Business Support | `bss:capability/delegated-limits-publication` `triggers` `pt:capability/price-setting`, replacing Price setting `requires` it (applied: business-support) |
 | 5, 6, 7, 14 | Product Team | `pt:journey/price-and-plan-change`: stage 4 `uses` `pt:capability/price-setting`; gaps on stages 4, 6 and 7 |
 | 8 | Product Team | `pt:capability/channel-performance-analysis` mode reason ("against agreed measures": baselines are starting values) |
 | 9 | Product Team | `pt:capability/usage-analysis` mode reason: routine insights reviewed afterwards, insights for a decision approved before use |

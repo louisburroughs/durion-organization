@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 2)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 19)
 ---
 
 # Reserved authority definition: capability contract
@@ -57,17 +58,17 @@ Promises every team one definition in force of which decisions are reserved to t
 4. The definition takes no reserved decision; each is decided where it sits ("The definition takes no reserved decision").
 5. The definition leaves the executive decision list as it is: the named authority of the CEO and the CTO is recorded beside it (graph description). No scenario.
 6. A question about who may change the business model is answered: it is decided in Strategy by Management Team consensus, and is not reserved to the board ("The business model is decided by Management Team consensus"; Strategy & Governance 1 and 2).
+7. Inside a team other than a Product Team, a role holder's approval suffices for routine internal work; what the team reports or commits outward needs the team's consensus, recorded in its decision record (Strategy & Governance other 19).
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-permitted.matter-reserved-outside-team` exists; the others are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md). `mgmt.not-permitted.matter-reserved-outside-team` exists; the others are new with this contract. Strategy & Governance other 19 settled how a team other than a Product Team is answered for a matter the definition does not name, so `mgmt.undecided.unnamed-matter-outside-product-team` is no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A team sets out to decide a matter the definition names as reserved | `mgmt.not-permitted.matter-reserved-outside-team` | The team makes no decision on it (guarantee 1) | Takes the matter to where the reserved decision sits |
 | The definition is asked for and no single definition is in force | `mgmt.not-found.reserved-authority-definition-not-in-force` | No draft is given in its place (guarantee 3) | Stops and raises the open question (entry, open question 2) |
 | A drafted change is to be put in force and the Management Team has not agreed it, or the board has not approved it | `mgmt.not-ready.reserved-authority-change-not-agreed` | The definition in force stands | Takes the draft to agreement, then to the board |
-| A team other than a Product Team asks about a matter the definition does not name | `mgmt.undecided.unnamed-matter-outside-product-team` | Nothing is answered on an assumed rule | Stops and raises the open question (entry, open question 4) |
 
 ## Rules enforced
 
@@ -97,5 +98,5 @@ Edges inside `mgmt:journey/operating-rule-revision`.
 
 1. Which recorded list is the definition (entry, open question 2). Precondition 2 cannot be met until it is answered. Who agrees it is settled (Strategy & Governance 1).
 2. No context-map row carries the definition, or a team's question about a matter, between Governance and a team's Consensus decisions & escalation (entry, open question 5).
-3. Guarantee 2 is written for a Product Team only (entry, open question 4).
+3. Guarantee 2 is written for a Product Team only; guarantee 7 answers for the other teams (Strategy & Governance other 19; entry, open question 4).
 4. Guarantee 5 has no scenario.

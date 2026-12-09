@@ -42,7 +42,7 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 | SG5 | mgmt | Delegated-limit-setting requires the capability that sets the risk appetite (Enterprise risk). (not applied: no capability that sets the risk appetite exists in the graph; Risk appetite reporting only reports against it) |
 | SG13 | mgmt | Ip-ownership-and-assignment-approval requires product-sale-and-spin-off in `mgmt:journey/product-sale-or-spin-off`. (applied) |
 | SG13 | pt | `pt:capability/authorized-venture-handover` requires `mgmt:capability/ip-ownership-and-assignment-approval`. |
-| SG13 | bss | The filing capability in `bss:journey/ip-registration` requires `mgmt:capability/ip-ownership-and-assignment-approval`. |
+| SG13 | bss | The filing capability in `bss:journey/ip-registration` requires `mgmt:capability/ip-ownership-and-assignment-approval`. (applied) |
 
 ## Error codes needed
 
@@ -104,3 +104,27 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 | SG1 | Not carried in this pass: reserved-authority-definition, executive-decision-list, board-reporting (`mgmt.undecided.reserved-authority-decision-authority` and `mgmt.undecided.executive-decision-list-board-approval` are settled by SG1). |
 | Other 18 to 20 | Not carried in this pass: product-succession-and-retirement, Enterprise risk escalation through Governance, the role-holder approval rule, and per-customer off-boarding steps. |
 | All | validate_catalog.py and validate_tools.py were not run, because there was no shell in this session. The six new codes will fail validate_catalog.py and validate_tools.py until pass 2 adds them to errors.md. |
+
+## Pass 2: rows from other domains
+
+The Open points rows for SG1, SG2, SG10, SG11, SG12, SG14 and other 18 to 20 are now carried (see the rows below). Validators were not run (no shell). Undecided codes dropped from contracts and tools, to be retired in errors.md by the knowledge-steward: `bss.undecided.breach-notice-approval-and-delivery`, `bss.not-ready.notification-decision-not-recorded`, `mgmt.undecided.authority-notice-in-emergency`, `mgmt.undecided.disclosure-gate-two-halves`, `mgmt.undecided.disclosure-policy-decision-authority`, `mgmt.undecided.brand-usage-rules-change-approver`, `mgmt.undecided.brand-use-finding-consequence`, `bss.undecided.corporate-brand-in-marketing-methods`, `mgmt.undecided.brand-change-approver`, `mgmt.undecided.communication-approver-by-kind`, `mgmt.undecided.team-failure-decision-authority`, `mgmt.undecided.cover-as-response-to-failing-team`, `mgmt.undecided.technical-team-member-as-cover`, `mgmt.undecided.succession-decision-authority`, `mgmt.undecided.venture-decision-authority`, `mgmt.undecided.venture-proposal-from-other-team`, `mgmt.undecided.chosen-person-handover-not-agreed`, `mgmt.undecided.proposing-team-member-joining-venture`, `mgmt.undecided.team-runs-itself-not-defined`, `mgmt.undecided.team-able-to-hire-again-not-defined`, `mgmt.undecided.management-member-complaint-recipient`, `mgmt.undecided.complaint-about-members-at-several-levels`, `mgmt.undecided.complainant-protection-handover-not-agreed`, `mgmt.undecided.partnership-decision-authority`, `mgmt.undecided.unnamed-matter-outside-product-team`; `mgmt.undecided.sale-announcement-timing` is replaced by `mgmt.not-ready.transaction-not-signed-before-announcement`.
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| mgmt-risk-compliance / bss-data-management-security | Data Management & Security 7 | emergency-communications-coordination | Applied: breach notices removed from the contract, tool and spec (approved in Privacy & data protection); guarantee 6 and precondition 4 rewritten. |
+| bss-marketing-analytics-enablement | Marketing & Analytics Enablement 9 | brand-usage-rules, corporate-brand-stewardship | Applied: guarantees, scenarios, entry, contract, tool. |
+| bss-marketing-analytics-enablement | Marketing & Analytics Enablement 12 | market-intelligence-gathering | Applied: guarantees 5-6, key-account code narrowed. |
+| bss-service-management, bss-team-management, pt-management | Service Management 6, Team Management 6, other 18 | escalated-deadlock-resolution | Applied: guarantees 9-12, 3 scenarios, entry sources. Not done: the tool operation's guarantee list is not extended with 9-12. |
+| pt-management | other 18, other 19 (role-holder approval) | reserved-authority-definition | Applied: contract guarantee 7, one scenario, retired code removed from contract and tool, open question 4 settled, sources. |
+| pt-product-evolution | Product Evolution 4, 11, 17 | none | Not applied: the notes name no exact change. |
+| pt-finance | Finance 2, 7, 9, 11 | investment-case-management, product-succession-and-retirement, conflict-of-interest rule | Applied for 7 and 9 (hand-over to billing and accounting; funding request input); 2 and 11 already carried; Finance 3 not applied (no bonus-rules capability exists). |
+| bss-coaching-advice | Coaching & Advice 7 | none | Not applied: review interval named, no exact change. |
+| bss-team-management, mgmt-team-management, tech-team-management | Team Management 9, 12-14, 17-20; Technical Team Management 7, 10 | none | Not applied: the rows name no exact change in my files (TMLU custody and procedure files not edited). |
+| mgmt-risk-compliance | Risk & Compliance 1, 12, 13 | none | Not applied: they ask for changes in cross-domain contracts or journeys not owned by my files. |
+| mgmt-shared-operations, tech-knowledge-engineering, pt-go-to-market | Shared Operations 9, Knowledge Engineering 2, Go-to-market 1, 12 | none | Not applied: no exact change for my files. |
+| bss-legal | Legal 1, 16 | signing-authority-register | Legal 16 already done in pass 1; Legal 1 not applied (names no exact change). |
+| mgmt-human-resources | HR 5 | management-member-complaint-intake | Applied: protection at intake and findings to executives, with the two new rows. |
+| tech-team-management | Technical TD11 | strategic-partnership-planning | Applied: guarantees 7-9, entry open questions. |
+| bss-people-enablement | People Enablement 13 | venture-establishment, product-team-rebuilding | Applied: TMLUs agreed before hiring returns; hiring-training edges and Used-by link removed. |
+
+Counts: 13 rows applied, 8 not applied, 1 partly (tool guarantee list). Files edited in this pass include the contract, tool, specification and entry of each capability named above.

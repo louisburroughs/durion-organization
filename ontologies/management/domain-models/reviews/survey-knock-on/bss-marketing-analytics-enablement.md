@@ -57,17 +57,17 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| 1 | bss | Replace `bss:capability/marketing-compliance-guidance precedes bss:capability/marketing-method-library` with `bss:capability/marketing-method-library requires bss:capability/marketing-compliance-guidance` |
-| 1, 5 | bss | Add `bss:capability/marketing-template-provision requires bss:capability/marketing-compliance-guidance` |
-| 1 | bss | Add `bss:capability/analytics-method-library requires bss:capability/analytics-data-use-guidance` |
-| 5 | bss | `bss:journey/marketing-method-lifecycle`: add stage 5 `uses bss:capability/marketing-template-provision` |
-| 5 | bss | `bss:journey/method-library-review`: add stage 2 `uses` marketing-template-provision, marketing-training-delivery and analytics-training-delivery, with `parallel_with` edges among the stage's capabilities |
-| 13 | bss | Add `bss:capability/service-level-definition requires bss:capability/marketing-method-library` and `requires bss:capability/analytics-method-library` (needs agreement from `bss-service-management`) |
-| 4, 9 | bss | Gap texts: `bss:journey/marketing-method-lifecycle` stage 4 (brand rules settled as advice) and stage 7 (retirement settled; notice period and route stay open) |
-| 4 | bss | Gap text: `bss:journey/analytics-method-lifecycle` stage 6 (retirement settled) |
-| 4 | bss | Gap text: `bss:journey/method-library-review` stage 2 (only the role that marks retire remains) |
-| 10 | bss | Gap texts: `bss:journey/reporting-standard-lifecycle` stages 3 and 4 (adopted by choice; company-wide ones to Standards) |
-| 12 | bss | Add `bss:capability/market-and-competitor-research-methods relates_to mgmt:subdomain/strategy`; description names corporate market intelligence |
+| 1 | bss | Replace `bss:capability/marketing-compliance-guidance precedes bss:capability/marketing-method-library` with `bss:capability/marketing-method-library requires bss:capability/marketing-compliance-guidance` (applied) |
+| 1, 5 | bss | Add `bss:capability/marketing-template-provision requires bss:capability/marketing-compliance-guidance` (applied) |
+| 1 | bss | Add `bss:capability/analytics-method-library requires bss:capability/analytics-data-use-guidance` (applied) |
+| 5 | bss | `bss:journey/marketing-method-lifecycle`: add stage 5 `uses bss:capability/marketing-template-provision` (applied) |
+| 5 | bss | `bss:journey/method-library-review`: add stage 2 `uses` marketing-template-provision, marketing-training-delivery and analytics-training-delivery, with `parallel_with` edges among the stage's capabilities (applied) |
+| 13 | bss | Add `bss:capability/service-level-definition requires bss:capability/marketing-method-library` and `requires bss:capability/analytics-method-library` (needs agreement from `bss-service-management`) (applied) |
+| 4, 9 | bss | Gap texts: `bss:journey/marketing-method-lifecycle` stage 4 (brand rules settled as advice) and stage 7 (retirement settled; notice period and route stay open) (applied) |
+| 4 | bss | Gap text: `bss:journey/analytics-method-lifecycle` stage 6 (retirement settled) (applied) |
+| 4 | bss | Gap text: `bss:journey/method-library-review` stage 2 (only the role that marks retire remains) (applied) |
+| 10 | bss | Gap texts: `bss:journey/reporting-standard-lifecycle` stages 3 and 4 (adopted by choice; company-wide ones to Standards) (applied) |
+| 12 | bss | Add `bss:capability/market-and-competitor-research-methods relates_to mgmt:subdomain/strategy`; description names corporate market intelligence (applied) |
 | 8 | pt | New node `pt:capability/marketing-material-compliance-check` ("Marketing material compliance check", `part_of pt:subdomain/marketing`), `requires bss:capability/marketing-compliance-guidance`, used at `pt:journey/marketing-campaign` stage 3 (needs `pt-go-to-market`) |
 | 9 | mgmt | None: the brand-usage-rules edge is already `precedes` (confirmed, no change) (applied: no change needed) |
 

@@ -48,7 +48,7 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 | Risk & Compliance 10 | Management | The health and safety reporting journey, stage 3, uses `mgmt:capability/regulatory-filings-and-inspections`. (applied) |
 | Risk & Compliance 10 | Management | The tax assessment or audit journey `is_a` the inquiry journey that `mgmt:capability/government-inquiry-response` runs (a concrete case). (not applied: `validate_graphs.py` allows a journey `is_a` only an abstract journey, and the inquiry journey is not abstract; tried and reverted) |
 | Risk & Compliance 12 | Management | `mgmt:journey/obligation-adoption`: publication (stage 5) before translation into standards (stage 4); reorder. (applied) |
-| Risk & Compliance 12 | Business Support | `bss:capability/contract-drafting` `requires` `mgmt:capability/sanctions-and-export-screening`. |
+| Risk & Compliance 12 | Business Support | `bss:capability/contract-drafting` `requires` `mgmt:capability/sanctions-and-export-screening`. (applied) |
 | Risk & Compliance 12 | Product Team | `pt:capability/outside-service-contracting` `requires` `mgmt:capability/sanctions-and-export-screening` (screening at selection, on request). |
 | Risk & Compliance 12 | Management | `mgmt:journey/product-sale-or-spin-off`, stage 7, uses `mgmt:capability/outbound-disclosure-compliance-check`. (applied) |
 | Risk & Compliance 13, 14 | Management | The inquiry journey uses `mgmt:capability/outside-counsel-instruction` and `mgmt:capability/dispute-settlement-and-resolution` (counsel; agency penalty). (applied) |

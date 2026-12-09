@@ -77,21 +77,21 @@ Decisions are from `ontologies/business-support/domain-models/decisions-steward-
 | --- | --- | --- |
 | Legal 1 | Product Team | `pt:capability/contract-signature-routing` `requires` `bss:capability/signature-routing`: one check, which the Product Team calls |
 | Legal 1 | Product Team | Confirm the caller from Purchasing & outside services, for example `pt:capability/team-vendor-management`, and add the same `requires` edge |
-| Legal 1 | Business Support | `bss:capability/signature-routing` `requires` `mgmt:capability/signing-authority-register` (Governance's list of signatories) |
-| Legal 1 | Business Support | `bss:journey/contract-ending-on-product-retirement-or-sale`, stage 5: for a sale, use `mgmt:capability/above-limit-contract-signature` instead of signature routing |
-| Legal 1 | Business Support | `bss:journey/contract-request-to-signature`, stage 7: the signature within the limit needs a signing capability. `bss:capability/signature-routing` is deterministic and has no human signing step |
-| Legal 4, 14 | Business Support | `bss:capability/contract-template-maintenance` `requires` `bss:capability/legal-obligation-tracking`, for templates carrying regulatory terms only |
-| Legal 5 | Business Support | `bss:journey/contract-request-to-signature`: drafting is used again for the final draft after negotiation (stage 5) and before the signature check (stage 6). Add `contract-negotiation-support` `precedes` `contract-drafting` (final draft) |
+| Legal 1 | Business Support | `bss:capability/signature-routing` `requires` `mgmt:capability/signing-authority-register` (Governance's list of signatories) (applied) |
+| Legal 1 | Business Support | `bss:journey/contract-ending-on-product-retirement-or-sale`, stage 5: for a sale, use `mgmt:capability/above-limit-contract-signature` instead of signature routing (applied) |
+| Legal 1 | Business Support | `bss:journey/contract-request-to-signature`, stage 7: the signature within the limit needs a signing capability. `bss:capability/signature-routing` is deterministic and has no human signing step (not applied: no signing capability is named; none exists in the graph (see Open points)) |
+| Legal 4, 14 | Business Support | `bss:capability/contract-template-maintenance` `requires` `bss:capability/legal-obligation-tracking`, for templates carrying regulatory terms only (applied) |
+| Legal 5 | Business Support | `bss:journey/contract-request-to-signature`: drafting is used again for the final draft after negotiation (stage 5) and before the signature check (stage 6). Add `contract-negotiation-support` `precedes` `contract-drafting` (final draft) (applied: the typed edge; the journey's stage uses were not changed because no stage is named for the final draft) |
 | Legal 5 | Product Team | `pt:journey/lead-to-signed-contract`: add a first draft, using `bss:capability/contract-drafting`, before negotiation at stage 3 |
-| Legal 5 | Business Support | `bss:journey/contract-request-to-signature`, stage 4: check whether purchase-requirements definition is used there. If it is, remove it, because requirements come only with the team's request (not checked in this pass) |
-| Legal 7 | Business Support | `bss:capability/contract-obligation-advice` `triggers` work in `mgmt:subdomain/disputes-claims` (the claim intake capability) when a question becomes a dispute. Review stage 2 of `mgmt:journey/customer-dispute-claim` and `mgmt:journey/supplier-or-third-party-claim` |
-| Legal 8 | Business Support | `bss:journey/contract-renewal-renegotiation-termination`, stage 2: use `bss:capability/contract-obligation-advice` for customer renewals and remove the gap. Widen the capability's description to customer renewals |
-| Legal 9, 11 | Business Support | Widen the description of `bss:capability/contract-ending-and-transfer-support` to a single team vendor's exit and to customer non-renewal. Hand the data-return obligations to the capability that recovers vendor data (still to be identified) |
-| Legal 14 | Business Support | `bss:capability/legal-obligation-tracking` `triggers` `mgmt:capability/obligations-register-publication`. Rewrite its description: no obligations view of its own, and the register is the single source |
-| Legal 14 | Business Support | Re-route the edge from `legal-obligation-tracking` to `bss:capability/privacy-requirements-publication` so that it runs through the Compliance register |
-| Legal 16 | Business Support | `bss:capability/ip-recording`: the IP record is the one record, kept in Intellectual property support, for `mgmt:subdomain/product-portfolio-management`. Check the `relates_to` reason |
-| Legal 17; People Enablement 17 | Business Support | `bss:capability/outside-counsel-engagement` `relates_to` `bss:capability/team-capacity-planning`: outside counsel never stands in for capacity |
-| Data Management & Security 13 | Business Support | `bss:journey/legal-hold`, stage 6: the Legal hold requester asks to lift only its own holds. Consider an edge from `legal-hold-requests` to `legal-hold-handling` for the request to lift |
+| Legal 5 | Business Support | `bss:journey/contract-request-to-signature`, stage 4: check whether purchase-requirements definition is used there. If it is, remove it, because requirements come only with the team's request (not checked in this pass) (applied: checked, `bss:capability/purchase-requirements-definition` is not used at stage 4, so nothing to remove) |
+| Legal 7 | Business Support | `bss:capability/contract-obligation-advice` `triggers` work in `mgmt:subdomain/disputes-claims` (the claim intake capability) when a question becomes a dispute. Review stage 2 of `mgmt:journey/customer-dispute-claim` and `mgmt:journey/supplier-or-third-party-claim` (applied: to `mgmt:capability/lawsuit-and-claim-intake`, the only claim intake capability of `mgmt:subdomain/disputes-claims`; the two management journeys are not in this graph) |
+| Legal 8 | Business Support | `bss:journey/contract-renewal-renegotiation-termination`, stage 2: use `bss:capability/contract-obligation-advice` for customer renewals and remove the gap. Widen the capability's description to customer renewals (applied) |
+| Legal 9, 11 | Business Support | Widen the description of `bss:capability/contract-ending-and-transfer-support` to a single team vendor's exit and to customer non-renewal. Hand the data-return obligations to the capability that recovers vendor data (still to be identified) (applied) |
+| Legal 14 | Business Support | `bss:capability/legal-obligation-tracking` `triggers` `mgmt:capability/obligations-register-publication`. Rewrite its description: no obligations view of its own, and the register is the single source (applied) |
+| Legal 14 | Business Support | Re-route the edge from `legal-obligation-tracking` to `bss:capability/privacy-requirements-publication` so that it runs through the Compliance register (applied) |
+| Legal 16 | Business Support | `bss:capability/ip-recording`: the IP record is the one record, kept in Intellectual property support, for `mgmt:subdomain/product-portfolio-management`. Check the `relates_to` reason (applied: checked, the `relates_to` reason "ownership of Durion's intellectual property" still fits) |
+| Legal 17; People Enablement 17 | Business Support | `bss:capability/outside-counsel-engagement` `relates_to` `bss:capability/team-capacity-planning`: outside counsel never stands in for capacity (applied) |
+| Data Management & Security 13 | Business Support | `bss:journey/legal-hold`, stage 6: the Legal hold requester asks to lift only its own holds. Consider an edge from `legal-hold-requests` to `legal-hold-handling` for the request to lift (not applied: asks to consider an edge; no exact change named) |
 
 ## Error codes needed
 
@@ -130,12 +130,12 @@ Decisions are from `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| Legal 14 | Business Support | The context-map row from Regulatory & compliance advisory to Privacy & data protection, "Legal requirements", now states an old position: the requirements run through the Compliance register |
+| Legal 14 | Business Support | The context-map row from Regulatory & compliance advisory to Privacy & data protection, "Legal requirements", now states an old position: the requirements run through the Compliance register (not applied: the text is in context-map.md, not in the domain map; left to the context-map cartographer) |
 | Legal 1 | Management | The Management policy wording "A team signs within its limit" now states an old position: within the limit, a Contract support role on Governance's list of signatories signs (not applied: the wording is in a Management catalog policy, not in the domain map) |
 | Legal 13 | Product Team | The Product Team off-boarding contract's wording "and no other" (the team runs the process and no other) needs checking against the binding parts the decision sets |
 | Legal 16 | Management | The mode reason on the Management IP capability names an undecided record holder. Closed: the record is kept in Intellectual property support (not applied: not domain-map text; the graph's mode reason on `ip-ownership-and-assignment-approval` already names no undecided record holder) |
-| Legal 1, 2 | Business Support | The open question on which subdomain holds the delegated authority within the limits (journey `contract-request-to-signature`, stage 7 gap) is closed |
-| Legal 8 | Business Support | The gap "No Business Support capability advises on customer renewals" (`contract-renewal-renegotiation-termination`, stage 2) is closed |
+| Legal 1, 2 | Business Support | The open question on which subdomain holds the delegated authority within the limits (journey `contract-request-to-signature`, stage 7 gap) is closed (applied: the sentence on the holder of the delegated authority is removed from the stage 7 gap) |
+| Legal 8 | Business Support | The gap "No Business Support capability advises on customer renewals" (`contract-renewal-renegotiation-termination`, stage 2) is closed (applied) |
 
 ## Other domains' files
 

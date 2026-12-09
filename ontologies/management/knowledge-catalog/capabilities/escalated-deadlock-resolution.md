@@ -17,6 +17,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 17)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6, Team Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10, Management other 18)
 ---
 
 # Escalated deadlock resolution

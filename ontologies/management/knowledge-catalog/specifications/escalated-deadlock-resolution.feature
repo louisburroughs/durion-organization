@@ -97,6 +97,24 @@ Feature: Escalated deadlock resolution
     Then the Management Team's own-deadlock route applies
     And the escalating team is told that the matter has stalled
 
+  Scenario: A risk treatment that is not agreed goes to Governance for direction
+    Given the owning team and Enterprise risk have not agreed a risk treatment
+    When the treatment is brought to Governance
+    Then Governance gives direction
+    And a treatment that meets a legal obligation binds
+    And a risk above appetite is never accepted
+
+  Scenario: A service agreement disagreement between teams gets a perspective and is returned
+    Given Business Support and Shared services management disagree on a service agreement
+    When the disagreement is brought to Governance
+    Then Governance gives a perspective
+    And the matter returns to the two sides without a decision
+
+  Scenario: An unfulfilled-commitment escalation is sent back without a TMLU review
+    Given a team escalates a matter about an unfulfilled commitment
+    When Governance takes it up
+    Then the matter is sent back without a TMLU review
+
   Scenario: A summary of the steps already taken is not a resolution
     Given a summary of the steps already taken has been prepared for an escalated decision
     And the Management Team has not reached a resolution

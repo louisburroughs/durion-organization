@@ -26954,18 +26954,6 @@ edges:
     props:
       basis: "pt:catalog/contract/customer-off-boarding precondition 2; context-map row 'The customer off-boarding process the team carries out'"
       note: "Its precondition 2 (the off-boarding process has been supplied to the team) holds only because the process was published; the context-map row carries it."
-  - from: pt:capability/commercial-results-reporting
-    to: bss:capability/credit-and-refund-advice
-    type: precedes
-    props:
-      basis: "ontologies/product-team/knowledge-graph/graph.yaml (journey uses edges)"
-      note: "Stage 1 before stage 2; order only"
-  - from: pt:capability/service-credit-and-refund-decisions
-    to: bss:capability/credit-and-refund-advice
-    type: parallel_with
-    props:
-      basis: "ontologies/product-team/domain-models/journey-map.md (stage 2); pt:catalog/contract/service-credit-and-refund-decisions guarantee 5"
-      note: "Both are stage 2 of the journey; the advice is not a condition of the decision, so no requires."
   - from: pt:capability/service-credit-and-refund-decisions
     to: pt:capability/budget-tracking-and-variance
     type: precedes

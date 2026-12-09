@@ -8,6 +8,9 @@ contract_kind: capability
 capability: mgmt:capability/escalated-deadlock-resolution
 graph_nodes: [mgmt:capability/escalated-deadlock-resolution]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 18)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6, Team Management 6)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10, Management other 18)
   - mgmt:catalog/capability/escalated-deadlock-resolution
   - mgmt:catalog/specification/escalated-deadlock-resolution
   - mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance
@@ -63,6 +66,10 @@ Promises a team that a decision it escalated because it could not reach consensu
 6. Only a decision a team itself escalated is taken up: the capability is not an approval gate on a team's decisions (entry, Rules it depends on; context-map design rule). A reserved matter is referred, not handled as an escalated deadlock ("A reserved matter is referred, not escalated").
 7. A CEO or CTO who is party to the matter steps aside for the other ("A CEO or CTO who is party to the matter steps aside").
 8. If the Management Team cannot agree, its own-deadlock route applies and the escalating team is told that the matter has stalled ("The Management Team cannot agree on the resolution").
+9. A risk treatment that the owning team and Enterprise risk have not agreed goes to Governance, which gives direction; a treatment that meets a legal obligation binds, and a risk above appetite is never accepted (Strategy & Governance other 18).
+10. A disagreement over a service agreement between Business Support and Shared services management is accepted; Governance gives a perspective and returns the matter to the two sides without deciding (Service Management 6, recorded in `ontologies/business-support/domain-models/decisions-steward-survey.md`).
+11. A first TMLU escalated after mediation gets a new perspective and is returned to the team (Team Management 6, Business Support).
+12. An escalation about an unfulfilled commitment is sent back without a TMLU review (Management 10 and other 18, Product Team).
 
 ## Error behaviour
 

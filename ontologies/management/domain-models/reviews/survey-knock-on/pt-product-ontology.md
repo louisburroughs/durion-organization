@@ -50,7 +50,7 @@ All in `ontologies/product-team/knowledge-graph/graph.yaml` except where named. 
 | PO 2 | Product Team | `pt:capability/knowledge-graph-authoring` `requires` `pt:capability/meaning-approval` (in place of `precedes`) |
 | PO 2 | Product Team | In `pt:journey/initial-ontology-establishment`, the stage using `pt:capability/evidence-handoff` moved before the team's agreement of the model |
 | PO 4 | Product Team | `pt:capability/existing-knowledge-inventory` `triggers` `pt:capability/research-privacy-safeguards` |
-| PO 15 | Product Team, Business Support | `pt:capability/existing-knowledge-inventory` `precedes` `bss:capability/ip-recording`, replacing `pt:capability/ontology-bundle-setup` `parallel_with` `bss:capability/ip-recording`; in `pt:journey/existing-product-ontology-build`, IP recording moved after the inventory |
+| PO 15 | Product Team, Business Support | `pt:capability/existing-knowledge-inventory` `precedes` `bss:capability/ip-recording`, replacing `pt:capability/ontology-bundle-setup` `parallel_with` `bss:capability/ip-recording`; in `pt:journey/existing-product-ontology-build`, IP recording moved after the inventory (not applied: business-support: the new edge is from a product-team node; note that `bss:capability/ip-recording` `precedes` `pt:capability/existing-knowledge-inventory` is still in this graph and points the other way) |
 | PO 5 | Product Team | In the practitioner research round journey, Research privacy safeguards (with consent recording) moved before the method choice, and the recruitment stage uses `pt:capability/practitioner-interviews-and-observation`; in the new-product start journey, the safeguards at stage 5 |
 | PO 3 | Product Team | `pt:capability/rule-classification-and-state-modeling` `triggers` `pt:capability/model-decision-record` (in place of `parallel_with`) |
 | PO 7, 19 | Product Team | `pt:capability/mcp-catalog-generation` `requires` `pt:capability/feature-implementation` (generated after implementation) |
@@ -138,7 +138,7 @@ Checked against `ontologies/product-team/domain-models/context-map.md`; none of 
 | PO 7 | Product Team | Contracts & MCP tool catalog's description: access capabilities (Permissions catalog maintenance) and the lexicon (MCP catalog generation) |
 | PO 11 | Product Team | Catalog stewardship & change control's description: it gathers all findings into one pre-release report for Release planning |
 | PO 18 | Management, Technical | Product Teams' stewards are heard before a product-ontology guideline change goes to Standards; the route between Technical standards and Standards is theirs to record (not applied: the route is for `tech-architecture-standards` and `mgmt-shared-operations` to record, and the decision names no text in the domain map to change) |
-| PO 20 | Technical, Business Support | The Technical Team builds one agent action trail component and its reader; Business Support decides how agent activity reaches Security monitoring |
+| PO 20 | Technical, Business Support | The Technical Team builds one agent action trail component and its reader; Business Support decides how agent activity reaches Security monitoring (not applied: business-support: names no domain map text that states an old position) |
 
 ## Other domains' files
 
