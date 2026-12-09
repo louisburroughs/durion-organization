@@ -115,9 +115,9 @@ No edge to Signing authority register (`mgmt:capability/signing-authority-regist
 
 ## Open questions
 
-1. Settled (steward survey, Go-to-Market 1): this capability checks a customer contract against the limit and sends an above-limit contract to Governance; Business Support's Signature routing only checks the draft and returns it.
+1. Settled (conflict 10, replacing steward survey Go-to-Market 1 on the check): the one limit check is in Business Support's Signature routing; this capability calls it and sends an above-limit contract to Governance.
 2. The cross-domain contract for the Governance row is not written: the row sits on Consensus decisions & escalation (`pt-management`), while the decision makes this capability the sender of above-limit contracts. A row from Sales & customer contracts to Governance is needed. The Management contract's open question 1 asks the same.
-3. Settled at subdomain level (steward survey, Go-to-Market 1): the delegated authority sits in Sales & customer contracts. Which role holds it is a role question, parked in the Management domain map.
+3. Settled (conflict 10, The Board, 9 December 2026): the within-limit signer is a Contract support role on Governance's list of delegated signatories; Sales receives the signed result. Whether a signing capability exists is Governance's call.
 4. The limit's value and the measure (entry, open question 1). Until they exist every routing ends in an `undecided` code.
 5. No context-map row carries the published limits from the service catalog to Sales & customer contracts; the service-catalog row lands in Purchasing & outside services.
 6. The law of signature (entry, open question 5): evidence needed before any rule is written.

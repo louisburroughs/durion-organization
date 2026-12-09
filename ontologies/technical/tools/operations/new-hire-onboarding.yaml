@@ -185,7 +185,7 @@ events: []
 open_questions:
   - "No cross-domain contract carries the context-map row 'new hires placed' from Talent acquisition (Management Team) to Onboarding & capability assessment, so no event is defined; the hand-over is named as an input fact only. Talent acquisition owns what is exposed."
   - "The Management tool design's hand-over-employee operation sends 'The employee, handed back to the team' to pt:subdomain/membership-hiring only; nothing addresses it to the Technical Team."
-  - "Decided that the Technical Team admits a person by consensus after the placement is proposed (Talent Development 7); the admission is an input fact from Membership & hiring with no context-map row yet."
+  - "Decided that the Technical Team admits a person by consensus, with no comparison, after the role holder decides the placement (Talent Development 7; conflict 7); the admission is an input fact from Membership & hiring with no context-map row yet."
   - "Decided that lab access is granted in Identity & access management and the person joins an existing sandbox, the request being part of Sandbox provisioning (Talent Development other 14); no context-map row carries the access yet."
   - "The pass to capability assessment and to the Talent pathway steward stays inside Talent Development, whose subdomains may share a model; no cross-domain contract is needed for it."
   - "What the handling is when the person leaves during onboarding is open; tech.withdrawn.person-left-during-onboarding is listed where it can surface, with no operation to record it."

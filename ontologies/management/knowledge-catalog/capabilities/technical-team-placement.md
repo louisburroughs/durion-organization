@@ -14,6 +14,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 9)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 7)
 ---
 
 # Technical Team placement

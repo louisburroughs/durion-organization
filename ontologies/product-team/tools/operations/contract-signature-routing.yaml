@@ -22,10 +22,11 @@ realization_note: "Proposed by the Technical Team (Component sourcing), not deci
 
 operations:
   - id: "pt:operation/contract-signature-routing/check-contract-against-signature-limit"
-    purpose: "Tell whether a customer contract is within or above the published delegated signature limit."
+    purpose: "Ask the one delegated-limit check in Business Support's Signature routing whether a customer contract is within or above the published limit."
     kind: query
     when_to_use: >-
       Use it when the customer and the team have agreed the terms and the contract is ready for signature.
+      It calls the one check; this capability has no limit check of its own (conflict 10).
     when_not_to_use: >-
       It changes nothing and signs nothing.
       It gives no answer while the limit has no value: it stops with the open question.
@@ -35,11 +36,11 @@ operations:
         personal_data: true
         required: always
         note: "Personal data where the customer or a named signatory is a person (contract Inputs, open)."
-      - fact: "The delegated signature limit"
-        from: "bss:subdomain/service-catalog-service-levels"
+      - fact: "The result of the one delegated-limit check"
+        from: "bss:capability/signature-routing"
         personal_data: false
         required: always
-        note: "Open: no value is defined."
+        note: "Open: no limit value is defined."
       - fact: "The measure of the contract against the limit"
         from: "open"
         personal_data: false

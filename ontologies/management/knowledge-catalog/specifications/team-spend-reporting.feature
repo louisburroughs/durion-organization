@@ -8,7 +8,8 @@
 #          Business Support Team and the Technical Team; Payables to Accounting & financial reporting),
 #          ontologies/business-support/domain-models/journey-map.md (Advising a team on its budget, stage 2),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1;
-#          Finance & Investor Relations other 17)
+#          Finance & Investor Relations other 17),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5; conflict 6)
 # rules: mgmt:catalog/policy/spend-reported-back-to-each-team
 # Not covered, because undecided: how the team's budget reaches the report; the schedule and the
 # period, and spend of a period that is not closed; whether the minimum personal data in a report
@@ -23,11 +24,18 @@ Feature: Team spend reporting
     When the spend report for the team is issued
     Then the team has its supplier, expense and company-card spend reported against its budget in one report
 
-  Scenario: The same spend report goes to Financial Advisory
+  Scenario: The spend report goes to the team, which shares it with Financial Advisory
     Given the spend report for a team has been issued
     When the report is sent out
     Then the team receives it
-    And Business Support's Financial Advisory receives the same report
+    And Business Support's Financial Advisory does not receive it from Payables
+    And Financial Advisory sees the report only when the team shares it with its request for advice
+
+  Scenario: The spend report is set against the budget held in the books
+    Given a team has registered its agreed budget in the books
+    When the spend report for the team is issued
+    Then the spend is set against the budget held in the books
+    And Payables holds no register of the team's budget
 
   Scenario: The spend report passes on only aggregates or the minimum needed
     Given spend that belongs to a team includes employee expense claims and company-card spend

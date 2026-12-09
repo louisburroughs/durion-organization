@@ -248,7 +248,8 @@ operations:
     when_not_to_use: >-
       Do not use it before the agreement is signed. It grants no access and provisions no device
       itself: accounts and devices sit in Workplace technology & support and access in Identity &
-      access management. It hands nobody to the team.
+      access management. The signal goes to joiner-and-leaver setup only, which sends the one
+      signal to Identity & access management (conflict 1). It hands nobody to the team.
     inputs:
       - fact: "That the employment agreement is signed"
         from: "mgmt:subdomain/employment-separation"

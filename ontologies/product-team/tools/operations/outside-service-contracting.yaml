@@ -229,6 +229,7 @@ operations:
 events: []
 
 open_questions:
+  - "Decided 9 December 2026 (conflict 10, OUTCOME.md): the capability requires bss:capability/signature-routing for the one limit check and keeps none; the within-limit signer is a Contract support role on Governance's list. The operations stay open for the other questions."
   - "No event is written: no cross-domain contract carries a vendor contract request, a draft or a contract for signature to or from Purchasing & outside services (contract open questions 2 and 3)."
   - "A builder cannot fix where a contract goes for signature until the routing subdomain and the holder of the delegated authority are decided (contract open question 1)."
   - "The personal-data flags are set true wherever a provider or signatory may be a person; Data Management & Security has not reviewed them."

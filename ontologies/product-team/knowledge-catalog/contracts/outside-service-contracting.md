@@ -109,8 +109,9 @@ Edges within `bss:journey/contract-request-to-signature` only.
 | --- | --- | --- | --- |
 | `pt:capability/outside-service-contracting` | triggers | `bss:capability/service-request-intake` | Stage 1: the journey's trigger is a Product Team asking for a contract; the team's request is what intake receives |
 | `pt:capability/outside-service-contracting` | precedes | `bss:capability/contract-template-maintenance` | Stage 1 before stage 2. Mere order |
+| `pt:capability/outside-service-contracting` | requires | `bss:capability/signature-routing` | The one delegated-limit check sits there; this capability calls it and keeps none of its own (conflict 10). Not in this journey's adjacent stages; listed for the graph |
 
-Not reported: an edge to `pt:capability/opportunity-management` (same stage; it starts a customer contract, a different case, and no source shows either using the other); an edge to `bss:capability/contract-negotiation-support` (stage 5 names the Team purchasing coordinator but not this capability); an edge to `bss:capability/signature-routing` or `pt:capability/team-vendor-management` (stages not adjacent in this journey; the contract is passed to signature routing, which holds the limit check, Legal 1, and the edges Finance 12 implies are listed for the graph).
+Not reported: an edge to `pt:capability/opportunity-management` (same stage; it starts a customer contract, a different case, and no source shows either using the other); an edge to `bss:capability/contract-negotiation-support` (stage 5 names the Team purchasing coordinator but not this capability); an edge to `pt:capability/team-vendor-management` (stages not adjacent in this journey; the edges Finance 12 implies are listed for the graph).
 
 ## Links
 
@@ -124,7 +125,7 @@ Not reported: an edge to `pt:capability/opportunity-management` (same stage; it 
 
 For the steward:
 
-1. *Settled* (Legal 1; Service Management 7, Business Support): Contract support's signature routing holds the one limit check, which this capability calls; within the limit a Contract support role on Governance's list of signatories signs. Which role is on the list is a role question, parked.
+1. *Settled* (Legal 1; Service Management 7, Business Support): Contract support's signature routing holds the one limit check, which this capability calls; within the limit a Contract support role on Governance's list of signatories signs. Which role is on the list is a role question, parked. Confirmed by The Board on 9 December 2026 (conflict 10): the signer is a Contract support role on Governance's list of delegated signatories; this capability `requires` `bss:capability/signature-routing` for the check.
 
 Parked:
 

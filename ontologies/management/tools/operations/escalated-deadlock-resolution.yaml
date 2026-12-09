@@ -63,11 +63,11 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-      - fact: "That direct discussion and consensus facilitation have been tried"
+      - fact: "That consensus facilitation has been tried"
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-        note: "For every escalated matter (Strategy & Governance 7). The team supplies the steps Business Support never saw (Strategy & Governance other 17)."
+        note: "For every escalated matter (Strategy & Governance 7); the only step required (conflict 4: ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md). Direct discussion is asked of the team and recorded as information, never required or verified by Business Support. The team supplies the steps Business Support never saw (Strategy & Governance other 17). The fact of a suitability check carries team, date and result only (conflict 3)."
     outputs:
       - fact: "The steps already taken, as learned"
         to: "mgmt:subdomain/governance"

@@ -47,7 +47,7 @@ Promises a team that the person it has selected is approved against the publishe
 | --- | --- | --- | --- |
 | The hire approval, or the decline with the condition it rests on | Hire approval (Management glossary). Open: what the team is told beyond the condition (background-check entry, open question 9) | Membership & hiring (Product Team); Employment & separation | yes |
 | The employee, handed back to the team | That the person is employed by Durion and is a member of the team, on the first day after eligibility is verified (steward survey Human Resources 6) | Membership & hiring of the selecting team | yes |
-| The joiner signal | That a new hire has signed and is to be equipped; access follows by rule (steward survey Human Resources 6) | Workplace technology & support (joiner and leaver setup); Identity & access management (Business Support) | yes |
+| The joiner signal | That a new hire has signed and is to be equipped; access follows by rule (steward survey Human Resources 6) | Workplace technology & support (joiner and leaver setup) only; joiner and leaver setup sends the one signal to Identity & access management, identity before accounts (conflict 1) | yes |
 | The new-hire handover | That a hire has become an employee to keep (context map) | Talent retention | yes |
 
 ## Preconditions

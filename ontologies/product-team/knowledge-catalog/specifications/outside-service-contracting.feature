@@ -8,6 +8,9 @@
 #          result comes back here; a provider is a team vendor only once signed; shared vendors are considered first.
 # Decided 7 December 2026 (Legal 1, Service Management 7): the one check sits in Contract support's signature routing;
 #          within the limit a Contract support role on Governance's list of signatories signs.
+# Decided 9 December 2026 (conflict 10; ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md): this capability
+#          requires bss:capability/signature-routing for the one check and has none of its own; the signer is a Contract support
+#          role on Governance's list of delegated signatories.
 # Not specified because undecided: whether engaging a provider or accepting
 #          terms needs the team's consensus; what follows when a commitment does not fit the budget; whether a team
 #          may hold a separate contract of its own with a shared vendor; renewals, terminations and notices.

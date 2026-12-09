@@ -49,7 +49,7 @@ Promises the teams it serves that training on the legal constraints recurring in
 2. Training whose legal content the service has not supplied or checked, or that the Regulatory advisor has not approved, is never delivered; the last approved release stays the one teams take (scenario "Training that is not approved is not delivered").
 3. Training is offered on request, never a condition, except where the law requires it and Compliance publishes that requirement: then it is required of the team members the requirement names. Nothing here otherwise holds a team's work back or approves it, and the legal constraints still reach the team as published constraints with an explanation and help to meet them (Legal 6; scenarios "Training is offered and is not a condition of a team's work" and "Training is required only where the law requires it and Compliance publishes it").
 4. A change in the law is never taught as a constraint before Compliance has recorded it in the obligations register, and training keeps no version of an obligation of its own: obligations are as Compliance publishes them (Legal 14; scenario "A change in the law is taught only once it is in the obligations register"; `mgmt:catalog/policy/obligations-published-once-for-every-domain`, point 2).
-5. No team is told here that it must make a change by a fixed date; a mandatory change and its date reach a team only from the Management Team (scenario "A notice of a change in the law declares no mandatory change"). Legal 14 names Compliance as the one that declares it; the Management policy names Shared services management (open question 1).
+5. No team is told here that it must make a change by a fixed date; a mandatory change and its date reach a team only from the Management Team (scenario "A notice of a change in the law declares no mandatory change"). Compliance declares a change that comes from a legal obligation, and Shared services management publishes it, tracks it and takes later-date requests (Legal 14; conflict 13, answer B).
 6. It promises nothing about which laws are covered: the repository does not record which laws bind Durion or which states are involved (entry, Evidence; no scenario).
 
 ## Error behaviour
@@ -103,7 +103,7 @@ No edge is reported to the stage 3 and 4 capabilities (obligations register publ
 
 ## Open questions
 
-1. *Partly closed by Legal 14:* Compliance declares any mandatory change from its register; `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management` names Shared services management for declaring a mandatory cross-team change. Whether the two are one step is for `mgmt-risk-compliance` and `mgmt-shared-operations`.
+1. *Closed by Legal 14 and conflict 13 (answer B):* Compliance declares a change that comes from a legal obligation; Shared services management publishes it, tracks progress and takes later-date requests. The Management policy `mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management` is for the Management Team to bring into line.
 2. No context-map row carries the training or a notice to Product Teams, the Technical Team or the Management Team, or recurring questions, the training format or the advertising and consent constraints inside Business Support (entry, open questions 2 and 3).
 3. *Closed by Legal 6:* training is required only where the law requires it and Compliance publishes it (guarantee 3).
 4. Whether the service supplies, checks or both, and which outside party it is (entry, open question 5).

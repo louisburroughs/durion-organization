@@ -15,6 +15,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 6)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 10)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
 ---
 
 # New-hire intake
@@ -60,7 +61,7 @@ Settled by a recorded decision:
 Settled by steward survey Human Resources 6 and 8 (7 December 2026):
 
 - Intake waits until the conditions of employment are published.
-- The joiner signal goes when the employment agreement is signed, and access follows by rule; the person is not handed to the team before the first day, and not before eligibility is verified.
+- The joiner signal goes when the employment agreement is signed, and access follows by rule (the signal goes to joiner-and-leaver setup in Workplace technology & support, which sends the one signal to Identity & access management; conflict 1); the person is not handed to the team before the first day, and not before eligibility is verified.
 - Benefits enrolment may finish after the first day; devices are usual, not a condition.
 - No approver stands between a team's selection and intake, in any team.
 - A person placed in the Technical Team needs no further selection by that team, and a hire the Technical Team selects itself skips placement. Graduates go to Talent acquisition.

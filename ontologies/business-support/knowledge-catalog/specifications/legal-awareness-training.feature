@@ -8,7 +8,8 @@
 #          ontologies/business-support/domain-models/domain-map.md (Decisions from review: legal advice by a
 #          third-party expert service), bss:catalog/contract/legal-obligation-tracking (guarantee 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
 # rules: bss:catalog/policy/legal-advice-from-third-party-expert-service,
 #        mgmt:catalog/policy/obligations-published-once-for-every-domain,
 #        mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management

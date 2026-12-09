@@ -23,6 +23,9 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 2)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 1)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
 ---
 
 # Joiner and leaver setup: capability contract
@@ -69,7 +72,7 @@ Promises that, on the signal that a selected person has been taken on, the new e
 3. The device, the company software and the accounts are set up within Business Support's security and access policies ("The joiner setup stays within the security and access policies").
 4. A standard software bundle is installed with no per-joiner approval; only payroll, finance or billing access needs an approval, and it is granted in Identity & access management (Shared Operations 13; "The standard bundle is installed with no per-joiner approval").
 5. When a licence the bundle needs is missing, a corporate purchase is started for it and the set-up waits for it (Shared Operations 13; "A missing licence starts a corporate purchase and set-up waits").
-6. On a departure, the leaver's access is revoked at once; no account is closed, licence released or device wiped until the legal hold check has cleared; and an account only the leaver held goes into break-glass custody first (Shared Operations 14; "On a departure access is revoked at once and nothing is closed before the legal hold check clears"). The leaver steps start on the leaver signal from Offboarding (Human Resources 2), after the team's handover (Data Management & Security 8).
+6. On a departure, the leaver's access is revoked when the departure takes effect; no account is closed, licence released or device wiped until the legal hold check has cleared; and an account only the leaver held goes into break-glass custody first (Shared Operations 14; conflict 2; "On a departure access is revoked at once and nothing is closed before the legal hold check clears"). The leaver steps start on the leaver signal from Offboarding (Human Resources 2); the team's handover is planned within the notice period and does not delay them (guarantee 10).
 7. For a move between teams, and for a hire that does not go ahead after the setup has started, access revocation is triggered in Identity & access management (Data Management & Security 8; "A move or a hire that does not go ahead triggers access revocation").
 8. Access a departing Management Team member's handover names as held by nobody else is taken in here and treated as a sole-held account under guarantee 6 (Team Management 5; "Access nobody else holds is taken into custody").
 
