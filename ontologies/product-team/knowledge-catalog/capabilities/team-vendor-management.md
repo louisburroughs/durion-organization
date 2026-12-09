@@ -16,6 +16,7 @@ sources:
   - bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
 ---
 
 # Team vendor management
@@ -69,6 +70,7 @@ Candidate, from the graph:
 
 - **The contract is not signed.** Agreed terms and drafts bind nobody ([Business Support's signature policy](../../../business-support/knowledge-catalog/policies/contract-signature-by-delegated-authority-or-the-management-team.md), point 1); an unsigned contract is not filed as a vendor contract, and a provider becomes a team vendor only once the contract is signed (steward survey, Finance 12). The signature result goes first to Outside service contracting.
 - **The vendor is one every product depends on.** Procurement (Management Team) publishes which vendors are shared and holds their contracts and the relationship; it is not a team vendor, and a product's end leaves it untouched (Finance 13) ([`corporate-buying-sits-in-procurement`](../../../management/knowledge-catalog/policies/corporate-buying-sits-in-procurement.md); context-map row "Contracts with vendors every product depends on"; `bss:catalog/contract/contract-drafting`, guarantee 5).
+- **The team's own vendor's supplier risk.** Decided 9 December 2026 (open point 2): a team's own vendor, within the team's limits, needs no Procurement supplier risk result. On request, Procurement Advisory gives the team supplier-risk guidance and a checklist; the team makes and keeps its own result, and nobody outside the team approves it. The vendor's risk reaches Enterprise risk through the team's own risk report (no context-map row carries it yet).
 - **Advice differs from the team's view.** Vendor advice is advice; the team decides ([`procurement-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/procurement-advice-is-advisory.md)).
 - **A legal hold covers the records.** They are kept while it applies; the team carries the hold out ([`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)).
 - **The drafted entry is not approved.** It does not stand (graph mode; candidate).
