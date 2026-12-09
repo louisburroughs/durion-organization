@@ -116,7 +116,7 @@ Decisions: `ontologies/business-support/domain-models/decisions-steward-survey.m
 | --- | --- | --- |
 | People Enablement 2 | Business Support | Candidate screening support's responsibility ("Preliminary filtering of candidates at a team's request; ...") does not say it holds the applicant record during screening and carries out Records management & retention's rules on it; the text now trails the decision. |
 | People Enablement 5; 6; 8 | Business Support | People-practice training & materials' responsibility ("Training and materials on hiring, interviewing, onboarding and feedback ...") does not mention publishing and versioning its releases, collecting feedback on them, or reviewing its training providers. |
-| People Enablement 2 | Management | Open questions, point on how "personal data stays inside this domain" fits "Business Support holding applicant records during screening" (`ontologies/management/domain-models/domain-map.md`, the open question that also covers background-check providers): the Business Support half is decided (Candidate screening support holds them and carries out Records management & retention's rules); the Human Resources half stays open. |
+| People Enablement 2 | Management | Open questions, point on how "personal data stays inside this domain" fits "Business Support holding applicant records during screening" (`ontologies/management/domain-models/domain-map.md`, the open question that also covers background-check providers): the Business Support half is decided (Candidate screening support holds them and carries out Records management & retention's rules); the Human Resources half stays open. (applied) |
 
 ## Other domains' files
 

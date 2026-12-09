@@ -54,7 +54,7 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 | 3 | Product Team | `pt:capability/subscription-order-handling` `requires` `pt:capability/customer-contract-register`, replacing `precedes` |
 | 3, 5 | Product Team | Remove `pt:capability/billing-service-configuration` `requires` `pt:capability/billing-integration-operation` |
 | 5 | Product Team | `pt:capability/subscription-order-handling` `requires` `mgmt:capability/billing-service-configuration`, replacing the `requires` on `pt:capability/billing-service-configuration` |
-| 5 | Product Team and Management | `mgmt:capability/billing-service-configuration` `requires` `pt:capability/billing-service-configuration`, replacing `parallel_with` |
+| 5 | Product Team and Management | `mgmt:capability/billing-service-configuration` `requires` `pt:capability/billing-service-configuration`, replacing `parallel_with` (applied: Management graph) |
 | 5, 6 | Product Team | Relabel `pt:capability/billing-service-configuration` (for example "Agreed price and plan handover"); description and mode reason |
 | 6 | Product Team | Edge from the SRE capability that confirms plan service levels to `pt:capability/plan-and-subscription-design` (which capability is open) |
 | 7 | Product Team and Business Support | `bss:capability/delegated-limits-publication` `triggers` `pt:capability/price-setting`, replacing Price setting `requires` it |
@@ -66,7 +66,7 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 | 12 | Product Team | `pt:capability/product-brand-management` `requires` `pt:capability/team-decision-record`, replacing `precedes` |
 | 13 | Product Team | `pt:journey/marketing-campaign` stage 1 gap (funding before a profit share is decided) |
 | 15 | Product Team | `pt:capability/opportunity-management` `requires` `pt:capability/consensus-decision-making` for an expansion that commits capacity (or a conditional note) |
-| 16 | Management | `mgmt:journey/card-chargeback` stage 2 `uses` `pt:capability/customer-contract-register` (or a new evidence-supply capability in Sales & customer contracts, if the steward prefers one); stage 2 gap updated |
+| 16 | Management | `mgmt:journey/card-chargeback` stage 2 `uses` `pt:capability/customer-contract-register` (or a new evidence-supply capability in Sales & customer contracts, if the steward prefers one); stage 2 gap updated (applied: Management graph) |
 | BSS other 18 | Product Team | Reword the `relates_to` from `pt:capability/sales-target-setting` to `pt:subdomain/team-budget-pl` ("use of the targets in the budget and forecast"); `pt:journey/commercial-goal-setting` stage 5 hands over the forecast, not the targets |
 
 ## Error codes needed
@@ -127,7 +127,7 @@ Decisions 11, 17, 18 and 20 touch no Go-to-Market file: they are carried only in
 | Decision | Team | Change |
 | --- | --- | --- |
 | 13 | Product Team | Open question 4 (funding campaigns before a profit share) is settled: the agreed operating budget may fund them; a purchase from the marketing fund is checked against the fund |
-| 16 | Management | Open question 7 (who in a Product Team supplies chargeback evidence) is settled as to where it sits (Sales & customer contracts, from the contract register); the role question stays parked |
+| 16 | Management | Open question 7 (who in a Product Team supplies chargeback evidence) is settled as to where it sits (Sales & customer contracts, from the contract register); the role question stays parked (applied) |
 | 1 | Product Team | Sales & customer contracts row: the within-limit signature sits there under the delegated authority; above-limit contracts go to Governance |
 | BSS other 18 | Product Team | Go-to-Market to Finance: the only commercial hand-over to Team budget & P&L is the revenue expectation; no row for sales targets |
 

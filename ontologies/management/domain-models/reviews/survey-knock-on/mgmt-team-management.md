@@ -70,17 +70,17 @@ Domain agent `mgmt-team-management`. Decisions: `ontologies/management/domain-mo
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| TM 1 | Management | Fold `mgmt:capability/team-decision-recording` into `mgmt:capability/consensus-decision-making` (retire it): journeys people-strategy-and-workforce-planning st5, role-and-pay-framework-publication st5, mgmt-consensus-decision st4, mgmt-own-deadlock st5, escalated-deadlock-resolution st7, mgmt-work-planning-cycle st1 to use consensus-decision-making; rewire its edges |
-| TM 2 | Management | `mgmt:capability/team-work-planning` `requires` `mgmt:capability/consensus-decision-making` (plan approved by consensus); own-deadlock journey's description to state the outcome by subject |
-| TM 3, 5 | Management | `mgmt:capability/commitment-matching` `requires` `mgmt:capability/responsibility-allocation` |
-| TM 5 | Management | Reword `mgmt:capability/member-departure-handover` description (lists and carries out; no "reallocating"); `responsibility-allocation` `precedes` `member-departure-handover` |
-| TM 5, 6 | Management | `responsibility-coverage-review` `precedes` `responsibility-allocation`; `responsibility-allocation` `precedes` `membership-needs-assessment`; consider adding Responsibility allocation to `mgmt:journey/mgmt-member-hiring` stage 1 as a recorded difference |
-| TM 4 | Management | `mgmt:capability/cross-team-improvement-sharing` `requires` `consensus-decision-making`; a consensus stage before stage 4 of `mgmt:journey/mgmt-process-improvement` |
-| TM 8 | Management | `mgmt:journey/mgmt-code-of-conduct-in-team` stage 2 to end in-team when the concern is settled in conversation |
-| TM 10 | Management | Reword the mode reason of `mgmt:capability/decision-conflict-handling` (judged only if disputed) |
-| TM 13 | Management | Consensus journey hands a matter on the executive decision list to the named executive and ends |
-| TM 14 | Management | `mgmt:journey/mgmt-member-hiring`: founder-role case (board states need, defines vacancy, selects) as a recorded deviation |
-| TM 15 | Management | Mode reasons of the need-identification fillers no longer to imply an approval of the need |
+| TM 1 | Management | Fold `mgmt:capability/team-decision-recording` into `mgmt:capability/consensus-decision-making` (retire it): journeys people-strategy-and-workforce-planning st5, role-and-pay-framework-publication st5, mgmt-consensus-decision st4, mgmt-own-deadlock st5, escalated-deadlock-resolution st7, mgmt-work-planning-cycle st1 to use consensus-decision-making; rewire its edges (not applied: retiring a capability that has an entry, specification, contract and tool design reaches files outside the graph, and "rewire its edges" names no exact edges) |
+| TM 2 | Management | `mgmt:capability/team-work-planning` `requires` `mgmt:capability/consensus-decision-making` (plan approved by consensus); own-deadlock journey's description to state the outcome by subject (applied in part: requires edge added; not applied: the own-deadlock journey description, as no wording is given and which matters fall under which subject is still open) |
+| TM 3, 5 | Management | `mgmt:capability/commitment-matching` `requires` `mgmt:capability/responsibility-allocation` (applied) |
+| TM 5 | Management | Reword `mgmt:capability/member-departure-handover` description (lists and carries out; no "reallocating"); `responsibility-allocation` `precedes` `member-departure-handover` (applied) |
+| TM 5, 6 | Management | `responsibility-coverage-review` `precedes` `responsibility-allocation`; `responsibility-allocation` `precedes` `membership-needs-assessment`; consider adding Responsibility allocation to `mgmt:journey/mgmt-member-hiring` stage 1 as a recorded difference (applied in part: both precedes edges added; not applied: "consider adding" Responsibility allocation to the hiring journey names no exact change) |
+| TM 4 | Management | `mgmt:capability/cross-team-improvement-sharing` `requires` `consensus-decision-making`; a consensus stage before stage 4 of `mgmt:journey/mgmt-process-improvement` (applied) |
+| TM 8 | Management | `mgmt:journey/mgmt-code-of-conduct-in-team` stage 2 to end in-team when the concern is settled in conversation (applied in part: the stage 2 gap on what the team may handle itself is closed; the journey outcome already says the concern is handled within the team; no stage change is named exactly) |
+| TM 10 | Management | Reword the mode reason of `mgmt:capability/decision-conflict-handling` (judged only if disputed) (applied) |
+| TM 13 | Management | Consensus journey hands a matter on the executive decision list to the named executive and ends (applied) |
+| TM 14 | Management | `mgmt:journey/mgmt-member-hiring`: founder-role case (board states need, defines vacancy, selects) as a recorded deviation (not applied: a deviation needs an exact kind, stage key and capability from the shape; the row names none) |
+| TM 15 | Management | Mode reasons of the need-identification fillers no longer to imply an approval of the need (applied: the need-identification filler `mgmt:capability/membership-needs-assessment` already states no approval) |
 | TM 17 | Product Team | `pt:journey/budget-revision` stage 4 uses only `mgmt:capability/capital-allocation`; `pt:journey/product-purchase-to-payment` stage 7 and `pt:journey/budget-tracking-and-variance` stage 1 use `mgmt:capability/team-spend-reporting` instead of Team spending decisions and Budget spend tracking |
 
 ## Error codes needed
@@ -112,9 +112,9 @@ Domain agent `mgmt-team-management`. Decisions: `ontologies/management/domain-mo
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| TM 2 (Board) | Management | Open question 6 (how the Management Team's own deadlocks are decided) partly closed: by subject; which matters fall under which subject is still open |
-| TM 1 | Management | Team Management row and any text naming team decision recording as a separate act |
-| TM 5, 8, 9, 11 | Management | Context map text "Four of the five Team Management subdomains have no recorded links" no longer holds once the links above are added |
+| TM 2 (Board) | Management | Open question 6 (how the Management Team's own deadlocks are decided) partly closed: by subject; which matters fall under which subject is still open (applied) |
+| TM 1 | Management | Team Management row and any text naming team decision recording as a separate act (not applied: no domain-map text names recording a team decision as a separate act) |
+| TM 5, 8, 9, 11 | Management | Context map text "Four of the five Team Management subdomains have no recorded links" no longer holds once the links above are added (not applied: the text is in the context map, not the domain map) |
 
 ## Other domains' files
 

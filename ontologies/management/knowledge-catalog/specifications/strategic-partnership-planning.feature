@@ -8,9 +8,11 @@
 #          mgmt:catalog/policy/strategic-partnerships-planned-up-to-agreement,
 #          mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company,
 #          mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
-# Not covered, because undecided: who decides to pursue or decline a partnership (the Management Team by consensus
-# or the CEO); whether a research partnership counts as a strategic partnership; what follows a block in
-# screening; a partner who withdraws; a partner brought by a team or an investor; whether the board approves.
+# Decided in Strategy & Governance 1 and 2 and Talent Development 11 (decisions-steward-survey.md files): the Management
+# Team decides by consensus; a partner reaches Strategy through the domain that owns the relationship; nothing is
+# shared with a research partner before Management agreement and a research agreement.
+# Not covered, because undecided: whether a research partnership counts as a strategic partnership; what follows a
+# block in screening; a partner who withdraws.
 # The second scenario rests on the capability's candidate mode (AI-assisted).
 # See Open questions in capabilities/strategic-partnership-planning.md.
 Feature: Strategic partnership planning
@@ -24,6 +26,17 @@ Feature: Strategic partnership planning
     Then the partner goes on to screening
     And then to negotiation of terms
     And the partnership is not yet agreed
+
+  Scenario: A partner reaches Strategy only through the domain that owns the relationship
+    Given an investor or a key account suggests a potential partner
+    When the partner is brought to Strategy
+    Then an investor's suggestion comes through Existing investor relations
+    And a key account's suggestion comes through its Product Team
+
+  Scenario: Nothing is shared with a research partner before agreement
+    Given a research partnership is proposed
+    When no research agreement is in place or the Management Team has not agreed
+    Then nothing is shared with the research partner
 
   Scenario: An assessment or a draft plan is not an agreed partnership
     Given a profile of a potential partner, an assessment of its fit or a draft partnership plan has been prepared

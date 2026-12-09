@@ -102,12 +102,12 @@ Decisions: `ontologies/product-team/domain-models/decisions-steward-survey.md`, 
 | Management 11 | Product Team | Add `pt:capability/facilitation-and-mediation-requests` triggers `bss:capability/escalation-readiness-guidance` |
 | Management 13 | Product Team | `governed_by` `bss:policy/coaching-content-stays-behind-confidentiality-wall` from cross-team-improvement-sharing and team-process-improvement |
 | Management 12 | Product Team | `pt:journey/member-removal`: new raising stage (member-removal-from-team before tmlu-review) |
-| Management 8 | Product Team, Management, Business Support | Agreement and recording stages (consensus-decision-making, tmlu-record-keeping) in `mgmt:journey/product-team-rebuild`, `pt:journey/team-rebuild`, `bss:journey/tmlu-establishment-for-new-member`, `pt:journey/responsibility-reallocation`, `pt:journey/member-exchange`, `pt:journey/long-absence-cover` |
+| Management 8 | Product Team, Management, Business Support | Agreement and recording stages (consensus-decision-making, tmlu-record-keeping) in `mgmt:journey/product-team-rebuild`, `pt:journey/team-rebuild`, `bss:journey/tmlu-establishment-for-new-member`, `pt:journey/responsibility-reallocation`, `pt:journey/member-exchange`, `pt:journey/long-absence-cover` (applied: Management graph) |
 | Management 17 | Product Team | `pt:journey/support-service-review` uses work-planning at stage 4 |
 | Management 17 | Technical | `tech:journey/shared-vendor-reselection` uses `pt:capability/mandatory-change-planning` at stage 6 (applied) |
 | Management 15 | Product Team | `pt:capability/member-departure-handling`: relate to `mgmt:subdomain/employment-separation` as the source of departure notices; description to cover every departure |
 | Management 15 | Business Support | `bss:journey/person-access-lifecycle` stage 5: whether it still uses member-departure-handling (the team sends no leaver signal) |
-| Management 16 | Management | `mgmt:journey/long-absence` stage 6 uses `pt:capability/long-absence-cover` (hand-back) |
+| Management 16 | Management | `mgmt:journey/long-absence` stage 6 uses `pt:capability/long-absence-cover` (hand-back) (applied: Management graph) |
 | Management 16 | Product Team | Add `pt:capability/consensus-decision-making` precedes `pt:capability/long-absence-cover` (non-return) |
 
 ## Error codes needed

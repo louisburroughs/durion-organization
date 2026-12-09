@@ -83,13 +83,13 @@ Decisions: the Team Management rows of `ontologies/technical/domain-models/decis
 | TM6 | technical | `tech:capability/team-work-planning` `requires` `tech:capability/responsibility-allocation` (for a replanning), replacing `precedes`. (applied: the existing `precedes` ran the other way and is replaced) |
 | TM12 | technical | `tech:capability/development-planning` `requires` `tech:capability/tmlu-review`, replacing `precedes`. (applied) |
 | TM2, TM3 | technical | `tech:capability/profit-share-allocation` `requires` `tech:capability/consensus-decision-making`. (applied) |
-| TM2 | management | `mgmt:journey/profit-share-bonus-payout`, stage 2, to use each team's Consensus decision-making. |
-| TM14 | management | `mgmt:journey/service-performance-review`, stage 4, adds `tech:capability/team-work-planning`. |
+| TM2 | management | `mgmt:journey/profit-share-bonus-payout`, stage 2, to use each team's Consensus decision-making. (applied: Management graph) |
+| TM14 | management | `mgmt:journey/service-performance-review`, stage 4, adds `tech:capability/team-work-planning`. (applied: Management graph) |
 | TM6 | technical | `tech:journey/membership-adjustment-after-transfer`, stage 5, adds `tech:capability/mentor-capacity-monitoring`. (applied) |
 | TM13 | technical | `tech:capability/cross-team-improvement-sharing` `triggers` `tech:capability/team-process-improvement`, replacing `precedes` Consensus decision-making. (applied: the existing `requires` to Team process improvement is changed to `triggers`) |
 | TM2 | technical | `tech:journey/external-training-and-certification`, stage 4 "Confirmation of budget and payment", renamed to a budget check. (applied: stage 4 now named "Budget check") |
 | TM1 | technical | `tech:journey/first-tmlu-agreement`: the "Team agreement of the TMLU" stage becomes the agreement of those affected. (applied: stage 3 now named "Agreement of those affected") |
-| TM5 | technical | `tech:capability/commitment-matching` follows `tech:capability/team-work-planning` on every replanning (`precedes` or `triggers`). (not applied: the row leaves the edge type open ("`precedes` or `triggers`"); no edge between the two capabilities exists yet) |
+| TM5 | technical | `tech:capability/commitment-matching` follows `tech:capability/team-work-planning` on every replanning (`precedes` or `triggers`). (not applied: the row leaves the edge type open ("`precedes` or `triggers`"); no edge between the two capabilities exists yet) (not applied: the row leaves the edge type open ("`precedes` or `triggers`"); no edge between the two capabilities exists yet) |
 | TM14 | technical | `tech:capability/team-work-planning` `triggers` `tech:capability/team-risk-reporting` when a fixed date cannot be met. (applied) |
 | TM3 | technical | `tech:journey/unresolved-issue-escalation`: outcome "The Management Team has resolved the issue" to read that the matter returns to the team. (applied) |
 | TM3 | technical | `tech:capability/budget-tracking` `triggers` `tech:capability/escalation-to-management` for an overspend the team cannot cover. (applied) |

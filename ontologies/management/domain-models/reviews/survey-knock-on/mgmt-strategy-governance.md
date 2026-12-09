@@ -29,18 +29,18 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| SG7, other 17 | mgmt | Add `mgmt:capability/escalated-deadlock-resolution` requires `bss:capability/escalation-process-history`. |
-| SG7 | mgmt | Replace "decision-conflict-handling precedes escalated-deadlock-resolution" with "escalated-deadlock-resolution requires decision-conflict-handling". |
-| SG6 | mgmt | Escalated-deadlock-resolution precedes the Management Team's own-deadlock handling, which is used when the Management Team cannot agree. |
-| SG6 | mgmt | Escalated-deadlock-resolution is owned by the CEO role in the graph, but the resolution is now the Management Team's consensus. Review the owner. |
-| SG9 | mgmt | Above-limit-contract-signature, corporate-restructuring-and-transactions and product-sale-and-spin-off each require board-reporting (the board's resolution). |
-| SG9 | mgmt | Corporate-restructuring-and-transactions requires due-diligence-support, and due-diligence-support is added to `mgmt:journey/company-restructuring-or-transaction`. |
-| SG9 | mgmt | Internal and corporate announcements require the transaction's signature instead of only following it. |
-| SG8 | mgmt | Outside-auditor-arrangement requires corporate-purchasing and board-reporting, and precedes control-remediation-follow-up. In the outside-audit journey, stage 1 drops vendor-sourcing-and-selection. |
-| SG8 | mgmt | Signing-authority-register relates to `mgmt:role/board-member` as approver. |
-| SG3 | mgmt | In `mgmt:journey/operating-rule-revision`, the drafting stage uses the capability that sets the rule, not operating-procedure-documentation, which is used at publication. |
-| SG5 | mgmt | Delegated-limit-setting requires the capability that sets the risk appetite (Enterprise risk). |
-| SG13 | mgmt | Ip-ownership-and-assignment-approval requires product-sale-and-spin-off in `mgmt:journey/product-sale-or-spin-off`. |
+| SG7, other 17 | mgmt | Add `mgmt:capability/escalated-deadlock-resolution` requires `bss:capability/escalation-process-history`. (applied) |
+| SG7 | mgmt | Replace "decision-conflict-handling precedes escalated-deadlock-resolution" with "escalated-deadlock-resolution requires decision-conflict-handling". (applied) |
+| SG6 | mgmt | Escalated-deadlock-resolution precedes the Management Team's own-deadlock handling, which is used when the Management Team cannot agree. (applied) |
+| SG6 | mgmt | Escalated-deadlock-resolution is owned by the CEO role in the graph, but the resolution is now the Management Team's consensus. Review the owner. (not applied: asks for a review of the owner and names no change) |
+| SG9 | mgmt | Above-limit-contract-signature, corporate-restructuring-and-transactions and product-sale-and-spin-off each require board-reporting (the board's resolution). (applied) |
+| SG9 | mgmt | Corporate-restructuring-and-transactions requires due-diligence-support, and due-diligence-support is added to `mgmt:journey/company-restructuring-or-transaction`. (applied) |
+| SG9 | mgmt | Internal and corporate announcements require the transaction's signature instead of only following it. (applied) |
+| SG8 | mgmt | Outside-auditor-arrangement requires corporate-purchasing and board-reporting, and precedes control-remediation-follow-up. In the outside-audit journey, stage 1 drops vendor-sourcing-and-selection. (applied) |
+| SG8 | mgmt | Signing-authority-register relates to `mgmt:role/board-member` as approver. (applied) |
+| SG3 | mgmt | In `mgmt:journey/operating-rule-revision`, the drafting stage uses the capability that sets the rule, not operating-procedure-documentation, which is used at publication. (applied) |
+| SG5 | mgmt | Delegated-limit-setting requires the capability that sets the risk appetite (Enterprise risk). (not applied: no capability that sets the risk appetite exists in the graph; Risk appetite reporting only reports against it) |
+| SG13 | mgmt | Ip-ownership-and-assignment-approval requires product-sale-and-spin-off in `mgmt:journey/product-sale-or-spin-off`. (applied) |
 | SG13 | pt | `pt:capability/authorized-venture-handover` requires `mgmt:capability/ip-ownership-and-assignment-approval`. |
 | SG13 | bss | The filing capability in `bss:journey/ip-registration` requires `mgmt:capability/ip-ownership-and-assignment-approval`. |
 
@@ -72,9 +72,9 @@ Decisions are the rows "Strategy & Governance <n>" in `ontologies/management/dom
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| SG5 | Management | The context-map row on pricing, spending and signature limits does not say that the limits are published once through Business Support's catalog or that Governance's record governs. |
-| SG1 | Management | Open question 6 (the CEO and CTO decision list) is affected: everything outside the board's reserved set is decided by Management Team consensus. |
-| SG13 | Management | The row "IP assignments for approval" names assignments only; registrations are now approved too. |
+| SG5 | Management | The context-map row on pricing, spending and signature limits does not say that the limits are published once through Business Support's catalog or that Governance's record governs. (not applied: the row is in the context map, not the domain map) |
+| SG1 | Management | Open question 6 (the CEO and CTO decision list) is affected: everything outside the board's reserved set is decided by Management Team consensus. (applied) |
+| SG13 | Management | The row "IP assignments for approval" names assignments only; registrations are now approved too. (applied: the Product portfolio management row now names registrations; the row named in the note is in the context map) |
 
 ## Other domains' files
 

@@ -87,7 +87,7 @@ Pass 1 for the decisions Procurement Advisory 1 to 13 in `ontologies/business-su
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| Procurement Advisory 4 | Management | Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?": Procurement now buys and holds the contract for anything used across teams, not only a vendor every product depends on; the decision text should say so (needs agreement from `mgmt-shared-operations`) |
+| Procurement Advisory 4 | Management | Decisions from review, "Who holds the contract and owns the relationship with a vendor every product depends on, such as the billing provider?": Procurement now buys and holds the contract for anything used across teams, not only a vendor every product depends on; the decision text should say so (needs agreement from `mgmt-shared-operations`) (applied: the Procurement-holds-contracts sentence added; the Technical Team selecting the vendor is kept, as Shared Operations 7 and this decision are not reconciled) |
 
 ## Other domains' files
 

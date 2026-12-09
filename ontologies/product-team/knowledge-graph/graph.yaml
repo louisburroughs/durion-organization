@@ -3668,9 +3668,6 @@ nodes:
           roles: ["mgmt:role/workplace-technology-administrator", "pt:role/membership-coordinator"]
         - name: "Introduction to the team, its product and its ways of working"
           roles: ["pt:role/membership-coordinator", "bss:role/people-practice-trainer", "tech:role/onboarding-guide"]
-        - name: "Matching with a mentor"
-          roles: ["tech:role/mentor", "pt:role/membership-coordinator"]
-          gap: "Whether Technical Team mentoring applies to members hired directly by a Product Team is not stated."
         - name: "Negotiation of first commitments"
           roles: ["pt:role/tmlu-steward", "bss:role/tmlu-facilitator"]
   - id: pt:journey/tmlu-agreement
@@ -4419,6 +4416,8 @@ nodes:
           roles: ["pt:role/product-engineer", "pt:role/delivery-engineer"]
         - name: "Update of the API documentation"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
+        - name: "Documentation and permissions checks"
+          roles: []
         - name: "Deployment"
           roles: ["pt:role/delivery-engineer"]
   - id: pt:journey/billing-integration-change
@@ -19247,12 +19246,12 @@ edges:
     to: pt:capability/tmlu-negotiation
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: pt:journey/new-member-integration
     to: pt:capability/responsibility-allocation
     type: uses
     props:
-      stage: 4
+      stage: 3
   - from: pt:journey/new-member-integration
     to: pt:domain/management
     type: relates_to
@@ -20767,7 +20766,7 @@ edges:
     to: pt:capability/release-deployment
     type: uses
     props:
-      stage: 5
+      stage: 6
   - from: pt:journey/contract-change-implementation
     to: pt:domain/product-development
     type: relates_to
@@ -20960,11 +20959,6 @@ edges:
       stage: 1
   - from: pt:journey/on-call-arrangement
     to: pt:capability/on-call-and-operating-procedures
-    type: uses
-    props:
-      stage: 2
-  - from: pt:journey/on-call-arrangement
-    to: tech:capability/incident-practice-guidance
     type: uses
     props:
       stage: 2
@@ -24054,11 +24048,6 @@ edges:
     props:
       stage: 2
   - from: pt:journey/tmlu-review
-    to: bss:capability/tmlu-commitment-mediation
-    type: uses
-    props:
-      stage: 3
-  - from: pt:journey/tmlu-review
     to: pt:capability/facilitation-and-mediation-requests
     type: uses
     props:
@@ -26958,12 +26947,6 @@ edges:
   - from: pt:capability/customer-environment-closure
     to: pt:contract/customer-environment-closure
     type: documented_by
-  - from: pt:capability/tmlu-review
-    to: bss:capability/tmlu-commitment-mediation
-    type: precedes
-    props:
-      basis: "ontologies/business-support/domain-models/journey-map.md; context map section 1, 'unfulfilled commitments'"
-      note: "Stage 1 (direct discussion within the team) before stages 3 and 5. Mere order: no decision makes the earlier steps a condition."
   - from: pt:capability/tmlu-negotiation
     to: bss:capability/tmlu-commitment-mediation
     type: precedes
@@ -29765,10 +29748,10 @@ edges:
       note: "The team offers to show only process changes it agreed in Team process improvement (precondition 1)."
   - from: pt:capability/cross-team-improvement-sharing
     to: bss:capability/kaizen-and-gemba-walk-organization
-    type: requires
+    type: triggers
     props:
-      basis: "Product Team domain map, Decisions from review ('Who organizes the kaizen and gemba walks'); graph description"
-      note: "The team takes part only in a walk organized in Team & individual coaching (precondition 2)."
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Coaching & Advice 9, 10)"
+      note: "Sharing an improvement can start a kaizen or gemba walk."
   - from: pt:capability/cross-team-improvement-sharing
     to: pt:capability/consensus-decision-making
     type: precedes
@@ -30729,3 +30712,85 @@ edges:
     props:
       basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)"
       note: "A rule found to need remodeling is taken in as a candidate scope change."
+  - from: pt:journey/tmlu-review
+    to: bss:capability/disagreement-mediation
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/tmlu-review
+    to: bss:capability/disagreement-mediation
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Coaching & Advice 8)"
+      note: "Review before mediation; the earlier edge to the folded capability is moved here."
+  - from: pt:capability/outside-service-contracting
+    to: mgmt:capability/sanctions-and-export-screening
+    type: requires
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Risk & Compliance 12)"
+      note: "Screening at selection, on request."
+  - from: pt:journey/backup-and-recovery-assurance
+    to: mgmt:capability/technical-standards-approval
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/feature-delivery
+    to: tech:capability/accessibility-practice-guidance
+    type: uses
+    props:
+      stage: 3
+  - from: pt:capability/shipped-component-inventory
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Architecture & Standards 9)"
+      note: "The inventory of shipped components comes before the register."
+  - from: pt:journey/on-call-arrangement
+    to: tech:capability/reliability-practice-guidance
+    type: uses
+    props:
+      stage: 2
+  - from: pt:journey/production-environment-establishment
+    to: tech:capability/backup-and-recovery-practice
+    type: uses
+    props:
+      stage: 4
+  - from: pt:journey/production-environment-establishment
+    to: tech:capability/incident-practice-guidance
+    type: uses
+    props:
+      stage: 6
+  - from: pt:capability/post-incident-review
+    to: tech:capability/incident-practice-guidance
+    type: triggers
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 3)"
+      note: "A post-incident review passes its findings to incident practice guidance."
+  - from: pt:journey/contract-change-implementation
+    to: tech:capability/documentation-and-permissions-checks
+    type: uses
+    props:
+      stage: 5
+  - from: pt:capability/api-documentation
+    to: tech:capability/documentation-and-permissions-checks
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)"
+      note: "Stage 4 before stage 5."
+  - from: tech:capability/documentation-and-permissions-checks
+    to: pt:capability/release-deployment
+    type: precedes
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Delivery Practices & Tooling 5)"
+      note: "Stage 5 before stage 6."
+  - from: pt:journey/existing-product-ontology-build
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: uses
+    props:
+      stage: 8
+  - from: pt:capability/bounded-context-mapping
+    to: tech:capability/domain-modeling-and-context-mapping-method
+    type: parallel_with
+    props:
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Knowledge Engineering 12)"
+      note: "The method and the capability run together."

@@ -38,7 +38,7 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | --- | --- | --- |
 | PE 10 | Product Team | `pt:journey/product-retirement`: move the harvest stage before "Keeping or disposal of records" and the switch-off; add `pt:capability/innovation-capture` to the harvest stage |
 | PE 10 | Product Team | Remove `product-retirement-execution precedes innovation-sharing`; add `innovation-capture precedes innovation-sharing`, `innovation-sharing precedes pt:capability/production-infrastructure-operation` and `innovation-sharing precedes bss:capability/records-disposal` |
-| PE 10 | Technical | Harvested ontology to `tech:capability/semantic-model-registration` (a `uses` stage in the retirement journey or a typed edge) (not applied: names no journey or edge (the retirement journey is not identified and the choice between a `uses` stage and a typed edge is left open)) |
+| PE 10 | Technical | Harvested ontology to `tech:capability/semantic-model-registration` (a `uses` stage in the retirement journey or a typed edge) (not applied: names no journey or edge (the retirement journey is not identified and the choice between a `uses` stage and a typed edge is left open)) (not applied: names no journey or edge (the retirement journey is not identified and the choice between a `uses` stage and a typed edge is left open)) |
 | PE 13 | Product Team | Add `product-retirement-execution triggers pt:capability/production-infrastructure-operation` |
 | PE 12 | Business Support | Replace `bss:capability/contract-ending-and-transfer-support precedes pt:capability/product-retirement-execution` by `product-retirement-execution requires contract-ending-and-transfer-support` |
 | PE 7 | Product Team | `opportunity-assessment requires new-product-idea-referral` and `proposed-ontology-drafting requires new-product-idea-referral` become `new-product-idea-referral precedes` each |
@@ -48,7 +48,7 @@ Not carried, as confirm-only or other domains' work: PE 4 (Technical advice to S
 | PE 14, 15 | Product Team | `product-handover requires product-continuity-planning` (replaces `parallel_with`), `requires catalog-version-history`, `requires on-call-and-operating-procedures`, `requires bss:capability/access-provisioning`; `bss:capability/access-revocation parallel_with product-handover`; remove product-handover from stage 1 of `pt:journey/product-transfer`; add the Business Support access capabilities to its stage 3 |
 | PE 6 | Product Team | Clear the funding gap on stage 2 of `pt:journey/local-innovation-sharing` |
 | PE 5 | Product Team | `pt:journey/local-innovation-sharing` ends at the hand-over to `tech:journey/innovation-generalization-and-validation`; revise its last stage |
-| PE 5 | Technical | Gap on the report-back stage of `tech:journey/innovation-generalization-and-validation`: outcome and credit reported to Local innovation (not applied: names no capability for the report-back stage; the stage already carries its gap) |
+| PE 5 | Technical | Gap on the report-back stage of `tech:journey/innovation-generalization-and-validation`: outcome and credit reported to Local innovation (not applied: names no capability for the report-back stage; the stage already carries its gap) (not applied: names no capability for the report-back stage; the stage already carries its gap) |
 | PE 11 | Product Team | Clear the gap on stage 3 of `pt:journey/product-cover-handover` (who hands over) |
 
 ## Error codes needed

@@ -69,7 +69,7 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 | 10 | bss | Gap texts: `bss:journey/reporting-standard-lifecycle` stages 3 and 4 (adopted by choice; company-wide ones to Standards) |
 | 12 | bss | Add `bss:capability/market-and-competitor-research-methods relates_to mgmt:subdomain/strategy`; description names corporate market intelligence |
 | 8 | pt | New node `pt:capability/marketing-material-compliance-check` ("Marketing material compliance check", `part_of pt:subdomain/marketing`), `requires bss:capability/marketing-compliance-guidance`, used at `pt:journey/marketing-campaign` stage 3 (needs `pt-go-to-market`) |
-| 9 | mgmt | None: the brand-usage-rules edge is already `precedes` (confirmed, no change) |
+| 9 | mgmt | None: the brand-usage-rules edge is already `precedes` (confirmed, no change) (applied: no change needed) |
 
 ## Error codes needed
 

@@ -39,25 +39,25 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| Risk & Compliance 1 | Management | Remove the emergency-closure gap in the emergency journey; closing sits with `mgmt:capability/emergency-declaration-and-coordination`. Add `relates_to` from `mgmt:role/chief-executive-officer` and `mgmt:role/chief-technology-officer` to that capability (binding decisions). |
-| Risk & Compliance 2 | Management | The emergency referral stage uses Consensus decisions & escalation as a contributing capability, beside a direct referral from the incident-role holder or Security operations & incident response. |
-| Risk & Compliance 4 | Management | `mgmt:journey/customer-data-loss-risk-report`: put the duty-to-notify check before customers are told; add a first report and a final report; add a hand-over to the security journey when a security cause emerges. |
-| Risk & Compliance 6 | Management | `mgmt:capability/risk-assessment-and-treatment` `requires` `mgmt:capability/enterprise-risk-register` (the risk is in the register before it is assessed). |
-| Risk & Compliance 3 | Management | `mgmt:capability/delegated-limit-setting` `requires` `mgmt:capability/risk-assessment-and-treatment` (risk-position conditions), as the insurance and risk contracts now state. |
-| Risk & Compliance 9 | Management | Control-testing cycle, stage 3: a gap for certification shortfalls from Standards; `mgmt:capability/control-remediation-follow-up` `relates_to` `mgmt:subdomain/standards`. |
-| Risk & Compliance 10 | Management | The health and safety reporting journey, stage 3, uses `mgmt:capability/regulatory-filings-and-inspections`. |
-| Risk & Compliance 10 | Management | The tax assessment or audit journey `is_a` the inquiry journey that `mgmt:capability/government-inquiry-response` runs (a concrete case). |
-| Risk & Compliance 12 | Management | `mgmt:journey/obligation-adoption`: publication (stage 5) before translation into standards (stage 4); reorder. |
+| Risk & Compliance 1 | Management | Remove the emergency-closure gap in the emergency journey; closing sits with `mgmt:capability/emergency-declaration-and-coordination`. Add `relates_to` from `mgmt:role/chief-executive-officer` and `mgmt:role/chief-technology-officer` to that capability (binding decisions). (applied) |
+| Risk & Compliance 2 | Management | The emergency referral stage uses Consensus decisions & escalation as a contributing capability, beside a direct referral from the incident-role holder or Security operations & incident response. (applied) |
+| Risk & Compliance 4 | Management | `mgmt:journey/customer-data-loss-risk-report`: put the duty-to-notify check before customers are told; add a first report and a final report; add a hand-over to the security journey when a security cause emerges. (applied) |
+| Risk & Compliance 6 | Management | `mgmt:capability/risk-assessment-and-treatment` `requires` `mgmt:capability/enterprise-risk-register` (the risk is in the register before it is assessed). (applied) |
+| Risk & Compliance 3 | Management | `mgmt:capability/delegated-limit-setting` `requires` `mgmt:capability/risk-assessment-and-treatment` (risk-position conditions), as the insurance and risk contracts now state. (applied) |
+| Risk & Compliance 9 | Management | Control-testing cycle, stage 3: a gap for certification shortfalls from Standards; `mgmt:capability/control-remediation-follow-up` `relates_to` `mgmt:subdomain/standards`. (applied) |
+| Risk & Compliance 10 | Management | The health and safety reporting journey, stage 3, uses `mgmt:capability/regulatory-filings-and-inspections`. (applied) |
+| Risk & Compliance 10 | Management | The tax assessment or audit journey `is_a` the inquiry journey that `mgmt:capability/government-inquiry-response` runs (a concrete case). (not applied: `validate_graphs.py` allows a journey `is_a` only an abstract journey, and the inquiry journey is not abstract; tried and reverted) |
+| Risk & Compliance 12 | Management | `mgmt:journey/obligation-adoption`: publication (stage 5) before translation into standards (stage 4); reorder. (applied) |
 | Risk & Compliance 12 | Business Support | `bss:capability/contract-drafting` `requires` `mgmt:capability/sanctions-and-export-screening`. |
 | Risk & Compliance 12 | Product Team | `pt:capability/outside-service-contracting` `requires` `mgmt:capability/sanctions-and-export-screening` (screening at selection, on request). |
-| Risk & Compliance 12 | Management | `mgmt:journey/product-sale-or-spin-off`, stage 7, uses `mgmt:capability/outbound-disclosure-compliance-check`. |
-| Risk & Compliance 13, 14 | Management | The inquiry journey uses `mgmt:capability/outside-counsel-instruction` and `mgmt:capability/dispute-settlement-and-resolution` (counsel; agency penalty). |
-| Risk & Compliance 13 | Management | `mgmt:capability/dispute-settlement-and-resolution` `triggers` `mgmt:capability/above-limit-contract-signature` (a settlement above a limit). Add a stage or gap for the board on material matters in `mgmt:journey/lawsuit-defence`, stage 7. |
-| Risk & Compliance 13 | Management | A "Disputes and claims lead" role: either relabel `mgmt:role/disputes-and-claims-coordinator` or add a role. This is a role question, so it is parked (Open points). |
-| Risk & Compliance 13 | Management, Product Team | `mgmt:journey/customer-dispute-claim`, stage 5: fill the gap with the Product Team's service-credit capability in Customer success & accounts (needs `pt-customer-success` or the owning agent to name it). |
-| Risk & Compliance 14 | Management | `mgmt:capability/outside-counsel-instruction` `triggers` `mgmt:capability/corporate-purchasing` (replaces `parallel_with`). `mgmt:capability/outside-counsel-instruction` and `mgmt:capability/dispute-settlement-and-resolution` each `requires` `mgmt:capability/insurance-programme-management` for an insured claim (the consent check). |
-| Risk & Compliance 15 | Management | A capability for investigating fraud that implicates the Financial controller, placed under Compliance, with an outside investigator (or a deviation of `mgmt:capability/financial-fraud-investigation`); `mgmt:journey/suspected-financial-fraud` would need a branch. |
-| Risk & Compliance 15 | Management | `mgmt:capability/lawsuit-and-claim-intake` `relates_to` `mgmt:subdomain/employment-separation`, `mgmt:subdomain/accounting-financial-reporting` and `pt:subdomain/customer-success-accounts` (direct rows). |
+| Risk & Compliance 12 | Management | `mgmt:journey/product-sale-or-spin-off`, stage 7, uses `mgmt:capability/outbound-disclosure-compliance-check`. (applied) |
+| Risk & Compliance 13, 14 | Management | The inquiry journey uses `mgmt:capability/outside-counsel-instruction` and `mgmt:capability/dispute-settlement-and-resolution` (counsel; agency penalty). (applied) |
+| Risk & Compliance 13 | Management | `mgmt:capability/dispute-settlement-and-resolution` `triggers` `mgmt:capability/above-limit-contract-signature` (a settlement above a limit). Add a stage or gap for the board on material matters in `mgmt:journey/lawsuit-defence`, stage 7. (applied) |
+| Risk & Compliance 13 | Management | A "Disputes and claims lead" role: either relabel `mgmt:role/disputes-and-claims-coordinator` or add a role. This is a role question, so it is parked (Open points). (not applied: a role question, parked as the row says) |
+| Risk & Compliance 13 | Management, Product Team | `mgmt:journey/customer-dispute-claim`, stage 5: fill the gap with the Product Team's service-credit capability in Customer success & accounts (needs `pt-customer-success` or the owning agent to name it). (applied) |
+| Risk & Compliance 14 | Management | `mgmt:capability/outside-counsel-instruction` `triggers` `mgmt:capability/corporate-purchasing` (replaces `parallel_with`). `mgmt:capability/outside-counsel-instruction` and `mgmt:capability/dispute-settlement-and-resolution` each `requires` `mgmt:capability/insurance-programme-management` for an insured claim (the consent check). (applied) |
+| Risk & Compliance 15 | Management | A capability for investigating fraud that implicates the Financial controller, placed under Compliance, with an outside investigator (or a deviation of `mgmt:capability/financial-fraud-investigation`); `mgmt:journey/suspected-financial-fraud` would need a branch. (not applied: names no exact capability id or label to add) |
+| Risk & Compliance 15 | Management | `mgmt:capability/lawsuit-and-claim-intake` `relates_to` `mgmt:subdomain/employment-separation`, `mgmt:subdomain/accounting-financial-reporting` and `pt:subdomain/customer-success-accounts` (direct rows). (applied) |
 
 ## Error codes needed
 
@@ -119,11 +119,11 @@ The decisions are those of `ontologies/management/domain-models/decisions-stewar
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| Risk & Compliance 1 | Management | Who decides in an emergency is closed by The Board's row of 7 December 2026. Still open: who decides when both the CEO's and the CTO's domains are touched, and where the after-review sits. |
-| Risk & Compliance 6 | Management | Already recorded in the domain map's Decisions from review (row 210); nothing to change. |
-| Risk & Compliance 13 | Management | The Disputes & claims description says nothing of delegated limits; it may need a sentence on decisions within and above limits and the board's part. |
-| Risk & Compliance 15 | Management | The Compliance description could add investigation of fraud implicating the Financial controller, with an outside investigator. The "Who owns employee expenses, company cards and financial fraud?" row states investigation in Accounting & financial reporting without this exception. |
-| Risk & Compliance 14 | Management | External parties: "external legal counsel" connects to Disputes & claims and Compliance. Counsel for inquiries is now instructed from Disputes & claims, so the Compliance link should read as advice only. |
+| Risk & Compliance 1 | Management | Who decides in an emergency is closed by The Board's row of 7 December 2026. Still open: who decides when both the CEO's and the CTO's domains are touched, and where the after-review sits. (applied: open question 6 already carries the closed and the still-open parts) |
+| Risk & Compliance 6 | Management | Already recorded in the domain map's Decisions from review (row 210); nothing to change. (applied: nothing to change) |
+| Risk & Compliance 13 | Management | The Disputes & claims description says nothing of delegated limits; it may need a sentence on decisions within and above limits and the board's part. (applied) |
+| Risk & Compliance 15 | Management | The Compliance description could add investigation of fraud implicating the Financial controller, with an outside investigator. The "Who owns employee expenses, company cards and financial fraud?" row states investigation in Accounting & financial reporting without this exception. (applied) |
+| Risk & Compliance 14 | Management | External parties: "external legal counsel" connects to Disputes & claims and Compliance. Counsel for inquiries is now instructed from Disputes & claims, so the Compliance link should read as advice only. (not applied: external parties are in the context map, not the domain map) |
 
 ## Other domains' files
 

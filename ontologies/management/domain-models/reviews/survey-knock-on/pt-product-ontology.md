@@ -137,7 +137,7 @@ Checked against `ontologies/product-team/domain-models/context-map.md`; none of 
 | PO 5 | Product Team | Recruitment and any incentive sit in Knowledge acquisition & practitioner research (Practitioner interviews and observation) |
 | PO 7 | Product Team | Contracts & MCP tool catalog's description: access capabilities (Permissions catalog maintenance) and the lexicon (MCP catalog generation) |
 | PO 11 | Product Team | Catalog stewardship & change control's description: it gathers all findings into one pre-release report for Release planning |
-| PO 18 | Management, Technical | Product Teams' stewards are heard before a product-ontology guideline change goes to Standards; the route between Technical standards and Standards is theirs to record |
+| PO 18 | Management, Technical | Product Teams' stewards are heard before a product-ontology guideline change goes to Standards; the route between Technical standards and Standards is theirs to record (not applied: the route is for `tech-architecture-standards` and `mgmt-shared-operations` to record, and the decision names no text in the domain map to change) |
 | PO 20 | Technical, Business Support | The Technical Team builds one agent action trail component and its reader; Business Support decides how agent activity reaches Security monitoring |
 
 ## Other domains' files

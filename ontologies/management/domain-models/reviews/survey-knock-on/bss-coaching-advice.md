@@ -84,9 +84,9 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 8 | business-support, product-team | Move the typed edges of the folded capability to `bss:capability/disagreement-mediation`: `precedes` from `bss:capability/tmlu-commitment-negotiation-support`, `bss:capability/tmlu-review` and `pt:capability/tmlu-review`; `requires` `bss:capability/mediation-suitability-screening` and `pt:capability/facilitation-and-mediation-requests`; `precedes` `pt:capability/tmlu-record-keeping`, `pt:capability/deadlock-escalation`, `bss:capability/escalation-process-history` |
 | CA 8 | business-support | Add `governed_by` from `bss:capability/disagreement-mediation` to `bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record` and `pt:catalog/policy/team-keeps-its-own-tmlu-records`; move the `relates_to` of `bss:role/tmlu-facilitator` |
 | CA 5 | business-support | Replace `bss:capability/tmlu-needs-identification` `parallel_with` `tech:capability/responsibility-allocation` with `precedes`; add `precedes` to `bss:capability/responsibility-allocation`; reorder stages 3 and 4 of `bss:journey/new-member-onboarding` |
-| CA 5 | management | `mgmt:journey/product-team-rebuild`: needs identification before responsibility allocation |
+| CA 5 | management | `mgmt:journey/product-team-rebuild`: needs identification before responsibility allocation (applied: Management graph) |
 | CA 9, 10 | business-support, management, product-team, technical | Change `requires` to `triggers` from `bss:capability/cross-team-improvement-sharing`, `mgmt:capability/cross-team-improvement-sharing`, `pt:capability/cross-team-improvement-sharing` and `tech:capability/cross-team-improvement-sharing` to `bss:capability/kaizen-and-gemba-walk-organization` (applied: technical: `tech:capability/cross-team-improvement-sharing` now `triggers` the walk organization) |
-| CA 13 | management | Add `mgmt:capability/member-tmlu-record-keeping` (label "Member TMLU record keeping"), `part_of` `mgmt:subdomain/responsibilities-tmlus` (needs `mgmt-team-management`) |
+| CA 13 | management | Add `mgmt:capability/member-tmlu-record-keeping` (label "Member TMLU record keeping"), `part_of` `mgmt:subdomain/responsibilities-tmlus` (needs `mgmt-team-management`) (not applied: the owning agent, `mgmt-team-management`, recorded it as not applied: no decision sets the capability's mode, provider or owner, and it depends on ratification of the members' TMLUs) |
 | CA 2 | business-support | Remove the contributing `relates_to` of `bss:role/consensus-facilitator` to `bss:capability/mediation-suitability-screening` ("Recording that conflict coaching was not the applicable step") |
 | CA 11 | business-support | Add `governed_by` from `bss:capability/anonymised-pattern-sharing` to `mgmt:catalog/policy/people-risk-reported-in-aggregate-only`, and to the Business Support security and privacy rule once it is written (also from `bss:capability/kaizen-and-gemba-walk-organization`) |
 | CA 9 | business-support | Review `props.mode` of `bss:capability/kaizen-and-gemba-walk-organization`: AI-assisted allows no unattended invitation, though the decision permits one |
@@ -140,8 +140,8 @@ The decisions come from `ontologies/business-support/domain-models/decisions-ste
 | CA 1 | Business Support | Consensus facilitation & escalation support: "earlier steps (direct discussion, renegotiation, conflict coaching)". Consensus facilitation should be named as the required step before escalation |
 | CA 2 | Business Support | context-map.md design principle 3 and section 2 say "agreed outcomes" cross the wall. No outcome crosses |
 | CA 8 | Business Support | Any mention of a separate TMLU commitment mediation capability or journey stage |
-| CA 9 | Business Support, Management, Product Team, Technical | "Who organizes the walks is an open question" still stands in one row. Walk cadence and participation are now settled |
-| CA 13 | Management | Open question 2, whether Management Team members have TMLUs. Closed: they are agreed by consensus |
+| CA 9 | Business Support, Management, Product Team, Technical | "Who organizes the walks is an open question" still stands in one row. Walk cadence and participation are now settled (applied) |
+| CA 13 | Management | Open question 2, whether Management Team members have TMLUs. Closed: they are agreed by consensus (applied) |
 
 ## Other domains' files
 

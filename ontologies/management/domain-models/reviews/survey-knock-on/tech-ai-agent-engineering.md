@@ -65,25 +65,25 @@ Decisions: `ontologies/technical/domain-models/decisions-steward-survey.md`, row
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| AAE4 | Technical | Edge `tech:capability/mcp-specification-tracking` precedes `tech:capability/generator-validation-for-other-languages`: change to `triggers` |
-| AAE5 | Technical | Add `tech:capability/ai-agent-standards-proposal` requires `tech:capability/agent-requirements-drafting` |
-| AAE6 | Technical | Replace `agent-action-trail-tooling` precedes `agent-action-observability` with `agent-action-observability` requires `agent-action-trail-tooling` |
-| AAE9 | Technical | Replace `vendor-and-licence-assessment` precedes `agent-framework-evaluation` with `agent-framework-evaluation` requires `vendor-and-licence-assessment` (for the recommendation) |
-| AAE9 | Technical | Add `agent-framework-evaluation` precedes `recommendation-and-adoption-register` and precedes `adoption-support` |
-| AAE9 | Technical | `tech:journey/agent-framework-recommendation`: stage 5 uses `agent-framework-evaluation` (the recommendation is decided there) |
-| AAE3, AAE8 | Technical | `tech:journey/mcp-generator-release`: stage 3 uses `mcp-tool-catalog-generation` (permission-mapping test) and the gap is removed; stage 5 replaces `component-maintenance-and-release` with `mcp-tool-catalog-generation` (keep the register) |
-| AAE8 | Technical | `tech:journey/model-integration-provision` stage 5: `component-maintenance-and-release` only where agreed as a shared embedded component; otherwise `model-integration` |
-| AAE8 | Technical | `tech:journey/agent-action-trail-tooling-release` stage 4: replace `component-maintenance-and-release` with `agent-action-trail-tooling` |
-| AAE8, AAE11 | Technical | `tech:journey/off-boarding-automation-release`: stage 5 replaces `component-maintenance-and-release` with `customer-off-boarding-automation-tooling`; add the full innovation path stages (validation, reuse readiness, licence check, component intake, adoption documentation, Component adoption support) |
-| AAE11 | Technical | `tech:journey/domain-agent-tooling-release`: trigger "in enough use" becomes "used beyond its origin"; stage 5 adds `reuse-readiness-assessment`, `vendor-and-licence-assessment`, `component-intake`; stage 6 replaces `adoption-support` and `pt:capability/rag-source-curation` with `component-adoption-support` |
-| AAE2 | Technical | `tech:journey/generator-fault-correction`: outcome "has regenerated" becomes "is advised to regenerate"; stage 2 gap partly answered (warning at once with risk and workaround) |
-| AAE2 | Technical | `tech:journey/agent-incident-learning` stage 4: a hand-over of confirmed faults to `agent-tooling-fault-correction` |
-| AAE5 | Technical | `tech:journey/agent-evaluation-tooling-release`: trigger drops "or proposed" (criteria come from the Product Team's catalog and approved standards); the stage 1 use of `agent-requirements-drafting` to be reviewed |
-| AAE10 | Technical | `tech:journey/domain-agent-method-release`: approval of a method version waits on the trial (stage 4) and a missed-ambiguity test; stage 5 gap "no capability defines how a method is tested" partly answered |
-| AAE10 | Technical | Add `tech:capability/ambiguity-detection` requires the Ontology methodologist's criteria (a typed edge to the Knowledge Engineering capability that writes them, once named) |
-| AAE2, AAE8 | Technical | `tech:capability/generator-fault-notification` description: "releases a corrected generator" is out of date (release goes through MCP tool catalog generation) |
-| AAE5 | Technical | `tech:capability/ai-agent-standards-proposal` description: "Drafting and proposing" becomes "Proposing" (drafting sits in Agent requirements drafting) |
-| AAE9 | Technical | `tech:capability/agent-framework-evaluation` description: "demonstrates" is out of date (Adoption support demonstrates) |
+| AAE4 | Technical | Edge `tech:capability/mcp-specification-tracking` precedes `tech:capability/generator-validation-for-other-languages`: change to `triggers` (applied) |
+| AAE5 | Technical | Add `tech:capability/ai-agent-standards-proposal` requires `tech:capability/agent-requirements-drafting` (applied) |
+| AAE6 | Technical | Replace `agent-action-trail-tooling` precedes `agent-action-observability` with `agent-action-observability` requires `agent-action-trail-tooling` (applied) |
+| AAE9 | Technical | Replace `vendor-and-licence-assessment` precedes `agent-framework-evaluation` with `agent-framework-evaluation` requires `vendor-and-licence-assessment` (for the recommendation) (applied) |
+| AAE9 | Technical | Add `agent-framework-evaluation` precedes `recommendation-and-adoption-register` and precedes `adoption-support` (applied) |
+| AAE9 | Technical | `tech:journey/agent-framework-recommendation`: stage 5 uses `agent-framework-evaluation` (the recommendation is decided there) (applied) |
+| AAE3, AAE8 | Technical | `tech:journey/mcp-generator-release`: stage 3 uses `mcp-tool-catalog-generation` (permission-mapping test) and the gap is removed; stage 5 replaces `component-maintenance-and-release` with `mcp-tool-catalog-generation` (keep the register) (applied) |
+| AAE8 | Technical | `tech:journey/model-integration-provision` stage 5: `component-maintenance-and-release` only where agreed as a shared embedded component; otherwise `model-integration` (applied) |
+| AAE8 | Technical | `tech:journey/agent-action-trail-tooling-release` stage 4: replace `component-maintenance-and-release` with `agent-action-trail-tooling` (applied) |
+| AAE8, AAE11 | Technical | `tech:journey/off-boarding-automation-release`: stage 5 replaces `component-maintenance-and-release` with `customer-off-boarding-automation-tooling`; add the full innovation path stages (validation, reuse readiness, licence check, component intake, adoption documentation, Component adoption support) (applied in part: stage 5 now uses `customer-off-boarding-automation-tooling`; not applied: the added innovation-path stages (the row gives no stage names, order or roles, and stage 5 is not the only place they could go)) |
+| AAE11 | Technical | `tech:journey/domain-agent-tooling-release`: trigger "in enough use" becomes "used beyond its origin"; stage 5 adds `reuse-readiness-assessment`, `vendor-and-licence-assessment`, `component-intake`; stage 6 replaces `adoption-support` and `pt:capability/rag-source-curation` with `component-adoption-support` (applied) |
+| AAE2 | Technical | `tech:journey/generator-fault-correction`: outcome "has regenerated" becomes "is advised to regenerate"; stage 2 gap partly answered (warning at once with risk and workaround) (applied in part: outcome changed; not applied: stage 2 gap (the row names no exact change to it)) |
+| AAE2 | Technical | `tech:journey/agent-incident-learning` stage 4: a hand-over of confirmed faults to `agent-tooling-fault-correction` (not applied: `agent-tooling-fault-correction` is not a node in the graph (no id, no label or `part_of` given)) |
+| AAE5 | Technical | `tech:journey/agent-evaluation-tooling-release`: trigger drops "or proposed" (criteria come from the Product Team's catalog and approved standards); the stage 1 use of `agent-requirements-drafting` to be reviewed (applied in part: trigger changed; the stage 1 use is "to be reviewed" and names no change, not applied) |
+| AAE10 | Technical | `tech:journey/domain-agent-method-release`: approval of a method version waits on the trial (stage 4) and a missed-ambiguity test; stage 5 gap "no capability defines how a method is tested" partly answered (not applied: names no exact change (no stage, capability or id for the trial or the missed-ambiguity test)) |
+| AAE10 | Technical | Add `tech:capability/ambiguity-detection` requires the Ontology methodologist's criteria (a typed edge to the Knowledge Engineering capability that writes them, once named) (not applied: the Knowledge Engineering capability that writes the criteria is "once named"; no exact id) |
+| AAE2, AAE8 | Technical | `tech:capability/generator-fault-notification` description: "releases a corrected generator" is out of date (release goes through MCP tool catalog generation) (applied) |
+| AAE5 | Technical | `tech:capability/ai-agent-standards-proposal` description: "Drafting and proposing" becomes "Proposing" (drafting sits in Agent requirements drafting) (applied) |
+| AAE9 | Technical | `tech:capability/agent-framework-evaluation` description: "demonstrates" is out of date (Adoption support demonstrates) (applied) |
 
 ## Error codes needed
 

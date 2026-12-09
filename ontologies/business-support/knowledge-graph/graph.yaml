@@ -27739,3 +27739,9 @@ edges:
     props:
       basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Architecture & Standards 7, 8); ontologies/management/domain-models/reviews/survey-knock-on/tech-architecture-standards.md
       note: The recording is made on receipt.
+  - from: bss:capability/contract-obligation-advice
+    to: mgmt:capability/lawsuit-and-claim-intake
+    type: triggers
+    props:
+      basis: ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7); ontologies/management/domain-models/reviews/survey-knock-on/bss-legal.md
+      note: When a contract-obligation question becomes a dispute it passes whole to Disputes & claims.

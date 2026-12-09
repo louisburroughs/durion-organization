@@ -5,6 +5,7 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [mgmt:capability/management-member-complaint-intake]
 sources:
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 14, Human Resources 5)
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/domain-map.md (Governance row; Employment & separation row; Decisions from review on complaints about Management Team members; open question 7)
   - ontologies/management/domain-models/context-map.md (section 1, Governance to Employment & separation, "Complaints about Management Team members, for investigation"; section 3, Board of directors & advisors)
@@ -72,8 +73,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- What a complaint holds, and how and by whom it is received (open questions 1 and 2).
-- A complaint about several members, some at C-level and some below (open question 3).
+- What a complaint holds, and in what form it is received (open question 1).
 - A complaint withdrawn by the person who raised it (open question 5).
 - A complaint about a member below C-level that also concerns a C-level executive, so that a decider is a party to the matter (open question 6).
 
@@ -106,9 +106,9 @@ A complaint is personal data about at least two people: the person who raised it
 ## Open questions
 
 1. **What a complaint holds and in what form** it is received is not recorded.
-2. **Who receives a complaint** (role question, parked: Management domain map, open question 7; gap in `mgmt:journey/management-member-complaint`, stage 1). The graph's owner is the Corporate secretary; the investigation journey names the Governance rules steward at receipt.
-3. **A complaint about several members**, some at C-level and some below: which route it takes is not modelled.
-4. **Protection of the complainant.** The graph relates intake to Organizational well-being, and the journey puts protection at stage 2, but no context-map row carries anything from Governance to Organizational well-being, and when protection starts is not recorded.
+2. Settled (Strategy & Governance 14): Governance receives every complaint about a Management Team member through the Corporate secretary role, except a complaint about someone working in Governance, which Human Resources takes (also Human Resources 5); a mixed complaint goes wholly to the board.
+3. Settled (Strategy & Governance 14): a complaint about several members, some at C-level and some below, goes wholly to the board.
+4. Settled in part (Strategy & Governance 14): protection starts at intake on a new Governance to Organizational well-being row (the board does the same for C-level cases); the row is not yet in the context maps. Findings reach the executives on a new row and the decision returns for applying; a named coordinator or investigator who is party is replaced.
 5. **A withdrawn complaint**: what happens when the person who raised it withdraws it is not recorded.
 6. **A decider who is party to the matter**: how a C-level executive steps out of a decision about a peer is not modelled (gap in stage 5; executive decision list, open question 4).
 7. **Where a complaint is kept, and for how long**, while it sits in Governance, and whether anything of it reaches the corporate records (gap in stage 6; corporate records keeping, open question 4).

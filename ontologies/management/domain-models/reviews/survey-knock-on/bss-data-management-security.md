@@ -102,7 +102,7 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 | --- | --- | --- |
 | DMS 2, 8 | Business Support | Replace the existing `precedes` edge between `bss:capability/identity-lifecycle-management` and `bss:capability/access-revocation` with `bss:capability/identity-lifecycle-management` `requires` `bss:capability/access-revocation` |
 | DMS 3 | Business Support | Add `bss:capability/security-incident-response` `triggers` `bss:capability/identity-lifecycle-management` |
-| DMS 8 | Management, Business Support | Add `mgmt:capability/joiner-and-leaver-setup` `triggers` `bss:capability/access-revocation` |
+| DMS 8 | Management, Business Support | Add `mgmt:capability/joiner-and-leaver-setup` `triggers` `bss:capability/access-revocation` (applied: Management graph) |
 | DMS 8 | Business Support | Add `bss:capability/member-departure-handover` `precedes` `bss:capability/access-revocation` |
 | DMS 8, 9 | Business Support | Add `bss:capability/access-review` `triggers` `bss:capability/access-revocation` |
 | DMS 8 | Business Support | Change the `relates_to` text of `bss:capability/access-revocation` to Employment & separation ("source of leaver signals"): the signal now comes from `mgmt:subdomain/workplace-technology-support` |

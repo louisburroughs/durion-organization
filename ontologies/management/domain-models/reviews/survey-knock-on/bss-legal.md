@@ -131,9 +131,9 @@ Decisions are from `ontologies/business-support/domain-models/decisions-steward-
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
 | Legal 14 | Business Support | The context-map row from Regulatory & compliance advisory to Privacy & data protection, "Legal requirements", now states an old position: the requirements run through the Compliance register |
-| Legal 1 | Management | The Management policy wording "A team signs within its limit" now states an old position: within the limit, a Contract support role on Governance's list of signatories signs |
+| Legal 1 | Management | The Management policy wording "A team signs within its limit" now states an old position: within the limit, a Contract support role on Governance's list of signatories signs (not applied: the wording is in a Management catalog policy, not in the domain map) |
 | Legal 13 | Product Team | The Product Team off-boarding contract's wording "and no other" (the team runs the process and no other) needs checking against the binding parts the decision sets |
-| Legal 16 | Management | The mode reason on the Management IP capability names an undecided record holder. Closed: the record is kept in Intellectual property support |
+| Legal 16 | Management | The mode reason on the Management IP capability names an undecided record holder. Closed: the record is kept in Intellectual property support (not applied: not domain-map text; the graph's mode reason on `ip-ownership-and-assignment-approval` already names no undecided record holder) |
 | Legal 1, 2 | Business Support | The open question on which subdomain holds the delegated authority within the limits (journey `contract-request-to-signature`, stage 7 gap) is closed |
 | Legal 8 | Business Support | The gap "No Business Support capability advises on customer renewals" (`contract-renewal-renegotiation-termination`, stage 2) is closed |
 

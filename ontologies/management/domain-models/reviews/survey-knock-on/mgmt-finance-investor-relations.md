@@ -71,21 +71,21 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 
 | Decision | Team graph | Change |
 | --- | --- | --- |
-| 1, 2 | Management | capital-allocation `requires` consensus-decision-making and board-reporting; portfolio-capital-allocation journey stage 5 gains the consensus and board steps. |
-| 2 | Management | credit-facility-management `requires` consensus-decision-making and board-reporting; credit-facility-lifecycle stage 2 gains them. |
-| 2, 14 | Management | term-sheet-negotiation `requires` board-reporting and outbound-disclosure-compliance-check; capital-raise stage 5 uses outside counsel in place of `bss:role/contract-counsel`. |
-| 3 | Management | finance-system-configuration `requires` capital-allocation (replaces `precedes`). |
-| 4 | Management | cash-flow-and-treasury-management `requires` credit-facility-management (replaces `parallel_with`); treasury-controls-administration `requires` payment-run-planning; supplier-payment and team-purchase-payment `requires` treasury-controls-administration; supplier-invoice-to-payment stage 4 separates the release role from scheduling and paying; remove `mgmt:role/treasurer` as payer on the payment capabilities. |
-| 1, 8 | Management | team-purchase-payment `requires` `pt:capability/product-retirement-execution` (final invoices); team-spend-reporting `requires` team-purchase-payment (replaces `precedes`); company-card-administration `requires` `pt:capability/product-retirement-execution`. |
-| 1 | Management | new-venture-to-running-team stage 4 adds `mgmt:role/financial-controller`. |
-| 5, 6 | Management | non-payment-service-stop `triggers` `pt:capability/customer-off-boarding` and `requires` `pt:capability/billing-integration-operation`; provider stays in-house. |
-| 7 | Management | billing-service-configuration `requires` refund-and-credit-issuance (replaces `parallel_with`); refund-and-credit-issuance `requires` product-succession-and-retirement (for refunds by rule). |
-| 9 | Management | period-close `requires` financial-fraud-controls (replaces `parallel_with`); company-card-administration and employee-expense-reimbursement `requires` financial-fraud-controls for a release. |
-| 10 | Management | provision-and-liability-accounting and fixed-asset-accounting `requires` accounting-policy-maintenance (replace `parallel_with`); accounting-policy-maintenance `requires` consensus-decision-making for a material policy. |
-| 12 | Management | statutory-financial-filing `requires` financial-statement-preparation. |
-| 13 | Management | product-billing-setup stage 5: sales-tax-oversight leaves the stage, and billing-service-configuration sets the plan's sales tax treatment; remove its `parallel_with` billing-provider-management and the `precedes` from finance-system-configuration. |
-| 14 | Management | capital-raise stage 6 drops regulatory-filings-and-inspections unless another notice falls due; offering-filings `requires` outbound-disclosure-compliance-check (replaces `parallel_with` with regulatory filings). |
-| 15 | Management | capital-raise: stage 8 (handover) after stage 7 (receipt); offering-filings `requires` treasury-controls-administration for the handover. |
+| 1, 2 | Management | capital-allocation `requires` consensus-decision-making and board-reporting; portfolio-capital-allocation journey stage 5 gains the consensus and board steps. (applied) |
+| 2 | Management | credit-facility-management `requires` consensus-decision-making and board-reporting; credit-facility-lifecycle stage 2 gains them. (applied) |
+| 2, 14 | Management | term-sheet-negotiation `requires` board-reporting and outbound-disclosure-compliance-check; capital-raise stage 5 uses outside counsel in place of `bss:role/contract-counsel`. (not applied: the requires edges are already in the graph; no outside-counsel role id exists to replace `bss:role/contract-counsel` in capital-raise stage 5) |
+| 3 | Management | finance-system-configuration `requires` capital-allocation (replaces `precedes`). (applied) |
+| 4 | Management | cash-flow-and-treasury-management `requires` credit-facility-management (replaces `parallel_with`); treasury-controls-administration `requires` payment-run-planning; supplier-payment and team-purchase-payment `requires` treasury-controls-administration; supplier-invoice-to-payment stage 4 separates the release role from scheduling and paying; remove `mgmt:role/treasurer` as payer on the payment capabilities. (not applied: the requires edges are in the graph and no edge makes the treasurer payer; the separate release role has no role id to put in stage 4) |
+| 1, 8 | Management | team-purchase-payment `requires` `pt:capability/product-retirement-execution` (final invoices); team-spend-reporting `requires` team-purchase-payment (replaces `precedes`); company-card-administration `requires` `pt:capability/product-retirement-execution`. (applied) |
+| 1 | Management | new-venture-to-running-team stage 4 adds `mgmt:role/financial-controller`. (applied) |
+| 5, 6 | Management | non-payment-service-stop `triggers` `pt:capability/customer-off-boarding` and `requires` `pt:capability/billing-integration-operation`; provider stays in-house. (applied) |
+| 7 | Management | billing-service-configuration `requires` refund-and-credit-issuance (replaces `parallel_with`); refund-and-credit-issuance `requires` product-succession-and-retirement (for refunds by rule). (applied) |
+| 9 | Management | period-close `requires` financial-fraud-controls (replaces `parallel_with`); company-card-administration and employee-expense-reimbursement `requires` financial-fraud-controls for a release. (applied) |
+| 10 | Management | provision-and-liability-accounting and fixed-asset-accounting `requires` accounting-policy-maintenance (replace `parallel_with`); accounting-policy-maintenance `requires` consensus-decision-making for a material policy. (applied) |
+| 12 | Management | statutory-financial-filing `requires` financial-statement-preparation. (applied) |
+| 13 | Management | product-billing-setup stage 5: sales-tax-oversight leaves the stage, and billing-service-configuration sets the plan's sales tax treatment; remove its `parallel_with` billing-provider-management and the `precedes` from finance-system-configuration. (applied) |
+| 14 | Management | capital-raise stage 6 drops regulatory-filings-and-inspections unless another notice falls due; offering-filings `requires` outbound-disclosure-compliance-check (replaces `parallel_with` with regulatory filings). (applied) |
+| 15 | Management | capital-raise: stage 8 (handover) after stage 7 (receipt); offering-filings `requires` treasury-controls-administration for the handover. (applied) |
 
 ## Error codes needed
 
@@ -138,10 +138,10 @@ Where a new error code is needed, a contract says "Code to be added (see the kno
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| 5 | Management | Revenue collection & billing operations row: "Stopping and resuming service ... is mostly automated and done here" now reads alongside the product's billing integration applying it and reporting back. |
-| 11 | Management | Tax & statutory filings row: the use of one outside tax firm is now decided. |
-| 12 | Management | Tax & statutory filings row: statutory filings include tax registration; payroll returns stay in Payroll & benefits. |
-| 10 | Management | Accounting & financial reporting row: the cost allocation method is an accounting policy here, beside the profit participation rules. |
+| 5 | Management | Revenue collection & billing operations row: "Stopping and resuming service ... is mostly automated and done here" now reads alongside the product's billing integration applying it and reporting back. (applied) |
+| 11 | Management | Tax & statutory filings row: the use of one outside tax firm is now decided. (applied) |
+| 12 | Management | Tax & statutory filings row: statutory filings include tax registration; payroll returns stay in Payroll & benefits. (applied) |
+| 10 | Management | Accounting & financial reporting row: the cost allocation method is an accounting policy here, beside the profit participation rules. (applied) |
 
 ## Other domains' files
 

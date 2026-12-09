@@ -165,7 +165,7 @@ operations:
         to: "mgmt:role/board-member"
         personal_data: true
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 7]
+    guarantees: [2, 3, 7, 9, 10]
     errors:
       - "mgmt.not-ready.management-member-complaint-not-received"
       - "mgmt.undecided.management-member-complaint-withdrawn"

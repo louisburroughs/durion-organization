@@ -42,29 +42,29 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 
 | Decision | Team graph | Change (add/remove edge or node, exact ids) |
 | --- | --- | --- |
-| SO1 | Management | Remove `mgmt:capability/standards-publication-and-versioning` requires `mgmt:capability/ai-agent-standards-approval` |
-| SO1 | Management | Remove `mgmt:capability/standards-publication-and-versioning` requires `mgmt:capability/backup-and-recovery-requirements-approval` |
-| SO1 | Management | Add `mgmt:capability/ai-agent-standards-approval` precedes `mgmt:capability/technical-standards-approval` |
-| SO1 | Management | Add `mgmt:capability/backup-and-recovery-requirements-approval` precedes `mgmt:capability/technical-standards-approval` |
-| SO1 | Management | Relabel `mgmt:capability/ai-agent-standards-approval` and `mgmt:capability/backup-and-recovery-requirements-approval` as review steps (label only; ids stay) |
+| SO1 | Management | Remove `mgmt:capability/standards-publication-and-versioning` requires `mgmt:capability/ai-agent-standards-approval` (applied) |
+| SO1 | Management | Remove `mgmt:capability/standards-publication-and-versioning` requires `mgmt:capability/backup-and-recovery-requirements-approval` (applied) |
+| SO1 | Management | Add `mgmt:capability/ai-agent-standards-approval` precedes `mgmt:capability/technical-standards-approval` (applied) |
+| SO1 | Management | Add `mgmt:capability/backup-and-recovery-requirements-approval` precedes `mgmt:capability/technical-standards-approval` (applied) |
+| SO1 | Management | Relabel `mgmt:capability/ai-agent-standards-approval` and `mgmt:capability/backup-and-recovery-requirements-approval` as review steps (label only; ids stay) (applied) |
 | SO1 | Technical | `tech:journey/ai-agent-requirements-proposal` stage 3 and `tech:journey/agent-requirements-proposal` stage 6: use `mgmt:capability/technical-standards-approval` for the decision (applied) |
 | SO1 | Product Team | `pt:journey/backup-and-recovery-assurance` stage 2: use `mgmt:capability/technical-standards-approval` for the decision |
-| SO2 | Management | `mgmt:journey/technical-standard-approval`: add a check stage at stage 3, before the decision |
-| SO3 | Management | Remove `mgmt:capability/certification-and-external-audits` precedes `mgmt:capability/standards-exception-and-non-conformance-handling` |
-| SO3 | Management | Remove `mgmt:capability/standards-exception-and-non-conformance-handling` parallel_with `mgmt:capability/control-remediation-follow-up` |
-| SO3 | Management | `mgmt:journey/certification-and-external-audit` stage 5: drop `mgmt:capability/standards-exception-and-non-conformance-handling` |
-| SO4 | Management | Replace `mgmt:capability/mandatory-cross-team-change-coordination` precedes `tech:capability/migration-method-development` with `mgmt:capability/mandatory-cross-team-change-coordination` triggers `tech:capability/cross-team-migration-method` |
-| SO5 | Management | `mgmt:journey/supplier-exit`: the consensus-decision-making edge into the exit changes from precedes to requires, and `mgmt:capability/corporate-continuity-planning` is added at stage 4, before the exit decision |
-| SO5, SO6 | Management | Replace `mgmt:capability/supplier-risk-and-exit-planning` precedes `mgmt:capability/shared-vendor-contract-ownership` with `mgmt:capability/shared-vendor-contract-ownership` requires `mgmt:capability/supplier-risk-and-exit-planning` |
-| SO8 | Management | `mgmt:capability/sourcing-strategy-and-spend-overview`: replace relates_to `pt:subdomain/purchasing-outside-services` (team purchases) with the existing relates_to `mgmt:subdomain/payables`; add relates_to `mgmt:subdomain/enterprise-risk` |
-| SO9 | Management | `mgmt:capability/corporate-purchasing` requires the Team budget & profit-share allocation capability that records the capital decision (id to be confirmed by `mgmt-team-management`) |
-| SO11 | Management | Add `mgmt:capability/service-performance-review` triggers `mgmt:capability/service-agreement-management` (lasting shortfall) |
-| SO12 | Management | Replace `mgmt:capability/workplace-technology-planning` precedes `mgmt:capability/vendor-sourcing-and-selection` with `mgmt:capability/vendor-sourcing-and-selection` requires `mgmt:capability/workplace-technology-planning` |
-| SO13 | Management | `mgmt:capability/company-software-administration`: `props.mode` from ai-led-human-approved to deterministic, with `props.mode_secondary` ai-led-human-approved (payroll, finance and billing access only) |
-| SO13 | Management | Add `mgmt:capability/joiner-and-leaver-setup` triggers `mgmt:capability/corporate-purchasing` (missing licence) |
-| SO14 | Management | Add `mgmt:capability/joiner-and-leaver-setup` triggers `mgmt:capability/break-glass-access-custody` (sole-held account first) |
-| SO14 | Management | Add `mgmt:capability/joiner-and-leaver-setup` requires `bss:capability/legal-hold-handling` (before closing, releasing or wiping) |
-| SO15 | Management | `mgmt:capability/workplace-user-support`: add `props.mode_secondary` ai-led-human-approved for irreversible or outward effects |
+| SO2 | Management | `mgmt:journey/technical-standard-approval`: add a check stage at stage 3, before the decision (applied) |
+| SO3 | Management | Remove `mgmt:capability/certification-and-external-audits` precedes `mgmt:capability/standards-exception-and-non-conformance-handling` (applied) |
+| SO3 | Management | Remove `mgmt:capability/standards-exception-and-non-conformance-handling` parallel_with `mgmt:capability/control-remediation-follow-up` (applied) |
+| SO3 | Management | `mgmt:journey/certification-and-external-audit` stage 5: drop `mgmt:capability/standards-exception-and-non-conformance-handling` (applied) |
+| SO4 | Management | Replace `mgmt:capability/mandatory-cross-team-change-coordination` precedes `tech:capability/migration-method-development` with `mgmt:capability/mandatory-cross-team-change-coordination` triggers `tech:capability/cross-team-migration-method` (applied) |
+| SO5 | Management | `mgmt:journey/supplier-exit`: the consensus-decision-making edge into the exit changes from precedes to requires, and `mgmt:capability/corporate-continuity-planning` is added at stage 4, before the exit decision (not applied: the stage 4 continuity use is in the graph, but no precedes edge from consensus-decision-making into the exit exists to change and the row does not name the requires edge exactly) |
+| SO5, SO6 | Management | Replace `mgmt:capability/supplier-risk-and-exit-planning` precedes `mgmt:capability/shared-vendor-contract-ownership` with `mgmt:capability/shared-vendor-contract-ownership` requires `mgmt:capability/supplier-risk-and-exit-planning` (applied) |
+| SO8 | Management | `mgmt:capability/sourcing-strategy-and-spend-overview`: replace relates_to `pt:subdomain/purchasing-outside-services` (team purchases) with the existing relates_to `mgmt:subdomain/payables`; add relates_to `mgmt:subdomain/enterprise-risk` (applied) |
+| SO9 | Management | `mgmt:capability/corporate-purchasing` requires the Team budget & profit-share allocation capability that records the capital decision (id to be confirmed by `mgmt-team-management`) (applied) |
+| SO11 | Management | Add `mgmt:capability/service-performance-review` triggers `mgmt:capability/service-agreement-management` (lasting shortfall) (applied) |
+| SO12 | Management | Replace `mgmt:capability/workplace-technology-planning` precedes `mgmt:capability/vendor-sourcing-and-selection` with `mgmt:capability/vendor-sourcing-and-selection` requires `mgmt:capability/workplace-technology-planning` (applied) |
+| SO13 | Management | `mgmt:capability/company-software-administration`: `props.mode` from ai-led-human-approved to deterministic, with `props.mode_secondary` ai-led-human-approved (payroll, finance and billing access only) (applied) |
+| SO13 | Management | Add `mgmt:capability/joiner-and-leaver-setup` triggers `mgmt:capability/corporate-purchasing` (missing licence) (applied) |
+| SO14 | Management | Add `mgmt:capability/joiner-and-leaver-setup` triggers `mgmt:capability/break-glass-access-custody` (sole-held account first) (applied) |
+| SO14 | Management | Add `mgmt:capability/joiner-and-leaver-setup` requires `bss:capability/legal-hold-handling` (before closing, releasing or wiping) (applied) |
+| SO15 | Management | `mgmt:capability/workplace-user-support`: add `props.mode_secondary` ai-led-human-approved for irreversible or outward effects (applied) |
 
 ## Error codes needed
 
@@ -138,10 +138,10 @@ Decisions are the Shared Operations rows of `ontologies/management/domain-models
 
 | Decision | Team | Open question closed, or text that now states an old position |
 | --- | --- | --- |
-| SO1, SO4 | Management | Open question 6 (consensus or the CEO/CTO list for standards and mandatory declarations) is closed: consensus with the CTO's agreement; declaration by consensus |
-| SO1 | Management | Standards row text: "approving the technical standards" should name AI agent and backup and recovery requirements as standards decided there, with those approvals as review steps |
-| SO7 | Management | Decision "Who holds the contract ... vendor every product depends on" says the Technical Team keeps selecting the vendor; SO7 calls build-or-buy a recommendation (see Open points) |
-| SO13 | Management | Decision of 4 December 2026 on new-employee access: add that only payroll, finance or billing access needs per-joiner approval |
+| SO1, SO4 | Management | Open question 6 (consensus or the CEO/CTO list for standards and mandatory declarations) is closed: consensus with the CTO's agreement; declaration by consensus (applied) |
+| SO1 | Management | Standards row text: "approving the technical standards" should name AI agent and backup and recovery requirements as standards decided there, with those approvals as review steps (applied) |
+| SO7 | Management | Decision "Who holds the contract ... vendor every product depends on" says the Technical Team keeps selecting the vendor; SO7 calls build-or-buy a recommendation (see Open points) (not applied: the decision "Who holds the contract ..." says the Technical Team selects the vendor and Shared Operations 7 calls build-or-buy a recommendation; the two are not reconciled, as the notes' open points say) |
+| SO13 | Management | Decision of 4 December 2026 on new-employee access: add that only payroll, finance or billing access needs per-joiner approval (applied) |
 
 ## Other domains' files
 
