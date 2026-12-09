@@ -38,6 +38,8 @@ The Board chose **A** (`mgmt-strategy-governance`'s classification), with `mgmt-
 
 The Board chose to **widen `tech:capability/product-team-innovation-intake`** to send the origin team the outcome and credit (pt-075 option A; tech-079 option B). No new capability `innovation-outcome-reporting` is added. One sender; the context-map row from Technical generalization & validation to Local innovation is drawn; the agreed part of pt-075 stands (stages 6 and 7 of `pt:journey/local-innovation-sharing` removed, the journey ends at the hand-over).
 
-## Still to answer
+## Question 4: mgmt-076 and tech-081 (decided together)
 
-- mgmt-076 and tech-081 (the owners' picks differ for the same row)
+The Board chose **B**: the Technical party to the service-agreements row is `tech:subdomain/packaging-dissemination`, through `tech:capability/technical-service-offering`, as a single contact point, with one cross-domain contract naming that capability as the Technical side. Condition kept (`mgmt-shared-operations`): the agreement names the subdomain that provides each service. Business Support's side stays `bss:subdomain/service-catalog-service-levels`.
+
+All 20 choices are answered.
