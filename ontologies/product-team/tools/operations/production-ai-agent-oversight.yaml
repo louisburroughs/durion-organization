@@ -252,6 +252,48 @@ operations:
     open: true
     open_note: "Contract open question 6: content, frequency and sending role of the report."
 
+  - id: "pt:operation/production-ai-agent-oversight/issue-periodic-agent-risk-input"
+    purpose: "Send the team's periodic input on its own AI agent's risk, through Project management, to the team's risk report."
+    kind: command
+    when_to_use: >-
+      Use it when the team's periodic risk report is being prepared. The input
+      goes only once the Site reliability engineer approves it. What the
+      periodic report holds is Enterprise risk's policy content and is not
+      fixed here (open register, pt-029).
+    when_not_to_use: >-
+      Not for an event (an AI-agent incident, customer data loss, an
+      emergency): that keeps its own route, issue-agent-risk-report. It sends
+      nothing to Enterprise risk itself; the team's consensus approves the whole
+      report.
+    inputs:
+      - fact: "The action trail"
+        from: "pt:subdomain/sre"
+        personal_data: false
+        required: open
+        note: "What the input draws on is not recorded."
+    outputs:
+      - fact: "The periodic agent-risk input"
+        to: "pt:subdomain/project-management"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [11]
+    errors:
+      - "pt.not-ready.agent-control-change-not-approved"
+      - "pt.undecided.agent-risk-report-content"
+    permission: "pt:permission/production-ai-agent-oversight/issue-periodic-agent-risk-input"
+    callers:
+      roles:
+        - "pt:role/site-reliability-engineer"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "pt:role/site-reliability-engineer"
+      moment: before_effect
+      what_is_approved: "The periodic agent-risk input, before it goes to Project management."
+    open: true
+    open_note: "Contract open question 6: content and frequency. No context-map row from SRE to Project management yet (carried through Project management)."
+
   - id: "pt:operation/production-ai-agent-oversight/read-agent-action-trail"
     purpose: "Read the agent's action trail and its current state."
     kind: query

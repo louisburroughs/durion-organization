@@ -63,6 +63,14 @@ Feature: Production AI agent oversight
     Then the report of the agent's risk goes to Enterprise risk in the Management Team
     And the Technical Team's watch on model providers does not replace it
 
+  # FINAL-SET.md (pt-029): AI-agent risk joins the team's periodic risk report; an event keeps its own route.
+  Scenario: The agent's risk joins the team's periodic risk report
+    Given the product's AI agent carries a risk the team has identified
+    And the team's periodic risk report is being prepared
+    When the Site reliability engineer approves the periodic input
+    Then the input goes to the team's risk report through Project management
+    And an event such as an AI-agent incident still goes to Enterprise risk on its own route
+
   # Business Support decisions-steward-survey.md, Data Management & Security 3: the owning team's halt control stops the
   # agent first; the owning team restores it once the Security incident responder role agrees.
   Scenario: An agent halted in a security incident is restored only once the Security incident responder agrees
