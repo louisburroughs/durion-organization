@@ -25,6 +25,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 7)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 13)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 22)
 ---
 
 # Shared vendor contract ownership: capability contract
@@ -54,7 +55,7 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 
 ## Preconditions
 
-1. The vendor is one every product depends on and was selected in the Technical Team's Component sourcing (Management domain map, Decisions from review; "A signed contract with a vendor every product depends on is held in Procurement"). Open: what makes a vendor one every product depends on (entry, open question 2).
+1. The vendor is one every product depends on, was recommended by the Technical Team's Component sourcing and is among the vendors it evaluated; Procurement selects only among those, holds the contract and signs (conflict 22; the supplier risk assessment and exit plan stay conditions of signing; "A signed contract with a vendor every product depends on is held in Procurement"). Open: what makes a vendor one every product depends on (entry, open question 2).
 2. The contract has been signed by whoever holds the authority to sign it ("A signed contract with a vendor every product depends on is held in Procurement"; "A contract that is not signed is not held as a signed contract"; outcome of *Contract from request to signature*).
 3. The vendor's security, privacy, supplier-risk and sanctions checks passed before signature (Shared Operations 6; "A vendor whose checks failed is not contracted").
 
@@ -62,7 +63,7 @@ Promises every Product Team, and the subdomains that work with a vendor every pr
 
 1. A signed contract with a vendor every product depends on is held in Procurement, and the relationship with the vendor is owned there ("A signed contract with a vendor every product depends on is held in Procurement").
 2. A contract that is not signed by whoever holds the authority is never held as a signed contract ("A contract that is not signed is not held as a signed contract").
-3. Holding the contract selects no vendor, drafts no contract and signs nothing: selection stays in the Technical Team's Component sourcing and drafting in Business Support's Contract support ("Holding the contract selects no vendor and drafts no contract").
+3. Holding the contract selects no vendor, drafts no contract and signs nothing: the recommendation and technical evaluation stay in the Technical Team's Component sourcing, the selection among the vendors it evaluated is made in vendor sourcing and selection (conflict 22), and drafting is in Business Support's Contract support ("Holding the contract selects no vendor and drafts no contract").
 4. For the billing provider, the configuration and data of the standard billing service stay in Revenue collection & billing operations and staff accounts and access to the provider's console stay in Workplace technology & support; only the vendor relationship and the contract are here ("The billing provider's contract is held apart from the running of the billing service").
 5. A Product Team's own vendor contract is never held here ("A Product Team's own vendor contract is not held in Procurement").
 6. The contract is made known to the Product Teams on the row "Contracts with vendors every product depends on" (context map; no scenario, because what they receive is open).
