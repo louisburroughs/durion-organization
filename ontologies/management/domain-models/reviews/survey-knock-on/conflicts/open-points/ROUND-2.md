@@ -57,3 +57,11 @@ For each point you are a member of, read this file and the other members' round-
 - **Stand aside**: the point is not yours to settle.
 
 A preference is not an objection: object only to what your domain cannot work with. Edit nothing else. Reply with one line per point.
+
+## Round 3 (P5 only)
+
+In round 2 every member could live with the candidate wordings for P1 to P4. On P5, Risk & Compliance objected to one clause: Compliance leads regulator inquiries, so a financing that becomes an inquiry is not handed to Disputes & claims (its reasons are in `round-2/mgmt-risk-compliance.md`). The other three members could live with the earlier wording.
+
+**Revised wording for P5.** "By the matter, and one instructing subdomain is named and recorded for each engagement: New investor relations for a raise from new investors, Capital planning for a credit facility or other planned capital with no investor audience, Existing investor relations for matters with existing shareholders. Finance & Investor Relations decides which applies; a matter that spans two still has one named instructing subdomain. The engagement always goes through Corporate purchasing; Legal advises and does not instruct. A financing that becomes a dispute is handed to Disputes & claims; one that becomes a regulator inquiry is led by Compliance, with the instructing subdomain supplying facts and records."
+
+Members of P5 other than Risk & Compliance: read `round-2/mgmt-risk-compliance.md` (P5) and add a section "## Round 3: P5" to your own `round-2/<your-agent-name>.md` with exactly one of **Can live with**, **Objection** (with the smallest change) or **Stand aside**. Edit nothing else. Reply in one line.
