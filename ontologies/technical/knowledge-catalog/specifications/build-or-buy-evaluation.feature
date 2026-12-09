@@ -10,7 +10,8 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate roles and mode),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 7, 8 and 13),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 15;
-#          Procurement Advisory 4)
+#          Procurement Advisory 4),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement,
 #        tech:catalog/policy/shared-vendor-selected-in-component-sourcing-contract-held-in-procurement
 # Not covered, because undecided: whether the outcome is a decision or a recommendation that needs agreement
@@ -55,6 +56,14 @@ Feature: Build-or-buy evaluation
     When the Sourcing analyst reviews the recommendation
     Then a changed recommendation stands only once the Sourcing analyst approves it here
     And the watch itself changes no recommendation
+
+  Scenario: A returned recommendation is confirmed again or replaced here
+    Given Procurement has returned the recommended vendor for a component every product depends on because it failed the supplier risk assessment, the exit plan or the vendor security and privacy check
+    And the recommendation stands as "returned: checks failed"
+    When the Sourcing analyst confirms the same vendor once the failure is remedied, or approves a changed recommendation
+    Then the outcome goes back to Procurement on the existing selection row
+    And the vendor checks start again
+    And Procurement's suggestion of another vendor is only a candidate for evaluation, which the Sourcing analyst decides whether to take up
 
   Scenario: A build-or-buy outcome obliges no Product Team to adopt the component
     Given a build-or-buy outcome is recorded for a component

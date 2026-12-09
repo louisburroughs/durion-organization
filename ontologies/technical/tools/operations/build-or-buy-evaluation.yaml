@@ -107,7 +107,7 @@ operations:
         to: "tech:subdomain/reusable-frameworks-components"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6, 8, 9, 11]
+    guarantees: [1, 2, 3, 4, 5, 6, 8, 9, 11, 12]
     errors:
       - "tech.not-ready.component-need-not-stated"
       - "tech.declined.evaluation-buys-and-builds-nothing"
