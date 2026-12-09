@@ -59,26 +59,26 @@ Decisions: the Team Management rows of `ontologies/business-support/domain-model
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| TM14 | business-support | new: own walk shows more than the process | A walk is asked to show coaching content, or something identifying a member who has not agreed; nothing is shown. |
-| TM6 | business-support | new: own first TMLU pending | A transferred member's first TMLU is not agreed and is marked pending; the transfer stands. |
-| TM9 | business-support | new: own budget check not made | A decision between a staffing need and outside help is asked for before the team's own budget check; no decision is taken. |
-| TM8 | business-support | `bss.not-ready.own-matching-member-not-confirmed` | Reword: the member has not accepted the work within the agreed plan. |
-| TM8 | business-support | `bss.not-ready.own-planned-work-not-set-out` | Reword: the work is not set out in the plan the team agreed (a draft is not enough). |
-| TM3 | business-support | `bss.undecided.own-candidates-screened-by-team-member` | Retire: no longer used. |
-| TM4 | business-support | `bss.undecided.capacity-balance-approver` | Retire: no longer used. |
-| TM4 | business-support | `bss.undecided.own-work-plan-approval-by-team` | Retire: no longer used. |
-| TM8 | business-support | `bss.undecided.own-planning-and-matching-order` | Retire: no longer used. |
-| TM8 | business-support | `bss.not-ready.own-matching-not-approved` | Retire: no longer used. |
-| TM8 | business-support | `bss.undecided.own-tmlu-commitments-for-matching` | Retire: no longer used. |
-| TM4, TM14 | business-support | `bss.undecided.own-review-improvement-action-binding` | Retire: no longer used. |
-| TM4 | business-support | `bss.undecided.own-improvement-showing-consent` | Retire: no longer used. |
-| TM14 | business-support | `bss.undecided.own-improvement-showable-content` | Retire: no longer used. |
-| TM5 | business-support | `bss.undecided.first-responsibilities-of-transferred-member` | Retire: no longer used. |
-| TM5 | business-support | `bss.undecided.own-tmlu-agreement-before-recording` | Retire: no longer used. |
-| TM7 | business-support | `bss.undecided.own-unfulfilled-commitment-not-defined` | Retire: no longer used. |
-| TM9 | business-support | `bss.undecided.own-cover-no-member-able` | Retire: no longer used. |
-| TM10 | business-support | `bss.undecided.own-plan-adjustment-after-divergence` | Retire: no longer used. |
-| TM16 | business-support | `bss.undecided.tmlu-facilitation-of-own-team` | Retire once Coaching & Advice confirms it no longer uses it; removed from Team Management files. |
+| TM14 | business-support | new: own walk shows more than the process | A walk is asked to show coaching content, or something identifying a member who has not agreed; nothing is shown. (not applied: the row names no exact code; no contract of Business Support cites a placeholder for it) |
+| TM6 | business-support | new: own first TMLU pending | A transferred member's first TMLU is not agreed and is marked pending; the transfer stands. (not applied: the row names no exact code; no contract of Business Support cites a placeholder for it) |
+| TM9 | business-support | new: own budget check not made | A decision between a staffing need and outside help is asked for before the team's own budget check; no decision is taken. (not applied: the row names no exact code; no contract of Business Support cites a placeholder for it) |
+| TM8 | business-support | `bss.not-ready.own-matching-member-not-confirmed` | Reword: the member has not accepted the work within the agreed plan. (applied) |
+| TM8 | business-support | `bss.not-ready.own-planned-work-not-set-out` | Reword: the work is not set out in the plan the team agreed (a draft is not enough). (applied) |
+| TM3 | business-support | `bss.undecided.own-candidates-screened-by-team-member` | Retire: no longer used. (not applied: `bss.undecided.own-candidates-screened-by-team-member`: still used in competency-questions.md, review notes) |
+| TM4 | business-support | `bss.undecided.capacity-balance-approver` | Retire: no longer used. (applied) |
+| TM4 | business-support | `bss.undecided.own-work-plan-approval-by-team` | Retire: no longer used. (not applied: `bss.undecided.own-work-plan-approval-by-team`: still used in competency-questions.md, review notes) |
+| TM8 | business-support | `bss.undecided.own-planning-and-matching-order` | Retire: no longer used. (not applied: `bss.undecided.own-planning-and-matching-order`: still used in a contract or tool design, competency-questions.md) |
+| TM8 | business-support | `bss.not-ready.own-matching-not-approved` | Retire: no longer used. (not applied: `bss.not-ready.own-matching-not-approved`: still used in a contract or tool design) |
+| TM8 | business-support | `bss.undecided.own-tmlu-commitments-for-matching` | Retire: no longer used. (not applied: `bss.undecided.own-tmlu-commitments-for-matching`: still used in a contract or tool design) |
+| TM4, TM14 | business-support | `bss.undecided.own-review-improvement-action-binding` | Retire: no longer used. (not applied: `bss.undecided.own-review-improvement-action-binding`: still used in competency-questions.md) |
+| TM4 | business-support | `bss.undecided.own-improvement-showing-consent` | Retire: no longer used. (not applied: `bss.undecided.own-improvement-showing-consent`: still used in competency-questions.md) |
+| TM14 | business-support | `bss.undecided.own-improvement-showable-content` | Retire: no longer used. (not applied: `bss.undecided.own-improvement-showable-content`: still used in competency-questions.md) |
+| TM5 | business-support | `bss.undecided.first-responsibilities-of-transferred-member` | Retire: no longer used. (not applied: `bss.undecided.first-responsibilities-of-transferred-member`: still used in competency-questions.md) |
+| TM5 | business-support | `bss.undecided.own-tmlu-agreement-before-recording` | Retire: no longer used. (not applied: `bss.undecided.own-tmlu-agreement-before-recording`: still used in a contract or tool design, competency-questions.md) |
+| TM7 | business-support | `bss.undecided.own-unfulfilled-commitment-not-defined` | Retire: no longer used. (not applied: `bss.undecided.own-unfulfilled-commitment-not-defined`: still used in competency-questions.md) |
+| TM9 | business-support | `bss.undecided.own-cover-no-member-able` | Retire: no longer used. (not applied: `bss.undecided.own-cover-no-member-able`: still used in a contract or tool design, competency-questions.md) |
+| TM10 | business-support | `bss.undecided.own-plan-adjustment-after-divergence` | Retire: no longer used. (not applied: `bss.undecided.own-plan-adjustment-after-divergence`: still used in a contract or tool design) |
+| TM16 | business-support | `bss.undecided.tmlu-facilitation-of-own-team` | Retire once Coaching & Advice confirms it no longer uses it; removed from Team Management files. (not applied: `bss.undecided.tmlu-facilitation-of-own-team`: still used in competency-questions.md, review notes) |
 
 ## Context-map links implied
 

@@ -40,8 +40,8 @@ Pass 1 for `bss-service-management`, from the rows "Service Management 1" to "Se
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| Service Management 6 | business-support | `bss.declined.service-change-not-accepted-in-agreement` | The Management Team's agreement owner has not accepted a change or withdrawal Business Support decided. The current agreement and the published listing stay as they are, and the disagreement goes to escalation (Governance). |
-| Service Management 6 | business-support | `bss.not-ready.service-withdrawal-awaits-steward` | The change or withdrawal would move a responsibility a decision from review assigned. Nothing is withdrawn or changed until the steward decides. |
+| Service Management 6 | business-support | `bss.declined.service-change-not-accepted-in-agreement` | The Management Team's agreement owner has not accepted a change or withdrawal Business Support decided. The current agreement and the published listing stay as they are, and the disagreement goes to escalation (Governance). (applied) |
+| Service Management 6 | business-support | `bss.not-ready.service-withdrawal-awaits-steward` | The change or withdrawal would move a responsibility a decision from review assigned. Nothing is withdrawn or changed until the steward decides. (applied) |
 
 ## Context-map links implied
 

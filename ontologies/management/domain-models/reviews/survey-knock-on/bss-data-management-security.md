@@ -123,33 +123,33 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| DMS 3 | Business Support | `bss.not-ready.incident-not-confirmed` | An agent identity is to be suspended and triage has not confirmed the incident |
-| DMS 3 | Business Support | `bss.not-ready.restoration-not-agreed` | A suspended agent identity is to be restored and the Security incident responder has not agreed |
-| DMS 8 | Business Support | `bss.not-ready.identity-still-holds-access` | An identity is to be retired while access is still held |
-| DMS 8 | Business Support | `bss.not-ready.handover-not-done` | Access is to be revoked before the member's handover is done |
-| DMS 9 | Business Support | `bss.not-ready.second-holder-not-found` | Privileged access is to be removed and no second holder is in place |
-| DMS 9 | Business Support | `bss.not-permitted.privileged-access-register-read` | The register is read by someone other than the holding team or Workplace technology & support |
-| DMS 7 | Business Support | `bss.not-ready.breach-notice-not-approved` | A breach notice is to go out before it is approved |
-| DMS 7 | Business Support | `bss.undecided.breach-decision-to-team-handover-message` | The breach decision is to go to the team's Customer success & accounts and no context-map row carries it |
-| DMS 11 | Business Support | `bss.declined.security-risk-acceptance-outside-appetite` | A risk acceptance is above appetite, not in writing or not time-limited |
-| DMS 13 | Business Support | `bss.not-permitted.legal-hold-release-by-another-requester` | Lifting a hold is asked for by anyone other than the requester that placed it |
-| DMS 14 | Business Support | `bss.not-ready.records-on-equipment-not-preserved` | Equipment is to be wiped before the records on it are preserved |
-| DMS 16 | Business Support | `bss.declined.quality-expectation-is-advice` | A quality expectation is to be applied as binding on a team; it is advice |
-| DMS 16 | Business Support | `bss.declined.customer-data-owned-by-product-team` | Customer data inside a product is to be recorded as owned by anyone but the Product Team |
-| DMS 17 | Business Support | `bss.not-ready.data-catalog-change-not-approved` | A catalog change settling a disagreement is to stand without the Data steward's approval |
-| DMS 17 | Business Support | `bss.declined.data-asset-owned-by-catalog` | A data asset's description is to be owned in a record other than the catalog |
-| DMS 2 | Business Support | `bss.undecided.identity-and-account-boundary` | Retire: no longer used by any Business Support file |
-| DMS 8 | Business Support | `bss.undecided.identity-retirement-before-access-removed` | Retire: no longer used |
-| DMS 9 | Business Support | `bss.undecided.shared-secret-handover-on-departure` | Retire: no longer used |
-| DMS 9 | Business Support | `bss.undecided.privileged-access-left-without-holder` | Retire: no longer used |
-| DMS 10 | Business Support | `bss.undecided.security-policy-sign-off` | Retire: no longer used |
-| DMS 11 | Business Support | `bss.undecided.non-conformance-path-not-followed` | Retire: no longer used |
-| DMS 12 | Business Support | `bss.undecided.vendor-assessment-required-before-signature` | Retire: no longer used |
-| DMS 13 | Business Support | `bss.undecided.legal-hold-release-requester` | Retire: no longer used |
-| DMS 16 | Business Support | `bss.undecided.quality-expectation-binding-on-team` | Retire: no longer used |
-| DMS 16 | Business Support | `bss.undecided.corporate-data-quality-fix-route` | Retire: no longer used |
-| DMS 16 | Business Support | `bss.undecided.customer-data-ownership-meaning` | Retire: no longer used |
-| DMS 7 | Business Support | `bss.undecided.breach-notice-approval-and-delivery` | Do not retire yet: no Business Support file uses it, but the Management catalog's emergency-communications-coordination contract and tool still do (see Other domains' files) |
+| DMS 3 | Business Support | `bss.not-ready.incident-not-confirmed` | An agent identity is to be suspended and triage has not confirmed the incident (applied) |
+| DMS 3 | Business Support | `bss.not-ready.restoration-not-agreed` | A suspended agent identity is to be restored and the Security incident responder has not agreed (applied) |
+| DMS 8 | Business Support | `bss.not-ready.identity-still-holds-access` | An identity is to be retired while access is still held (applied) |
+| DMS 8 | Business Support | `bss.not-ready.handover-not-done` | Access is to be revoked before the member's handover is done (applied) |
+| DMS 9 | Business Support | `bss.not-ready.second-holder-not-found` | Privileged access is to be removed and no second holder is in place (applied) |
+| DMS 9 | Business Support | `bss.not-permitted.privileged-access-register-read` | The register is read by someone other than the holding team or Workplace technology & support (applied) |
+| DMS 7 | Business Support | `bss.not-ready.breach-notice-not-approved` | A breach notice is to go out before it is approved (applied) |
+| DMS 7 | Business Support | `bss.undecided.breach-decision-to-team-handover-message` | The breach decision is to go to the team's Customer success & accounts and no context-map row carries it (applied) |
+| DMS 11 | Business Support | `bss.declined.security-risk-acceptance-outside-appetite` | A risk acceptance is above appetite, not in writing or not time-limited (applied) |
+| DMS 13 | Business Support | `bss.not-permitted.legal-hold-release-by-another-requester` | Lifting a hold is asked for by anyone other than the requester that placed it (applied) |
+| DMS 14 | Business Support | `bss.not-ready.records-on-equipment-not-preserved` | Equipment is to be wiped before the records on it are preserved (applied) |
+| DMS 16 | Business Support | `bss.declined.quality-expectation-is-advice` | A quality expectation is to be applied as binding on a team; it is advice (applied) |
+| DMS 16 | Business Support | `bss.declined.customer-data-owned-by-product-team` | Customer data inside a product is to be recorded as owned by anyone but the Product Team (applied) |
+| DMS 17 | Business Support | `bss.not-ready.data-catalog-change-not-approved` | A catalog change settling a disagreement is to stand without the Data steward's approval (applied) |
+| DMS 17 | Business Support | `bss.declined.data-asset-owned-by-catalog` | A data asset's description is to be owned in a record other than the catalog (applied) |
+| DMS 2 | Business Support | `bss.undecided.identity-and-account-boundary` | Retire: no longer used by any Business Support file (applied) |
+| DMS 8 | Business Support | `bss.undecided.identity-retirement-before-access-removed` | Retire: no longer used (not applied: `bss.undecided.identity-retirement-before-access-removed`: still used in competency-questions.md) |
+| DMS 9 | Business Support | `bss.undecided.shared-secret-handover-on-departure` | Retire: no longer used (not applied: `bss.undecided.shared-secret-handover-on-departure`: still used in competency-questions.md) |
+| DMS 9 | Business Support | `bss.undecided.privileged-access-left-without-holder` | Retire: no longer used (not applied: `bss.undecided.privileged-access-left-without-holder`: still used in competency-questions.md, review notes) |
+| DMS 10 | Business Support | `bss.undecided.security-policy-sign-off` | Retire: no longer used (applied) |
+| DMS 11 | Business Support | `bss.undecided.non-conformance-path-not-followed` | Retire: no longer used (not applied: `bss.undecided.non-conformance-path-not-followed`: still used in competency-questions.md) |
+| DMS 12 | Business Support | `bss.undecided.vendor-assessment-required-before-signature` | Retire: no longer used (not applied: `bss.undecided.vendor-assessment-required-before-signature`: still used in competency-questions.md) |
+| DMS 13 | Business Support | `bss.undecided.legal-hold-release-requester` | Retire: no longer used (not applied: `bss.undecided.legal-hold-release-requester`: still used in competency-questions.md, review notes) |
+| DMS 16 | Business Support | `bss.undecided.quality-expectation-binding-on-team` | Retire: no longer used (applied) |
+| DMS 16 | Business Support | `bss.undecided.corporate-data-quality-fix-route` | Retire: no longer used (not applied: `bss.undecided.corporate-data-quality-fix-route`: still used in competency-questions.md) |
+| DMS 16 | Business Support | `bss.undecided.customer-data-ownership-meaning` | Retire: no longer used (not applied: `bss.undecided.customer-data-ownership-meaning`: still used in competency-questions.md, review notes) |
+| DMS 7 | Business Support | `bss.undecided.breach-notice-approval-and-delivery` | Do not retire yet: no Business Support file uses it, but the Management catalog's emergency-communications-coordination contract and tool still do (see Other domains' files) (not applied: `bss.undecided.breach-notice-approval-and-delivery`: the Management catalog emergency-communications-coordination contract and tool still use it, as the row says) |
 
 ## Context-map links implied
 

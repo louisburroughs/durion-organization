@@ -75,14 +75,14 @@ Decisions carried: `ontologies/business-support/domain-models/decisions-steward-
 
 | Decision | Team | Code | Meaning |
 | --- | --- | --- | --- |
-| 2 | bss | `bss.not-ready.marketing-constraints-not-confirmed` | A new or changed constraint lacks confirmation from Privacy & data protection or Regulatory & compliance advisory |
-| 7 | bss | `bss.not-ready.training-method-content-not-approved` | A training's method content has not been approved by the methods steward |
-| 6 | bss | `bss.not-permitted.named-training-participant` | A named participant record is asked for; only a count per team and session is kept |
-| 10 | bss | `bss.not-ready.reporting-standard-awaiting-standards-approval` | A company-wide reporting standard is relied on as binding before Standards approves it |
-| 10 | bss | `bss.undecided.reporting-standard-company-wide-scope` | Who decides that a reporting standard is company-wide is not recorded |
-| 1 | bss | `bss.not-ready.marketing-constraints-not-approved` (exists) | Add raising contracts: marketing-method-library, marketing-template-provision |
-| 1 | bss | `bss.not-ready.data-use-guidance-not-approved` (exists) | Add raising contract: analytics-method-library |
-| 1, 4, 6, 9, 10, 12 | bss | Retire if no other contract uses them: `bss.undecided.method-check-before-publication`, `bss.undecided.corporate-brand-in-marketing-methods`, `bss.undecided.marketing-template-publication-route`, `bss.undecided.training-participant-record`, `bss.undecided.reporting-standard-agreement-route`, `bss.undecided.reporting-standard-binding`, `bss.undecided.research-methods-for-corporate-market-intelligence` | No longer raised by this domain's contracts (`bss.undecided.method-revision-or-retirement` stays: goal-and-measure and research methods still use it) |
+| 2 | bss | `bss.not-ready.marketing-constraints-not-confirmed` | A new or changed constraint lacks confirmation from Privacy & data protection or Regulatory & compliance advisory (applied) |
+| 7 | bss | `bss.not-ready.training-method-content-not-approved` | A training's method content has not been approved by the methods steward (applied) |
+| 6 | bss | `bss.not-permitted.named-training-participant` | A named participant record is asked for; only a count per team and session is kept (applied) |
+| 10 | bss | `bss.not-ready.reporting-standard-awaiting-standards-approval` | A company-wide reporting standard is relied on as binding before Standards approves it (applied) |
+| 10 | bss | `bss.undecided.reporting-standard-company-wide-scope` | Who decides that a reporting standard is company-wide is not recorded (applied) |
+| 1 | bss | `bss.not-ready.marketing-constraints-not-approved` (exists) | Add raising contracts: marketing-method-library, marketing-template-provision (applied) |
+| 1 | bss | `bss.not-ready.data-use-guidance-not-approved` (exists) | Add raising contract: analytics-method-library (applied) |
+| 1, 4, 6, 9, 10, 12 | bss | Retire if no other contract uses them: `bss.undecided.method-check-before-publication`, `bss.undecided.corporate-brand-in-marketing-methods`, `bss.undecided.marketing-template-publication-route`, `bss.undecided.training-participant-record`, `bss.undecided.reporting-standard-agreement-route`, `bss.undecided.reporting-standard-binding`, `bss.undecided.research-methods-for-corporate-market-intelligence` | No longer raised by this domain's contracts (`bss.undecided.method-revision-or-retirement` stays: goal-and-measure and research methods still use it) (applied for bss.undecided.reporting-standard-binding; not applied for `bss.undecided.method-check-before-publication`: still used in competency-questions.md, review notes; `bss.undecided.corporate-brand-in-marketing-methods`: still used in a contract or tool design, competency-questions.md, review notes; `bss.undecided.marketing-template-publication-route`: still used in competency-questions.md; `bss.undecided.training-participant-record`: still used in a contract or tool design; `bss.undecided.reporting-standard-agreement-route`: still used in a contract or tool design, competency-questions.md; `bss.undecided.research-methods-for-corporate-market-intelligence`: still used in competency-questions.md, review notes) |
 
 ## Context-map links implied
 
