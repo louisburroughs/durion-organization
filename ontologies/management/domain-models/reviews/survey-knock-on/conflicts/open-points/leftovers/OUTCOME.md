@@ -6,7 +6,7 @@ owner: Management Team (Governance)
 
 # The leftovers: outcome of the consensus process
 
-Every member of each point could live with the candidate wording in the consent round (rounds in `round-1/`, `round-2/`; collation in `ROUND-2.md`). No objection was raised, so no facilitation or escalation was needed. Each answer is a **proposal until The Board confirms it**. Not put to the teams: the cap figure and the team pricing limit (policy content).
+Every member of each point could live with the candidate wording in the consent round (rounds in `round-1/`, `round-2/`; collation in `ROUND-2.md`). No objection was raised, so no facilitation or escalation was needed. **The Board confirmed all five answers on 9 December 2026**; they are recorded in each team's `decisions-steward-survey.md` ("What the open points left"). Not put to the teams: the cap figure and the team pricing limit (policy content).
 
 | Point | Consensus answer | Members | Notes carried with it |
 |---|---|---|---|
