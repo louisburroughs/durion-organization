@@ -105,9 +105,9 @@ operations:
         to: "tech:role/sandbox-steward"
         personal_data: false
       - fact: "Records still to be kept"
-        to: "open"
+        to: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
-        note: "A Technical Team record store under Records management & retention's rules (Experimentation & Innovation 1); which subdomain keeps it is not named (contract open question 1)."
+        note: "The record store in Tools-development sandboxes, under the retention schedule of Records management & retention; a restricted store where personal data is in the records (open register, tech-047)."
     preconditions: [1, 3, 5]
     guarantees: [2, 3, 4, 5, 6, 7, 8]
     errors:
@@ -115,7 +115,6 @@ operations:
       - "tech.declined.not-a-tools-development-sandbox"
       - "tech.not-ready.sandbox-still-needed"
       - "tech.undecided.sandbox-retirement-notice-path"
-      - "tech.undecided.sandbox-records-on-retirement"
       - "tech.undecided.sandbox-upkeep-limits-not-set"
     permission: "tech:permission/sandbox-upkeep/withdraw-sandbox"
     callers:

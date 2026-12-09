@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-108)
 ---
 
 # Customer training delivery: capability contract
@@ -54,6 +55,7 @@ Promises customers' users, and the capabilities that ask for training (Customer 
 2. What the training teaches the product does is in the published language, that is, approved and published by Approved knowledge publishing (same scenario; cross-domain contract, Exposed).
 3. Before course material is used: the Education content author has checked and approved it (scenarios "Course material is used only once the Education content author approves it" and "Training is delivered by a person from approved course material"; rests on the candidate mode).
 4. Before training on a customer's setup, for a new customer or an expansion: the customer has accepted the setup (scenario "Training on a setup follows the customer's acceptance"; steward survey, Customer Experience 2; `pt:catalog/contract/customer-onboarding`, guarantee 5).
+5. At the approval of the course material, before launch readiness and before any release to customers: the accessibility check has passed with the Technical Team's accessibility practice guidance (scenario "Course material is approved only after the accessibility check"; open register, pt-108).
 
 ## Guarantees
 
@@ -62,8 +64,9 @@ Promises customers' users, and the capabilities that ask for training (Customer 
 3. Declined course material does not stand; material approved earlier for the same need stays as it was ("Declined course material does not stand").
 4. Training is delivered by a person, the Education content author or the Onboarding specialist, from approved course material ("Training is delivered by a person from approved course material"; graph mode reason and contributing role).
 5. No training on a customer's setup is given before the customer has accepted that setup, in an expansion as for a new customer ("Training on a setup follows the customer's acceptance"; Customer Experience 2).
+6. The accessibility check of training is made at the approval of the course material, before launch readiness; training is not released to customers until that check has passed with the Technical Team's accessibility practice guidance, at the same point and with the same guidance as help content ("Course material is approved only after the accessibility check"; open register, pt-108; Customer Experience 11).
 
-It promises nothing about when accessibility is checked or which standard binds, a record of who was trained, how training reaches customers, the disclosure gate, or training beyond a customer's agreed terms (entry, open questions 1 to 5).
+It promises nothing about which accessibility standard binds in law, a record of who was trained, how training reaches customers, the disclosure gate, or training beyond a customer's agreed terms (entry, open questions 1 to 5).
 
 ## Error behaviour
 
@@ -79,7 +82,7 @@ It promises nothing about when accessibility is checked or which standard binds,
 | The training would rest on an entry not yet approved | `pt.not-ready.entry-not-approved-for-publishing` | The entry is treated as evidence or a proposal (guarantee 1) | Waits for approval, or trains without it |
 | Course material would hand catalog content itself to customers | `pt.undecided.publication-outside-the-team` | Nothing is handed over on a guess | Stops and raises the open question (entry, open question 4) |
 | Training on a customer's setup is to be given and the customer has not accepted the setup (precondition 4) | `pt.not-ready.setup-not-accepted` | No training on the setup is given (guarantee 5) | Waits for the customer's sign-off in Customer onboarding |
-| It must be known when the accessibility of training is checked, and against which legal standard | `pt.undecided.training-accessibility-check` | No training is presented as having passed an accessibility check | Stops and raises the open question (entry, open question 1). The guidance itself comes from the Technical Team (Customer Experience 11) |
+| Course material is to be approved and has not passed the accessibility check (precondition 5) | `pt.not-ready.help-content-accessibility-not-checked` | It is not approved and not released to customers (guarantee 6) | Checks it against Accessibility design and the Technical Team's accessibility practice guidance (open register, pt-108; the code, defined for help content, is widened in meaning to training material). `pt.undecided.training-accessibility-check` is no longer used here |
 | The customer's users who attend are to be recorded | `pt.undecided.training-attendance-record` | No attendee is recorded on an assumed rule | Stops and raises the open question (entry, open question 2) |
 | Training is to be arranged with or delivered to customers and no context-map row or channel is recorded | `pt.undecided.training-route-to-customers` | Nothing is delivered on an unrecorded route | Stops and raises the open question (entry, open question 3) |
 | A request for training is received from Product launch coordination | `pt.undecided.launch-readiness-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (entry, open question 8) |
@@ -110,7 +113,7 @@ Edges within `pt:journey/account-expansion` only. Report only; proposed, not in 
 
 ## Open questions
 
-1. Partly settled (steward survey, Customer Experience 11): the Technical Team's accessibility practice guidance covers training and reaches this subdomain on a new context-map row. Still open: when the check is made, and the binding legal standard (US federal and state first, then Canada), not in the RAG.
+1. Settled as to when (open register, pt-108): the check is made at the approval of the course material, before launch readiness, with the Technical Team's accessibility practice guidance (Customer Experience 11). Still open: the binding legal standard (US federal and state first, then Canada), not in the RAG (evidence question, E).
 2. Whether the customer's users who attend are recorded, where and for how long.
 3. How training reaches customers; no context-map row from Customer onboarding & education to Customers.
 4. Where course material becomes publishing catalog content outside the team, and whether it passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance` on the gate.

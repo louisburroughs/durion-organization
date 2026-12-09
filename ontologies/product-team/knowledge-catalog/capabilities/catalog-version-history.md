@@ -16,6 +16,7 @@ sources:
   - pt:catalog/capability/product-handover
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
 ---
 
 # Catalog version history
@@ -72,6 +73,7 @@ Decided 7 December 2026 (steward survey):
 
 - **When a version is in force.** Its version is recorded at approval, before publishing, in every journey, and it is in force from release (Product Evolution 16).
 - **A product transfer.** The whole catalog history passes with its holds (Product Evolution 15).
+- **A source withdrawn after its evidence was handed over.** The withdrawal is recorded here as a note on the evidence's provenance ("source withdrawn on <date>") and the Catalog steward is told. The note is not a version of meaning and changes no version. Evidence already handed over is never changed by the withdrawal; any accepted catalog entry that cites that evidence goes to Rule correctness review and changes only through the normal approval and version route (open register, pt-006).
 
 Not settled; each is an open question:
 

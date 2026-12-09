@@ -10,8 +10,8 @@
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
-# Not covered, because undecided: which Technical Team subdomain keeps the record store that records
-# still to be kept move to; what happens when no retention period is published for what a sandbox holds;
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
+# Not covered, because undecided: what happens when no retention period is published for what a sandbox holds;
 # the limits of unattended upkeep themselves (who sets them is decided); how the notice that a sandbox is
 # no longer needed arrives; which contents of a sandbox are records; whether retirement waits for
 # migration help to end.
@@ -51,10 +51,11 @@ Feature: Sandbox upkeep
     When the sandbox is retired
     Then the record is not disposed of before the period has passed
 
-  Scenario: Records still to be kept move to a Technical Team record store when their sandbox is retired
+  Scenario: Records still to be kept move to the record store in Tools-development sandboxes when their sandbox is retired
     Given a tools-development sandbox to be retired holds records still to be kept
     When the sandbox is retired
-    Then the records are moved to a Technical Team record store under Records management & retention's rules
+    Then the records are moved to the record store in Tools-development sandboxes, under the retention schedule of Records management & retention
+    And the records are held as a restricted store where personal data is in them
     And the sandbox is reported as retired only once the records have moved
 
   Scenario: Unattended upkeep stays inside the limits the Technical Team agreed

@@ -47,11 +47,11 @@ operations:
         personal_data: false
         required: conditional
         note: "When the training draws on it."
-      - fact: "Accessibility requirements for training"
-        from: "open"
+      - fact: "Accessibility guidance for training"
+        from: "tech:subdomain/delivery-practices-tooling"
         personal_data: false
-        required: open
-        note: "No capability covers it (contract open question 1)."
+        required: conditional
+        note: "The Technical Team's accessibility practice guidance; the check is made at approval, before launch readiness (open register, pt-108)."
     outputs:
       - fact: "The draft course material"
         to: "pt:role/education-content-author"

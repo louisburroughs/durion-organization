@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 1)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-047)
 ---
 
 # Sandbox upkeep: capability contract
@@ -42,7 +43,7 @@ Promises the Technical Team's roles who work in its tools-development sandboxes,
 | The kept sandbox | That a sandbox in use is usable and current | The role working in it; Technology research & experiments (context-map row "sandboxes for experiments") | no |
 | The retired sandbox | That a sandbox no longer needed is retired | Sandbox steward; Tools-development sandboxes. To the roles of the journey's other stages in other domains: open, no context-map row (entry, open question 3) | no |
 | The record of upkeep | What was updated or retired, and what was kept because of a hold or a period, for the Sandbox steward's review afterwards | Sandbox steward (`tech:role/sandbox-steward`); held in Tools-development sandboxes | no |
-| Records still to be kept | The records a retiring sandbox held that are under a hold or within their period | A Technical Team record store, under Records management & retention's rules (steward survey decision, Experimentation & Innovation 1). Open: which Technical Team subdomain keeps the store (entry, open question 1) | no |
+| Records still to be kept | The records a retiring sandbox held that are under a hold or within their period | The record store in Tools-development sandboxes (`tech:subdomain/tools-development-sandboxes`), under the retention schedule of Records management & retention; a restricted store where personal data is in the records (steward survey decision, Experimentation & Innovation 1; open register, tech-047) | no |
 
 No input or output is personal data. Whether a sandbox holds personal data at all depends on rules Business Support has not stated (entry, Exceptions).
 
@@ -62,10 +63,10 @@ No input or output is personal data. Whether a sandbox holds personal data at al
 4. A record covered by a legal hold is not disposed of while the hold applies ("A record under a legal hold is not disposed of when its sandbox is retired").
 5. A record is not disposed of before the published retention period for its kind has passed ("A record is kept until the published retention period for its kind has passed").
 6. Where no period is published for a kind of record a sandbox holds, nothing is disposed of on an assumed period (`bss:catalog/contract/retention-schedule-management`, Error behaviour, "the holder disposes of nothing on an assumed period"; no scenario of this specification states it).
-7. When a sandbox is retired, records still to be kept are moved to a Technical Team record store under Records management & retention's rules before the sandbox is reported as retired; nothing still to be kept is lost with the sandbox ("Records still to be kept move to a Technical Team record store when their sandbox is retired"; steward survey decision, Experimentation & Innovation 1).
+7. When a sandbox is retired, records still to be kept are moved to the record store in Tools-development sandboxes, under the retention schedule of Records management & retention and as a restricted store where personal data is in them, before the sandbox is reported as retired; nothing still to be kept is lost with the sandbox ("Records still to be kept move to the record store in Tools-development sandboxes when their sandbox is retired"; steward survey decision, Experimentation & Innovation 1; open register, tech-047).
 8. Nothing is updated or retired with no person present outside the limits the Technical Team has agreed, and a person reviews the unattended work afterwards ("Unattended upkeep stays inside the limits the Technical Team agreed"; same decision).
 
-Not promised, because nothing recorded supports it: which Technical Team subdomain keeps the record store (entry, open question 1); how often a sandbox is updated or what "current" means (entry, open question 7); that retirement waits for migration help to adopters to end (entry, open question 6); that Records management & retention learns what was disposed of.
+Not promised, because nothing recorded supports it: how often a sandbox is updated or what "current" means (entry, open question 7); that retirement waits for migration help to adopters to end (entry, open question 6); that Records management & retention learns what was disposed of.
 
 ## Error behaviour
 
@@ -81,7 +82,6 @@ Codes marked new are reported in the run notes for `errors.md`.
 | A record the sandbox holds is covered by a legal hold | `bss.declined.records-under-legal-hold` (existing) | The record is not disposed of (guarantee 4) | Waits for Records management & retention to lift the hold |
 | The published period for a record has not yet passed | `bss.not-ready.retention-period-not-passed` (existing) | The record is not disposed of (guarantee 5) | Waits |
 | No period is published for a kind of record the sandbox holds | `tech.undecided.sandbox-record-retention-period` (new) | The record is kept; nothing is disposed of on an assumed period (guarantee 6) | Stops and raises the open question with Records management & retention (entry, open questions 4 and 5) |
-| A sandbox to be retired still holds records that must be kept, and the Technical Team record store they move to is not named | `tech.undecided.sandbox-records-on-retirement` | The records are kept; the sandbox is not reported as retired until they have moved (guarantee 7) | Raises the open question of which subdomain keeps the store (entry, open question 1). Where the records go is decided; only the store is open |
 | Upkeep is to run unattended and the Technical Team has not yet agreed the limits | `tech.undecided.sandbox-upkeep-limits-not-set` | Nothing is updated or retired with no person present (guarantee 8) | Tools-development sandboxes proposes the limits and the team agrees them by consensus (entry, open question 2) |
 
 ## Rules enforced
@@ -110,7 +110,7 @@ Edges to other capabilities of `tech:journey/agent-tooling-retirement` only. Rep
 
 ## Open questions
 
-1. Which Technical Team subdomain keeps the record store that records still to be kept move to (entry, open question 1). Where they go is decided (Experimentation & Innovation 1); guarantee 7 holds once the store is named.
+1. Settled (open register, tech-047): the record store for records still to be kept sits in Tools-development sandboxes; guarantee 7 holds. The code `tech.undecided.sandbox-records-on-retirement` is no longer used here (see the run notes).
 2. The limits of unattended upkeep (entry, open question 2): who sets them is decided (Experimentation & Innovation 1); the limits are not yet agreed, so the AI-autonomous mode cannot run yet. Precondition 5 traces to Consensus decision-making.
 3. How the notice that a sandbox is no longer needed arrives (entry, open question 3).
 4. How the retention schedule and legal holds reach this subdomain (entry, open question 4).

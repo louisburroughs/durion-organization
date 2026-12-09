@@ -20,6 +20,8 @@ sources:
   - mgmt:rag/organizational-operating-model
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 1)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 2)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-059)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
 ---
 
 # Advancement criteria definition

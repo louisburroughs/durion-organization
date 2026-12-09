@@ -103,11 +103,6 @@ operations:
         personal_data: false
         required: always
         note: ""
-      - fact: "The team's agreement on what it reports and how it responds"
-        from: "pt:subdomain/consensus-decisions-escalation"
-        personal_data: false
-        required: open
-        note: "Whether a report needs it to stand is open (contract open question 1)."
     outputs:
       - fact: "The financial risk report: the risks identified and what each was read from"
         to: "pt:subdomain/team-budget-pl"
@@ -116,7 +111,6 @@ operations:
     guarantees: [1, 2, 3]
     errors:
       - "pt.not-found.financial-risk-report-not-found"
-      - "pt.undecided.financial-risk-report-agreement-route"
     permission: "pt:permission/financial-risk-reporting/approve-financial-risk-report"
     callers:
       roles:
@@ -128,8 +122,8 @@ operations:
       approver_role: "pt:role/team-finance-steward"
       moment: before_effect
       what_is_approved: "The drafted financial risk report, before it is the team's report."
-    open: true
-    open_note: "Contract open question 1: whether the team's consensus is needed for the report to stand."
+    open: false
+    open_note: "Closed by pt-028 (9 December 2026): the report stands on the approval of the Team finance steward alone; the team's consensus approves the whole risk report in Team risk reporting."
 
   - id: "pt:operation/financial-risk-reporting/decline-financial-risk-report"
     purpose: "Decline the drafted report so that it does not stand."

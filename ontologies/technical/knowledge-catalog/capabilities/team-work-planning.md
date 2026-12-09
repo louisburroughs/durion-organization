@@ -19,6 +19,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
 ---
 
 # Team work planning
@@ -75,9 +77,13 @@ Settled by the Technical decisions from the steward survey (7 December 2026):
 - **Something the plan counts on cannot be met in time.** The team replans; a remaining gap is reported to Team risk reporting. For the team's method or tooling for a mandatory change, Shared services management is told at once and decides what gives way (Team Management 14).
 - **Scouted work and the research agenda.** The plan keeps the share of capacity the agreed research agenda reserves for scouted work, which the researcher may use alone; if consensus on a new agenda fails, the previous agenda stands while the matter goes to Business Support's consensus facilitation, then Governance, and back to the team (Experimentation & Innovation 12). The size of the share is policy content, not recorded.
 
+Settled by the open register (confirmed 9 December 2026):
+
+- **A replanning within the cycle needs the agreement of the members whose commitments change** (through `tech:capability/responsibility-allocation`), not whole-team consensus. Whole-team consensus stays for the cycle's work plan itself (precondition 3) and for any dispute over a replanning (tech-065).
+- **Team work planning `triggers` Commitment matching:** the planned work is handed on to be matched to members' commitments (tech-069).
+
 Not settled; each is an open question:
 
-- Whether a replanning within the cycle needs the team's consensus (open question 1).
 - Where mentor capacity is replanned in the membership-adjustment journey (open question 4).
 
 ## Rules it depends on
@@ -107,7 +113,7 @@ The work plan may name which member carries which planned work, and the notice t
 
 ## Open questions
 
-1. **How does a plan become the team's plan?** `tech:journey/team-work-planning-cycle` has a stage "Team agreement of the plan" (Consensus facilitator) and an outcome "An agreed team work plan"; the graph's mode reason calls choosing and ordering "the team's judgement". `tech:journey/membership-adjustment-after-transfer` replans at stage 5 with no agreement stage. Decided in part (Team Management 1): the cycle's plan needs the team's consensus. Whether a replanning within the cycle needs it is not named in the decision.
+1. **How does a plan become the team's plan?** `tech:journey/team-work-planning-cycle` has a stage "Team agreement of the plan" (Consensus facilitator) and an outcome "An agreed team work plan"; the graph's mode reason calls choosing and ordering "the team's judgement". `tech:journey/membership-adjustment-after-transfer` replans at stage 5 with no agreement stage. *Closed (Team Management 1; open register tech-065):* the cycle's plan needs the team's consensus; a replanning within the cycle needs the agreement of the members whose commitments change, not whole-team consensus; a dispute over a replanning goes to whole-team consensus.
 2. **What a planning period is**, and how often the plan is made, is not recorded.
 3. *Closed (Team Management 14):* Shared services management is told at once and decides what gives way; a remaining gap in other work goes to Team risk reporting.
 4. **Where mentor capacity is replanned.** Decided (Team Management 6): stage 5 of the membership-adjustment journey adds Mentor capacity monitoring; the graph change is for pass 2.

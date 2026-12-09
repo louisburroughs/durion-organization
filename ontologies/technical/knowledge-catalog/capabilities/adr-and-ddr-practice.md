@@ -18,11 +18,13 @@ sources:
   - tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies
   - tech:catalog/contract/specification-contract-methods-to-catalog-stewardship-change-control-specification-contract-templates
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-057)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-058)
 ---
 
-# ADR and DDR practice
+# DDR practice
 
-Maintains the practice for recording architecture and domain decisions alongside specifications (graph description).
+Maintains the practice for recording domain decisions (DDRs) alongside specifications; ADR practice sits in Architecture decision practice (ADRs). (Relabelled from "ADR and DDR practice", id unchanged: `FINAL-SET.md` tech-058. The graph description earlier read "Maintains the practice for recording architecture and domain decisions alongside specifications".)
 
 ## Where it sits
 

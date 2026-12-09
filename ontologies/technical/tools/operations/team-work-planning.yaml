@@ -192,7 +192,7 @@ operations:
         from: "tech:subdomain/consensus-decisions-escalation"
         personal_data: false
         required: conditional
-        note: "For the cycle's plan (Team Management 1). Whether a replanning within the cycle needs it is open (contract open question 1)."
+        note: "For the cycle's plan (Team Management 1). A replanning within the cycle needs only the agreement of the members whose commitments change, and whole-team consensus only for a dispute (open register tech-065)."
       - fact: "The share of capacity the agreed research agenda reserves for scouted work"
         from: "tech:subdomain/project-management"
         personal_data: false
@@ -218,7 +218,6 @@ operations:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.not-ready.work-plan-draft-not-taken-up"
-      - "tech.undecided.work-plan-agreement-not-defined"
       - "tech.undecided.fixed-date-cannot-be-met"
     permission: "tech:permission/team-work-planning/record-work-plan"
     callers:

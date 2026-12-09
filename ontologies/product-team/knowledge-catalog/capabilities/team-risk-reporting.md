@@ -21,6 +21,13 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-029)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-030)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-031)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-032)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-038)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-061)
 ---
 
 # Team risk reporting

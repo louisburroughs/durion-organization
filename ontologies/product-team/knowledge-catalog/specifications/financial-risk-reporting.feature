@@ -6,8 +6,10 @@
 # Roles are candidates from the graph. No threshold or period is stated because none is recorded.
 # Decided 9 December 2026 (L3, ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md):
 #          the financial risk reaches Enterprise risk only inside the team's one risk report (pt:capability/team-risk-reporting).
-# Not specified because undecided: whether the team's consensus is needed for this report to stand; what counts
-#          as a financial risk and when a reporting point comes round; where the portfolio review collects the report from.
+# Decided 9 December 2026 (ontologies/management/domain-models/reviews/open-register/FINAL-SET.md, pt-028): the input stands on the
+#          Team finance steward's approval alone; the team's consensus approves the whole risk report, not the input.
+# Not specified because undecided: what counts as a financial risk and when a reporting point comes round;
+#          where the portfolio review collects the report from.
 Feature: Financial risk reporting
   Identifying the financial risks in the product's budget, forecast and P&L, including any risk from
   the team's own vendors, as an input to the team's one risk report for the Management Team's Enterprise risk.
@@ -33,6 +35,14 @@ Feature: Financial risk reporting
     And the Team finance steward has approved a financial risk report
     Then any vendor risk is stated in the financial part of the report from that result
     And nobody outside the team has approved the result
+
+  # pt-028
+  Scenario: The financial risk input needs no separate consensus
+    Given the Team finance steward has approved a financial risk report
+    And the team has not met to agree it
+    When the financial risk report is passed to the team's risk report
+    Then the input stands on the Team finance steward's approval alone
+    And the team's consensus is asked only for the whole risk report
 
   # Graph mode reason: "a report to Enterprise risk carries the team's accountability and needs approval" (candidate)
   Scenario: A drafted report is not the team's report until it is approved

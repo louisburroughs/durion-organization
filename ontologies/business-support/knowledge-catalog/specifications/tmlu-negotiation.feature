@@ -18,8 +18,12 @@
 #          team, the transfer being reported with the TMLU marked pending (Team Management 6); a missed commitment is
 #          renegotiated only after a held TMLU review (Team Management 7); Business Support may facilitate its own
 #          team's negotiation by a member not party to the matter (Team Management 16).
-# Not specified because undecided: what becomes of a transferred member's earlier TMLU; a new hire's first TMLU or a
-#          renegotiation that cannot be agreed; whether a renegotiated TMLU needs the team's consensus.
+# Decided 9 December 2026 (open register, FINAL-SET.md, bss-118): a renegotiation after a held TMLU review needs the
+#          consensus of the member and the team, as the first TMLU does, and is recorded in Responsibilities & TMLUs;
+#          if they cannot agree, the route is the Team Management 6 route.
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
+# Not specified because undecided: what becomes of a transferred member's earlier TMLU; a new hire's first TMLU that
+#          cannot be agreed.
 #          See Open questions in capabilities/tmlu-negotiation.md.
 Feature: TMLU negotiation
   Negotiating each member's Team Member Letter of Understanding with the rest of the team.
@@ -63,6 +67,23 @@ Feature: TMLU negotiation
     When the commitment is to be renegotiated
     Then the renegotiation starts only once a TMLU review of the commitment has been held
     And no renegotiation is opened on a raised commitment alone
+
+  # Open register, bss-118 (9 December 2026).
+  Scenario: A renegotiation needs the consensus of the member and the team
+    Given a commitment was reviewed in a held TMLU review and is to be renegotiated
+    When the member and the rest of the team have negotiated the renegotiated commitments
+    And the member and the team agree them by consensus
+    Then the renegotiated commitments are passed on to be recorded in Responsibilities & TMLUs
+
+  # Open register, bss-118 (9 December 2026).
+  Scenario: A renegotiation that cannot be agreed follows the Team Management 6 route
+    Given a renegotiation after a held TMLU review has been negotiated
+    When the member and the team cannot agree it by consensus
+    Then nothing is passed on to be recorded as the renegotiated TMLU
+    And the member's current TMLU stands
+    And the matter goes to mediation by a Coaching & Advice member who steps outside the debate
+    And if it is still not agreed, to Governance for a new perspective, which returns the matter to the team
+    And the renegotiated TMLU is recorded only when the team itself agrees it by consensus
 
   Scenario: The negotiated commitments stay in the team's own TMLU records
     Given a member and the rest of the team have negotiated the member's commitments

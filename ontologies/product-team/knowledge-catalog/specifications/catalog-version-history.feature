@@ -57,6 +57,15 @@ Feature: Catalog version history
     Then the version is not yet in force
     And it is in force from the release that carries the change
 
+  # Basis: open register pt-006 (FINAL-SET.md)
+  Scenario: A source withdrawn after its evidence was handed over is noted in the history
+    Given evidence has been handed over with its provenance
+    And the source it rests on is later withdrawn
+    When the withdrawal is recorded
+    Then the history holds a note on the evidence's provenance: source withdrawn on the date
+    And the Catalog steward is told
+    And no recorded version of meaning is changed by the note
+
   # Basis: steward survey, Product Evolution 15
   Scenario: The whole history passes on a transfer, with its holds
     Given the product is being transferred to a receiving team

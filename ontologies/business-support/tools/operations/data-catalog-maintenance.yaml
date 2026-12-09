@@ -46,7 +46,7 @@ operations:
         to: "bss:subdomain/data-governance-stewardship"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 2, 6, 7]
+    guarantees: [1, 2, 6, 7, 8]
     errors:
       - "bss.undecided.data-catalog-format"
       - "bss.declined.product-ontology-stays-with-team"
@@ -64,7 +64,7 @@ operations:
       moment: after_effect
       what_is_approved: "A sample of entries, reviewed after they were recorded."
     open: true
-    open_note: "The catalog format, the source of descriptions and whether the catalog reaches data held by other teams are open (contract open questions 1 to 3). Decided (Data Management & Security 17): the catalog owns business data assets and the Data steward approves catalog changes; whether that approval moves before the effect for every entry, against the graph's AI-autonomous mode, is open (contract open question 8), so the approval here is left after the effect."
+    open_note: "The catalog format, the source of descriptions and whether the catalog reaches data held by other teams are open (contract open questions 1 to 3). Decided (open register bss-078, 9 December 2026, source ontologies/management/domain-models/reviews/open-register/FINAL-SET.md): the Data steward approves a change that settles a disagreement between two records or changes an asset's owner, classification or meaning (contract guarantee 8); routine additions and refreshes stay unattended with a sample reviewed after the effect. The validator allows only unattended commands with review after effect in an AI-autonomous capability, so the approval before the effect for those kinds of change is stated in the contract and specification and not shown as an operation here (listed for the Technical Team's tool-design proposal)."
 
   - id: "bss:operation/data-catalog-maintenance/record-personal-data-marking"
     purpose: "Mark a catalog entry as describing an asset that holds personal data, so that it is part of the data inventory."

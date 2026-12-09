@@ -69,6 +69,38 @@ operations:
     open: true
     open_note: "The moment in force was decided 7 December 2026 (Product Evolution 16: from release). What is recorded as the approver depends on contract open question 4."
 
+  - id: "pt:operation/catalog-version-history/record-source-withdrawal-note"
+    purpose: "Record that a source behind evidence already handed over was withdrawn, as a note on the evidence's provenance."
+    kind: command
+    when_to_use: >-
+      Use it when RAG source curation has withdrawn a source and evidence handed over by Evidence handoff
+      rests on it (open register pt-006).
+    when_not_to_use: >-
+      It changes no evidence already handed over and no recorded version of meaning, and it is not a version.
+      Accepted catalog entries that cite the evidence go to Rule correctness review, not here.
+    inputs:
+      - fact: "A withdrawn source"
+        from: "pt:subdomain/knowledge-acquisition-practitioner-research"
+        personal_data: false
+        required: always
+        note: "With the date of the withdrawal."
+    outputs:
+      - fact: "A note on the evidence's provenance: source withdrawn on a date"
+        to: "pt:subdomain/catalog-stewardship-change-control"
+        personal_data: false
+    preconditions: []
+    guarantees: [9]
+    errors:
+      - "pt.not-found.evidence-package-not-found"
+    permission: "pt:permission/catalog-version-history/record-source-withdrawal-note"
+    callers:
+      roles:
+        - "pt:role/catalog-steward"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: false
+    open_note: "Decided 9 December 2026 (open register pt-006). The permission is to be added when permissions are regenerated."
+
   - id: "pt:operation/catalog-version-history/read-version-in-force"
     purpose: "Establish which version of a term or rule was in force at a given time, and who approved it."
     kind: query

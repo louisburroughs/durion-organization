@@ -24,6 +24,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-065)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-069)
 ---
 
 # Team work planning: capability contract
@@ -59,7 +61,7 @@ Promises the Technical Team's members that the team's work plan covers the team'
 
 1. There is something to plan from: priorities gathered from the team's domains, or a change in what the current plan counts on ("The team's own work is planned from its priorities"; "The work is replanned when a member leaves the team's membership").
 2. To plan work for a mandatory cross-team change: Shared services management has declared the change mandatory and stated its fixed date ("Method and tooling work for a mandatory cross-team change is planned in time for its fixed date"; graph relation).
-3. To change the team's work plan: a person holding the Work coordinator role takes the plan or the draft up ("What an AI agent drafts is not the team's work plan"). The cycle's plan also needs the whole team's consensus (Team Management 1; "The cycle's plan needs the team's consensus").
+3. To change the team's work plan: a person holding the Work coordinator role takes the plan or the draft up ("What an AI agent drafts is not the team's work plan"). The cycle's plan also needs the whole team's consensus (Team Management 1; "The cycle's plan needs the team's consensus"). A replanning within the cycle needs only the agreement of the members whose commitments change, given through Responsibility allocation; whole-team consensus is needed for it only for a dispute over the replanning (tech-065).
 4. To replan after a member leaves or responsibilities change: the responsibilities have been reallocated (Responsibility allocation; "replanning requires reallocation", Team Management 6).
 
 ## Guarantees
@@ -88,7 +90,7 @@ Codes with the prefix `tech` are defined in the Technical Team's [`errors.md`](e
 | Work to run a mandatory cross-team change in a team, or to track it, is put forward for the plan | `tech.declined.running-or-tracking-a-mandatory-change` | That work is not planned (guarantee 5) | The change is tracked in Shared services management; each team makes its own change |
 | A draft is to stand as the team's work plan and no person holding the Work coordinator role has taken it up | `tech.not-ready.work-plan-draft-not-taken-up` | The work plan is unchanged (guarantee 6) | Put the draft to the Work coordinator |
 | The cycle's plan is to stand and the team has not agreed it by consensus | No code is defined (see the notes of the survey knock-on) | The plan is unchanged | Put the plan to the team's consensus (Consensus decision-making) |
-| A replanning within the cycle is to stand and no rule says whether the team's consensus is needed first | `tech.undecided.work-plan-agreement-not-defined` | Open | Stop and raise the open question (open question 1) |
+| A replanning within the cycle is to stand and a member whose commitment changes has not agreed | No code is defined (open register tech-065; the former code `tech.undecided.work-plan-agreement-not-defined` is no longer used here) | The plan is unchanged | Reach the agreement of the members whose commitments change (Responsibility allocation); a dispute goes to the team's consensus |
 | Replanning after a member leaves is asked for and the member's responsibilities have not been reallocated | No code is defined (see the notes of the survey knock-on) | The plan is unchanged | Reallocate the responsibilities first (Responsibility allocation) |
 | The method or tooling work for a mandatory change cannot be planned to be ready in time for its fixed date | `tech.undecided.fixed-date-cannot-be-met` | The work is not shown as ready in time; Shared services management is told at once and decides what gives way (guarantee 8) | Tell Shared services management; replan as it decides |
 
@@ -111,6 +113,8 @@ Edges to capabilities of `tech:journey/membership-adjustment-after-transfer` onl
 | `tech:capability/team-work-planning` | requires | `tech:capability/responsibility-allocation` | Replanning requires reallocation (Team Management 6; precondition 4). Replaces the `precedes` edge from stage order; the graph change is for pass 2. It binds replanning after a membership change only: planning is used in many journeys that do not use the allocation |
 | `tech:capability/team-work-planning` | parallel_with | `tech:capability/staffing-needs-planning` | Both are in stage 5; the Work coordinator contributes the "Workload view from the team's planned work" to Staffing needs planning (graph). No fixed order between them: `tech:journey/staffing-plan-review` puts Staffing needs planning (stage 1) before this capability (stage 2) |
 
+| `tech:capability/team-work-planning` | triggers | `tech:capability/commitment-matching` | The planned work is handed on to be matched to members' commitments (open register tech-069; the graph change is listed in the notes) |
+
 Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `tech:capability/responsibility-cover-planning` (stage 3): no source relates either to the planning beyond the order of the stages. No edge from `tech:capability/membership-change-handling` (stage 2): its notice goes to the TMLU steward, not to planning.
 
 ## Links
@@ -123,7 +127,7 @@ Not reported: an edge from `tech:capability/tmlu-record-keeping` (stage 4) or `t
 
 ## Open questions
 
-1. Whether a replanning within the cycle needs the team's consensus. The cycle's plan does (Team Management 1); the decision lists only the cycle's plan, the staffing plan, the budget, the profit-share allocation and disputes for whole-team consensus, and does not name replanning.
+1. *Closed (open register tech-065, 9 December 2026):* a replanning within the cycle needs the agreement of the members whose commitments change, not whole-team consensus; whole-team consensus stays for the cycle's plan and for a dispute over a replanning.
 2. *Closed (Team Management 14, 7 December 2026):* replan; report a remaining gap to Team risk reporting; for a mandatory change tell Shared services management at once, which decides what gives way.
 3. *Closed (Team Management 6):* stage 5 of the membership-adjustment journey adds Mentor capacity monitoring (graph change for pass 2).
 4. No context-map row carries the priorities, the declaration of a mandatory change and its date, or the method and tooling work into Project management (entry, open question 5).

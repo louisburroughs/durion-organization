@@ -70,7 +70,7 @@ Reporting a risk decides nothing: the team's budget changes only by the team's c
 
 - **No separate route to Enterprise risk.** Nothing is passed to Enterprise risk from here: the financial risk reaches it only inside the team's one risk report (L3).
 - **The team's own vendor's risk.** The team makes and keeps its own supplier risk result in Purchasing & outside services ([`team-vendor-management`](team-vendor-management.md), [`team-vendor-exit-planning`](team-vendor-exit-planning.md)); nobody outside the team approves it. Any vendor risk is stated in the financial part of the report from that result and goes to Enterprise risk by no route of its own.
-- **The team has not agreed what it reports or how it responds.** The graph relates the capability to Consensus decisions & escalation for "the team's agreement on what it reports and how it responds", and the Product Team journey puts consensus at stage 3. Whether a report stands on the Team finance steward's approval or only with the team's agreement is not decided (open question 3).
+- **The team's consensus.** Decided 9 December 2026 (pt-028): the financial-risk input to the team risk report stands on the approval of the Team finance steward alone, with no separate consensus on the input; the team's consensus approves the whole report in Team risk reporting, and nothing reaches Enterprise risk before it has.
 - **Advice differs from the team's view.** Advice neither approves nor refuses the report ([`financial-advice-is-advisory`](../../../business-support/knowledge-catalog/policies/financial-advice-is-advisory.md)).
 - **The product has no P&L yet.** A new product's budget and forecast may be all there is to read (domain map, open question 4).
 
@@ -104,7 +104,7 @@ No legal point is stated here. Whether any financial risk a team reports must be
 
 1. Settled (L3): financial risk goes to Enterprise risk only inside the team's one risk report, assembled by `pt:capability/team-risk-reporting` (Project management). Which Product Team role sends the report stays parked as a role question in the Management domain map. The context-map change is the cartographer's (see the notes file).
 2. **Where the portfolio review collects the report from**: from the team directly (stage 1, with no row to Product portfolio management for it) or from the enterprise risk register (stage 2). Needs agreement from `mgmt-strategy-governance` and `mgmt-risk-compliance`.
-3. **Whether a report stands on the Team finance steward's approval alone, or only once the team has agreed by consensus** what it reports and how it responds.
+3. Settled (pt-028, 9 December 2026): the input stands on the Team finance steward's approval alone; the team's consensus approves the whole report in Team risk reporting. (Open question 2 above, on the portfolio review, is not affected.)
 4. **What counts as a financial risk, and when a reporting point comes round.** No threshold, list or period is recorded.
 5. **What the report contains**: the risk alone, or also the team's response (the Product Team journey's outcome is "The risk and the team's response are recorded").
 6. **Personal data.** A risk read from people costs could show a member's own pay; whether a report may do so is not recorded.

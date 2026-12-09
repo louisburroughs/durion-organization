@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 11)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-108)
 ---
 
 # Customer training delivery
@@ -68,10 +69,11 @@ Settled by the graph, the maps or a catalog contract:
 - Live training is led by a person, the Education content author or the Onboarding specialist (graph, mode reason and contributing role).
 - **Training on a setup follows the customer's acceptance of it**, for a new customer and for an expansion alike (Customer Experience 1 and 2).
 - **Accessibility guidance for training** comes from the Technical Team's accessibility practice guidance, which covers training and reaches Customer onboarding & education by a new context-map row in both teams' maps; no separate Product Team capability is needed (Customer Experience 11).
+- **The accessibility check of training is made at the approval of the course material, before launch readiness.** Training is not released to customers until the check has passed with the Technical Team's guidance; the point, the guidance row and the code `pt.not-ready.help-content-accessibility-not-checked` are the same as for help content, the code widened in meaning to training material (open register, pt-108).
 
 Not settled; each is an open question:
 
-- When in the work the accessibility of training is checked, and which standard binds it in law (open question 1).
+- Which standard binds the accessibility of training in law (open question 1).
 - Whether a record is kept of which of the customer's users were trained, and where (open question 2).
 - How training reaches customers, and whether course material handed to customers is publishing catalog content outside the team (open questions 3 and 4).
 - Whether training is something the customer's agreed terms must cover (open question 5).
@@ -100,7 +102,7 @@ Jurisdiction: training reaches customers' users, and whether it must meet a digi
 
 ## Open questions
 
-1. **Accessibility of training.** Partly settled (steward survey, Customer Experience 11): the Technical Team's accessibility practice guidance covers training and reaches this subdomain on a new context-map row. Still open: when the check is made (the decision on help content puts it at approval, Go-to-Market 11, but does not name training), and which accessibility standard binds customer training in law (US federal and state first, then Canada), not in the RAG.
+1. **Accessibility of training.** Settled as to when (open register, pt-108): the check is made at the approval of the course material, before launch readiness, with the Technical Team's guidance (Customer Experience 11). Still open: which accessibility standard binds customer training in law (US federal and state first, then Canada), not in the RAG (evidence question, E).
 2. **Record of who was trained.** Whether the customer's users who attend are recorded, where, and for how long; that record would be personal data.
 3. **How training reaches customers.** No context-map row from Customer onboarding & education to Customers; the customer rows run to Sales & customer contracts, Customer support and Customer success & accounts only.
 4. **Publication outside the team and the disclosure gate.** Where course material handed to customers becomes publishing catalog content (guidelines rule 15), and whether it passes Governance's disclosure gate. Needs agreement from `mgmt-strategy-governance` on the gate.

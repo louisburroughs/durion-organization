@@ -9,7 +9,8 @@
 #          (description, mode and mode reason, candidate) and the Privacy officer's contribution,
 #          bss:catalog/capability/records-production,
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 17),
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5)
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 5),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-078)
 # rules: bss:catalog/policy/data-catalog-leaves-product-ontologies-with-their-teams,
 #        bss:catalog/policy/access-follows-access-policy
 # Scope: the catalog as used to know where the records called for live
@@ -54,6 +55,17 @@ Feature: Data catalog maintenance
     When the disagreement is settled
     Then the catalog's entry is the one that is corrected where it is wrong, and the registry refers to it
     And the change to the catalog stands once the Data steward has approved it
+
+  Scenario: A change that settles a disagreement or changes an asset's owner, classification or meaning waits for the Data steward
+    Given a catalog change settles a disagreement between two records, or changes an asset's owner, classification or meaning
+    When the change is ready to be recorded
+    Then it does not stand until the Data steward has approved it
+
+  Scenario: A routine addition or refresh stands without approval
+    Given a catalog change is a routine addition or refresh of an entry
+    When the change is recorded
+    Then it stands without waiting for a person
+    And the Data steward samples entries afterwards
 
   Scenario: A data asset's retirement triggers a comparison with the registry and changes nothing automatically
     Given a business data asset is retired in the data catalog

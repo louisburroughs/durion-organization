@@ -22,6 +22,8 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-028)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-032)
 ---
 
 # Financial risk reporting: capability contract
@@ -38,7 +40,6 @@ Promises a Product Team, and whoever reads its report, that a financial risk rep
 | Financial exposure from vendor commitments | What the team is committed to pay its vendors | Purchasing & outside services (same domain); Team purchasing coordinator (graph, contributing role) | no | when the team has vendor commitments |
 | The team's own vendor risk result | The supplier risk result the team made and keeps for its own vendor, with any dependency and second-source view (L3). Nobody outside the team approves it; any vendor risk is stated in the financial part of the report | Purchasing & outside services (`pt:capability/team-vendor-management`, `pt:capability/team-vendor-exit-planning`; same domain) | no | when the team has a vendor risk result |
 | Advice on the risk | Business Support's advice on the budget and forecast the risks are read from | Pricing, budgeting & expense advisory (Business Support Team), row "pricing, expense, budget and funding advice" | no | when the team asks for it |
-| The team's agreement | What the team agrees it reports and how it responds | Consensus decisions & escalation (graph edge). Open: whether a report needs it to stand (question 1) | no | Open |
 | The approval of the report | That the accountable role approves or declines the drafted report | Team finance steward | no | always, before a draft is the report |
 
 ## Outputs
@@ -75,7 +76,6 @@ Codes marked *new* are proposed in this run's notes for the team's `contracts/er
 | The Team finance steward declines the drafted report | `pt.declined.financial-risk-report-not-accepted` (*new*) | The draft does not stand; an earlier approved report is unchanged (guarantee 2) | Change the draft and propose it again |
 | A report is looked for and none exists for the product | `pt.not-found.financial-risk-report-not-found` (*new*) | Nothing is returned as a report | Have one prepared |
 | The report is to pass to the portfolio review | `pt.undecided.financial-risk-report-handover-not-agreed` (*new*) | Nothing is passed on an unrecorded link (guarantee 5) | Stop and raise the open question (question 3). The route to Enterprise risk is decided (L3) and raises no such error |
-| It must be known whether the report needs the team's consensus to stand | `pt.undecided.financial-risk-report-agreement-route` (*new*) | Nothing is treated as agreed by assumption | Stop and raise the open question (question 1) |
 | It must be known whether something counts as a financial risk, or whether a reporting point has come round | `pt.undecided.financial-risk-criteria-undefined` (*new*) | Nothing is ranked or left out against an assumed threshold | Stop and raise the open question (question 4) |
 
 Failures of the advice are defined by Business Support's contracts; failures of the register by the Management Team's.
@@ -95,8 +95,7 @@ Edges within `mgmt:journey/portfolio-review-cycle` only.
 | `pt:capability/financial-risk-reporting` | parallel_with | `pt:capability/product-results-reporting` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/financial-risk-reporting` | parallel_with | `pt:capability/product-health-assessment` | Both in stage 1; no source shows either using the other's output |
 | `pt:capability/financial-risk-reporting` | parallel_with | `bss:capability/product-p-l-reporting` | Both in stage 1. Not `requires`: the P&L is one of three sources, and a report can be read from the budget or the forecast alone (precondition 1) |
-| `pt:capability/financial-risk-reporting` | precedes | `mgmt:capability/enterprise-risk-register` | Stage 1 before stage 2. Not `triggers` or `requires`: since L3 the report reaches the register inside the team's risk report, so the direct edge is for the graph steward to review (see the notes file) |
-| `pt:capability/financial-risk-reporting` | precedes | `pt:capability/team-risk-reporting` | L3: the financial risk report is an input to the team's one risk report |
+| `pt:capability/financial-risk-reporting` | precedes | `pt:capability/team-risk-reporting` | L3: the financial risk report is an input to the team's one risk report. Since pt-032 (9 December 2026) this is its only edge towards Enterprise risk's side: the direct `precedes` edge to `mgmt:capability/enterprise-risk-register` and the `relates_to` edge to `mgmt:subdomain/enterprise-risk` are removed |
 
 Not reported: edges to `mgmt:capability/revenue-concentration-monitoring` and `tech:capability/technical-risk-reporting` (stage 2; no source relates them to this capability beyond stage order through the register).
 
@@ -112,7 +111,7 @@ Not reported: edges to `mgmt:capability/revenue-concentration-monitoring` and `t
 
 For the steward:
 
-1. **Whether a report stands on the Team finance steward's approval alone, or only once the team has agreed by consensus** what it reports and how it responds. The graph gives approval to a role holder and also relates the capability to Consensus decisions & escalation; the Product Team journey puts consensus at stage 3. The answer would change precondition 2, guarantee 2 and the scenarios on approval.
+1. Settled (pt-028, 9 December 2026): a report stands on the approval of the Team finance steward alone, with no separate consensus on the input; the team's consensus approves the whole risk report in Team risk reporting. Precondition 2 and guarantee 2 stand as written.
 2. Settled (L3): financial risk reaches Enterprise risk only inside the team's one risk report (`pt:capability/team-risk-reporting`); the report is an input there, so no row from Team budget & P&L to Enterprise risk is needed. Which Product Team role sends the team's report stays parked as a role question (Management domain map).
 3. **Where the portfolio review collects the report from**: the team at stage 1, or the enterprise risk register at stage 2. The answer would change the journey's stages. Needs agreement from `mgmt-strategy-governance`.
 

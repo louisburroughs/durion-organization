@@ -20,6 +20,7 @@ sources:
   - guidelines/product-ontology/README.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
 ---
 
 # Catalog version history: capability contract
@@ -63,6 +64,7 @@ Promises the team, and whoever must answer for what the product's rules were, th
 6. It records only approved meaning, and it approves, judges and corrects nothing (capability entry, Exceptions; rests on the capability's candidate mode; no scenario).
 7. A version is recorded at approval and is in force from the release that carries it, not from approval or publication (scenario "A version is in force from release"; Product Evolution 16).
 8. On a transfer, the whole catalog history passes to the receiving team with the legal holds that cover it; no part is left behind and no hold is dropped (scenario "The whole history passes on a transfer, with its holds"; Product Evolution 15).
+9. When a source is withdrawn after its evidence was handed over, the withdrawal is recorded as a note on the evidence's provenance ("source withdrawn on <date>"), the Catalog steward is told, and no recorded version is changed by the note (scenario "A source withdrawn after its evidence was handed over is noted in the history"; open register pt-006). The note is not meaning, so guarantee 6 is not widened.
 
 ## Error behaviour
 

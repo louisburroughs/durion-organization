@@ -129,7 +129,7 @@ Not reported: an edge with Incident practice guidance, which replaces Product Te
 ## Open questions
 
 1. How a Product Team's post-incident findings reach this subdomain (entry, open question 1); the first input's source is open.
-2. Decided: stage 4 hands a confirmed fault to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2); the graph's stage name is not yet changed (entry, open question 2).
+2. Decided: stage 4 hands a confirmed fault to `tech:journey/agent-tooling-fault-correction` (decisions-steward-survey, AI & Agent Engineering 2); the graph's stage name is not yet changed (entry, open question 2). Closed (open-register tech-039): no new capability `agent-tooling-fault-correction`; the correction is the existing journey, using this capability.
 3. The route of the notice to Product engineering (entry, open question 3); the second output is open.
 4. The rows to Reusable frameworks & components and Packaging & dissemination (entry, open question 4).
 5. Decided: a warning goes before a corrected version exists (decisions-steward-survey, AI & Agent Engineering 2); when a withdrawal comes instead is open (entry, open question 5).

@@ -17,6 +17,8 @@ sources:
   - mgmt:catalog/capability/team-decision-recording
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
 ---
 
 # Own-deadlock handling
