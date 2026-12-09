@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
 ---
 
 # Billing service configuration: capability contract

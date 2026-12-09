@@ -9,7 +9,8 @@
 #          stage 2; Exiting or replacing a critical vendor, stages 1 and 4),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 5, Shared Operations 6),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 13 and 15),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflicts 12 and 22),
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (points 2 and 4)
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # The Corporate buyer's acceptance rests on the capability's candidate mode. The CTO's agreement, the risk
 # appetite, the exit decided by Management Team consensus after the continuity check, and the check as a
@@ -21,7 +22,7 @@
 Feature: Supplier risk and exit planning
 
   Scenario: The risk of losing a vendor every product depends on is assessed and accepted
-    Given the Technical Team has recommended a vendor that every product will depend on and Procurement has selected it among the vendors the Technical Team evaluated
+    Given the Technical Team has recommended a vendor that every product will depend on, and its choice binds on technical fit
     When a supplier risk assessment is prepared for the vendor while vendors are assessed
     And the Corporate buyer accepts it
     And the CTO agrees
@@ -71,7 +72,8 @@ Feature: Supplier risk and exit planning
     Given an exit plan is being prepared for a vendor every product depends on
     When a replacement vendor is to be evaluated and selected
     Then the Technical Team's Component sourcing evaluates and recommends the replacement
-    And Procurement selects only among the vendors the Technical Team has evaluated
+    And Procurement confirms that the vendor checks are met and contracts with the vendor
+    And Procurement's confirmation is of the checks, not of the Technical Team's choice
     And a vendor that fails the supplier risk assessment or exit plan returns to the Technical Team
 
   Scenario: Supplier risk is recorded as a result and the enterprise risk register assesses no individual vendor
