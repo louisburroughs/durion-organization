@@ -79,6 +79,7 @@ operations:
     open_note: "Settled: method and version recorded (Go-to-Market 8); routine insights reviewed afterwards, insights for a decision approved before use (Go-to-Market 9). Still open: what usage data may be analysed (contract open question 1)."
 
   - id: "pt:operation/usage-analysis/approve-insight-for-decision"
+    mode: ai-led-human-approved
     purpose: "Record the Business analyst role's approval of a usage insight before it is used to inform a decision (a price or a plan, positioning, an opportunity assessment)."
     kind: command
     when_to_use: >-

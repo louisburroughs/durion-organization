@@ -155,6 +155,7 @@ operations:
     open_note: "Which security, privacy and retention rules bind the alerts is open (contract open question 8)."
 
   - id: "mgmt:operation/financial-fraud-controls/issue-held-transaction-release"
+    mode: ai-led-human-approved
     purpose: "Release a payment, claim or card spend a control has held, by a role other than the one that requested it."
     kind: command
     when_to_use: >-

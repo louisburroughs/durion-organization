@@ -89,7 +89,7 @@ Changes the scope, request route or service level of a catalog service, or withd
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Case for the change from usage and performance | Demand and capacity planning, Service level performance reporting, Service satisfaction measurement | Service demand analyst |
-| 2 | Business Support's decision on the change<br>*Gap:* A change that would move a responsibility a decision from review assigned goes to the steward first; nothing is withdrawn before the steward decides | Consensus decision-making, Team decision log | Business Support consensus steward |
+| 2 | Business Support's decision on the change<br>*Gap:* A change that would move a responsibility a decision from review assigned goes to the steward first; nothing is withdrawn before the steward decides. When the agreement owner does not accept the change, the current agreement stays in force and the disagreement goes to escalation (Governance), which returns it to the two sides; stage 3 follows only after the matter is settled (open register bss-100) | Consensus decision-making, Team decision log | Business Support consensus steward |
 | 3 | Update of the service agreements | Service agreement management (Management Team), Escalated deadlock resolution (Management Team) | Shared services agreement owner (Management Team), Service catalog owner |
 | 4 | Handling of open requests<br>*Gap:* No capability covers transitioning open requests when a service changes or ends. | Service request intake | Service request coordinator |
 | 5 | Update of the catalog and service levels | Service catalog publication, Service level definition | Service catalog owner |
@@ -174,8 +174,8 @@ Restores the ability to meet service levels when demand for a service outruns Bu
 | 1 | Detection of the shortfall | Demand and capacity planning, Service level performance reporting | Service demand analyst |
 | 2 | Notice to affected teams<br>*Gap:* No capability covers telling requesting teams about a temporary service level shortfall. | Service catalog publication | Service request coordinator |
 | 3 | Choice of remedy | Consensus decision-making, Team capacity planning | Business Support consensus steward, Business Support work coordinator |
-| 4 | Purchase of outside help | Operating budget management, Sourcing options advice, Contract drafting, Signature routing | Business Support budget steward, Sourcing advisor, Contract counsel, Delegated contract signatory |
-| 5 | Reallocation or outside help | Responsibility allocation, External coach engagement, Outside counsel engagement | Business Support work coordinator, Self-management coach, Regulatory advisor |
+| 4 | Purchase of outside help<br>*Gap:* Spend is confirmed in bss:capability/operating-budget-management, which does not place orders; the order is placed by the capability that owns the affected service (open register bss-040). | Operating budget management, Sourcing options advice, Contract drafting, Signature routing | Business Support budget steward, Sourcing advisor, Contract counsel, Delegated contract signatory |
+| 5 | Reallocation or outside help<br>*Gap:* A provider that does not deliver returns the matter to stage 3, Choice of remedy (open register bss-100). | Responsibility allocation, External coach engagement, Outside counsel engagement | Business Support work coordinator, Self-management coach, Regulatory advisor |
 | 6 | Hiring where the shortfall is lasting | Staffing needs identification, Vacancy definition | Business Support membership coordinator |
 
 ### Gathering teams' satisfaction with services
@@ -507,11 +507,11 @@ Takes a team's need for a customer, partner or vendor contract to a legally soun
 | --- | --- | --- | --- |
 | 1 | Intake of the contract request | Service request intake, Opportunity management (Product Team), Outside service contracting (Product Team) | Service request coordinator, Account executive (Product Team), Team purchasing coordinator (Product Team) |
 | 2 | Choice of a starting template | Contract template maintenance | Contract counsel |
-| 3 | Identification of the regulatory, trade and privacy terms the contract must carry | Legal constraint explanation, Trade compliance advice, Privacy requirements publication, Vendor security requirements | Regulatory advisor, Privacy officer, Vendor security liaison |
+| 3 | Identification of the regulatory, trade and privacy terms the contract must carry | Legal constraint explanation, Trade compliance advice, Privacy requirements publication, Data classification, Vendor security requirements | Regulatory advisor, Privacy officer, Vendor security liaison |
 | 4 | Drafting of the contract | Contract drafting | Contract counsel, Vendor relationship advisor, IP recorder |
 | 5 | Negotiation of terms with the counterparty | Contract negotiation support, Customer terms negotiation (Product Team) | Contract counsel, Account executive (Product Team), Team purchasing coordinator (Product Team) |
 | 6 | Check against the delegated signature limits<br>*Gap:* The delegated signature limits are not yet defined (CLAUDE.md, Known gaps). | Signature routing, Delegated limits publication, Contract signature routing (Product Team), Signing authority register (Management Team) | Delegated contract signatory, Contract counsel |
-| 7 | Signature within the limits or by the Management Team above them<br>*Gap:* The domain map names the signer above the limits only as 'the Management Team'; which role signs is an open role question. | Signature routing, Above-limit contract signature (Management Team) | Delegated contract signatory |
+| 7 | Signature within the limits or by the Management Team above them<br>*Gap:* The domain map names the signer above the limits only as 'the Management Team'; which role signs is an open role question. | Signature routing, Above-limit contract signature (Management Team), Delegated contract signing | Delegated contract signatory |
 | 8 | Filing of the signed contract<br>*Gap:* No register is named for signed partner contracts. | Customer contract register (Product Team), Team vendor management (Product Team), Shared vendor contract ownership (Management Team), Corporate records keeping (Management Team) | Account executive (Product Team), Team purchasing coordinator (Product Team), Corporate buyer (Management Team) |
 
 ### Answering what a signed contract obliges
@@ -871,7 +871,7 @@ Organizes a walk in which teams show each other their process improvements and t
 | --- | --- | --- | --- |
 | 1 | Collection of improvements to show<br>*Gap:* How often walks happen is not decided. | Kaizen and gemba walk organization, Team process improvement (Product Team), Team process improvement (Technical Team), Team process improvement (Management Team), Team process improvement | Improvement walk host, Work coordinator (Product Team), Work coordinator (Technical Team), Management Team work coordinator (Management Team), Business Support work coordinator |
 | 2 | Planning of the walk<br>*Gap:* For a remote US workforce the form of a 'walk' (visit to where the work happens) is not defined. | Kaizen and gemba walk organization | Improvement walk host |
-| 3 | Hosting of the walk | Kaizen and gemba walk organization, Cross-team improvement sharing (Product Team), Cross-team improvement sharing (Technical Team), Cross-team improvement sharing (Management Team), Cross-team improvement sharing | Improvement walk host, Work coordinator (Product Team), Work coordinator (Technical Team), Management Team work coordinator (Management Team), Business Support work coordinator |
+| 3 | Hosting of the walk<br>*Gap:* A walk shows only the process: no coaching content and nothing that identifies a member, unless that member agrees (open register bss-049). | Kaizen and gemba walk organization, Cross-team improvement sharing (Product Team), Cross-team improvement sharing (Technical Team), Cross-team improvement sharing (Management Team), Cross-team improvement sharing | Improvement walk host, Work coordinator (Product Team), Work coordinator (Technical Team), Management Team work coordinator (Management Team), Business Support work coordinator |
 | 4 | Each team's decision on what to adopt<br>*Gap:* There is no central quality function; adoption is each team's own decision. | Consensus decision-making (Product Team), Consensus decision-making (Technical Team), Consensus decision-making (Management Team), Consensus decision-making | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Management Team consensus facilitator (Management Team), Business Support consensus steward |
 | 5 | Review of how the walk worked<br>*Gap:* How a walk's usefulness is judged is not defined; pt:capability/improvement-outcome-review covers product improvements, not walks. | Kaizen and gemba walk organization, Improvement outcome review (Product Team) | Improvement walk host |
 
@@ -966,7 +966,7 @@ Supports a team and its new member in identifying needs and negotiating the firs
 | 1 | Identification of the needs the TMLU must cover | TMLU needs identification | TMLU facilitator, TMLU steward (Product Team), TMLU steward (Technical Team), Management Team responsibilities steward (Management Team), Business Support TMLU record keeper |
 | 2 | Explanation of the TMLU procedures | TMLU procedure guidance | TMLU facilitator |
 | 3 | Negotiation of commitments | TMLU commitment negotiation support, TMLU negotiation (Product Team), TMLU negotiation (Technical Team), Member TMLU agreement (Management Team), TMLU negotiation | TMLU facilitator, TMLU steward (Product Team), TMLU steward (Technical Team), Management Team responsibilities steward (Management Team), Business Support TMLU record keeper |
-| 4 | Recording by the team<br>*Gap:* No Management Team TMLU record-keeping capability is in the graph. | TMLU record keeping (Product Team), TMLU record keeping (Technical Team), TMLU record keeping | TMLU steward (Product Team), TMLU steward (Technical Team), Business Support TMLU record keeper |
+| 4 | Recording by the team<br>*Gap:* The Management Team's own record is kept by mgmt:capability/member-tmlu-record-keeping, a candidate not yet agreed (open register bss-035). | TMLU record keeping (Product Team), TMLU record keeping (Technical Team), TMLU record keeping, Member TMLU record keeping (Management Team) | TMLU steward (Product Team), TMLU steward (Technical Team), Business Support TMLU record keeper |
 
 ### Quarterly TMLU review
 
@@ -1453,8 +1453,8 @@ Brings a marketing or analytics programme from an outside training provider into
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Search for a provider and programme<br>*Gap:* Whether Business Support buys for itself under its own team budget or through the Management Team's corporate buying is not stated for this case. | External training programme sourcing, Sourcing options advice | Marketing and analytics trainer, People-practice trainer, Sourcing advisor |
-| 2 | Contract with the provider | Contract drafting, Signature routing, Vendor security requirements guidance | Contract counsel, Delegated contract signatory, Vendor security liaison |
+| 1 | Search for a provider and programme | External training programme sourcing, Sourcing options advice | Marketing and analytics trainer, People-practice trainer, Sourcing advisor |
+| 2 | Contract with the provider | Contract drafting, Signature routing, Vendor security requirements guidance | Contract counsel, Delegated contract signatory, Vendor security liaison, People-practice trainer |
 | 3 | Adaptation of the programme to Durion's methods | Marketing training delivery, Analytics training delivery | Marketing and analytics trainer, Marketing methods steward, Analytics methods steward |
 | 4 | Review of the provider's results<br>*Gap:* Renewal or ending of the provider arrangement has no capability on the Business Support side for its own vendors. | Vendor performance review guidance, Service satisfaction measurement | Marketing and analytics trainer, Vendor relationship advisor |
 
@@ -1737,7 +1737,7 @@ Decides whether a security incident triggers breach notification duties and, whe
 | --- | --- | --- | --- |
 | 1 | Scoping of the personal data involved | Personal data inventory, Data catalog maintenance | Privacy officer, Data steward, Security incident responder |
 | 2 | Assessment of notification duties by jurisdiction<br>*Gap:* The US states (and possibly Canadian provinces) whose residents' data Durion holds are not recorded, so the set of laws that applies cannot yet be listed. | Breach notification, Legal constraint explanation | Privacy officer, Regulatory advisor |
-| 3 | Notification of customers whose data it is<br>*Gap:* Where Durion acts as a service provider to a business customer, the contract decides who notifies the individuals; no standard term is recorded. | Breach notification, Contract obligation advice, Support request handling (Product Team) | Privacy officer, Contract counsel, Customer success partner (Product Team) |
+| 3 | Notification of customers whose data it is<br>*Gap:* Where Durion acts as a service provider to a business customer, the contract decides who notifies the individuals; no standard term is recorded. | Breach notification, Contract obligation advice, Customer breach notice delivery (Product Team) | Privacy officer, Contract counsel, Customer success partner (Product Team) |
 | 4 | Preparation and approval of notices to authorities and individuals<br>*Gap:* Who approves an outside notice outside a declared emergency is not decided. | Breach notification, Emergency communications coordination (Management Team), Outbound disclosure compliance check (Management Team) | Privacy officer, Brand and communications steward (Management Team), Compliance officer (Management Team) |
 | 5 | Delivery of notices and record of what was sent | Breach notification, Regulator relationship management (Management Team) | Privacy officer, Compliance officer (Management Team) |
 | 6 | Follow-up of authority questions | Privacy request handling, Government inquiry response (Management Team), Records production | Privacy officer, Compliance officer (Management Team), Records manager |
@@ -1970,7 +1970,7 @@ Keeps the retention schedule current and makes sure every holder of Durion's rec
 | 2 | Publication of the schedule to every holder | Retention schedule management | Records manager |
 | 3 | Identification of records due for disposal | Records disposal, Data catalog maintenance | Records manager, Data steward |
 | 4 | Check against legal holds | Legal hold handling | Records manager |
-| 5 | Disposal by each holder<br>*Gap:* Workplace mail and chat disposal runs in Workplace technology & support; no capability there names it explicitly. Automated disposal tooling for AI agent logs is not named in the Technical Team graph. | Records disposal, Non-hire record disposal, Corporate records keeping (Management Team), Equipment disposal (Management Team), Live product maintenance (Product Team), Production AI agent oversight (Product Team) | Records manager, Candidate screener, Corporate secretary (Management Team), Workplace technology administrator (Management Team), Site reliability engineer (Product Team), Product engineer (Product Team) |
+| 5 | Disposal by each holder<br>*Gap:* Workplace mail and chat disposal runs in Workplace technology & support; no capability there names it explicitly. Automated disposal tooling for AI agent logs is not named in the Technical Team graph. | Records disposal, Non-hire record disposal, Corporate records keeping (Management Team), Equipment disposal (Management Team), Backup and restore operation (Product Team), Production AI agent oversight (Product Team) | Records manager, Candidate screener, Corporate secretary (Management Team), Workplace technology administrator (Management Team), Site reliability engineer (Product Team), Product engineer (Product Team) |
 | 6 | Evidence of disposal<br>*Gap:* What evidence holders return, and whether it is checked, is not described. | Records disposal | Records manager |
 
 ### Settling a customer's data when a subscription ends or a product is retired
@@ -2041,7 +2041,7 @@ Gives a person the identity and access they need when they join, changes it when
 | 2 | Provisioning of access for the person's responsibilities<br>*Gap:* Who in a manager-less team asks for or confirms a member's access is a role question, not decided. | Access provisioning, New member onboarding (Product Team), New-hire onboarding (Technical Team) | Access administrator, Membership coordinator (Product Team), Onboarding guide (Technical Team) |
 | 3 | Change of access on a move or change of responsibilities<br>*Gap:* No signal from a team to Identity & access management when responsibilities move is described. | Access provisioning, Access revocation, Responsibility allocation (Product Team), Member exchange (Product Team), Member transfer handover (Technical Team) | Access administrator, Membership coordinator (Product Team), Membership coordinator (Technical Team) |
 | 4 | Recording of privileged access | Privileged access register | Access administrator |
-| 5 | Leaver signal and revocation<br>*Gap:* Revocation for a termination may need to happen before the person is told; the order is not described. | Access revocation, Offboarding (Management Team), Termination execution (Management Team), Joiner and leaver setup (Management Team), Member departure handling (Product Team) | Access administrator, Employment and separation officer (Management Team), Workplace technology administrator (Management Team) |
+| 5 | Leaver signal and revocation<br>*Gap:* Revocation for a termination may need to happen before the person is told; the order is not described. | Access revocation, Offboarding (Management Team), Termination execution (Management Team), Joiner and leaver setup (Management Team) | Access administrator, Employment and separation officer (Management Team), Workplace technology administrator (Management Team) |
 | 6 | Retirement of the identity and handover of shared secrets | Identity lifecycle management, Privileged access register, Member departure handover (Management Team), Member departure handover | Access administrator, Records manager |
 
 ### Giving an AI agent or service an identity and access
@@ -2375,7 +2375,7 @@ Measures and improves the Business Support Team's working processes and shares i
 | 1 | Measurement of the team's processes | Team process improvement, Team usage reporting, Service satisfaction measurement, Service level performance reporting | Business Support work coordinator, Service demand analyst |
 | 2 | Consensus on the process change | Consensus decision-making, Team decision log | Business Support consensus steward |
 | 3 | Carrying out the change | Team process improvement, Team work planning | Business Support work coordinator |
-| 4 | Sharing through kaizen and gemba walks | Cross-team improvement sharing, Kaizen and gemba walk organization, Cross-team improvement sharing (Management Team) | Business Support work coordinator, Improvement walk host, Management Team work coordinator (Management Team) |
+| 4 | Sharing through kaizen and gemba walks<br>*Gap:* A walk shows only the process: no coaching content and nothing that identifies a member, unless that member agrees (open register bss-049). | Cross-team improvement sharing, Kaizen and gemba walk organization, Cross-team improvement sharing (Management Team) | Business Support work coordinator, Improvement walk host, Management Team work coordinator (Management Team) |
 
 ### Applying retention and legal holds to the team's own records
 
@@ -2395,6 +2395,4 @@ Carries out the retention schedule and any legal hold on the records the Busines
 
 ## Capabilities in no journey
 
-1 of this team's 147 capabilities are used by no journey of any team:
-
-- **TMLU commitment conflict coaching** (Conflict coaching & advice)
+Every one of this team's 147 capabilities is used by at least one journey.

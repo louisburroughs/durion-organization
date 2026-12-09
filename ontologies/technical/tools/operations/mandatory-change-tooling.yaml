@@ -236,7 +236,7 @@ operations:
     open: false
     open_note: ""
 
-  - id: "tech:operation/mandatory-change-tooling/query-tooling-check-result"
+  - id: "tech:operation/mandatory-change-tooling/read-tooling-check-result"
     purpose: "Read the result of the tooling's check on a team's own product, which is accepted evidence that a declared mandatory change is made."
     kind: query
     when_to_use: >-
@@ -259,7 +259,7 @@ operations:
     errors:
       - "tech.not-found.mandatory-change-tooling-not-found"
       - "tech.declined.mandatory-change-tooling-is-optional"
-    permission: "tech:permission/mandatory-change-tooling/query-tooling-check-result"
+    permission: "tech:permission/mandatory-change-tooling/read-tooling-check-result"
     callers:
       roles:
         - "pt:role/delivery-engineer"

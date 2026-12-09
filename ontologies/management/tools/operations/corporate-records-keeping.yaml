@@ -142,6 +142,7 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/corporate-records-keeping/record-official-mail-item"
+    mode: deterministic
     purpose: "Record the receipt of an item served on or sent to the corporation and pass it to the subdomain that must act."
     kind: command
     when_to_use: >-

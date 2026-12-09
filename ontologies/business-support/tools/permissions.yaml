@@ -186,6 +186,46 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the published shared analytics methods; it shows no drafts and no team's analysis.
   described: true
+- id: bss:permission/analytics-method-library/propose-review-outcome
+  capability: bss:capability/analytics-method-library
+  kind: command
+  operations:
+  - bss:operation/analytics-method-library/propose-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/analytics-method-library/approve-review-outcome
+  capability: bss:capability/analytics-method-library
+  kind: command
+  operations:
+  - bss:operation/analytics-method-library/approve-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/analytics-training-delivery/propose-review-outcome
+  capability: bss:capability/analytics-training-delivery
+  kind: command
+  operations:
+  - bss:operation/analytics-training-delivery/propose-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/analytics-training-delivery/approve-review-outcome
+  capability: bss:capability/analytics-training-delivery
+  kind: command
+  operations:
+  - bss:operation/analytics-training-delivery/approve-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/analytics-training-delivery/propose-training-release
   capability: bss:capability/analytics-training-delivery
   kind: command
@@ -406,16 +446,26 @@ permissions:
   ai_agent: unattended
   description: Lets the holder compare what a team plans to buy with the team's budget and the published outside-buying limits; it changes nothing and approves nothing.
   described: true
-- id: bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance
+- id: bss:permission/budget-and-limit-guidance/propose-budget-and-limit-guidance
   capability: bss:capability/budget-and-limit-guidance
   kind: command
   operations:
-  - bss:operation/budget-and-limit-guidance/issue-budget-and-limit-guidance
+  - bss:operation/budget-and-limit-guidance/propose-budget-and-limit-guidance
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Lets the holder give a team guidance on how its planned buying fits within its budget and the published outside-buying limits; it never approves a purchase, places an order or changes a limit.
-  described: true
+  description: TODO
+  described: false
+- id: bss:permission/budget-and-limit-guidance/approve-budget-and-limit-guidance
+  capability: bss:capability/budget-and-limit-guidance
+  kind: command
+  operations:
+  - bss:operation/budget-and-limit-guidance/approve-budget-and-limit-guidance
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/budget-and-limit-guidance/list-budget-and-limit-guidance
   capability: bss:capability/budget-and-limit-guidance
   kind: query
@@ -1206,6 +1256,36 @@ permissions:
   ai_agent: with_person
   description: Lets the Data steward, with an agent's help, record that a data quality problem has been fixed at source by its owner.
   described: true
+- id: bss:permission/delegated-contract-signing/record-within-limit-signature
+  capability: bss:capability/delegated-contract-signing
+  kind: command
+  operations:
+  - bss:operation/delegated-contract-signing/record-within-limit-signature
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/delegated-contract-signing/hand-over-signed-contract
+  capability: bss:capability/delegated-contract-signing
+  kind: command
+  operations:
+  - bss:operation/delegated-contract-signing/hand-over-signed-contract
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/delegated-contract-signing/read-signing-record
+  capability: bss:capability/delegated-contract-signing
+  kind: query
+  operations:
+  - bss:operation/delegated-contract-signing/read-signing-record
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/delegated-limits-publication/publish-limits
   capability: bss:capability/delegated-limits-publication
   kind: command
@@ -1456,16 +1536,26 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see whether an issue of the Business Support Team has been drafted for escalation, escalated, or returned with an outcome.
   described: true
-- id: bss:permission/expense-advice/issue-expense-advice
+- id: bss:permission/expense-advice/propose-expense-advice
   capability: bss:capability/expense-advice
   kind: command
   operations:
-  - bss:operation/expense-advice/issue-expense-advice
+  - bss:operation/expense-advice/propose-expense-advice
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: Lets the holder give a team advice on how a planned or recurring expense affects its product economics and budget; it approves, pays and records nothing.
-  described: true
+  description: TODO
+  described: false
+- id: bss:permission/expense-advice/approve-expense-advice
+  capability: bss:capability/expense-advice
+  kind: command
+  operations:
+  - bss:operation/expense-advice/approve-expense-advice
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/expense-advice/hand-over-team-budget
   capability: bss:capability/expense-advice
   kind: command
@@ -1666,6 +1756,16 @@ permissions:
   ai_agent: with_person
   description: Record that a team that asked for hiring and interviewing training has been trained; records nothing about individuals.
   described: true
+- id: bss:permission/hiring-and-interviewing-training/record-release-under-revision
+  capability: bss:capability/hiring-and-interviewing-training
+  kind: command
+  operations:
+  - bss:operation/hiring-and-interviewing-training/record-release-under-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/hiring-under-corporate-procedures/check-hire-readiness
   capability: bss:capability/hiring-under-corporate-procedures
   kind: query
@@ -1876,6 +1976,16 @@ permissions:
   ai_agent: with_person
   description: Lets the IP recorder list the entries recorded since the last review, to review them after they were recorded.
   described: true
+- id: bss:permission/ip-recording/read-ip-record-for-product-portfolio-management
+  capability: bss:capability/ip-recording
+  kind: query
+  operations:
+  - bss:operation/ip-recording/read-ip-record-for-product-portfolio-management
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/ip-registration-preparation/hand-over-ip-registration-instruction
   capability: bss:capability/ip-registration-preparation
   kind: command
@@ -1962,8 +2072,8 @@ permissions:
   operations:
   - bss:operation/kaizen-and-gemba-walk-organization/issue-walk-invitation
   personal_data: false
-  approval: false
-  ai_agent: with_person
+  approval: true
+  ai_agent: unattended
   description: Send the teams an invitation to a planned kaizen and gemba walk, with its plan, so each can take part as a peer team.
   described: true
 - id: bss:permission/kaizen-and-gemba-walk-organization/record-walk-held
@@ -2426,6 +2536,26 @@ permissions:
   ai_agent: unattended
   description: Read the approved, published marketing templates in order to adapt one for the team's own product.
   described: true
+- id: bss:permission/marketing-template-provision/propose-review-outcome
+  capability: bss:capability/marketing-template-provision
+  kind: command
+  operations:
+  - bss:operation/marketing-template-provision/propose-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-template-provision/approve-review-outcome
+  capability: bss:capability/marketing-template-provision
+  kind: command
+  operations:
+  - bss:operation/marketing-template-provision/approve-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/marketing-training-delivery/propose-training-release
   capability: bss:capability/marketing-training-delivery
   kind: command
@@ -2466,6 +2596,26 @@ permissions:
   ai_agent: with_person
   description: Record that approved marketing training was delivered to the team that asked for it, and pass method feedback to the methods steward; records nothing about an individual.
   described: true
+- id: bss:permission/marketing-training-delivery/propose-review-outcome
+  capability: bss:capability/marketing-training-delivery
+  kind: command
+  operations:
+  - bss:operation/marketing-training-delivery/propose-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/marketing-training-delivery/approve-review-outcome
+  capability: bss:capability/marketing-training-delivery
+  kind: command
+  operations:
+  - bss:operation/marketing-training-delivery/approve-review-outcome
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/mediation-suitability-screening/record-kind-of-matter
   capability: bss:capability/mediation-suitability-screening
   kind: command
@@ -2696,6 +2846,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record that a team that asked for onboarding or feedback training has been trained. The record names the team and nothing about any individual.
   described: true
+- id: bss:permission/onboarding-and-feedback-materials/record-release-under-revision
+  capability: bss:capability/onboarding-and-feedback-materials
+  kind: command
+  operations:
+  - bss:operation/onboarding-and-feedback-materials/record-release-under-revision
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/open-source-licence-advice/hand-over-licence-question
   capability: bss:capability/open-source-licence-advice
   kind: command
@@ -2836,6 +2996,36 @@ permissions:
   ai_agent: with_person
   description: Read the law firm's advice, in Durion's own terms, for a need that was briefed.
   described: true
+- id: bss:permission/people-practice-materials-feedback/record-materials-feedback
+  capability: bss:capability/people-practice-materials-feedback
+  kind: command
+  operations:
+  - bss:operation/people-practice-materials-feedback/record-materials-feedback
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/people-practice-materials-feedback/record-training-gap
+  capability: bss:capability/people-practice-materials-feedback
+  kind: command
+  operations:
+  - bss:operation/people-practice-materials-feedback/record-training-gap
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/people-practice-materials-feedback/read-materials-feedback
+  capability: bss:capability/people-practice-materials-feedback
+  kind: query
+  operations:
+  - bss:operation/people-practice-materials-feedback/read-materials-feedback
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/personal-data-inventory/record-inventory-entry
   capability: bss:capability/personal-data-inventory
   kind: command
@@ -3176,16 +3366,26 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read a team's product-level P&L view as the product results that financial advice and profit participation work rest on.
   described: true
-- id: bss:permission/product-results-explanation/issue-product-results-explanation
+- id: bss:permission/product-results-explanation/propose-results-explanation
   capability: bss:capability/product-results-explanation
   kind: command
   operations:
-  - bss:operation/product-results-explanation/issue-product-results-explanation
+  - bss:operation/product-results-explanation/propose-results-explanation
   personal_data: false
   approval: true
   ai_agent: unattended
-  description: May give a team an explanation of its reported results, of how its profit participation was derived and of what a changed rule or limit does to them; changes no figure, rule or limit.
-  described: true
+  description: TODO
+  described: false
+- id: bss:permission/product-results-explanation/approve-results-explanation
+  capability: bss:capability/product-results-explanation
+  kind: command
+  operations:
+  - bss:operation/product-results-explanation/approve-results-explanation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/product-results-explanation/list-product-results-explanations
   capability: bss:capability/product-results-explanation
   kind: query
@@ -3216,6 +3416,26 @@ permissions:
   ai_agent: none
   description: Lets a person confirm a calculated profit participation so that it is issued to the team and returned to Accounting & financial reporting; the figure feeds people's pay, so no AI agent may hold it.
   described: true
+- id: bss:permission/profit-participation-calculation/issue-profit-participation
+  capability: bss:capability/profit-participation-calculation
+  kind: command
+  operations:
+  - bss:operation/profit-participation-calculation/issue-profit-participation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/profit-participation-calculation/hand-over-rules-dispute
+  capability: bss:capability/profit-participation-calculation
+  kind: command
+  operations:
+  - bss:operation/profit-participation-calculation/hand-over-rules-dispute
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/profit-participation-calculation/read-profit-participation
   capability: bss:capability/profit-participation-calculation
   kind: query
@@ -3386,6 +3606,16 @@ permissions:
   ai_agent: unattended
   description: Give a team a like-for-like comparison of the vendor quotes it provided; the team chooses its vendor itself, and a role samples comparisons afterwards.
   described: true
+- id: bss:permission/quote-comparison/issue-corrected-quote-comparison
+  capability: bss:capability/quote-comparison
+  kind: command
+  operations:
+  - bss:operation/quote-comparison/issue-corrected-quote-comparison
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/quote-comparison/list-quote-comparisons
   capability: bss:capability/quote-comparison
   kind: query
@@ -3526,6 +3756,16 @@ permissions:
   ai_agent: with_person
   description: Send a partner contract above the delegated limits towards Management Team signature, by way of Contract support.
   described: true
+- id: bss:permission/recruiting-partner-engagement-support/request-partner-recheck
+  capability: bss:capability/recruiting-partner-engagement-support
+  kind: command
+  operations:
+  - bss:operation/recruiting-partner-engagement-support/request-partner-recheck
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/recruiting-partner-performance-review/record-partner-results
   capability: bss:capability/recruiting-partner-performance-review
   kind: command
@@ -3636,6 +3876,16 @@ permissions:
   ai_agent: none
   description: Turn down prepared renewal and exit advice so that it is not given to the team and is prepared again.
   described: true
+- id: bss:permission/renewal-and-exit-advice/issue-advice-not-ready-warning
+  capability: bss:capability/renewal-and-exit-advice
+  kind: command
+  operations:
+  - bss:operation/renewal-and-exit-advice/issue-advice-not-ready-warning
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: bss:permission/renewal-and-exit-advice/read-renewal-and-exit-advice
   capability: bss:capability/renewal-and-exit-advice
   kind: query
@@ -4786,36 +5036,6 @@ permissions:
   ai_agent: none
   description: Approve a drafted or revised work plan so that it becomes the Business Support Team's current plan.
   described: true
-- id: bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
-  capability: bss:capability/tmlu-commitment-mediation
-  kind: command
-  operations:
-  - bss:operation/tmlu-commitment-mediation/request-commitment-conflict-coaching
-  personal_data: true
-  approval: false
-  ai_agent: none
-  description: Lets a team's facilitator or TMLU steward, or the TMLU facilitator handing a matter over, ask for conflict coaching for the people concerned with an unfulfilled TMLU commitment; the request shows that a named member's commitment is in dispute and never carries the TMLU.
-  described: true
-- id: bss:permission/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
-  capability: bss:capability/tmlu-commitment-mediation
-  kind: command
-  operations:
-  - bss:operation/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
-  personal_data: true
-  approval: false
-  ai_agent: none
-  description: Lets the Conflict coach record that conflict coaching over an unfulfilled TMLU commitment took place, as a fact about named people with nothing that was said, no outcome and no TMLU content.
-  described: true
-- id: bss:permission/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
-  capability: bss:capability/tmlu-commitment-mediation
-  kind: query
-  operations:
-  - bss:operation/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
-  personal_data: true
-  approval: false
-  ai_agent: none
-  description: Lets the Conflict coach see whether a requested conflict coaching engagement over an unfulfilled TMLU commitment has been received or has taken place; it shows nothing said and no outcome.
-  described: true
 - id: bss:permission/tmlu-commitment-negotiation-support/request-facilitation
   capability: bss:capability/tmlu-commitment-negotiation-support
   kind: command
@@ -5006,6 +5226,26 @@ permissions:
   ai_agent: with_person
   description: See whether a member has a current TMLU and when it was last recorded, without seeing what it says.
   described: true
+- id: bss:permission/tmlu-record-keeping/read-commitment-facts
+  capability: bss:capability/tmlu-record-keeping
+  kind: query
+  operations:
+  - bss:operation/tmlu-record-keeping/read-commitment-facts
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/tmlu-record-keeping/record-delivered-work-evidence
+  capability: bss:capability/tmlu-record-keeping
+  kind: command
+  operations:
+  - bss:operation/tmlu-record-keeping/record-delivered-work-evidence
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/tmlu-record-keeping/record-tmlu-record-closed
   capability: bss:capability/tmlu-record-keeping
   kind: command
@@ -5126,6 +5366,46 @@ permissions:
   ai_agent: with_person
   description: Read approved trade-compliance advice for a question that was asked.
   described: true
+- id: bss:permission/training-provider-review/record-provider-results
+  capability: bss:capability/training-provider-review
+  kind: command
+  operations:
+  - bss:operation/training-provider-review/record-provider-results
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/training-provider-review/record-provider-performance-summary
+  capability: bss:capability/training-provider-review
+  kind: command
+  operations:
+  - bss:operation/training-provider-review/record-provider-performance-summary
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: bss:permission/training-provider-review/read-provider-performance-summary
+  capability: bss:capability/training-provider-review
+  kind: query
+  operations:
+  - bss:operation/training-provider-review/read-provider-performance-summary
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: bss:permission/training-provider-review/list-provider-performance-summaries
+  capability: bss:capability/training-provider-review
+  kind: query
+  operations:
+  - bss:operation/training-provider-review/list-provider-performance-summaries
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: bss:permission/unresolved-issue-handover/hand-over-unresolved-issue
   capability: bss:capability/unresolved-issue-handover
   kind: command

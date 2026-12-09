@@ -786,6 +786,7 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
+      mode_secondary: [ai-led-human-approved]
       provider: in-house
       mode_reason: "AI can analyse usage data continuously and report insights; routine usage insights are reviewed afterwards, and insights that inform a decision are approved by the Business analyst before use."
     sources: ["pt:catalog/capability/usage-analysis", "pt:catalog/contract/usage-analysis"]

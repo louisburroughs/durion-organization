@@ -103,6 +103,7 @@ operations:
     open_note: "The form of a walk for a remote workforce is open (contract open question 4); Business Support's rule on what may be shown is sent from Privacy & data protection and is not yet written (contract open question 6)."
 
   - id: "bss:operation/kaizen-and-gemba-walk-organization/issue-walk-invitation"
+    mode: ai-autonomous
     purpose: "Invite the teams to a planned walk, with its plan, so each can take part as a peer team."
     kind: command
     when_to_use: >-

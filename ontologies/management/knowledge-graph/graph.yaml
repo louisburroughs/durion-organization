@@ -1676,7 +1676,7 @@ nodes:
       status: candidate
       basis: map
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary: [deterministic, ai-led-human-approved]
       provider: in-house
       mode_reason: "Rule-based blocks and AI anomaly detection run on every transaction; a role holder reviews alerts and outcomes afterwards."
     sources: ["mgmt:catalog/capability/financial-fraud-controls", "mgmt:catalog/contract/financial-fraud-controls"]
@@ -1816,7 +1816,7 @@ nodes:
       status: candidate
       basis: proposal
       mode: ai-autonomous
-      mode_secondary: [deterministic]
+      mode_secondary: [deterministic, ai-led-human-approved]
       provider: in-house
       mode_reason: "Reconciling the provider's sales tax figures to the books is a rule; AI flags differences for periodic review."
     sources: ["mgmt:catalog/capability/sales-tax-oversight", "mgmt:catalog/contract/sales-tax-oversight"]

@@ -93,6 +93,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/profit-participation-calculator
+- id: bss:access/analytics-method-library
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/analytics-method-library/propose-review-outcome
+  - bss:permission/analytics-method-library/approve-review-outcome
+  basis: owned_by
+  roles:
+  - bss:role/analytics-methods-steward
 - id: bss:access/analytics-methods-stewardship
   label: Keeping the shared analytics methods
   description: Draft, approve and read the shared analytics methods and the goal and measure-setting method, so that teams have sound methods for their own analysis.
@@ -118,6 +128,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/analytics-methods-steward
+- id: bss:access/analytics-training-delivery
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/analytics-training-delivery/propose-review-outcome
+  - bss:permission/analytics-training-delivery/approve-review-outcome
+  basis: owned_by
+  roles:
+  - bss:role/marketing-analytics-trainer
 - id: bss:access/analytics-training-taker
   label: Analytics training taker
   description: Take approved analytics training for a team's own analysis, market intelligence or performance measures.
@@ -235,13 +255,22 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/pricing-and-budget-advisor
+- id: bss:access/budget-and-limit-guidance
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/budget-and-limit-guidance/propose-budget-and-limit-guidance
+  - bss:permission/budget-and-limit-guidance/approve-budget-and-limit-guidance
+  basis: owned_by
+  roles:
+  - bss:role/sourcing-advisor
 - id: bss:access/budget-and-limit-guidance-giving
   label: Giving budget and limit guidance
   description: Checking a team's planned buying against its budget and the published outside-buying limits, giving the guidance, and reviewing afterwards what was given.
   described: true
   permissions:
   - bss:permission/budget-and-limit-guidance/check-fit-within-budget-and-limits
-  - bss:permission/budget-and-limit-guidance/issue-budget-and-limit-guidance
   - bss:permission/budget-and-limit-guidance/list-budget-and-limit-guidance
   basis: owned_by
   roles:
@@ -750,6 +779,17 @@ access_capabilities:
   roles:
   - pt:role/business-analyst
   - pt:role/customer-insight-steward
+- id: bss:access/delegated-contract-signing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/delegated-contract-signing/record-within-limit-signature
+  - bss:permission/delegated-contract-signing/hand-over-signed-contract
+  - bss:permission/delegated-contract-signing/read-signing-record
+  basis: owned_by
+  roles:
+  - bss:role/delegated-contract-signatory
 - id: bss:access/delegated-limits-publishing
   label: Publishing the delegated limits
   description: Keeping the service catalog's delegated limits identical to what the Management Team has set.
@@ -919,6 +959,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/consensus-facilitator
+- id: bss:access/expense-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/expense-advice/propose-expense-advice
+  - bss:permission/expense-advice/approve-expense-advice
+  basis: owned_by
+  roles:
+  - bss:role/pricing-and-budget-advisor
 - id: bss:access/expense-advice-review-support
   label: Supporting the review of expense advice
   description: See the expense advice given, to check the effect on product economics it stated.
@@ -933,7 +983,6 @@ access_capabilities:
   description: Give teams expense advice, pass a team's budget on for sourcing advice, and review the advice given afterwards.
   described: true
   permissions:
-  - bss:permission/expense-advice/issue-expense-advice
   - bss:permission/expense-advice/hand-over-team-budget
   - bss:permission/expense-advice/list-expense-advice
   basis: owned_by
@@ -1010,6 +1059,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/mediator
+- id: bss:access/hiring-and-interviewing-training
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/hiring-and-interviewing-training/record-release-under-revision
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
 - id: bss:access/holder-disposal-check-and-evidence
   label: Checking and evidencing disposal as a holder of records
   description: Asking whether records in a system being retired may be disposed of, returning evidence of the holder's own disposal, and reading it.
@@ -1144,6 +1202,15 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/contract-counsel
+- id: bss:access/ip-recording
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/ip-recording/read-ip-record-for-product-portfolio-management
+  basis: owned_by
+  roles:
+  - bss:role/ip-recorder
 - id: bss:access/ip-recording-work
   label: Recording Durion's IP assets
   description: Record new IP assets with their origin, check which of the origin is third-party, read entries and review what was recorded.
@@ -1441,6 +1508,16 @@ access_capabilities:
   roles:
   - pt:role/product-marketer
   - mgmt:role/brand-communications-steward
+- id: bss:access/marketing-template-provision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/marketing-template-provision/propose-review-outcome
+  - bss:permission/marketing-template-provision/approve-review-outcome
+  basis: owned_by
+  roles:
+  - bss:role/marketing-methods-steward
 - id: bss:access/marketing-template-stewardship
   label: Keep the marketing templates
   description: Draft, revise and approve the shared marketing templates teams adapt for their products.
@@ -1472,6 +1549,16 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/marketing-methods-steward
+- id: bss:access/marketing-training-delivery
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/marketing-training-delivery/propose-review-outcome
+  - bss:permission/marketing-training-delivery/approve-review-outcome
+  basis: owned_by
+  roles:
+  - bss:role/marketing-analytics-trainer
 - id: bss:access/marketing-training-taker
   label: Marketing training taker
   description: Take approved marketing training for a team's own marketing or corporate communications.
@@ -1664,6 +1751,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-membership-coordinator
+- id: bss:access/onboarding-and-feedback-materials
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/onboarding-and-feedback-materials/record-release-under-revision
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
 - id: bss:access/onboarding-and-feedback-materials-upkeep
   label: Keeping the onboarding and feedback materials and training
   description: Draft, approve and release the onboarding and feedback materials, and record training given to teams that asked for it.
@@ -2207,6 +2303,17 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/people-practice-trainer
+- id: bss:access/people-practice-materials-feedback
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/people-practice-materials-feedback/record-materials-feedback
+  - bss:permission/people-practice-materials-feedback/record-training-gap
+  - bss:permission/people-practice-materials-feedback/read-materials-feedback
+  basis: owned_by
+  roles:
+  - bss:role/people-practice-trainer
 - id: bss:access/people-practice-materials-upkeep
   label: Keep people-practice materials current and aligned
   description: Prepare and release the hiring and interviewing materials and screening guides, check their role and pay wording against the published frameworks, prepare corrections, refer suspected framework faults, and record training delivered.
@@ -2475,12 +2582,21 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/product-economics-analyst
+- id: bss:access/product-results-explanation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/product-results-explanation/propose-results-explanation
+  - bss:permission/product-results-explanation/approve-results-explanation
+  basis: owned_by
+  roles:
+  - bss:role/product-economics-analyst
 - id: bss:access/product-results-explanation-work
   label: Explain a team's numbers and review the explanations
   description: Give teams explanations of their results and profit participation, and review afterwards the explanations that were given.
   described: true
   permissions:
-  - bss:permission/product-results-explanation/issue-product-results-explanation
   - bss:permission/product-results-explanation/list-product-results-explanations
   basis: owned_by
   roles:
@@ -2506,6 +2622,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/profit-participation-calculator
+- id: bss:access/profit-participation-calculation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/profit-participation-calculation/issue-profit-participation
+  - bss:permission/profit-participation-calculation/hand-over-rules-dispute
+  basis: owned_by
+  roles:
+  - bss:role/profit-participation-calculator
 - id: bss:access/profit-participation-calculation-support
   label: Supporting the profit participation calculation
   description: Supplying the product-level P&L the calculation starts from, running the calculation for review and reading issued figures.
@@ -2516,15 +2642,6 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/product-economics-analyst
-- id: bss:access/profit-participation-derivation-explanation
-  label: Explain how a team's profit participation was derived
-  description: Give a team the explanation of how its profit participation figure was derived under the rules in force.
-  described: true
-  permissions:
-  - bss:permission/product-results-explanation/issue-product-results-explanation
-  basis: contributes
-  roles:
-  - bss:role/profit-participation-calculator
 - id: bss:access/purchase-requirements-drafting
   label: Drafting purchase requirements for a team
   description: Prepare draft requirements and a draft request to vendors for a team that asked, make the resulting facts known for a vendor contract, and review the drafts afterwards.
@@ -2545,6 +2662,15 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/procurement-guidance-curator
+- id: bss:access/quote-comparison
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/quote-comparison/issue-corrected-quote-comparison
+  basis: owned_by
+  roles:
+  - bss:role/sourcing-advisor
 - id: bss:access/quote-comparison-help
   label: Compare quotes for a team
   description: Giving a team a like-for-like comparison of the vendor quotes it provided, and sampling comparisons after they are handed over.
@@ -2634,6 +2760,15 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - mgmt:role/compliance-officer
+- id: bss:access/recruiting-partner-engagement-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/recruiting-partner-engagement-support/request-partner-recheck
+  basis: owned_by
+  roles:
+  - bss:role/recruiting-partner-liaison
 - id: bss:access/recruiting-partner-results-tracking
   label: Track how engaged recruiting partners perform
   description: Collect each engaged partner's results, keep its performance summary up to date, and look over the summaries in the periodic review.
@@ -2662,6 +2797,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/recruiting-partner-liaison
+- id: bss:access/renewal-and-exit-advice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/renewal-and-exit-advice/issue-advice-not-ready-warning
+  basis: owned_by
+  roles:
+  - bss:role/vendor-relationship-advisor
 - id: bss:access/renewal-and-exit-advice-approval
   label: Approve renewal and exit advice
   description: Preparing, reviewing and approving or turning down renewal and exit advice before it is given to the team that asked.
@@ -3328,26 +3472,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - bss:role/bss-work-coordinator
-- id: bss:access/tmlu-commitment-conflict-coaching-conduct
-  label: Give conflict coaching over an unfulfilled TMLU commitment
-  description: The Conflict coach coaches the people concerned and keeps only the fact that the coaching took place, so that an escalation can show it as a step already taken. Nothing said, no outcome and no TMLU content is kept.
-  described: true
-  permissions:
-  - bss:permission/tmlu-commitment-mediation/record-commitment-conflict-coaching-given
-  - bss:permission/tmlu-commitment-mediation/read-commitment-conflict-coaching-status
-  basis: owned_by
-  roles:
-  - bss:role/mediator
-- id: bss:access/tmlu-commitment-conflict-coaching-request
-  label: Ask for conflict coaching over an unfulfilled TMLU commitment
-  description: A team's own role asks Business Support for conflict coaching for the people concerned once direct discussion and renegotiation have not settled a commitment. It asks for a service; nothing is approved and no TMLU is passed.
-  described: true
-  permissions:
-  - bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
-  basis: cross-team-caller
-  roles:
-  - pt:role/consensus-facilitator
-  - pt:role/tmlu-steward
 - id: bss:access/tmlu-negotiation
   label: TODO
   description: TODO
@@ -3378,6 +3502,16 @@ access_capabilities:
   basis: cross-team-caller
   roles:
   - pt:role/tmlu-steward
+- id: bss:access/tmlu-record-keeping
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - bss:permission/tmlu-record-keeping/read-commitment-facts
+  - bss:permission/tmlu-record-keeping/record-delivered-work-evidence
+  basis: owned_by
+  roles:
+  - bss:role/bss-tmlu-record-keeper
 - id: bss:access/tmlu-review-support
   label: Support teams through TMLU reviews
   description: Take a team's request for support with a member's TMLU review, remind it when a review falls due, prepare an agenda and record that the support has ended, without holding any TMLU, result or anything said.
@@ -3434,15 +3568,18 @@ access_capabilities:
   basis: contributes
   roles:
   - bss:role/contract-counsel
-- id: bss:access/unfulfilled-commitment-hand-over
-  label: Hand an unfulfilled commitment over to conflict coaching
-  description: The TMLU facilitator passes on that a commitment was not settled in a facilitated renegotiation, without the TMLU record and without anything said in the negotiation.
-  described: true
+- id: bss:access/training-provider-review
+  label: TODO
+  description: TODO
+  described: false
   permissions:
-  - bss:permission/tmlu-commitment-mediation/request-commitment-conflict-coaching
-  basis: contributes
+  - bss:permission/training-provider-review/record-provider-results
+  - bss:permission/training-provider-review/record-provider-performance-summary
+  - bss:permission/training-provider-review/read-provider-performance-summary
+  - bss:permission/training-provider-review/list-provider-performance-summaries
+  basis: owned_by
   roles:
-  - bss:role/tmlu-facilitator
+  - bss:role/people-practice-trainer
 - id: bss:access/usage-report-issuing
   label: Issue and review teams' usage reports
   description: Issue each team's usage report from recorded service usage and have the issued reports to hand when Business Support compares demand with its capacity.

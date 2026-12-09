@@ -10,7 +10,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Adopter fault notification](adopter-fault-notification.md) | Warns the teams that adopted a packaged innovation when it is found faulty after adoption, and tells them what to do about it (graph description). | draft |
 | [Adoption documentation](adoption-documentation.md) | Documents packaged innovations so that a team can understand and adopt them without the originators. | draft |
 | [Adoption support](adoption-support.md) | Helping other teams adopt a packaged innovation, driven by demonstrated value and never as an approval gate. | draft |
-| [ADR and DDR practice](adr-and-ddr-practice.md) | Maintains the practice for recording architecture and domain decisions alongside specifications (graph description). | draft |
+| [DDR practice](adr-and-ddr-practice.md) | Maintains the practice for recording domain decisions (DDRs) alongside specifications; ADR practice sits in Architecture decision practice (ADRs). | draft |
 | [ADR method and templates](adr-method-and-templates.md) | Defining how architecture decisions are recorded, with the templates and guidance teams use to record them (graph description). | draft |
 | [Advancement and transfer reporting](advancement-and-transfer-reporting.md) | Reports advancement and transfer outcomes to the Management Team, including members who are ready but have remained unselected for a long time, so the team is seen to be neither second-class nor a holding area. | draft |
 | [Advancement criteria definition](advancement-criteria-definition.md) | Defines and publishes clear criteria and paths by which a member advances. | draft |
@@ -26,6 +26,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Agent tooling from methods](agent-tooling-from-methods.md) | Turns the domain agent methods into reusable tooling that teams can run themselves (graph description). | draft |
 | [AI agent standards proposal](ai-agent-standards-proposal.md) | Proposes for approval the requirements for how product AI agents behave, how much autonomy they have and how they are checked (graph description, which also says "drafts"; see below). | draft |
 | [AI-assisted interview method](ai-assisted-interview-method.md) | Maintains the method for structured, AI-assisted interviews of domain practitioners (graph description). | draft |
+| [Ambiguity criteria writing](ambiguity-criteria-writing.md) | **Proposal; a candidate capability added by the decision of 9 December 2026 (`FINAL-SET.md` tech-040, Option A).** The role and mode below are Proposals, as that decision's condition requires. | draft |
 | [Ambiguity detection](ambiguity-detection.md) | Defines how domain agents find ambiguous or conflicting terms and rules and raise them as open questions (graph description). | draft |
 | [API documentation standards](api-documentation-standards.md) | The Technical Team can maintain the Swagger/OpenAPI documentation standards that say how product APIs are documented (graph description, meaning unchanged). | draft |
 | [Architecture demonstration](architecture-demonstration.md) | Builds working demonstrations of an architecture so that teams can judge it on demonstrated value rather than instruction (graph description, meaning unchanged). | draft |
@@ -113,7 +114,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Practitioner observation method](practitioner-observation-method.md) | Maintains the method for observing domain practitioners at work and turning observations into evidence for the domain model (graph description, meaning unchanged). | draft |
 | [Practitioner research safeguards](practitioner-research-safeguards.md) | Sets the safeguards that practitioner interviews and observation must follow (graph description). | draft |
 | [Product-ontology guideline drafting](product-ontology-guideline-drafting.md) | Drafts and revises the product-ontology guidelines that are put forward for approval as standards (graph description). | draft |
-| [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments. | draft |
+| [Product Team innovation intake](product-team-innovation-intake.md) | Receiving innovations that Product Teams discover locally and investigating them through experiments, and sending the origin team the outcome of generalization and validation with the credit back to Local innovation (open register,... | draft |
 | [Profit-share allocation](profit-share-allocation.md) | Allocating the Technical Team's agreed percentage of total company profits among its members. | draft |
 | [Progress tracking](progress-tracking.md) | Tracking the progress of the team's work and making it visible to its members. | draft |
 | [Readiness review](readiness-review.md) | Judges a member's readiness to advance or transfer against the published criteria, using the growth shown through mentoring. | draft |

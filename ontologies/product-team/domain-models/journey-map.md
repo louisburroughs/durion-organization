@@ -9,7 +9,7 @@ sources: [pt:model/domain-map]
 
 # Product Team journey map
 
-A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 727 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
+A readable view of the **candidate journeys** in [`../knowledge-graph/graph.yaml`](../knowledge-graph/graph.yaml): 130 journeys with 725 stages. A journey takes something from a trigger to an outcome, usually across subdomains and teams; it sits in the domain that answers for its outcome.
 
 The domain agents proposed these in December 2026. **None is agreed.**
 
@@ -352,7 +352,7 @@ Takes a new or changed plan, price or billing-service release to an embedded bil
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Receipt of the plan or price change | Billing service configuration, Plan and subscription design | Pricing steward, Delivery engineer |
+| 1 | Receipt of the plan or price change | Agreed price and plan handover, Plan and subscription design | Pricing steward, Delivery engineer |
 | 2 | Intake of a new billing integration release | Standard billing integration (Technical Team) | Component maintainer (Technical Team), Delivery engineer |
 | 3 | Configuration and change of the integration<br>*Gap:* The split between the team's and central billing's configuration of the billing service is not stated | Billing integration operation, Billing service configuration (Management Team) | Delivery engineer, Product engineer, Billing operations specialist (Management Team) |
 | 4 | Testing of billing behaviour | Automated testing | Product engineer, Delivery engineer |
@@ -566,7 +566,7 @@ Takes a prospect from first interest to a signed customer contract, recorded in 
 | 3 | First draft of the contract | Contract drafting (Business Support Team) | Contract counsel (Business Support Team), Account executive |
 | 4 | Negotiation of terms on the team's plans and prices<br>*Gap:* Whether a negotiated discount or non-standard term counts against the team pricing limit is not defined; the limits' values are open. | Customer terms negotiation, Contract negotiation support (Business Support Team) | Account executive, Pricing steward, Contract counsel (Business Support Team) |
 | 5 | Drafting of the contract | Contract drafting (Business Support Team), Contract template maintenance (Business Support Team) | Contract counsel (Business Support Team), Account executive |
-| 6 | Signature under delegated or Management authority<br>*Gap:* Which role holds delegated signature authority inside a Product Team is not decided; the domain map says contracts within limits are signed 'under that authority' without naming the holder. | Contract signature routing, Signature routing (Business Support Team), Above-limit contract signature (Management Team) | Account executive, Delegated contract signatory (Business Support Team) |
+| 6 | Signature under delegated or Management authority<br>*Gap:* A contract within the limit is signed by a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; above the limit Governance signs or returns reasons. Not yet recorded: which Contract support role is on the list, and the values of the limits. | Contract signature routing, Signature routing (Business Support Team), Above-limit contract signature (Management Team) | Account executive, Delegated contract signatory (Business Support Team) |
 | 7 | Recording in the contract register, with promised service levels | Customer contract register | Account executive, Customer success partner |
 | 8 | Activation of the subscription | Subscription order handling, Subscription payment terms, Billing integration operation | Pricing steward, Delivery engineer |
 | 9 | Handover of the new account | New account handover | Account executive, Customer success partner, Onboarding specialist |
@@ -582,8 +582,8 @@ Takes a customer who signs up in the product without a negotiated contract to an
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Offer of published plans and standard terms<br>*Gap:* How a customer's acceptance of standard terms online is captured and who approves the standard terms as a contract form is not set out. | Plan and subscription design, Billing service configuration, Contract template maintenance (Business Support Team) | Pricing steward, Delivery engineer, Contract counsel (Business Support Team) |
-| 2 | Trade screening of the sign-up<br>*Gap:* Whether screening of self-service sign-ups is automated in the billing or sign-up flow is not decided. | Sanctions and export screening (Management Team), Customer screening referral | Trade compliance officer (Management Team), Account executive |
+| 1 | Offer of published plans and standard terms<br>*Gap:* How a customer's acceptance of standard terms online is captured and who approves the standard terms as a contract form is not set out. | Plan and subscription design, Agreed price and plan handover, Contract template maintenance (Business Support Team) | Pricing steward, Delivery engineer, Contract counsel (Business Support Team) |
+| 2 | Trade screening of the sign-up<br>*Gap:* A self-service sign-up waits for a clear screening result before it is billed (Go-to-Market 2), and the first fee may run with no person present (Go-to-Market 4). Not yet recorded: whether the screening runs inside the sign-up or the billing flow, and whether existing customers are screened again. | Sanctions and export screening (Management Team), Customer screening referral | Trade compliance officer (Management Team), Account executive |
 | 3 | Taking of the order and payment method | Subscription order handling, Subscription payment terms, Billing operations (Management Team) | Pricing steward, Delivery engineer, Billing operations specialist (Management Team) |
 | 4 | Recording of the customer and accepted terms | Customer contract register | Account executive |
 
@@ -636,7 +636,7 @@ Sets or revises the product's prices and plans within the team pricing limit and
 | 3 | Setting of prices with pricing advice | Price setting, Pricing advice (Business Support Team), Budget and limit guidance (Business Support Team) | Pricing steward, Pricing and budget advisor (Business Support Team) |
 | 4 | Check against the team pricing limit<br>*Gap:* The pricing limit's value is not defined. | Delegated limit setting (Management Team), Delegated limits publication (Business Support Team), Service catalog publication (Business Support Team), Price setting | Pricing steward, Service catalog owner (Business Support Team) |
 | 5 | Team agreement of prices and plans | Consensus decision-making, Team decision record | Consensus facilitator, Pricing steward |
-| 6 | Configuration in the billing service | Billing service configuration, Billing integration operation, Billing service configuration (Management Team) | Pricing steward, Delivery engineer, Billing operations specialist (Management Team) |
+| 6 | Configuration in the billing service | Agreed price and plan handover, Billing integration operation, Billing service configuration (Management Team) | Pricing steward, Delivery engineer, Billing operations specialist (Management Team) |
 | 7 | Notice and migration of existing subscribers<br>*Gap:* Notice obligations depend on each contract and on the customer's state or province (open). | Subscription order handling, Contract obligation advice (Business Support Team) | Pricing steward, Customer success partner, Contract counsel (Business Support Team) |
 | 8 | Update of revenue expectations | Revenue expectation forecasting | Pricing steward, Team finance steward |
 
@@ -654,7 +654,7 @@ Brings the product's prices, plans and pricing practice back within a pricing li
 | 1 | Receipt of the new limit | Delegated limit setting (Management Team), Delegated limits publication (Business Support Team) | Service catalog owner (Business Support Team), Team governance liaison |
 | 2 | Review of current prices and plans against it | Price setting, Budget and limit guidance (Business Support Team) | Pricing steward, Pricing and budget advisor (Business Support Team) |
 | 3 | Alignment of service credit and refund practice | Service credit and refund decisions | Customer success partner, Pricing steward |
-| 4 | Agreement and carrying out of any change | Consensus decision-making, Billing service configuration | Consensus facilitator, Pricing steward, Delivery engineer |
+| 4 | Agreement and carrying out of any change | Consensus decision-making, Agreed price and plan handover | Consensus facilitator, Pricing steward, Delivery engineer |
 
 ### Changing or ending a subscription
 
@@ -721,8 +721,8 @@ Prepares the team to sell, support and explain a new product or major release an
 | --- | --- | --- | --- |
 | 1 | Intake of what is released and when | Product launch coordination, Roadmap item handoff | Product marketer, Roadmap steward |
 | 2 | Update of positioning and materials | Product positioning, Marketing materials production, Change impact tracing | Product marketer, Catalog steward |
-| 3 | Preparation of plans and prices for the release | Plan and subscription design, Billing service configuration | Pricing steward, Delivery engineer |
-| 4 | Readiness check across sales, support and education | Product launch coordination, Release planning and rollback | Product marketer, Account executive, Support specialist, Education content author |
+| 3 | Preparation of plans and prices for the release | Plan and subscription design, Agreed price and plan handover | Pricing steward, Delivery engineer |
+| 4 | Readiness check across sales, support and education | Product launch coordination, Release planning and rollback, Sales readiness confirmation | Product marketer, Account executive, Support specialist, Education content author |
 | 5 | Market launch | Campaign management, Lead generation | Product marketer |
 | 6 | Launch review | Marketing effectiveness analysis, Improvement outcome review, Product launch coordination | Business analyst, Product marketer, Roadmap steward |
 
@@ -968,8 +968,8 @@ Turns an opportunity for an existing customer to use more of the product into an
 | 1 | Identification of the expansion opportunity | Account expansion, Customer analysis | Customer success partner, Business analyst |
 | 2 | Proposal to the customer | Account expansion | Customer success partner, Account executive |
 | 3 | Agreement of expanded terms | Customer terms negotiation, Contract signature routing | Account executive |
-| 4 | Change of the subscription | Subscription order handling | Pricing steward, Customer success partner |
-| 5 | Additional setup | Customer onboarding | Onboarding specialist |
+| 4 | Additional setup | Customer onboarding | Onboarding specialist |
+| 5 | Change of the subscription | Subscription order handling | Pricing steward, Customer success partner |
 | 6 | Additional training | Customer training delivery | Education content author, Onboarding specialist |
 
 ### Customer account review cycle
@@ -1093,7 +1093,7 @@ Makes support, guides and training ready before a product launch or major releas
 | --- | --- | --- | --- |
 | 1 | Receipt of what the release changes | Product launch coordination, Release planning and rollback | Product marketer, Delivery engineer, Support specialist |
 | 2 | Preparation of guides and training | User guide and help content authoring, Customer training delivery | Education content author |
-| 3 | Readiness of support | Support service design, Ontology-grounded answering | Support specialist |
+| 3 | Readiness of support | Support service design, Ontology-grounded answering, Support launch readiness confirmation | Support specialist |
 | 4 | Confirmation of readiness to launch coordination | Product launch coordination | Support specialist, Education content author, Product marketer |
 
 ### Designing and delivering customer training
@@ -1290,10 +1290,10 @@ Corrects an approved term or rule found to be wrong and tells everything that re
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Report of the suspected error | Support issue pattern capture, Incident intake and reporting | Support specialist, Catalog steward |
-| 2 | Confirmation against evidence | Rule correctness review, Ontology rule correction method (Technical Team), Rule correctness review method (Technical Team) | Catalog steward, Practitioner researcher, Domain modeler |
+| 2 | Confirmation against evidence | Rule correctness review, Rule correctness review method (Technical Team) | Catalog steward, Practitioner researcher, Domain modeler |
 | 3 | Establishment of when the error was in force | Catalog version history | Catalog steward |
 | 4 | Handling of any product incident | Incident response | Incident coordinator, Site reliability engineer |
-| 5 | Correction of the entry | Catalog error correction, Meaning approval | Catalog steward |
+| 5 | Correction of the entry | Ontology rule correction method (Technical Team), Catalog error correction, Meaning approval | Catalog steward |
 | 6 | Regeneration of contracts and tools | Contract definition, MCP catalog generation | Contract and tool curator, Product engineer |
 | 7 | Correction of support answers and help content<br>*Gap:* Whether and how customers given a wrong answer are told is not decided. | Ontology-grounded answering, Help content currency | Support specialist, Education content author |
 | 8 | Reporting of the risk<br>*Gap:* When a catalog error counts as product risk to report to Enterprise risk is not stated. | Enterprise risk register (Management Team) | Enterprise risk officer (Management Team) |
@@ -1449,16 +1449,16 @@ Takes a product that already runs, with its code, architecture decisions, storie
 | 1 | Team decision to build the ontology<br>*Gap:* Whether building the ontology of an existing product is the team's decision alone, or follows an expectation set by the Management Team or the approved guidelines, is not stated. | Consensus decision-making, Team decision record | Consensus facilitator, Catalog steward, Domain modeler |
 | 2 | Planning of the build in the team's work | Work planning, Commitment and capacity matching | Work coordinator, Catalog steward, Domain modeler |
 | 3 | Coaching in the ontology methods | Ontology method coaching (Technical Team), Knowledge graph and catalog method (Technical Team) | Ontology methodologist (Technical Team), Domain modeler, Catalog steward |
-| 4 | Setup of the bundle, its prefix and its stewards<br>*Gap:* Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team. | Ontology bundle setup, Responsibility allocation, Consensus decision-making, IP recording (Business Support Team) | Catalog steward, Consensus facilitator, TMLU steward |
+| 4 | Setup of the bundle, its prefix and its stewards<br>*Gap:* Whether a domain steward approves alone or the team decides by consensus is not decided; the guidelines leave the approval step to each team. | Ontology bundle setup, Responsibility allocation, Consensus decision-making | Catalog steward, Consensus facilitator, TMLU steward |
 | 5 | Inventory of existing artifacts | Existing knowledge inventory, RAG source curation, Reverse engineer existing product (Technical Team) | Practitioner researcher, Domain modeler, Product engineer, Catalog steward, Ontology methodologist (Technical Team) |
-| 6 | Marking of historical and superseded material | Existing knowledge inventory, Catalog version history | Catalog steward, Practitioner researcher |
+| 6 | Marking of historical and superseded material | IP recording (Business Support Team), Existing knowledge inventory, Catalog version history | Catalog steward, Practitioner researcher |
 | 7 | Drawing of the domain map | Strategic domain modeling, Model decision record, Domain modeling and context mapping method (Technical Team), Reverse engineer existing product (Technical Team) | Domain modeler, Product engineer, Catalog steward |
 | 8 | Drawing of the context map | Bounded context mapping, Model decision record, Reverse engineer existing product (Technical Team), Domain modeling and context mapping method (Technical Team) | Domain modeler, Contract and tool curator, Product engineer |
 | 9 | Reuse of shared semantic models | Shared model registration, Model reuse compatibility assessment (Technical Team), Shared model adoption support (Technical Team) | Domain modeler, Semantic registry curator (Technical Team) |
 | 10 | Drafting of the glossary | Glossary drafting | Domain modeler, Practitioner researcher, Education content author |
 | 11 | Description of actors, roles and journeys | Actor, role and journey modeling | Domain modeler, Practitioner researcher, Product designer |
 | 12 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team), Reverse engineer existing product (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
-| 13 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, ADR and DDR practice (Technical Team), Rule proposal for stewards (Technical Team), Reverse engineer existing product (Technical Team) | Catalog steward, Domain modeler, Product engineer |
+| 13 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, DDR practice (Technical Team), Rule proposal for stewards (Technical Team), Reverse engineer existing product (Technical Team) | Catalog steward, Domain modeler, Product engineer |
 | 14 | Gathering of evidence for unsupported rules | RAG source curation, Practitioner interviews and observation, Research privacy safeguards, Evidence handoff | Practitioner researcher, Domain modeler |
 | 15 | Team agreement of the model | Consensus decision-making, Team decision record | Consensus facilitator, Domain modeler |
 | 16 | Approval of first meaning | Meaning approval, Catalog version history | Catalog steward, Domain modeler |
@@ -1494,7 +1494,7 @@ Takes an authorized product from its proposed ontology through the same build st
 | 9 | Drafting of the glossary | Glossary drafting | Domain modeler, Practitioner researcher |
 | 10 | Description of actors, roles and journeys | Actor, role and journey modeling | Domain modeler, Practitioner researcher, Product designer |
 | 11 | Organization of capabilities and writing of specifications | Capability and specification writing, Story-to-capability decomposition method (Technical Team), Gherkin acceptance criteria method (Technical Team) | Contract and tool curator, Domain modeler, Product engineer, Specification practice coach (Technical Team) |
-| 12 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, ADR and DDR practice (Technical Team), Rule proposal for stewards (Technical Team) | Catalog steward, Domain modeler, Practitioner researcher |
+| 12 | Classification of rules, decision records and state models<br>*Gap:* Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated. | Rule classification and state modeling, Model decision record, DDR practice (Technical Team), Rule proposal for stewards (Technical Team) | Catalog steward, Domain modeler, Practitioner researcher |
 | 13 | Team agreement of the model<br>*Gap:* The guidelines do not yet say what agreement a product's model needs before meaning is approved, or who in the team gives it. | Consensus decision-making, Team decision record | Consensus facilitator, Domain modeler |
 | 14 | Approval of first meaning | Evidence handoff, Meaning approval, Catalog version history | Catalog steward, Practitioner researcher |
 | 15 | Building of the knowledge graph<br>*Gap:* The node and edge types guide 8 proposes for product graphs are not yet agreed with the Technical Team or added to the schema. | Knowledge graph authoring, Ontology consistency checking (Technical Team) | Domain modeler, Catalog steward, Ontology quality toolsmith (Technical Team) |
@@ -1938,11 +1938,11 @@ Once the Management Team closes a period, the team reads and interprets its prod
 
 ### Identifying and reporting the product's financial risks
 
-The team identifies financial risks in its budget, forecast and P&L, agrees a response and reports them to the Management Team's enterprise risk register.
+The team identifies financial risks in its budget, forecast and P&L, agrees a response and gives them as an input to the team's one risk report to Enterprise risk.
 
 - **Kind:** cycle
 - **Trigger:** A budget, forecast or P&L review reveals a financial risk, or a risk-reporting point comes round
-- **Outcome:** The risk and the team's response are recorded in the enterprise risk register
+- **Outcome:** The risk and the team's response are an input to the team's one risk report to Enterprise risk
 - **Leads to:** Management: enterprise risk assessment and treatment
 
 | # | Stage | Capabilities | Roles |
@@ -1950,7 +1950,7 @@ The team identifies financial risks in its budget, forecast and P&L, agrees a re
 | 1 | Identification of financial risks | Financial risk reporting, Budget tracking and variance, Product P&L review | Team finance steward, Team purchasing coordinator |
 | 2 | Advice on the risk | Budget planning advice (Business Support Team) | Pricing and budget advisor (Business Support Team) |
 | 3 | Agreement of the response and of what to report | Consensus decision-making, Team decision record | Consensus facilitator, Team finance steward |
-| 4 | Recording in the enterprise risk register<br>*Gap:* Financial risk reporting by the team is a proposal capability; no agreed link carries it in the Product Team context map yet. | Enterprise risk register (Management Team), Risk assessment and treatment (Management Team) | Enterprise risk officer (Management Team) |
+| 4 | Input to the team's risk report | Team risk reporting | Work coordinator, Team finance steward |
 
 ### Allocating the team's profit share
 
@@ -1981,7 +1981,7 @@ The team sets its bonus structure within corporate rules and passes the resultin
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Reading of the corporate bonus and pay rules | Role and pay frameworks (Management Team), Role and pay framework alignment (Business Support Team) | People and pay framework steward (Management Team), Profit participation steward |
+| 1 | Reading of the corporate bonus and pay rules | Role and pay frameworks (Management Team), Role and pay framework alignment (Business Support Team), Corporate bonus rule setting (Management Team) | People and pay framework steward (Management Team), Profit participation steward |
 | 2 | Design or update of the bonus structure | Bonus structure design, Responsibility allocation | Profit participation steward, Membership coordinator, TMLU steward |
 | 3 | Agreement of the standing bonus structure by consensus | Consensus decision-making, Team decision record | Consensus facilitator, Profit participation steward |
 | 4 | Submission of bonus allocations for payout | Bonus payout (Management Team), Payroll processing (Management Team), Payroll tax withholding (Management Team), Bonus structure design | Profit participation steward, Payroll and benefits administrator (Management Team) |
@@ -2070,7 +2070,7 @@ When a team vendor fails, ends its service or is not renewed, the team replaces 
 | 2 | Activation of the exit plan and choice of replacement | Team vendor exit planning, Renewal and exit advice (Business Support Team), Sourcing options advice (Business Support Team), Build-or-buy evaluation (Technical Team) | Team purchasing coordinator, Team finance steward, Sourcing advisor (Business Support Team), Sourcing analyst (Technical Team) |
 | 3 | Contracting of the replacement | Outside service contracting | Team purchasing coordinator |
 | 4 | Return of data and closure of the contract | Contract ending and transfer support (Business Support Team), Customer environment and data migration | Contract counsel (Business Support Team), Delivery engineer, Team purchasing coordinator |
-| 5 | Report of supplier risk | Supplier risk and exit planning (Management Team), Enterprise risk register (Management Team) | Corporate buyer (Management Team), Enterprise risk officer (Management Team) |
+| 5 | Input to the team's risk report | Supplier risk and exit planning (Management Team), Team risk reporting | Team purchasing coordinator, Work coordinator |
 | 6 | Retention of vendor and purchase records | Retention schedule management (Business Support Team), Records disposal (Business Support Team) | Records manager (Business Support Team) |
 
 ### Resolving a dispute with a team vendor
@@ -2180,7 +2180,7 @@ Fits a change the team did not choose (a mandatory cross-team change, a retired 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Receipt of the change | Mandatory cross-team change coordination (Management Team), Model provider watch (Technical Team), Standards publication and versioning (Management Team) | Standards steward (Management Team), Model provider watcher (Technical Team), Team governance liaison |
-| 2 | Assessment of the effect on the product | Change impact tracing, Production AI agent oversight | Product engineer, Site reliability engineer, Roadmap steward |
+| 2 | Assessment of the effect on the product | Production AI agent oversight, Imposed change assessment | Product engineer, Site reliability engineer, Roadmap steward |
 | 3 | Re-prioritization of the roadmap | Roadmap prioritization, Consensus decision-making | Roadmap steward, Consensus facilitator |
 | 4 | Request for an exception, where needed | Standards exception and non-conformance handling (Management Team), Standards exception advice (Technical Team) | Standards steward (Management Team), Standards proposer (Technical Team) |
 | 5 | Planning of the change | Mandatory change planning, Roadmap item handoff | Work coordinator, Roadmap steward |
@@ -2207,7 +2207,7 @@ Takes an innovation discovered while building or running the product to the Tech
 
 - **Kind:** lifecycle
 - **Trigger:** A member notices a new technique, tool or pattern while building or running the product
-- **Outcome:** The innovation is recorded, tried and handed to the Technical Team, and the team learns whether it was generalized and adopted
+- **Outcome:** The innovation is recorded, tried and handed to the Technical Team, which reports the outcome and the credit back through its own journey
 - **Comes from:** Product Development: building and running the product
 - **Leads to:** Technical Team: generalization and dissemination of innovations; Product Evolution: new product proposal, when the innovation points beyond the product
 
@@ -2218,8 +2218,6 @@ Takes an innovation discovered while building or running the product to the Tech
 | 3 | Small-scale trial | Local innovation trials, Sandbox environment provisioning | Innovation liaison, Product engineer, Delivery engineer |
 | 4 | Recording of intellectual property<br>*Gap:* When a local innovation needs to be recorded as Durion IP is not decided. | IP recording (Business Support Team) | IP recorder (Business Support Team), Innovation liaison |
 | 5 | Handoff to the Technical Team | Innovation sharing, Product Team innovation intake (Technical Team) | Innovation liaison, Innovation generalizer (Technical Team) |
-| 6 | Generalization and packaging | Innovation generalization (Technical Team), Reuse readiness assessment (Technical Team), Innovation packaging (Technical Team) | Innovation generalizer (Technical Team), Innovation disseminator (Technical Team) |
-| 7 | Report of adoption back to the originating team | Innovation adoption reporting (Technical Team) | Innovation disseminator (Technical Team), Innovation liaison |
 
 ### Proposing a new product or ontology
 
@@ -2375,6 +2373,7 @@ Carries out a retirement the Management Team has decided, so customers are notif
 
 ## Capabilities in no journey
 
-1 of this team's 177 capabilities are used by no journey of any team:
+2 of this team's 182 capabilities are used by no journey of any team:
 
 - **Vendor data recovery** (DevOps)
+- **Plan service level confirmation** (SRE)

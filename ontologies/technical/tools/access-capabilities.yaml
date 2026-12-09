@@ -512,6 +512,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/ambiguity-criteria-writing
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/ambiguity-criteria-writing/propose-ambiguity-criteria
+  - tech:permission/ambiguity-criteria-writing/approve-ambiguity-criteria
+  - tech:permission/ambiguity-criteria-writing/decline-ambiguity-criteria
+  - tech:permission/ambiguity-criteria-writing/read-ambiguity-criteria
+  basis: owned_by
+  roles:
+  - tech:role/ontology-methodologist
 - id: tech:access/ambiguity-detection-method-approval
   label: Approve or decline the ambiguity-detection method
   description: Decide whether a drafted version of the ambiguity-detection method is made available to Product Teams.
@@ -679,6 +691,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/capability-assessor
+- id: tech:access/backup-and-recovery-practice
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/backup-and-recovery-practice/propose-backup-recovery-requirements
+  basis: owned_by
+  roles:
+  - tech:role/reliability-practice-engineer
 - id: tech:access/backup-recovery-practice-acceptance
   label: Accepting backup and recovery practice
   description: Deciding whether a drafted backup and recovery practice is offered to every Product Team, and seeing what is offered.
@@ -1715,6 +1736,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/innovation-generalizer
+- id: tech:access/innovation-packaging
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/innovation-packaging/propose-package-correction
+  - tech:permission/innovation-packaging/withdraw-package
+  basis: owned_by
+  roles:
+  - tech:role/innovation-disseminator
 - id: tech:access/interview-method-agent-input
   label: Contribute the agent side of the interview method
   description: Draft revisions that say what interview agents need of the method, and read the method agents are built on.
@@ -1791,6 +1822,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/tmlu-steward
+- id: tech:access/learning-effectiveness-review
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/learning-effectiveness-review/record-member-feedback
+  basis: owned_by
+  roles:
+  - tech:role/capability-assessor
 - id: tech:access/licence-record-keeping
   label: Keep licence records
   description: Keep the approved licence assessments behind recommended components, show them on request and dispose of them under the retention rules.
@@ -1824,6 +1864,16 @@ access_capabilities:
   - tech:role/sourcing-analyst
   - pt:role/product-engineer
   - pt:role/delivery-engineer
+- id: tech:access/mandatory-change-tooling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/mandatory-change-tooling/issue-late-tooling-notice
+  - tech:permission/mandatory-change-tooling/read-tooling-check-result
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/mandatory-change-tooling-supply
   label: Supply tooling for mandatory changes
   description: Draft, approve or decline, and make available the pipeline tooling with which teams make a declared mandatory change and show it is done.
@@ -2223,6 +2273,15 @@ access_capabilities:
   basis: contributes
   roles:
   - tech:role/reliability-practice-engineer
+- id: tech:access/monitoring-tooling-provision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/monitoring-tooling-provision/issue-fault-warning
+  basis: owned_by
+  roles:
+  - tech:role/observability-tooling-engineer
 - id: tech:access/monitoring-tooling-reading
   label: Find monitoring tooling
   description: See which monitoring tooling a Product Team can install and operate for its own product, or which tooling agent trail tooling is fitted to.
@@ -2636,6 +2695,15 @@ access_capabilities:
   roles:
   - tech:role/api-contract-steward
   - tech:role/observability-tooling-engineer
+- id: tech:access/pipeline-tooling-provision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/pipeline-tooling-provision/issue-fault-warning
+  basis: owned_by
+  roles:
+  - tech:role/pipeline-tooling-engineer
 - id: tech:access/pipeline-tooling-release-management
   label: Building and releasing pipeline tooling
   description: Draft, approve or decline, and make available releases of pipeline tooling and their practices for the Product Teams.
@@ -2757,6 +2825,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/practitioner-research-methodologist
+- id: tech:access/product-team-innovation-intake
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/product-team-innovation-intake/hand-over-outcome-and-credit
+  basis: owned_by
+  roles:
+  - tech:role/technology-researcher
 - id: tech:access/product-team-ontology-method-use
   label: Use the ontology methods in a Product Team
   description: Read the approved methods and get method guidance while building the team's own ontology.
@@ -3113,6 +3190,15 @@ access_capabilities:
   - tech:permission/research-method-piloting/propose-pilot-assessment
   - tech:permission/research-method-piloting/record-pilot-result
   - tech:permission/research-method-piloting/read-pilot-result
+  basis: owned_by
+  roles:
+  - tech:role/practitioner-research-methodologist
+- id: tech:access/research-method-piloting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/research-method-piloting/request-pilot-host
   basis: owned_by
   roles:
   - tech:role/practitioner-research-methodologist
@@ -3527,7 +3613,6 @@ access_capabilities:
   described: true
   permissions:
   - tech:permission/standard-billing-integration/propose-integration-change
-  - tech:permission/standard-billing-integration/approve-integration-change
   - tech:permission/standard-billing-integration/decline-integration-change
   - tech:permission/standard-billing-integration/publish-integration-release
   - tech:permission/standard-billing-integration/read-integration-release

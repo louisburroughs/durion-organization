@@ -161,6 +161,7 @@ operations:
     open_note: ""
 
   - id: "mgmt:operation/sales-tax-oversight/record-sales-tax-difference-decision"
+    mode: ai-led-human-approved
     purpose: "Record Tax & statutory filings' decision on a flagged sales tax difference, so that the books or the billing service configuration may then be corrected."
     kind: command
     when_to_use: >-
@@ -196,6 +197,11 @@ operations:
         - "mgmt:role/financial-controller"
       ai_agent: none
       on_behalf_of: required
+    approval:
+      required: true
+      approver: "the role in Tax & statutory filings that decides (a parked role question)"
+      moment: before_effect
+      what_is_approved: "The decision on the difference is the approval before any correction takes effect (Finance & Investor Relations 13). It is shown as the capability's ai-led-human-approved secondary mode, following open register item mgmt-082."
     open: true
     open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 13). Which role in Tax & statutory filings decides is parked as a role question; the Financial controller is shown as a candidate caller only."
 

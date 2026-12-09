@@ -38,6 +38,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Data loss recovery support](data-loss-recovery-support.md) | Helps a Product Team establish what customer data was lost or corrupted inside its product without a security breach, who owns it and what state it should be restored to, and helps prepare the account of actions taken that goes to the... | draft |
 | [Data protection impact checks](data-protection-impact-checks.md) | Checks a planned product feature, process or vendor for privacy impact and helps the team design a compliant path. | draft |
 | [Data quality management](data-quality-management.md) | Defines quality expectations for business data, and tracks and follows up on quality problems with the data's owners (graph description, candidate). | draft |
+| [Delegated contract signing](delegated-contract-signing.md) | A person holding a Contract support role on Governance's list of signatories signs, for the corporation, a final contract that the check found within the delegated signature limit, and hands the signed result to the team that asked. | draft |
 | [Delegated limits publication](delegated-limits-publication.md) | Publishing in the service catalog the limits the Management Team sets for outside buying, delegated contract signature and team pricing, the last of which also covers service credits and refunds. | draft |
 | [Demand and capacity planning](demand-and-capacity-planning.md) | Turning usage into a view of demand so Business Support can plan where its capacity is needed. | draft |
 | [Conflict coaching](disagreement-mediation.md) | Coaches the people in a disagreement and advises them on ways through it, so they reach their own resolution. | draft |
@@ -80,6 +81,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Operating budget management](operating-budget-management.md) | Setting and managing the Business Support Team's own operating budget. | draft |
 | [Out-of-hours security response](out-of-hours-security-response.md) | Keeps someone reachable outside working hours to receive a security alert or report and start the incident response (graph description, candidate). | draft |
 | [Outside counsel engagement](outside-counsel-engagement.md) | Obtains specialist advice from external law firms and translates it into Durion's own terms, apart from counsel for disputes and litigation, which is instructed from the Management Team's Disputes & claims. | draft |
+| [People-practice materials feedback](people-practice-materials-feedback.md) | Collects feedback on the people-practice materials from teams and screeners, and identifies the training gaps that feedback shows. | draft |
 | [Personal data inventory](personal-data-inventory.md) | Keeps a record of the personal data each product and corporate process holds, whose data it is and which jurisdictions it falls under, so privacy checks and breach decisions start from known facts (graph description, candidate). | draft |
 | [Policy non-conformance handling](policy-non-conformance-handling.md) | Records where a team cannot yet meet a security or privacy policy, assesses the risk that leaves open and works out with the team a path to meeting it. | draft |
 | [Post-incident review](post-incident-review.md) | Reviews each security incident afterwards and feeds lessons back into policy, risk assessment and team practice (graph description, candidate). | draft |
@@ -134,7 +136,6 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Team risk reporting](team-risk-reporting.md) | Identifying the risks to the Business Support Team's own delivery and budget and reporting them to the Management Team's enterprise risk owner. | draft |
 | [Team usage reporting](team-usage-reporting.md) | Reporting each team's service usage back to it transparently. | draft |
 | [Team work planning](team-work-planning.md) | Planning and coordinating the Business Support Team's own work. | draft |
-| [TMLU commitment conflict coaching](tmlu-commitment-mediation.md) | Coaches and advises the people concerned when a TMLU commitment is not fulfilled, after direct discussion and renegotiation, so they settle it themselves. | draft |
 | [TMLU commitment negotiation support](tmlu-commitment-negotiation-support.md) | Facilitates the negotiation of TMLU commitments between a member and the team; the team keeps the record. | draft |
 | [TMLU needs identification](tmlu-needs-identification.md) | Supports a team in identifying the needs its members' TMLUs must cover. | draft |
 | [TMLU negotiation](tmlu-negotiation.md) | Negotiating each member's Team Member Letter of Understanding (TMLU) with the rest of the team. | draft |
@@ -142,6 +143,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [TMLU record keeping](tmlu-record-keeping.md) | Keeping the Business Support Team's own TMLU records, outside this repository, and carrying out the retention rules and legal holds that apply to them. | draft |
 | [TMLU review](tmlu-review.md) | Reviewing each Business Support Team member's TMLU commitments periodically and renegotiating those that no longer fit (graph description). | draft |
 | [Trade compliance advice](trade-compliance-advice.md) | Advises the Management Team's compliance owner and Product Teams on the sanctions and export-control constraints that apply, including how a team classifies its own product. | draft |
+| [Training provider review](training-provider-review.md) | Tracks how outside training providers perform against set measures, so that adoption, renewal and exit rest on results. | draft |
 | [Unresolved issue handover](unresolved-issue-handover.md) | Passes a collective issue that the people could not settle with conflict coaching on to consensus facilitation, without passing on what was said. | draft |
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor dependency advice](vendor-dependency-advice.md) | Advising a Product Team on spotting the vendors its product cannot run without and on preparing for the loss of one: a fallback source, the return of its data and a planned way out. | draft |

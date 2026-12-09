@@ -46,6 +46,36 @@ permissions:
   ai_agent: with_person
   description: See whether a contract passed on for signature is signed, returned or still awaiting a decision, and who signed.
   described: true
+- id: mgmt:permission/above-limit-price-decision/propose-price-review
+  capability: mgmt:capability/above-limit-price-decision
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-price-decision/propose-price-review
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/above-limit-price-decision/approve-price-exception
+  capability: mgmt:capability/above-limit-price-decision
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-price-decision/approve-price-exception
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/above-limit-price-decision/decline-price-exception
+  capability: mgmt:capability/above-limit-price-decision
+  kind: command
+  operations:
+  - mgmt:operation/above-limit-price-decision/decline-price-exception
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/accounting-policy-maintenance/propose-accounting-policy
   capability: mgmt:capability/accounting-policy-maintenance
   kind: command
@@ -666,6 +696,36 @@ permissions:
   ai_agent: unattended
   description: Lets the holder read the corporate business model in force; it holds no personal data.
   described: true
+- id: mgmt:permission/calculated-allocation-confirmation/check-allocation-against-books
+  capability: mgmt:capability/calculated-allocation-confirmation
+  kind: query
+  operations:
+  - mgmt:operation/calculated-allocation-confirmation/check-allocation-against-books
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/calculated-allocation-confirmation/approve-calculated-allocation
+  capability: mgmt:capability/calculated-allocation-confirmation
+  kind: command
+  operations:
+  - mgmt:operation/calculated-allocation-confirmation/approve-calculated-allocation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/calculated-allocation-confirmation/decline-calculated-allocation
+  capability: mgmt:capability/calculated-allocation-confirmation
+  kind: command
+  operations:
+  - mgmt:operation/calculated-allocation-confirmation/decline-calculated-allocation
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/capital-allocation/read-funding-envelopes
   capability: mgmt:capability/capital-allocation
   kind: query
@@ -1082,7 +1142,7 @@ permissions:
   operations:
   - mgmt:operation/company-software-administration/propose-software-setup
   personal_data: true
-  approval: true
+  approval: false
   ai_agent: unattended
   description: Lets the holder prepare which company software is set up for a new employee, for approval; sets nothing up.
   described: true
@@ -1112,7 +1172,7 @@ permissions:
   operations:
   - mgmt:operation/company-software-administration/record-software-setup
   personal_data: true
-  approval: true
+  approval: false
   ai_agent: unattended
   description: Lets the holder carry out an approved set-up and record that a new employee has the company software; grants no access and buys nothing.
   described: true
@@ -1466,6 +1526,86 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see the approved status of tested controls, never a draft result.
   described: true
+- id: mgmt:permission/controller-fraud-outside-investigation/hand-over-engagement-request
+  capability: mgmt:capability/controller-fraud-outside-investigation
+  kind: command
+  operations:
+  - mgmt:operation/controller-fraud-outside-investigation/hand-over-engagement-request
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/controller-fraud-outside-investigation/issue-investigator-instruction
+  capability: mgmt:capability/controller-fraud-outside-investigation
+  kind: command
+  operations:
+  - mgmt:operation/controller-fraud-outside-investigation/issue-investigator-instruction
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/controller-fraud-outside-investigation/record-investigation-findings
+  capability: mgmt:capability/controller-fraud-outside-investigation
+  kind: command
+  operations:
+  - mgmt:operation/controller-fraud-outside-investigation/record-investigation-findings
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/controller-fraud-outside-investigation/hand-over-investigation-findings
+  capability: mgmt:capability/controller-fraud-outside-investigation
+  kind: command
+  operations:
+  - mgmt:operation/controller-fraud-outside-investigation/hand-over-investigation-findings
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/controller-fraud-outside-investigation/read-investigation
+  capability: mgmt:capability/controller-fraud-outside-investigation
+  kind: query
+  operations:
+  - mgmt:operation/controller-fraud-outside-investigation/read-investigation
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-bonus-rule-setting/propose-bonus-rules
+  capability: mgmt:capability/corporate-bonus-rule-setting
+  kind: command
+  operations:
+  - mgmt:operation/corporate-bonus-rule-setting/propose-bonus-rules
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-bonus-rule-setting/record-decided-bonus-rules
+  capability: mgmt:capability/corporate-bonus-rule-setting
+  kind: command
+  operations:
+  - mgmt:operation/corporate-bonus-rule-setting/record-decided-bonus-rules
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/corporate-bonus-rule-setting/read-bonus-rules
+  capability: mgmt:capability/corporate-bonus-rule-setting
+  kind: query
+  operations:
+  - mgmt:operation/corporate-bonus-rule-setting/read-bonus-rules
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/corporate-brand-stewardship/propose-brand-change
   capability: mgmt:capability/corporate-brand-stewardship
   kind: command
@@ -1782,8 +1922,8 @@ permissions:
   operations:
   - mgmt:operation/corporate-records-keeping/record-official-mail-item
   personal_data: true
-  approval: true
-  ai_agent: with_person
+  approval: false
+  ai_agent: unattended
   description: Lets the holder record that a lawsuit, notice or other official mail was received for the corporation and pass it to the subdomain that must act; the item may hold personal data.
   described: true
 - id: mgmt:permission/corporate-records-keeping/read-corporate-record
@@ -2216,6 +2356,26 @@ permissions:
   ai_agent: none
   description: Lets the Disputes and claims coordinator record a person's decision that the corporation settles a dispute on stated terms or withdraws; never used by an AI agent.
   described: true
+- id: mgmt:permission/dispute-settlement-and-resolution/hand-over-above-limit-settlement
+  capability: mgmt:capability/dispute-settlement-and-resolution
+  kind: command
+  operations:
+  - mgmt:operation/dispute-settlement-and-resolution/hand-over-above-limit-settlement
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/dispute-settlement-and-resolution/request-service-credit-decision
+  capability: mgmt:capability/dispute-settlement-and-resolution
+  kind: command
+  operations:
+  - mgmt:operation/dispute-settlement-and-resolution/request-service-credit-decision
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/dispute-settlement-and-resolution/record-dispute-outcome
   capability: mgmt:capability/dispute-settlement-and-resolution
   kind: command
@@ -2356,6 +2516,26 @@ permissions:
   ai_agent: none
   description: Record a binding decision made during a declared emergency and the teams it binds; the record may hold facts about people.
   described: true
+- id: mgmt:permission/emergency-declaration-and-coordination/record-joined-referral
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/record-joined-referral
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/emergency-declaration-and-coordination/record-emergency-closure
+  capability: mgmt:capability/emergency-declaration-and-coordination
+  kind: command
+  operations:
+  - mgmt:operation/emergency-declaration-and-coordination/record-emergency-closure
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/emergency-declaration-and-coordination/hand-over-emergency-loss-notice
   capability: mgmt:capability/emergency-declaration-and-coordination
   kind: command
@@ -2886,6 +3066,26 @@ permissions:
   ai_agent: none
   description: Decline a prepared change to the finance system's configuration so that the system keeps what it held.
   described: true
+- id: mgmt:permission/finance-system-configuration/record-configuration-change-test
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/record-configuration-change-test
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
+- id: mgmt:permission/finance-system-configuration/withdraw-configuration-change
+  capability: mgmt:capability/finance-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/finance-system-configuration/withdraw-configuration-change
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/financial-fraud-controls/record-transaction-check
   capability: mgmt:capability/financial-fraud-controls
   kind: command
@@ -2916,6 +3116,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the fraud alerts raised and what became of each, which may point at people.
   described: true
+- id: mgmt:permission/financial-fraud-controls/issue-held-transaction-release
+  capability: mgmt:capability/financial-fraud-controls
+  kind: command
+  operations:
+  - mgmt:operation/financial-fraud-controls/issue-held-transaction-release
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/financial-fraud-investigation/record-investigation
   capability: mgmt:capability/financial-fraud-investigation
   kind: command
@@ -3006,6 +3216,36 @@ permissions:
   ai_agent: with_person
   description: May record what was given to the outside auditor in answer to a request; may show accounting records that name persons.
   described: true
+- id: mgmt:permission/financing-counsel-instruction/propose-financing-counsel-instruction
+  capability: mgmt:capability/financing-counsel-instruction
+  kind: command
+  operations:
+  - mgmt:operation/financing-counsel-instruction/propose-financing-counsel-instruction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/financing-counsel-instruction/issue-financing-counsel-instruction
+  capability: mgmt:capability/financing-counsel-instruction
+  kind: command
+  operations:
+  - mgmt:operation/financing-counsel-instruction/issue-financing-counsel-instruction
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/financing-counsel-instruction/hand-over-financing-dispute
+  capability: mgmt:capability/financing-counsel-instruction
+  kind: command
+  operations:
+  - mgmt:operation/financing-counsel-instruction/hand-over-financing-dispute
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/fixed-asset-accounting/record-asset-acquisition
   capability: mgmt:capability/fixed-asset-accounting
   kind: command
@@ -3196,6 +3436,36 @@ permissions:
   ai_agent: with_person
   description: Ask Records management & retention to place a legal hold for an inquiry, also on behalf of Tax & statutory filings.
   described: true
+- id: mgmt:permission/government-inquiry-response/request-legal-hold-widening
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/request-legal-hold-widening
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/government-inquiry-response/request-legal-hold-release
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/request-legal-hold-release
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/government-inquiry-response/request-inquiry-counsel
+  capability: mgmt:capability/government-inquiry-response
+  kind: command
+  operations:
+  - mgmt:operation/government-inquiry-response/request-inquiry-counsel
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/government-inquiry-response/request-facts-and-records
   capability: mgmt:capability/government-inquiry-response
   kind: command
@@ -3326,6 +3596,16 @@ permissions:
   ai_agent: unattended
   description: Lets the holder prepare a change that loads the published base pay rates into the HR/payroll system. Nothing takes effect until the change is approved.
   described: true
+- id: mgmt:permission/hr-payroll-system-configuration/record-configuration-change-test
+  capability: mgmt:capability/hr-payroll-system-configuration
+  kind: command
+  operations:
+  - mgmt:operation/hr-payroll-system-configuration/record-configuration-change-test
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/hr-payroll-system-configuration/approve-rate-load
   capability: mgmt:capability/hr-payroll-system-configuration
   kind: command
@@ -4246,6 +4526,56 @@ permissions:
   ai_agent: none
   description: Record that a Management Team member and the rest of the team have agreed the member's TMLU and keep it in the team's own TMLU records.
   described: true
+- id: mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/record-agreed-member-tmlu
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/member-tmlu-record-keeping/check-member-tmlu-record
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: query
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/check-member-tmlu-record
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-record-closed
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-legal-hold
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/record-member-tmlu-legal-hold
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: command
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/dispose-member-tmlu-record
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/new-hire-intake/record-selected-hire
   capability: mgmt:capability/new-hire-intake
   kind: command
@@ -4416,6 +4746,16 @@ permissions:
   ai_agent: unattended
   description: See whether a customer's service is stopped or has been resumed for non-payment; a Product Team sees only its own customers.
   described: true
+- id: mgmt:permission/non-payment-service-stop/record-subscription-end
+  capability: mgmt:capability/non-payment-service-stop
+  kind: command
+  operations:
+  - mgmt:operation/non-payment-service-stop/record-subscription-end
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/obligations-register-publication/hand-over-identification-request
   capability: mgmt:capability/obligations-register-publication
   kind: command
@@ -4626,6 +4966,16 @@ permissions:
   ai_agent: with_person
   description: May hand a committed investor and the investor record over to Existing investor relations.
   described: true
+- id: mgmt:permission/offering-filings/hand-over-regulator-inquiry
+  capability: mgmt:capability/offering-filings
+  kind: command
+  operations:
+  - mgmt:operation/offering-filings/hand-over-regulator-inquiry
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/operating-procedure-documentation/read-operating-rule
   capability: mgmt:capability/operating-procedure-documentation
   kind: query
@@ -4986,36 +5336,16 @@ permissions:
   ai_agent: unattended
   description: Lets the holder see whether a pay for a published role is the published rate for that role, for a named employee's role; it changes nothing.
   described: true
-- id: mgmt:permission/pay-and-reward-decisions/propose-pay-and-reward-decision
+- id: mgmt:permission/pay-and-reward-decisions/record-pay-and-reward-decision
   capability: mgmt:capability/pay-and-reward-decisions
   kind: command
   operations:
-  - mgmt:operation/pay-and-reward-decisions/propose-pay-and-reward-decision
+  - mgmt:operation/pay-and-reward-decisions/record-pay-and-reward-decision
   personal_data: true
-  approval: true
+  approval: false
   ai_agent: unattended
-  description: Lets the holder (or an AI agent acting for the holder) prepare a pay and reward decision about an employee, within the published pay rates, for a person to approve; nothing is paid on a proposal. Touches personal data.
-  described: true
-- id: mgmt:permission/pay-and-reward-decisions/approve-pay-and-reward-decision
-  capability: mgmt:capability/pay-and-reward-decisions
-  kind: command
-  operations:
-  - mgmt:operation/pay-and-reward-decisions/approve-pay-and-reward-decision
-  personal_data: true
-  approval: true
-  ai_agent: none
-  description: Lets the holder, a person and never an AI agent, approve a pay and reward decision about an employee so that payroll pays it. Touches personal data.
-  described: true
-- id: mgmt:permission/pay-and-reward-decisions/decline-pay-and-reward-decision
-  capability: mgmt:capability/pay-and-reward-decisions
-  kind: command
-  operations:
-  - mgmt:operation/pay-and-reward-decisions/decline-pay-and-reward-decision
-  personal_data: true
-  approval: true
-  ai_agent: none
-  description: Lets the holder, a person and never an AI agent, decline a proposed pay and reward decision so that it is not paid. Touches personal data.
-  described: true
+  description: TODO
+  described: false
 - id: mgmt:permission/payment-dispute-handling/read-payment-dispute
   capability: mgmt:capability/payment-dispute-handling
   kind: query
@@ -5306,6 +5636,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder submit to the securities regulators a periodic disclosure that is approved and has passed the disclosure gate.
   described: true
+- id: mgmt:permission/periodic-regulatory-disclosure/hand-over-regulator-inquiry
+  capability: mgmt:capability/periodic-regulatory-disclosure
+  kind: command
+  operations:
+  - mgmt:operation/periodic-regulatory-disclosure/hand-over-regulator-inquiry
+  personal_data: true
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/pre-employment-background-check/hand-over-check-request
   capability: mgmt:capability/pre-employment-background-check
   kind: command
@@ -6166,6 +6506,46 @@ permissions:
   ai_agent: with_person
   description: Read the approved report of the risk position against the risk appetite; never a draft and never a fact about one person.
   described: true
+- id: mgmt:permission/risk-appetite-setting/propose-risk-appetite
+  capability: mgmt:capability/risk-appetite-setting
+  kind: command
+  operations:
+  - mgmt:operation/risk-appetite-setting/propose-risk-appetite
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-appetite-setting/request-risk-appetite-approval
+  capability: mgmt:capability/risk-appetite-setting
+  kind: command
+  operations:
+  - mgmt:operation/risk-appetite-setting/request-risk-appetite-approval
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-appetite-setting/record-approved-risk-appetite
+  capability: mgmt:capability/risk-appetite-setting
+  kind: command
+  operations:
+  - mgmt:operation/risk-appetite-setting/record-approved-risk-appetite
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/risk-appetite-setting/read-risk-appetite
+  capability: mgmt:capability/risk-appetite-setting
+  kind: query
+  operations:
+  - mgmt:operation/risk-appetite-setting/read-risk-appetite
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/risk-assessment-and-treatment/record-risk-assessment
   capability: mgmt:capability/risk-assessment-and-treatment
   kind: command
@@ -6356,6 +6736,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder see the sales tax checks recorded for a period, their results and the differences flagged.
   described: true
+- id: mgmt:permission/sales-tax-oversight/record-sales-tax-difference-decision
+  capability: mgmt:capability/sales-tax-oversight
+  kind: command
+  operations:
+  - mgmt:operation/sales-tax-oversight/record-sales-tax-difference-decision
+  personal_data: false
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/sanctions-and-export-screening/record-party-screening
   capability: mgmt:capability/sanctions-and-export-screening
   kind: command
@@ -6636,6 +7026,16 @@ permissions:
   ai_agent: unattended
   description: Lets the holder put forward a change to the list of who may sign or to the bank mandate when people, roles or delegations change; the list does not change until the proposal is approved.
   described: true
+- id: mgmt:permission/signing-authority-register/record-leaver-authority-removal
+  capability: mgmt:capability/signing-authority-register
+  kind: command
+  operations:
+  - mgmt:operation/signing-authority-register/record-leaver-authority-removal
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/signing-authority-register/approve-signing-authority-change
   capability: mgmt:capability/signing-authority-register
   kind: command
@@ -7106,6 +7506,16 @@ permissions:
   ai_agent: none
   description: Decline a prepared supplier risk assessment or exit plan so that it does not stand; held by a person, never an AI agent.
   described: true
+- id: mgmt:permission/supplier-risk-and-exit-planning/record-vendor-return
+  capability: mgmt:capability/supplier-risk-and-exit-planning
+  kind: command
+  operations:
+  - mgmt:operation/supplier-risk-and-exit-planning/record-vendor-return
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/supplier-risk-and-exit-planning/read-supplier-risk-position
   capability: mgmt:capability/supplier-risk-and-exit-planning
   kind: query
@@ -7976,6 +8386,16 @@ permissions:
   ai_agent: with_person
   description: May record that capital from a named investor has arrived in the corporation's bank account.
   described: true
+- id: mgmt:permission/treasury-controls-administration/issue-payment-run-release
+  capability: mgmt:capability/treasury-controls-administration
+  kind: command
+  operations:
+  - mgmt:operation/treasury-controls-administration/issue-payment-run-release
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/vendor-sourcing-and-selection/request-supplier-offers
   capability: mgmt:capability/vendor-sourcing-and-selection
   kind: command
@@ -8396,6 +8816,16 @@ permissions:
   ai_agent: unattended
   description: Lets the holder record that a support request is resolved and that the person confirmed. Touches personal data.
   described: true
+- id: mgmt:permission/workplace-user-support/approve-irreversible-or-outward-effect
+  capability: mgmt:capability/workplace-user-support
+  kind: command
+  operations:
+  - mgmt:operation/workplace-user-support/approve-irreversible-or-outward-effect
+  personal_data: true
+  approval: true
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/workplace-user-support/hand-over-support-request
   capability: mgmt:capability/workplace-user-support
   kind: command

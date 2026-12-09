@@ -6,7 +6,8 @@ role, subdomain or cross-domain contract that does not exist; mode or provider t
 from the graph; a precondition or guarantee number the contract does not have; an error code
 no errors.md defines; an action whose verb is not on the list for its kind; a permission that
 is not the operation's own; a duplicate operation id; an approval that breaks the rule for the
-capability's mode; a provider hand-over without a hand-over and a hand-back; `open: true`
+capability's mode (or for the secondary mode an operation names in `mode`, open register mgmt-082;
+an approver may be stated in words as `approver` with no role id, open register pt-039); a provider hand-over without a hand-over and a hand-back; `open: true`
 without a note; more than eight sentences of when-to-use; a permission in no access capability;
 an access capability with no role.
 Warnings (printed, do not fail): a third-party capability realized as build or manual; an
@@ -146,20 +147,27 @@ for team, prefix in sorted(prefixes.items()):
                 err(path, f"{oid}: no calling role")
             approval = op.get("approval") or {}
             needed = bool(approval.get("required"))
-            if approval and not role(approval.get("approver_role")):
+            if approval and "approver_role" not in approval and approval.get("approver"):
+                pass  # an approver stated in words, with no role id (open register pt-039)
+            elif approval and not role(approval.get("approver_role")):
                 err(path, f"{oid}: approver {approval.get('approver_role')} is not a role in a graph")
+            # An operation may name one of the capability's secondary modes (open register mgmt-082):
+            # the rules below then follow that mode instead of the primary one.
+            op_mode = op.get("mode") or mode
+            if op.get("mode") and op_mode != mode and op_mode not in (props.get("mode_secondary") or []):
+                err(path, f"{oid}: mode {op_mode} is neither the capability's mode nor one of its secondary modes")
             if kind == "query" and approval:
                 err(path, f"{oid}: a query has no approval")
             if action.startswith(("approve-", "decline-")) and agent == "unattended":
                 err(path, f"{oid}: approving or declining is never unattended")
             if kind == "command":
-                if mode == "ai-led-human-approved" and not (needed and approval.get("moment") == "before_effect"):
+                if op_mode == "ai-led-human-approved" and not (needed and approval.get("moment") == "before_effect"):
                     err(path, f"{oid}: an AI-led, human-approved command needs approval before effect")
-                if mode == "ai-autonomous" and not (agent == "unattended" and approval.get("moment") == "after_effect"):
+                if op_mode == "ai-autonomous" and not (agent == "unattended" and approval.get("moment") == "after_effect"):
                     err(path, f"{oid}: an AI-autonomous command is unattended with review after effect")
-                if mode == "ai-assisted" and agent == "unattended":
+                if op_mode == "ai-assisted" and agent == "unattended":
                     err(path, f"{oid}: an AI-assisted command is never unattended")
-            if mode == "human-only" and agent != "none":
+            if op_mode == "human-only" and agent != "none":
                 err(path, f"{oid}: a human-only capability allows no AI agent")
             if op.get("open"):
                 n_open += 1
@@ -208,7 +216,7 @@ for team, prefix in sorted(prefixes.items()):
         for r in b.get("roles") or []:
             if not role(r):
                 err(af, f"{b.get('id')}: {r} is not a role in a graph")
-        if b.get("basis") not in ("owned_by", "contributes", "cross-team-caller", "manual"):
+        if b.get("basis") not in ("owned_by", "callers", "contributes", "cross-team-caller", "manual"):
             err(af, f"{b.get('id')}: unknown basis {b.get('basis')}")
         if "TODO" in (b.get("label"), b.get("description")):
             warn(af, f"{b.get('id')}: label or description still TODO")

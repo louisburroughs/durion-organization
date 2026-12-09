@@ -7,6 +7,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | Entry | Description | Status |
 | --- | --- | --- |
 | [Above-limit contract signature](above-limit-contract-signature.md) | Reviews and signs contracts that exceed a team's delegated signature limit. | draft |
+| [Above-limit price decision](above-limit-price-decision.md) | Decides a request from a team for a price, or a service credit or refund, above the team pricing limit: it approves that one price, credit or refund as a recorded exception, or declines it. | draft |
 | [Accounting policy maintenance](accounting-policy-maintenance.md) | Sets, documents and publishes the accounting policies the per-team and consolidated books follow, and states what the finance system must do to apply them. | draft |
 | [Advancement outcome intake](advancement-outcome-intake.md) | Takes the Technical Team's advancement and transfer outcomes into pay and reward decisions. | draft |
 | [Aggregate people-risk reporting](aggregate-people-risk-reporting.md) | Reports aggregate people-risk signals, such as burnout or attrition trends, to enterprise risk without any individual data. | draft |
@@ -24,6 +25,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Break-glass access custody](break-glass-access-custody.md) | Holding emergency access to critical accounts that one person or one team otherwise controls, and using it to recover them when the holder is unavailable. | draft |
 | [Budget spend tracking](budget-spend-tracking.md) | Following the Management Team's spending against its operating budget and adjusting plans when it drifts. | draft |
 | [Business model development](business-model-development.md) | Develops the corporate business model and revises it from feedback on how it works in practice. | draft |
+| [Calculated allocation confirmation](calculated-allocation-confirmation.md) | Confirms, against the books, each team's profit share as calculated by Business Support, before the figures are issued to the team. | draft |
 | [Capital allocation](capital-allocation.md) | Allocates capital across the product portfolio and sets the funding envelope for each product and team. | draft |
 | [Cash flow and treasury management](cash-flow-and-treasury-management.md) | Forecasts and manages the corporation's cash position, tracking the plan against receipts and actuals. | draft |
 | [Central revenue collection](central-revenue-collection.md) | Collects all product revenue centrally and attributes it to the team that earned it. | draft |
@@ -50,6 +52,8 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Continuity plan exercising](continuity-plan-exercising.md) | Tests and rehearses the corporate continuity plan and feeds what the exercises show back into the plan. | draft |
 | [Control remediation follow-up](control-remediation-follow-up.md) | Records the shortfalls that control testing, audits and inspections find, agrees a fix with the domain that operates the control, and follows it up until the control is retested. | draft |
 | [Control testing](control-testing.md) | Tests whether the controls that meet each obligation work, including testing by external auditors, and reports control status back to enterprise risk and the findings to Governance for board reporting. | draft |
+| [Outside investigation of fraud implicating the Financial controller](controller-fraud-outside-investigation.md) | Has fraud that implicates the Financial controller investigated by an outside investigator, instructed by Compliance, so that nobody investigates their own area or themselves. | draft |
+| [Corporate bonus rule setting](corporate-bonus-rule-setting.md) | Sets and maintains the corporate bonus rules that Payroll & benefits checks when a team's bonus is paid. | draft |
 | [Corporate brand stewardship](corporate-brand-stewardship.md) | Maintains the Durion Software Solutions logos, design system and style guide. | draft |
 | [Corporate capital spending planning](corporate-capital-spending-planning.md) | Planning the corporation's own capital spending within the Management Team's own budget, deciding routine spending inside the team and taking larger items to the board, apart from the portfolio capital allocated in Capital planning. | draft |
 | [Corporate communications](corporate-communications.md) | Produces communications made in the corporation's name to outside audiences. | draft |
@@ -87,6 +91,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Financial fraud controls](financial-fraud-controls.md) | Operates the controls that prevent and detect financial fraud in payments, expenses, cards, billing and the books, under Compliance's fraud-prevention strategy. | draft |
 | [Financial fraud investigation](financial-fraud-investigation.md) | Investigates suspected financial fraud, establishes the facts and the loss, and reports the findings to those who must act on them. | draft |
 | [Financial statement preparation](financial-statement-preparation.md) | Produces the company's financial statements and supports their audit by external auditors. | draft |
+| [Financing counsel instruction](financing-counsel-instruction.md) | Instructs, and oversees the work of, the outside lawyers who prepare and advise on a financing: financing documents, term sheets, credit facility documents and offering filings. | draft |
 | [Fixed-asset accounting](fixed-asset-accounting.md) | Keeps the financial register of the corporation's assets and records their acquisition, depreciation, capitalisation and disposal in the books. | draft |
 | [Fraud-prevention strategy](fraud-prevention-strategy.md) | Sets and keeps current the corporation's strategy for preventing financial fraud, which is operated in Finance through its fraud controls. | draft |
 | [Funding envelope accounting](funding-envelope-accounting.md) | Tracks each product's and team's spending and results against its funding envelope in the books, giving capital planning and investor reporting the use of capital and returns. | draft |
@@ -117,6 +122,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Member resignation intake](member-resignation-intake.md) | Receiving a Management Team member's resignation and passing it to Employment & separation, where the employment side is handled. | draft |
 | [Member selection](member-selection.md) | Selecting who joins the Management Team as one of its own members. | draft |
 | [Member TMLU agreement](member-tmlu-agreement.md) | Agreeing and keeping current a TMLU for each Management Team member, if the operating model's proposal that members have TMLUs is ratified. | draft |
+| [Member TMLU record keeping](member-tmlu-record-keeping.md) | Keeping the Management Team's own Team Member Letter of Understanding (TMLU) records current and held in the team, and carrying out the retention schedule and any legal hold on them. | draft |
 | [Membership needs assessment](membership-needs-assessment.md) | Working out which roles and skills the Management Team lacks before it opens a search for a new member. | draft |
 | [New-hire intake](new-hire-intake.md) | Takes on the people a team has selected and hands them over as employees. | draft |
 | [New member onboarding](new-member-onboarding.md) | Bringing a newly hired Management Team member into the team's own work, decisions and ways of working until they can carry their responsibilities. | draft |
@@ -165,6 +171,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Retention risk review](retention-risk-review.md) | **Proposal.** The capability is in the graph as a candidate (`basis: proposal`) and is not agreed. | draft |
 | [Revenue concentration monitoring](revenue-concentration-monitoring.md) | Watches the exposure created by dependence on large clients and key accounts and feeds it into the enterprise risk picture. | draft |
 | [Risk appetite reporting](risk-appetite-reporting.md) | Reports the corporation's aggregate risk position against the risk appetite that is set and checked in Governance. | draft |
+| [Risk appetite setting](risk-appetite-setting.md) | Drafts the corporation's risk appetite from Enterprise risk's input, and drafts it again when a risk cannot be brought within the appetite, and submits it for the board's approval. | draft |
 | [Risk assessment and treatment](risk-assessment-and-treatment.md) | Assesses and ranks the risks in the enterprise risk register, agrees with the owning domain or team how each is to be treated, and follows the treatment up until it is done. | draft |
 | [Risk insight sharing](risk-insight-sharing.md) | Shares what the enterprise risk picture shows back with the domains and teams that reported into it, so they can act on risks that reach them from elsewhere. | draft |
 | [Role and pay frameworks](role-and-pay-frameworks.md) | Determines the roles and their base pay rates, based on the South Carolina market in the US and the corporate headquarters' market in each other country or region, and publishes them on the company intranet for teams to hire within. | draft |
