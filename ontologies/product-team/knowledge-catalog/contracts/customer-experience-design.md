@@ -98,8 +98,8 @@ Edges within `pt:journey/design-system-upkeep` (and, for consensus, `pt:journey/
 
 ## Open questions
 
-1. What follows a difference between an interface change and the agreed customer experience design: which side changes, who decides, and whether rollout waits.
+1. Partly settled (steward survey, Product Development 13): a clash is settled by the team's consensus. Still open: which side changes, and whether rollout waits meanwhile.
 2. No context-map row carries the interface change from Product design & UX to Customer success & accounts, or the alignment back.
-3. What happens when an interface change is to be aligned and the team has no agreed customer experience design.
+3. Settled (Product Development 13): with no agreed customer experience design the alignment is recorded as not applicable.
 4. What a customer experience design and an improvement plan contain, and how often they are revisited.
 5. No context-map row runs from Customer success & accounts to Consensus decisions & escalation.

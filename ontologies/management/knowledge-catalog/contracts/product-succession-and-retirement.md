@@ -29,7 +29,7 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 | --- | --- | --- | --- | --- |
 | The ground for a decision | A succession case; or the outcome of the portfolio review; or a failure determination | Product succession & continuity (Product Team); Product portfolio management | no | always (one of them) |
 | Analysis and a transition plan | Analysis of the product and its options. Open: what it must hold | Product portfolio management | no | Open |
-| The Management Team's decision | Succession, transfer or retirement, as decided. Open: how it is reached (entry, open question 1) | Open: Consensus decisions & escalation, the CEO or the CTO, or the board | no | always, before anything is recorded as decided |
+| The Management Team's decision | Succession, transfer or retirement, as decided by the Management Team's consensus (Strategy & Governance 11) | The Management Team | no | always, before anything is recorded as decided |
 | That the Product Team has completed the succession, transfer or retirement | A fact about the product | Product succession & continuity (Product Team). Open: no context-map row | no | at the close of the product in the portfolio |
 
 ## Outputs
@@ -54,8 +54,13 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 4. The decision comes back to the product's team, which carries it out; the capability carries out nothing in the product ("A retirement is decided by the Management Team and carried out by the Product Team").
 5. The decision ends nobody's employment ("The decision ends nobody's employment").
 6. The signal to Employment & separation says which product and which decision and names no person ("The signal of the change names no person").
+7. The decision is reached by the Management Team's consensus; a succession case agreed by the team may propose retirement, and the team's agreement is still not the decision (Strategy & Governance 11).
+8. The retirement decision is passed with its end date to Revenue collection & billing operations and to Accounting & financial reporting (Finance & Investor Relations 7).
+9. Per-customer steps of a retirement, succession or off-boarding sit in customer off-boarding, not here; data rules prevail over the contract only where law requires; an unanswered customer's data follows the rules after a set period (Strategy & Governance other 20).
 
 ## Error behaviour
+
+Strategy & Governance 11 settled how the decision is reached, so `mgmt.undecided.succession-decision-authority` is no longer used here.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -65,7 +70,6 @@ Promises a Product Team that the succession, transfer or retirement of its produ
 | A Product Team treats its own agreement as the decision | `mgmt.not-permitted.succession-decision-outside-management-team` | The product is not retired, transferred or succeeded on it (guarantee 2) | Puts its succession case to Product portfolio management |
 | A termination is asked of the decision itself | `mgmt.not-permitted.termination-outside-termination-decision` | Nobody's employment is ended (guarantee 5) | Takes each case to the termination decision in Employment & separation |
 | A sale or spin-off is asked for as a succession decision | `mgmt.not-permitted.sale-not-a-succession-decision` | Nothing is decided here | Takes it to [Product sale and spin-off](product-sale-and-spin-off.md) |
-| How the decision is reached is asked (consensus, the CEO or the CTO, the board) | `mgmt.undecided.succession-decision-authority` | Nothing is assumed | Stops and raises the open question (entry, open question 1) |
 | What the decision is judged on is asked | `mgmt.undecided.succession-decision-criteria` | Nothing is assumed | Stops and raises the open question (entry, open question 2) |
 | Where the team's members go next, or places in other teams first, is asked | `mgmt.undecided.redeployment-before-separation` | No team's membership is decided here | Stops and raises the open question (entry, open question 3) |
 | The signal to Employment & separation is to be given and no agreed message carries it | `mgmt.undecided.departure-signal-not-agreed` | The signal names no person (guarantee 6) | Stops and raises the open question (entry, open question 4) |
