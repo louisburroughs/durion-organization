@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
 ---
