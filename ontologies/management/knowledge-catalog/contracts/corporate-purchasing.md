@@ -28,6 +28,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-074)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
 ---
 
 # Corporate purchasing: capability contract
@@ -38,11 +41,11 @@ Promises a Management Team subdomain that needs something bought for the corpora
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The need for a purchase | What is to be bought for the corporation, and for which subdomain. Never a fact about a person ("Personal data stays inside this domain", context map, Human Resources) | The subdomain that has the need: Workplace technology & support (devices and software); Organizational well-being (the benefits, well-being and outplacement providers it chooses, Human Resources 4 and 18); Disputes & claims (outside counsel it instructs, Risk & Compliance 14); Governance (the outside auditor it chooses, Strategy & Governance 8). No context-map row carries a need from another domain (open question 1) | no | always |
+| The need for a purchase | What is to be bought for the corporation, and for which subdomain. Never a fact about a person ("Personal data stays inside this domain", context map, Human Resources) | The subdomain that has the need: Workplace technology & support (devices and software); Organizational well-being (the benefits, well-being and outplacement providers it chooses, Human Resources 4 and 18); Disputes & claims (outside counsel it instructs, Risk & Compliance 14); Governance (the outside auditor it chooses, Strategy & Governance 8); Capital planning (outside counsel for a financing, instructed through `mgmt:capability/financing-counsel-instruction`, which triggers this capability: mgmt-056); Compliance (the outside investigator of fraud implicating the Financial controller, engaged here and instructed by Compliance through `mgmt:capability/controller-fraud-outside-investigation`: mgmt-065). No context-map row carries a need from another domain (open question 1) | no | always |
 | The vendor checks' clearance | That the supplier has cleared the security, privacy and sanctions checks (Finance & Investor Relations other 18; Shared Operations 6) | Vendor sourcing and selection (Procurement, same domain) | no | always |
 | The chosen supplier | Which supplier the order goes to | Procurement (vendor sourcing and selection, `mgmt:capability/vendor-sourcing-and-selection`) | no | always. Open: whether it is chosen in the same journey stage (entry, open question 2) |
 | The recorded capital decision | That spending on the purchase has been decided (Shared Operations 9) | Team budget & profit-share allocation for routine spending; the board through Board reporting for larger items. Open: no context-map row carries either to Procurement | no | always. The amount that separates routine from larger is parked (#659) |
-| The requester's confirmation of receipt | That what was ordered was received | The subdomain that has the need (Shared Operations 9) | no | before payment |
+| The requester's confirmation of receipt | That what was ordered was received | The subdomain that has the need (Shared Operations 9); one row to Payables, "Confirmation of receipt before an invoice is payable", from each Management subdomain that raises a corporate purchase: Workplace technology & support, Organizational well-being, Disputes & claims and Governance, and any subdomain that later raises purchases (mgmt-074, 9 December 2026) | no | before payment |
 | That a contract with the supplier is in force | A fact about the purchase | Open: contract drafting and signature sit with Business Support's Legal and, above delegated limits, Governance (*Buying for the corporation*, stage 3; candidate) | no | Open: when a purchase needs one is not recorded |
 | The limit for outside buying | Delegated limits (Management glossary) | Governance | no | Open: not yet defined, and whether it binds the corporation's own purchases is not recorded |
 

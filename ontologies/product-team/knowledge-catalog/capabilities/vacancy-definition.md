@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 3)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-063)
 ---
 
 # Vacancy definition

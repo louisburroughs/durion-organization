@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 6)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 10)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-057)
 ---
 
 # Customer contract register: capability contract
@@ -123,4 +124,4 @@ No edge to Corporate records keeping (`mgmt:capability/corporate-records-keeping
 4. Readers with no context-map row (entry, open question 7): the output to Customer success & accounts rests on the graph alone. Customer support's reading of the promised service levels is decided (Customer Experience 6); its context-map row is to be added.
 5. Self-service customers and partner contracts (entry, open questions 3 and 4).
 6. Guarantee 6 has no scenario; guarantee 2 rests on a candidate mode.
-7. Chargeback evidence (Go-to-Market 16): decided as a step of Sales & customer contracts drawn from this register; written here as an operation of this capability until the graph says whether it is its own capability. No context-map row carries the request or the evidence between Revenue collection & billing operations and Sales & customer contracts. Needs agreement from `mgmt-finance-investor-relations`.
+7. Chargeback evidence (Go-to-Market 16): decided as a step of Sales & customer contracts drawn from this register; settled as the operation `hand-over-chargeback-evidence` of this capability, with no new capability (open register pt-057, Board choice B), on the condition that stage 2 of `mgmt:journey/card-chargeback` still names the hand-over to Revenue collection & billing operations. Still open: no context-map row carries the request or the evidence between Revenue collection & billing operations and Sales & customer contracts. Needs agreement from `mgmt-finance-investor-relations`.

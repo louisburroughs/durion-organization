@@ -23,6 +23,9 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 26)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-074)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-056)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-065)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 18)
 ---
@@ -118,6 +121,6 @@ Not settled; each is an open question:
 5. Whether the limit for outside buying binds the corporation's own purchases, and what happens above it (policy, open questions).
 6. Decided (Shared Operations 6): the vendor checks, sanctions screening among them, run during the vendor assessment and are conditions of signature; they are made in vendor sourcing and selection, not before every order. The law behind the screening is not in the RAG (US federal first, then Canada).
 7. What follows when the supplier does not confirm or deliver, or when the need is withdrawn after the order is placed: no rule is recorded.
-8. Decided (Shared Operations 9): the requester confirms receipt before payment, and invoice matching stays in Payables. How the requester's confirmation reaches Payables (with the purchase for payment, or on its own) is not recorded; the cross-domain contract with Payables is `mgmt-finance-investor-relations`'s side as well.
+8. Decided (Shared Operations 9): the requester confirms receipt before payment, and invoice matching stays in Payables. How the requester's confirmation reaches Payables is decided (9 December 2026, mgmt-074): one row to Payables, "Confirmation of receipt before an invoice is payable", from each Management subdomain that raises a corporate purchase (Workplace technology & support, Organizational well-being, Disputes & claims and Governance; a subdomain that later raises purchases is added to the row). The cross-domain contract with Payables is `mgmt-finance-investor-relations`'s side as well. Also decided (9 December 2026): the engagement of outside counsel for a financing, which Capital planning instructs through `mgmt:capability/financing-counsel-instruction` (mgmt-056), and of the outside investigator of a fraud that implicates the Financial controller, which Compliance instructs through `mgmt:capability/controller-fraud-outside-investigation` (mgmt-065), run here, on Procurement's Suppliers row.
 9. The maps use "supplier" (context map, Payables) and "vendor" (domain map, Procurement) for the same parties; neither is in a glossary.
 10. The secondary mode (deterministic) is not described by any source: which orders, if any, could be placed by rule once limits are defined.

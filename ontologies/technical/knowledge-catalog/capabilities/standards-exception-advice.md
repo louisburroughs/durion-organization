@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 6)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-072)
 ---
 
 # Standards exception advice
@@ -82,7 +83,7 @@ No catalog policy or invariant governs this capability, and none was written. Re
 
 - `pt:journey/external-change-into-roadmap`, stage 4, "Request for an exception, where needed", with Standards exception and non-conformance handling. The specification and contract are written for this journey.
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/standards-exception-advice` (stage 2), `mgmt:journey/standard-exception-request` (stage 2), `mgmt:journey/standard-non-conformance` (stage 2), `pt:journey/standards-exception` (stage 2) and `bss:journey/policy-non-conformance` (stage 3).
-- Decided, not yet in the graph: `mgmt:journey/certification-and-external-audit`, a new stage between the external audit (stage 4) and the correction of findings (stage 5), so that Standards decides an exception arising from an audit only after this advice (steward survey, Architecture & Standards 6; needs agreement from `mgmt-shared-operations`).
+- Decided (tech-072 (b), 9 December 2026; the graph change is listed in the notes): `mgmt:journey/certification-and-external-audit`, a new stage named "Advice on the technical effect of a standards exception" between the external audit (stage 4) and the correction of findings (stage 5), using this capability (its roles are an R row, parked; needs agreement from `mgmt-shared-operations`), so that Standards decides an exception arising from an audit only after this advice (steward survey, Architecture & Standards 6; needs agreement from `mgmt-shared-operations`).
 
 ## Specification
 

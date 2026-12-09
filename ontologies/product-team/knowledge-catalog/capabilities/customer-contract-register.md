@@ -53,7 +53,7 @@ The signed contract is in the register with what it obliges the team to do and t
 
 Settled by a recorded rule or decision:
 
-- **Chargeback evidence.** At stage 2 of `mgmt:journey/card-chargeback`, evidence is supplied by an evidence-supply step in Sales & customer contracts, drawn from this register; Customer dispute referral still never refers a chargeback (steward survey, Go-to-Market 16). Written as an operation of this capability; whether it becomes its own capability is for the graph.
+- **Chargeback evidence.** At stage 2 of `mgmt:journey/card-chargeback`, evidence is supplied by an evidence-supply step in Sales & customer contracts, drawn from this register; Customer dispute referral still never refers a chargeback (steward survey, Go-to-Market 16). It stays the operation `hand-over-chargeback-evidence` of this capability, with no new capability, and stage 2 of `mgmt:journey/card-chargeback` keeps its use of this capability; stage 2 still names the hand-over to Revenue collection & billing operations (open register pt-057, Board choice B). Which role supplies the evidence is a parked role question (pt-058).
 
 - **Customer non-renewal.** A customer non-renewal is recorded here and goes to off-boarding (Customer success & accounts). The team's own choice not to renew needs its consensus; a renewal not agreed or not signed comes back from Renewal management as a non-renewal; an automatic renewal passes without a decision. A written notice is drafted and signed only where the contract requires one (steward survey, Legal 9 and 10).
 

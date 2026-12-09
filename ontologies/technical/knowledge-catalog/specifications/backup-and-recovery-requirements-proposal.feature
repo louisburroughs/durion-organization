@@ -8,9 +8,10 @@
 #          ontologies/technical/domain-models/context-map.md (row "AI agent and backup-and-recovery requirements
 #          proposed for approval"), ontologies/technical/knowledge-graph/graph.yaml (description, mode reason),
 #          mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk,
-#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4)
-# Not covered, because undecided: what a testable form requires; which specialist subdomain drafts; how the
-# corporate continuity plan and reliability practice reach the draft; what the requirements hold; consultation
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4),
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-042)
+# Not covered, because undecided: what a testable form requires; how the
+# corporate continuity plan reaches the draft; what the requirements hold; consultation
 # before submission. See Open questions in capabilities/backup-and-recovery-requirements-proposal.md.
 Feature: Backup and recovery requirements proposal
 
@@ -21,9 +22,10 @@ Feature: Backup and recovery requirements proposal
     And the Standards steward has them for a decision in Standards' one approval capability
 
   Scenario: Backup and recovery requirements reach Standards only through Technical standards
-    Given a specialist subdomain has drafted backup and recovery requirements
+    Given Reliability & observability practices has drafted backup and recovery requirements
+    And Records management & retention and Security policy & risk have reviewed the draft
     When they are to reach Standards
-    Then they are submitted by Technical standards
+    Then they are submitted by Technical standards, which only submits them
     And they are not submitted to Standards by any other route
 
   Scenario: Requirements the Standards proposer has not approved are not submitted

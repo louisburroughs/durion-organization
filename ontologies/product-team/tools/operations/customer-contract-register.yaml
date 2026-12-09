@@ -301,7 +301,7 @@ operations:
       moment: before_effect
       what_is_approved: "The evidence drawn from the register, before it leaves the team."
     open: true
-    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16); no context-map row carries the request or the evidence (contract open question 7), and the role that supplies it is a parked role question."
+    open_note: "Decided as a step of Sales & customer contracts (Go-to-Market 16) and settled as this operation, not a separate capability (open register pt-057, Board choice B; stage 2 of the card chargeback journey still names the hand-over to Revenue collection & billing operations). No context-map row carries the request or the evidence (contract open question 7), and the role that supplies it is a parked role question (pt-058)."
 
 events:
   - id: "pt:event/customer-contract-register/promised-service-levels"

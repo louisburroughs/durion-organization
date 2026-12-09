@@ -18,6 +18,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 17)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-064)
 ---
 
 # Work planning

@@ -90,7 +90,8 @@ Codes are raised by the capability contract; the `bss` ones are in [`errors.md`]
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | No profit participation rule is in force | `mgmt.not-ready.profit-participation-rules-not-in-force` | The team waits; nothing is issued |
-| The team's product still runs on a funding envelope, before any profit | `bss.undecided.profit-participation-of-product-on-funding-envelope` | Open; no figure is issued as if a rule covered the case |
+| The team's product still runs on a funding envelope, before any profit | `bss.not-ready.product-has-no-profit` (replaces `bss.undecided.profit-participation-of-product-on-funding-envelope`, Financial Advisory 10) | No figure is issued until the product has profit |
+| The calculated allocation has not been confirmed by Accounting & financial reporting | `bss.not-ready.allocation-not-confirmed-by-accounting` (open register bss-081; Financial Advisory 9) | Nothing is issued; the team waits for the confirmation |
 | A case arises that no rule in force covers | `bss.undecided.profit-rule-does-not-cover-case` | Open; the case is with the Management Team, not the team |
 | The team asks for a figure that has been calculated and not yet approved | `bss.not-ready.profit-participation-result-not-approved` | Waits for the approval |
 | The team asks for a figure and none has been calculated | `bss.not-found.no-profit-participation-calculated` | Waits for the calculation |

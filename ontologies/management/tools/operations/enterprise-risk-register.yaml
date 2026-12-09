@@ -12,7 +12,7 @@ mode: "ai-autonomous"
 provider: "in-house"
 
 realization: buy
-realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application."
+realization_note: "Proposed by the Technical Team (Component sourcing), not decided: an enterprise risk register application. Open register pt-038: the Product Team's `pt:capability/team-risk-reporting` is proposed as use of this one application, not a separate Product Team purchase (if it is not bought, build in the team register Durion builds); the product, price and vendor are for `build-or-buy-evaluation`. Conditions on that use: the key-person input stays aggregates only; Data Management & Security reviews the personal-data flags before any product is chosen; nothing reaches Enterprise risk until the team has agreed its report by consensus and nobody outside the team approves it; no member is named; no AI agent records the team's consensus; the product records the report and does not assess, rank or treat risks for the team; and it holds a draft the team owns apart from Enterprise risk's register."
 
 operations:
   - id: "mgmt:operation/enterprise-risk-register/record-risk-report"

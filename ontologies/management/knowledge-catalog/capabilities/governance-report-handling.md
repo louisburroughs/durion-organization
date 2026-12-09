@@ -17,6 +17,7 @@ sources:
   - mgmt:catalog/capability/complainant-protection-and-support
   - mgmt:catalog/capability/board-reporting
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-030)
 ---
 
 # Governance report handling
@@ -29,7 +30,7 @@ No law is stated here. The RAG holds no source on protection for a person who re
 
 ## Where it sits
 
-Employment & separation subdomain, Human Resources domain, Management Team. Domain map, Employment & separation row: "Its employee relations work includes reports about Governance". Decisions from review: "**Governance** takes complaints about Management Team members. **Human Resources** takes reports about Governance." A subdomain says where the responsibility lives; it does not act.
+Employment & separation subdomain, Human Resources domain, Management Team. Domain map, Employment & separation row: "Its employee relations work includes reports about Governance". Decisions from review: "**Governance** takes complaints about Management Team members. **Human Resources** takes reports about Governance." Later decisions (steward survey Strategy & Governance 14 and Human Resources 5; open register mgmt-030): Human Resources takes a complaint about someone working in Governance; Governance receives every other complaint about a Management Team member, through the Corporate secretary role; a mixed complaint goes wholly to the board. A subdomain says where the responsibility lives; it does not act.
 
 From the graph's `relates_to` edges:
 

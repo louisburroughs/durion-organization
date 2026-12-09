@@ -82,7 +82,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted requirements, before anything is submitted to Standards."
     open: true
-    open_note: "Contract open questions 2 and 3: routes from Enterprise risk and from Reliability & observability practices. It was decided that a specialist subdomain drafts and Technical standards submits (steward survey, Architecture & Standards 4); the decision does not name the specialist, so whether this drafting operation stays here is open."
+    open_note: "Contract open question 2: route from Enterprise risk. Decided (tech-042, 9 December 2026): Reliability & observability practices drafts the requirements (backup-and-recovery-practice) and this capability only submits them, so whether this drafting operation stays here is for the owner to settle when the operation is next written; no operation is removed in this pass."
 
   - id: "tech:operation/backup-and-recovery-requirements-proposal/approve-backup-requirements-proposal"
     purpose: "Approve drafted backup and recovery requirements as the Technical Team's proposal and submit them to Standards."

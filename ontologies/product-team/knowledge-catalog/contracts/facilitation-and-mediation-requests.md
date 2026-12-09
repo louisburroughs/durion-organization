@@ -23,6 +23,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11, Management 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-065)
 ---
 
 # Facilitation, coaching and advice requests: capability contract

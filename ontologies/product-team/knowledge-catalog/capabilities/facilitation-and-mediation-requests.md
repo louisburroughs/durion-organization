@@ -19,6 +19,7 @@ sources:
   - bss:catalog/contract/service-request-intake
   - bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11)
+  - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-065)
 ---
 
 # Facilitation, coaching and advice requests
