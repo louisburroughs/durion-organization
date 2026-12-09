@@ -8,7 +8,8 @@
 #          management and Accounting & financial reporting to Capital planning; Capital planning to Product
 #          portfolio management; section 2, Strategy & Governance to Finance & Investor Relations),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate mode and roles),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1, 2)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1, 2),
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 # rules: mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
 # Not covered, because undecided: what happens when the capital available does not cover the investment
 # cases; how an envelope is changed between planning rounds; how a funding envelope reaches Human
@@ -47,6 +48,12 @@ Feature: Capital allocation
     Then the investment case is taken as published, with its product, outcome, capacity, cost and timing
     And it is translated into capital-allocation terms inside Capital planning
     And the investment case itself is not changed by the allocation
+
+  Scenario: A team's request for further funding is decided with Capital planning
+    Given a team's agreed budget does not cover a need
+    And the team has made a separate funding request to Product portfolio management
+    When Product portfolio management decides the request
+    Then it decides it together with Capital planning
 
   Scenario: The corporation's own capital spending is not allocated here
     Given the Management Team budget steward holds the corporation's own capital spending plan

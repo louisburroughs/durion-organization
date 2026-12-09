@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 1)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
 ---
 
 # Capital allocation: capability contract
@@ -61,6 +62,7 @@ Promises Product portfolio management, and the rest of Finance & Investor Relati
 5. No funding envelope is set until the Management Team has agreed the allocation by consensus and the board has approved it; prepared scenarios and figures decide nothing ("Scenarios and figures do not decide the allocation"; "An allocation the board has not approved sets no envelope"; "An allocation without the Management Team's consensus does not go to the board"; Finance & Investor Relations 2).
 6. The allocation is set against the actuals supplied from the books ("The allocation is drawn up against actuals from the books").
 7. Funding envelopes leave Capital planning only to Product portfolio management, which carries them to teams and Financial Advisory ("A funding envelope reaches a team only through Product portfolio management"; Finance & Investor Relations 1).
+8. A team's separate request for further funding goes to Product portfolio management, which decides it together with Capital planning ("A team's request for further funding is decided with Capital planning"; Product Team decision Finance 9).
 
 ## Error behaviour
 

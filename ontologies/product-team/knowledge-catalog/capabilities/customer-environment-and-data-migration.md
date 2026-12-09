@@ -9,6 +9,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
   - pt:catalog/contract/production-infrastructure-operation
   - pt:catalog/contract/team-vendor-exit-planning
   - bss:catalog/policy/access-follows-access-policy
@@ -70,7 +71,7 @@ Settled by a recorded decision or a catalog rule:
 Not settled; each is an open question:
 
 - The data handling rules for migrated customer data (classification, privacy): the journey records the gap.
-- The customer does not accept the setup (gap in `pt:journey/customer-onboarding`, stage 6).
+- The customer does not accept the setup: settled (Customer Experience 1). The setup returns here with a defect list; after correction and the Delivery engineer's approval it goes back for acceptance, and a second refusal goes to Customer success & accounts for a remedy.
 - A migration fails part-way, or the customer's source data cannot be read.
 - What the capability does when a team vendor is exited.
 
@@ -106,6 +107,6 @@ Recorded statements this capability rests on, for which no catalog rule entry ex
 2. **Data handling rules for migrated customer data** (classification, privacy) are not linked to the capability (journey gap, `pt:journey/customer-environment-setup`, stage 3). No law is stated here: US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it, and no source is in the RAG. Needs agreement from `bss-data-management-security`.
 3. **Customer user accounts.** Whether the customer's users' access to its environment falls under Identity & access management or the Product Team alone (the same gap as in customer off-boarding, `pt:catalog/contract/customer-off-boarding`, open question 9).
 4. **What the Delivery engineer approves**: the migrated result only, or also the environment before data goes in; and whether the Onboarding specialist's view is a condition.
-5. **A failed or partial migration, and a customer that does not accept**: whether the environment is kept, redone or removed.
+5. **A failed or partial migration**: whether the environment is kept, redone or removed. A customer that does not accept is settled (Customer Experience 1).
 6. **What the setup request must hold**, and the wording of the context-map row: it runs from Customer onboarding & education to DevOps and names what DevOps does, so which side owns what crosses is not plain. No cross-domain contract exists for the row.
 7. **The line with Production infrastructure operation**, which also provides "a customer's environment" (`pt:journey/customer-environment-setup`, stage 2).

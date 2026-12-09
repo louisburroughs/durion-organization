@@ -130,7 +130,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "The body is bought in Procurement (Shared Operations 7). Whether Compliance is the single point of contact with the body, and who signs the engagement, are open (contract open questions 2 and 5)."
+    open_note: "The body is bought in Procurement (Shared Operations 7). Standards deals with the body, not Compliance (Risk & Compliance 9). Who signs the engagement is open (contract open question 5)."
 
   - id: "mgmt:operation/certification-and-external-audits/record-audit-outcome"
     purpose: "Record the certification body's outcome of an audit, and its findings, as coming from the body."
@@ -153,7 +153,7 @@ operations:
         to: "mgmt:subdomain/compliance"
         personal_data: false
     preconditions: [4]
-    guarantees: [3, 5, 6]
+    guarantees: [3, 5, 6, 8]
     errors:
       - "mgmt.not-ready.certification-audit-not-handed-over"
       - "mgmt.provider-unavailable.certification-body-not-delivering"
@@ -165,7 +165,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Findings go to Compliance (Shared Operations 3); the context-map row that carries them, and what follows a certification not granted or lost, are open (contract open question 4; entry open question 9)."
+    open_note: "Findings, a refusal and a loss go to Compliance as shortfalls (Shared Operations 3; Risk & Compliance 9); the context-map row that carries them is open (contract open question 4)."
 
   - id: "mgmt:operation/certification-and-external-audits/read-certification-status"
     purpose: "Tell which certifications stand as gained or kept on a certification body's outcome, and which audits are handed over and waiting."

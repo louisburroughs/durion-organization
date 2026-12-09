@@ -73,7 +73,7 @@ operations:
         from: "tech:subdomain/project-management"
         personal_data: false
         required: always
-        note: "Whether material about it may concern a member, or be sensitive, is not defined (contract open question 4)."
+        note: "Offered by the team, with the statement that it is in use (Coaching & Advice 10). Whether material about it may concern a member, or be sensitive, is not defined (contract open question 4)."
     outputs:
       - fact: "The Technical Team's improvements shown"
         to: "bss:subdomain/team-individual-coaching"

@@ -10,7 +10,8 @@
 #          transfer-to-product-team stage 5; team-records-retention-and-hold),
 #          tech:catalog/contract/tmlu-negotiation (guarantee 2),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1, 9 and 10;
-#          Talent Development 4 and other 12)
+#          Talent Development 4 and other 12),
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
 # Not specified because undecided: how the original is handed over once a termination case opens; how long a TMLU
 # record is kept; whether an AI agent may read TMLU records; how a hold or a disposal is confirmed to
 # Records management. See Open questions in capabilities/tmlu-record-keeping.md.
@@ -42,6 +43,12 @@ Feature: TMLU record keeping
     Given Records management & retention has told the team that a legal hold covers TMLU records it keeps
     When one of those records would otherwise be disposed of
     Then the record is kept while the hold applies
+
+  Scenario: A legal hold needs no approval from the TMLU steward
+    Given Records management & retention has told the team that a legal hold covers TMLU records it keeps
+    When the hold is applied to the team's TMLU records
+    Then the holder carries it out
+    And no approval from the TMLU steward is needed
 
   Scenario: A TMLU record is not disposed of before the retention schedule allows it
     Given the period the retention schedule sets for a TMLU record has not passed

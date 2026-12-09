@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
 ---
 
 # TMLU record keeping

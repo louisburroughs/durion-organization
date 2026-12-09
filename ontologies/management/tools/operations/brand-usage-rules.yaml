@@ -47,8 +47,6 @@ operations:
       - "mgmt.not-found.brand-usage-rules-not-found"
       - "mgmt.not-permitted.usage-rules-applied-to-product-brand"
       - "mgmt.undecided.corporate-and-product-brand-boundary"
-      - "mgmt.undecided.brand-use-finding-consequence"
-      - "bss.undecided.corporate-brand-in-marketing-methods"
     permission: "mgmt:permission/brand-usage-rules/record-brand-use-finding"
     callers:
       roles:
@@ -61,7 +59,7 @@ operations:
       moment: after_effect
       what_is_approved: "That the recorded finding reads the current usage rules correctly."
     open: true
-    open_note: "What a finding of non-conformity leads to, how far a method carries the rules, and the missing context-map row are open (contract open questions 1 to 3)."
+    open_note: "The missing context-map row is open (contract open question 3). A finding is advice unless approved as a standard (Marketing & Analytics Enablement 9)."
 
   - id: "mgmt:operation/brand-usage-rules/propose-usage-rules-change"
     purpose: "Draft a change to the corporate brand usage rules, for example after a brand change."
@@ -86,7 +84,7 @@ operations:
         to: "mgmt:role/brand-communications-steward"
         personal_data: false
     preconditions: []
-    guarantees: [3, 5, 6]
+    guarantees: [3, 5, 6, 7]
     errors:
       - "mgmt.not-permitted.usage-rules-applied-to-product-brand"
     permission: "mgmt:permission/brand-usage-rules/propose-usage-rules-change"

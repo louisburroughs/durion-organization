@@ -202,7 +202,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "How the hold reaches the team, and how the team confirms to Records management & retention that it has applied it, are not described (contract open questions 1 and 7)."
+    open_note: "No approval from the TMLU steward is needed for a hold (Coaching & Advice 12). How the hold reaches the team, and how the team confirms to Records management & retention that it has applied it, are not described (contract open questions 1 and 7)."
 
   - id: "tech:operation/tmlu-record-keeping/dispose-tmlu-record"
     purpose: "Dispose of a TMLU record when the retention schedule allows it and no legal hold covers it."

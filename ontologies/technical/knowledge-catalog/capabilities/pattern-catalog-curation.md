@@ -13,6 +13,8 @@ sources:
   - tech:catalog/capability/portability-pattern-capture
   - tech:catalog/contract/portability-pattern-capture
   - tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 7)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 10)
 ---
 
 # Pattern catalog curation
@@ -63,11 +65,13 @@ Settled by a recorded decision, a domain or context map, a contract or a catalog
 - **Only an approved portability pattern is taken in.** A drafted or declined portability pattern is not treated as a pattern ([cross-domain contract](../contracts/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns.md), Permitted interactions).
 - **A pattern binds no team.** Only standards approved by the Management Team's Standards subdomain are binding; patterns are offered and teams adopt them by choice (Technical domain map, purpose "Demonstrate, don't police" and Decisions from review "Who approves technical standards?"). A proven pattern becomes a *proposed* standard only through Technical standards (context map, "proven patterns").
 - **A pattern is not a recommendation.** Recommendations and adoptions are recorded only in the one register ([policy](../policies/one-register-of-recommendations-and-adoptions.md), point 1).
+- **A portability pattern enters only once generalized beyond one team and used in at least one product** (steward survey, Experimentation & Innovation 10). Until the ontology measure is defined it may be catalogued only marked "ontology check missing".
+- **A packaged innovation reaches a standard proposal only through the pattern catalog, once proven in use** (steward survey, Experimentation & Innovation 7).
 
 Not settled; each is an open question:
 
-- What counts as "proven in use", and whether a method tried only in a sandbox counts (Open questions 1).
-- Whether a portability pattern can be catalogued as preserving the ontology (Open questions 2).
+- What counts as "proven in use" for a pattern that is not a portability pattern (Open questions 1).
+- What the ontology measure is, so that a portability pattern can be catalogued as preserving the ontology (Open questions 2).
 - Where evidence of other proven patterns comes from (Open questions 3).
 - Whether the catalog reaches the Product Teams (Open questions 4).
 - When a pattern is refreshed (Open questions 5).
@@ -98,8 +102,8 @@ None. A pattern describes how software is built or moved; it names no person. Th
 
 ## Open questions
 
-1. **Proven in use.** The mode reason has the Reference architect confirm each pattern "was really proven in use", and the graph description includes portability patterns; the journey's outcome is "A tried migration method is documented and offered as a portability pattern", tried in tools-development sandboxes (stage 3). Whether a method tried only in a sandbox counts as proven in use, or must first be used in a product, is not recorded (for the steward: it decides whether stage 5 of `tech:journey/migration-method-development` ends with the pattern in the catalog).
-2. **Preserving the ontology.** "What 'without losing its ontology' is measured against is not defined" (gap, `tech:journey/migration-method-development`, stage 4). No pattern is catalogued as preserving an ontology until it is.
+1. **Proven in use.** The mode reason has the Reference architect confirm each pattern "was really proven in use", and the graph description includes portability patterns; the journey's outcome is "A tried migration method is documented and offered as a portability pattern", tried in tools-development sandboxes (stage 3). Settled for a portability pattern (Experimentation & Innovation 10): a method tried only in a sandbox does not enter; the pattern must be generalized beyond one team and used in at least one product. What counts as proven in use for any other pattern is not recorded.
+2. **Preserving the ontology.** "What 'without losing its ontology' is measured against is not defined" (gap, `tech:journey/migration-method-development`, stage 4). Decided (Experimentation & Innovation 10): until the measure is defined a portability pattern may be catalogued only marked "ontology check missing"; none is catalogued as preserving an ontology.
 3. **Other sources of proven patterns.** Apart from portability patterns, no row or capability says where evidence that a pattern was proven in use comes from (a Product Team's own work, a packaged innovation, a reference architecture).
 4. **The catalog and the Product Teams.** The row out to the Product Teams carries "reference architectures"; whether it also carries the pattern catalog is not recorded.
 5. **Keeping current.** What starts a refresh of a catalogued pattern, and whether a pattern can be retired from the catalog, is not recorded.

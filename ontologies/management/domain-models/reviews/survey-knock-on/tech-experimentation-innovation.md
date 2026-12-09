@@ -117,3 +117,26 @@ Decisions carried through: Experimentation & Innovation 1 to 15 in `ontologies/t
 | All | New error codes are proposed above and written in the contracts as "Code to be defined"; no tool design lists them until `errors.md` defines them. No new operations were added, because their permissions would first need to be generated |
 | Talent Development other 14 | Concerns Sandbox provisioning (Tools-development sandboxes): a newly placed person joins an existing tools-development sandbox and the request is part of Sandbox provisioning. Not carried through here because it sits in the Talent Development section; the Sandbox provisioning files need it in pass 2 |
 | All | `validate_catalog.py` and `validate_tools.py` were not run in this pass (no shell available); run them in pass 2 |
+
+## Pass 2: rows from other domains
+
+| From | Decision | File | What changed, or why not |
+| --- | --- | --- | --- |
+| mgmt-shared-operations | SO4 | `cross-team-migration-method` contract | Already carried (earlier run): the declaration triggers the method; input, precondition 1 and source cite Shared Operations 4. (applied) |
+| mgmt-shared-operations | SO10 | Technical Team service offering | Not applied: the row names no Technical subdomain as the party and no file of this domain to change; the cross-domain contract is not written (Shared Operations open point). |
+| pt-product-evolution | PE 5 | `innovation-generalization` | Not applied: the decision has the journey report the outcome and credit back to Local innovation, but names no capability that does it; the reply to the origin team stays open (contract open question 2). Adoption reports to the origin team are carried by E&I 2. |
+| pt-product-evolution | PE 10 | `product-team-innovation-intake` (entry, contract, source) | Harvest comes before disposal and covers innovations and reusable knowledge, received through intake or the Shared semantic model registry: entry exceptions and open question 3, contract input and open question 3 changed; which route takes which kind stays open. (applied) |
+| tech-ai-agent-engineering | AAE12 | `tools-development-sandboxes-are-non-production`, `non-production-isolation`, `sandbox-provisioning` | Already carried (earlier run): no customer or personal data unless Business Support's policy allows it; sources cite AI & Agent Engineering 12. (applied) |
+| tech-ai-agent-engineering | AAE9, AAE11 | `adoption-support`, `cross-context-validation`, `innovation-packaging` | Already carried (earlier run): sources cite AI & Agent Engineering 9 and 11. (applied) |
+| tech-architecture-standards | A&S 9 | `innovation-adoption-register` | Already carried (earlier run): adoption counts from the shipped-component record (precondition 4, guarantee 10). (applied) |
+| tech-architecture-standards | A&S 14 | `cross-team-migration-method` | Already carried (earlier run): method offered, binds only as an approved standard; late-method notice and team's own record (guarantees 5, 7, 8). `migration-method-development` is another subdomain's file and was not edited. (applied) |
+| tech-delivery-practices-tooling | DPT 3 | `product-team-innovation-intake` (entry, contract, specification, tool design) | Post-incident findings no longer pass through intake: precondition 2, guarantee 7, declined row, 1 scenario, operation guarantees and note, entry exception and open question 8 changed. Journey stages are the graph steward's. (applied) |
+| tech-delivery-practices-tooling | DPT 4 | `cross-context-validation`, `innovation-packaging` | Already carried (earlier run): sources cite Delivery Practices & Tooling 4. (applied) |
+| tech-knowledge-engineering | KE4 | `innovation-adoption-register` | Already carried (earlier run): ontology quality tooling is a component in the one register; adoption from the team's own record. (applied) |
+| tech-knowledge-engineering | KE8 | `portability-pattern-capture`, `adoption-documentation` | Not applied: KE8 is about piloting interview and observation methods; the row names no change in these files. |
+| tech-knowledge-engineering | KE12 | `technology-transfer-support` | Already carried (earlier run): the transfer check waits for release. `portability-pattern-capture` and `adoption-documentation` not changed: the row names no exact change. (applied) |
+| tech-talent-development | other 14 | `sandbox-provisioning` (entry, contract, specification, tool design) | Already carried (earlier run): lab-access request, existing sandbox, grant in Identity & access management; the two codes await `errors.md`. (applied) |
+| tech-talent-development | TD8 | `practical-experimentation` (entry, contract, specification, tool design) | A learning member joins an experiment only when its researcher agrees to host: input, guarantee 5, "Code to be defined" row, 1 scenario, operation input and guarantee 5 added. (applied) |
+| tech-talent-development | TD11, E&I 11 | `research-partnership-coordination` | Already carried in pass 1 (E&I 11): a recorded partnership only; graduate feedback left to Talent Development. (applied) |
+
+Not run: `validate_catalog.py` and `validate_tools.py` (no shell in this run).

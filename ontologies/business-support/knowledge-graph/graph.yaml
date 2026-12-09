@@ -793,18 +793,19 @@ nodes:
     sources: ["bss:catalog/capability/quarterly-tmlu-review-facilitation", "bss:catalog/contract/quarterly-tmlu-review-facilitation"]
   - id: bss:capability/tmlu-procedure-guidance
     type: Capability
-    label: "TMLU procedure guidance"
-    description: "Explains the Management Team's TMLU procedures to teams and helps them apply them."
+    label: TMLU procedure guidance
+    description: Explains the Management Team's TMLU procedures to teams and helps them apply them.
     props:
       status: candidate
       basis: proposal
-      mode: ai-autonomous
-      mode_secondary: [ai-assisted]
+      mode: ai-led-human-approved
+      mode_secondary:
+        - ai-assisted
       provider: in-house
-      mode_reason: "Explaining Management's published TMLU procedures is question answering from a fixed source; a person helps with unusual cases."
-
-  # Capabilities of People-practice training & materials
-    sources: ["bss:catalog/capability/tmlu-procedure-guidance", "bss:catalog/contract/tmlu-procedure-guidance"]
+      mode_reason: Explaining Management's published TMLU procedures is question answering from a fixed source; a TMLU facilitator approves each explanation before it reaches the team (decision Technical Team Management 11).
+    sources:
+      - bss:catalog/capability/tmlu-procedure-guidance
+      - bss:catalog/contract/tmlu-procedure-guidance
   - id: bss:capability/hiring-and-interviewing-training
     type: Capability
     label: "Hiring and interviewing training and materials"

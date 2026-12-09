@@ -12,6 +12,8 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 10)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 ---
 
 # Standards publication and versioning
@@ -22,7 +24,7 @@ Publishes approved standards in one stable, versioned form to the Product Teams,
 
 Standards subdomain, Shared Operations domain, Management Team (domain map: Standards approves the technical standards the Technical Team proposes, turns regulatory requirements into working standards, approves the retirement of a standard and decides exceptions; "Only approved standards bind teams"). A subdomain says where the responsibility lives; it does not act.
 
-It publishes what has been approved elsewhere in Standards; it approves nothing itself. The approvals are in Technical standards approval (`mgmt:capability/technical-standards-approval`) and its sibling capabilities (`mgmt:capability/regulatory-requirements-translation`, `mgmt:capability/product-ontology-guideline-approval`, `mgmt:capability/ai-agent-standards-approval`, `mgmt:capability/backup-and-recovery-requirements-approval`). The Technical Team has a publication capability of its own, with guidance to help teams meet a standard (*Standards publication and guidance*); the boundary between the two is not stated (Technical journey map, gap).
+It publishes what has been approved elsewhere in Standards; it approves nothing itself. The approvals are in Technical standards approval (`mgmt:capability/technical-standards-approval`) and its sibling capabilities (`mgmt:capability/regulatory-requirements-translation`, `mgmt:capability/product-ontology-guideline-approval`, `mgmt:capability/ai-agent-standards-approval`, `mgmt:capability/backup-and-recovery-requirements-approval`). The Technical Team has a publication capability of its own, with guidance to help teams meet a standard (*Standards publication and guidance*). The boundary is decided (Architecture & Standards 5): Standards publishes the approved text; the Technical Team publishes guidance naming the testable checks, and marks its advice for a proposal Standards returned "returned", with the reason.
 
 The graph relates it to the Product Team's Product Development domain ("work within the approved standards") and to Shared services management ("destination of service standards"; context map: Standards to Shared services management, "Service standards").
 

@@ -27,6 +27,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
 ---
 
 # TMLU record keeping: capability contract
@@ -67,7 +68,7 @@ Promises the Technical Team and each of its members that an agreed TMLU is held 
 3. The content of a TMLU does not leave the team's own TMLU records: another capability learns only a fact about the record ("The content of a TMLU stays in the team's own records"; `pt:catalog/policy/team-keeps-its-own-tmlu-records`, points 2 and 4, the latter *Proposed* there). The one exception: custody of the original passes to Governance only when a termination case opens, and the team keeps a copy (same policy, point 3; "Custody of the original passes to Governance when a termination case opens"; "No original passes to Governance without a termination case"; Team Management 10).
 4. A TMLU record a legal hold covers is not disposed of while the hold applies ("A legal hold suspends the disposal of TMLU records"; Technical domain map, Decisions from review, "How far do legal holds and the retention schedule reach?").
 5. A TMLU record is not disposed of before the retention schedule allows it; where the schedule sets no period, the record is kept ("A TMLU record is not disposed of before the retention schedule allows it"; same decision).
-6. The team itself carries out the retention schedule and any legal hold on its TMLU records; it sets neither ("whoever holds the record carries them out", same decision). No scenario.
+6. The team itself carries out the retention schedule and any legal hold on its TMLU records; it sets neither ("whoever holds the record carries them out", same decision). A legal hold on the team's TMLU records needs no approval from the TMLU steward: Records management & retention sets the hold rules and the holder carries them out (Coaching & Advice 12; "A legal hold needs no TMLU steward's approval").
 7. Only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs read the content of a member's TMLU; no other member of the team reads it (Talent Development other 12; the role is parked, Management open question 7). Whether an AI agent may read TMLU records for gap and dependency analysis stays Open (open question 3).
 8. A first TMLU agreed and recorded before the TMLU procedures are in force stands, and is reviewed against them at its next review in TMLU review ("A first TMLU is recorded before the TMLU procedures are in force"; Team Management 9).
 9. When a member transfers out, the member's Technical Team TMLU ends and its record stays closed in Responsibilities & TMLUs; nothing of it passes to the receiving team, which negotiates a new TMLU with the member; closing finishes before the transfer outcome is reported, and Advancement and transfer reporting is told only that the TMLU is closed (Talent Development 4).
@@ -132,5 +133,5 @@ No edge to `tech:capability/responsibility-cover-planning` beyond sharing stage 
 5. Settled for a transfer (Talent Development 4): the TMLU ends, the record stays closed in the team and closing comes before the outcome report (guarantee 9). What closing does on a resignation is not stated.
 6. How custody of an original passes to Governance once a termination case opens. Settled (Team Management 10): only then, and the team keeps a copy. The manner of the hand-over is not recorded, and no context-map row carries it.
 7. How the team confirms a hold or a disposal to Records management & retention, and how it learns a hold is lifted (journey gap).
-8. Guarantees 6 and 7 have no scenario.
+8. Guarantee 7 and the retention schedule part of guarantee 6 have no scenario.
 9. Employment-record law for a TMLU (how long it must be kept, a member's right to see it): none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

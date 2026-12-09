@@ -17,6 +17,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 9)
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
 ---
 
@@ -32,7 +34,7 @@ Promises the corporation, and every team that uses the corporate brand, that a u
 | The use to be checked | A drafted marketing method or template, or other material, that uses the corporate brand | Marketing methods & training (Business Support), in this journey; Open: no context-map row carries it in (entry, open question 3) | no | for a check |
 | The current corporate brand | The logos, design system and style guide the rules apply to | Brand & corporate communications (Corporate brand stewardship) | no | when a change to the rules follows a brand change |
 | The change to the rules | A drafted change to the usage rules, with its reason (for example a brand change) | Brand & corporate communications | no | for a change |
-| The approval of the change, or the decision not to make it | A decision on the drafted change. Open: a role holder or the Management Team by consensus (entry, open question 4) | Open | no | before a change takes effect |
+| The approval of the change, or the decision not to make it | A decision on the drafted change: the brand role for a refresh, the Management Team by consensus for a new brand element (Strategy & Governance 10) | The brand role or the Management Team | no | before a change takes effect |
 
 ## Outputs
 
@@ -100,10 +102,10 @@ No edge to Marketing compliance guidance, Legal constraint explanation or Privac
 
 ## Open questions
 
-1. How far shared methods and templates carry the usage rules (entry, open question 1).
-2. What a finding of non-conformity leads to (entry, open question 2).
+1. Settled: methods and design systems point to the brand rules (Strategy & Governance 10).
+2. Settled: a finding is advice unless approved as a standard (Marketing & Analytics Enablement 9).
 3. No context-map row for the usage rules, the use to be checked or the finding (entry, open question 3).
-4. Who approves a change to the rules (entry, open question 4).
+4. Settled: the brand role approves a refresh, the Management Team's consensus a new brand element (Strategy & Governance 10).
 5. What the rules say (entry, open question 5).
 6. The corporate and product brand on one piece of material (entry, open question 6).
 7. The decision not to make a change has no scenario: who decides is open.
