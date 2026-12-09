@@ -649,8 +649,25 @@ Write the contract from the business side. The OpenAPI document describes the ex
 4. **Review on schedule.** Set `stale_after` where a review date is known; don't invent one.
 5. **Log structural changes** in `log.md`: dated `YYYY-MM-DD` headings, newest first, one prose line per change, no front matter (OKF §9).
 6. **Feed discoveries back.** A question that support, sales or an agent could not answer is a gap: add it to the domain's open questions and the competency questions.
+7. *Proposed:* **Settle what is open in one cycle, not piecemeal.** Once decisions are recorded, their knock-on effects leave open points. Settle them in one cycle:
+   1. Gather every open item into one register.
+   2. Sort each item by kind: settled, work, a team's design choice, policy content, a role question, or needs evidence.
+   3. Put only the design choices to the teams, in one consensus round of at most three rounds.
+   4. The steward chooses where the teams cannot agree, then confirms the whole set.
+   5. Carry the set through in one apply.
+   6. List what the apply leaves open, then ask the steward the points to confirm, one at a time.
+
+   Policy content, role questions and evidence stay open and are listed, not put to the teams.
 
 > **Reference: this repository.** Each team's catalog has a `log.md` from the first slice on, written by hand: one dated heading, one line per structural change. Changes of meaning go through the domain map's "Decisions from review" first and are then carried into the catalog, the graph and the generated views in the same pull request ([guide 3](03-knowledge-authority.md)); the decision on who makes the offer was the first to go round that loop after contracts existed, and it reached the catalog entries, contracts and specifications of two teams, three graphs and the generated maps.
+
+> **Reference: this repository.** Item 7 is the `settle-open-items` skill. It was first run on 9 December 2026, after the steward survey's knock-on effects had been fed through the teams a few points at a time and the steward asked for one list instead. The cycle went like this:
+> - **Register:** gathering and sorting produced one register of 439 items. Those that repeated another were marked as duplicates.
+> - **Consensus round:** 176 design choices went through it. Three consent rounds left 20 for the steward to choose between, and the steward confirmed all 176.
+> - **Kept open:** the policy, role and evidence items were listed, unanswered, as one open question.
+> - **Apply and confirmations:** one apply carried the decisions through and listed what it left open, including 29 points to confirm. The steward answered them one at a time. Two answers needed a proposal first: a domain agent proposed four accountable roles, and the Technical Team proposed a way to show a branch inside a journey.
+>
+> The files are in `ontologies/management/domain-models/reviews/open-register/`.
 
 ---
 
