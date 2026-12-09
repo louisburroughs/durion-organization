@@ -8,8 +8,9 @@
 #          customer contract for renewal or expansion), pt:catalog/contract/customer-terms-negotiation (guarantee 3)
 # rules: bss:catalog/policy/contract-signature-by-delegated-authority-or-the-management-team,
 #        pt:catalog/policy/prices-and-plans-within-the-team-pricing-limit
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2)
-# Not covered, because undecided: an opportunity no set plan offers; an upgrade the customer makes by itself;
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 2;
+#            Go-to-Market 15)
+# Not covered, because undecided: an opportunity no set plan offers; which expansions commit the team's capacity;
 # a customer who accepts and then withdraws; what use of usage data to propose an expansion is permitted.
 # See Open questions in capabilities/account-expansion.md.
 Feature: Account expansion
@@ -39,7 +40,24 @@ Feature: Account expansion
     Then those expansion signals are passed to Customer feedback & discovery
 
   Scenario: Setup for an expansion is asked of Customer onboarding & education only when the expansion needs it
-    Given a customer's subscription has been changed on expanded terms
+    Given a customer has accepted an expansion on expanded terms
     When the expansion needs new configuration, data migration or integration
     Then the Customer success partner asks Customer onboarding & education for the setup
+    And the setup is agreed before the subscription changes
     And an expansion that needs none of these is not sent to setup
+
+  Scenario: A self-service upgrade goes straight to Subscription order handling
+    Given a customer upgrades by itself within the plan's rules
+    When the upgrade is made
+    Then it goes straight to Subscription order handling
+    And it is not recorded as an expansion opportunity
+
+  Scenario: An expansion at a renewal is one request
+    Given an expansion is negotiated and the customer's renewal falls at the same time
+    When it is brought to Sales & customer contracts
+    Then the expansion and the renewal are one request
+
+  Scenario: An expansion that commits the team's capacity needs the team's consensus
+    Given an expansion opportunity would commit the team's capacity
+    When the Customer success partner proposes to pursue it
+    Then it is pursued only after the team has agreed by consensus

@@ -8,8 +8,9 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate)
 # rules: mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company,
 #        mgmt:catalog/policy/outside-communications-in-the-corporations-name
-# Not covered, because undecided: whether a briefing needs a role holder's approval beyond the gate, and whose;
-# who decides to join or leave a trade or industry group; correcting a briefing already given.
+# Decided in Strategy & Governance 10 (decisions-steward-survey.md): a briefing a person gives needs nothing beyond the gate;
+# financial analysts sit in Existing investor relations.
+# Not covered, because undecided: who decides to join or leave a trade or industry group; correcting a briefing already given.
 # See Open questions in capabilities/industry-and-analyst-relations.md.
 Feature: Industry and analyst relations
 
@@ -20,6 +21,16 @@ Feature: Industry and analyst relations
     When a role holder gives the briefing
     Then the briefing is given in the corporation's name by a person
     And the briefing given is recorded
+
+  Scenario: A briefing a person gives needs no approval beyond the disclosure gate
+    Given a briefing has passed the disclosure gate
+    When a role holder gives the briefing
+    Then no further approval is needed
+
+  Scenario: Financial analysts are handled in Existing investor relations
+    Given a briefing is for financial analysts
+    When it is brought to Industry and analyst relations
+    Then it is passed to Existing investor relations
 
   Scenario: A briefing that has not passed the disclosure gate does not leave the company
     Given a briefing has been prepared for industry analysts or an industry group

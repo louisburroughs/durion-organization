@@ -2,7 +2,7 @@
 # status: draft
 # steward: TBD
 # capability: pt:capability/architecture-and-framework-selection
-# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; mgmt:rag/organizational-operating-model; pt:catalog/invariant/consensus-not-voting; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16)
+# sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; mgmt:rag/organizational-operating-model; pt:catalog/invariant/consensus-not-voting; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 16); ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3); ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 2)
 # Roles are candidates from the Product Team, Technical Team and Management Team graphs. No times are stated because none is recorded.
 # That an AI agent researches and drafts and does not record a choice by itself rests on the graph's candidate mode (AI-assisted) and its reason.
 # Not specified because undecided: where the decision is recorded; whether the team may build to a departure while its
@@ -40,6 +40,20 @@ Feature: Architecture and framework selection
     When the Product engineer records the choice
     Then the architecture decision is recorded with a link to the business decision it implements
     And the team builds to it
+
+  # Product Team decisions-steward-survey.md, Product Ontology 3.
+  Scenario: Architecture decision records stay in Product engineering's ADR set and link to Domain Decision Records both ways
+    Given an architecture decision rests on a business rule decided in a Domain Decision Record
+    When the architecture decision is recorded
+    Then it is kept in Product engineering's own ADR set and not in the Model decision record
+    And it links to the Domain Decision Record, and the Domain Decision Record links back
+
+  # Technical decisions-steward-survey.md, Architecture & Standards 2.
+  Scenario: Sharing architecture decision records with the Technical Team is voluntary
+    Given the team has recorded architecture decisions
+    When the team chooses to share them with the Technical Team
+    Then they feed Decision input to standards
+    And the team is not required to share them
 
   # Context map, design principle 3; operating model, the Technical Team section.
   Scenario: A reference architecture is advice, and only an approved standard binds

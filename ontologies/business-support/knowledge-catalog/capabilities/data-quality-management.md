@@ -18,6 +18,7 @@ sources:
   - pt:catalog/capability/catalog-error-correction
   - pt:catalog/capability/live-product-maintenance
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Data quality management
@@ -66,6 +67,7 @@ Settled by a recorded source:
 - **Nothing drafted stands without approval.** An agent drafts expectations, assessments and follow-ups; the Data steward approves before any of them is relied on or sent (graph mode reason, candidate).
 - **The owner fixes at source.** The capability tracks and follows up; it does not change the data (graph description; journey description and outcome, "fixed at source by the data's owner").
 - **Customer data lost or corrupted inside a product goes on as a non-breach data loss.** At stage 3, if the assessment shows customer data inside a product is lost or corrupted, the journey continues as *Recovering from customer data loss without a security breach* (journey stage 3 gap and `hands_to`), led by Data loss recovery support in the same subdomain. The loss stays with "the Product Team, with Business Support, reporting the actions taken back to the Management Team" (Business Support domain map, Decisions from review).
+- **The approved assessment is the input of a product's catalog correction** (Product steward survey, Product Ontology 13, decided 7 December 2026): where a wrong entry is found in a product's catalog, the Data steward's approved assessment is what the Product Team's Catalog stewardship & change control takes in; the correction notice and telling customers are the Product Team's.
 - **Product ontologies stay with their teams.** Where the data at fault is in a product's catalog, its correction stays with the Product Team's Catalog stewardship & change control (stage 4, `pt:capability/catalog-error-correction`); this capability takes over no product ontology ([policy](../policies/data-catalog-leaves-product-ontologies-with-their-teams.md)).
 - **No owner is guessed.** The follow-up goes to the owner recorded in Business data ownership assignment; where none is recorded, that is said and nobody is named on an assumption (`bss:catalog/contract/business-data-ownership-assignment`, guarantee 3).
 - **Expectations are advice agreed with the owner** (decided 7 December 2026, Business Support decisions from the steward survey, Data Management & Security 16): Data governance & stewardship agrees quality expectations with the data's owner and publishes them as advice. They bind no team.

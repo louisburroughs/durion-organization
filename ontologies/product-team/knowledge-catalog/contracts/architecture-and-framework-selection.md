@@ -48,6 +48,7 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 | The recorded architecture decision | The choice, its reason, the business decision it implements, and any exception granted it rests on | Product engineering and the team; DevOps and SRE build and run to it (same domain) | no |
 | A request for an exception to an approved standard | Which standard, the need and its reason | Standards, Management Team (context map, "Requests for an exception to an approved standard") | no |
 | The hosting or provider chosen, to buy | The architecture choice of hosting or a provider, to be bought | Purchasing & outside services (Product Development 16; no context-map row yet from Product engineering) | no |
+| The shared architecture decision records | The team's architecture decision records, when it chooses to share them | Decision input to standards, Technical Team (Architecture & Standards 2; sharing is voluntary; the context-map row is still to be added) | no |
 
 ## Preconditions
 
@@ -65,6 +66,8 @@ Promises the Product Team, and the teams that rely on its product, that an archi
 5. No AI agent records a choice by itself; it researches and drafts (scenario "An AI agent's draft is not the product's choice"; graph mode).
 6. It buys nothing, signs nothing and contracts no provider: hosting and providers are chosen here as an architecture choice, and then bought in Purchasing & outside services (scenario "Hosting is chosen here and bought through Purchasing"; Product Development 16).
 7. A choice that changes cost, vendors or the whole product is recorded only with the team's consensus record linked as its business decision (scenario "A choice that changes cost, vendors or the whole product needs team consensus"; Product Development 16).
+8. Architecture decision records stay in Product engineering's own ADR set, not in the Model decision record, and link both ways to the Domain Decision Records of the business rules they rest on (scenario "Architecture decision records stay in Product engineering's ADR set and link to Domain Decision Records both ways"; Product Ontology 3).
+9. Sharing the team's architecture decision records with the Technical Team is voluntary; records shared feed Decision input to standards (scenario "Sharing architecture decision records with the Technical Team is voluntary"; Architecture & Standards 2).
 
 It promises nothing about where the record is kept, whether the team may build while a request is pending, or how long Standards takes.
 
@@ -114,7 +117,7 @@ Question 4 is for the steward with the entry's open question 1; the rest are par
 
 1. **No approved standard is written**, so precondition 2 cannot yet be checked.
 2. Settled on 7 December 2026 (Product Development 16): engineers decide choices inside the product; choices that change cost, vendors or the whole product need team consensus. Needs agreement from `tech-architecture-standards` and `pt-finance`.
-3. **Where the decision is recorded.** The link is settled (Product Development 16: the consensus record is the linked business decision); where the records are kept is not.
+3. **Where the decision is recorded.** The link is settled (Product Development 16: the consensus record is the linked business decision), and the architecture decision records stay in Product engineering's ADR set, linked both ways to Domain Decision Records (Product Ontology 3); where the team's consensus records are kept is not.
 4. Hosting and providers: settled on 7 December 2026 (Product Development 16), an architecture choice made here, then bought through Purchasing & outside services. Still open: whether building may go ahead while a request for an exception is with Standards.
 5. **No cross-domain contract for the exception row**; it is the Management Team's to write (`mgmt-shared-operations`).
 6. **Guarantee 6 has no scenario.**

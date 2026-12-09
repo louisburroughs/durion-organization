@@ -19,6 +19,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 16)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
 ---
 
 # Data quality management: capability contract
@@ -69,6 +70,7 @@ No data asset, data value, owner's identity or personal data is written into thi
 8. A quality expectation is agreed with the data's owner and published as advice; it binds no team and nothing is enforced on a team by it ("A quality expectation is agreed with the owner and published as advice"; Data Management & Security 16).
 9. A problem the owner has not fixed stays open and is reported; it is taken to facilitation only if the owner asks ("An unfixed problem stays open and reported"; Data Management & Security 16).
 10. Customer data inside a product is recorded as the Product Team's, and its problems are put to that team; Management Team data is fixed in its owning Management subdomain ("Corporate data is fixed in its owning subdomain"; Data Management & Security 16).
+11. Where the problem is a wrong entry in a product's catalog, the approved assessment reaches the Product Team's Catalog stewardship & change control as the input of the correction ("An approved assessment of a wrong catalog entry is the input of the product's catalog correction"; Product Ontology 13).
 
 ## Error behaviour
 

@@ -1397,18 +1397,19 @@ nodes:
     sources: ["tech:catalog/capability/release-and-roll-back-practice", "tech:catalog/contract/release-and-roll-back-practice"]
   - id: tech:capability/mandatory-change-tooling
     type: Capability
-    label: "Mandatory change tooling"
-    description: "Supply the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done."
+    label: Mandatory change tooling
+    description: Supply the pipeline tooling with which each Product Team makes a declared mandatory cross-team change in its own product by its fixed date and shows that it is done.
     props:
       status: candidate
       basis: map
       mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "AI builds the change tooling for each declared change; a role approves it before every team must use it; completion evidence is generated."
-
-  # Capabilities of Reliability & observability practices
-    sources: ["tech:catalog/capability/mandatory-change-tooling", "tech:catalog/contract/mandatory-change-tooling"]
+      mode_reason: AI builds the change tooling for each declared change; a role approves it before it is offered to teams; completion evidence is generated.
+    sources:
+    - tech:catalog/capability/mandatory-change-tooling
+    - tech:catalog/contract/mandatory-change-tooling
   - id: tech:capability/reliability-practice-guidance
     type: Capability
     label: "Reliability practice guidance"
@@ -1480,18 +1481,19 @@ nodes:
     sources: ["tech:catalog/capability/capacity-planning-practice", "tech:catalog/contract/capacity-planning-practice"]
   - id: tech:capability/agent-action-observability
     type: Capability
-    label: "Agent action observability"
-    description: "Provide practices and monitoring tooling with which a Product Team keeps a trail of its product AI agent's actions and observes them in production."
+    label: Agent action observability
+    description: Provide practices, dashboards and alerts, built on the one agent action trail component, with which a Product Team observes its product AI agent's actions in production.
     props:
       status: candidate
       basis: proposal
       mode: ai-led-human-approved
-      mode_secondary: [deterministic]
+      mode_secondary:
+      - deterministic
       provider: in-house
-      mode_reason: "AI builds the trail and monitoring tooling; a role approves it because accountability for agent actions depends on a complete trail."
-
-  # Capabilities of API documentation & contract tooling
-    sources: ["tech:catalog/capability/agent-action-observability", "tech:catalog/contract/agent-action-observability"]
+      mode_reason: AI builds the trail and monitoring tooling; a role approves it because accountability for agent actions depends on a complete trail.
+    sources:
+    - tech:catalog/capability/agent-action-observability
+    - tech:catalog/contract/agent-action-observability
   - id: tech:capability/api-documentation-standards
     type: Capability
     label: "API documentation standards"
@@ -3207,31 +3209,43 @@ nodes:
           roles: ["pt:role/product-designer"]
   - id: tech:journey/pipeline-tooling-development
     type: Journey
-    label: "Developing and releasing pipeline tooling"
-    description: "Takes a need for new or improved pipeline tooling from Product Teams to a released, documented version that teams can adopt in their own pipelines."
+    label: Developing and releasing pipeline tooling
+    description: Takes a need for new or improved pipeline tooling from Product Teams to a released, documented version that teams can adopt in their own pipelines.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Product Teams report a delivery need, or a Technical Team experiment shows a better pipeline practice"
-      outcome: "A version of the pipeline tooling and its practice is released and offered to Product Teams"
-      hands_from: ["Product Team innovation sharing (Product Strategy & Innovation) when a team's own pipeline improvement is offered for reuse"]
-      hands_to: ["pipeline-tooling-adoption"]
+      trigger: Product Teams report a delivery need, or a Technical Team experiment shows a better pipeline practice
+      outcome: A version of the pipeline tooling and its practice is released and offered to Product Teams
+      hands_from:
+      - Product Team innovation sharing (Product Strategy & Innovation) when a team's own pipeline improvement is offered for reuse
+      hands_to:
+      - pipeline-tooling-adoption
       stages:
-        - name: "Gathering of tooling needs"
-          roles: ["tech:role/pipeline-tooling-engineer", "pt:role/delivery-engineer"]
-        - name: "Experimentation in the tools-development sandbox"
-          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/sandbox-steward", "tech:role/technology-researcher"]
-        - name: "Building of the tooling and its practice"
-          roles: ["tech:role/pipeline-tooling-engineer"]
-        - name: "Validation beyond the originating team"
-          roles: ["tech:role/innovation-generalizer", "tech:role/pipeline-tooling-engineer"]
-        - name: "Packaging and documentation of the release"
-          roles: ["tech:role/innovation-disseminator", "tech:role/pipeline-tooling-engineer"]
-          gap: "No versioning or release practice is named for the Technical Team's own pipeline tooling; component-maintenance-and-release covers embedded components, not pipeline tooling."
-        - name: "Recording of the recommendation"
-          roles: ["tech:role/component-maintainer"]
-          gap: "Whether pipeline tooling belongs in the one recommendation register is not stated in the domain map."
+      - name: Gathering of tooling needs
+        roles:
+        - tech:role/pipeline-tooling-engineer
+        - pt:role/delivery-engineer
+      - name: Experimentation in the tools-development sandbox
+        roles:
+        - tech:role/pipeline-tooling-engineer
+        - tech:role/sandbox-steward
+        - tech:role/technology-researcher
+      - name: Building of the tooling and its practice
+        roles:
+        - tech:role/pipeline-tooling-engineer
+      - name: Validation beyond the originating team
+        roles:
+        - tech:role/innovation-generalizer
+        - tech:role/pipeline-tooling-engineer
+      - name: Packaging and documentation of the release
+        roles:
+        - tech:role/innovation-disseminator
+        - tech:role/pipeline-tooling-engineer
+      - name: Recording of the recommendation
+        roles:
+        - tech:role/component-maintainer
+        gap: Whether pipeline tooling belongs in the one recommendation register is not stated in the domain map.
   - id: tech:journey/pipeline-tooling-adoption
     type: Journey
     label: "Adopting pipeline tooling in a Product Team"
@@ -3300,33 +3314,43 @@ nodes:
           roles: ["pt:role/contract-and-tool-curator"]
   - id: tech:journey/mandatory-change-tooling-supply
     type: Journey
-    label: "Supplying tooling for a mandatory cross-team change"
-    description: "Gives every Product Team the pipeline tooling to make a declared mandatory change in its own product by the fixed date and to show that it is done."
+    label: Supplying tooling for a mandatory cross-team change
+    description: Gives every Product Team the pipeline tooling to make a declared mandatory change in its own product by the fixed date and to show that it is done.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "The Management Team's Shared services management declares a change mandatory for every team by a fixed date"
-      outcome: "Every affected team has the tooling and can show completion; the Management Team can track the change from that evidence"
-      hands_from: ["Mandatory cross-team change declaration (Management Team, Shared services management)"]
-      hands_to: ["Tracking of the mandatory change to its date (Management Team, Shared services management)"]
+      trigger: The Management Team's Shared services management declares a change mandatory for every team by a fixed date
+      outcome: Every affected team has the tooling and can show completion; the Management Team can track the change from that evidence
+      hands_from:
+      - Mandatory cross-team change declaration (Management Team, Shared services management)
+      hands_to:
+      - Tracking of the mandatory change to its date (Management Team, Shared services management)
       stages:
-        - name: "Declaration of the mandatory change"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
-        - name: "Supply of the change method"
-          roles: ["tech:role/portability-method-steward"]
-        - name: "Building of the change tooling and its completion evidence"
-          roles: ["tech:role/pipeline-tooling-engineer"]
-          gap: "What counts as evidence that a team is done, and how it reaches Shared services management, is not defined."
-        - name: "Planning of the change in each Product Team"
-          roles: ["pt:role/work-coordinator"]
-        - name: "Making of the change in each product"
-          roles: ["pt:role/delivery-engineer", "pt:role/product-engineer"]
-        - name: "Help for teams that are stuck"
-          roles: ["tech:role/pipeline-tooling-engineer", "tech:role/portability-method-steward"]
-          gap: "The domain map says the Management Team arranges cover when a team cannot do the work; the Technical Team still runs nothing in production."
-        - name: "Tracking to the fixed date"
-          roles: ["mgmt:role/shared-services-agreement-owner"]
+      - name: Declaration of the mandatory change
+        roles:
+        - mgmt:role/shared-services-agreement-owner
+      - name: Supply of the change method
+        roles:
+        - tech:role/portability-method-steward
+      - name: Building of the change tooling and its completion evidence
+        roles:
+        - tech:role/pipeline-tooling-engineer
+      - name: Planning of the change in each Product Team
+        roles:
+        - pt:role/work-coordinator
+      - name: Making of the change in each product
+        roles:
+        - pt:role/delivery-engineer
+        - pt:role/product-engineer
+      - name: Help for teams that are stuck
+        roles:
+        - tech:role/pipeline-tooling-engineer
+        - tech:role/portability-method-steward
+        gap: The domain map says the Management Team arranges cover when a team cannot do the work; the Technical Team still runs nothing in production.
+      - name: Tracking to the fixed date
+        roles:
+        - mgmt:role/shared-services-agreement-owner
   - id: tech:journey/api-documentation-standard-revision
     type: Journey
     label: "Revising the API documentation standards"
@@ -3452,27 +3476,34 @@ nodes:
           gap: "No capability covers retiring delivery or monitoring tooling and moving adopters off it."
   - id: tech:journey/incident-practice-learning
     type: Journey
-    label: "Improving practice from reliability incidents"
-    description: "Feeds what Product Teams learn from their own reliability incidents back into the shared incident, reliability and pipeline practices."
+    label: Improving practice from reliability incidents
+    description: Feeds what Product Teams learn from their own reliability incidents back into the shared incident, reliability and pipeline practices.
     props:
       status: candidate
       basis: proposal
       kind: event
-      trigger: "A Product Team completes a post-incident review that points to a gap in shared practice or tooling"
-      outcome: "The shared practice or tooling is improved and offered back to every team"
-      hands_from: ["Product incident from report to review (Product Team, SRE)"]
+      trigger: A Product Team completes a post-incident review that points to a gap in shared practice or tooling
+      outcome: The shared practice or tooling is improved and offered back to every team
+      hands_from:
+      - Product incident from report to review (Product Team, SRE)
       stages:
-        - name: "Incident handling in the Product Team"
-          roles: ["pt:role/incident-coordinator", "pt:role/site-reliability-engineer"]
-        - name: "Hand-off of security aspects"
-          roles: ["bss:role/security-incident-responder"]
-        - name: "Intake of the lesson"
-          roles: ["tech:role/reliability-practice-engineer"]
-          gap: "No agreed message carries post-incident findings from a Product Team to the Technical Team; sharing is voluntary."
-        - name: "Revision of practice or tooling"
-          roles: ["tech:role/reliability-practice-engineer", "tech:role/observability-tooling-engineer"]
-        - name: "Offering of the revision to teams"
-          roles: ["tech:role/innovation-disseminator"]
+      - name: Incident handling in the Product Team
+        roles:
+        - pt:role/incident-coordinator
+        - pt:role/site-reliability-engineer
+      - name: Hand-off of security aspects
+        roles:
+        - bss:role/security-incident-responder
+      - name: Intake of the lesson
+        roles:
+        - tech:role/reliability-practice-engineer
+      - name: Revision of practice or tooling
+        roles:
+        - tech:role/reliability-practice-engineer
+        - tech:role/observability-tooling-engineer
+      - name: Offering of the revision to teams
+        roles:
+        - tech:role/innovation-disseminator
   - id: tech:journey/capacity-planning-practice-adoption
     type: Journey
     label: "Adopting capacity planning practice"
@@ -3493,26 +3524,32 @@ nodes:
           roles: ["pt:role/team-finance-steward"]
   - id: tech:journey/agent-action-observability-provision
     type: Journey
-    label: "Providing observability for product AI agents"
-    description: "Gives Product Teams practice and tooling to keep a trail of their AI agent's actions and observe them in production within the approved agent requirements."
+    label: Providing observability for product AI agents
+    description: Gives Product Teams practice and tooling to keep a trail of their AI agent's actions and observe them in production within the approved agent requirements.
     props:
       status: candidate
       basis: proposal
       kind: lifecycle
-      trigger: "Standards approves AI agent requirements, or a Product Team puts an agent into production"
-      outcome: "Product Teams keep and review a trail of their agents' actions with shared tooling"
-      hands_from: ["Approval of AI agent standards (Management Team, Standards)"]
+      trigger: Standards approves AI agent requirements, or a Product Team puts an agent into production
+      outcome: Product Teams keep and review a trail of their agents' actions with shared tooling
+      hands_from:
+      - Approval of AI agent standards (Management Team, Standards)
       stages:
-        - name: "Intake of agent requirements and frameworks"
-          roles: ["tech:role/standards-proposer", "mgmt:role/standards-steward"]
-        - name: "Building of the trail and observability tooling"
-          roles: ["tech:role/observability-tooling-engineer", "tech:role/agent-tooling-engineer"]
-          gap: "The split between agent-action-observability (Reliability & observability) and agent-action-trail-tooling (Automation & agent tooling) is not settled."
-        - name: "Allowance for retention and legal holds"
-          roles: ["bss:role/data-steward"]
-          gap: "No Business Support records-retention capability id was confirmed for this stage; Records management & retention sets the rules."
-        - name: "Operation and oversight by the team"
-          roles: ["pt:role/site-reliability-engineer"]
+      - name: Intake of agent requirements and frameworks
+        roles:
+        - tech:role/standards-proposer
+        - mgmt:role/standards-steward
+      - name: Building of the trail and observability tooling
+        roles:
+        - tech:role/observability-tooling-engineer
+        - tech:role/agent-tooling-engineer
+      - name: Allowance for retention and legal holds
+        roles:
+        - bss:role/data-steward
+        gap: No Business Support records-retention capability id was confirmed for this stage; Records management & retention sets the rules.
+      - name: Operation and oversight by the team
+        roles:
+        - pt:role/site-reliability-engineer
   - id: tech:journey/component-inventory-and-dependency-watch
     type: Journey
     label: "Tracking shipped components and their risks"
@@ -12191,7 +12228,7 @@ edges:
     to: pt:subdomain/devops
     type: relates_to
     props:
-      role: "running of the tooling in the team's pipeline and keeping of its product's component record"
+      role: running of the tooling in the team's pipeline and use of the shipped component inventory that sits in Product engineering
   - from: tech:capability/component-inventory-tooling
     to: bss:subdomain/security-operations-incident-response
     type: relates_to
@@ -15026,11 +15063,6 @@ edges:
     props:
       stage: 2
   - from: tech:journey/agent-incident-learning
-    to: tech:capability/product-team-innovation-intake
-    type: uses
-    props:
-      stage: 2
-  - from: tech:journey/agent-incident-learning
     to: tech:capability/agent-evaluation-tooling
     type: uses
     props:
@@ -15911,16 +15943,6 @@ edges:
     props:
       stage: 3
   - from: tech:journey/pipeline-tooling-development
-    to: tech:capability/cross-context-validation
-    type: uses
-    props:
-      stage: 4
-  - from: tech:journey/pipeline-tooling-development
-    to: tech:capability/innovation-packaging
-    type: uses
-    props:
-      stage: 5
-  - from: tech:journey/pipeline-tooling-development
     to: tech:capability/adoption-documentation
     type: uses
     props:
@@ -16332,11 +16354,6 @@ edges:
       stage: 2
   - from: tech:journey/incident-practice-learning
     to: tech:capability/incident-practice-guidance
-    type: uses
-    props:
-      stage: 3
-  - from: tech:journey/incident-practice-learning
-    to: tech:capability/product-team-innovation-intake
     type: uses
     props:
       stage: 3
@@ -21858,10 +21875,9 @@ edges:
       note: "The watch matches only what the team's inventory lists (contract precondition 2)."
   - from: tech:capability/dependency-watch-tooling
     to: bss:capability/vulnerability-tracking
-    type: parallel_with
+    type: triggers
     props:
-      basis: "ontologies/business-support/domain-models/journey-map.md (Remediating a known vulnerability, stage 1)"
-      note: "Same stage (1, Intake of the advisory); no row carries anything between them."
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (DMS 6)
   - from: tech:capability/dependency-watch-tooling
     to: tech:capability/recommended-component-watch
     type: parallel_with
@@ -23830,12 +23846,6 @@ edges:
     props:
       basis: "tech:catalog/contract/non-production-isolation"
       note: "Precondition 2 holds only because Non-production isolation keeps the sandbox separate from production (its guarantees 1 and 2)."
-  - from: tech:capability/pipeline-tooling-provision
-    to: tech:capability/cross-context-validation
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Developing and releasing pipeline tooling)"
-      note: "Stage 3 before stage 4; the release built here is what is validated. Not requires: no row carries the release to Generalization & validation."
   - from: tech:capability/semantic-model-registration
     to: pt:capability/shared-model-registration
     type: requires
@@ -24841,23 +24851,11 @@ edges:
       basis: "ontologies/technical/domain-models/journey-map.md (Taking up a change to the MCP specification)"
       note: "Order only, stage 3 then stage 4; no context-map row carries a finding to Reusable frameworks & components."
   - from: tech:capability/reliability-practice-guidance
-    to: tech:capability/incident-practice-guidance
-    type: parallel_with
-    props:
-      basis: "ontologies/technical/knowledge-catalog/contracts/reliability-practice-guidance.md (Related capabilities)"
-      note: "Both in stage 4 of tech:journey/incident-practice-learning, same subdomain; neither contract names an input from the other; the runbook line is open."
-  - from: tech:capability/reliability-practice-guidance
     to: tech:capability/monitoring-tooling-provision
     type: parallel_with
     props:
       basis: "ontologies/technical/knowledge-catalog/contracts/monitoring-tooling-provision.md (Inputs); journey-map stage 4"
       note: "Both in stage 4; Monitoring tooling provision's input 'Alerting needs derived from the service-level targets' has its need Open, so not requires."
-  - from: tech:capability/product-team-innovation-intake
-    to: tech:capability/reliability-practice-guidance
-    type: precedes
-    props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Improving practice from reliability incidents)"
-      note: "Stage 3 (intake of the lesson) before stage 4 (revision); no row carries the lesson, so not requires."
   - from: tech:capability/reliability-practice-guidance
     to: tech:capability/adoption-documentation
     type: precedes
@@ -25286,3 +25284,18 @@ edges:
     type: uses
     props:
       stage: 1
+  - from: tech:journey/agent-incident-learning
+    to: tech:capability/incident-practice-guidance
+    type: uses
+    props:
+      stage: 2
+  - from: tech:capability/incident-practice-guidance
+    to: tech:capability/reliability-practice-guidance
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (DPT 2, 3)
+  - from: tech:capability/pipeline-tooling-provision
+    to: tech:capability/recommendation-and-adoption-register
+    type: precedes
+    props:
+      basis: ontologies/technical/domain-models/decisions-steward-survey.md (DPT 4)
