@@ -34,7 +34,10 @@ The Board confirmed all fifteen picks proposed by the owning domain agents (answ
 
 The Board chose **A** (`mgmt-strategy-governance`'s classification), with `mgmt-team-management`'s condition: a matter that fits no subject, or two, stays direction only and is never a tie-break inside the team.
 
+## Question 3: pt-075 and tech-079 (decided together)
+
+The Board chose to **widen `tech:capability/product-team-innovation-intake`** to send the origin team the outcome and credit (pt-075 option A; tech-079 option B). No new capability `innovation-outcome-reporting` is added. One sender; the context-map row from Technical generalization & validation to Local innovation is drawn; the agreed part of pt-075 stands (stages 6 and 7 of `pt:journey/local-innovation-sharing` removed, the journey ends at the hand-over).
+
 ## Still to answer
 
-- pt-075 and tech-079 (the owners' picks name different capabilities for the same reply)
 - mgmt-076 and tech-081 (the owners' picks differ for the same row)
