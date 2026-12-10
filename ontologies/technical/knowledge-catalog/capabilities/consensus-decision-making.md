@@ -16,6 +16,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 12)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Board answer 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-012)
 ---
 
 # Consensus decision-making
@@ -75,6 +77,6 @@ None. The three differences in the `props.deviations` of `tech:journey/member-hi
 1. The slot's open questions hold for this team as written there (what counts as consensus, who must take part, time limits). *Closed for this team (open register tech-066, 9 December 2026, Board choice B):* there is no second escalation to Governance. If the team still cannot agree after an escalation returns a matter, nothing is decided for the team and the status quo stands, and the team sends the matter to The Board with each member's position; facilitation may be offered again. This holds for every matter, as for the hiring route.
 2. **The consensus method is not decided for the Technical Team** (`tech:journey/team-consensus-decision`, stage 3, gap: "The consensus method itself (for example consent-based) is not decided for the Technical Team").
 3. **What is reserved from the Technical Team's own decisions** is not set out in its domain map (the slot's difference 4).
-4. **A member with a personal stake.** The slot stops on it (`mgmt.undecided.personal-stake-in-decision`); this team's Conduct and conflict-of-interest application says a member declares the interest and stands aside where the rule requires it, and the rule's content is not recorded. The two are to be read together once Governance's rule is in a catalog.
+4. **A member with a personal stake.** The slot stops on it (`mgmt.undecided.personal-stake-in-decision`); this team's Conduct and conflict-of-interest application says a member declares the interest and stands aside, and a disputed stake goes to Governance's intake: the one shape every team uses until Governance's rule exists (Board answer 9: Technical Team Management 8 is superseded by Management Team Management 10). The rule's content (what counts as an interest) is not recorded. The two are to be read together once Governance's rule is in a catalog.
 5. **The mode binds nothing in the slot.** The slot has no mode; whether "AI can prepare options, evidence and summaries" needs a team-level tool design is not decided, and none is written.
 6. **Role question, parked:** who holds the Consensus facilitator role, and whether it rotates, is for the Management domain map's open questions.

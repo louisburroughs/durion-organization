@@ -925,6 +925,8 @@ The questions below are for the journey *Setting the team's operating budget* of
 
 ## `mgmt-opbudget-01` What must be true before a Product Team's agreed operating budget is registered in the books at stage 6, which role is accountable there, and which operation registers it?
 
+- **Retested 10 December 2026 (second open register, mgmt2-070, pt2-027):** the answer below is superseded. Product Team decision Finance 8 settled that the agreed budget is registered, and `mgmt.undecided.team-budget-registration-in-books` is used by no contract or tool design. The budget is registered by `record-agreed-budget` of `mgmt:capability/team-and-consolidated-bookkeeping` once the team has agreed it by consensus and recorded the decision (contract precondition 4, guarantee 8), and it arrives as the event `pt:event/operating-budget-planning/agreed-budget-handed-over`, emitted by `pt:operation/operating-budget-planning/hand-over-agreed-budget`, under one cross-domain contract on the existing row "The team's agreed budget, registered". Result unchanged: partly (no role is agreed, and no capability opens a team's accounts).
+
 - **Kind:** dependency
 - **Asked by:** pt:role/team-finance-steward, mgmt:role/financial-controller (or an agent ordering stages 5 and 6)
 - **Answered today:** partly
@@ -933,6 +935,8 @@ The questions below are for the journey *Setting the team's operating budget* of
 - **Gap:** The journey's outcome ("known to the Management Team's books") cannot be reached or tested as written: stage 6 uses a capability whose contract refuses the one thing the stage asks of it, and the stage carries its own gap (no agreed message). Whether the budget is registered at all, where (Accounting & financial reporting or Payables, which reports spend against it) and by which message is with the steward. Precondition 1 has no capability that makes it true: no operation opens a team's accounts. The stop code is listed on record-book-entry although that operation has no input for a budget, so a caller can meet it only by misuse.
 
 ## `mgmt-opbudget-02` What crosses between a Product Team and the books around stages 5 and 6, and from the books to Business Support and back to the team, which of it is personal data, and which crossing has a context-map row or an agreed message?
+
+- **Retested 10 December 2026 (second open register, mgmt2-070, pt2-027):** "From the team to the books: nothing" is superseded. The team's agreed budget now crosses as an agreed message (the event `pt:event/operating-budget-planning/agreed-budget-handed-over`, not personal data) on the existing row "The team's agreed budget, registered", under one cross-domain contract, and is consumed by `record-agreed-budget`. The team's actuals go back to it from the books (Finance 8 and 10; `read-team-books` names each team's budget steward as a caller), but no cross-domain contract or event carries them yet. Result unchanged: partly.
 
 - **Kind:** hand-over
 - **Asked by:** pt:role/team-finance-steward, bss:role/product-economics-analyst, mgmt:role/financial-controller (or an agent wiring stage 6 to the journeys it hands to)
@@ -2899,6 +2903,8 @@ The questions below are for the journey *Referring a customer contract dispute* 
 - **Gap:** No Product Team operation receives the request for evidence or sends the facts or the account history (its dispute referral operations only refuse chargebacks), and no row carries either, already in the review notes; the two Management capabilities ask two different Product Team destinations (`pt:team` and Customer success & accounts). The takeover tools file defines no events, so the emitted hand-over event has no consumer. The bookkeeping contract names no chargeback input, and neither output names an Accounting capability; for a taken-over chargeback the reversal goes to the books at acceptance and the settlement or award later goes to Provision and liability accounting, with nothing saying how the two meet.
 
 ## `mgmt-chargebackref-04` What happens at stage 2 when the Product Team does not supply the evidence, the billing provider does not answer, or the coordinator does not accept the claim file?
+
+- **Retested 10 December 2026 (second open register, mgmt2-070, pt2-034):** the code `mgmt.undecided.chargeback-evidence-route` cited below is no longer used by any contract or tool design: the request for evidence and the evidence back travel on the existing two-way row "Requests for chargeback evidence; the evidence back" (Management context map, Product Teams to Revenue collection & billing operations; Product Team context map, Sales & customer contracts), answered by `hand-over-chargeback-evidence` of `pt:capability/customer-contract-register` (Go-to-Market 16; FINAL-SET pt-057). Which role supplies the evidence stays a parked role question. Result unchanged: partly (what follows a provider's deadline is still open).
 
 - **Kind:** failure
 - **Asked by:** mgmt:role/billing-operations-specialist, mgmt:role/disputes-and-claims-coordinator (or an agent that must not guess)

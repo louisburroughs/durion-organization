@@ -7,11 +7,11 @@
 #          "validated innovations"; section 2, "ACL in Experimentation & Innovation"),
 #          ontologies/product-team/domain-models/journey-map.md (Sharing a local innovation with the Technical Team, stages 5 and 6),
 #          ontologies/technical/knowledge-graph/graph.yaml (description, mode and mode reason; role relations),
-#          tech:catalog/contract/product-team-innovation-intake (guarantees 1 and 5)
+#          tech:catalog/contract/product-team-innovation-intake (guarantees 1, 5 and 10),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
 # rules: tech:catalog/policy/tools-development-sandboxes-are-non-production,
 #        mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
-# Not covered, because undecided: generalizing with no Technical Team experiment; checking meaning with the origin
-# team; waiting for the recording of intellectual property; data in the material; withdrawal by the origin team;
+# Not covered, because undecided: generalizing with no Technical Team experiment; waiting for the recording of intellectual property; data in the material; withdrawal by the origin team;
 # shared semantic models.
 # See Open questions in capabilities/innovation-generalization.md.
 Feature: Innovation generalization
@@ -41,3 +41,10 @@ Feature: Innovation generalization
     Then the origin team's use of the innovation in its own product is neither approved, changed nor stopped
     And nothing is run in production
     And no intellectual property is assigned
+
+  Scenario: The origin team's answer on meaning is advice and the approval does not wait
+    Given the Innovation generalizer has asked the origin team about the meaning of its innovation through Product Team innovation intake
+    When the origin team has not answered, or answers
+    Then the Innovation generalizer may approve or decline the draft without waiting
+    And any answer is recorded as advice
+    And the advice does not bind the origin team to adopt the generalized result

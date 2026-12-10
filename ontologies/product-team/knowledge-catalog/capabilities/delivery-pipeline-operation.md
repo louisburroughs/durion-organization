@@ -19,6 +19,7 @@ sources:
   - pt:catalog/contract/release-deployment
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 8)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
 ---
 
 # Delivery pipeline operation
@@ -66,6 +67,7 @@ Settled by a recorded decision or a catalog rule:
 - **A mandatory change is made by the team in its own product.** The Technical Team does not run it; Shared services management declares and tracks it ([mandatory cross-team change policy](../../../management/knowledge-catalog/policies/mandatory-cross-team-change-declared-in-shared-services-management.md), points 1 to 3).
 - **Deployment needs an approved release.** The pipeline deploys only a release approved for deployment ([release deployment contract](../contracts/release-deployment.md), precondition 1).
 - **An adopted Technical Team check stops a failing change.** Once the team takes a check into its pipeline (row "pipeline tooling, CI checks"), it is one of this capability's checks and a failure returns the change; Catalog stewardship & change control reads ontology results (decided 7 December 2026, Product Development 8).
+- **The contract compatibility check arrives only on that row.** A release of `tech:capability/contract-compatibility-checking` reaches the Product Team only on the row "pipeline tooling, CI checks", and DevOps takes it into the team's pipeline; its results stay inside the team, and no row runs from API documentation & contract tooling to the team. Who runs the check is a role question, left open (open register 2, tech2-032, decided 10 December 2026).
 - **Tooling for a mandatory change is optional.** The team may adopt it; it must make the change by the date either way (Product Development 3).
 
 Not settled; each is an open question:

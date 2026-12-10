@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-083)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
 ---
 
 # Corporate records keeping: capability contract
@@ -69,6 +71,8 @@ Promises the board and the Management Team that the corporate records hold the b
 9. A matter about a person is recorded only as "a decision was made"; nothing about the person or the grounds is kept ("A matter about a person is recorded only as a decision made"; Strategy & Governance 8).
 10. The shareholder register is kept with the corporate records ("The shareholder register is kept with the corporate records"; Strategy & Governance 8).
 11. A company-level transaction or product sale that fails at the vote or at signature is recorded as abandoned, with its reasons ("A failed transaction is recorded as abandoned with its reasons"; Strategy & Governance 9).
+12. This capability is a hold-notice holder for the records it keeps (the register of directors and officers, board minutes and resolutions, the shareholder register and official mail): a legal hold notice from Records management & retention reaches Governance on the Management Team's list of holders, and Governance carries the hold out on those records ("A legal hold on the corporate records reaches Governance as a holder"; open register 2, mgmt2-027, confirming FINAL-SET bss-059). Retention periods and the disposal procedure stay open (open question 6).
+13. The record of a within-limit contract signing is not a corporate record kept here: Contract support keeps it in `bss:capability/delegated-contract-signing` (open register 2, bss2-027).
 
 ## Error behaviour
 
@@ -117,4 +121,4 @@ No edge is reported to Shareholder vote administration (stage 5) or Above-limit 
 3. Four hand-overs cross a domain boundary with no context-map row (Outputs; Inputs, last row). Reported, not invented.
 4. Whether the link with the registered agent should have a contract of its own (the same question as board reporting contract, open question 2, for the board).
 5. What is kept when the board declines a matter. An abandoned transaction is recorded with its reasons (guarantee 11); in which record (minutes or a separate register) is not recorded.
-6. Retention, disposal, correction and legal hold of a corporate record have no guarantee and no operation: no period or procedure is recorded.
+6. Retention, disposal and correction of a corporate record have no guarantee and no operation: no period or procedure is recorded. That a legal hold reaches these records, with Governance as a holder, is settled (guarantee 12; open register 2, mgmt2-027); what carrying out a hold involves here is not recorded.

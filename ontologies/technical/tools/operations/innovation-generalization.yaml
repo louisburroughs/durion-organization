@@ -92,15 +92,19 @@ operations:
         from: "tech:role/innovation-generalizer"
         personal_data: false
         required: always
+      - fact: "The origin team's advice on meaning"
+        from: "tech:subdomain/technology-research-experiments"
+        personal_data: false
+        required: conditional
+        note: "Advice only, recorded by tech:operation/product-team-innovation-intake/record-origin-team-advice when the origin team answers; the approval does not wait for it (open register 2, tech2-044)."
     outputs:
       - fact: "The generalized innovation"
         to: "tech:subdomain/generalization-validation"
         personal_data: false
     preconditions: [3, 4]
-    guarantees: [1, 2, 3, 4, 5]
+    guarantees: [1, 2, 3, 4, 5, 6]
     errors:
       - "tech.not-ready.generalization-not-drafted"
-      - "tech.undecided.meaning-check-with-origin-team-route"
     permission: "tech:permission/innovation-generalization/approve-generalization"
     callers:
       roles:
@@ -112,8 +116,8 @@ operations:
       approver_role: "tech:role/innovation-generalizer"
       moment: before_effect
       what_is_approved: "That the generalized innovation stands and is available for cross-context validation."
-    open: true
-    open_note: "Contract open question 2: how the original meaning is checked with the origin team is not recorded."
+    open: false
+    open_note: ""
 
   - id: "tech:operation/innovation-generalization/decline-generalization"
     purpose: "Decline a draft generalization that does not keep the original meaning, so that it stands for nothing."
@@ -194,6 +198,6 @@ events: []
 
 open_questions:
   - "No event is defined: the innovation comes from Technology research & experiments and the generalized innovation goes to Cross-context validation, both inside the domain; no cross-domain contract carries anything from this capability."
-  - "No operation checks meaning with the origin team (contract open question 2). The reply with the outcome and the credit back is sent by tech:operation/product-team-innovation-intake/hand-over-outcome-and-credit (open register, tech-079 and pt-075)."
+  - "The meaning query goes to the origin team through tech:operation/product-team-innovation-intake/hand-over-meaning-query and the answer comes back as advice through record-origin-team-advice (open register 2, tech2-044); no operation here sends anything to the origin team. The reply with the outcome and the credit back is sent by tech:operation/product-team-innovation-intake/hand-over-outcome-and-credit (open register, tech-079 and pt-075)."
   - "No operation handles a withdrawal by the origin team beyond raising the error (contract open question 5)."
   - "No review of the personal-data flags by Data Management & Security has been done."
