@@ -31,7 +31,7 @@ Candidate, from the graph: **deterministic**, with **AI-led and human-approved**
 
 ## Starts when
 
-A hiring ends and there are candidates who were not hired (in `pt:journey/member-hiring`, stage 7, after the selected hire is handed over for employment).
+A hiring ends and there are candidates who were not hired (in `pt:journey/member-hiring`, stage 7, after the selected hire is handed over for employment). Retention starts when the team's event `pt:event/member-selection-and-hiring/hiring-ended` arrives, whatever its reason, "given up with nobody selected" included; the team sends it only once its consensus to end the hiring is in its decision record (decided 10 December 2026, third open register bss3-027).
 
 ## Ends when
 
@@ -52,6 +52,8 @@ No rule entry of People Enablement's own. The rules belong to the Data Managemen
 - "How far do legal holds and the retention schedule reach? Everything Durion holds ... Records management & retention sets the rules and whoever holds the record carries them out." (domain map, Decisions from review)
 - "Who may request a legal hold?" (domain map, Decisions from review)
 - "Retention follows privacy rules" (context map, section 1, Privacy & data protection → Records management & retention)
+
+And one policy answer from The Board (third open register, P-18, 10 December 2026; draft, marked "needs evidence"): records of candidates not hired are kept **2 years** from the start, which is when the hiring ended and never before the decision not to hire, then disposed of, unless a legal hold applies.
 
 ## Used by
 
@@ -80,7 +82,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 
 ## Open questions
 
-1. The retention period for candidate records is not set. It depends on US federal rules and on the states involved, which are not listed; Canada to be checked after. No source is in the RAG.
+1. *Set 10 December 2026 (third open register, P-18):* 2 years from the end of the hiring, unless a legal hold applies. Still open: whether law sets a different minimum or maximum (evidence item bss3-089). US federal rules can be checked; the states involved are not listed (E-01 parked), so no state rule is checked; Canada after. No source is in the RAG yet (E-05 adds a note once its sources' licence is known).
 2. Which system holds applicant records is not decided, so "evidenced disposal" has no defined form.
 3. What counts as a non-hire record (applications, screening notes, the team's interview notes, a recruiting partner's shortlist), and whether a recruiting partner must also dispose of its copies, is not stated.
 4. Whether a candidate may ask for earlier deletion, or for a copy, is a privacy question for Privacy & data protection and depends on the jurisdiction.

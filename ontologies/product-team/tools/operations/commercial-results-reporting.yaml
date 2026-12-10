@@ -127,7 +127,7 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the report out of Go-to-Market, and none brings billing or revenue data in."
+  - "No event is written: no cross-domain contract carries the report out of Go-to-Market. Billing and revenue data come in on the row Revenue collection & billing operations to Business analytics (third open register pt3-048), but its cross-domain contract and event are not written yet, so no consumes entry is designed."
   - "A builder cannot compute the figures until what commercial results hold, and by which metric definitions, is recorded (contract open questions 1 and 5)."
   - "The secondary mode (AI-autonomous commentary) has no operation of its own: commentary is an output of recording the report. Whether it needs a review afterwards is open (contract open question 8)."
   - "The personal-data flags assume the report shows results for the product, not for a named person; not reviewed by Data Management & Security."

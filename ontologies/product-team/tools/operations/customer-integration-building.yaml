@@ -171,11 +171,10 @@ operations:
         to: "pt:subdomain/product-engineering"
         personal_data: false
     preconditions: []
-    guarantees: [2]
+    guarantees: [2, 8]
     errors:
       - "pt.declined.customer-integration-not-accepted"
       - "pt.not-found.customer-integration-not-found"
-      - "pt.undecided.integration-unbuildable-or-unaccepted"
     permission: "pt:permission/customer-integration-building/decline-customer-integration"
     callers:
       roles:
@@ -187,8 +186,8 @@ operations:
       approver_role: "pt:role/product-engineer"
       moment: before_effect
       what_is_approved: "That the integration is declined and does not stand."
-    open: true
-    open_note: "Contract open question 4: what happens to an integration that is not accepted."
+    open: false
+    open_note: "Settled (third open register pt3-047, contract guarantee 8): nothing changes in production; Customer onboarding & education decides with the customer what follows."
 
   - id: "pt:operation/customer-integration-building/read-customer-integrations"
     purpose: "Read which integrations a customer's setup needs, which are built and approved, and which were not built."

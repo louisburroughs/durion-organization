@@ -69,6 +69,7 @@ Promises the corporation that a suspicion of fraud that implicates the Financial
 3. For recording findings: the outside investigator has delivered its findings ("Findings are recorded by a person and each reader receives only what it must act on", Given).
 4. For reading: an investigation exists for what is asked about.
 5. For the instruction to the investigator: a legal hold covering the records has been requested ("Records are preserved by a legal hold before the investigator is instructed", Given; mgmt2-034).
+6. For the instruction to the investigator: the investigator meets the three tests and has signed the confidentiality and conflicts declaration ("Only an investigator that is independent, competent and bound is instructed", Given; third open register, P-21).
 
 ## Guarantees
 
@@ -84,6 +85,7 @@ Promises the corporation that a suspicion of fraud that implicates the Financial
 10. The investigator is instructed only once a legal hold covering the records has been requested through `bss:capability/legal-hold-handling`; the capability keeps no preservation rule of its own ("Records are preserved by a legal hold before the investigator is instructed"; mgmt2-034).
 11. The outside investigation stays apart from Human Resources' investigation: Human Resources does not re-investigate the same facts or instruct or join the investigator, and the investigator decides nothing about employment ("The outside investigation stays apart from Human Resources' investigation"; mgmt2-033).
 12. Compliance holds the hold notice for the records the investigation needs; Accounting & financial reporting is told only what to preserve, since someone there may be implicated, and never receives the notice or learns from it who is implicated ("Compliance holds the hold notice and Accounting & financial reporting is told only what to preserve"; confirmations of 10 December 2026, point 5).
+13. Only an outside investigator that meets three tests is instructed: independent (no work on Durion's accounting, books or audit in the last three years, and no tie to Accounting staff), competent (its lead holds a forensic accounting or fraud examination credential) and bound (it has signed a confidentiality and conflicts declaration and reports only to Compliance) ("Only an investigator that is independent, competent and bound is instructed"; third open register, P-21, mgmt3-065; policy content The Board set, draft, marked "needs evidence").
 
 ## Error behaviour
 
@@ -94,6 +96,7 @@ New codes are listed in the open register apply notes (Error codes needed).
 | An investigation of fraud implicating someone in Accounting & financial reporting is begun there | `mgmt.not-permitted.controller-fraud-investigated-in-finance` (existing; meaning widened, see apply notes) | Nothing is investigated there (guarantee 1) | Hands the suspicion to Compliance by name |
 | The investigator is to be instructed and no engagement is in place | `mgmt.not-ready.outside-investigator-not-engaged` (existing) | Nobody is instructed (guarantee 2) | Has the engagement made through Corporate purchasing |
 | The investigator is to be instructed and no legal hold covering the records has been requested | `mgmt.not-ready.fraud-legal-hold-not-requested` (new, second open register apply notes) | Nobody is instructed (guarantee 10) | Requests the legal hold through `bss:capability/legal-hold-handling` |
+| The investigator to be instructed fails one of the three tests, or has not signed the declaration | `mgmt.declined.outside-investigator-not-qualified` (new, third open register apply notes) | Nobody is instructed (guarantee 13) | Chooses another investigator that meets the tests, through Corporate purchasing |
 | The investigator does not deliver | `mgmt.provider-unavailable.outside-investigator-not-delivering` (existing) | The investigation stays open; nothing is concluded | Asks the investigator again; replacement is open |
 | Findings are handed on before they are recorded | `mgmt.not-ready.fraud-findings-not-established` (existing) | Nothing is handed over (guarantee 4) | Records the findings first |
 | The full findings are asked for by, or are to go to, a reader that may receive only part of them | `mgmt.not-permitted.fraud-findings-beyond-what-reader-acts-on` (new, second open register apply notes) | Nothing beyond what that reader acts on is given (guarantee 9) | Asks only for what it must act on |
@@ -122,11 +125,11 @@ New codes are listed in the open register apply notes (Error codes needed).
 - Capability entry: [`../capabilities/controller-fraud-outside-investigation.md`](../capabilities/controller-fraud-outside-investigation.md)
 - Specification: [`../specifications/controller-fraud-outside-investigation.feature`](../specifications/controller-fraud-outside-investigation.feature)
 - Decisions: steward survey Risk & Compliance 15 and Finance & Investor Relations 9; open register mgmt-065; second open register mgmt2-008, mgmt2-022, mgmt2-031 to mgmt2-034, mgmt2-097; The Board's confirmations of 10 December 2026, points 4, 5 and 20.
-- Cross-domain contracts it relies on: none written. The outside investigator is an external party. The rows it uses: Accounting & financial reporting to Compliance (named hand-over); Compliance to Employment & separation (mgmt2-022); Compliance to Accounting & financial reporting (the loss amount and control failures, and what to preserve) and Compliance to Governance (notice and result), drawn under confirmation 20; Disputes & claims and Enterprise risk are inside Risk & Compliance.
+- Cross-domain contracts it relies on: [`compliance-to-accounting-financial-reporting-records-to-preserve`](compliance-to-accounting-financial-reporting-records-to-preserve.md) (third open register, mgmt3-016); no other written. The outside investigator is an external party. The rows it uses: Accounting & financial reporting to Compliance (named hand-over); Compliance to Employment & separation (mgmt2-022); Compliance to Accounting & financial reporting (the loss amount and control failures, and what to preserve) and Compliance to Governance (notice and result), drawn under confirmation 20; Disputes & claims and Enterprise risk are inside Risk & Compliance.
 
 ## Open questions
 
-1. What qualifies an outside investigator and how Compliance chooses one (policy content, second open register mgmt2-030).
+1. *Decided (third open register, P-21):* what qualifies an outside investigator (guarantee 13, precondition 6). Still open: how Compliance chooses among those that qualify; the tests are marked "needs evidence".
 2. *Decided (mgmt2-031):* the readers and what each receives (guarantee 9). Who reads in each subdomain is a role question.
 3. *Decided (mgmt2-032):* the route applies to anyone in Accounting & financial reporting.
 4. Reporting to an authority (needs evidence, mgmt2-035). *Decided:* preserving records by the legal hold route (mgmt2-034); apart from HR's investigation (mgmt2-033).

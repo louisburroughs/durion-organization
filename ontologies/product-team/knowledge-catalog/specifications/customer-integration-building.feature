@@ -5,8 +5,9 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/contract/customer-environment-and-data-migration; bss:catalog/policy/access-follows-access-policy; ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 9, 10)
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
 # The approval by the Product engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: the data handling rules for customer data an integration carries; an integration
-#          that cannot be built or that the customer does not accept.
+# Not specified because undecided: the data handling rules for customer data an integration carries.
+# Settled, no scenario yet: an integration that cannot be built or is not accepted changes nothing in production; Customer
+#          onboarding & education decides with the customer what follows (third open register pt3-047; contract guarantee 8).
 Feature: Customer integration building
   Building the integrations that a new customer's customer-specific setup
   calls for.

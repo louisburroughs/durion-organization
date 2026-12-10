@@ -39,7 +39,7 @@ It is the correction half of a pair. The method for **checking that a rule is ri
 
 The graph relates the capability to:
 
-- **Catalog stewardship & change control** (Product Team): "application of the method to correct the product's own catalog". No context-map row carries a method from Ontology engineering methods to that subdomain; the only row out of this subdomain to Product Teams is "ontology methods, coaching", received in **Domain modeling & context mapping** (open question 1).
+- **Catalog stewardship & change control** (Product Team): "application of the method to correct the product's own catalog". Decided 10 December 2026 (third open register, tech3-036): a row of its own, "The method for correcting a wrong catalog entry", carries the method there, with the cross-domain contract [`ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method`](../contracts/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method.md); the row "ontology methods, coaching" to **Domain modeling & context mapping** is not widened (open question 1).
 - **Domain agent methods** (Technical Team, AI & Agent Engineering): "alignment of agents' pick-up of a corrected rule". Row "Ontology engineering methods | Domain agent methods | knowledge-engineering method" (Technical context map, section 1); coupling is a partnership (section 2).
 
 The coupling with Product Teams is an **open host service**: "Methods, templates and coaching. Each team stays accountable for its own ontology" (Technical context map, section 2).

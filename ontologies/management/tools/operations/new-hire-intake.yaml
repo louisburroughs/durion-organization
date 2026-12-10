@@ -335,8 +335,20 @@ operations:
       - fact: "That the selected person withdrew"
         to: "bss:subdomain/membership-hiring"
         personal_data: true
+      - fact: "That the selected person withdrew"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Technical Team's own hire; the fact only (third open register, conflict A7)."
+      - fact: "That the selected person withdrew"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Management Team's own hire; the fact only; consumed by mgmt:operation/team-hiring-within-procedures/hand-over-selected-member (third open register, mgmt3-057)."
+      - fact: "Any employment agreement or eligibility record already started for the person, closed 'withdrawn, not used'"
+        to: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        note: "Kept in the restricted store, never used for another hire, and disposed of when its retention period ends and the legal-hold check clears (guarantee 13; mgmt3-059). The period follows P-43: the longest US federal period for each record."
     preconditions: [1]
-    guarantees: [3, 12]
+    guarantees: [3, 12, 13]
     errors:
       - "mgmt.withdrawn.selected-person-withdrew"
     permission: "mgmt:permission/new-hire-intake/record-withdrawal"
@@ -352,7 +364,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the withdrawal is recorded and the handing-over team is told the fact only."
     open: true
-    open_note: "The output goes to the Membership & hiring of the team that handed the person over (Product Team, or Business Support Team for its own hire, on the row 'Talent acquisition: the outcome of a hire the team handed over'). What happens to an employment agreement or eligibility record already started for the person is not recorded (contract open question 7)."
+    open_note: "The output goes to the Membership & hiring of the team that handed the person over (Product Team; Business Support, Technical or Management Team for its own hire; third open register, mgmt3-057, mgmt3-058, conflict A7). An agreement or eligibility record already started is closed 'withdrawn, not used' (guarantee 13; mgmt3-059). Which operation in Employment & separation closes the record is not named."
 
 events:
   - id: "pt:event/member-selection-and-hiring/selected-hire-handed-over"
@@ -396,6 +408,48 @@ events:
     personal_data: true
     cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-membership-hiring-procedures-and-hires"
     counterpart: "pt:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/record-withdrawal"
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: emits
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/approve-hire"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: emits
+    fact: "The decline and the condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/decline-hire"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: emits
+    fact: "That the selected person withdrew"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-bss-membership-hiring-hire-outcomes"
+    counterpart: "bss:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/record-withdrawal"
+  - id: "mgmt:event/new-hire-intake/hire-approved"
+    direction: emits
+    fact: "The hire approval"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/approve-hire"
+  - id: "mgmt:event/new-hire-intake/hire-declined-on-condition"
+    direction: emits
+    fact: "The decline and the condition it rests on"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "tech:subdomain/membership-hiring"
+    operation: "mgmt:operation/new-hire-intake/decline-hire"
+  - id: "mgmt:event/new-hire-intake/selected-person-withdrew"
+    direction: emits
+    fact: "That the selected person withdrew"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/talent-acquisition-to-tech-membership-hiring-hire-outcomes"
+    counterpart: "tech:subdomain/membership-hiring"
     operation: "mgmt:operation/new-hire-intake/record-withdrawal"
 
 open_questions:

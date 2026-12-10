@@ -19,6 +19,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 3)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 5)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-063)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-045, P-80)
 ---
 
 # Readiness review: capability contract
@@ -105,7 +106,7 @@ No edge to Technical Team member selection, Member transfer handover, Membership
 1. Precondition 1 cannot be met today: no criteria are published (entry, open question 1). Every guarantee holds only once criteria exist.
 2. Whether transfer has criteria of its own, or criteria per receiving team (entry, open question 2); the finding's "to advance or to transfer" rests on it.
 3. Who may ask for a review, and the member's part (entry, open question 4): the third and fourth inputs are open. Who judges is decided (Talent Development 3).
-4. A disputed finding (entry, open question 5). The lapse is decided (guarantee 6); the period, and who sets it, are not (entry, open question 6). The lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
+4. A disputed finding (entry, open question 5). The lapse is decided (guarantee 6), and the period is 12 months (P-80, third open register); who reviews the period is not recorded (entry, open question 6). The lapse code, `tech.not-ready.readiness-finding-lapsed`, is in the error vocabulary.
 5. The fourth output goes to the team's consensus (Talent Development 1); no context-map row carries it from Advancement & transfer pathways to Consensus decisions & escalation yet.
 6. *Closed (tech-063):* this capability leaves stage 1 of `mgmt:journey/pay-change-after-advancement`; no finding crosses to the Management Team (guarantee 8; Talent Development 5). The edge removal is for the Management graph.
 7. `tech.withdrawn.person-left-during-development` is reused; its wording in the error vocabulary names the assessment, the plan and the pairing, not the review.

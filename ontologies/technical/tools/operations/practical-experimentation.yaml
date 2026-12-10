@@ -59,10 +59,10 @@ operations:
         required: conditional
         note: "When the trial does not start early; an early trial follows precondition 6."
       - fact: "Data to work on"
-        from: "open"
+        from: "tech:role/technology-researcher"
         personal_data: false
-        required: open
-        note: "Open: which data may enter a sandbox (contract open question 2)."
+        required: conditional
+        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (The Board, P-78, tech3-061). Whether public data and Durion's own non-personal artifacts are also allowed is a point to confirm (contract open question 2)."
       - fact: "The researcher's agreement to host a learning member"
         from: "tech:role/technology-researcher"
         personal_data: false
@@ -78,6 +78,7 @@ operations:
       - "tech.not-ready.experiment-sandbox-not-ready"
       - "tech.not-ready.experiment-purpose-not-stated"
       - "tech.not-ready.researcher-has-not-agreed-to-host"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.not-ready.trial-awaits-licence-clearance"
       - "tech.declined.customer-data-in-early-trial"
@@ -90,7 +91,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Data in the sandbox is open (contract open question 2); whether a given licence allows evaluation use is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
+    open_note: "Sandbox data is decided (P-78): synthetic data and the team's own test accounts only; public data and Durion's non-personal artifacts are a point to confirm (contract open question 2). The trial owner judges the licence (R-52); what a given licence permits is evidence (contract open question 1). The trial rule itself is decided (Q-118, C-10)."
 
   - id: "tech:operation/practical-experimentation/record-experiment-findings"
     purpose: "Record what an experiment tried and learned, and whether the item is put forward or set aside."

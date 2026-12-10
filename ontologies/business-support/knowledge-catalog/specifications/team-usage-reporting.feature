@@ -8,11 +8,12 @@
 #          ontologies/product-team/domain-models/context-map.md (row "usage reports"),
 #          ontologies/business-support/domain-models/journey-map.md (Reporting service usage to teams;
 #          Reviewing team capacity against demand, stages 1 and 3),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045; P-15; R-09,
+#          The Board, 10 December 2026)
 # rules: bss:catalog/policy/usage-is-not-a-basis-for-charging
-# Not covered, because undecided: the route by which the Technical, Management and Business Support
-# Teams receive their reports (no context-map row yet); the reporting period; a team with no
-# usage in the period; how the use of a confidential service is shown; the plain-language summary.
+# Not covered, because undecided: the reporting period; a team with no usage in the period; where the
+# Business Support-wide total of confidential-service use is published; the plain-language summary.
 # See Open questions in capabilities/team-usage-reporting.md.
 Feature: Team usage reporting
 
@@ -56,6 +57,19 @@ Feature: Team usage reporting
     When the team's usage report is issued
     Then the usage report counts the team's usage per service
     And it names no individual
+
+  Scenario: Each team's budget steward reads its own team's usage report
+    Given the usage report of the Technical Team, the Management Team or the Business Support Team has been issued
+    When that team's budget steward asks for its own team's usage report
+    Then the usage report is available to read beside the team's own budget
+    And the team is asked to approve nothing
+
+  Scenario: A small team's confidential-service use is counted only in a Business Support-wide total
+    Given a team has fewer than 5 members
+    And the team has used a confidential service such as coaching or conflict coaching
+    When the team's usage report is issued
+    Then the report does not show the team's use of that confidential service
+    And that use is counted only in one Business Support-wide total of confidential-service use
 
   Scenario: Usage reports are to hand when Business Support compares demand with its capacity
     Given usage reports have been issued

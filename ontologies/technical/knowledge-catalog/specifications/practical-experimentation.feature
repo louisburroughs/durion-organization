@@ -53,7 +53,7 @@ Feature: Practical experimentation
 
   Scenario: A trial starts before the full checks only where the licence allows evaluation use without signing
     Given a technology has been chosen for a trial and its vendor and licence checks are not done
-    And the technology's own licence allows evaluation use without anyone signing for Durion
+    And the trial owner has judged that the technology's own licence allows evaluation use without anyone signing for Durion
     When a sandbox trial is asked for
     Then the trial may start in a tools-development sandbox
     And no customer data is used in it
@@ -63,3 +63,16 @@ Feature: Practical experimentation
     And licence clearance has not been given
     When a sandbox trial is asked for
     Then no trial starts
+
+  Scenario: The trial owner judges the licence and unclear terms go to Contract counsel
+    Given a technology has been chosen for a trial and its vendor and licence checks are not done
+    And the trial owner, the Agent tooling engineer for an agent framework or otherwise the Technology researcher, finds the licence terms unclear
+    When a sandbox trial is asked for
+    Then the question goes to Contract counsel
+    And no trial starts until Contract counsel has answered
+
+  Scenario: Only synthetic data and the team's own test accounts enter the trial's sandbox
+    Given a trial is set up in a tools-development sandbox
+    When the trial would use customer data or personal data
+    Then that data does not enter the sandbox
+    And the trial runs on synthetic or made-up data or the Technical Team's own test accounts

@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 1)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 3)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-055, Q-057)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-043.6, pt3-045)
 ---
 
 # Rule classification and state modeling: capability contract
@@ -85,6 +86,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 - `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`: guarantee 6 and the error `pt.not-permitted.rule-draft-is-not-approved-meaning`.
 - `pt:catalog/policy/catalog-updated-before-behavior-changes`, point 3: the line between business meaning and an implementation matter in guarantee 4.
 - Guarantee 5 rests on guide 8, step 16 (how-to guidance); no policy states it.
+- Guarantees 8 and 9 rest on the third open register's settled answers (pt3-043.6, pt3-045) and on Product Ontology 17; no policy states them.
 
 ## Related capabilities
 
@@ -111,6 +113,6 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 2. *Decided* (Product Ontology 1): under the team's decision rights; the first model by team consensus.
 3. *Decided* (third open register, pt3-043.6 and pt3-045, 10 December 2026): each version is listed as a gap and none is chosen on an assumption; the conflict goes to the steward only under guide 8 step 16 (guarantee 8). `pt.undecided.conflicting-rule-sources` retires with no replacement.
 4. *Decided* (Product Ontology 3; second confirmation cycle, 10 December 2026, Q-057): technical choices are recorded in Product engineering's ADR set; a choice set apart here passes inside the domain to Model decision record and reaches Product engineering on the row "Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways". `pt.undecided.technical-choice-destination` is retired with no replacement.
-5. How a rule that depends on the US state or the country involved is drafted (guide 7, *Proposed*).
-6. Whether the row "specification & contract templates" carries the ADR and DDR practice. *Decided* (second confirmation cycle, Q-055): the method for agents' candidate rules reaches the domain on the row "domain agent methods" to Knowledge acquisition & practitioner research and is consumed by `propose-rule-classification`; no row to Catalog stewardship & change control is added.
-7. Guarantee 6's "approves none" rests on the graph description; the approval step itself is Meaning approval's.
+5. *Decided* (third open register, pt3-045, 10 December 2026): one rule with a variant per jurisdiction, US federal or state first, then Canada; no state assumed; an unknown state is an open question on the rule (guarantee 9). `pt.undecided.location-dependent-rule-drafting` is no longer raised by this contract.
+6. Whether the row "specification & contract templates" carries the ADR and DDR practice. *Decided* (second confirmation cycle, Q-055): the method for agents' candidate rules reaches the domain on the row "domain agent methods" to Knowledge acquisition & practitioner research and is consumed by `propose-rule-classification`; no row to Catalog stewardship & change control is added. *Decided* for the templates half (third open register, pt3-045, 10 December 2026): no. The row "specification & contract templates" (row 368) carries only templates; the DDR practice comes on "ontology methods, coaching" (row 366) into Domain modeling & context mapping, where Model decision record sits; the ADR practice reaches Product engineering on the Technical rows "technical standards" and "reference architectures" (rows 372 and 373).
+7. *Decided* (third open register, pt3-045, 10 December 2026): already settled by Product Ontology 1; guarantee 6 now cites it.

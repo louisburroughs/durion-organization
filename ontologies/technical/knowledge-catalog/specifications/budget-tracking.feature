@@ -59,8 +59,8 @@ Feature: Budget tracking
     Given the team's spending exceeds its operating budget
     And the team has not been able to settle it by consensus
     When the overspend is taken further
-    Then it goes to Business Support's consensus facilitation, then to Governance
-    And the outcome returns the matter to the team, which must then agree itself
+    Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
+    And the Management Team's decision binds the team
 
   Scenario: Paid training outside every agreed budget line is not committed
     Given Mentoring & skill growth has proposed a member's paid training

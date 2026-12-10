@@ -187,7 +187,7 @@ operations:
       - fact: "A security-relevant finding about recommended observability or monitoring tooling"
         to: "bss:subdomain/security-operations-incident-response"
         personal_data: false
-        # Once, for vulnerability tracking; only when the fault is security-relevant (contract guarantee 10; open register 2, Q-085).
+        # Once, for vulnerability tracking; only when the fault is security-relevant under P-14 (bss3-061), and when in doubt; no personal data (contract guarantee 10; open register 2, Q-085; third open register, tech3-035).
     preconditions: []
     guarantees: [8, 10]
     errors:
@@ -259,4 +259,4 @@ open_questions:
   - "No operation retires a version or moves adopters off it: no capability covers retiring monitoring tooling (contract open question 6)."
   - "The output to Automation & agent tooling rides on no subdomain row (contract open question 7)."
   - "No review of the personal-data flags by Data Management & Security has been done; they are false on the footing that the Technical Team runs nothing in a product."
-  - "issue-fault-warning sends a security-relevant finding once to Security operations & incident response on the finding row decided by open register 2, Q-085 (contract guarantee 10). No event carries it: no cross-domain contract exists for the row yet, and what counts as security-relevant is not recorded."
+  - "issue-fault-warning sends a security-relevant finding once to Security operations & incident response on the finding row decided by open register 2, Q-085 (contract guarantee 10). No event carries it: no cross-domain contract exists for the row yet. What counts as security-relevant is P-14 (third open register, bss3-061; Business Support's policy content, draft): exposes or could expose data or secrets, lets a person or agent act beyond permissions, bypasses a login, permission or logging control, or matches a published vulnerability; when in doubt, send it. The graph edge to Security operations & incident response is tech3-028."

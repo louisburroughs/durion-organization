@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/knowledge-graph/graph.yaml
   - bss:catalog/policy/usage-is-not-a-basis-for-charging
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management other 17)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-045, bss3-048; P-15; R-09)
 ---
 
 # Team usage reporting
@@ -22,7 +23,7 @@ Reporting each team's service usage back to it transparently. The report is info
 
 Subdomain **Service usage & demand reporting**, in the Business Support Team's **Service Management** domain. (A subdomain says where the responsibility sits; it does not act.) The domain map gives the subdomain's responsibility as "What each team uses, reported transparently, to plan Business Support's capacity (not to charge teams)".
 
-The graph relates the capability to Team budget & P&L in the Product Team ("destination of the usage reports"). Both context maps carry the row: "Service usage & demand reporting | usage reports | Out to the team" (Business Support) and "Team budget & P&L | usage reports | Into the Product Team" (Product Team). Every team receives a usage report readable by every team (Team Management other 17); the rows to the other teams are not in the maps.
+The graph relates the capability to Team budget & P&L in the Product Team ("destination of the usage reports"). Both context maps carry the row: "Service usage & demand reporting | usage reports | Out to the team" (Business Support) and "Team budget & P&L | usage reports | Into the Product Team" (Product Team). Every team receives a usage report readable by every team (Team Management other 17); the rows to Team budget & profit-share allocation in the Technical, Management and Business Support Teams are drawn (C-11), each with its own cross-domain contract (bss3-045, third open register, 10 December 2026).
 
 ## Roles
 
@@ -30,7 +31,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Service demand analyst (`bss:role/service-demand-analyst`).
 - **Contributing:** Service request coordinator (`bss:role/service-request-coordinator`): "Supply of the recorded requests behind each report".
-- **On the receiving side** (journey *Reporting service usage to teams*, stage 4): Team finance steward (`pt:role/team-finance-steward`, Product Team).
+- **On the receiving side** (journey *Reporting service usage to teams*, stage 4): Team finance steward (`pt:role/team-finance-steward`, Product Team). Each team's budget steward reads its own team's report (R-09, bss3-077, The Board, 10 December 2026): also `bss:role/bss-budget-steward`, `tech:role/team-budget-steward` and `mgmt:role/management-budget-steward`.
 - **In the journey *Reviewing team capacity against demand*, stage 1:** the stage names the Business Support work coordinator and the Service demand analyst for its three capabilities together. Which of them reads the usage reports is not stated (open question 1).
 
 ## How it is done

@@ -131,7 +131,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Kept at bss-data-management-security's request (Q-100, folded in). Whether, where and for how long a result is recorded is open (contract open question 9); whether the Privacy officer may read it is not recorded (6). Whether the row 'vendor security requirements' (published requirements) also carries a signed-off result is for bss-data-management-security and the cartographer (contract open question 4)."
+    open_note: "Kept at bss-data-management-security's request (Q-100, folded in). The Security risk architect signs off the result in Security policy & risk, the Privacy officer contributing where personal data is involved (R-11, bss3-079); neither calls this read. Whether, where and for how long a result is recorded is open (contract open question 9); whether the Privacy officer may read it here is not recorded (6). Whether the row 'vendor security requirements' (published requirements) also carries a signed-off result is for bss-data-management-security and the cartographer (contract open question 4)."
 
 events:
   - id: "bss:event/vendor-security-requirements/vendor-security-requirements-published"
@@ -141,6 +141,13 @@ events:
     cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
     counterpart: "bss:subdomain/security-policy-risk"
     operation: "bss:operation/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements"
+  - id: "bss:event/vendor-security-requirements/vendor-assessment-result-approved"
+    direction: consumes
+    fact: "That a vendor assessment result has been signed off in Security policy & risk; read-only here, to be explained, never changed"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "bss:operation/vendor-security-requirements-guidance/read-vendor-check-result"
 
 open_questions:
   - "No operation for the team to make the request: it arrives as an input fact, and no context-map row carries it to Vendor management advice (contract open question 3). The request for a check and the vendor's evidence go to Security policy & risk on the two-way row Purchasing & outside services to Security policy & risk (Q-100), not here."

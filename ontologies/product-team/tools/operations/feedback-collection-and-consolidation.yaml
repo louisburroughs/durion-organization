@@ -83,10 +83,11 @@ operations:
     purpose: "List the body of feedback, by customer problem, source or period."
     kind: query
     when_to_use: >-
-      Use it to gather customer feedback for a roadmap round, for Customer need synthesis, or for a review of whether an improvement achieved its aim.
+      Use it inside Customer feedback & discovery to gather customer feedback for Customer need synthesis.
     when_not_to_use: >-
       It changes nothing.
       What it returns is feedback, not a stated need and not a decision on the roadmap.
+      It is not read from outside Customer feedback & discovery: a roadmap round and an improvement review use stated needs (open register 3, pt3-023 and pt3-024).
     inputs:
       - fact: "The body of feedback"
         from: "pt:subdomain/customer-feedback-discovery"
@@ -107,14 +108,13 @@ operations:
     callers:
       roles:
         - "pt:role/customer-insight-steward"
-        - "pt:role/business-analyst"
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The Roadmap steward no longer reads the body of feedback here: consolidated feedback reaches Product roadmap & improvement only through stated needs (open register 2, Q-140, confirmed by The Board on 10 December 2026). Whether what the Business analyst reads may name a person is open (contract open question 3)."
+    open_note: "The Roadmap steward does not read the body of feedback here (open register 2, Q-140; kept removed, open register 3, pt3-023 A). The Business analyst was removed as a caller: an improvement review uses stated needs (open register 3, pt3-024 B). Whether the body of feedback may name a person is open (contract open question 3)."
 
 open_questions:
-  - "No event is emitted: pt:event/feedback-collection-and-consolidation/feedback-consolidated was dropped, because consolidated feedback crosses to Product roadmap & improvement only through stated needs (Customer need synthesis emits need-stated). Fallback both sides can live with, not applied: a consumes on pt:operation/improvement-outcome-review if that review needs the body of feedback as evidence, naming no person unless a privacy check has been done (open register 2, Q-140)."
+  - "No event is emitted: pt:event/feedback-collection-and-consolidation/feedback-consolidated was dropped, because consolidated feedback crosses to Product roadmap & improvement only through stated needs (Customer need synthesis emits need-stated). Accepted as an optional addition (open register 3, pt3-024): the Q-140 fallback event carrying feedback evidence on an improvement, aggregated and anonymised, naming no person unless the privacy check (bss:capability/data-protection-impact-checks) is done. Not written: no source names its id, the operation that emits it or the contract it travels on."
   - "The mode's rule puts a review after the effect on the recording; the graph's mode reason names no reviewing role."
   - "The personal-data flags are set to true because feedback may name a customer contact; not reviewed by Data Management & Security."
   - "The Business analyst reads the body of feedback on the journeys' evidence (Reviewing whether an improvement achieved its aim, stage 3); the graph gives that role no edge to this capability."

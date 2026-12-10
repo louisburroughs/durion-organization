@@ -108,7 +108,7 @@ All `mgmt` codes below were new with this contract, except `mgmt.not-permitted.m
 
 - `mgmt:catalog/policy/escalated-deadlocks-resolved-in-governance`: guarantee 1 (point 1), precondition 2 and guarantee 2 (point 2), precondition 3 and guarantee 3 (point 3), guarantee 4 (point 4).
 - `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`: guarantee 2 and the error on coaching content.
-- `pt:catalog/invariant/consensus-not-voting` (as far as the sources extend it to every team): guarantee 4, the team's decision stays its own consensus.
+- `pt:catalog/invariant/consensus-not-voting` (as far as the sources extend it to every team): guarantee 4, the team's own decision stays its own consensus; the Management Team's binding decision is recorded apart from it (E-2, E-3).
 - `mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance`: the input on conflicts of interest; no guarantee can be written until the rule's content is recorded.
 - Guarantee 5 rests on the graph's mode and mode reason, which are candidates.
 
@@ -142,7 +142,7 @@ Already in the graph: `bss:capability/consensus-facilitation` precedes this capa
 
 1. The outcome goes back on the row that carried the matter out, made two-way (the Management Team's decision, or The Board's answer where the Management Team could not agree). The cartographer redraws each team's escalation rows under E-0 to E-3 (team's Consensus decisions & escalation to Business Support's mediation, then to the Management Team for a decision). No cross-domain contract is written for the outcome from this side; the receiving operations are the teams' (`pt:operation/deadlock-escalation/record-escalation-outcome`, `bss:operation/consensus-decision-making/record-consensus-outcome`; on the Technical side `tech:operation/escalation-to-management/record-board-answer` is to be replaced by an operation that records the Management Team's decision, E-3, the Technical Team's to change).
 2. No context-map row carries the escalation of a Business Support or Technical Team matter that is not a hiring decision; precondition 1 rests on those teams' domain maps for such matters.
-3. Settled on 7 December 2026 (Strategy & Governance 6): the outcome is direction, binding only on a reserved matter, and the resolution is the Management Team's consensus. The notice that a matter has stalled has no context-map row either.
+3. Settled: the resolution is the Management Team's consensus (Strategy & Governance 6), and it binds the team except on a hiring decision (The Board, E-2, 10 December 2026, superseding "direction, binding only on a reserved matter"). The notice that a matter has stalled has no context-map row either.
 4. The Technical Team's contract uses `tech.*` codes for the same conditions on the team's side (facilitation not tried, outcome not the team's decision, resolved in the team); whether one shared code should serve both sides is for the error scheme.
 5. The first half of guarantee 6 (not an approval gate) has no scenario.
 6. Whether the steps already taken reach Governance from Business Support directly or with the team's escalation as well: the Technical Team's contract lists them as an input of the team's escalation too.

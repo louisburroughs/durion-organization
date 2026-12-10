@@ -13,8 +13,9 @@
 #          technical choices go to Product engineering's ADR set, linked both ways (Product Ontology 3).
 # Decided 10 December 2026 (second confirmation cycle, Q-057): a technical choice set apart passes to Model decision
 #          record and reaches Product engineering on the existing Domain Decision Record and ADR row; no scenario changes.
-# Not specified because undecided: what follows when the documents and the code state a rule differently; how a rule
-#          that depends on the US state or the country involved is drafted.
+# Decided 10 December 2026 (third open register, pt3-043.6 and pt3-045): conflicting versions of a rule are listed as
+#          gaps and none is chosen on an assumption; a rule that depends on the US state or the country is one rule with
+#          a variant per jurisdiction, no state assumed.
 Feature: Rule classification and state modeling
   Classifying each rule found by its kind, separating business meaning from technical choice, and drafting the
   product's policies, invariants and state models for approval.

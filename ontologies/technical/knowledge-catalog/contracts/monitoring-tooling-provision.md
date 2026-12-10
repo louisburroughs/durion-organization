@@ -26,6 +26,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 4)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 5)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-085)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-012, tech3-028, tech3-035, P-14)
 ---
 
 # Monitoring tooling provision: capability contract
@@ -50,7 +51,7 @@ Promises every Product Team's SRE that a version of the monitoring tooling offer
 | An offered version of the monitoring tooling | Monitoring and observability tooling a Product Team installs and operates itself | SRE, Product Teams (context-map row "observability practices & tooling", out to the team); read in Reliability monitoring (`pt:catalog/contract/reliability-monitoring`, Inputs, "Observability practices and tooling") | no |
 | That a version is offered to no team | That the build was declined or is not approved | Whoever built or asked for it | no |
 | The monitoring tooling the trail fits into | The offered tooling, as Agent action trail tooling reads it (`tech:catalog/contract/agent-action-trail-tooling`, Inputs) | Automation & agent tooling. Open: no subdomain row (entry, open question 7) | no |
-| A security-relevant finding about recommended observability or monitoring tooling | That a fault in offered tooling has a security effect, what it is and which version it affects | Security operations & incident response (Business Support Team), once, for vulnerability tracking, which tells the owning team; on the finding row Reliability & observability practices to Security operations & incident response (open register 2, Q-085; Experimentation & Innovation 5) | no |
+| A security-relevant finding about recommended observability or monitoring tooling | That a fault in offered tooling has a security effect, what it is and which version it affects | Security operations & incident response (Business Support Team), once, for vulnerability tracking, which tells the owning team; on the finding row Reliability & observability practices to Security operations & incident response (open register 2, Q-085; Experimentation & Innovation 5); shown in the graph as a `relates_to` edge to `bss:subdomain/security-operations-incident-response` (third open register, tech3-028) | no |
 
 ## Preconditions
 

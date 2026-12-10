@@ -65,7 +65,7 @@ operations:
       moment: before_effect
       what_is_approved: "Which published method is to be turned into tooling."
     open: true
-    open_note: "Contract open question 1: the number of teams that counts as use beyond the origin is parked, and the deciding role is not recorded. Settled: a method is selected once used beyond its origin (AI & Agent Engineering 11)."
+    open_note: "Contract open question 1: the deciding role is not recorded. Settled: a method is selected once used beyond its origin (AI & Agent Engineering 11), that is by at least one Product Team other than the origin team (P-77, third open register)."
 
   - id: "tech:operation/agent-tooling-from-methods/propose-method-tooling"
     purpose: "Build tooling from the selected method in a tools-development sandbox and put it forward for approval."
@@ -76,8 +76,8 @@ operations:
       tooling from the written method. The built tooling goes nowhere until it is approved.
     when_not_to_use: >-
       Never build outside a tools-development sandbox or to an assumed method. Never reach a
-      provider's model except through the model integration. Never use customer or personal data
-      for testing unless Business Support's policy allows (AI & Agent Engineering 12).
+      provider's model except through the model integration. Test only with synthetic or made-up
+      data and the Technical Team's own test accounts; never customer or personal data (P-78).
     inputs:
       - fact: "The method selected for tooling"
         from: "tech:subdomain/automation-agent-tooling"
@@ -94,10 +94,10 @@ operations:
         required: always
         note: "No context-map row from that subdomain to this one (contract open question 5)."
       - fact: "Test data"
-        from: "open"
+        from: "tech:subdomain/tools-development-sandboxes"
         personal_data: false
-        required: open
-        note: "No customer or personal data unless Business Support's policy allows (AI & Agent Engineering 12); what that policy allows is not stated (contract open question 3)."
+        required: conditional
+        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (P-78, third open register; AI & Agent Engineering 12)."
     outputs:
       - fact: "Built method tooling, awaiting approval"
         to: "tech:role/agent-methods-engineer"
@@ -108,7 +108,7 @@ operations:
       - "tech.not-ready.domain-agent-method-not-published"
       - "tech.not-ready.method-for-tooling-not-selected"
       - "tech.not-ready.tooling-sandbox-not-ready"
-      - "tech.undecided.sandbox-data-rules-not-stated"
+      - "tech.declined.data-not-allowed-in-tools-development-sandbox"
       - "tech.not-ready.model-integration-not-approved"
       - "tech.declined.model-access-without-anti-corruption-layer"
       - "tech.declined.outside-agent-tooling-from-methods"
@@ -125,7 +125,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the built tooling still matches its method, before it goes on to validation."
     open: true
-    open_note: "Contract open question 3: what Business Support's policy allows as test data."
+    open_note: "Contract open question 5: no context-map row from Tools-development sandboxes to this subdomain is cited here. Settled: test data (P-78, third open register)."
 
   - id: "tech:operation/agent-tooling-from-methods/approve-method-tooling"
     purpose: "Approve built tooling as still matching its method, so that it may go on to validation."
