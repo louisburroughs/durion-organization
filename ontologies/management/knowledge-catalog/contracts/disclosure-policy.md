@@ -57,7 +57,7 @@ Promises every subdomain that prepares material for an outside audience one disc
 
 ## Error behaviour
 
-Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); all below are new with this contract unless marked. Strategy & Governance 10 settled how the two halves combine, and Strategy & Governance 1 settled who decides (Management Team consensus, since the policy is not in the board's reserved set), so `mgmt.undecided.disclosure-gate-two-halves` and `mgmt.undecided.disclosure-policy-decision-authority` are no longer used here.
+Codes with the prefix `mgmt` are defined in the Management Team's [`errors.md`](errors.md); all below are new with this contract unless marked. Strategy & Governance 10 settled how the two halves combine, and Strategy & Governance 1 settled who decides (Management Team consensus, since the policy is not in the board's reserved set), so `mgmt.undecided.disclosure-gate-two-halves` and `mgmt.undecided.disclosure-policy-decision-authority` are no longer used here (the second retired by The Board in the second confirmation cycle, C-07).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

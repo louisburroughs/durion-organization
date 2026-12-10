@@ -9,7 +9,8 @@
 #          portfolio management), ontologies/business-support/domain-models/domain-map.md (Intellectual
 #          property support), mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 13),
-#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11)
+#          ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 11),
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)
 # The approval scenarios rest on the capability's candidate mode (AI-led and human-approved).
 # Not covered, because undecided: which listed signatory signs an assignment; whether the proposing team's
 # own work needs an assignment; an assignment out of Durion beyond a sale; the approver's personal stake;
@@ -50,6 +51,21 @@ Feature: IP ownership and assignment approval
     When the Portfolio steward approves the registration
     Then the registration stands as approved
     And the one IP record shows it
+
+  # open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)
+  Scenario: A declined registration goes back to be prepared again
+    Given Intellectual property support has put forward a prepared registration application
+    When the Portfolio steward declines it with a reason
+    Then the application does not go forward and nothing is filed
+    And the decline and its reason are recorded
+    And preparing it again stays with Intellectual property support
+
+  # open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-107)
+  Scenario: The decision goes back to Intellectual property support
+    Given a prepared assignment or registration has been approved or declined
+    When the decision is recorded
+    Then the decision goes back to Intellectual property support on the two-way row
+    And no separate report of the IP record is sent
 
   Scenario: A filing waits for an executed assignment
     Given a registration has been approved

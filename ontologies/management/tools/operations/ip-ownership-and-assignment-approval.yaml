@@ -312,9 +312,44 @@ events:
     cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
     counterpart: "bss:subdomain/intellectual-property-support"
     operation: "mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check"
+  - id: "bss:event/ip-registration-preparation/prepared-ip-registration-for-approval"
+    direction: consumes
+    fact: "The prepared IP registration application"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "bss:subdomain/intellectual-property-support"
+    operation: "mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration"
+  - id: "mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided"
+    direction: emits
+    fact: "The decision on the assignment: approved, or declined with its reason"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "bss:subdomain/intellectual-property-support"
+    operation: "mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-assignment"
+  - id: "mgmt:event/ip-ownership-and-assignment-approval/ip-assignment-decided"
+    direction: emits
+    fact: "The decision on the assignment: approved, or declined with its reason"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "bss:subdomain/intellectual-property-support"
+    operation: "mgmt:operation/ip-ownership-and-assignment-approval/decline-ip-assignment"
+  - id: "mgmt:event/ip-ownership-and-assignment-approval/ip-registration-decided"
+    direction: emits
+    fact: "The decision on the registration: approved, or declined with its reason"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "bss:subdomain/intellectual-property-support"
+    operation: "mgmt:operation/ip-ownership-and-assignment-approval/approve-ip-registration"
+  - id: "mgmt:event/ip-ownership-and-assignment-approval/ip-registration-decided"
+    direction: emits
+    fact: "The decision on the registration: approved, or declined with its reason"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "bss:subdomain/intellectual-property-support"
+    operation: "mgmt:operation/ip-ownership-and-assignment-approval/decline-ip-registration"
 
 open_questions:
-  - "No event is written: no cross-domain contract carries the decision back to Intellectual property support, and the row 'IP assignments for approval' is Business Support's to expose."
+  - "The decision back travels on the two-way row 'IP assignments and registrations for approval; the decision back' under Business Support's cross-domain contract, widened to registrations with its id kept (Q-107). The two decision event ids are draft names given by Governance; Intellectual property support's consuming operations are bss-legal's to name, so the tool check warns until they exist."
   - "The prepared assignment is an input fact from Business Support; no operation here receives, changes or redrafts it."
-  - "No operation signs an assignment, keeps an IP register or approves a registration: each is an open question in the contract."
+  - "No operation signs an assignment or keeps an IP register: each is an open question in the contract. Registrations are approved or declined by approve-ip-registration and decline-ip-registration (Q-107)."
   - "The personal-data flags (the other party to an assignment may be a person) have not been reviewed by Data Management & Security."

@@ -71,7 +71,7 @@ The graph also relates this capability to Talent acquisition ("destination of te
 
 ## Error behaviour
 
-Strategy & Governance 1 and 12 settled whose decision it is and which team's proposal is accepted, so `mgmt.undecided.venture-decision-authority` and `mgmt.undecided.venture-proposal-from-other-team` are no longer used here. `mgmt.undecided.personal-stake-in-decision` is no longer raised here either: Team Management 10 gives the shape (guarantee 11).
+Strategy & Governance 1 and 12 settled whose decision it is and which team's proposal is accepted, so `mgmt.undecided.venture-decision-authority` (retired by The Board in the second confirmation cycle, C-07) and `mgmt.undecided.venture-proposal-from-other-team` are no longer used here. `mgmt.undecided.personal-stake-in-decision` is no longer raised here either: Team Management 10 gives the shape (guarantee 11).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

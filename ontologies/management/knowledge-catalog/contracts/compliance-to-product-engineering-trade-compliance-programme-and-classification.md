@@ -8,7 +8,7 @@ contract_kind: cross-domain
 context_map_link:
   from: mgmt:subdomain/compliance
   to: pt:subdomain/product-engineering
-  carries: "Trade-compliance programme and screening out; each product's classification back"
+  carries: "Trade-compliance programme"
   maps:
     - ontologies/management/domain-models/context-map.md
     - ontologies/product-team/domain-models/context-map.md
