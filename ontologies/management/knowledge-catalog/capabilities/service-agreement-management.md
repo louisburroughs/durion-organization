@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-075)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-054)
 ---
 
 # Service agreement management
