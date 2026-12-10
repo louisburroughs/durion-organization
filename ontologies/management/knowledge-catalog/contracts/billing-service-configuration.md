@@ -24,6 +24,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 4)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
 ---
 
 # Billing service configuration: capability contract
@@ -34,7 +35,7 @@ Promises everyone who relies on the standard billing service that its configurat
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The need for a change | What the billing service is to hold or do differently, and why. An input fact, not a request that is approved. In the journey: the prices and plans a Product Team has agreed by consensus. Open: no context-map row carries it (entry, open question 7) | Pricing & subscriptions (Product Team) in the journey; Revenue collection & billing operations for its own needs; Open for the Technical Team's billing requirements | no | always |
+| The need for a change | What the billing service is to hold or do differently, and why. An input fact, not a request that is approved. In the journey: the prices and plans a Product Team has agreed by consensus, on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (second open register, pt2-030) | Pricing & subscriptions (Product Team) in the journey; Revenue collection & billing operations for its own needs; Open for the Technical Team's billing requirements | no | always |
 | The current configuration | What the billing service is set up to hold and do | Revenue collection & billing operations; reaches the provider through an anti-corruption layer (context map, Billing service provider) | no | always |
 | The team pricing limit | The delegated limit for pricing (Management glossary, "Delegated limits") | Governance; published by Business Support in the service catalog. Open: its value, and whether configuration checks it (entry, open question 2) | no | Open |
 | The approval or the decline of a prepared change | A role holder's decision on the change | Billing operations specialist (candidate role). Open: who may approve (entry, open question 4) | no | always, before a change is in effect |

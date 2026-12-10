@@ -71,7 +71,7 @@ Promises the Business Support Team and each of its members that a negotiated TML
 5. The team carries the retention schedule and any legal hold out on its TMLU records and sets neither (same policy, point 2: "The holder carries the rule out"). No scenario.
 6. A legal hold Records management & retention places or lifts is recorded as applied to, or lifted from, the team's TMLU records with no approval of the team or of a role in it; the team cannot withhold it ("A legal hold needs no approval in the team"; steward survey, Coaching & Advice 12).
 7. No individual TMLU, and nothing of its content, is recorded in this repository (graph description). No scenario.
-8. Work-to-commitment matching receives only facts about members' commitments (capacity, availability), never the content of a TMLU ("Matching receives commitment facts only"; steward survey, Team Management 8).
+8. Work-to-commitment matching receives only facts about members' commitments (capacity, availability), never the content of a TMLU ("Matching receives commitment facts only"; steward survey, Team Management 8). An AI agent proposing matches reads them only through `read-commitment-facts`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
 9. Evidence of delivered work is received by the Business Support TMLU record keeper and kept with the team's own TMLU records, for the member's TMLU review (steward survey, Team Management 8; no scenario).
 
 ## Error behaviour

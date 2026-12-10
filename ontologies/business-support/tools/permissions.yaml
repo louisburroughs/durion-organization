@@ -654,8 +654,8 @@ permissions:
   personal_data: true
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Consensus facilitator record that a team's request for consensus facilitation arrived from Service request intake; it is not the request, approves nothing and waits for no first TMLU.
+  described: true
 - id: bss:permission/consensus-facilitation/propose-discussion-plan
   capability: bss:capability/consensus-facilitation
   kind: command
@@ -684,8 +684,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the Consensus facilitator report to the team that Business Support's help has ended so the team's record of the request closes; it notes no outcome and nothing that was said.
+  described: true
 - id: bss:permission/consensus-facilitation/read-facilitation-status
   capability: bss:capability/consensus-facilitation
   kind: query
