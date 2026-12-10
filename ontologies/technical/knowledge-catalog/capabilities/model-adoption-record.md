@@ -97,7 +97,7 @@ None intended. The record names the model, the version and the adopting team, ne
 
 ## Open questions
 
-1. **A decision not to adopt.** Decided 7 December 2026 (Knowledge Engineering 6): recorded only when the team chooses to share it, with its reason (Exceptions). How a shared decision reaches the record is open with question 2.
+1. **A decision not to adopt.** Decided 7 December 2026 (Knowledge Engineering 6): recorded only when the team chooses to share it, with its reason (Exceptions). Decided 10 December 2026 (open-register-2 `FINAL-SET.md` tech2-022): a shared decision arrives from the Product Team's `pt:operation/shared-model-registration/record-adoption-decline` and is recorded by `tech:operation/model-adoption-record/record-shared-non-adoption`, never as an adoption.
 2. **How an adoption reaches the record.** The Product Team contract passes the adopted model on to this record, but the cross-domain contract for the two-way row lists no adoption report (its open question 2), and whether the adopting team reports it or the registry reads it is not recorded.
 3. **Version.** "Versioning convention for registered models is not defined" (gap, `tech:journey/shared-model-version-update`, stage 2). Until it is, the version is recorded only as the registry entry names it, and nothing is recorded on an assumed version.
 4. **Leaving the record.** How a team that stops using a model, moves to another version without a record, or whose product is handed over, retired or sold, leaves or changes the record is not recorded (`tech:journey/shared-model-governance-handover`, stage 1 gap: "No step tells the registry when a governing team changes").

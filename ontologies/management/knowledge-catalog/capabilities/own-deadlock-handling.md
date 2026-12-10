@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-038)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-060)
 ---
 
 # Own-deadlock handling

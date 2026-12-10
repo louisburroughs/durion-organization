@@ -49,7 +49,7 @@ Decided (steward survey, Team Management 8, 7 December 2026): work is planned fi
 One of, from the journeys that use it:
 
 - The team's work has been planned or replanned, and the plan agreed by the team, and is to be matched to commitments (`bss:journey/team-work-planning-cycle`, stage 3; `bss:journey/service-request-fulfilment`, stage 4; `bss:journey/responsibility-reallocation`, stage 4; `bss:journey/long-absence-cover`, stage 3).
-- A new member has a recorded first TMLU and is to be included in the team's work (`bss:journey/new-member-onboarding`, stage 5).
+- A new member has a recorded first TMLU and is to be included in the team's work (`bss:journey/new-member-onboarding`, stage 6).
 - A member's commitments are reviewed against work delivered (`bss:journey/tmlu-review-cycle`, stage 2), demand is matched to capacity (`bss:journey/demand-and-capacity-planning`, stage 3), or a leave is planned around (`mgmt:journey/leave-request`, stage 3).
 
 ## Ends when
@@ -80,7 +80,7 @@ The member's acceptance, the fact-only reading and the order of planning and mat
 
 ## Used by
 
-- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 5, Inclusion of the member in the team's work plan.
+- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 6, Inclusion of the member in the team's work plan.
 - Not taken through phase 5 yet: `bss:journey/team-work-planning-cycle` (stage 3), `bss:journey/service-request-fulfilment` (4), `bss:journey/demand-and-capacity-planning` (3), `bss:journey/tmlu-review-cycle` (2), `bss:journey/long-absence-cover` (3), `bss:journey/responsibility-reallocation` (4), `mgmt:journey/leave-request` (3).
 
 ## Specification

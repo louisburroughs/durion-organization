@@ -106,11 +106,14 @@ operations:
         to: "open"
         personal_data: false
     preconditions: [1, 2, 4]
-    guarantees: [1, 2, 3, 4, 5, 6, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
     errors:
       - "tech.not-ready.mandatory-change-not-declared"
       - "tech.not-ready.migration-method-not-decided"
       - "tech.not-ready.migration-method-not-tried"
+      - "tech.declined.migration-method-trial-declined"
+      - "tech.declined.migration-method-offered-not-required"
+      - "tech.not-ready.migration-method-late-for-fixed-date"
       - "mgmt.undecided.mandatory-change-team-scope"
       - "tech.undecided.migration-method-route-not-agreed"
     permission: "tech:permission/cross-team-migration-method/issue-migration-method"
