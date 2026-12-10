@@ -212,7 +212,8 @@ events:
 
 open_questions:
   - "The outcome coming back is named as an input fact of record-escalation-outcome, not as a consumed event; the emitting side is Governance (mgmt:capability/escalated-deadlock-resolution)."
-  - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: those are Business Support's capabilities; that facilitation was tried is an input fact, and no Product Team context-map row carries it."
-  - "The members' decision to escalate must come from the members, but the graph has no role id for a team member as such; the callers are the candidate Consensus facilitator and Team governance liaison roles only."
+  - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: the request goes through pt:capability/facilitation-and-mediation-requests (steward survey, Management 11); that facilitation was tried is an input fact, carried on the row 'Requests for consensus facilitation on any matter ...'."
+  - "Any member may decide to escalate (Strategy & Governance 7), but the graph has no role id for a team member as such; the callers are the candidate Consensus facilitator and Team governance liaison roles only."
+  - "No operation records a matter sent to The Board with each member's position after an escalation has returned it (tech-066); the route is through Governance, which puts the matter to the board (second-register confirmation 6). No decision names an operation for it on the Product Team side (notes file, open points)."
   - "Whether the event carries personal data depends on what an escalation holds, which is open (contract open question 5); it is flagged true until decided."
   - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 7)."

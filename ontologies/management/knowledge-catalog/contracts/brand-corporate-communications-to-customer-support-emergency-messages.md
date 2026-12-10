@@ -62,7 +62,7 @@ Kind of interface: a published constraint with help to meet it, limited to a dec
 | Who (subdomain or role) | May | May not |
 | --- | --- | --- |
 | Brand & corporate communications | Coordinate and approve what Durion says outside during a declared emergency, for every outside audience | Deliver to a Product Team's customers in the team's place; approve a team's customer messages outside a declared emergency |
-| Customer support (Product Team) | Deliver the approved message to its own customers | Open: whether the team may add to or adapt the approved message for its customers (open question 3) |
+| Customer support (Product Team) | Deliver the approved message to its own customers; bring a change or addition back to Brand & corporate communications as a new draft | Change or add to the approved message on its own: the approved outside message governs (Strategy & Governance 10) |
 
 ## Shared meaning
 

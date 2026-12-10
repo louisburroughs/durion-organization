@@ -86,7 +86,7 @@ Promises the Technical Team's members that the team's share of total company pro
 | A person's membership changed within the period, or the person is no longer a member or an employee | `tech.undecided.profit-share-coverage-on-membership-change` | Open | Stop and raise the open question (open question 4) |
 | The allocation does not add up to the team's calculated share | `tech.undecided.allocation-total-against-calculated-share` | Open: no rule says whether it must, or what happens to a part left over | Stop and raise the open question (open question 7) |
 | The agreed allocation is to be passed to Payroll & benefits | `tech.undecided.allocation-hand-over-to-payroll-not-defined` | The agreed allocation stands in the team's records; it goes to Bonus payout by the one route with the recorded decision (Human Resources 13), but no context-map row or cross-domain contract yet says how it crosses | Stop and raise the open question (open question 5) |
-| Every member has a personal stake in the allocation | `mgmt.undecided.personal-stake-in-decision` | Open: the conflict-of-interest rule's content is not recorded | Stop and raise the open question (open question 8) |
+| Every member has a personal stake in the allocation | `mgmt.undecided.personal-stake-in-decision` | Open: the one shape (declare and stand aside; Management Team Management 10) does not say what happens when every member is interested; parked as open by The Board (open register 2, confirmation 19) | Stop and raise the open question (open question 8) |
 | The team changes or withdraws an allocation after passing it on | `mgmt.withdrawn.bonus-allocation-withdrawn` | Open; see the bonus payout contract | Open |
 
 ## Rules enforced
@@ -125,6 +125,6 @@ Edges to capabilities of `mgmt:journey/profit-share-bonus-payout` only.
 5. How the agreed allocation reaches Payroll & benefits. Settled in part (Human Resources 13): one route to Bonus payout for every team, with a recorded decision; payroll checks the recorded decision, payroll status and total. No context-map row carries it from the Technical Team (entry, open question 7).
 6. The Technical Team's context map does not mirror Business Support's "profit participation" row (entry, open question 8).
 7. Whether the allocation must add up to the calculated share, and the rule for the arithmetic (entry, open question 6).
-8. How a personal stake is handled when every member has one (entry, open question 4).
+8. How a personal stake is handled when every member has one (entry, open question 4). Parked as open by The Board (open register 2, confirmation 19): Technical Team Management 8 is superseded by Management Team Management 10, whose one shape does not cover it.
 9. Who within the team may see a member's allocation, and for how long the record is kept (entry, open question 10).
 10. Whether the team is told that its allocation has been paid; the bonus payout contract leaves the receiver open.

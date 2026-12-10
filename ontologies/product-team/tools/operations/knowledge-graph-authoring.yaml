@@ -221,6 +221,15 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "tech:event/knowledge-graph-and-catalog-method/method-version-approved"
+    direction: consumes
+    fact: "The approved method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
+    counterpart: "tech:subdomain/ontology-engineering-methods"
+    operation: "pt:operation/knowledge-graph-authoring/propose-graph-change"
+
 open_questions:
-  - "No event: nothing this capability produces crosses a domain boundary by a recorded row; the graph is read inside the Product Ontology domain."
+  - "No event is emitted: nothing this capability produces crosses a domain boundary by a recorded row; the graph is read inside the Product Ontology domain. An approved version of the knowledge graph and catalog method is consumed by propose-graph-change (added 10 December 2026 under point 23 of The Board's confirmations); it is an optional input the team fits to its own choices (Product Development 3)."
   - "Whether a mismatch between graph edges and file links stops a change is open (contract open question 4)."

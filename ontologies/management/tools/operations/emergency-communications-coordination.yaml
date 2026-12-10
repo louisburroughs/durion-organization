@@ -155,12 +155,11 @@ operations:
         to: "mgmt:subdomain/brand-corporate-communications"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 3, 4, 7]
+    guarantees: [2, 3, 4, 7, 8]
     errors:
       - "mgmt.not-ready.communication-not-approved"
       - "mgmt.not-ready.communication-not-cleared-at-disclosure-gate"
       - "mgmt.not-permitted.emergency-delivery-in-team-place"
-      - "mgmt.undecided.emergency-message-adaptation"
       - "mgmt.undecided.communication-correction-or-withdrawal"
     permission: "mgmt:permission/emergency-communications-coordination/publish-emergency-message"
     callers:

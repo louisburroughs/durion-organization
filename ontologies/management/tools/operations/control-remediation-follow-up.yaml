@@ -119,8 +119,9 @@ operations:
       Use it when the domain that operates the control has agreed to the proposed fix and the
       Compliance officer accepts it.
     when_not_to_use: >-
-      Never called by an AI agent. Not for a fix the operating domain has not agreed to: what
-      follows a disagreement is not decided. It closes no shortfall.
+      Never called by an AI agent. Not for a fix the operating domain has not agreed to, unless
+      it meets a legal obligation; any other disagreement goes to Governance. It closes no
+      shortfall.
     inputs:
       - fact: "The proposed fix"
         from: "mgmt:subdomain/compliance"
@@ -144,6 +145,7 @@ operations:
     errors:
       - "mgmt.not-found.control-shortfall-not-found"
       - "mgmt.not-ready.fix-not-agreed-with-operating-domain"
+      - "mgmt.declined.remediation-disagreement-to-governance"
     permission: "mgmt:permission/control-remediation-follow-up/approve-control-fix"
     callers:
       roles:
@@ -156,7 +158,7 @@ operations:
       moment: before_effect
       what_is_approved: "The fix, as the one agreed with the domain that operates the control, or as resting on a legal obligation, which binds without that agreement."
     open: true
-    open_note: "What the approval tests is open (contract open question 7). Decided 7 December 2026 (steward survey Risk & Compliance 8): a fix that meets a legal obligation binds, and any other disagreement goes to Governance (contract guarantees 7 and 8); the hand-over to Governance has no operation, context-map row or error code yet."
+    open_note: "What the approval tests is open (contract open question 7). Decided 7 December 2026 (steward survey Risk & Compliance 8): a fix that meets a legal obligation binds, and any other disagreement goes to Governance (contract guarantees 7 and 8). A disagreement raises `mgmt.declined.remediation-disagreement-to-governance` and travels on the row Compliance to Governance (confirmations of 10 December 2026, point 16); no operation records the hand-over itself yet."
 
   - id: "mgmt:operation/control-remediation-follow-up/decline-control-fix"
     purpose: "Decline a proposed fix, so that it does not stand and the shortfall stays open."

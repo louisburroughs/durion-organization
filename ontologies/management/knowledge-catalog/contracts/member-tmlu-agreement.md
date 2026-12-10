@@ -23,6 +23,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-016)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-067)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
   - mgmt:catalog/contract/member-tmlu-record-keeping
 ---
 
@@ -77,7 +79,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The TMLU procedures are needed and none is in force | `mgmt.not-found.tmlu-procedures-not-in-force` (exists; raised by TMLU procedure stewardship, passed on) | Open | Stops; what a team does meanwhile is open |
 | The TMLU procedures change while a negotiation is under way | `mgmt.undecided.tmlu-procedures-changed-mid-negotiation` (exists; passed on) | Open | Stops and raises the open question |
 | The team asks Business Support to facilitate and no agreed message carries the request | `mgmt.undecided.tmlu-facilitation-for-management-team` | Open; the conversation may go on without facilitation (guarantee 5) | Stops and raises the open question (open question 2) |
-| The member and the rest of the team do not reach agreement | `mgmt.undecided.member-tmlu-commitment-disputed` | Nothing stands as the member's TMLU | Stops and raises the open question (open question 5) |
+| The member and the rest of the team do not reach agreement | `mgmt.not-ready.member-tmlu-not-agreed-by-team` (exists; "Raised by" to be widened) | Nothing stands as the member's TMLU; a facilitation that ends without agreement is not blocked and ends with conflict coaching as the next step (steward survey decision, Strategy & Governance 4) | Takes up conflict coaching, then returns to the agreement |
 
 The row for `mgmt.undecided.management-tmlu-record-keeping-not-modelled` was removed (open register mgmt2-016): the agreed TMLU is kept by [Member TMLU record keeping](member-tmlu-record-keeping.md), whose own codes apply when it is recorded (for example `mgmt.not-ready.member-tmlu-not-agreed-by-team`).
 
@@ -114,6 +116,6 @@ Edges to capabilities of `bss:journey/tmlu-establishment-for-new-member` only.
 2. *Settled (open register bss-065, 9 December 2026; drawn):* the row from Business Support's TMLU facilitation to the Management Team's Responsibilities & TMLUs is in the Management context map ("TMLU facilitation (needs identification, procedure guidance, commitment-negotiation support); advice only and no approval"). No cross-domain contract is written for it yet, and `mgmt.undecided.tmlu-facilitation-for-management-team` stays until one says how a request is carried (open register mgmt2-067).
 3. No context-map row brings the TMLU procedures from Governance to this subdomain, and their content is not recorded (entry, open question 4).
 4. Whether a TMLU is a consensus decision of the team before it stands (entry, open question 5). Guarantee 2 follows the journeys, which have a negotiation and an agreement and name no consensus decision.
-5. What happens when no agreement is reached (entry, open question 6).
+5. *Settled (steward survey decision, Strategy & Governance 4; second open register, Confirmation 16):* when no agreement is reached nothing stands as the member's TMLU and conflict coaching is the next step; `mgmt.undecided.member-tmlu-commitment-disputed` is replaced in the error table by `mgmt.not-ready.member-tmlu-not-agreed-by-team`.
 6. Where the ratification is recorded, so that precondition 1 can be checked.
 7. Law on a TMLU as an employment record: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

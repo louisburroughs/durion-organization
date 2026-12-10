@@ -45,7 +45,7 @@ Promises the Business Support Team and each of its members that a negotiated TML
 | The retention schedule | How long a TMLU record is kept and when it is disposed of | Records management & retention, Data Management & Security (graph relation). No context-map row (open question 1); no period is recorded (open question 2) | no | when disposal is asked for |
 | A legal hold, or its lifting | That a legal hold covers TMLU records the team keeps, or no longer does | Records management & retention (graph relation; `bss:journey/team-records-retention-and-hold`, stage 1). No context-map row (open question 1) | Open: a hold may name whose records it covers | when a hold is placed or lifted |
 | The TMLU procedures | The procedures a TMLU record follows; content not recorded | Governance, Management Team. Not in a catalog; no context-map row to Responsibilities & TMLUs (open question 4) | no | Open |
-| A request for the original in a termination case | That a case may lead to termination and the original is needed | Governance, Management Team (`mgmt:journey/termination-tmlu-custody`, stage 2). No context-map row | yes | Open (open question 7) |
+| That a termination case concerning the member has started | That a termination case concerning a Business Support Team member has started and the original of the member's TMLU is needed | Management Team (`mgmt:journey/termination-tmlu-custody`: the request comes from Employment & separation and the original goes to Governance). No context-map row brings the request to the team's own Responsibilities & TMLUs (open question 1) | yes | when a termination case starts (open register 2, confirmation point 2) |
 
 ## Outputs
 
@@ -55,17 +55,20 @@ Promises the Business Support Team and each of its members that a negotiated TML
 | A fact about a record | That a member has, or no longer has, a current TMLU in the team, and when it was last recorded; never its content | Roles of the team that need it (Business Support work coordinator, Business Support membership coordinator) | yes |
 | The members' commitment facts, for matching | Facts about members' commitments only, such as capacity and availability; never the content of a TMLU (steward survey, Team Management 8) | Project management (`bss:capability/work-to-commitment-matching`; graph, "Current members' commitments from the team's TMLU records") | yes |
 | That a record is held, kept or disposed of | That a legal hold is applied or lifted on the team's TMLU records, or that a record has been disposed of | Responsibilities & TMLUs. Confirmation to Records management & retention is Open (open question 9) | Open |
+| The original of the member's TMLU, for a termination case | The original TMLU record of the member concerned, handed over only once a termination case has started | Governance, Management Team, where the person covering the governance role stores it (open register 2, confirmation point 2). No context-map row yet (open question 1) | yes |
+| That the original was handed over | A fact about the record: that its original went to Governance for a termination case, and when; never its content | Responsibilities & TMLUs (Business Support TMLU record keeper) | yes |
 
 ## Preconditions
 
 1. For recording a TMLU: the person is a member of the Business Support Team, and the member and the rest of the team have negotiated the commitments, the team has agreed a first TMLU by consensus, or the member and the team a renegotiated one, and it is passed on to be recorded ("A new member's negotiated first TMLU is recorded in the team's own TMLU records", Given; "A TMLU the team has not agreed by consensus is not recorded"; made true by `bss:capability/tmlu-negotiation`, guarantees 1, 6 and 10 of its contract; steward survey, Team Management 5; open register, bss-118; The Board, answer 8: Conflict 20 applies to the other teams).
 2. For closing a record: the member has left, or is leaving, the team (`bss:journey/member-resignation`, stage 4; `bss:journey/member-departure-other-separation`, stage 3). No scenario: what closing does is Open (open question 6).
 3. For disposal: the period the retention schedule sets for the record has passed, and no legal hold covers it ("A TMLU record is not disposed of before the retention schedule allows it"; "A legal hold suspends the disposal of TMLU records"; the rules are set in Records management & retention).
+4. For handing over an original: a termination case concerning the member has started (open register 2, confirmation point 2). No scenario yet.
 
 ## Guarantees
 
 1. Negotiated commitments passed on for recording are held as the member's current TMLU in the Business Support Team's own TMLU records; TMLU facilitation holds no record of them ("A new member's negotiated first TMLU is recorded in the team's own TMLU records"; `bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records`, points 1 and 3).
-2. The content of a TMLU does not leave the team's own TMLU records: another capability learns only a fact about the record ("The content of a TMLU stays in the team's own TMLU records"; same policy, point 4, *Proposed* there). The original for a termination case is the Management Team's to hold (same policy, point 2); how it passes is Open (open question 7).
+2. The content of a TMLU does not leave the team's own TMLU records: another capability learns only a fact about the record ("The content of a TMLU stays in the team's own TMLU records"; same policy, point 4, *Proposed* there). The one exception is the original for a termination case (guarantee 10).
 3. A TMLU record a legal hold covers is not disposed of while the hold applies ("A legal hold suspends the disposal of TMLU records"; `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`).
 4. A TMLU record is not disposed of before the retention schedule allows it; where the schedule sets no period, the record is kept ("A TMLU record is not disposed of before the retention schedule allows it"; same policy).
 5. The team carries the retention schedule and any legal hold out on its TMLU records and sets neither (same policy, point 2: "The holder carries the rule out"). No scenario.
@@ -73,6 +76,7 @@ Promises the Business Support Team and each of its members that a negotiated TML
 7. No individual TMLU, and nothing of its content, is recorded in this repository (graph description). No scenario.
 8. Work-to-commitment matching receives only facts about members' commitments (capacity, availability), never the content of a TMLU ("Matching receives commitment facts only"; steward survey, Team Management 8). An AI agent proposing matches reads them only through `read-commitment-facts`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
 9. Evidence of delivered work is received by the Business Support TMLU record keeper and kept with the team's own TMLU records, for the member's TMLU review (steward survey, Team Management 8; no scenario).
+10. The team keeps the originals of its members' TMLUs. It hands the original of a member's TMLU to Governance only when a termination case concerning that member has started, and never before; the person covering the governance role stores it (open register 2, confirmation point 2: each team keeps its own originals, and Business Support follows the same rule as the Management Team). The hand-over is recorded as a fact about the record. No scenario yet.
 
 ## Error behaviour
 

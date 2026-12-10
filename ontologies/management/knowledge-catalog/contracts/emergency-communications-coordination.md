@@ -61,6 +61,7 @@ Promises every outside audience, and the corporation, that during a declared eme
 5. Outside a declared emergency nothing is approved here, and a team's own customer messages stay the team's ("Outside a declared emergency nothing is approved here").
 6. Whether to notify a breach, and the approval of a breach notice to an authority or to individuals, are not here: both sit in Privacy & data protection, and a notice to an authority goes on the Data protection authorities row. Only public messages are approved here (Data Management & Security 7).
 7. The emergency is not declared or closed here, and no dealing with a regulator is conducted here (Enterprise risk declares; the graph relates dealings with regulators to Compliance). No scenario.
+8. In a declared emergency the approved outside message governs: a Product Team delivers it as approved, and a change or addition is a new message that leaves only once approved here and cleared at the disclosure gate ("The approved outside message governs in an emergency"; Strategy & Governance 10; Confirmation 16 of the second open register).
 
 ## Error behaviour
 

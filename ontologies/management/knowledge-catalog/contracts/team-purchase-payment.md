@@ -26,6 +26,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 18)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 8)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
 ---
 
 # Team purchase payment: capability contract
@@ -85,10 +87,10 @@ Codes marked *new* are proposed in this run's notes and are not in `errors.md` y
 | The limit to check the purchase against has no value | `mgmt.undecided.outside-buying-limit-not-defined` | Nothing is treated as above or within a limit by assumption | Stops and raises the open question with Governance |
 | The purchase is above the team's limit | `mgmt.undecided.team-purchase-above-limit` (*new*) | The purchase is not paid as one made within limits. Open: what follows | Stops and raises the open question (entry, open question 2) |
 | The supplier's invoice differs from the purchase the team passed on | `mgmt.undecided.invoice-differs-from-team-purchase` (*new*) | Nothing beyond what the team passed on is paid by assumption | Stops and raises the open question (entry, open question 3) |
-| It is asked who confirms that what was bought was received before payment | `mgmt.undecided.receipt-confirmation-before-payment` | Open | Stops and raises the open question (entry, open question 4) |
+| The supplier is to be paid and the team that made the purchase has not confirmed receipt (Shared Operations 9: the requester confirms receipt before payment) | `mgmt.not-ready.receipt-not-confirmed` | The supplier is not paid | The team confirms receipt (open question 8) |
 | The supplier is to be paid and no approved payment run includes the purchase | `mgmt.not-ready.payment-run-not-approved` | The supplier is not paid (guarantee 3) | Waits for an approved run; the payment due stays supplied |
-| The supplier is to be paid and the run has not been released | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
-| The supplier is to be paid and the purchase has not cleared its checks | Code to be added (see the knock-on notes for this domain) | The supplier is not paid (guarantee 6) | The team clears the checks, then passes the purchase on again |
+| The supplier is to be paid and the run has not been released | `mgmt.not-ready.payment-run-not-released` | The supplier is not paid (guarantee 6) | Waits for Treasury controls administration to release the run |
+| The supplier is to be paid and the purchase has not cleared its checks | `mgmt.not-ready.purchase-checks-not-cleared` | The supplier is not paid (guarantee 6) | The team clears the checks, then passes the purchase on again |
 | The team has no accounts in the books | `mgmt.not-ready.team-accounts-not-opened` | The payment is not recorded to a guessed team | Has the accounts opened, then starts again |
 | The bank has not confirmed the payment | `mgmt.provider-unavailable.bank-payment-not-confirmed` (*new*) | The supplier is not treated as paid | Asks the bank again; Open |
 
@@ -131,3 +133,4 @@ No edge is reported to Operating budget management (`bss:capability/operating-bu
 5. Precondition 2 rests on payment run planning; the release is in Treasury controls administration (Finance & Investor Relations 4).
 6. How the clearance of a team purchase's checks reaches Payables is not recorded (precondition 5). Decision 18 names Procurement for anything used across teams; for a team's own vendor the route is open.
 7. No context-map row carries final invoices from the Product Team's Product succession & continuity to Payables at a product's end; the existing row "Purchases the team has made within its limits, for payment" may cover it.
+8. *Settled in principle* (Shared Operations 9; open register 2, Confirmation 16): the requester confirms receipt before payment and Payables pays only after; for a team's own purchase the requester is the team that made it. `mgmt.undecided.receipt-confirmation-before-payment` is retired and replaced here by `mgmt.not-ready.receipt-not-confirmed`. How the confirmation reaches Payables is not named: the first open register's rows (mgmt-074) run only from Management subdomains; whether the Product Team's row "Purchases the team has made within its limits, for payment" carries it needs agreement from `pt-finance`.

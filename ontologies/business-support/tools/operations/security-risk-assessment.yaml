@@ -103,7 +103,7 @@ operations:
     guarantees: [1, 2, 3, 4, 6]
     errors:
       - "bss.declined.security-risk-assessment-not-accepted"
-      - "bss.undecided.security-risk-treatment-and-acceptance"
+      - "mgmt.undecided.risk-appetite-not-set"
       - "bss.undecided.security-risk-assessment-handover-message"
     permission: "bss:permission/security-risk-assessment/approve-security-risk-assessment"
     callers:

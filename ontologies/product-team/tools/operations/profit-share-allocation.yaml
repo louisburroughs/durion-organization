@@ -35,7 +35,7 @@ operations:
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
         required: always
-        note: "Arrives as 'team P&L explained' in Team budget & P&L and is read there (Financial Advisory 3). No cross-domain contract exists yet for this row (contract open question 6)."
+        note: "Arrives with 'team P&L explained' in Team budget & P&L and is read there (Financial Advisory 3; bss2-021), as the event bss:event/profit-participation-calculation/profit-participation-issued under Business Support's cross-domain contract on that row."
       - fact: "Budget and P&L context for the options"
         from: "pt:role/team-finance-steward"
         personal_data: false
@@ -148,9 +148,15 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "bss:event/profit-participation-calculation/profit-participation-issued"
+    direction: consumes
+    fact: "The team's profit participation for the period, calculated under the profit participation rules in force"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "pt:operation/profit-share-allocation/propose-split"
 
 open_questions:
-  - "No event is written: nothing leaves the subdomain from this capability. The funds and the bonus allocations cross from Marketing fund allocation, R&D fund allocation and Bonus structure design."
-  - "The calculated profit participation is named as an input fact; Business Support's cross-domain contract for it does not exist yet (contract open question 6)."
+  - "Nothing leaves the subdomain from this capability: the funds and the bonus allocations cross from Marketing fund allocation, R&D fund allocation and Bonus structure design. The issued profit participation is consumed under Business Support's cross-domain contract (bss2-021; confirmation 23); it lands in Team budget & P&L and is read here."
   - "The agreed split is kept here and in the team decision record (steward survey, Finance 4); no cross-domain contract or context-map row carries it to Consensus decisions & escalation yet (contract open question 4)."

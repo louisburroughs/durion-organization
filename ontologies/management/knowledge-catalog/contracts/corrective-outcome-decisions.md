@@ -19,18 +19,19 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16, 20)
 ---
 
 # Corrective outcome decisions: capability contract
 
-Promises a person whose complaint was investigated, and the person it concerns, that the outcome is decided by a person, recorded, and never ends anyone's employment; and promises payroll that a correction of pay from an upheld wage complaint is passed on to be collected for a pay run. It does not say who decides the outcome of a complaint that is not about a Management Team member, nor which outcomes exist: neither is decided.
+Promises a person whose complaint was investigated, and the person it concerns, that the outcome is decided by a person, recorded, and never ends anyone's employment; and promises payroll that a correction of pay from an upheld wage complaint is passed on to be collected for a pay run. For a complaint that is not about a Management Team member, the outcome is decided by someone other than the investigator (steward survey Human Resources 5); it does not say which role decides, nor which outcomes exist: neither is decided.
 
 ## Inputs
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | The investigation findings | What the investigation of the complaint found, and whether the complaint is upheld | Complaint investigation (Employment & separation); held there | yes | always |
-| Findings of an outside fraud investigation that concern an employee | What the outside investigator found about an employee, for any conduct outcome (only what Employment & separation must act on) | Compliance (Risk & Compliance), on the context-map row Compliance to Employment & separation (open register-2 mgmt2-022) | yes | when an outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed with findings about an employee (mgmt2-032, mgmt2-033) |
+| Findings of an outside fraud investigation that concern an employee | What the outside investigator found about an employee, for any conduct outcome (only what Employment & separation must act on) | Compliance (Risk & Compliance), on the context-map row Compliance to Employment & separation (open register-2 mgmt2-022), Employment & separation being one of the readers of the findings whose rows Confirmation 20 (10 December 2026) has drawn | yes | when an outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed with findings about an employee (mgmt2-032, mgmt2-033) |
 | Whom the complaint is about | Whether the person is a Management Team member, and whether a C-level executive | Complaint investigation (Employment & separation) | yes | always |
 | The outcome decided by the C-level executives or the board | The decision on a complaint about a Management Team member. Open: no context-map row carries it (entry, open question 6) | Chief executive officer, Chief technology officer or Board member; the list of their decisions is kept in Governance | yes | when the complaint is about a Management Team member |
 | The outcome decided by a person | The decision on any other complaint, by someone other than the investigator (steward survey Human Resources 5). Open: which role (entry, open question 1) | Open; never the person who investigated the complaint | yes | when the complaint is not about a Management Team member |

@@ -175,10 +175,17 @@ events:
     cross_domain_contract: "pt:catalog/contract/new-product-ontology-proposals-to-domain-modeling-context-mapping-proposed-ontology"
     counterpart: "pt:subdomain/new-product-ontology-proposals"
     operation: "pt:operation/strategic-domain-modeling/propose-domain-model-draft"
+  - id: "tech:event/domain-modeling-and-context-mapping-method/ontology-method-set"
+    direction: consumes
+    fact: "The domain modeling and context mapping method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/ontology-engineering-methods-to-domain-modeling-context-mapping-ontology-methods-coaching"
+    counterpart: "tech:subdomain/ontology-engineering-methods"
+    operation: "pt:operation/strategic-domain-modeling/propose-domain-model-draft"
 
 open_questions:
   - "Decided 7 December 2026 (Product Evolution 2): stage 3 of pt:journey/new-product-proposal uses this capability; Scope change modeling stays for changes to an existing product."
   - "Whether a draft division for a new product idea needs the team's consensus before it supports the outline (contract open question 2)."
   - "The team's consensus is not a role's approval, so record-domain-model-agreed carries no approval block: it records a decision made in Consensus decision-making."
-  - "No event is emitted: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side. One event is consumed, the approved proposed ontology (added 10 December 2026 under point 23 of The Board's confirmations); what Domain modeling does with it before a venture is authorized stays open (cross-domain contract, question 1)."
+  - "No event is emitted: the hand-over of the agreed model stays inside the Product Ontology domain, and no cross-domain contract exists for which this capability is the emitting side. Two events are consumed (added 10 December 2026 under point 23 of The Board's confirmations): the approved proposed ontology, where what Domain modeling does with it before a venture is authorized stays open (cross-domain contract, question 1); and the Technical Team's domain modeling and context mapping method, an optional input (Product Development 3)."
   - "No operation covers a model whose proposal is declined or withdrawn: nothing is recorded about it (contract open question 7)."

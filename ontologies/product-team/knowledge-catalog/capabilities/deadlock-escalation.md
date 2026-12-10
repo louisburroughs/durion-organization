@@ -23,6 +23,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6 and 16)
 ---
 
 # Deadlock escalation
@@ -43,7 +45,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`), whose description includes "preparing an escalation when consensus fails, without any authority over members or decisions".
 - **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): "Submission of the escalation to the Management Team and routing of the resolution back to the team".
-- **The team's members** decide to escalate and own the case (graph mode reason). The graph has no role for a team member as such.
+- **Any member of the team** may decide to escalate once consensus facilitation has failed (Management decisions steward survey, Strategy & Governance 7); the members own the case (graph mode reason). The graph has no role for a team member as such.
 - **In the journey, on other sides:** Business Support's Consensus facilitator (`bss:role/consensus-facilitator`); in the Management Team, the Chief executive officer and the Chief technology officer at the resolution stage. Which Management role receives the escalation is not recorded.
 
 ## How it is done
@@ -63,11 +65,11 @@ The issue is with the Management Team (Governance) for resolution and still unde
 Settled by the sources:
 
 - **The issue stays undecided in the team.** Escalating settles nothing; no vote or tie-breaker settles it meanwhile ([Consensus, never voting](../invariants/consensus-not-voting.md)).
-- **A hiring decision goes to consensus facilitation first.** A decision to open a vacancy or to select a candidate that the team cannot reach by consensus goes first to Business Support's consensus facilitation, then by escalation to the Management Team (Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8).
+- **Every matter goes to consensus facilitation first.** A decision to open a vacancy or to select a candidate that the team cannot reach by consensus goes first to Business Support's consensus facilitation, then by escalation to the Management Team (Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8). For every matter, direct discussion and consensus facilitation come before escalation (coaching only where it applies), and any member may escalate once facilitation has failed; a reserved matter is referred, not escalated (Management decisions steward survey, Strategy & Governance 7).
 - **The outcome of an escalated hiring decision only returns the matter to the team.** "The escalation gives direction; the team must then reach consensus itself before anything proceeds. No vacancy is opened and nobody is handed over for employment on the outcome of an escalation alone" (Management domain map, Decisions from review, 5 December 2026).
-- **The outcome on any other matter also returns the matter to the team.** Governance resolves the escalated deadlock by Management Team consensus, and the outcome is direction that returns the matter to the team, binding only on a reserved matter (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039). A team that still cannot agree after the return sends the matter to The Board with each member's position; there is no second escalation (open register, tech-066).
+- **The outcome on any other matter also returns the matter to the team.** Governance resolves the escalated deadlock by Management Team consensus, and the outcome is direction that returns the matter to the team, binding only on a reserved matter (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039). A team that still cannot agree after the return sends the matter to The Board with each member's position, through Governance, which puts it to the board; there is no second escalation (open register, tech-066; second-register confirmation 6).
 - **The escalation never carries the content of coaching.** The Management Team learns which earlier steps were taken from Business Support, "not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"; [coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md)). The team's own record of steps names the steps only.
-- **A draft is not an escalation.** An AI agent may assemble the record of steps already taken; the members decide to escalate and own the case (graph mode reason, a candidate).
+- **A draft is not an escalation.** An AI agent may assemble the record of steps already taken; a member decides to escalate and the members own the case (graph mode reason, a candidate; Strategy & Governance 7).
 - **An unfulfilled commitment goes to a TMLU review or direct renegotiation first.** That step is a condition before the team escalates; Business Support's coaching stays offered and is never a condition (steward survey, Management 10, 7 December 2026).
 - **Business Support does not escalate for the team.** Its guidance on which steps remain declines to decide or to escalate (`bss:catalog/contract/escalation-readiness-guidance`, guarantee 3; code `bss.declined.escalation-decision-stays-with-team`). Asking for that guidance is not a condition of escalating.
 

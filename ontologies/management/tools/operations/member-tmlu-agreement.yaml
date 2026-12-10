@@ -155,7 +155,7 @@ operations:
       - "mgmt.not-permitted.member-tmlu-agreed-by-ai-agent"
       - "mgmt.undecided.tmlu-procedures-changed-mid-negotiation"
       - "mgmt.undecided.tmlu-facilitation-for-management-team"
-      - "mgmt.undecided.member-tmlu-commitment-disputed"
+      - "mgmt.not-ready.member-tmlu-not-agreed-by-team"
     permission: "mgmt:permission/member-tmlu-agreement/record-tmlu-agreed"
     callers:
       roles:
@@ -163,7 +163,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 5: whether the team agrees a TMLU by consensus, and what happens when no agreement is reached. Not ratified. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
+    open_note: "Contract open question 4: whether the team agrees a TMLU by consensus. What happens when no agreement is reached is settled (Strategy & Governance 4; second open register, Confirmation 16): nothing stands and conflict coaching is the next step; mgmt.undecided.member-tmlu-commitment-disputed is replaced by mgmt.not-ready.member-tmlu-not-agreed-by-team. Not ratified. The agreed TMLU is kept by mgmt:capability/member-tmlu-record-keeping (record-agreed-member-tmlu); mgmt.undecided.management-tmlu-record-keeping-not-modelled is no longer raised (open register mgmt2-016)."
 
 events: []
 
