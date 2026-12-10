@@ -32,3 +32,5 @@ jobs:
         run: python scripts/validate_tools.py
       - name: Assembled tools files match the operations
         run: python scripts/generate_tools.py --check
+      - name: Diagrams match the context maps and graphs
+        run: python scripts/generate_diagrams.py --check

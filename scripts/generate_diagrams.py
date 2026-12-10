@@ -33,8 +33,6 @@ OTHER_TEAMS = [("product-teams", "Product Teams", "#158f83", "#0f6b62"),
                ("business-support", "Business Support Team", "#6a4fa0", "#56408a"),
                ("technical", "Technical Team", "#b0413e", "#8f3431"),
                ("management", "Management Team", "#a06a1a", "#80540f")]
-HOME_SLUG = {"management": "management", "business-support": "business-support",
-             "technical": "technical", "product-team": "product-teams"}
 BLUE, NAVY, TEAL, GREY, INK = "#2b4c78", "#1c2e48", "#158f83", "#727986", "#121213"
 
 GRAPH = ('  graph [rankdir={rankdir}, splines=true, nodesep={nodesep}, ranksep={ranksep}, newrank=true, compound=true, '
@@ -43,10 +41,6 @@ GRAPH = ('  graph [rankdir={rankdir}, splines=true, nodesep={nodesep}, ranksep={
          '  edge [fontname="Helvetica", fontsize=15, arrowsize=0.9, penwidth=1.8];\n')
 CLUSTER = ('subgraph cluster_{cid} {{ label="{label}"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; '
            'fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;\n')
-TEAM_CLUSTER = ('subgraph cluster_home {{ label="{label}"; fontsize=28; fontcolor="#ffffff"; style="rounded,filled"; '
-                'fillcolor="#1c2e48"; color="#1c2e48"; margin=28;\n')
-EXT_CLUSTER = ('subgraph cluster_ext { label="External parties"; fontsize=26; fontcolor="#1c2e48"; style="rounded,dashed"; '
-               'color="#727986"; penwidth=2; margin=24;\n')
 
 
 # ---------------------------------------------------------------- helpers
@@ -114,7 +108,7 @@ def edge(a, b, label, color, font, dirn, extra=""):
 # ---------------------------------------------------------------- reading
 
 def tables(md):
-    """Yield (headings, header cells, rows, start line) for every Markdown table."""
+    """Yield (headings above it, header cells, [(line number, cells)]) for every Markdown table."""
     heads, lines, i = {}, md.splitlines(), 0
     while i < len(lines):
         line = lines[i]

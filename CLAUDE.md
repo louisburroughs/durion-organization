@@ -30,7 +30,7 @@ ontologies/
       role-map.md           candidate roles per domain (generated from graph.yaml)
       journey-map.md        candidate journeys per domain (generated from graph.yaml)
       competency-questions.md  questions the ontology must answer, with the result of the last test
-      diagrams/*.dot        Graphviz sources (edit these)
+      diagrams/*.dot        Graphviz sources: domain-map.dot and domain-coupling.dot hand-kept (edit these); subdomain-links-<domain>.dot, context-map-external.dot, context-map-team-<team>.dot and role-map.dot generated from context-map.md and graph.yaml
       diagrams/*.svg        rendered from the .dot files (never edit by hand)
     rag/manifest.yaml       every RAG document, with provenance
     rag/sources/            the documents
@@ -49,6 +49,7 @@ scripts/generate_catalog_index.py  writes index.md for each knowledge catalog an
 scripts/journey.py          takes one journey through phases 5 to 8: `next` (which journey), `plan` (the worklist and agent runs), `apply` (carries the agents' notes into errors.md, the glossaries, the graphs and the tools files, runs every check, writes the review notes)
 scripts/validate_tools.py   checks every tool design against the graphs, the contracts and the error vocabularies
 scripts/generate_tools.py   assembles each team's permissions.yaml, access-capabilities.yaml and lexicon.yaml from its operations files
+scripts/generate_diagrams.py  writes each team's generated diagrams (subdomain links per domain, external parties, each other team, candidate roles) and the image blocks in context-map.md from the context-map tables and graph.yaml
 .claude/
   README.md                 index of agents, skills and the research allow-list (generated)
   research-sources.yaml     every external site agents may research, per agent
@@ -115,12 +116,13 @@ There is one **domain agent** per domain (for example `mgmt-finance-investor-rel
 
 ## Editing diagrams and tables
 
-- The `.dot` files in `domain-models/diagrams/` are the source. After editing one, regenerate its SVG from that `diagrams/` folder:
+- Most diagrams in `domain-models/diagrams/` are **generated** (decided 10 December 2026): one `subdomain-links-<domain>.dot` per domain, `context-map-external.dot`, one `context-map-team-<team>.dot` per other Durion team and `role-map.dot`, from the `context-map.md` tables and `graph.yaml`. Never hand-edit them, or the image blocks between `<!-- generated-diagrams:... -->` markers in `context-map.md`: edit the table (or the graph) and run `python3 scripts/generate_diagrams.py`, which writes the `.dot` files, their SVGs (where Graphviz is installed) and the image blocks with correct `alt` counts. Name subdomains in the tables exactly as their graph `label`; the script reports any row it cannot draw.
+- `domain-map.dot` and `domain-coupling.dot` stay hand-kept. After editing one, regenerate its SVG from that `diagrams/` folder:
   ```sh
-  dot -Tsvg context-map.dot -o context-map.svg
+  dot -Tsvg domain-coupling.dot -o domain-coupling.svg
   ```
-  Then render it to a PNG and look at it before committing: overlapping labels and tangled layouts are common.
-- Each `context-map.md` table mirrors a `.dot` file. Change both in the same commit, and keep the counts in the text and image `alt` attributes (subdomains, links, external parties) correct.
+  Change it with its table in the same commit, and keep the counts in the text and image `alt` attributes correct.
+- Render every changed diagram to a PNG and look at it before committing: overlapping labels and tangled layouts are common.
 - A link between two teams appears in **both** teams' context maps. Update both.
 
 ## Checks
@@ -133,9 +135,10 @@ python3 scripts/validate_catalog.py        # catalog ids, links, sources, graph 
 python3 scripts/generate_catalog_index.py --check # catalog index.md files match the entries
 python3 scripts/validate_tools.py           # tool designs: ids, graph and contract references, error codes, approval rules per mode
 python3 scripts/generate_tools.py --check   # permissions, access capabilities and lexicon match the operations files
+python3 scripts/generate_diagrams.py --check # generated diagrams match the context-map tables and graphs
 ```
 
-The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities, roles or journeys changed without regenerating the capability, role and journey maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md`, `role-map.md` or `journey-map.md`). The fourth checks every catalog entry: front matter and id against its path, links, sources (RAG and catalog ids), `graph_nodes`, that a capability entry has its specification, and that every error code a contract uses is defined; it prints coverage. The fifth fails if a catalog entry changed without regenerating the `index.md` files (`python3 scripts/generate_catalog_index.py`; never hand-edit an `index.md`). The sixth checks every `tools/operations/*.yaml`: its capability, contract, roles and error codes exist, its mode and provider equal the graph's, its precondition and guarantee numbers exist in the contract, and its approvals follow the rule for the capability's mode; it prints warnings (events the other side does not mirror) and coverage. The seventh fails if an operations file changed without reassembling `permissions.yaml`, `access-capabilities.yaml` and `lexicon.yaml` (`python3 scripts/generate_tools.py`; in the first two, edit only descriptions and mark them `described: true`; never hand-edit `lexicon.yaml`). All seven run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
+The first checks the schema, id prefixes, duplicate ids and edges to missing nodes; run it before every commit that touches a graph. The second fails if a domain map changed without regenerating the agents. The third fails if a graph's capabilities, roles or journeys changed without regenerating the capability, role and journey maps (`python3 scripts/generate_capability_maps.py`; never hand-edit a `capability-map.md`, `role-map.md` or `journey-map.md`). The fourth checks every catalog entry: front matter and id against its path, links, sources (RAG and catalog ids), `graph_nodes`, that a capability entry has its specification, and that every error code a contract uses is defined; it prints coverage. The fifth fails if a catalog entry changed without regenerating the `index.md` files (`python3 scripts/generate_catalog_index.py`; never hand-edit an `index.md`). The sixth checks every `tools/operations/*.yaml`: its capability, contract, roles and error codes exist, its mode and provider equal the graph's, its precondition and guarantee numbers exist in the contract, and its approvals follow the rule for the capability's mode; it prints warnings (events the other side does not mirror) and coverage. The seventh fails if an operations file changed without reassembling `permissions.yaml`, `access-capabilities.yaml` and `lexicon.yaml` (`python3 scripts/generate_tools.py`; in the first two, edit only descriptions and mark them `described: true`; never hand-edit `lexicon.yaml`). The eighth fails if a context-map table or a graph changed without regenerating the diagrams, or a generated diagram is no longer wanted (`python3 scripts/generate_diagrams.py`; never hand-edit a generated `.dot` file or the image blocks in `context-map.md`); it needs no Graphviz, and it prints the table rows it could not draw. All eight run in CI on every pull request and on pushes to `main` (`.github/workflows/checks.yml`).
 
 ## Working agreements
 

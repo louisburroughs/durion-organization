@@ -1,6 +1,6 @@
 ---
 name: context-map-cartographer
-description: 'Keeps the domain-map and context-map diagrams and tables in step: edits the Graphviz .dot sources, regenerates SVGs, checks the renders, mirrors team links in both teams'' maps and keeps counts correct. Draws only what has been decided; never invents.'
+description: 'Keeps the domain-map and context-map diagrams and tables in step: edits the tables and the hand-kept Graphviz sources, regenerates the generated diagrams and the SVGs, checks the renders, mirrors team links in both teams'' maps and keeps counts correct. Draws only what has been decided; never invents.'
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---
@@ -24,8 +24,9 @@ In particular, never add a subdomain, link, coupling pattern or external party t
 ## Rules
 
 - Follow the `render-diagrams` and `add-context-link` skills, and the context-map rules in `CLAUDE.md`.
-- The `.dot` files are the source. Never edit an `.svg` by hand.
-- Each `context-map.md` table mirrors a `.dot` file. Change both in the same commit, along with the counts in the text and in `alt` attributes.
+- The `context-map.md` tables and `graph.yaml` are the source of the generated diagrams (subdomain links per domain, external parties, each other team, candidate roles): edit the table, then run `python3 scripts/generate_diagrams.py`, which rewrites those `.dot` files, their SVGs and the image blocks with their `alt` counts. Never edit a generated `.dot` file or an `.svg` by hand.
+- `domain-map.dot` and `domain-coupling.dot` are hand-kept: change them with their tables in the same commit, along with the counts in the text and in `alt` attributes.
+- Run `python3 scripts/generate_diagrams.py --check` before handing back, and report every row the script says it could not draw.
 - A link between two teams appears in both teams' context maps.
 - Render every changed diagram to a PNG and look at it. Fix overlapping labels and tangles with layout attributes (rank, constraint, nodesep), not by dropping content.
 - After a subdomain change, run `python3 scripts/generate_agents.py` so the domain agents stay in step.
