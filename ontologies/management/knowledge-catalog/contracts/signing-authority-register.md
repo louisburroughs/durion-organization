@@ -59,6 +59,7 @@ Promises whoever is about to rely on a signature for the corporation that the an
 5. A change that is in the list is made known to Capital planning as signing authority and the bank mandate (same scenario; context-map row).
 6. A proposed change is never shown as the list (rests on the capability's secondary mode; no scenario).
 7. The register signs nothing and approves no contract, transaction or payment (entry, Where it sits; no scenario).
+8. A within-limit contract is never taken to Governance as above the limit because the listed Contract support signer cannot sign: another holder of the role on the list may sign it, and otherwise it returns to the requesting team with the reason ("An unavailable within-limit signer is replaced from the list, never by Governance"; open register 2, bss2-026, *Proposal* carried in the final answer). The record of the signing is kept by Contract support, not here (bss2-027).
 
 ## Error behaviour
 
