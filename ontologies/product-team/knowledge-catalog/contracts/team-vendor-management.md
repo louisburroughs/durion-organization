@@ -27,6 +27,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-082)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-030, R-34, R-37, P-06)
 ---
 
 # Team vendor management: capability contract

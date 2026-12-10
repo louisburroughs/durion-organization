@@ -175,7 +175,6 @@ operations:
       - "pt.not-found.team-vendor-not-found"
       - "pt.not-ready.vendor-record-entry-not-approved"
       - "pt.undecided.signed-vendor-contract-handover-not-agreed"
-      - "pt.undecided.vendor-renewal-decision-route"
     permission: "pt:permission/team-vendor-management/list-team-vendors"
     callers:
       roles:

@@ -24,7 +24,8 @@
 # Every scenario assumes a published delegated signature limit. None has a value yet, so none can be run today.
 # Not covered, because undecided: a contract tested with no limit value; renewals, amendments, notices, and
 # terminations and assignments other than a sale's; a contract the Management Team returns with reasons; a
-# limit that changes before signature; which results each contract type requires. See Open questions in
+# limit that changes before signature; which results each contract type other than a team's own vendor contract
+# requires. See Open questions in
 # capabilities/signature-routing.md.
 Feature: Signature routing
   A contract is checked against the delegated signature limits, and one above them goes to the Management Team for signature.

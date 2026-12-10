@@ -3,7 +3,9 @@
 # steward: TBD
 # capability: bss:capability/non-hire-record-disposal
 # Roles named here are candidate roles from the graph; none is agreed.
-# The retention period is not set; no scenario states one.
+# The retention period is The Board's policy answer P-18 (third open register, 10 December 2026; draft): 2 years from the end of the hiring.
+# When retention starts follows bss3-027 (third open register): on the team's hiring-ended event, whatever its reason.
+# sources: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-027, P-18)
 Feature: Non-hire record disposal
   The records of candidates who were not hired are kept for the period the
   retention schedule sets and then disposed of in an evidenced way.
@@ -14,6 +16,20 @@ Feature: Non-hire record disposal
     When the period the retention schedule sets for those records has passed
     Then the records are disposed of
     And there is evidence of the disposal
+
+  Scenario: Retention starts when the hiring has ended, whatever the reason
+    Given Candidate screening support holds records of candidates who were not hired
+    When the team's notice that its hiring has ended arrives, with its reason
+    Then the retention of those records starts on that notice
+    And it starts the same way when the hiring was given up with nobody selected
+    And it never starts before the team's consensus to end the hiring is in its decision record
+
+  Scenario: Records are kept 2 years from the end of the hiring
+    Given a team's hiring has ended
+    And Candidate screening support holds records of candidates who were not hired
+    When 2 years have passed since the hiring ended
+    And no legal hold covers the records
+    Then the records are due for disposal
 
   Scenario: Records are kept until the retention period has passed
     Given Candidate screening support holds records of candidates who were not hired

@@ -13,7 +13,7 @@
 # Not covered, because undecided: which kinds of change count as incompatible; how a deliberate breaking change is
 # versioned and announced. What follows an incompatible change is settled on the Technical side (a finding the team
 # weighs, blocking only where the team or an approved standard makes it so; open register 2, Q-126) and is stated in
-# contract guarantee 6, with no scenario yet. See Open questions in capabilities/contract-compatibility-checking.md. The route to a Product Team is
+# contract guarantee 6; scenario added by the third open register, tech3-012. See Open questions in capabilities/contract-compatibility-checking.md. The route to a Product Team is
 # settled: only the row "pipeline tooling, CI checks" to DevOps (open register 2, FINAL-SET.md tech2-032).
 Feature: Contract compatibility checking
 
@@ -51,3 +51,11 @@ Feature: Contract compatibility checking
     When the API contract steward is to revise the contract compatibility check
     Then the check is revised only to the approved method
     And no release reads contracts in the drafted form
+
+  Scenario: An incompatible change is a finding the team weighs, not a stop set by the Technical Team
+    Given a Product Team has taken the contract compatibility check into its own pipeline
+    When the check reports an incompatible contract change
+    Then the team weighs the finding in its own release decision
+    And the team sets whether a failed check blocks its own pipeline
+    And the finding is a non-conformance only where an approved standard requires the check
+    And the Technical Team blocks nothing

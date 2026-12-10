@@ -140,7 +140,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared closure, including what is deleted."
     open: true
-    open_note: "Contract open questions 3, 5 and 6: deletion from backups, customer user accounts, and one approval or several."
+    open_note: "Contract open questions 3 and 6: deletion from backups, and one approval or several. Customer user accounts are settled (third open register pt3-047, guarantee 6): closed here; the request to remove access to Identity & access management covers Durion people's access only."
 
   - id: "pt:operation/customer-environment-closure/decline-environment-closure"
     purpose: "Decline a prepared closure, so that it does not stand and nothing changes for the customer."

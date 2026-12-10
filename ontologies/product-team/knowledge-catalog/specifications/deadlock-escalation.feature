@@ -17,9 +17,13 @@
 #          discussion and consensus facilitation come before escalation; any member may escalate once facilitation
 #          has failed), carried through 10 December 2026 (open-register-2/CONFIRMATIONS.md, point 16);
 #          open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-046, Q-086, Q-087) and BOARD-ANSWERS.md (C-02, C-06):
-#          the team's step is only sending an unresolved matter to Governance; the board's answer binds the team except on a hiring decision (C-32)
+#          (superseded below); open-register-3/REVISIT.md (The Board, E-0 to E-3, 10 December 2026): mediation by
+#          Business Support, then the Management Team decides; its decision binds the team except on a hiring
+#          decision, where it is direction; a team never sends a matter to The Board; the Consensus facilitator
+#          sends the matter and records the decision (E-3; R-40, R-42); P-17 (no test of being stuck)
 # Not specified because undecided: what an escalation holds; what happens when the team resolves the issue itself
-#          after escalating. See Open questions in capabilities/deadlock-escalation.md.
+#          after escalating; what follows when the team still cannot reach consensus after the Management Team's
+#          direction on a hiring decision. See Open questions in capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
   Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching
   to the Management Team.
@@ -28,8 +32,8 @@ Feature: Deadlock escalation
     Given the team has sought consensus on a matter and has not reached it
     And Business Support's consensus facilitation has been tried and consensus is still not reached
     And a member of the team has decided to escalate the unresolved issue
-    When the Team governance liaison submits the escalation to the Management Team
-    Then the issue is with Governance for resolution
+    When the Consensus facilitator sends the escalation to the Management Team
+    Then the issue is with Governance for the Management Team's decision
     And the issue stays undecided in the team
     And no vote or tie-breaker settles it
 
@@ -48,19 +52,21 @@ Feature: Deadlock escalation
     Then the matter is taken to the Management Team
     And it stays undecided in the team
 
-  Scenario: The outcome of an escalated hiring decision returns the matter to the team
+  # Decisions of 5 December 2026; The Board, E-2 (third open register, 10 December 2026).
+  Scenario: The Management Team's decision on an escalated hiring decision is direction
     Given a hiring decision of the team has been escalated to the Management Team
-    When the Management Team gives its outcome
-    Then the outcome is routed back to the team as direction
+    When the Management Team gives its decision
+    Then the Consensus facilitator records it as the Management Team's decision, apart from the team's own consensus
+    And it is routed back to the team as direction
     And the hiring decision is the team's only when the team itself has reached consensus on it
-    And no vacancy is opened and nobody is handed over for employment on the outcome alone
+    And no vacancy is opened and nobody is handed over for employment on the decision alone
 
-  # Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039.
-  Scenario: The outcome on a matter other than a hiring decision returns the matter to the team
+  # The Board, E-2 and E-3 (third open register, 10 December 2026); supersedes Strategy & Governance 6 and pt2-039 here.
+  Scenario: The Management Team's decision on a matter other than a hiring decision binds the team
     Given a matter of the team that is not a hiring decision and not a reserved matter has been escalated
-    When the Management Team gives its outcome
-    Then the outcome is routed back to the team as direction
-    And the matter is a decision of the team only when the team itself has reached consensus on it
+    When the Management Team gives its decision
+    Then the Consensus facilitator records it as the Management Team's decision, apart from the team's own consensus
+    And the decision binds the team
 
   Scenario: A drafted escalation is not an escalation
     Given an AI agent has assembled the record of steps already taken and drafted the escalation

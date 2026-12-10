@@ -95,8 +95,8 @@ operations:
     purpose: "Read the feedback held on the materials, and any stated training gap."
     kind: query
     when_to_use: >-
-      Use it when the materials are aligned with the frameworks or revised, or when a search
-      for an outside programme is being prepared.
+      Use it when the materials are aligned with the frameworks or revised, at the quarterly
+      review of the feedback, or when a search for an outside programme is being prepared.
     when_not_to_use: >-
       It shows no individual's name, and it is not a ranking of teams.
     inputs:

@@ -124,7 +124,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 2 is settled (guarantee 16); the coaching row still has no cross-domain contract (contract open question 4)."
+    open_note: "Contract open question 2 is settled (guarantee 16). Decided (third open register bss3-042, 10 December 2026): Business Support writes one cross-domain contract for the coaching row and one event, 'help has ended' (proposed id bss:event/consensus-facilitation/help-ended), which this operation is to consume; it carries no coaching content or outcome and is never a precondition. The consumes entry is added once Business Support's contract and event exist (contract open question 4)."
 
   - id: "mgmt:operation/own-deadlock-handling/request-executive-decision"
     purpose: "Refer a matter coaching has not resolved to the CEO or the CTO to decide, with the steps already taken."

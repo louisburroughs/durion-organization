@@ -309,7 +309,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added by the second confirmation cycle (The Board, C-22, 10 December 2026); draft name. The new code unapproved-method-made-binding-by-service-standard is to be defined in errors.md (apply-2 notes). No event: the existing event's single operation is record-agreed-change, and a second event id would need its consumer named on the Business Support side."
+    open_note: "Added by the second confirmation cycle (The Board, C-22, 10 December 2026); draft name. Service standards alignment checks the realigned agreement afterwards (check-realigned-agreement), as a follow-up the realignment never waits on (third open register, mgmt3-036). No event: the existing event's single operation is record-agreed-change, and a second event id would need its consumer named on the Business Support side."
 
 events:
   - id: "mgmt:event/service-agreement-management/service-agreement-changed"
@@ -331,4 +331,4 @@ open_questions:
   - "Written first for bss:journey/service-change-or-retirement. First agreements, fixed-term renewals and realignment on a changed service standard (mgmt:journey/service-agreement-lifecycle) were added by the second confirmation cycle (Q-111; The Board, C-21 and C-22, 10 December 2026)."
   - "The decided service change is an input fact from Business Support, not a command Business Support calls here."
   - "The Technical Team's services are under agreements as Business Support's are (Shared Operations 10), with Packaging & dissemination as the party (mgmt-076, tech-081) under mgmt:catalog/contract/shared-services-management-to-packaging-dissemination-service-agreements. No event to the Technical Team is written yet: its consuming operation is not named."
-  - "service-agreement-changed is consumed by bss:operation/service-level-definition/propose-service-level (Q-051 (5)); service-agreement-made is new (Q-111) and its consumer on the Business Support side is for bss-service-management to name (likely propose-service-level, to drop the provisional mark)."
+  - "service-agreement-changed is consumed by bss:operation/service-level-definition/propose-service-level (Q-051 (5)); service-agreement-made (Q-111) is consumed by the same Business Support operation, propose-service-level, so that a provisional level is proposed against the first agreement and recorded without the provisional mark (third open register, bss3-046)."

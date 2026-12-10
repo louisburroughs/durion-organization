@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-089)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-086)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 ---
 
 # Analytics method library

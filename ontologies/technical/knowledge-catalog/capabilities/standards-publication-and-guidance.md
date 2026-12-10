@@ -54,7 +54,7 @@ Candidate, from the graph: mode **AI-autonomous** (secondary: deterministic); pr
 
 - Standards has approved a standard and it is published (`tech:journey/technical-standard-proposal`, stage 6 after the decision in stage 5; `mgmt:catalog/contract/standards-publication-and-versioning`, precondition 1).
 - A team works within an approved standard and needs help to meet it (same journey, stage 8, "Help for teams working within the standard").
-- A proposed standard is to be shown to teams before Standards has decided it: it is shown only as advice (graph description; context map, section 2). When a proposal is shown to teams is not recorded (Open questions 3).
+- A proposed standard is to be shown to teams before Standards has decided it: it is shown only as advice (graph description; context map, section 2). It may be shown, marked "proposed, not approved", from its submission to Standards until Standards decides (third open register, tech3-047; Open questions 3).
 - Standards returns a proposal that has been shown as advice: the advice is marked "returned" with Standards' reason (steward survey, Architecture & Standards 5).
 
 ## Ends when
@@ -72,11 +72,11 @@ Settled by a recorded decision, a domain or context map, or a contract:
 - **The team does the work.** Product Teams carry out the work for their own products (scope decision "Architecture & platform services").
 - **No person waits before guidance is given.** Review is afterwards (graph mode and mode reason; candidate).
 - **Standards publishes the approved text; this capability publishes guidance.** Guidance names the testable checks for the standard. Advice for a returned proposal is marked "returned" with the reason, not withdrawn, so its history stays visible (steward survey, Architecture & Standards 5).
+- **When a proposal may be shown.** A proposed standard may be shown to teams, marked as advice ("proposed, not approved"), from its submission to Standards until Standards decides (third open register, tech3-047). Showing it binds nobody.
 
 Not settled; each is an open question:
 
 - How a team's question reaches Technical standards (Open questions 2).
-- When a proposal is shown to teams (Open questions 3).
 - What follows a review that finds guidance wrong (Open questions 4).
 - Guidance on a new version, and how long teams have to move to it (Open questions 5).
 
@@ -108,7 +108,7 @@ None. Guidance names a standard and how to meet it; a proposal marked as advice 
 
 1. **The boundary with Standards' publication.** Decided (steward survey, Architecture & Standards 5): Standards publishes the approved text; this capability publishes guidance naming the testable checks and marks returned advice. Stage 6 of `tech:journey/technical-standard-proposal` then needs only Standards publication and versioning, and the graph description of this capability still says it publishes approved standards (both listed in the survey knock-on notes). Which checks a guidance names comes from Standards check definition (stage 7), so guidance follows it.
 2. **How a team's question arrives.** The row is "Out to the team" on the Technical map and "Into the Product Team" on the Product Team map; no row carries a team's question into Technical standards. The mode reason has AI answering teams' questions. Until a route is agreed, answers are given only where a question has reached Technical standards by an agreed route (`tech.undecided.standards-question-route-not-defined`).
-3. **When a proposal is shown to teams.** Narrowed (Q-004, open register 2 confirmation apply, confirmed by The Board on 10 December 2026): the teams a standard would bind are heard before submission in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034), not here, and `tech.undecided.standards-consultation-before-submission` is removed with no replacement. This capability only guarantees that a proposal shown is marked as advice; no recorded rule sets the moment at which one is shown.
+3. **When a proposal is shown to teams.** Narrowed (Q-004, open register 2 confirmation apply, confirmed by The Board on 10 December 2026): the teams a standard would bind are heard before submission in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034), not here, and `tech.undecided.standards-consultation-before-submission` is removed with no replacement. Settled (third open register, tech3-047, 10 December 2026): a proposed standard may be shown to teams, marked as advice ("proposed, not approved"), from its submission to Standards until Standards decides; contract precondition 2 says so, and `publish-proposal-as-advice` is no longer open. Closed.
 4. **What follows a review that finds guidance or an answer wrong** (`tech.undecided.standard-guidance-found-wrong-at-review`).
 5. **New versions.** What counts as a new version and how long teams have to move to it is not defined (`mgmt.undecided.standard-version-and-transition-rules`; gap, `tech:journey/technical-standard-revision`, stage 4). Guidance for a superseded version is not dealt with here.
 6. **What the row "technical standards" carries.** The Product Team reads it as proposed standards offered as advice (`pt:catalog/contract/architecture-and-framework-selection`, Inputs); the graph description has this capability publishing approved standards with help. Reported in the run notes as a cross-team conflict.

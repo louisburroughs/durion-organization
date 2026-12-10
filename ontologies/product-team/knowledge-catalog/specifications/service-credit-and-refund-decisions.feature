@@ -15,9 +15,10 @@
 #        bss:catalog/policy/financial-advice-is-advisory
 # decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7);
 #            ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 7, 10 and 11);
-#            ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056)
-# Not covered, because undecided: a credit or refund above the team pricing limit, and how one is counted against a
-# limit with no value; whether the decision is one role's or the team's by consensus; a credit or refund due at a
+#            ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-056);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (pt3-025, mgmt3-047, P-31, P-64)
+# Not covered, because undecided: a check against a limit whose draft value (one month's fees, P-31) is not yet
+# published and whose dollar cap is not set; whether the decision is one role's or the team's by consensus; a credit or refund due at a
 # subscription's ending or a product's wind-down; a refund that is not issued, fails or is returned; how the cost
 # reaches the team's budget. See Open questions in capabilities/service-credit-and-refund-decisions.md.
 Feature: Service credit and refund decisions

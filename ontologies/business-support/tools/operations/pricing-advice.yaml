@@ -53,7 +53,12 @@ operations:
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
         required: always
-        note: "Its value is not yet defined; no context-map row carries it to this subdomain (contract open questions 1 and 7)."
+        note: "Values decided (third open register, P-31): a discount up to 20% off the published price; a credit or refund up to one month's fees; an upper dollar cap set by The Board at the first operating budget. Not yet published; no context-map row carries it to this subdomain (contract open questions 1 and 7)."
+      - fact: "The pricing option whose effect Revenue expectation forecasting asks for"
+        from: "pt:subdomain/pricing-subscriptions"
+        personal_data: false
+        required: conditional
+        note: "Only when Revenue expectation forecasting asks; part of the advice request, with no Business Support approval of the request (third open register, pt3-027)."
       - fact: "Cost driver analysis: the reviewed analysis built on the product-level P&L view for a closed period"
         from: "bss:subdomain/product-economics-profit-participation"
         personal_data: false
@@ -72,7 +77,7 @@ operations:
         to: "bss:role/pricing-and-budget-advisor"
         personal_data: false
     preconditions: [1, 2, 3, 4]
-    guarantees: [2, 6, 7, 8, 9, 10]
+    guarantees: [2, 6, 7, 8, 9, 10, 11]
     errors:
       - "bss.not-ready.pricing-question-not-stated"
       - "bss.undecided.delegated-limit-values"
@@ -92,7 +97,7 @@ operations:
       moment: before_effect
       what_is_approved: "The proposed pricing options, their effect and the assumptions behind them, before any of it is given as advice; never a price."
     open: true
-    open_note: "What grounds the advice without product results and whether the limit applies to a proposed product are decided (survey decision, Financial Advisory 10). Still open: where the request, the pricing question and the cost estimates come from for a proposed product, and the value of the limit (contract open questions 1, 3 and 5)."
+    open_note: "What grounds the advice without product results and whether the limit applies to a proposed product are decided (survey decision, Financial Advisory 10); the rows the request comes on are drawn (Q-089; bss3-032); the limit's values are decided (P-31). Still open: whether the business model outline is the pricing question, where the cost estimates come from, and the limit's publication and dollar cap (contract open questions 1, 2 and 5)."
 
   - id: "bss:operation/pricing-advice/approve-pricing-options"
     purpose: "A person confirms the proposed pricing options, and with that they are given to those who asked, as advice."
@@ -115,14 +120,14 @@ operations:
       - fact: "Pricing options, each within the published team pricing limit, and the effect of each, as advice, for a proposed product (a conditional input to the business model outline, never a precondition; Q-089 a)"
         to: "pt:subdomain/new-product-ontology-proposals"
         personal_data: false
-      - fact: "Pricing options, each within the published team pricing limit, and the effect of each, as advice, for an existing product (Q-089 b; read by Price setting on its conditional input, Q-053)"
+      - fact: "Pricing options, each within the published team pricing limit, and the effect of each, as advice, for an existing product (Q-089 b; read by Price setting on its conditional input, Q-053). An effect asked for by Revenue expectation forecasting is labelled 'effect of a pricing option', never 'revenue expectations', goes only to the advice request and says it rests on an option not yet agreed (pt3-027)"
         to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
       - fact: "Record of the advice (open: whether, where and for how long it is recorded is not decided; contract open question 8)"
         to: "open"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     errors:
       - "bss.declined.pricing-options-not-accepted"
       - "bss.undecided.pricing-advice-for-proposed-product"

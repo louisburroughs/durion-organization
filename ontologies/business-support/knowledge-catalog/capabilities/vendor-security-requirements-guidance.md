@@ -49,7 +49,7 @@ All roles are candidates from the graph; none is agreed.
 
 ## How it is done
 
-Mode **AI-autonomous** (The Board, C-28 A, 10 December 2026; it was AI-led and human-approved, with AI-autonomous as a secondary mode, while the check was held here); provider **in-house** (candidate, from the graph). With the check gone, only explanation and reads are left, so an explanation reaches a team without a prior review; the approval of each assessment is in Security policy & risk. The graph's mode and mode reason are changed by the steward.
+Mode **AI-autonomous** (The Board, C-28 A, 10 December 2026; it was AI-led and human-approved, with AI-autonomous as a secondary mode, while the check was held here); provider **in-house** (candidate, from the graph). With the check gone, only explanation and reads are left, so an explanation reaches a team without a prior review; the approval of each assessment is in Security policy & risk, where the Security risk architect signs off and the Privacy officer contributes where personal data is involved (The Board, third open register R-11, bss3-079). The graph's mode reason ("Only explanation and reads are left; the vendor check and its sign-off are held in Security policy & risk ...") is agreed by Business Support as it stands (third open register bss3-023, 10 December 2026).
 
 ## Starts when
 

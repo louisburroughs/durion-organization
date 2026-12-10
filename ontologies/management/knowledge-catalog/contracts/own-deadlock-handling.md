@@ -39,13 +39,14 @@ Promises the Management Team's members, and whoever waits on one of the team's o
 | The outcome of coaching | That the team reached consensus after coaching, or that coaching has not resolved the matter. Never the content of coaching | The Management Team's members; Consensus facilitation & escalation support, Business Support Team (context-map row "Coaching through the Management Team's own deadlocks") | no | before a referral |
 | The steps already taken | Which steps were taken before the referral (the process history) | Consensus facilitation & escalation support, Business Support Team. Open: the row does not name this fact | no | at the referral |
 | The CEO's or the CTO's decision | What was answered on the deadlock | Chief executive officer (strategy and product direction), Chief technology officer (technical matters), both (reserved matters); on people and hiring, finance and sales, direction from either (Decisions from review, 7 December 2026). Open: which subject a matter falls under | depends on the matter | when the matter was referred |
+| The Board's answer | What The Board answered on a matter still without consensus after direction: binding, or direction on a hiring decision (guarantee 17) | The Board (D-02 says "the board"). Open: no context-map row names it | depends on the matter | when the matter was referred to The Board |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The matter brought for coaching | That the Management Team has a deadlock and asks to be coached through it | Consensus facilitation & escalation support, Business Support Team (same row) | depends on the matter |
-| The referral | The matter and the steps already taken, never coaching content | Chief executive officer or Chief technology officer, by the matter's subject; both for a reserved matter. Open: which subject a matter falls under | depends on the matter |
+| The referral | The matter and the steps already taken, never coaching content | Chief executive officer or Chief technology officer, by the matter's subject; both for a reserved matter. After direction without consensus, The Board (guarantee 17; recorded on the Management side, E-3) | depends on the matter |
 | The outcome of the deadlock | That the team resolved the matter by consensus after coaching; or the CEO's or the CTO's answer that settles it (strategy and product direction; technical matters; a reserved matter, both); or, on people and hiring, finance and sales, the direction returned to the team | Consensus decisions & escalation (Consensus decision-making); Project management (Team work planning) | depends on the matter |
 
 ## Preconditions

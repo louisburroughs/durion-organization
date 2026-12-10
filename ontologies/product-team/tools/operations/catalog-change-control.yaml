@@ -43,10 +43,9 @@ operations:
         to: "pt:role/catalog-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [1, 6]
+    guarantees: [1, 6, 10]
     errors:
       - "pt.not-ready.change-of-meaning-not-approved"
-      - "pt.undecided.change-of-meaning-or-fix"
     permission: "pt:permission/catalog-change-control/propose-catalog-update"
     callers:
       roles:
@@ -58,8 +57,8 @@ operations:
       approver_role: "pt:role/catalog-steward"
       moment: before_effect
       what_is_approved: "That the prepared update records the approved change of meaning in the catalog."
-    open: true
-    open_note: "Decided 7 December 2026 (Product Ontology 1): the meaning is approved under the team's decision rights. Still open: where the line falls between a change of meaning and an ordinary fix (contract open question 3)."
+    open: false
+    open_note: "Decided 7 December 2026 (Product Ontology 1): the meaning is approved under the team's decision rights. Decided 10 December 2026 (third open register, pt3-043.5): the written test for a change of meaning, and a disputed case is treated as one until the team settles it (contract guarantee 10)."
 
   - id: "pt:operation/catalog-change-control/check-ontology"
     purpose: "Run the validation tooling on the ontology with a prepared update, and give the result."
@@ -194,10 +193,10 @@ operations:
         to: "pt:role/contract-and-tool-curator"
         personal_data: false
     preconditions: []
-    guarantees: [4, 5]
+    guarantees: [4, 5, 10]
     errors:
       - "pt.not-ready.behaviour-not-in-approved-catalog"
-      - "pt.undecided.change-of-meaning-or-fix"
+      - "pt.not-ready.change-of-meaning-not-approved"
     permission: "pt:permission/catalog-change-control/check-catalog-readiness"
     callers:
       roles:

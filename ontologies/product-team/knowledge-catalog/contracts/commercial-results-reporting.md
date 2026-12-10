@@ -31,7 +31,7 @@ Promises a Product Team that its product's commercial results are reported to it
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
 | Prepared data about the product's commercial results | Data made ready for analysis | Business analytics (`pt:capability/analytics-data-preparation`) | Open; flagged yes until decided: a customer may be a person, and what may be used is open (question 6). Held in Business analytics | always |
-| Billing and revenue data | What the product billed and what was collected | Open: no capability or context-map row brings it to the team (question 2) | Open | Open |
+| Billing and revenue data | Billing and revenue data for the team's own product only, as collected by the billing service (invoices, payments, subscriptions, credits and refunds, chargebacks, stops and resumptions), read-only; not the booked revenue, which comes from the books | Revenue collection & billing operations (Management Team), on the row Revenue collection & billing operations to Business analytics, one-way, settled by the third open register (pt3-048, round 3, 10 December 2026; the cartographer draws it). No cross-domain contract or event is written yet | Customer personal data only as Business Support's privacy policy allows | when the report includes billed or collected amounts |
 | The team's agreed sales targets and marketing goals | The goals the results are set against | Sales & customer contracts and Marketing (`pt:capability/sales-target-setting`, `pt:capability/marketing-goal-setting`; same domain) | no | when goals are agreed |
 | The period reported on | The period the results cover | Business analyst; Open: no rule defines the periods (question 4) | no | always |
 | The reporting standard and metric definitions | How results are measured so teams compare like with like | Business analytics methods & training (Business Support Team), as adopted by the team | no | Open (question 5) |
@@ -61,7 +61,9 @@ Agreed goals are not a precondition: the report is used to prepare baselines bef
 5. The report decides nothing: it changes no budget, target, price or roadmap, and the decision stays with the role or the team that makes it ("The report decides nothing"; `pt:catalog/invariant/consensus-not-voting`). It is not a record in the books and not the product P&L (entry, Exceptions). Where it informs the next budget, it does so through Revenue and cost forecasting, never directly into the draft budget (steward survey, Finance 6).
 6. Every report records the method and the version used; a retired method does not stop work in progress, which is marked as done with a retired method ("The report records the method and version used"; Go-to-Market 8).
 
-It promises nothing about which results the report holds, about billing and revenue data being included or complete, or about the report reaching another domain (questions 1, 2, 3 and 7).
+7. Billed and collected amounts from central billing are shown as billing figures, never as booked revenue; they may differ from booked revenue in a period, and the explained P&L from Business Support stays the source of booked results (third open register pt3-048, round 3, notes of `mgmt-finance-investor-relations` and `bss-financial-advisory`). No scenario yet.
+
+It promises nothing about which results the report holds, about billing and revenue data being complete, or about the report reaching another domain (questions 1, 3 and 7).
 
 ## Error behaviour
 
@@ -75,7 +77,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | The report is asked for as a decision on a budget, a target, a price or the roadmap | `pt.declined.analysis-findings-are-not-a-decision` | Nothing is decided (guarantee 5) | Takes the report to the role or the team that decides |
 | It must be known which results or measures the report holds, or by which metric definitions | `pt.undecided.commercial-results-content-undefined` (*new*) | No result is reported on an assumed definition | Stops and raises the open question (questions 1 and 5) |
 | The report is asked for a period no rule defines | `pt.undecided.commercial-results-period-undefined` (*new*) | Open | Stops and raises the open question (question 4) |
-| Billing or revenue data from central billing is to be included and nothing brings it to the team | `pt.undecided.billing-and-revenue-data-source-undefined` (*new*) | The report says that it is not included; nothing is assumed | Stops and raises the open question (question 2) |
 | It must be known whether the report may show results for a named customer or a person | `pt.undecided.customer-data-use-in-analysis` | Nothing that names a person is recorded in the report | Stops and raises the open question (question 6) |
 | The report is to pass to a subdomain outside Go-to-Market and no context-map row carries it | `pt.undecided.analysis-findings-handover-not-agreed` | Nothing crosses on an unrecorded link | Stops and raises the open question (questions 3 and 7) |
 
@@ -106,7 +107,7 @@ Not reported: `requires` on `pt:capability/analytics-data-preparation` (it makes
 - Specification: [`../specifications/commercial-results-reporting.feature`](../specifications/commercial-results-reporting.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md); [`marketing-and-analytics-methods-and-training-only`](../../../business-support/knowledge-catalog/policies/marketing-and-analytics-methods-and-training-only.md); [`privacy-requirements-published-once-for-every-team`](../../../business-support/knowledge-catalog/policies/privacy-requirements-published-once-for-every-team.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): none.
-- Cross-domain contracts it relies on: none. No context-map row carries the report out of Go-to-Market, and none brings billing or revenue data in.
+- Cross-domain contracts it relies on: none written. No context-map row carries the report out of Go-to-Market. Billing and revenue data come in on the row Revenue collection & billing operations to Business analytics (third open register pt3-048); its cross-domain contract and event are not written yet (the sending side is the Management Team's). `pt.undecided.billing-and-revenue-data-source-undefined` is no longer cited here.
 
 ## Open questions
 

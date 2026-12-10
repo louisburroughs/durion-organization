@@ -9,6 +9,8 @@ rule_kind: application-policy
 sources:
   - ontologies/technical/domain-models/domain-map.md
   - mgmt:rag/organizational-operating-model
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-29)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-049)
 ---
 
 # A transfer needs selection by the receiving team
@@ -17,8 +19,9 @@ A Technical Team member moves to another team only when that team selects the me
 
 ## Statement
 
-1. A member of the Technical Team moves to another team only when the member has been **selected** by a Product Team or by the Business Support Team.
+1. A member of the Technical Team moves to another team only when the member has been **selected** by a Product Team or by the Business Support Team, or by Product portfolio management under point 3.
 2. Being ready, and being made available for selection, is not a transfer and does not decide one.
+3. When Product portfolio management forms the first members of a new Product Team, or rebuilds a team that has lost most of its people, it may select a member from the same view of members available that a selecting team is given, with the member's agreement. This never replaces a running team's own selection of its members.
 
 ## Where it comes from
 

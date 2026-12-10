@@ -5,8 +5,9 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; pt:catalog/policy/team-carries-out-customer-off-boarding; pt:catalog/contract/customer-off-boarding; bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything; mgmt:catalog/policy/product-succession-and-retirement-reserved-to-the-management-team; ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
 # Roles are candidates from the Product Team graph. No times, periods or forms of return are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: how deletion reaches backups; what is returned, in what form and by when; whether the customer's users'
-#          access is closed here or in Identity & access management; a cancellation withdrawn after closure has begun.
+# Not specified because undecided: how deletion reaches backups; what is returned, in what form and by when;
+#          a cancellation withdrawn after closure has begun.
+# Settled, no scenario yet: the customer's own user accounts are closed here, not in Identity & access management (third open register pt3-047; contract guarantee 6).
 Feature: Customer environment closure
   Carrying out the production side of customer off-boarding: closing the
   customer's environment and access and returning or deleting its data in the

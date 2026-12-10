@@ -55,35 +55,21 @@ Feature: Escalation to Management
   Scenario: An overspend the team cannot cover takes the same route
     Given the team's spending exceeds its operating budget and the team cannot cover it by consensus
     When the overspend is taken further
-    Then it goes to Business Support's consensus facilitation, then to Governance
-    And the outcome returns the matter to the team, which must then agree itself
+    Then it goes to Business Support's consensus facilitation, then to the Management Team for a decision
+    And the Management Team's decision binds the team
 
-  Scenario: The outcome of any escalated matter returns it to the team
+  Scenario: The Management Team's decision on any other matter binds the team
+    Given a matter of the Technical Team that is not a hiring decision has been escalated to the Management Team
+    When the Management Team decides
+    Then the Consensus facilitator records the Management Team's decision, kept apart from the team's own consensus
+    And the decision binds the team
+
+  Scenario: A team never sends a matter to The Board
     Given a matter of the Technical Team has been escalated to the Management Team
-    When the Management Team gives its outcome
-    Then the outcome is direction to the team
-    And the matter is decided only when the team itself has reached consensus on it
-
-  Scenario: A team that still cannot agree after the matter is returned goes to The Board
-    Given a matter of the Technical Team has been escalated and the outcome has returned it to the team
-    When the team still cannot reach consensus on it
-    Then there is no second escalation to Governance
-    And nothing is decided for the team and the status quo stands
-    And the team sends the matter, with each member's position, to Governance, which puts it to The Board
-    And Business Support's consensus facilitation may be offered again
-
-  Scenario: The board's answer binds the team
-    Given the Technical Team has sent a matter other than a hiring decision that it still cannot agree through Governance to The Board
-    When the board's answer comes back through Governance
-    Then the team records it as the board's answer, kept apart from the team's own consensus
-    And the answer binds the team
-
-  Scenario: The board's answer on a hiring decision is direction, not a decision
-    Given the Technical Team has sent a hiring decision it still cannot agree through Governance to The Board
-    When the board's answer comes back through Governance
-    Then the team records it as the board's answer, kept apart from the team's own consensus
-    And the answer is direction to the team, which must still reach consensus itself
-    And nobody is handed over on the board's answer alone
+    When the team considers taking the matter further
+    Then the team sends nothing to The Board
+    And The Board weighs in only if the Management Team itself cannot reach consensus
+    And that referral is recorded on the Management side
 
   Scenario: A drafted referral is not an escalation
     Given an AI agent has assembled the steps already taken and drafted a referral
@@ -102,5 +88,5 @@ Feature: Escalation to Management
     Given the Technical Team has not reached consensus on a new research agenda
     When the matter is taken further
     Then the previous agenda stands meanwhile
-    And Business Support's consensus facilitation advises first, then Governance gives a new perspective
-    And the matter returns to the team, which must agree itself
+    And Business Support's consensus facilitation advises first
+    And then the Management Team decides, and its decision binds the team

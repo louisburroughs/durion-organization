@@ -5,6 +5,8 @@ steward: TBD
 version: 0.1.0
 graph_nodes: [tech:capability/escalation-to-management]
 sources:
+  - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (R-20, R-55)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
   - mgmt:rag/organizational-operating-model
