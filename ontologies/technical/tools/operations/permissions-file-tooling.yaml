@@ -33,8 +33,9 @@ operations:
       tools-development sandbox, so that MCP tool generation and the teams know what it checks.
     when_not_to_use: >-
       Do not release tooling that has not been tested in a sandbox, or state a file format the MCP
-      generators have not agreed. It runs no team's pipeline and reaches no Product Team directly
-      while the route is open.
+      generators have not agreed. It runs no team's pipeline and reaches a Product Team only through
+      CI/CD practices & pipeline tooling, on the row "pipeline tooling, CI checks" to DevOps (open
+      register 2, Q-126, extending tech2-032).
     inputs:
       - fact: "The MCP generators' expected format of the permissions file"
         from: "tech:subdomain/mcp-tool-generation"
@@ -49,12 +50,15 @@ operations:
       - fact: "A release of the permissions file tooling"
         to: "tech:subdomain/mcp-tool-generation"
         personal_data: false
+      - fact: "A release of the permissions file tooling"
+        to: "tech:subdomain/ci-cd-practices-pipeline-tooling"
+        personal_data: false
+        # The only route to Product Teams: on the row "pipeline tooling, CI checks" to DevOps (contract guarantee 6).
     preconditions: [1]
-    guarantees: [1]
+    guarantees: [1, 6]
     errors:
       - "tech.not-ready.api-tooling-sandbox-not-available"
       - "tech.undecided.permissions-file-format-not-agreed"
-      - "tech.undecided.api-contract-tooling-route-to-teams"
       - "tech.declined.outside-api-contract-tooling"
     permission: "tech:permission/permissions-file-tooling/publish-permissions-file-tooling"
     callers:

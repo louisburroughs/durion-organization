@@ -47,7 +47,7 @@ Settled by the sources:
 
 - The insurance claim is handled in Enterprise risk; the defence and the settlement stay directed in Disputes & claims (graph edges; [policy](../policies/disputes-and-claims-handled-in-disputes-claims.md), point 1).
 - A Durion role holder works with the broker on each notification and claim; the expertise is outside (graph, mode and provider; candidate).
-- Insurers connect to Enterprise risk, which passes the conditions that insurers and the risk position require to Talent acquisition (Management domain map, Decisions from review; `mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required`). Which Enterprise risk capability is the source of those conditions is an open question of the domain map (open question 9).
+- Insurers connect to Enterprise risk, which passes the conditions that insurers and the risk position require to Talent acquisition (Management domain map, Decisions from review; `mgmt:catalog/contract/enterprise-risk-to-talent-acquisition-conditions-required`). Insurers' conditions are passed from here (`hand-over-condition-required`) and the risk position's from Risk assessment and treatment (second confirmation cycle, Q-031 and C-06 item 4, 10 December 2026).
 
 Not settled; each is an open question:
 

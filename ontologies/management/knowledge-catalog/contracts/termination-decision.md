@@ -37,13 +37,15 @@ Promises every employee and every team that employment is ended by the corporati
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The termination decision | For one employee: employment is to be terminated, or it is not; recorded as a decision of the Management Team | Termination execution (Employment & separation); held in Employment & separation | yes |
-| What the person's team is told | Open (entry, open question 6) | Open | Open |
+| Notice that a termination case has started | Only that a case under the TMLU procedures concerning the member has started and that the original TMLU is to be handed to Governance; never the grounds. Its own message, separate from the departure notice, so a case that ends without termination produces no departure notice (guarantee 8; Q-036, Board answer C-01, second confirmation cycle, 10 December 2026) | The member's own team, on its own context-map row from Employment & separation (in the Product Team map it comes into Responsibilities & TMLUs; the same row for the Business Support and Technical Teams) | yes |
+| What the person's team is told of the decision itself | Open (entry, open question 6). A departure that follows is notified by termination execution when the member is told (Product Team Management 15) | Open | Open |
 
 ## Preconditions
 
 1. A termination case about an employee has been prepared and put for decision (graph: the Employment and separation officer prepares the case; "Employment is ended only by a decision of the Management Team").
 2. In a collective separation: the notices and consultation that apply are done (`mgmt:capability/collective-separation-measures`, contract guarantee 4; "In a collective separation each termination is its own decision").
 3. Where the case rests on the member's TMLU: the original TMLU has been obtained from Governance ("A case that rests on the member's TMLU draws on the original that Governance holds").
+4. Before the member's team is told that a case has started, and before the original TMLU is asked for: the member has been told that the case has started (Q-036; Board answer C-01, second confirmation cycle, 10 December 2026).
 
 ## Guarantees
 
@@ -54,6 +56,7 @@ Promises every employee and every team that employment is ended by the corporati
 5. A case that rests on the member's TMLU is decided on the original that Governance holds, not on a copy held elsewhere ("A case that rests on the member's TMLU draws on the original that Governance holds").
 6. The case and the decision are held in Employment & separation and stay inside Human Resources (entry, Rules it depends on; no scenario).
 7. A termination of an employee below C-level is decided by the CEO and the CTO together, by consensus; if they cannot agree they seek advice, neither decides alone, and nothing is recorded until they agree. A C-level executive's termination goes to the board (steward survey Human Resources 1; "The CEO and the CTO decide a termination together by consensus", "Without agreement between the CEO and the CTO no termination is decided", "A C-level executive's termination goes to the board").
+8. When a termination case concerning a member starts, the member is told first; then Employment & separation tells the member's own team that a case under the TMLU procedures concerning the member has started and that the original TMLU is to be handed to Governance. The notice names no grounds and is a message of its own, never the departure notice. Governance sends no routine request for the original; it follows up only if the original does not arrive (under the `not-held` row of `tmlu-procedure-stewardship`), and that follow-up also waits until the member has been told. A team that prefers a request after the notice may have one, sent only after the notice has reached it, carrying only the request and naming no grounds (Q-036, agreed wording of round 3; Board answer C-01, second confirmation cycle, 10 December 2026). Precondition 3 and guarantee 5 are unchanged: no decision before the original is held, never on a copy.
 
 ## Error behaviour
 

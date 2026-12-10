@@ -69,6 +69,9 @@ Settled by open register 2 (10 December 2026, mgmt2-065, Board answer 10):
 - **The record is never kept by the person it concerns.** Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original. Who covers the role is a role question and stays open.
 - A Technical Team member's original passes the same way (Technical Team Management 10; Management context map, row Technical Team -> Governance).
 - **Every team keeps its own originals** (Confirmation 2 of the second open register, The Board, 10 December 2026): Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it; Product Teams and Business Support follow the same rule. `mgmt.undecided.original-tmlu-custody-transfer` is no longer raised.
+- **No routine request for an original** (The Board, second confirmation cycle, C-01; Q-036): the member is told when a termination case starts; Employment & separation then tells the team, in its own message and without the grounds, that the original is to be handed to Governance. Governance follows up only if the original does not arrive, after the member has been told, naming no grounds.
+- **The team keeps a marked copy** (Q-033): marked as a copy, with the fact and date of the hand-over; Governance holds the original only, and a copy is never taken in its place.
+- **The procedures are published once and sent to each consumer** (Q-050, Q-051 option B): TMLU facilitation, Business Support's Responsibilities & TMLUs and the Management Team's Responsibilities & TMLUs receive the one event.
 
 Not settled; each is an open question:
 

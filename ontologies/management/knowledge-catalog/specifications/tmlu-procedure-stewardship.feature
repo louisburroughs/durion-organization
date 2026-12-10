@@ -88,3 +88,28 @@ Feature: TMLU procedure stewardship
     When Employment & separation opens a case that may lead to the member's termination
     Then the member's team hands the original over to Governance
     And the person covering the governance role stores it
+
+  # BOARD-ANSWERS.md (C-01); ROUND-3-OUTCOME.md (Q-036, items 1 to 3)
+  Scenario: Governance follows up only when an original does not arrive
+    Given Employment & separation has opened a case that may lead to a member's termination
+    And the member has been told that the case has started
+    And Employment & separation has told the member's team, without the grounds, that the original is to be handed to Governance
+    When the original has not arrived in Governance
+    Then Governance follows up with the member's team for the original
+    And the follow-up names no grounds
+    And Governance sends no routine request when the original arrives without one
+
+  # ROUND-2-OUTCOME.md (Q-033)
+  Scenario: A copy is never taken in place of the original
+    Given a member's team hands an original TMLU to Governance for a termination case
+    When the hand-over is recorded
+    Then the team keeps a copy marked as a copy, with the fact and date of the hand-over
+    And Governance holds the original only
+    And a copy offered in place of the original is not taken into custody
+
+  # ROUND-3-OUTCOME.md (Q-050); ROUND-2-OUTCOME.md (Q-051, option B)
+  Scenario: The procedures in force are published once and sent to each consumer
+    Given a change to the TMLU procedures has been agreed and published
+    When the procedures in force are made known
+    Then TMLU facilitation, Business Support's Responsibilities & TMLUs and the Management Team's Responsibilities & TMLUs receive the same procedures
+    And no member's TMLU is asked for or passed in return

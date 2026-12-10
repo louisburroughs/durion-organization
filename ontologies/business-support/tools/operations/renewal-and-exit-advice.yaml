@@ -60,10 +60,10 @@ operations:
         required: open
         note: "When alternatives were reviewed."
       - fact: "The vendor's standing against current security requirements"
-        from: "bss:subdomain/vendor-management"
+        from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: open
-        note: "Whether a re-check must come first is open (contract open question 5)."
+        note: "Signed off in Security policy & risk by Vendor security requirements; Vendor management advice only explains it (second confirmation cycle, Q-100 option (a)). Whether a re-check must come first is open (contract open question 5)."
       - fact: "Contract obligation advice"
         from: "open"
         personal_data: false

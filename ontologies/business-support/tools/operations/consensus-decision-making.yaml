@@ -95,14 +95,16 @@ operations:
     open_note: "Contract open question 3: whether a member with a personal stake takes part is not recorded. Open question 4: whether opening a vacancy or the selection may be delegated to one member. Open question 11: no error code is defined for a decision on opening a vacancy asked for before the budget result is known."
 
   - id: "bss:operation/consensus-decision-making/record-consensus-outcome"
-    purpose: "Record how a matter ended: the team reached consensus on it, or it stays undecided."
+    purpose: "Record how a matter ended: the team reached consensus on it, it stays undecided, or the board answered it after the team could not agree."
     kind: command
     when_to_use: >-
       Use it when the members themselves have reached consensus on a matter, or when they have not and the matter stays undecided, so the subdomain that raised it knows the outcome.
+      Use it also when the board's answer on a matter the team still could not agree after an escalation comes back through Governance: it is recorded as its own outcome kind, "the board's answer", and binds the team (open register 2 confirm-apply, Q-086 option B; The Board, C-02 A).
     when_not_to_use: >-
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
       Never use it to record the outcome of consensus facilitation or of an escalation as the team's decision: that outcome only returns the matter to the team, which must then reach consensus itself.
+      Never record the board's answer as "What the team decided": it is kept apart from the team's own consensus, as the board's answer.
       Never use it to record a decision to open a vacancy when the result of the team's own budget check is does not fit.
       It is not the team's lasting decision record, which is the Team decision log.
     inputs:
@@ -116,8 +118,16 @@ operations:
         personal_data: true
         required: always
         note: "Each member's own position, given by that member; held by the team. Never counted towards a majority. No role id exists for a team member as such (see open_questions)."
+      - fact: "The board's answer on a matter the team could not agree, returned through Governance"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "Only for a matter put to the board after an escalation's outcome returned it and the team still could not agree. Sent on by mgmt:operation/escalated-deadlock-resolution/hand-over-outcome on the outward row made two-way ('...; the board's answer back through Governance'; Q-086 option B). No cross-domain contract or event id yet. Personal data depends on the matter."
     outputs:
       - fact: "What the team decided"
+        to: "bss:subdomain/consensus-decisions-escalation"
+        personal_data: false
+      - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
       - fact: "That the team has agreed to open a vacancy for the staffing need"
@@ -130,7 +140,7 @@ operations:
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5]
-    guarantees: [1, 2, 3, 4, 5, 6, 7, 8]
+    guarantees: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     errors:
       - "bss.declined.own-consensus-not-reached"
       - "bss.declined.own-vote-or-tie-breaker"
@@ -143,7 +153,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 5: no time limit is recorded. Settled: no persistent-deadlock criteria are needed, since any member may escalate once facilitation has failed (Conflict 4; Coaching & Advice 1; open question 2), and a team that still cannot reach consensus after an escalation returns the matter sends it to The Board with each member's position (open question 10)."
+    open_note: "Contract open question 1: what counts as consensus, and who must take part for a decision to stand, are not defined. Open question 5: no time limit is recorded. Settled: no persistent-deadlock criteria are needed, since any member may escalate once facilitation has failed (Conflict 4; Coaching & Advice 1; open question 2), and a team that still cannot reach consensus after an escalation returns the matter sends it to The Board with each member's position (open question 10). Settled on 10 December 2026: the board's answer comes back through Governance, is recorded here as its own outcome kind and binds the team (contract guarantee 9; Q-086 option B; The Board, C-02 A)."
 
   - id: "bss:operation/consensus-decision-making/check-team-decision"
     purpose: "Check whether a matter is a decision of the team or is still undecided."

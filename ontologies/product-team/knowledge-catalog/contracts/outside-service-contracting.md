@@ -27,6 +27,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 7)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-27)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-053, Q-063, Q-100)
 ---
 
 # Outside service contracting: capability contract
@@ -45,6 +48,8 @@ Promises a Product Team, and those who draft and sign for it, that the team's re
 | The signature result | Signed, or returned unsigned with reasons (Finance 12) | The signer: within the limit, a Contract support role on Governance's list of signatories; above it, the Management Team (Legal 1). Open: no context-map row carries it back to this subdomain | Open, as above | after the contract is passed on for signature |
 | The chosen hosting or provider | The hosting or provider Product engineering chose as an architecture choice, to be bought here (Product Development 16) | Product engineering (`pt:capability/architecture-and-framework-selection`). Open: no context-map row yet | no | when the contract is for hosting or a provider chosen there |
 | The list of shared vendors | Which vendors every product depends on, published by Procurement (Finance 13) | Procurement (Management Team), over the row "Contracts with vendors every product depends on" | no | before a provider is chosen |
+| Vendor selection guidance | The criteria and steps for the team's choice of vendor, as advice (`bss:catalog/policy/procurement-advice-is-advisory`) | Vendor management (Business Support Team; `bss:capability/vendor-selection-guidance`), row "sourcing and vendor advice", as the event `bss:event/vendor-selection-guidance/vendor-selection-guidance` (open register 2, Q-053, 10 December 2026) | no | when the team asked for it; never a precondition |
+| The signed-off result of a vendor check | The result of the vendor security check Security policy & risk signed off, as advice before the team's choice; not an approval of the purchase (Data Management & Security 12) | Security policy & risk (Business Support Team; `bss:capability/vendor-security-requirements`, which holds the check: Q-100 option (a), The Board's answer C-27, 10 December 2026), on the new two-way row "Purchasing & outside services \| Security policy & risk" (to be drawn). No event id is named yet on the emitting side | no | when the team asked for a check; conditional, never a precondition |
 
 ## Outputs
 

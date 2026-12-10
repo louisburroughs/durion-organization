@@ -119,7 +119,7 @@ Not reported: an edge with Architecture and framework selection (stage 8), becau
 
 1. The boundary with Standards' publication: decided (Architecture & Standards 5); stage 6 of the journey and the graph description to follow (entry, open question 1).
 2. How a team's question reaches Technical standards (entry, open question 2): precondition 3.
-3. When a proposal is shown to teams (entry, open question 3): precondition 2.
+3. When a proposal is shown to teams (entry, open question 3): precondition 2. Narrowed (Q-004, second confirmation cycle, 10 December 2026): whether the teams a standard would bind are heard before submission is settled, in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034), and a proposal shown here is already marked as advice (guarantee 3); `tech.undecided.standards-consultation-before-submission` is removed from this contract with no replacement. No recorded rule sets the moment at which a proposal is shown.
 4. What follows a review that finds guidance wrong (entry, open question 4).
 5. Guidance on a new version (entry, open question 5).
 6. What the row "technical standards" carries (entry, open question 6).

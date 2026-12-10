@@ -17,6 +17,9 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - guidelines/product-ontology/05-contracts-and-tools.md
+  - tech:catalog/contract/ci-cd-practices-pipeline-tooling-to-devops-pipeline-tooling-ci-checks
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-126)
 ---
 
 # Permissions file tooling: capability contract
@@ -98,7 +101,7 @@ The pair with OpenAPI specification generation (`parallel_with`) is reported in 
 
 ## Open questions
 
-1. The route to Product Teams and to Business Support (entry, open questions 1 and 6).
+1. The route to Business Support (entry, open question 6). *Closed* for Product Teams (open register 2, Q-126, extending tech2-032, 10 December 2026): guarantee 6; `tech.undecided.api-contract-tooling-route-to-teams` is no longer raised here.
 2. The file format the MCP generators expect (entry, open question 2).
 3. What a proposed entry holds (entry, open question 3).
 4. Rejection of an out-of-step file, and the line with Documentation and permissions checks (entry, open question 4).

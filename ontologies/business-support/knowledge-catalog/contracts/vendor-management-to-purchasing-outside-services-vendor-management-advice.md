@@ -30,6 +30,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-022)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-100)
 ---
 
 # Vendor management advice to Purchasing & outside services, supplier-risk guidance and checklist: cross-domain contract
@@ -92,7 +93,7 @@ All codes are existing (Business Support `errors.md`).
 | The vendor is one every product depends on | `bss.not-permitted.shared-vendor-dependency-stays-with-procurement` | Its supplier risk is in Procurement (Management Team); the team asks there |
 | The guidance is looked for before the Vendor relationship advisor has approved it | `bss.not-ready.vendor-dependency-advice-not-approved` | Waits |
 | The team asks Business Support to make, approve or refuse its supplier-risk result or its choice | `bss.declined.dependency-preparation-stays-with-team` | The team makes and keeps its own result, within its limits |
-| A security check result is looked for before a role has approved it | `bss.not-ready.vendor-check-result-not-approved` | Waits |
+| A security check result is to be explained before Security policy & risk has signed it off | `bss.not-ready.vendor-check-result-not-approved` | Waits for the sign-off in Security policy & risk |
 | The request comes from a team that is not a Product Team | `bss.undecided.advice-for-other-teams` | Raises the open question |
 
 ## Links
