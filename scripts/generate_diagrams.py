@@ -221,41 +221,55 @@ class Team:
         rows = [r for r in self.links if r[0]["id"] in ids or r[1]["id"] in ids]
         order = lambda i: (self.nodes[self.domain_of[i]]["label"], self.nodes[i]["label"])
         stubs = sorted({s["id"] for a, b, _, _ in rows for s in (a, b) if s["id"] not in ids}, key=order)
-        # A stub that only provides goes on the left; every other stub on the right. Each edge is
-        # written left to right (dir keeps the arrow true), so the domain stays one column.
-        left = [i for i in stubs if all(a["id"] == i and dirn == "forward" for a, b, _, dirn in rows if i in (a["id"], b["id"]))]
-        right = [i for i in stubs if i not in left]
         internal = sum(1 for a, b, _, _ in rows if a["id"] in ids and b["id"] in ids)
+        # Each stub is drawn once per subdomain of this domain it links with, so every line is
+        # short and ends beside its own subdomain. A stub that only provides to that subdomain goes
+        # on the left, every other stub on the right; each edge is written left to right and dir
+        # keeps the arrow true, so the domain stays one column.
+        pairs = {}
+        for a, b, what, dirn in rows:
+            if a["id"] in ids and b["id"] in ids:
+                continue
+            stub, own = (a, b) if b["id"] in ids else (b, a)
+            pairs.setdefault((stub["id"], own["id"]), []).append((a["id"] == stub["id"], what, dirn))
+        side = {k: "l" if all(provides and dirn == "forward" for provides, _, dirn in v) else "r" for k, v in pairs.items()}
+        pos = {s["id"]: i for i, s in enumerate(inside)}
+        keys = sorted(pairs, key=lambda k: (pos[k[1]], order(k[0])))
+        stub_id = lambda k: nid("x", k[0].split("/", 1)[1] + "__" + k[1].split("/", 1)[1])
         title = f"{self.label}: subdomain links of {d['label']}"
         out = HEADER.format("context-map.md (Subdomain connections) and ../knowledge-graph/graph.yaml")
-        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.35, ranksep=2.4, title=title)
+        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.55, ranksep=1.6, title=title)
         out += "  " + CLUSTER.format(cid=nid("d", dslug), label=wrap(d["label"], 28))
         out += "".join("    " + node(self.sid(s), s["label"]) for s in inside)
         out += "    { rank=same; " + " ".join(self.sid(s) for s in inside) + " }\n  }\n"
-        for side, members, title in (("l", left, "Other domains: providers"), ("r", right, "Other domains: consumers and partners")):
-            if not members:
-                continue
-            out += f'  subgraph cluster_{side} {{ label="{title}"; fontsize=20; fontcolor="#4a4f59"; style="rounded,dashed"; color="#b4b8c0"; margin=18;\n'
-            for i in members:
-                text = wrap(self.nodes[i]["label"], NODE_WRAP) + "\\n(" + wrap(self.nodes[self.domain_of[i]]["label"], NODE_WRAP) + ")"
-                out += f'    {nid("s", i.split("/", 1)[1])} [label={q(text)}, fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];\n'
-            out += "  }\n"
-        sid = lambda n: nid("s", n["id"].split("/", 1)[1])
-        flip = {"forward": "back", "both": "both"}
-        keyed = []
-        for k, (a, b, what, dirn) in enumerate(rows):
+        for k in keys:
+            text = wrap(self.nodes[k[0]]["label"], NODE_WRAP) + "\\n(" + wrap(self.nodes[self.domain_of[k[0]]]["label"], NODE_WRAP) + ")"
+            out += f'  {stub_id(k)} [label={q(text)}, fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];\n'
+        # Links inside the domain run between nodes of one column, where graphviz overlaps the
+        # labels of parallel edges: the rows for one pair are drawn as one edge, as the hand-kept
+        # diagrams did ("a ⇄ b" when they run both ways).
+        flat = {}
+        for a, b, what, dirn in rows:
             if a["id"] in ids and b["id"] in ids:
-                keyed.append(((1, k), sid(a), sid(b), what, dirn))
-            elif a["id"] in left:
-                keyed.append(((0, stubs.index(a["id"]), k), sid(a), sid(b), what, dirn))
-            elif b["id"] in right:
-                keyed.append(((2, stubs.index(b["id"]), k), sid(a), sid(b), what, dirn))
-            else:   # a right-hand stub that provides to the domain: write domain -> stub, arrow back
-                keyed.append(((2, stubs.index(a["id"]), k), sid(b), sid(a), what, flip[dirn]))
-        for _, a, b, what, dirn in sorted(keyed):
-            out += edge(a, b, edge_label(what), BLUE, NAVY, dirn)
+                key = tuple(sorted((pos[a["id"]], pos[b["id"]])))
+                flat.setdefault(key, []).append((pos[a["id"]] == key[0], plain(what), dirn))
+        for (i, j), items in sorted(flat.items()):
+            ahead = [w for fwd, w, dn in items if fwd and dn == "forward"]
+            back = [w for fwd, w, dn in items if not fwd and dn == "forward"]
+            both = [w for fwd, w, dn in items if dn == "both"]
+            parts = [edge_label("; ".join(x)) for x in (ahead + both, back) if x]
+            dirn = "both" if both or (ahead and back) else ("forward" if ahead else "back")
+            out += edge(self.sid(inside[i]), self.sid(inside[j]), "\\n⇄\\n".join(parts),
+                        BLUE, NAVY, dirn, ", constraint=false")
+        for k in keys:
+            own = nid("s", k[1].split("/", 1)[1])
+            for provides, what, dirn in pairs[k]:
+                if side[k] == "l":
+                    out += edge(stub_id(k), own, edge_label(what), BLUE, NAVY, dirn)
+                else:
+                    out += edge(own, stub_id(k), edge_label(what), BLUE, NAVY, dirn if not provides else {"forward": "back", "both": "both"}[dirn])
         out += legend([(BLUE, f"━━  Link between subdomains (table: Subdomain connections in context-map.md)"),
-                       ("#727986", "Grey dashed boxes: subdomains of other " + html(self.label) + " domains"),
+                       ("#727986", "Grey dashed boxes: subdomains of other " + html(self.label) + " domains, drawn once beside each subdomain they link with"),
                        ("#3a3a3e", "Arrow points from provider to consumer; two heads = two-way"),
                        ("#3a3a3e", f"Long labels are shortened (…); the full text is in the table")])
         out += "}\n"
