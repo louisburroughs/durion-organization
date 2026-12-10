@@ -370,6 +370,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-pt-consensus-decisions-escalation-emergency-declaration-and-coordination"
     counterpart: "pt:subdomain/consensus-decisions-escalation"
     operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
+  - id: "bss:event/security-incident-escalation/emergency-referral"
+    direction: consumes
+    fact: "That a security incident crosses teams or cannot wait for consensus, and what is known of it"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-security-operations-incident-response-emergency-declaration-and-coordination"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "mgmt:operation/emergency-declaration-and-coordination/record-emergency-declaration"
   - id: "tech:event/emergency-referral-and-response/emergency-referral"
     direction: consumes
     fact: "An emergency referral from the Technical Team, for an incident in its own tooling"
@@ -381,5 +388,5 @@ events:
 open_questions:
   - "The capability is human-only, so every operation, the query included, allows no AI agent. The graph's secondary mode (AI-assisted: coordination support and record-keeping) has no operation until its limits are set (entry, open question 7)."
   - "Closing in Enterprise risk, with the binding decisions stopping and marked for review afterwards, was decided on 7 December 2026 (contract guarantee 9). `record-emergency-closure` and `record-joined-referral` were added on 9 December 2026 (open register, mgmt-041), and `record-binding-decision-review` on 10 December 2026 (open register 2, mgmt2-042); their permissions are assembled by `generate_tools.py`."
-  - "No event is written for the decision not to declare or for binding decisions reaching the teams; the cross-domain contracts expose them. The referrals of the Product Team and the Technical Team are consumed here, as the emergency referral input of record-emergency-declaration (and of decline-emergency-referral and record-joined-referral; steward survey Risk & Compliance 2; confirmations of 10 December 2026, point 23); Security operations & incident response's referral has no event on its side yet. The four declaration events wait for a consuming operation in Brand & corporate communications (`emergency-communications-coordination`), the Product Team's and the Technical Team's `emergency-referral-and-response`, and Business Support's security incident handling: those are the other domains' to add."
+  - "No event is written for the decision not to declare or for binding decisions reaching the teams; the cross-domain contracts expose them. The referrals of the Product Team, Security operations & incident response (Business Support) and the Technical Team are consumed here, as the emergency referral input of record-emergency-declaration (and of decline-emergency-referral and record-joined-referral; steward survey Risk & Compliance 2; confirmations of 10 December 2026, point 23). The four declaration events wait for a consuming operation in Brand & corporate communications (`emergency-communications-coordination`), the Product Team's and the Technical Team's `emergency-referral-and-response`, and Business Support's security incident handling: those are the other domains' to add."
   - "The notice of a loss stays inside Enterprise risk; no cross-domain contract or event is needed."

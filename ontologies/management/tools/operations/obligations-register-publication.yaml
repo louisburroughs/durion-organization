@@ -302,6 +302,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
     counterpart: "bss:subdomain/regulatory-compliance-advisory"
     operation: "mgmt:operation/obligations-register-publication/approve-register-version"
+  - id: "bss:event/legal-obligation-tracking/new-or-changed-obligation"
+    direction: consumes
+    fact: "A new or changed obligation Business Support has come to know of, and where it comes from"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations"
+    counterpart: "bss:subdomain/regulatory-compliance-advisory"
+    operation: "mgmt:operation/obligations-register-publication/hand-over-identification-request"
 
 open_questions:
   - "People-practice training & materials reads the published register directly (steward survey, Business Support, People Enablement 3), through read-published-obligations; no context-map row or cross-domain contract carries it yet, so no event is defined for it."
@@ -309,5 +316,5 @@ open_questions:
   - "Outside counsel is an external party on the Management context map (External legal counsel and Compliance, Regulatory advice), but no contract covers the link, so no event is defined for the hand-over or the hand-back."
   - "The links to Standards, Talent acquisition, Payroll & benefits, New investor relations, Tax & statutory filings, Organizational well-being and Privacy & data protection have context-map rows and no cross-domain contract yet; only the link to Regulatory & compliance advisory has one, so only that event is defined."
   - "No operation records a decline: a draft that is not accepted simply stays unpublished and is proposed again (mgmt.declined.obligations-version-not-accepted)."
-  - "No operation receives a new or changed obligation from Business Support or Enterprise risk; they are input facts held in Compliance, not commands."
+  - "No operation receives a new or changed obligation from Business Support or Enterprise risk; they are input facts held in Compliance, not commands. Business Support's event for a new or changed obligation is consumed as the input of hand-over-identification-request (steward survey, Business Support, Legal 14; confirmations of 10 December 2026, point 23)."
   - "Whether the register is the knowledge catalog itself or a record of its own is not stated (entry, open question 3); the design assumes neither."

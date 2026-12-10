@@ -42,6 +42,7 @@ Promises everyone who relies on the standard billing service that its configurat
 | Tax & statutory filings' decision on a sales tax difference | How a difference found by sales tax oversight is to be corrected (Finance & Investor Relations 13) | Tax & statutory filings | no | before a sales tax correction |
 | The refunds issued at a wind-down | That unused prepayments have been refunded (Finance & Investor Relations 7) | Revenue collection & billing operations (refund and credit issuance) | no | before billing of a retired product ends |
 | The provider's confirmation | That the change is in effect in the billing service (context map, Billing service provider: two-way) | Billing service provider (external party, through an anti-corruption layer) | no | before a change is treated as in effect |
+| The standard billing service, made known as sourced | Which service is the one standard billing service for every product (`tech:catalog/contract/component-sourcing-build-or-buy-to-revenue-collection-billing-operations-standard-billing-service`, Exposed; event `tech:event/billing-service-sourcing/standard-billing-service-sourced`) | Component sourcing (build or buy), Technical Team | no | when the service is first sourced or replaced (open register 2, Confirmation 23) |
 
 ## Outputs
 
