@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-060)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 2 and 16)
 ---
 
 # TMLU record keeping: capability contract
@@ -134,7 +135,7 @@ The edge `bss:capability/work-to-commitment-matching` requires `bss:capability/t
 4. What the TMLU procedures require of a record.
 5. Settled; no longer open: the team agrees a first TMLU by consensus (steward survey, Team Management 5, 7 December 2026), and the member and the team agree a renegotiation after a held review by consensus (open register, bss-118), before it is recorded. Conflict 20 applies to the other teams, not to the Business Support Team's own records (The Board, answer 8, 10 December 2026; open register 2, tech2-017).
 6. What closing a record does, and what becomes of the record of a member who transfers.
-7. When and how custody of an original passes to Governance in a termination case, and what stays with the team.
+7. Settled in part: the team keeps its originals and hands an original to Governance only when a termination case concerning the member starts; the person covering the governance role stores it (guarantee 10; open register 2, confirmation point 2). Still open: whether the team keeps a copy once the original is handed over (the Management Team's own design says it does, from mgmt2-065; no Business Support decision says so), and by which row the request reaches the team (open question 1).
 8. Settled; no longer open: Project management reads commitment facts only (capacity, availability), never TMLU content (steward survey, Team Management 8, 7 December 2026); Data Management & Security's agreement that an AI agent proposing matches reads only these facts, under a grant limited to `read-commitment-facts` and recorded in Identity & access management, is recorded as Business Support's decision (open register 2, bss2-060). Which facts beyond capacity and availability count is not listed (policy content, bss2-059).
 9. How the team confirms a hold or a disposal to Records management & retention, and how it learns a hold is lifted.
 10. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).

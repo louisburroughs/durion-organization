@@ -103,12 +103,12 @@ An unresolved issue may concern named members (a disagreement over a TMLU commit
 
 ## Open questions
 
-1. **Escalation procedure and persistent deadlock.** Both are still to define (domain map, open question 2; journey stage 3, gap).
-2. **Steps that must come first.** Decided for a hiring decision (consensus facilitation, then escalation) and for an unfulfilled commitment (a TMLU review or direct renegotiation; steward survey, Management 10). For any other matter no source says which steps are required.
-3. **The decision to escalate.** How members who cannot reach consensus decide to escalate, and whether one member may escalate alone.
+1. **Escalation procedure.** Settled (Strategy & Governance 7; second-register confirmation 16): direct discussion and consensus facilitation first, then any member may escalate. Separate criteria for a "persistent deadlock" are not needed by any step here; whether the domain map's open question 2 needs them as policy content is parked (open register 2, pt2-067, P). The journey's stage 3 gap is for the steward.
+2. **Steps that must come first.** Settled: for every matter direct discussion and consensus facilitation, coaching only where it applies (Strategy & Governance 7); for an unfulfilled commitment also a TMLU review or direct renegotiation (steward survey, Management 10).
+3. **The decision to escalate.** Settled (Strategy & Governance 7): any member may escalate, alone, once facilitation has failed.
 4. **What an escalation holds,** and how a matter resting on a member's TMLU or on candidates is put to the Management Team.
 5. **Settled: the outcome for other matters** (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039): direction that returns the matter to the team, binding only on a reserved matter (Exceptions). The journey's outcome still reads "The matter is resolved, by the team or by the Management Team" (graph text, for the knowledge steward).
 6. **After escalating.** What happens when the team reaches consensus itself after escalating. Settled for a matter the team still cannot agree after it is returned: no second escalation; the status quo stands and the matter goes to The Board with each member's position (open register, tech-066).
 7. **The receiving role.** Which Management Team role receives a Product Team's escalation. Role question, parked with who holds the Consensus facilitator and Team governance liaison roles, for the Management domain map's open questions.
-8. **Referral of a reserved matter.** `bss:journey/compliant-path-design`, stage 6, uses this capability to refer a constraint that is a reserved matter, without a failed consensus; whether that use fits is not decided.
+8. **Referral of a reserved matter.** `bss:journey/compliant-path-design`, stage 6, uses this capability to refer a constraint that is a reserved matter, without a failed consensus; Strategy & Governance 7 says a reserved matter is referred, not escalated, which reads as answering it (no). Kept open until the steward matches `pt.undecided.escalation-without-failed-consensus` to that decision.
 9. **Law.** No legal point is stated. Whether an escalated workplace disagreement creates duties for the employer (US federal and the states involved, which are not listed; Canada by province) has no source in the RAG.

@@ -75,7 +75,7 @@ Codes are defined in [`errors.md`](errors.md). No scenario covers any of these; 
 | No agreed budget of the team is registered in its books yet | `mgmt.undecided.team-budget-not-available-for-spend-report` | Nothing is shown as a budget that the team has not set (guarantees 2 and 5). Open: whether spend is then reported without a comparison | Stops and raises the open question (open question 2) |
 | A report is to be issued or read for a period no rule defines, or for a period that is not closed | `mgmt.undecided.spend-reporting-period` | Open | Stops and raises the open question (entry, open question 3) |
 | A team asks for its spend report and none has been issued for that period | `mgmt.not-found.spend-report-not-issued` | Nothing is returned as a report; the books are unchanged | Asks again once the report has been issued |
-| A team's spend report is asked for by someone other than that team | `mgmt.undecided.spend-report-readers` | The team's own report stays available to it; Financial Advisory sees it only when the team shares it; nothing is given on an unrecorded link | Stops and raises the open question (entry, open question 4) |
+| A team's spend report is asked for by someone other than that team | `mgmt.not-permitted.spend-report-to-other-than-the-team` (draft name; open register 2, Confirmations 16 and 17) | Nothing is given; the team's own report stays available to it (guarantee 7) | Asks the team, which may share its report (conflict 5) |
 
 ## Rules enforced
 

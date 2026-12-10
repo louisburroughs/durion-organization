@@ -265,6 +265,6 @@ operations:
 events: []
 
 open_questions:
-  - "No event is written: this capability exposes nothing over a context-map row, and no cross-domain contract carries the signed vendor contract in (contract open question 2)."
+  - "No event is written: this capability exposes nothing over a context-map row, and the signed vendor contract reaches it from Outside service contracting inside the same subdomain (Finance 12). Who outside the subdomain may read the team vendor record stays open (contract open question 3); list-team-vendors keeps pt.undecided.signed-vendor-contract-handover-not-agreed for it."
   - "Performance review and renewal have no operations: who decides a renewal, a renegotiation or an exit is for the steward (contract open question 1)."
   - "The personal-data flags are set true wherever a vendor, its contact or its signatory may be a person; Data Management & Security has not reviewed them."

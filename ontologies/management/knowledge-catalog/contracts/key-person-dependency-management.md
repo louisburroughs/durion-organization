@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 5 and 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Key-person dependency management: capability contract
@@ -62,7 +64,7 @@ Promises the Management Team that it knows where its own work depends on a singl
 3. A dependency only a new member can relieve goes to Membership & hiring as an input to the membership need; no vacancy is opened and no need is stated on it by this capability ("A dependency only a new member can relieve is an input to the need, not a vacancy"; Management domain map, Decisions from review, 5 December 2026).
 4. In the continuity journey, which of the team's responsibilities depend on a single member is given to Corporate continuity planning; the team goes on managing its own key-person dependency and no company-wide view is assembled ("The continuity plan receives the team's input without taking over the team's view"; `pt:catalog/policy/team-manages-its-own-key-person-dependency`, point 2; `mgmt:catalog/contract/corporate-continuity-planning`, guarantee 5).
 5. The capability holds, grants and uses no access; emergency access to an account only one member holds is a matter for Workplace technology & support ("Emergency access to an account one member holds is not held here"; Management domain map, Decisions from review, break-glass access).
-6. Nothing is passed to Enterprise risk as a people-risk signal, and no member is named in the input to the continuity plan, on an assumed rule: the work stops on the open question (entry, open questions 2 and 3). No scenario: undecided.
+6. No member is named in the input to the continuity plan on an assumed rule: the work stops on the open question (entry, open question 2). The team's residual key-person dependency reaches Enterprise risk only in the team's one approved risk report per cycle, and a group too small to hide a person is merged or withheld with the reason given (steward survey decisions, Risk & Compliance 5 and 7; second open register, Confirmation 16). No scenario yet.
 
 ## Error behaviour
 
@@ -110,7 +112,7 @@ No edge to the other capabilities of stage 1 (supplier risk and exit planning, b
 
 1. No context-map row carries the team's input on critical people or its aggregate people-risk signal to Enterprise risk, or anything about accounts only one member holds to Workplace technology & support (entry, open question 1).
 2. Whether the input to the continuity plan names members (entry, open question 2).
-3. How the team's aggregate people-risk signal reaches Enterprise risk, and whether a team this small can report one without pointing to a person (entry, open question 3).
+3. *Settled (Risk & Compliance 5 and 7; second open register, Confirmation 16):* the residual dependency goes in the team's one approved risk report per cycle; a group too small to hide a person is merged or withheld with the reason given (guarantee 6); `mgmt.undecided.team-people-risk-signal-route` is no longer raised here. Still open: the Management Team's own row from Team Management to Enterprise risk is not drawn (the other three teams' rows run from their Project management), and no Management capability is named to send the report.
 4. How often the review is held (entry, open question 4).
 5. Who finds that only a new member can relieve a dependency (entry, open question 5).
 6. Who confirms a listed dependency (entry, open question 6).

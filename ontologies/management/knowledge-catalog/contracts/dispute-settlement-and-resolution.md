@@ -22,11 +22,13 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 14)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance other 16)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Dispute settlement and resolution: capability contract
 
-Promises the corporation that a dispute ends in a recorded settlement, judgment or withdrawal; that a settlement or a withdrawal by the corporation binds it only on a person's decision; that the legal judgement in a settlement is outside counsel's; and that what the corporation owes or is owed is passed to Enterprise risk for insurance recovery and the risk register. Who decides to settle was decided on 7 December 2026 (steward survey Risk & Compliance 13); how a settlement within limits is signed and how it is paid are open here. It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises the corporation that a dispute ends in a recorded settlement, judgment or withdrawal; that a settlement or a withdrawal by the corporation binds it only on a person's decision; that the legal judgement in a settlement is outside counsel's; and that what the corporation owes or is owed is passed to Enterprise risk for insurance recovery and the risk register. Who decides to settle was decided on 7 December 2026 (steward survey Risk & Compliance 13); how a settlement within limits is signed is open here, and what the corporation owes is paid through Payables as a payment due (steward survey Risk & Compliance other 16). It states no law. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 
@@ -127,7 +129,7 @@ Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`
 
 1. *Decided (steward survey Risk & Compliance 13):* Disputes & claims within delegated limits, the CEO above a limit once Governance lists it, the board for a material matter (guarantee 6). The limits, and what makes a matter material, are not set (entry, open question 1).
 2. *Decided above a limit (steward survey Risk & Compliance 13):* signed in Governance. How a settlement within limits is signed is not stated (entry, open question 2).
-3. Who pays a settlement or judgment (entry, open question 3).
+3. *Settled (steward survey Risk & Compliance other 16, same as Finance & Investor Relations 4; confirmations of 10 December 2026, point 16):* a settlement or judgment the corporation owes is paid through Payables as a payment due, and recoveries and write-offs are recorded in Accounting & financial reporting; `mgmt.undecided.settlement-payment-not-defined` is no longer raised here. Still open: which Payables capability takes the payment due (the `precedes` edge to `mgmt:capability/supplier-payment` rests on the journey gap only), and the widening of the row Disputes & claims to Payables to carry it.
 4. No context-map rows to Accounting & financial reporting or to Governance (entry, open question 4).
 5. *Decided in principle (steward survey Risk & Compliance 14):* an insured claim's settlement follows the policy's consent terms, checked through Insurance programme management (precondition 4, guarantee 8); the terms are not recorded (entry, open question 5).
 6. Appeal of a judgment (entry, open question 6).

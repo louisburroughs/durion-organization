@@ -146,7 +146,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/accessibility-practice-guidance/accessibility-practice-offered"
+    direction: consumes
+    fact: "Offered accessibility practice"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
+    counterpart: "tech:subdomain/design-systems-ux-practices"
+    operation: "pt:operation/accessibility-design/check-design-accessibility"
 
 open_questions:
   - "Which accessibility requirements bind the product is undecided; no operation claims conformance (contract open question 1)."
