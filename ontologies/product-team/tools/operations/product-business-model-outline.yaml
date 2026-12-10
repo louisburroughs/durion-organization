@@ -166,9 +166,23 @@ operations:
     open: true
     open_note: "Contract open question 4: no context-map row carries the outline to Team budget & P&L of the new or receiving team; the Team finance steward is named as a caller from pt:journey/new-product-initial-budget, stage 1."
 
-events: []
+events:
+  - id: "pt:event/product-business-model-outline/proposed-product-pricing-advice-requested"
+    direction: emits
+    fact: "A request for pricing advice for the proposed product, with the pricing question; sent only when the team chooses to ask"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/product-business-model-outline/propose-business-model-outline"
+  - id: "bss:event/pricing-advice/proposed-product-pricing-options-given"
+    direction: consumes
+    fact: "Pricing options and the effect of each for the proposed product, as advice; a conditional input, never a precondition"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/product-business-model-outline/propose-business-model-outline"
 
 open_questions:
-  - "No event is written here: the outline crosses to Product portfolio management only as part of the proposal, which New venture proposal emits."
-  - "Pricing advice for a proposed product (open register 2, Q-089 (a)): the request is an output of propose-business-model-outline only when the team chooses to ask, and the advice is a conditional input. No consumes entry is written yet: bss:event/pricing-advice/pricing-options-given has a single counterpart (Team budget & P&L, to become Pricing & subscriptions under Q-053) and no cross-domain contract exists for the new row; both are for bss-financial-advisory and the cartographer."
+  - "The outline itself crosses to Product portfolio management only as part of the proposal, which New venture proposal emits."
+  - "Pricing advice for a proposed product (open register 2, Q-089 (a); third open register bss3-032): the request is emitted as pt:event/product-business-model-outline/proposed-product-pricing-advice-requested (id proposed by this domain, which bss3-032 leaves to the Product Team) and the advice consumed from bss:event/pricing-advice/proposed-product-pricing-options-given, both on Business Support's contract for the row. The advice stays a conditional input."
   - "Whether the investment case at stage 2 is drawn from the outline is not recorded (contract open question 3)."

@@ -28,7 +28,7 @@ operations:
         from: "open"
         personal_data: true
         required: conditional
-        note: "From Membership & hiring of the member's own team (pt, bss, tech or mgmt); an input fact, not a request to be approved."
+        note: "From Membership & hiring of the member's own team (pt, bss, tech or mgmt); an input fact, not a request to be approved. Each team's membership role takes the resignation; the Employment and separation officer receives it on the employment side (third open register, R-24, mgmt3-101)."
       - fact: "The person, passed on from termination execution"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true

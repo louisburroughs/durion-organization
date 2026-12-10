@@ -7,7 +7,8 @@
 #          mgmt:rag/organizational-operating-model (section 09; evidence, a working draft),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 5),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Financial Advisory 7),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (bss3-034)
 # rules: bss:catalog/policy/financial-advice-is-advisory, bss:catalog/policy/alternatives-when-a-plan-does-not-fit,
 #        pt:catalog/invariant/consensus-not-voting
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
@@ -60,3 +61,11 @@ Feature: Expense advice
     Given expense advice has been prepared for the team
     When the Pricing and budget advisor has not yet reviewed it
     Then the advice is not given to the team
+
+  # Third open register, bss3-034 (10 December 2026).
+  Scenario: Only what the team shares of its budget reaches sourcing advice
+    Given the team asks for sourcing advice on a purchase
+    And the team shares a budget line and an amount with its request
+    When sourcing advice is prepared for the team
+    Then Sourcing & purchasing advice receives only that budget line and amount
+    And nothing else of the team's budget passes to it automatically

@@ -60,7 +60,7 @@ Settled by the steward survey (AI & Agent Engineering 12; policy point 3):
 
 Not settled by any recorded decision; each is an open question:
 
-- What Business Support's policy allows into a sandbox, including whether any customer data from a product may be used to test the off-boarding tools (Open questions, 1).
+- Whether public data and Durion's own non-personal artifacts may enter a sandbox (Open questions, 1; point to confirm). Customer data may not be used to test the off-boarding tools (P-78).
 - What the isolation rules hold, and who keeps them (Open questions, 2).
 - Whether work in a sandbox stops while a breach is open (Open questions, 3).
 - How a breach is reported to Business Support, and whether a privacy-incident duty arises (Open questions, 4).
@@ -85,11 +85,11 @@ Not settled by any recorded decision; each is an open question:
 
 ## Personal data
 
-None is meant to be held. No customer or personal data enters a sandbox unless Business Support's policy allows it (AI & Agent Engineering 12); what that policy allows is not stated (Open questions, 1).
+None is meant to be held. No customer or personal data enters a sandbox (AI & Agent Engineering 12; The Board, P-78).
 
 ## Open questions
 
-1. **Data in a sandbox. Decided in part** (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it; holding forbidden data is a breach; tools tested in a breached sandbox are retested. What the policy allows, including whether customer data may be used to test the off-boarding tools, is Business Support's and not yet stated (`tech:journey/sandbox-lifecycle`, stage 4, gap). Needs agreement from `bss-data-management-security`.
+1. **Data in a sandbox. Decided in part** (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it; holding forbidden data is a breach; tools tested in a breached sandbox are retested. *Decided* (The Board, P-78, tech3-061, 10 December 2026; `bss-data-management-security`'s answer governs, FINAL-SET A6): only synthetic or made-up data and the Technical Team's own test accounts, so customer data may not be used to test the off-boarding tools. Point to confirm: public data and Durion's own non-personal artifacts.
 2. **The isolation rules.** The graph says separation is enforced "by access and network rules a role owns". No source says what the rules hold, where they are kept, or whether keeping them is part of this capability or of Sandbox provisioning's sandbox definition.
 3. **Work during a breach.** Whether a sandbox found reaching production is taken out of use until isolation is restored is not recorded; the breach journey's outcome says only that isolation is restored, reported and its cause fixed.
 4. **Reporting a breach.** "The reporting path and any privacy-incident duty depend on Business Support's policies and on which US states (and possibly Canadian provinces) the data concerns; both are open" (`tech:journey/sandbox-isolation-breach`, stage 3, gap). No context-map row carries a breach from Tools-development sandboxes to Business Support (see the run notes, `handovers_without_row`). No law is stated here: the RAG holds no source on breach notification (`evidence_needed`).

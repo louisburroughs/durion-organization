@@ -77,6 +77,7 @@ Promises the team, and Business Support's Privacy & data protection and Records 
 11. A privacy referral of the research to Privacy & data protection runs alongside the research and does not stop it (scenario "A privacy referral runs alongside the research and does not stop it"; Data Management & Security 18).
 12. Two restricted stores, each with one named holder under the retention schedule, are named here once: the **restricted research store**, for practitioner-research personal data, held in Knowledge acquisition & practitioner research (`pt:subdomain/knowledge-acquisition-practitioner-research`); and the **product research repository**, for usability and research session material, held by Product design & UX (`pt:subdomain/product-design-ux`). They are not the same store (scenario "Practitioner research data and usability session material are kept in two stores, each with its holder"; decided 10 December 2026, open register 2, bss2-014; open register bss-061; Conflict 24). Who holds each is a role question, parked.
 13. A practitioner may withdraw at any time. The withdrawal is recorded here, and nothing more is recorded from that practitioner after it; what happens to records already made follows Business Support's privacy policy and is not decided here (scenario "A withdrawal is recorded and nothing more is recorded from the practitioner"; decided 10 December 2026, open register 2, tech2-049). In a pilot of a research method hosted by the team, `tech:capability/research-method-piloting` records a pilot with too few practitioners, or one weakened by a withdrawal, as "pilot incomplete" and keeps only de-identified findings already made; that record is the Technical Team's.
+14. Consent is recorded here only in written or electronic form, given before any session, and it states what the research is for, what is recorded, who may see it, how long it is kept, and that it can be withdrawn. A separate yes is recorded for recording and for an AI agent taking part; without it, that part does not happen (scenario "Consent is written, with a separate yes for recording and for an AI agent"; third open register, P-60, pt3-065, 10 December 2026, `status: draft`, recorded as needing evidence). The consent record is kept in the restricted research store under the pseudonymous research id (Product Ontology 4).
 
 ## Error behaviour
 
@@ -92,15 +93,15 @@ Codes marked *new* are reported in the run's notes for the team's `errors.md`; B
 | Disposal of research records is asked for and a legal hold covers them | `pt.declined.research-records-under-legal-hold` (*new*) | The records are kept (guarantee 5) | Wait for Records management & retention to lift the hold |
 | Disposal of research records is asked for and no period is set for their kind | `pt.undecided.research-records-retention-period` (*new*) | Nothing is disposed of on an assumed period | Stop and raise the open question with Records management & retention (open question 3) |
 | Disposal is asked for before the period set has passed | `pt.not-ready.research-records-retention-period-not-passed` (*new*) | The records are kept (guarantee 4) | Wait until the period has passed |
-| A practitioner is to be recorded and the form in which consent is obtained is not defined | `pt.undecided.practitioner-consent-recording` | Nothing is recorded on an assumed consent | Stop and raise the open question (open question 1); where consent is recorded is decided (guarantee 8) |
-| A practitioner is to be recorded and no consent has been recorded | `pt.not-ready.practitioner-consent-not-recorded` | The practitioner is not recorded (guarantee 8) | Record the consent first |
+| A practitioner is to be recorded, or a session held, and no written or electronic consent, or no separate yes for recording or for an AI agent, has been recorded | `pt.not-ready.practitioner-consent-not-recorded` (meaning to be widened) | The practitioner is not recorded, or that part does not happen (guarantees 8 and 14) | Record the consent first |
 | Anything more is to be recorded from a practitioner whose withdrawal has been recorded | `pt.not-permitted.practitioner-withdrawn` (*new*) | Nothing more is recorded from the practitioner (guarantee 13) | Stop; records already made are handled under Business Support's privacy policy |
 
 ## Rules enforced
 
 - `bss:catalog/policy/privacy-requirements-published-once-for-every-team`: guarantees 1 to 3 (points 4 and 5: accepted as they are, with an explanation and help).
 - `bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything`: precondition 3, guarantees 4 and 5.
-- Guide 4, Safeguards (*Proposed*, not ratified): shown only as open question 1; no guarantee rests on it.
+- Guide 4, Safeguards (*Proposed*, not ratified): no guarantee rests on it alone.
+- The Board's policy answer P-60 (third open register, 10 December 2026; draft, needs evidence): guarantee 14.
 - Knowledge Engineering 1 (Technical Team, steward survey): guarantee 9. Data Management & Security 18 (Business Support Team, steward survey): guarantees 10 and 11.
 - Open register 2, bss2-014 (with open register bss-061 and Conflict 24): guarantee 12. Open register 2, tech2-049: guarantee 13.
 
