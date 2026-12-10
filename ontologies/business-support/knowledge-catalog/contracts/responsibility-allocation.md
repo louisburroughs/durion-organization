@@ -25,7 +25,7 @@ sources:
 
 # Responsibility allocation: capability contract
 
-Promises a Business Support Team member and the rest of the team that a responsibility is allocated only to a member who has agreed to carry it, that people and not an AI agent decide it, and that the allocation is held where the negotiation of the member's TMLU and the team's work planning can rely on it. It sits in **Responsibilities & TMLUs** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 3. The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
+Promises a Business Support Team member and the rest of the team that a responsibility is allocated only to a member who has agreed to carry it, that people and not an AI agent decide it, and that the allocation is held where the negotiation of the member's TMLU and the team's work planning can rely on it. It sits in **Responsibilities & TMLUs** (Business Support Team, Team Management). In `bss:journey/new-member-onboarding` it is used at stage 4, after the identification of needs at stage 3 (open register 2, bss2-001). The grouping of inputs and outputs is *Proposed*; the facts come from the cited sources.
 
 ## Inputs
 

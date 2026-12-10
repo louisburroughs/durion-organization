@@ -19,6 +19,8 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 14)
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
 ---
 
 # Management member complaint intake: capability contract
@@ -29,7 +31,7 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The complaint | That a complaint is raised, what it is about, and the Management Team member it concerns. Open: what else it holds and in what form (entry, open question 1) | The person who raises it (anyone; journey trigger); the Management Team, on a referral (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 2; no context-map row) | yes | always |
+| The complaint | That a complaint is raised, what it is about, and the Management Team member it concerns. Open: what else it holds and in what form (entry, open question 1) | The person who raises it (anyone; journey trigger); the Management Team, on a referral of a complaint or of a conduct concern the members have not settled (`mgmt:journey/mgmt-code-of-conduct-in-team`, stage 2, `hands_to` as decided in open register 2, mgmt2-013; no context-map row) | yes | always |
 | The level of the member complained about | Whether the member is a C-level executive | Governance (the board sets the C-level roles; to start, a CEO and a CTO) | no | always |
 | Who decides the outcome for a member below C-level | The executive decision list's answer for the outcome of such a complaint | Executive decision list (Governance) | no | for a member below C-level |
 

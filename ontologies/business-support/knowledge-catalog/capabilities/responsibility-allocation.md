@@ -66,7 +66,7 @@ Settled by a source:
 - **An allocation is not a TMLU.** The commitments are negotiated in TMLU negotiation and recorded in TMLU record keeping; this capability negotiates and records no TMLU (`bss:journey/new-member-onboarding`, stages 3 and 4).
 - **In a long absence the leave is not the team's.** Administering the leave sits in Payroll & benefits; reallocating the absent member's responsibilities sits here (domain map, Decisions from review, "Where does a team member's long absence sit?").
 - **First responsibilities are allocated by the team's consensus, before the first TMLU.** A new or transferred member's first responsibilities are allocated by the team's consensus; then the first TMLU is negotiated and agreed by consensus; then it is recorded (steward survey, Team Management 5, 7 December 2026).
-- **Needs come before allocation.** In every journey, a rebuilt team included, the team's needs are identified (TMLU facilitation, `bss:capability/tmlu-needs-identification`, where the team asks for the support) before responsibilities are allocated and commitments negotiated (steward survey, Coaching & Advice 5, 7 December 2026). In `bss:journey/new-member-onboarding` needs identification still sits in stage 4, after allocation in stage 3; the reordering is listed for the graph.
+- **Needs come before allocation.** In every journey, a rebuilt team included, the team's needs are identified (TMLU facilitation, `bss:capability/tmlu-needs-identification`, where the team asks for the support) before responsibilities are allocated and commitments negotiated (steward survey, Coaching & Advice 5, 7 December 2026). In `bss:journey/new-member-onboarding` needs identification now has its own stage 3, before allocation at stage 4 and the first TMLU at stage 5 (open register 2, bss2-001).
 
 Not settled; each is an open question:
 
@@ -88,7 +88,7 @@ The agreement of the member (mode reason) is a candidate from the graph, not a r
 
 ## Used by
 
-- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 3, Allocation of first responsibilities.
+- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 4, Allocation of first responsibilities.
 - Not taken through phase 5 yet: `bss:journey/responsibility-reallocation` (stages 1 and 2), `bss:journey/long-absence-cover` (2 and 4), `bss:journey/key-person-cover-planning` (2), `bss:journey/member-resignation` (3), `bss:journey/member-departure-other-separation` (2), `bss:journey/capacity-shortfall-response` (4), `bss:journey/new-service-introduction` (6).
 
 ## Specification
@@ -105,7 +105,7 @@ Which member carries which responsibility, and that a member agreed to carry it,
 
 ## Open questions
 
-1. Settled for first responsibilities: a new or transferred member's first responsibilities are allocated by the team's consensus, before the first TMLU (steward survey, Team Management 5, 7 December 2026). The onboarding journey's stage 3 has no consensus capability yet (listed for the graph). Still open: whether every other allocation needs it where a journey has no consensus stage.
+1. Settled for first responsibilities: a new or transferred member's first responsibilities are allocated by the team's consensus, before the first TMLU (steward survey, Team Management 5, 7 December 2026). The onboarding journey's allocation stage (stage 4 since open register 2, bss2-001) uses `bss:capability/consensus-decision-making`. Still open: whether every other allocation needs it where a journey has no consensus stage.
 2. **What happens when the member and the rest of the team do not agree** on first responsibilities, or when no member takes a responsibility.
 3. **Where the list of the team's responsibilities comes from.** `bss:journey/responsibility-reallocation`, stage 1, uses Service catalog publication; no graph relation or context-map row links the service catalog to Responsibilities & TMLUs.
 4. **In what record the allocation is kept**, and whether it is anything apart from the member's TMLU.
