@@ -85,3 +85,12 @@ Feature: Board reporting
     When the review's result comes to Governance as Enterprise risk's reporting
     Then the result goes to the board in the board pack
     And board reporting does not review the decisions
+
+  # ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (1)
+  Scenario: The board appoints a successor CEO or CTO on the Management Team's proposal
+    Given a founder in the CEO or CTO role is leaving
+    And the Management Team has stated the need, described the role, and screened and proposed candidates, giving its view by consensus
+    When the matter is put to the board through Board reporting
+    Then the board chooses and appoints the successor, and Governance records the appointment
+    And the appointee joins through the usual new-hire intake
+    And the Management Team does not appoint

@@ -105,7 +105,7 @@ The capability that makes precondition 1 true, the Product Team's *Service credi
 - Specification: [`../specifications/refund-and-credit-issuance.feature`](../specifications/refund-and-credit-issuance.feature)
 - Rules: [`../policies/books-kept-per-team-and-consolidated.md`](../policies/books-kept-per-team-and-consolidated.md)
 - Decisions: Management domain map, Decisions from review, "Who owns what Durion owes a customer after a contract is signed (the register of signed contracts, promised service levels, service credits and refunds)?"; "Which Product Team subdomain decides a service credit or refund for a customer?"; "Is there a separate delegated limit for service credits and refunds?"; "Where does Business Support's advice on service credits and refunds sit?"
-- Cross-domain contracts it relies on: none written. The row "Product Teams, Revenue collection & billing operations: Service credits and refunds the team has decided, to be issued through central billing" has no cross-domain contract; the Product Team owns what is exposed.
+- Cross-domain contracts it relies on: `pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided` (the Product Team's, which owns what is exposed), on the row "Product Teams, Revenue collection & billing operations: Service credits and refunds the team has decided, to be issued through central billing"; its event `pt:event/service-credit-and-refund-decisions/decided-credit-or-refund` is consumed by `issue-credit-or-refund` (open register 2, Confirmation 23).
 
 ## Open questions
 

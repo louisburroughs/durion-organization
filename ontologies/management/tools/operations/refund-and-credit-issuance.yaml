@@ -64,6 +64,7 @@ operations:
       - "mgmt.not-permitted.credit-or-refund-decision-sits-in-product-team"
       - "mgmt.declined.no-separate-limit-for-credits-and-refunds"
       - "mgmt.undecided.credit-or-refund-above-pricing-limit"
+      - "mgmt.not-ready.retirement-decision-not-received"
     permission: "mgmt:permission/refund-and-credit-issuance/issue-credit-or-refund"
     callers:
       roles:
@@ -71,7 +72,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "The wind-down case is settled (Finance & Investor Relations 7): refunds of unused prepayments by rule, discretionary credits as decided, billing ends after. What the decided credit or refund carries, the limit check and the computation of a refund by rule are open (contract open questions 1 to 3). The error for a wind-down refund without the retirement decision is to be added (knock-on notes). No Product Team role is a caller: the decision is an input fact."
+    open_note: "The wind-down case is settled (Finance & Investor Relations 7): refunds of unused prepayments by rule, discretionary credits as decided, billing ends after. What the decided credit or refund carries, the limit check and the computation of a refund by rule are open (contract open questions 1 to 3). A wind-down refund without the retirement decision returns mgmt.not-ready.retirement-decision-not-received. No Product Team role is a caller: the decision is an input fact."
 
   - id: "mgmt:operation/refund-and-credit-issuance/record-credit-or-refund-issued"
     purpose: "Record that the billing provider has carried out a credit or refund, and pass it on to be recorded against the team's revenue."
