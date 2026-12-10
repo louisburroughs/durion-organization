@@ -72,7 +72,7 @@ No input or output is personal data: the schedule is a rule about kinds of recor
 | A retention rule for personal data points to a shorter period than a legal minimum | `bss.undecided.retention-rule-against-legal-minimum` | Nothing is published on an assumed answer | Stops and raises the open question (entry, open question 6) |
 | The published period is to be passed to a holder and no hand-over is defined | `bss.undecided.retention-schedule-handover-message` | The period is published in the schedule; nothing is reported as handed over | Stops and raises the open question (entry, open question 3) |
 
-`bss.undecided.candidate-record-retention-period`, `bss.not-ready.retention-period-not-passed` and `bss.declined.records-under-legal-hold` (existing) are raised by the capabilities that hold and dispose of records, not here.
+`bss.not-ready.retention-period-not-passed` and `bss.declined.records-under-legal-hold` (existing) are raised by the capabilities that hold and dispose of records, not here. The period for the records of candidates not hired is set: 2 years from the end of the hiring, never from before the decision not to hire, unless a legal hold applies (The Board, third open register, P-18, 10 December 2026; whether law requires another period is evidence still owed, bss3-089). `bss.undecided.candidate-record-retention-period` retires.
 
 ## Rules enforced
 

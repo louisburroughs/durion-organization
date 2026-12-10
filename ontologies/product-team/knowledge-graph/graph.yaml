@@ -1427,7 +1427,7 @@ nodes:
       mode: deterministic
       mode_secondary: [ai-autonomous]
       provider: in-house
-      mode_reason: "Reference documentation is generated from the contracts; AI writes the explanatory text within set limits, reviewed afterwards."
+      mode_reason: "generated from the implementation metadata and checked against the contracts"
     sources: ["pt:catalog/capability/api-documentation", "pt:catalog/contract/api-documentation"]
   - id: pt:capability/permissions-catalog-maintenance
     type: Capability
@@ -2266,7 +2266,7 @@ nodes:
   - id: pt:role/consensus-facilitator
     type: Actor
     label: "Consensus facilitator"
-    description: "Responsibility for running the team's consensus process, keeping the record of its decisions and preparing an escalation when consensus fails, without any authority over members or decisions."
+    description: "Responsibility for running the team's consensus process, recording the team's consensus and keeping the record of its decisions, and, when consensus fails, sending the escalation to the Management Team and recording the Management Team's decision, without any authority over members or decisions."
     props:
       status: candidate
       basis: proposal
@@ -3136,7 +3136,7 @@ nodes:
         - name: "Assessment of vendor performance"
           roles: ["pt:role/team-purchasing-coordinator", "bss:role/vendor-relationship-advisor"]
         - name: "Assessment of dependency and cost"
-          roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward", "pt:role/site-reliability-engineer"]
+          roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward", "pt:role/site-reliability-engineer", "pt:role/consensus-facilitator"]
         - name: "Decision to renew, renegotiate or exit"
           roles: ["pt:role/consensus-facilitator", "pt:role/team-purchasing-coordinator"]
         - name: "Renegotiation and signature of the renewal"
@@ -3157,7 +3157,7 @@ nodes:
         - name: "Notice of vendor failure or service end"
           roles: ["tech:role/model-provider-watcher", "pt:role/site-reliability-engineer", "pt:role/team-purchasing-coordinator"]
         - name: "Activation of the exit plan and choice of replacement"
-          roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward", "bss:role/sourcing-advisor", "tech:role/sourcing-analyst"]
+          roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward", "bss:role/sourcing-advisor", "tech:role/sourcing-analyst", "pt:role/consensus-facilitator"]
         - name: "Contracting of the replacement"
           roles: ["pt:role/team-purchasing-coordinator"]
         - name: "Return of data and closure of the contract"
@@ -3258,12 +3258,12 @@ nodes:
           roles: ["bss:role/contract-counsel", "pt:role/account-executive"]
         - name: "Negotiation of terms on the team's plans and prices"
           roles: ["pt:role/account-executive", "pt:role/pricing-steward", "bss:role/contract-counsel"]
-          gap: "Whether a negotiated discount or non-standard term counts against the team pricing limit is not defined; the limits' values are open."
+          gap: "The team pricing limit and the delegated signature limit are not yet set and published (form: P-31). A negotiated discount counts as price against the pricing limit; a non-price term counts against the signature limit (P-63)."
         - name: "Drafting of the contract"
           roles: ["bss:role/contract-counsel", "pt:role/account-executive"]
         - name: "Signature under delegated or Management authority"
           roles: ["pt:role/account-executive", "bss:role/delegated-contract-signatory"]
-          gap: "A contract within the limit is signed by a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; above the limit Governance signs or returns reasons. Not yet recorded: which Contract support role is on the list, and the values of the limits."
+          gap: "A contract within the limit is signed by a Contract support role on Governance's list of delegated signatories, and Sales receives the signed result; above the limit Governance signs or returns reasons. Not yet recorded: which Contract support role is on the list. The limits are not yet set and published (form: P-31); a contract is measured by its total value over the committed term after discounts, and non-standard terms go higher whatever the value (P-62)."
         - name: "Recording in the contract register, with promised service levels"
           roles: ["pt:role/account-executive", "pt:role/customer-success-partner"]
         - name: "Activation of the subscription"
@@ -3362,11 +3362,14 @@ nodes:
           roles: ["pt:role/pricing-steward", "bss:role/pricing-and-budget-advisor"]
         - name: "Check against the team pricing limit"
           roles: ["pt:role/pricing-steward", "bss:role/service-catalog-owner"]
-          gap: "The pricing limit's value is not defined. Outside the limit only: Governance approves the one price as a recorded exception, and the limit is unchanged, or declines it with reasons, and the team revises the price at stage 3. The accountable Governance role is not agreed (Management open question 13; the contract names the chief executive officer as a candidate), so the stage's roles are unchanged."
+          variants:
+            - branch: above-limit-price
+              roles: ["pt:role/pricing-steward", "bss:role/service-catalog-owner", "mgmt:role/chief-executive-officer", "mgmt:role/corporate-secretary"]
+          gap: "The pricing limit is not yet set by Governance or published (form: P-31). Outside the limit only (branch above-limit-price): the chief executive officer approves the one price as a recorded exception, which the Corporate secretary records and returns to the team, and the limit is unchanged; or declines it with reasons, and the team revises the price at stage 3 (R-31, third open register, 10 December 2026)."
         - name: "Team agreement of prices and plans"
           roles: ["pt:role/consensus-facilitator", "pt:role/pricing-steward"]
-        - name: "Configuration in the billing service"
-          roles: ["pt:role/pricing-steward", "pt:role/delivery-engineer", "mgmt:role/billing-operations-specialist"]
+        - name: "Hand-over of agreed prices and plans for configuration in central billing"
+          roles: ["pt:role/pricing-steward", "mgmt:role/billing-operations-specialist"]
         - name: "Notice and migration of existing subscribers"
           roles: ["pt:role/pricing-steward", "pt:role/customer-success-partner", "bss:role/contract-counsel"]
           gap: "Notice obligations depend on each contract and on the customer's state or province (open)."
@@ -3540,7 +3543,6 @@ nodes:
       stages:
         - name: "Framing of questions and preparation of data"
           roles: ["pt:role/business-analyst", "bss:role/analytics-methods-steward"]
-          gap: "How the team receives billing and revenue data from the Management Team's central billing for its analysis is not set out as a capability on either side."
         - name: "Analysis of customers, channels and campaigns"
           roles: ["pt:role/business-analyst"]
         - name: "Report to the team against goals"
@@ -4148,7 +4150,6 @@ nodes:
           roles: ["pt:role/incident-coordinator", "pt:role/site-reliability-engineer", "bss:role/security-incident-responder"]
         - name: "Containment in production"
           roles: ["pt:role/site-reliability-engineer", "pt:role/delivery-engineer", "bss:role/security-incident-responder", "bss:role/access-administrator"]
-          gap: "Which side decides containment steps that take the product offline is not stated"
         - name: "Escalation when the incident grows"
           roles: ["bss:role/security-incident-responder", "pt:role/team-governance-liaison"]
         - name: "Preservation of evidence and logs"
@@ -4281,7 +4282,6 @@ nodes:
           roles: ["pt:role/catalog-steward", "pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
         - name: "Correction and return to service"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "pt:role/delivery-engineer"]
-          gap: "Who agrees the agent may return to service after a halt is not decided"
         - name: "Report of the agent's risk to Enterprise risk"
           roles: ["pt:role/site-reliability-engineer", "mgmt:role/enterprise-risk-officer"]
   - id: pt:journey/customer-environment-setup
@@ -4701,7 +4701,7 @@ nodes:
       stages:
         - name: "Gathering of strategic themes"
           roles: ["mgmt:role/chief-executive-officer", "mgmt:role/portfolio-steward", "pt:role/roadmap-steward"]
-        - name: "Gathering of customer needs and feedback"
+        - name: "Gathering of stated customer needs"
           roles: ["pt:role/customer-insight-steward", "pt:role/roadmap-steward"]
         - name: "Gathering of usage and commercial evidence"
           roles: ["pt:role/business-analyst", "pt:role/roadmap-steward"]
@@ -4713,7 +4713,6 @@ nodes:
           roles: ["pt:role/roadmap-steward"]
         - name: "Consensus decision on the roadmap"
           roles: ["pt:role/consensus-facilitator", "pt:role/roadmap-steward"]
-          gap: "Escalation procedure and deadlock criteria are open in the domain map (open question 2)."
         - name: "Handoff of roadmap items to planning"
           roles: ["pt:role/roadmap-steward", "pt:role/work-coordinator"]
         - name: "Closing the loop with customers on what was taken up"
@@ -4735,7 +4734,7 @@ nodes:
           roles: ["pt:role/roadmap-steward"]
         - name: "Release to customers"
           roles: ["pt:role/delivery-engineer", "pt:role/education-content-author"]
-        - name: "Collection of usage, feedback and support signals"
+        - name: "Collection of usage and support signals, and of feedback on the change as stated needs"
           roles: ["pt:role/business-analyst", "pt:role/customer-insight-steward", "pt:role/support-specialist"]
         - name: "Assessment of the outcome"
           roles: ["pt:role/roadmap-steward", "pt:role/business-analyst"]
@@ -4857,7 +4856,6 @@ nodes:
           roles: ["pt:role/innovation-liaison", "pt:role/product-engineer", "pt:role/delivery-engineer"]
         - name: "Recording of intellectual property"
           roles: ["bss:role/ip-recorder", "pt:role/innovation-liaison"]
-          gap: "When a local innovation needs to be recorded as Durion IP is not decided."
         - name: "Handoff to the Technical Team"
           roles: ["pt:role/innovation-liaison", "tech:role/innovation-generalizer"]
   - id: pt:journey/new-product-proposal
@@ -5090,7 +5088,7 @@ nodes:
           roles: ["pt:role/domain-modeler", "pt:role/practitioner-researcher"]
         - name: "Application of privacy requirements"
           roles: ["pt:role/practitioner-researcher", "bss:role/privacy-officer"]
-          gap: "How a practitioner's consent is obtained and recorded is not defined; the applicable US state privacy law depends on where practitioners are, which is open."
+          gap: "The applicable US state privacy law depends on where practitioners are, which is open (E-01, parked). The form of consent is set by P-60."
         - name: "Choice of research method"
           roles: ["pt:role/practitioner-researcher", "tech:role/practitioner-research-methodologist"]
         - name: "Recruitment of practitioners"
@@ -5226,7 +5224,6 @@ nodes:
           gap: "Until AI agent standards are approved, there is nothing to check the exposure against."
         - name: "Decision on confirmation and halt controls"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer", "tech:role/agent-tooling-engineer"]
-          gap: "Which tool actions need human confirmation is not decided in the domain map."
         - name: "Generation and release of the tool"
           roles: ["pt:role/contract-and-tool-curator", "pt:role/product-engineer"]
         - name: "Hand-over to agent oversight"
@@ -5276,7 +5273,6 @@ nodes:
       stages:
         - name: "Selection of rules to review"
           roles: ["pt:role/catalog-steward", "tech:role/ontology-quality-toolsmith"]
-          gap: "What selects a rule for review (risk, age, use) is not decided."
         - name: "Gathering of cases and evidence"
           roles: ["pt:role/practitioner-researcher", "pt:role/business-analyst"]
         - name: "Review against the method"
@@ -5329,7 +5325,6 @@ nodes:
           roles: ["pt:role/domain-modeler", "tech:role/semantic-registry-curator"]
         - name: "Governance of later changes"
           roles: ["pt:role/domain-modeler", "pt:role/catalog-steward"]
-          gap: "How the originating team consults teams that reuse its model before a change is not defined."
   - id: pt:journey/contract-and-tool-release-cycle
     type: Journey
     label: "Keeping contracts, API documentation and the MCP catalog in step"
@@ -7632,6 +7627,22 @@ nodes:
       kind: contract
       contract_kind: capability
     sources: ["pt:catalog/contract/product-purchasing"]
+  - id: pt:contract/product-succession-continuity-to-product-portfolio-management-retirement-completion
+    type: Document
+    label: "Product succession & continuity to Product portfolio management, retirement completion: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/product-succession-continuity-to-product-portfolio-management-retirement-completion"]
+  - id: pt:contract/marketing-material-compliance-check
+    type: Document
+    label: "Marketing material compliance check: capability contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: capability
+    sources: ["pt:catalog/contract/marketing-material-compliance-check"]
   - id: pt:contract/product-retirement-execution
     type: Document
     label: "Product retirement execution: capability contract"
@@ -8276,7 +8287,7 @@ nodes:
     type: Document
     label: "Consensus decisions & escalation to Governance, matters for the board: cross-domain contract"
     props:
-      status: draft
+      status: retired
       kind: contract
       contract_kind: cross-domain
     sources: ["pt:catalog/contract/consensus-decisions-escalation-to-governance-matters-for-the-board"]
@@ -13056,7 +13067,7 @@ edges:
     to: bss:subdomain/pricing-budgeting-expense-advisory
     type: relates_to
     props:
-      role: "pricing, expense, budget and funding advice"
+      role: "expense, budget and funding advice"
   - from: pt:capability/operating-budget-planning
     to: pt:subdomain/pricing-subscriptions
     type: relates_to
@@ -15568,11 +15579,6 @@ edges:
   - from: pt:capability/deadlock-escalation
     to: pt:role/consensus-facilitator
     type: owned_by
-  - from: pt:role/team-governance-liaison
-    to: pt:capability/deadlock-escalation
-    type: relates_to
-    props:
-      role: "Submission of the escalation to the Management Team and routing of the resolution back to the team"
   - from: pt:capability/team-decision-record
     to: pt:role/consensus-facilitator
     type: owned_by
@@ -16074,7 +16080,7 @@ edges:
     to: pt:capability/production-ai-agent-oversight
     type: relates_to
     props:
-      role: "Agent action trail and halt controls in the product"
+      role: "Agent action trail and halt controls in the product; agrees an agent's return to service after a halt outside a security incident (R-35)"
   - from: pt:role/incident-coordinator
     to: pt:capability/production-ai-agent-oversight
     type: relates_to
@@ -18101,6 +18107,11 @@ edges:
       stage: 3
   - from: pt:journey/team-vendor-review-and-renewal
     to: pt:capability/team-decision-record
+    type: uses
+    props:
+      stage: 3
+  - from: pt:journey/team-vendor-review-and-renewal
+    to: pt:capability/team-vendor-management
     type: uses
     props:
       stage: 3
@@ -26768,9 +26779,6 @@ edges:
   - from: pt:subdomain/consensus-decisions-escalation
     to: pt:contract/consensus-decisions-escalation-to-governance-escalations
     type: documented_by
-  - from: pt:subdomain/consensus-decisions-escalation
-    to: pt:contract/consensus-decisions-escalation-to-governance-matters-for-the-board
-    type: documented_by
   - from: pt:capability/deadlock-escalation
     to: pt:contract/deadlock-escalation
     type: documented_by
@@ -30950,7 +30958,7 @@ edges:
     to: pt:capability/team-risk-reporting
     type: relates_to
     props:
-      role: "The team's agreement on the report"
+      role: "Records the team's consensus on the report (R-34)"
   - from: pt:capability/team-risk-reporting
     to: pt:invariant/consensus-not-voting
     type: governed_by
@@ -31299,3 +31307,46 @@ edges:
       stage: 4
       branch: above-limit-price
       adds: true
+  - from: pt:capability/product-retirement-execution
+    to: pt:contract/product-succession-continuity-to-product-portfolio-management-retirement-completion
+    type: documented_by
+  - from: pt:subdomain/product-succession-continuity
+    to: pt:contract/product-succession-continuity-to-product-portfolio-management-retirement-completion
+    type: documented_by
+  - from: pt:capability/marketing-material-compliance-check
+    to: pt:contract/marketing-material-compliance-check
+    type: documented_by
+  - from: mgmt:role/portfolio-steward
+    to: pt:capability/product-handover
+    type: relates_to
+    props:
+      role: "Confirms that the receivers are ready (R-36, third open register, 10 December 2026)"
+  - from: mgmt:role/portfolio-steward
+    to: pt:capability/product-retirement-execution
+    type: relates_to
+    props:
+      role: "Confirms that the retirement is complete, on the Retirement coordinator's report (R-43, third open register, 10 December 2026)"
+  - from: pt:role/delivery-engineer
+    to: pt:capability/go-live-readiness-check
+    type: relates_to
+    props:
+      role: "Approves a go-live; not the role that ran the check (R-35, third open register, 10 December 2026)"
+  - from: pt:role/work-coordinator
+    to: pt:capability/production-ai-agent-oversight
+    type: relates_to
+    props:
+      role: "Sends the periodic risk input to the team's risk report (R-26, third open register, 10 December 2026)"
+  - from: pt:role/work-coordinator
+    to: pt:capability/release-planning-and-rollback
+    type: relates_to
+    props:
+      role: "Sends the periodic risk input to the team's risk report (R-26, third open register, 10 December 2026)"
+  - from: pt:capability/team-vendor-exit-planning
+    to: pt:invariant/consensus-not-voting
+    type: governed_by
+  - from: pt:capability/member-exchange
+    to: tech:capability/member-transfer-handover
+    type: precedes
+    props:
+      basis: "C-29; ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-029)"
+      note: "Order only: the exchange is agreed before the Technical Team's member transfer hand-over."

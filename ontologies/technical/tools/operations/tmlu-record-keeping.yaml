@@ -286,9 +286,18 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "The route is decided (Team Management 10; confirmation 2) and the context-map row 'The original TMLU when a termination case opens (the team keeps a copy)' carries it, but no cross-domain contract is written, so no event is. Who covers the role keeping TMLU originals when its holder is the member concerned: the Corporate secretary; if one person holds both roles, the team names another member by consensus (R-41, open-register-3/FINAL-SET.md section 6, asked for the Product Team and applied here as the same question). The caller role is a candidate. The cross-domain contract and event are work item tech3-015, waiting for the case-start notice contract (mgmt3-015)."
+    open_note: "The route is decided (Team Management 10; confirmation 2) and the context-map row 'The original TMLU when a termination case opens (the team keeps a copy)' carries it, but the case-start notice from Employment & separation is consumed (third open register, tech3-015); the hand-over to Governance has no cross-domain contract, so no event is emitted. Who covers the role keeping TMLU originals when its holder is the member concerned: the Corporate secretary; if one person holds both roles, the team names another member by consensus (R-41, open-register-3/FINAL-SET.md section 6, asked for the Product Team and applied here as the same question). The caller role is a candidate. The cross-domain contract and event are work item tech3-015, waiting for the case-start notice contract (mgmt3-015)."
 
-events: []
+events:
+  # Third open register (10 December 2026), tech3-015: the case-start notice from Employment & separation,
+  # on the contract mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice.
+  - id: "mgmt:event/termination-decision/case-start-notified"
+    direction: consumes
+    fact: "Notice that a case under the TMLU procedures concerning a member has started and that the original TMLU is to be handed to Governance; no grounds"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/employment-separation-to-tech-responsibilities-tmlus-case-start-notice"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "tech:operation/tmlu-record-keeping/hand-over-tmlu-original"
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs (Technical Team) with Records management & retention or with Membership & hiring (contract open question 1), and the row to Governance for an original has no cross-domain contract. The retention schedule, a legal hold and the membership change are named as input facts only."

@@ -151,8 +151,8 @@ digraph G {
   m28 [label="Notice of the hand-over from\nMembership & hiring, which\ntriggers the applicant-record\ntransfer", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_candidate_screening_support -> m28 [color="#158f83", penwidth=2.2, dir=back];
   m28 -> o_candidate_screening_support [color="#158f83", penwidth=2.2, dir=none];
-  m29 [label="Recruiting-partner services,\nto Membership & hiring", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
-  s_recruiting_partner_sourcing -> m29 [color="#158f83", penwidth=2.2, dir=none];
+  m29 [label="Fitting recruiting partners\nwith the sourcing advice and\nthe vendor check results\n(passed, not passed or not yet\ndone; no assessment detail),\nto …", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
+  s_recruiting_partner_sourcing -> m29 [color="#158f83", penwidth=2.2, dir=back];
   m29 -> o_recruiting_partner_sourcing [color="#158f83", penwidth=2.2, dir=forward];
   m30 [label="marketing methods, templates,\ntraining", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_marketing_methods_training -> m30 [color="#158f83", penwidth=2.2, dir=none];

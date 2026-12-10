@@ -60,6 +60,7 @@ digraph G {
     s_procurement [label="Procurement", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
   subgraph cluster_d_team_management { label="Team Management"; fontsize=22; fontcolor="#1c2e48"; style="rounded,filled"; fillcolor="#f4f8fe"; color="#2b4c78"; penwidth=2; margin=26;
+    s_consensus_decisions_escalation [label="Consensus decisions &\nescalation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     s_membership_hiring [label="Membership & hiring", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
     s_team_budget [label="Team budget &\nprofit-share\nallocation", fillcolor="#ffffff", color="#158f83", fontcolor="#121213"];
   }
@@ -195,12 +196,15 @@ digraph G {
   m44 [label="Instruction to investigate\nfraud that implicates anyone\nin Accounting & financial\nreporting (CONFIRMATIONS\npoints 4 and 20, 10 December\n2026)", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
   e_outside_investigator -> m44 [color="#2b4c78", penwidth=2.2, dir=back];
   m44 -> s_compliance [color="#2b4c78", penwidth=2.2, dir=none];
-  m45 [label="A matter a team still cannot\nagree after an escalation's\noutcome has returned it to the\nteam, which Governance puts to\nthe board (CONFIRMATIONS point\n…", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
+  m45 [label="A matter from another team\nthat the Management Team could\nnot reach consensus on after\nmediation, put to the board by\nGovernance; the board's answer\n…", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
   e_board_of_directors_advisors -> m45 [color="#2b4c78", penwidth=2.2, dir=back];
-  m45 -> s_governance [color="#2b4c78", penwidth=2.2, dir=none];
-  m46 [label="Order of a background check;\noutcome back (bought by\nProcurement as a corporate\npurchase, subject to the\nvendor security and privacy\nchecks and the …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
-  e_screening_provider_background_check -> m46 [color="#2b4c78", penwidth=2.2, dir=back];
-  m46 -> s_employment_separation [color="#2b4c78", penwidth=2.2, dir=forward];
+  m45 -> s_governance [color="#2b4c78", penwidth=2.2, dir=forward];
+  m46 [label="A Management Team matter still\nwithout consensus after\nBusiness Support's coaching\nand the CEO's or the CTO's\ndirection, put to the board;\nthe …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
+  e_board_of_directors_advisors -> m46 [color="#2b4c78", penwidth=2.2, dir=back];
+  m46 -> s_consensus_decisions_escalation [color="#2b4c78", penwidth=2.2, dir=forward];
+  m47 [label="Order of a background check;\noutcome back (bought by\nProcurement as a corporate\npurchase, subject to the\nvendor security and privacy\nchecks and the …", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#2b4c78", fontsize=15, margin="0.12,0.06"];
+  e_screening_provider_background_check -> m47 [color="#2b4c78", penwidth=2.2, dir=back];
+  m47 -> s_employment_separation [color="#2b4c78", penwidth=2.2, dir=forward];
   subgraph cluster_legend { label="Legend"; fontsize=20; fontcolor="#1c2e48"; style="rounded"; color="#d7d9dd"; margin=14;
     lg [shape=plain, style="", fillcolor="#ffffff", label=<<table border="0" cellpadding="6" cellspacing="0"><tr><td align="left"><font color="#2b4c78" point-size="18">━━  External interface (always through an anti-corruption layer)</font></td></tr><tr><td align="left"><font color="#727986" point-size="18">Dashed boxes: external parties</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Only the subdomains with an external interface are shown</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Arrow points from provider to consumer; two heads = two-way</font></td></tr><tr><td align="left"><font color="#3a3a3e" point-size="18">Long labels are shortened (…); the full text is in the table</font></td></tr></table>>];
   }

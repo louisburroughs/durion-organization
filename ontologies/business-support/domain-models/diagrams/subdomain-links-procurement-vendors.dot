@@ -25,7 +25,7 @@ digraph G {
   m2 [label="summary of a vendor incident's\noutcome and the notification\ndecision, without the incident\nrecord", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_security_operations_incident_response__sourcing_purchasing -> m2 [color="#2b4c78", penwidth=1.8, dir=none];
   m2 -> s_sourcing_purchasing [color="#2b4c78", penwidth=1.8, dir=forward];
-  m3 [label="team budgets", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m3 [label="only the budget line and\namount a team shares with its\nrequest for sourcing advice;\nnothing automatically", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_pricing_budgeting_expense_advisory__sourcing_purchasing -> m3 [color="#2b4c78", penwidth=1.8, dir=none];
   m3 -> s_sourcing_purchasing [color="#2b4c78", penwidth=1.8, dir=forward];
   m4 [label="vendor contracts", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

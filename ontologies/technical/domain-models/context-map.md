@@ -168,11 +168,11 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 29 interfaces with 22 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Technical Team interfaces with the Product Teams: 31 interfaces with 22 subdomains" width="100%"></a>
 
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 31 interfaces with 19 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 33 interfaces with 19 subdomains" width="100%"></a>
 
 **Management Team**
 
@@ -195,7 +195,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Domain agent methods | domain agent methods | Out to the team |
 | MCP tool generation | MCP generators | Out to the team |
 | Reference architectures & patterns | reference architectures; notice to adopting teams that one is withdrawn | Out to the team |
-| Technical standards | technical standards | Out to the team |
+| Technical standards | technical standards; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032) | Two-way |
 | Reusable frameworks & components | frameworks, standard billing integration | Out to the team |
 | Design systems & UX practices | design methods & systems | Out to the team |
 | Shared semantic model registry | shared model registry; originating team governs; notice to the governing team of a difference between the registry and the data catalog | Two-way |
@@ -210,6 +210,8 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Generalization & validation | Through Product Team innovation intake, to the origin team's Local innovation: the outcome and credit of a shared innovation; the experiment's findings; the meaning query, with the origin team's answer back as advice (approval does not wait for it, and it does not bind the origin team to adopt the result) (open register 2, tech2-044 and pt2-054) | Two-way |
 | Shared semantic model registry | Harvested ontology of a retired product | Into the Technical Team |
 | Ontology engineering methods | Labelled draft proposals from a running product's code and stories, at the team's request | Out to the team |
+| Ontology engineering methods | The method for correcting a wrong catalog entry (approved versions, including revised or withdrawn ones), offered after the team's rule correctness review, to a Product Team's Catalog stewardship & change control; using it is optional (open register 3, tech3-036) | Out to the team |
+| Generalization & validation | To a willing Product Team's SRE (sandbox environment provisioning), at that team's choice: the item to validate and the checks to run; the outcome of the run back (open register 3, tech3-034) | Two-way |
 | Architecture decision practice (ADRs) | Architecture decision records the team chooses to share | Into the Technical Team |
 | Reusable frameworks & components | Shipped-component records, read for adoption | Into the Technical Team |
 | Component sourcing (build or buy) | A request for a build-or-buy evaluation and a vendor and licence assessment; the evaluation and assessment back | Two-way |
@@ -222,14 +224,16 @@ Business Support sets the security and privacy policies the Technical Team build
 | Subdomain | What flows | Direction |
 | --- | --- | --- |
 | Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back | Two-way |
-| Technical standards | security policies | Into the Technical Team |
+| Technical standards | security policies; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032), to Security policy & risk | Two-way |
 | Shared semantic model registry | data catalog, stewardship: data assets by reference to the catalog; notice that a data asset is retired | Two-way |
 | Automation & agent tooling | access requests | Two-way |
 | Mentoring & skill growth | coaching | Into the Technical Team |
 | Packaging & dissemination | service catalog | Two-way |
 | Automation & agent tooling | The customer off-boarding process the tools automate | Into the Technical Team |
 | Project management | Kaizen and gemba walks for sharing process improvements between teams; a request for a walk | Two-way |
-| Consensus decisions & escalation | Consensus facilitation when the team cannot reach consensus, on any matter | Two-way |
+| Consensus decisions & escalation | Consensus facilitation when the team cannot reach consensus, on any matter; notice that help has ended, back | Two-way |
+| Membership & hiring | A screening request, to Candidate screening support; the screened candidates back (open register 3, bss3-028) | Two-way |
+| Membership & hiring | A request for hiring-practice training, to People-practice training & materials; the training and materials back (open register 3, bss3-028) | Two-way |
 | CI/CD practices & pipeline tooling | Dependency-watch findings, for vulnerability tracking | Out to the team |
 | Packaging & dissemination | Security-relevant findings from adopters' fault reports, once, for vulnerability tracking | Out to the team |
 | MCP tool generation | Referral of a mapping that grants more than `permissions.yaml` allows, to Security operations & incident response | Out to the team |
@@ -262,7 +266,7 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Component sourcing (build or buy) | billing requirements ⇄ standard billing service | Two-way |
 | Packaging & dissemination | service agreements: research, tools, methods, with Packaging & dissemination (Technical service offering) as the single contact point; the agreement names the subdomain that provides each service | Two-way |
 | Packaging & dissemination | Service review reports and proposed improvements in, naming the subdomain that provides the reviewed service; adoption or decline back, recorded for follow-up | Two-way |
-| Technical standards | proposed ⇄ approved standards (Standards); a proposal returned with the reason | Two-way |
+| Technical standards | proposed ⇄ approved standards (Standards); a proposal returned with the reason; a request for a standard, a revision or a retirement, into the one intake (Q-123; open register 3, tech3-032) | Two-way |
 | Technology research & experiments | technical priorities | Into the Technical Team |
 | Architecture decision practice (ADRs) | technical risk; risk insight back | Two-way |
 | Onboarding & capability assessment | new hires placed | Into the Technical Team |
@@ -278,10 +282,10 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Advancement & transfer pathways | Agreed advancement criteria (no member names), also sent to Talent acquisition's role and pay frameworks, and a request for a role missing from the published framework (Talent acquisition receives it and the Management Team decides) | Out to the team |
 | Technology portability & migration methods | A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date | Two-way |
 | CI/CD practices & pipeline tooling | The tooling for a mandatory change every team must make by a fixed date | Out to the team |
-| Consensus decisions & escalation | Any matter escalated when consensus is still not reached after facilitation; the outcome back to the team, which must then agree itself | Two-way |
+| Consensus decisions & escalation | Any matter the team still cannot agree after mediation, sent to Governance for the Management Team's decision (binding, except on a hiring decision, where it is direction and the team must still reach consensus); the decision back (The Board, E-0 to E-3, 10 December 2026) | Two-way |
 | Membership & hiring | Places offered to people affected by a collective measure | Out to the team |
 | Membership & hiring | Exit feedback in aggregate | Into the Technical Team |
-| Membership & hiring | The selected hire, by the Product Team's route | Out to the team |
+| Membership & hiring | The selected hire, by the Product Team's route; approval, decline or the selected person's withdrawal back, from Talent acquisition (open register 3, mgmt3-057, conflict A7) | Two-way |
 | Membership & hiring | A request for an unpublished role | Out to the team |
 | Membership & hiring | A declined placement (recorded by Placed person admission), returned to Talent acquisition as an uncompleted placement with a team-level reason, whether another ask would be considered and what would have to change, and no comparison of people (decided 9 December 2026, open point 1 and leftovers L1, L2) | Out to the team |
 | Onboarding & capability assessment | Role-changing outcomes, by name | Out to the team |
@@ -290,13 +294,13 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Team budget & profit-share allocation | Bonus allocations | Out to the team |
 | Responsibilities & TMLUs | The fact of a long absence, of the return and of a non-return | Into the Technical Team |
 | Responsibilities & TMLUs | TMLU procedures and their changes | Into the Technical Team |
+| Responsibilities & TMLUs | Request for emergency (break-glass) access to a critical account, authorised by a holder of a different role, to Workplace technology & support; the record of the use back (open register 3, mgmt3-041) | Two-way |
 | Responsibilities & TMLUs | The original TMLU when a termination case opens (the team keeps a copy) | Out to the team |
 | Project management | One approved risk report per cycle ("no risk" when there is none), with residual key-person dependency and continuity input | Out to the team |
-| Project management | Notice that a method or tooling for a mandatory change cannot be ready by the fixed date | Out to the team |
+| CI/CD practices & pipeline tooling | Notice that tooling for a mandatory change cannot be ready by the fixed date, to Shared services management; what gives way back (the date, never one set by law; the scope; or teams proceeding with their own method or proof), decided by the Management Team by consensus (open register 3, mgmt3-040; Board answer C-16). A late method stays on the Technology portability & migration methods row | Two-way |
 | Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
 | Component sourcing (build or buy) | A vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check, or passes the checks but will not sign on acceptable terms ("returned: terms not agreed"), with the failed check or the reason, returned to the Technical Team; nothing is contracted meanwhile (decided 9 December 2026, leftover L4) | Into the Technical Team |
-| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026); the board's answer back through Governance (Q-086; Board answer C-02) | Two-way |
 | Responsibilities & TMLUs | Notice from Employment & separation that a termination case under the TMLU procedures concerning a member has started, sent after the member has been told, and that the original TMLU is to be handed to Governance; never the grounds; its own message, separate from the departure notice (Board answer C-01; Q-036, round 3) | Into the Technical Team |
 | Technology research & experiments | Request for the Management Team's agreement to a research partnership, to Strategy; the agreement, or the refusal with its reason, back (Q-084) | Two-way |
 | Advancement & transfer pathways | Members available for selection, from Transfer candidate availability, to Product portfolio management, only for forming a new Product Team's first members or rebuilding a team that has lost most of its people: the same counts-and-consent view a selecting team is given, never replacing a running team's own selection (Board answer C-29; Q-126) | Out to the team |

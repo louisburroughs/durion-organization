@@ -17,10 +17,10 @@ digraph G {
   x_regulatory_compliance_advisory__business_analytics_methods_training [label="Regulatory &\ncompliance advisory\n(Legal)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_service_catalog_service_levels__business_analytics_methods_training [label="Service catalog &\nservice levels\n(Service Management)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
   x_service_usage_demand_reporting__business_analytics_methods_training [label="Service usage & demand\nreporting\n(Service Management)", fillcolor="#f2f3f5", color="#b4b8c0", fontcolor="#4a4f59", fontsize=16, style="rounded,filled,dashed"];
-  m1 [label="confirmation of new or changed\nconstraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m1 [label="published privacy\nrequirements; the Privacy\nofficer's help on request;\nconfirmation of new or changed\nconstraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_privacy_data_protection__marketing_methods_training -> m1 [color="#2b4c78", penwidth=1.8, dir=none];
   m1 -> s_marketing_methods_training [color="#2b4c78", penwidth=1.8, dir=forward];
-  m2 [label="confirmation of new or changed\nconstraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m2 [label="explained constraints (on\nrequest) and confirmation of\nnew or changed constraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_marketing_methods_training -> m2 [color="#2b4c78", penwidth=1.8, dir=back];
   m2 -> x_regulatory_compliance_advisory__marketing_methods_training [color="#2b4c78", penwidth=1.8, dir=none];
   m3 [label="legal question referral", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];

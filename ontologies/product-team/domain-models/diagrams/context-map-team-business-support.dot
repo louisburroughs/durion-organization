@@ -177,9 +177,9 @@ digraph G {
   m38 [label="Notice of the hand-over, which\ntriggers the applicant-record\ntransfer", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_membership_hiring -> m38 [color="#6a4fa0", penwidth=2.2, dir=none];
   m38 -> o_membership_hiring [color="#6a4fa0", penwidth=2.2, dir=forward];
-  m39 [label="Recruiting-partner services", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
+  m39 [label="Fitting recruiting partners\nwith the sourcing advice and\nthe vendor check results\n(passed, not passed or not yet\ndone; no assessment detail);\nthe …", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_membership_hiring -> m39 [color="#6a4fa0", penwidth=2.2, dir=back];
-  m39 -> o_membership_hiring [color="#6a4fa0", penwidth=2.2, dir=none];
+  m39 -> o_membership_hiring [color="#6a4fa0", penwidth=2.2, dir=forward];
   m40 [label="The single-holder flag from\nthe privileged access\nregister, for the team's side\nof a departure and its\nhandover", shape=box, style="rounded", color="#6a4fa0", penwidth=1, fontcolor="#56408a", fontsize=15, margin="0.12,0.06"];
   s_membership_hiring -> m40 [color="#6a4fa0", penwidth=2.2, dir=back];
   m40 -> o_membership_hiring [color="#6a4fa0", penwidth=2.2, dir=none];

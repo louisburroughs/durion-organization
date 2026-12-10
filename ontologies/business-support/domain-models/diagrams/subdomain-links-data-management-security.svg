@@ -45,15 +45,15 @@
 <!-- m1 -->
 <g id="node25" class="node">
 <title>m1</title>
-<path fill="none" stroke="#2b4c78" d="M2322,-1160.5C2322,-1160.5 2129,-1160.5 2129,-1160.5 2123,-1160.5 2117,-1154.5 2117,-1148.5 2117,-1148.5 2117,-1113.5 2117,-1113.5 2117,-1107.5 2123,-1101.5 2129,-1101.5 2129,-1101.5 2322,-1101.5 2322,-1101.5 2328,-1101.5 2334,-1107.5 2334,-1113.5 2334,-1113.5 2334,-1148.5 2334,-1148.5 2334,-1154.5 2328,-1160.5 2322,-1160.5"/>
-<text text-anchor="middle" x="2225.5" y="-1144.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">facilitation on an unfixed</text>
-<text text-anchor="middle" x="2225.5" y="-1127.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">data problem, if the owner</text>
-<text text-anchor="middle" x="2225.5" y="-1110.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">asks</text>
+<path fill="none" stroke="#2b4c78" d="M2322,-1165.5C2322,-1165.5 2129,-1165.5 2129,-1165.5 2123,-1165.5 2117,-1159.5 2117,-1153.5 2117,-1153.5 2117,-1118.5 2117,-1118.5 2117,-1112.5 2123,-1106.5 2129,-1106.5 2129,-1106.5 2322,-1106.5 2322,-1106.5 2328,-1106.5 2334,-1112.5 2334,-1118.5 2334,-1118.5 2334,-1153.5 2334,-1153.5 2334,-1159.5 2328,-1165.5 2322,-1165.5"/>
+<text text-anchor="middle" x="2225.5" y="-1149.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">facilitation on an unfixed</text>
+<text text-anchor="middle" x="2225.5" y="-1132.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">data problem, if the owner</text>
+<text text-anchor="middle" x="2225.5" y="-1115.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">asks</text>
 </g>
 <!-- s_data_governance_stewardship&#45;&gt;m1 -->
 <g id="edge7" class="edge">
 <title>s_data_governance_stewardship&#45;&gt;m1</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1900.05,-788.02C1926.34,-851.84 1994.76,-998.79 2097,-1082 2106.2,-1089.48 2116.66,-1095.91 2127.56,-1101.42"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1899.07,-788.02C1924.04,-853.67 1990.97,-1007.54 2097,-1092 2103.78,-1097.4 2111.26,-1102.16 2119.1,-1106.34"/>
 </g>
 <!-- s_records_management_retention -->
 <g id="node3" class="node">
@@ -86,26 +86,29 @@
 <!-- m2 -->
 <g id="node26" class="node">
 <title>m2</title>
-<path fill="none" stroke="#2b4c78" d="M2335.5,-1076C2335.5,-1076 2115.5,-1076 2115.5,-1076 2109.5,-1076 2103.5,-1070 2103.5,-1064 2103.5,-1064 2103.5,-1046 2103.5,-1046 2103.5,-1040 2109.5,-1034 2115.5,-1034 2115.5,-1034 2335.5,-1034 2335.5,-1034 2341.5,-1034 2347.5,-1040 2347.5,-1046 2347.5,-1046 2347.5,-1064 2347.5,-1064 2347.5,-1070 2341.5,-1076 2335.5,-1076"/>
-<text text-anchor="middle" x="2225.5" y="-1060" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">recommended vendor privacy</text>
-<text text-anchor="middle" x="2225.5" y="-1043" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">terms</text>
+<path fill="none" stroke="#2b4c78" d="M2335.5,-1086C2335.5,-1086 2115.5,-1086 2115.5,-1086 2109.5,-1086 2103.5,-1080 2103.5,-1074 2103.5,-1074 2103.5,-1056 2103.5,-1056 2103.5,-1050 2109.5,-1044 2115.5,-1044 2115.5,-1044 2335.5,-1044 2335.5,-1044 2341.5,-1044 2347.5,-1050 2347.5,-1056 2347.5,-1056 2347.5,-1074 2347.5,-1074 2347.5,-1080 2341.5,-1086 2335.5,-1086"/>
+<text text-anchor="middle" x="2225.5" y="-1070" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">recommended vendor privacy</text>
+<text text-anchor="middle" x="2225.5" y="-1053" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">terms</text>
 </g>
 <!-- s_privacy_data_protection&#45;&gt;m2 -->
 <g id="edge9" class="edge">
 <title>s_privacy_data_protection&#45;&gt;m2</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1977.84,-675.99C2007.82,-683.5 2038.72,-696.97 2059,-721 2063.97,-726.89 2092.41,-989.8 2097,-996 2109.55,-1012.96 2128.18,-1025.19 2147.34,-1033.96"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1977.62,-675.7C2007.76,-683.16 2038.82,-696.69 2059,-721 2064.59,-727.74 2091.18,-1027.45 2097,-1034 2100.25,-1037.66 2103.86,-1040.93 2107.74,-1043.83"/>
 </g>
 <!-- m4 -->
 <g id="node28" class="node">
 <title>m4</title>
-<path fill="none" stroke="#2b4c78" d="M2342,-990C2342,-990 2109,-990 2109,-990 2103,-990 2097,-984 2097,-978 2097,-978 2097,-960 2097,-960 2097,-954 2103,-948 2109,-948 2109,-948 2342,-948 2342,-948 2348,-948 2354,-954 2354,-960 2354,-960 2354,-978 2354,-978 2354,-984 2348,-990 2342,-990"/>
-<text text-anchor="middle" x="2225.5" y="-974" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">confirmation of new or changed</text>
-<text text-anchor="middle" x="2225.5" y="-957" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">constraints</text>
+<path fill="none" stroke="#2b4c78" d="M2342,-1028.5C2342,-1028.5 2109,-1028.5 2109,-1028.5 2103,-1028.5 2097,-1022.5 2097,-1016.5 2097,-1016.5 2097,-947.5 2097,-947.5 2097,-941.5 2103,-935.5 2109,-935.5 2109,-935.5 2342,-935.5 2342,-935.5 2348,-935.5 2354,-941.5 2354,-947.5 2354,-947.5 2354,-1016.5 2354,-1016.5 2354,-1022.5 2348,-1028.5 2342,-1028.5"/>
+<text text-anchor="middle" x="2225.5" y="-1012.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">published privacy</text>
+<text text-anchor="middle" x="2225.5" y="-995.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requirements; the Privacy</text>
+<text text-anchor="middle" x="2225.5" y="-978.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">officer&#39;s help on request;</text>
+<text text-anchor="middle" x="2225.5" y="-961.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">confirmation of new or changed</text>
+<text text-anchor="middle" x="2225.5" y="-944.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">constraints</text>
 </g>
 <!-- s_privacy_data_protection&#45;&gt;m4 -->
 <g id="edge13" class="edge">
 <title>s_privacy_data_protection&#45;&gt;m4</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1977.66,-676.64C2007.44,-684.23 2038.25,-697.58 2059,-721 2066.61,-729.59 2089.54,-915.29 2097,-924 2105.63,-934.07 2116.66,-941.89 2128.61,-947.96"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1977.66,-676.64C2007.44,-684.23 2038.25,-697.58 2059,-721 2066.61,-729.59 2089.92,-914.97 2097,-924 2100.15,-928.02 2103.64,-931.77 2107.39,-935.27"/>
 </g>
 <!-- m5 -->
 <g id="node29" class="node">
@@ -210,65 +213,65 @@
 <!-- m11 -->
 <g id="node35" class="node">
 <title>m11</title>
-<path fill="none" stroke="#2b4c78" d="M2295,-522C2295,-522 2156,-522 2156,-522 2150,-522 2144,-516 2144,-510 2144,-510 2144,-498 2144,-498 2144,-492 2150,-486 2156,-486 2156,-486 2295,-486 2295,-486 2301,-486 2307,-492 2307,-498 2307,-498 2307,-510 2307,-510 2307,-516 2301,-522 2295,-522"/>
-<text text-anchor="middle" x="2225.5" y="-500.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">an unfollowed path</text>
+<path fill="none" stroke="#2b4c78" d="M2295,-520C2295,-520 2156,-520 2156,-520 2150,-520 2144,-514 2144,-508 2144,-508 2144,-496 2144,-496 2144,-490 2150,-484 2156,-484 2156,-484 2295,-484 2295,-484 2301,-484 2307,-490 2307,-496 2307,-496 2307,-508 2307,-508 2307,-514 2301,-520 2295,-520"/>
+<text text-anchor="middle" x="2225.5" y="-498.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">an unfollowed path</text>
 </g>
 <!-- s_security_policy_risk&#45;&gt;m11 -->
 <g id="edge27" class="edge">
 <title>s_security_policy_risk&#45;&gt;m11</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2010.44,-511C2054.88,-509.54 2103.94,-507.94 2143.87,-506.64"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2010.44,-510.27C2054.88,-508.55 2103.94,-506.66 2143.87,-505.12"/>
 </g>
 <!-- m12 -->
 <g id="node36" class="node">
 <title>m12</title>
-<path fill="none" stroke="#2b4c78" d="M2337.5,-475C2337.5,-475 2113.5,-475 2113.5,-475 2107.5,-475 2101.5,-469 2101.5,-463 2101.5,-463 2101.5,-445 2101.5,-445 2101.5,-439 2107.5,-433 2113.5,-433 2113.5,-433 2337.5,-433 2337.5,-433 2343.5,-433 2349.5,-439 2349.5,-445 2349.5,-445 2349.5,-463 2349.5,-463 2349.5,-469 2343.5,-475 2337.5,-475"/>
-<text text-anchor="middle" x="2225.5" y="-459" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">recommended vendor security</text>
-<text text-anchor="middle" x="2225.5" y="-442" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">terms</text>
+<path fill="none" stroke="#2b4c78" d="M2337.5,-473C2337.5,-473 2113.5,-473 2113.5,-473 2107.5,-473 2101.5,-467 2101.5,-461 2101.5,-461 2101.5,-443 2101.5,-443 2101.5,-437 2107.5,-431 2113.5,-431 2113.5,-431 2337.5,-431 2337.5,-431 2343.5,-431 2349.5,-437 2349.5,-443 2349.5,-443 2349.5,-461 2349.5,-461 2349.5,-467 2343.5,-473 2337.5,-473"/>
+<text text-anchor="middle" x="2225.5" y="-457" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">recommended vendor security</text>
+<text text-anchor="middle" x="2225.5" y="-440" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">terms</text>
 </g>
 <!-- s_security_policy_risk&#45;&gt;m12 -->
 <g id="edge29" class="edge">
 <title>s_security_policy_risk&#45;&gt;m12</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1998.65,-494.94C2033.9,-488.55 2072.98,-481.47 2108.59,-475.01"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1994.93,-494.98C2032.36,-487.97 2074.48,-480.09 2112.33,-473"/>
 </g>
 <!-- m13 -->
 <g id="node37" class="node">
 <title>m13</title>
-<path fill="none" stroke="#2b4c78" d="M2329.5,-415.5C2329.5,-415.5 2121.5,-415.5 2121.5,-415.5 2115.5,-415.5 2109.5,-409.5 2109.5,-403.5 2109.5,-403.5 2109.5,-334.5 2109.5,-334.5 2109.5,-328.5 2115.5,-322.5 2121.5,-322.5 2121.5,-322.5 2329.5,-322.5 2329.5,-322.5 2335.5,-322.5 2341.5,-328.5 2341.5,-334.5 2341.5,-334.5 2341.5,-403.5 2341.5,-403.5 2341.5,-409.5 2335.5,-415.5 2329.5,-415.5"/>
-<text text-anchor="middle" x="2225.5" y="-399.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">vendor security check result</text>
-<text text-anchor="middle" x="2225.5" y="-382.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">for a recruiting partner, a</text>
-<text text-anchor="middle" x="2225.5" y="-365.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">condition of engaging;</text>
-<text text-anchor="middle" x="2225.5" y="-348.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">re&#45;check on a changed</text>
-<text text-anchor="middle" x="2225.5" y="-331.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requirement</text>
+<path fill="none" stroke="#2b4c78" d="M2329.5,-419.5C2329.5,-419.5 2121.5,-419.5 2121.5,-419.5 2115.5,-419.5 2109.5,-413.5 2109.5,-407.5 2109.5,-407.5 2109.5,-338.5 2109.5,-338.5 2109.5,-332.5 2115.5,-326.5 2121.5,-326.5 2121.5,-326.5 2329.5,-326.5 2329.5,-326.5 2335.5,-326.5 2341.5,-332.5 2341.5,-338.5 2341.5,-338.5 2341.5,-407.5 2341.5,-407.5 2341.5,-413.5 2335.5,-419.5 2329.5,-419.5"/>
+<text text-anchor="middle" x="2225.5" y="-403.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">vendor security check result</text>
+<text text-anchor="middle" x="2225.5" y="-386.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">for a recruiting partner, a</text>
+<text text-anchor="middle" x="2225.5" y="-369.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">condition of engaging;</text>
+<text text-anchor="middle" x="2225.5" y="-352.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">re&#45;check on a changed</text>
+<text text-anchor="middle" x="2225.5" y="-335.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">requirement</text>
 </g>
 <!-- s_security_policy_risk&#45;&gt;m13 -->
 <g id="edge31" class="edge">
 <title>s_security_policy_risk&#45;&gt;m13</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1934.44,-494.85C1981.4,-474.47 2055.66,-442.25 2117.29,-415.52"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1934.85,-494.91C1977.18,-476.8 2041.2,-449.48 2097,-426 2101.97,-423.91 2107.05,-421.77 2112.19,-419.62"/>
 </g>
 <!-- m14 -->
 <g id="node38" class="node">
 <title>m14</title>
-<path fill="none" stroke="#2b4c78" d="M2334,-310C2334,-310 2117,-310 2117,-310 2111,-310 2105,-304 2105,-298 2105,-298 2105,-286 2105,-286 2105,-280 2111,-274 2117,-274 2117,-274 2334,-274 2334,-274 2340,-274 2346,-280 2346,-286 2346,-286 2346,-298 2346,-298 2346,-304 2340,-310 2334,-310"/>
-<text text-anchor="middle" x="2225.5" y="-288.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">vendor security requirements</text>
+<path fill="none" stroke="#2b4c78" d="M2334,-314C2334,-314 2117,-314 2117,-314 2111,-314 2105,-308 2105,-302 2105,-302 2105,-290 2105,-290 2105,-284 2111,-278 2117,-278 2117,-278 2334,-278 2334,-278 2340,-278 2346,-284 2346,-290 2346,-290 2346,-302 2346,-302 2346,-308 2340,-314 2334,-314"/>
+<text text-anchor="middle" x="2225.5" y="-292.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">vendor security requirements</text>
 </g>
 <!-- s_security_policy_risk&#45;&gt;m14 -->
 <g id="edge33" class="edge">
 <title>s_security_policy_risk&#45;&gt;m14</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1945.24,-494.85C1982.17,-479.25 2028.78,-454.31 2059,-419 2090.46,-382.25 2060.12,-348.31 2097,-317 2100.01,-314.45 2103.2,-312.12 2106.54,-310.01"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M1944.68,-494.89C1981.61,-479.25 2028.44,-454.23 2059,-419 2089.61,-383.71 2061.19,-351 2097,-321 2100.03,-318.47 2103.23,-316.16 2106.59,-314.07"/>
 </g>
 <!-- m15 -->
 <g id="node39" class="node">
 <title>m15</title>
-<path fill="none" stroke="#2b4c78" d="M2341,-259C2341,-259 2110,-259 2110,-259 2104,-259 2098,-253 2098,-247 2098,-247 2098,-195 2098,-195 2098,-189 2104,-183 2110,-183 2110,-183 2341,-183 2341,-183 2347,-183 2353,-189 2353,-195 2353,-195 2353,-247 2353,-247 2353,-253 2347,-259 2341,-259"/>
-<text text-anchor="middle" x="2225.5" y="-243" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">summary of a vendor incident&#39;s</text>
-<text text-anchor="middle" x="2225.5" y="-226" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">outcome and the notification</text>
-<text text-anchor="middle" x="2225.5" y="-209" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">decision, without the incident</text>
-<text text-anchor="middle" x="2225.5" y="-192" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">record</text>
+<path fill="none" stroke="#2b4c78" d="M2341,-263C2341,-263 2110,-263 2110,-263 2104,-263 2098,-257 2098,-251 2098,-251 2098,-199 2098,-199 2098,-193 2104,-187 2110,-187 2110,-187 2341,-187 2341,-187 2347,-187 2353,-193 2353,-199 2353,-199 2353,-251 2353,-251 2353,-257 2347,-263 2341,-263"/>
+<text text-anchor="middle" x="2225.5" y="-247" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">summary of a vendor incident&#39;s</text>
+<text text-anchor="middle" x="2225.5" y="-230" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">outcome and the notification</text>
+<text text-anchor="middle" x="2225.5" y="-213" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">decision, without the incident</text>
+<text text-anchor="middle" x="2225.5" y="-196" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#1c2e48">record</text>
 </g>
 <!-- s_security_operations_incident_response&#45;&gt;m15 -->
 <g id="edge35" class="edge">
 <title>s_security_operations_incident_response&#45;&gt;m15</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2012.6,-369C2029.3,-363.4 2045.35,-355.65 2059,-345 2089.08,-321.52 2068.63,-293.53 2097,-268 2100.51,-264.84 2104.24,-261.89 2108.15,-259.14"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2012.83,-368.58C2029.41,-363.03 2045.36,-355.41 2059,-345 2088.07,-322.81 2069.55,-296.17 2097,-272 2100.63,-268.8 2104.5,-265.82 2108.54,-263.03"/>
 </g>
 <!-- m16 -->
 <g id="node40" class="node">
@@ -282,7 +285,7 @@
 <!-- s_security_operations_incident_response&#45;&gt;m16 -->
 <g id="edge37" class="edge">
 <title>s_security_operations_incident_response&#45;&gt;m16</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2012.89,-372.55C2030.05,-366.53 2046.16,-357.72 2059,-345 2086.19,-318.06 2071.46,-205.51 2097,-177 2098.87,-174.91 2100.85,-172.91 2102.92,-171.01"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2012.83,-372.49C2030,-366.47 2046.13,-357.69 2059,-345 2085.65,-318.74 2072.35,-209.14 2097,-181 2100.12,-177.44 2103.52,-174.15 2107.16,-171.09"/>
 </g>
 <!-- m17 -->
 <g id="node41" class="node">
@@ -477,14 +480,14 @@
 <!-- m1&#45;&gt;x_consensus_facilitation_escalation_support__data_governance_stewardship -->
 <g id="edge8" class="edge">
 <title>m1&#45;&gt;x_consensus_facilitation_escalation_support__data_governance_stewardship</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2334.27,-1135.69C2358.81,-1136.76 2384.97,-1137.9 2409.81,-1138.98"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2409.76,-1142.13 2418.89,-1139.38 2410.04,-1135.84 2409.76,-1142.13"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2334.27,-1138.89C2358.81,-1139.55 2384.97,-1140.25 2409.81,-1140.91"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2409.81,-1144.06 2418.89,-1141.16 2409.98,-1137.77 2409.81,-1144.06"/>
 </g>
 <!-- m2&#45;&gt;x_contract_support__privacy_data_protection -->
 <g id="edge10" class="edge">
 <title>m2&#45;&gt;x_contract_support__privacy_data_protection</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2347.91,-1061.1C2375.34,-1062.48 2404.08,-1063.92 2430.23,-1065.24"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2430.22,-1068.39 2439.36,-1065.7 2430.53,-1062.1 2430.22,-1068.39"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2347.91,-1067.03C2375.34,-1067.49 2404.08,-1067.97 2430.23,-1068.41"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2430.31,-1071.56 2439.36,-1068.57 2430.42,-1065.27 2430.31,-1071.56"/>
 </g>
 <!-- m3&#45;&gt;s_privacy_data_protection -->
 <g id="edge12" class="edge">
@@ -495,8 +498,8 @@
 <!-- m4&#45;&gt;x_marketing_methods_training__privacy_data_protection -->
 <g id="edge14" class="edge">
 <title>m4&#45;&gt;x_marketing_methods_training__privacy_data_protection</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2354.39,-976.71C2371.61,-977.75 2389.22,-978.81 2406.28,-979.84"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2406.52,-983.01 2415.69,-980.41 2406.9,-976.72 2406.52,-983.01"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2354.39,-984.14C2371.61,-984.43 2389.22,-984.73 2406.28,-985.01"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2406.64,-988.17 2415.69,-985.17 2406.74,-981.87 2406.64,-988.17"/>
 </g>
 <!-- m5&#45;&gt;x_people_practice_training_materials__privacy_data_protection -->
 <g id="edge16" class="edge">
@@ -537,32 +540,32 @@
 <!-- m11&#45;&gt;x_consensus_facilitation_escalation_support__security_policy_risk -->
 <g id="edge28" class="edge">
 <title>m11&#45;&gt;x_consensus_facilitation_escalation_support__security_policy_risk</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2307.28,-502.38C2338.82,-501.74 2375.57,-501 2409.8,-500.32"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2409.97,-503.46 2418.9,-500.13 2409.84,-497.16 2409.97,-503.46"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2307.28,-500.92C2338.82,-500.49 2375.57,-500 2409.8,-499.54"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2409.95,-502.69 2418.9,-499.42 2409.86,-496.39 2409.95,-502.69"/>
 </g>
 <!-- m12&#45;&gt;x_contract_support__security_policy_risk -->
 <g id="edge30" class="edge">
 <title>m12&#45;&gt;x_contract_support__security_policy_risk</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2349.63,-441.62C2376.64,-438.91 2404.83,-436.08 2430.5,-433.5"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2430.83,-436.63 2439.47,-432.6 2430.2,-430.36 2430.83,-436.63"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2349.63,-440.45C2376.64,-437.92 2404.83,-435.27 2430.5,-432.86"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2430.81,-436 2439.47,-432.02 2430.22,-429.73 2430.81,-436"/>
 </g>
 <!-- m13&#45;&gt;x_recruiting_partner_sourcing__security_policy_risk -->
 <g id="edge32" class="edge">
 <title>m13&#45;&gt;x_recruiting_partner_sourcing__security_policy_risk</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2341.91,-361.65C2365.91,-360.13 2391.15,-358.52 2414.95,-357"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2415.22,-360.14 2424,-356.43 2414.82,-353.86 2415.22,-360.14"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2341.91,-364.11C2365.91,-362.26 2391.15,-360.31 2414.95,-358.48"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2415.27,-361.61 2424,-357.78 2414.78,-355.33 2415.27,-361.61"/>
 </g>
 <!-- m14&#45;&gt;x_vendor_management__security_policy_risk -->
 <g id="edge34" class="edge">
 <title>m14&#45;&gt;x_vendor_management__security_policy_risk</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2346.19,-281.98C2365.01,-280.4 2384.48,-278.77 2403.34,-277.19"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2403.84,-280.31 2412.55,-276.42 2403.31,-274.03 2403.84,-280.31"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2346.19,-284.37C2365.01,-282.54 2384.48,-280.65 2403.34,-278.82"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2403.89,-281.93 2412.55,-277.93 2403.28,-275.66 2403.89,-281.93"/>
 </g>
 <!-- m15&#45;&gt;x_contract_support__security_operations_incident_response -->
 <g id="edge36" class="edge">
 <title>m15&#45;&gt;x_contract_support__security_operations_incident_response</title>
-<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2353.09,-209.13C2378.88,-206.71 2405.58,-204.2 2430.04,-201.91"/>
-<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2430.63,-205.02 2439.3,-201.04 2430.04,-198.74 2430.63,-205.02"/>
+<path fill="none" stroke="#2b4c78" stroke-width="1.8" d="M2353.09,-211.43C2378.88,-208.66 2405.58,-205.8 2430.04,-203.18"/>
+<polygon fill="#2b4c78" stroke="#2b4c78" stroke-width="1.8" points="2430.68,-206.28 2439.3,-202.19 2430.01,-200.02 2430.68,-206.28"/>
 </g>
 <!-- m16&#45;&gt;x_sourcing_purchasing__security_operations_incident_response -->
 <g id="edge38" class="edge">

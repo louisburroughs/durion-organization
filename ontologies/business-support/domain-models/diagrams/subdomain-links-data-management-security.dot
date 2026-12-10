@@ -45,7 +45,7 @@ digraph G {
   m3 [label="legal requirements", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   x_regulatory_compliance_advisory__privacy_data_protection -> m3 [color="#2b4c78", penwidth=1.8, dir=none];
   m3 -> s_privacy_data_protection [color="#2b4c78", penwidth=1.8, dir=forward];
-  m4 [label="confirmation of new or changed\nconstraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
+  m4 [label="published privacy\nrequirements; the Privacy\nofficer's help on request;\nconfirmation of new or changed\nconstraints", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
   s_privacy_data_protection -> m4 [color="#2b4c78", penwidth=1.8, dir=none];
   m4 -> x_marketing_methods_training__privacy_data_protection [color="#2b4c78", penwidth=1.8, dir=forward];
   m5 [label="published privacy\nrequirements; the Privacy\nofficer's help on request", shape=box, style="rounded", color="#2b4c78", penwidth=1, fontcolor="#1c2e48", fontsize=15, margin="0.12,0.06"];
