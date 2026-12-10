@@ -207,9 +207,9 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1 is settled (no weight test, P-28). A team that still cannot reach consensus after direction goes to The Board (contract guarantee 17; refer-matter-to-board); open question 6 keeps only a hiring decision still without consensus after The Board's direction. The subject classification is settled (mgmt-085) and a reserved matter on which the CEO and the CTO do not agree raises mgmt.undecided.reserved-matter-executives-disagree (mgmt-037). Whether the answer settles a matter is settled by subject (Decisions from review, 7 December 2026)."
+    open_note: "Contract open question 1 is settled (no weight test, P-28). A team that still cannot reach consensus after direction goes to The Board (contract guarantee 17; hand-over-matter-to-board); open question 6 keeps only a hiring decision still without consensus after The Board's direction. The subject classification is settled (mgmt-085) and a reserved matter on which the CEO and the CTO do not agree raises mgmt.undecided.reserved-matter-executives-disagree (mgmt-037). Whether the answer settles a matter is settled by subject (Decisions from review, 7 December 2026)."
 
-  - id: "mgmt:operation/own-deadlock-handling/refer-matter-to-board"
+  - id: "mgmt:operation/own-deadlock-handling/hand-over-matter-to-board"
     purpose: "Record that a Management Team matter still without consensus after the CEO's or the CTO's direction is referred to The Board."
     kind: command
     when_to_use: >-
@@ -239,7 +239,7 @@ operations:
     errors:
       - "mgmt.not-ready.deadlock-not-yet-coached"
       - "mgmt.not-permitted.coaching-content-in-referral"
-    permission: "mgmt:permission/own-deadlock-handling/refer-matter-to-board"
+    permission: "mgmt:permission/own-deadlock-handling/hand-over-matter-to-board"
     callers:
       roles:
         - "mgmt:role/management-consensus-facilitator"
@@ -252,7 +252,7 @@ operations:
     purpose: "Record The Board's answer on a Management Team matter it was referred: binding on the team, or direction on a hiring decision."
     kind: command
     when_to_use: >-
-      Use it when The Board has answered a matter referred with refer-matter-to-board.
+      Use it when The Board has answered a matter referred with hand-over-matter-to-board.
     when_not_to_use: >-
       Never record The Board's answer on a hiring decision as the team's decision to open a vacancy or its
       selection: there it is direction, and the team must still reach consensus (C-32). It is not the team's

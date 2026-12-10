@@ -403,3 +403,117 @@ The Board answered these on 10 December 2026 (`ontologies/management/domain-mode
 | D-03 | C-32 in the journeys | The hiring exception is shown in the outcome of `bss:journey/unresolved-issue-escalation` (and `tech:journey/unresolved-issue-escalation`). |
 | D-08 | Context-map wording | The Candidate screening support row reads "screened candidates; the team's request for screening and notice that its hiring has ended" (mirror of the Product Team's). |
 | D-12 | Service-level code (Q-111) | `bss.undecided.service-level-without-service-agreement` stays open, for `bss-service-management` to reword later. Nothing changed. |
+
+## The third open register (10 December 2026)
+
+The items left unsettled after the second open register were gathered into a third register (`ontologies/management/domain-models/reviews/open-register-3/`). The agent teams settled the team items by consent in three rounds (`ROUND-2-OUTCOME.md`, `ROUND-3-OUTCOME.md`). The Board accepted the recommended option on every policy and evidence question, answered the 55 role questions one by one (`BOARD-ANSWERS.md`), and then finished the role survey and revisited the escalation path (`REVISIT.md`, answers E-0 to E-3). Source: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`. This section holds the rows that touch this team. The apply is in `ontologies/management/domain-models/reviews/open-register-3/apply-3/` (this team's steward notes: `steward-bss.md`). Everything stays a draft.
+
+### The escalation path (The Board, E-0 to E-3)
+
+| No. | Question | The Board's answer |
+| --- | --- | --- |
+| E-0 | The path | A team that cannot reach consensus goes to Business Support for mediation, then to the **Management Team for a decision**. The Board weighs in only when the **Management Team** cannot reach consensus. A team does not send disputes to The Board itself. |
+| E-1 | Which teams | **All teams but the Management Team**: every Product Team, the Durion Product Team, the Business Support Team and the Technical Team. The Management Team's own disagreements keep their path: Business Support coaching, then the CEO or the CTO, then The Board. |
+| E-2 | Whether the Management Team's decision binds | **Binding, except on a hiring decision**, where it is direction and the team must still reach consensus (keeps C-32's hiring exception). |
+| E-3 | Who sends the matter to the Management Team | In each team the **Consensus facilitator** sends it and records the Management Team's decision. Referrals to The Board are recorded on the Management side. R-40 is reworded to this, and R-42 and R-55 settle the same way. |
+
+**What E-0 to E-3 supersede in this team's record.** The route "escalation to Governance, then The Board with each member's position" and the outcome "direction, binding only on a reserved matter" (Management Strategy & Governance 6 and 7, and confirmation 6, as recorded in this file; open register 1 tech-066 and pt-116; open register 2 pt2-039); decision C-32 (above, section "The second open register: points confirmed") as far as it says the board's answer binds a team or returns through Governance; and point D-03 as far as it shows the board's answer in the outcome of `bss:journey/unresolved-issue-escalation`. The hiring exception of C-32 stays (E-2). The domain map rows "Consensus facilitation & escalation support" and "Consensus decisions & escalation" and the outcomes of `bss:journey/unresolved-issue-escalation`, `bss:journey/escalation-support` and the hand-over of `bss:journey/tmlu-commitment-dispute` follow E-0 to E-3 from 10 December 2026.
+
+**Points to confirm that touch this team** (FINAL-SET section 9): whether The Board's word "mediation" means mediation by a Coaching & Advice member in every team (the domain map still holds that Business Support is never a neutral go-between within another team, and keeps mediation for the Business Support Team's own disagreements, 7 December 2026); which role is the Consensus facilitator in the Business Support Team (`bss:role/bss-consensus-steward` or `bss:role/consensus-facilitator`); whether a binding decision can set a member's TMLU commitments; E-2 against reserved matters (point 6).
+
+### The Board's role answers
+
+| No. | Ids | Question | The Board's answer |
+| --- | --- | --- | --- |
+| R-01 | bss3-069 | Who approves issuing a team's profit participation | The Profit participation calculator role, held by a different person from the one who calculated (recommended). The code `bss.not-permitted.issue-approved-by-calculator` is new |
+| R-02 | bss3-070 | Business Support signer within the delegated limit; buyer of outside counsel | The Delegated contract signatory signs; the Regulatory advisor decides the need and buys (recommended). The Regulatory advisor is added to stage 2 of `bss:journey/outside-counsel-engagement` |
+| R-03 | bss3-071 | Who signs financing documents | The CEO, as the board authorises (recommended). Listed by FINAL-SET for confirmation against Finance & Investor Relations 2 |
+| R-04 | bss3-072 | Who marks a method, template or training offer to be retired | The Marketing methods steward and the Analytics methods steward, each for its own items (recommended). The stage gap of `bss:journey/method-library-review` is removed |
+| R-05 | bss3-073 | Accountable role at stage 4 of the capacity-shortfall journey | The Business Support work coordinator, carrying the remedy to the engagement owner (recommended). The graph already matches |
+| R-06 | bss3-074 | Who is accountable for service level performance reporting | The Service demand analyst; the catalog owner and the request coordinator contribute (recommended). The graph already matches |
+| R-07 | bss3-075 | Legal role at stage 6 of the lawsuit-defence journey | The Regulatory advisor; Contract counsel contributes only where the claim concerns a contract (recommended). The journey is in the Management graph |
+| R-08 | bss3-076 | Who holds the out-of-hours security on-call rotation | The Security incident responder, in turn; the Access administrator contributes (recommended). The Access administrator `relates_to` `bss:capability/out-of-hours-security-response` |
+| R-09 | bss3-077 | Who marks a provisional service level agreed; who reads each team's usage report | The Service catalog owner marks; each team's budget steward reads its own team's report (recommended). The three budget stewards `relates_to` `bss:capability/team-usage-reporting` |
+| R-10 | bss3-078 | Who may read a product's P&L view outside Financial Advisory | The owning team, the Financial controller, and the Portfolio steward only for a portfolio decision on that product (recommended). The code `bss.not-permitted.p-l-view-reader-not-named` is new; `bss.undecided.p-l-view-readers` is replaced |
+| R-11 | bss3-079 | Who signs off a vendor security check | The Security risk architect; the Privacy officer contributes where personal data is involved (recommended) |
+| R-12 | bss3-080 | How the Business Support TMLU record keeper and consensus steward are held | Each chosen by the team's consensus, rotating at the quarterly TMLU review (recommended). Marked "needs evidence" by the agent |
+| R-16 | mgmt3-093 (A3) | Who approves changes to payroll, finance or billing access | **The owning function's role approves, and the Access administrator checks it against policy** (The Board's choice). Listed for confirmation against mgmt-081; Data Management & Security reads it as the owning function approving the business need and the Access administrator checking against policy and granting, and objects if the grant itself moves |
+| R-27 | mgmt3-104 | Who carries out a legal hold and approves a record-preservation instruction in the finance system | **The Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold** (The Board's choice). Listed for confirmation against Risk & Compliance 10 and mgmt2-034 |
+| R-29 | mgmt3-106 | Who holds the legal-hold check in the leaver recovery journey | The Records manager and the Workplace technology administrator (recommended) |
+| R-32 | mgmt3-110 (A3) | Who requests, authorises and carries out a use of the two-person rule | By case; the Access administrator carries it out (recommended). Listed: the policy holds emergency access in Workplace technology & support, not in Identity & access management |
+| R-48 | tech3-071 | A role for a Technical Team member giving feedback; stage 2 of the talent-practice review | No new role; the Talent pathway steward is accountable, the Capability assessor contributes, the Business Support trainer is removed (recommended). The stage is in the Technical graph |
+| R-52 | tech3-075 | Who judges that a software licence allows evaluation use | **The trial owner; unclear terms go to Contract counsel and the trial waits** (The Board's choice) |
+
+### The Board's policy answers
+
+The Board accepted the recommended option on each. The figures are agents' Proposals that The Board accepted; where no figure is written, none was decided. "Needs evidence" is the agent's mark.
+
+| No. | Ids | Subject | The Board's answer |
+| --- | --- | --- | --- |
+| P-01 | bss3-049 | Funding a product that does not yet make a profit | Each approved product gets its own funding envelope: an amount and a period from its costed business model, set by the Management Team at the investment decision, released in phases and reviewed at each one. No figure is proposed |
+| P-02 | bss3-050 | How long a retired method, template or training offer stays readable | 90 days, marked retired, after the retirement is approved; then it goes to the archive |
+| P-03 | bss3-051 | How often each method, template and training offer is reviewed | Yearly from publication, and earlier if usage reports show no use for six months |
+| P-04 | bss3-052 | Review and keeping of feedback on people-practice materials | Reviewed every quarter and at each scheduled review; each piece kept 2 years, then deleted; grouped summaries kept as long as the materials version they changed |
+| P-05 | bss3-053 | The limit when Business Support buys outside help or training | No separate limit: the Management Team's outside-buying limit applies; above it, the above-limit route |
+| P-06 | bss3-054 | Warning that renewal advice will not be ready before a notice date | 30 days before the notice date the team stated, and again 7 days before |
+| P-07 | bss3-054 | The limit when a Product Team buys its own AI model provider account | The team's outside-buying limit; no separate figure. What counts as "used across teams" (value 3) stays open with Shared operations |
+| P-08 | bss3-055 | The set of items a supplier quote is compared on | Eight elements: total cost over term, pricing basis and currency, fit to each requirement, term and notice, start date, service level, payment terms, quote validity; a missing item is flagged as a gap |
+| P-09 | bss3-056 | Facts about a member's commitments Team Management may record | Capacity, availability and the names of team responsibilities the member holds or covers; names only. Needs evidence |
+| P-10 | bss3-057 | What "promptly" means for ending a leaver's access | No later than the moment a departure takes effect; within one working day on a role change; within one hour of the signal when a risk is found or the departure is involuntary. Needs evidence |
+| P-11 | bss3-058 | Checks on record before a team signs its own vendor contract within its limits | Four results: compliance screening always; vendor security check if the vendor gets personal or restricted data; privacy check if the contract involves personal data; any legal obligation the register lists. Needs evidence |
+| P-12 | bss3-059 | Keeping raw material from product research sessions | 12 months after the study ends; consent records as long as the material plus 12 months; de-identified findings while the product exists. Needs evidence. Differs from P-52 (Product Team) for the one research repository; listed |
+| P-13 | bss3-060 | Whether a vendor receiving no personal or restricted data needs a security check, and a renewal a re-check | A light check (self-declaration, recorded with the purchase); re-check at renewal only if what the vendor receives or reaches changed, 24 months passed, or an incident occurred |
+| P-14 | bss3-061 | When a fault in a tool counts as security-relevant | Yes if it exposes or could expose data or secrets, lets a person or agent act beyond permissions, bypasses a login, permission or logging control, or matches a published vulnerability; when in doubt, send it |
+| P-15 | bss3-062, mgmt3-084 | Group size below which counts are hidden | Fewer than 5: no group under 5 is reported; a smaller group is merged or withheld, with the reason sent to Enterprise risk; confidential-service use for teams under 5 goes into one Business Support-wide total |
+| P-16 | bss3-063 | A privacy check before a coaching pattern is shared inside Business Support | No separate check; the Coach judges it identifies nobody; the check stays where already decided, before a pattern reaches Organizational well-being. Needs evidence. Data Management & Security preferred its own option |
+| P-17 | bss3-064 | A test for when a team is stuck before it may escalate | No test: any member may escalate once facilitation was tried and brought no consensus, on the team's own statement; Business Support checks only that facilitation took place |
+| P-18 | bss3-065 | Keeping records of candidates not hired | 2 years from the end of the hiring (never from before the decision not to hire), then dispose, unless a legal hold applies. Needs evidence |
+| P-19 | bss3-067 | What the corporate personnel and budget procedures say | Only what is decided: a team checks a hire against its own agreed operating budget, counting full cost (published base pay, employer taxes and benefits) for the rest of the budget period; no corporate approval; if it does not fit, the vacancy is not opened |
+| P-20 | bss3-068 | How a service credit or refund counts in profit participation | Through the P&L: it lowers revenue in the period the books record it; a closed period is never reopened |
+| P-31 | mgmt3-075 | Values of the delegated limits | Relative to the team's yearly budget: outside buying up to 10% of the approved yearly budget; signature within that limit, 12 months or less, on standard terms; pricing a discount up to 20% off the published price, a credit or refund up to one month's fees; The Board sets an upper dollar cap at the first operating budget. The percentages are an agent's Proposal; `bss.undecided.delegated-limit-values` narrows to the dollar cap |
+| P-44 | mgmt3-085, bss3-066, tech3-050, pt3-071 | Keeping a team's marked copy of a TMLU original | As long as the team's TMLU record it belongs to, under the same schedule and hold check, disposed of together |
+| P-67 | pt3-044, pt3-043.14 | Personal data in evidence used to review a rule | De-identify first: remove names, contacts and account ids before review; where that is impossible, a privacy impact check applies |
+
+### Evidence answers
+
+| No. | Ids | Question | The Board's answer |
+| --- | --- | --- | --- |
+| E-01 | bss3-085, bss3-087, bss3-084 (with mgmt3-116, mgmt3-112) | Which US states and Canadian provinces Durion's people and customers are in | **Not known yet; park.** Federal-only answers stand and say plainly that state and provincial law is not checked |
+| E-03 | pt3-086, pt3-092, mgmt3-113 to mgmt3-115 | Law websites to add to the research list | **All three:** delcode.delaware.gov, laws-lois.justice.gc.ca, ethics.gc.ca (already added to `.claude/research-sources.yaml`) |
+| E-04 | bss3-088, mgmt3-112 | Further websites | **All:** www.e-verify.gov, fightspam.gc.ca, crtc.gc.ca, www.ecfr.gov (already added) |
+| E-05 to E-07 | bss3-081 to bss3-084, bss3-086, bss3-088, bss3-089, bss3-083 | Research notes on pay, records, privacy, marketing consent, sanctions, IP and securities | Add each note after the licence of its sources is known (recommended). Nothing is added in this apply; no note is written yet |
+
+### Settled by the teams' consent (confirmed by The Board with BOARD-ANSWERS)
+
+| # | Point | Answer |
+| --- | --- | --- |
+| bss3-020 | `bss.undecided.service-level-without-service-agreement` | Retired with no replacement; a level with no agreement in force is published provisional; once the agreement is in force `bss.declined.service-level-out-of-step-with-agreement` applies. This replaces point D-12 above, which had left the code open |
+| bss3-021 | Edges of the vendor check | `vendor-security-requirements` `precedes` `vendor-selection-guidance` and `parallel_with` `data-protection-impact-checks`, replacing the same two edges from the guidance capability; the optional edge from sourcing options stays out (C-31 B) |
+| bss3-022 | Codes tied to the vendor check | Only `bss.declined.vendor-check-result-not-accepted` retires; the five other codes stay, with meanings that do not say the guidance holds, approves or signs off the check |
+| bss3-023 | Mode reason of the guidance capability | The existing `props.mode_reason` stays, recorded as agreed by Business Support |
+| bss3-024 | The vendor check result event | `bss:event/vendor-security-requirements/vendor-assessment-result-approved`, emitted by `approve-vendor-assessment-result`; one new cross-domain contract on the Purchasing & outside services and Security policy & risk row (`security-policy-risk-to-purchasing-outside-services-vendor-check`); a conditional input of `request-contract`, never a precondition; the same event, read-only, on the existing vendor security requirements contract |
+| bss3-025 | Check results back to Membership & hiring | The same hand-back as the fitting partners, as passed, not passed or not yet done, with no assessment detail, on the event of bss3-024; the row "Recruiting partner sourcing to Membership & hiring" is drawn on both maps |
+| bss3-026 | Note on `recruiting-partner-search` `precedes` `vendor-security-requirements` | Option B: "The search's stage before the check at stage 3"; stays `precedes`, not `requires` |
+| bss3-027 | End of a hiring | `hiring-ended` is reused with a reason, including "given up with nobody selected", sent once the team's consensus to end the hiring is in its decision record; non-hire record retention starts when it arrives |
+| bss3-028 | Screening and training requests from every team | Each team asks from its own selection capability with its own events (`request-screening`, `request-training`), on new rows from Membership & hiring to Candidate screening support and to People-practice training & materials; Business Support approves nothing about the request |
+| bss3-029 | Stage 5 of `bss:journey/pricing-advice` | The gap is removed; the hand-off "Above-limit price decision (mgmt-strategy-governance), requested by the team" is added; no branch |
+| bss3-030 | Stage 3 of `bss:journey/profit-participation-query` | The gap is removed (work only; settled by Q-095) |
+| bss3-031 | Above-limit credit or refund | Branch `above-limit-credit-or-refund` at stage 4 of `bss:journey/credit-refund-financial-effect`, a branched `uses` edge to `mgmt:capability/above-limit-price-decision`, rejoining at stage 5; the outcome reworded. The deciding role follows R-31: the CEO decides, the Corporate secretary records |
+| bss3-032 | Pricing advice contracts | Two contracts, one per row (Pricing & subscriptions; New product & ontology proposals), and a new event `proposed-product-pricing-options-given`; the inbound request event ids are the Product Team's to name |
+| bss3-034 | Team budget to sourcing advice | Nothing of a team's budget passes automatically; Sourcing & purchasing advice gets only the budget line and amount the team shares with its request; `bss.undecided.team-budget-handover-to-sourcing` retires |
+| bss3-035 | Results explanation for other teams | Product results explanation covers Product Teams only; another team's question about its own share of company profits is a profit participation query; `bss.undecided.results-explanation-for-other-teams` retires |
+| bss3-036 | Exit edge for vendor data recovery | Already settled (C-26); nothing more |
+| bss3-037 | IP assignment and registration events | `consumes` added in `ip-assignment-preparation.yaml` and `ip-registration-preparation.yaml` on Governance's events; one IP record, no second approval |
+| bss3-038 | Research agreements | `contract-drafting` names Technology research & experiments as a requester (Q-084); signature stays with Signature routing |
+| bss3-039 | Stage 6 of `bss:journey/compliant-path-design` | The gap is reworded (a reserved matter is referred to Compliance, not escalated; the receiving capability stays unnamed); the stage 6 `uses` of `pt:capability/deadlock-escalation` is removed; `bss.undecided.reserved-matter-referral` narrows. Legal makes no referral and keeps no gate |
+| bss3-041 | Rows to Marketing methods & training | Widen the two existing rows; no new row; no separate hand-over message; `bss.undecided.privacy-requirements-handover-message` narrows |
+| bss3-042 | Consensus facilitation contracts | One cross-domain contract for each drawn consensus-facilitation row (Product, Technical, own team, Management) and one event, "help has ended"; it carries no coaching content or outcome and is never a precondition of the team's own decision; each receiving side adds its own `consumes` |
+| bss3-043 | `record-board-referral` in Business Support | Superseded by E-0 to E-3: a team does not refer to The Board, and referrals to The Board are recorded on the Management side |
+| bss3-044 | Team risk report | The mirror row (Project management to Enterprise risk) and the contract are written; the cycle is P-32 (quarterly); `bss.undecided.own-team-risk-report-link-not-agreed` and `bss.undecided.own-team-risk-reporting-point-not-defined` retire |
+| bss3-045 | Usage reports to other teams | Three `relates_to` edges and three cross-domain contracts copied from the Product Team's with only the receiver changed; one event id `bss:event/team-usage-reporting/usage-report` with one `emits` per contract; counts per team and service, no named people |
+| bss3-046 | Service agreement event | The existing `mgmt:event/service-agreement-management/service-agreement-made` is consumed by `propose-service-level` |
+| bss3-047 | Usage recording of deal requests | No: a contract request for a deal goes straight to Contract support. The optional usage-recording Proposal is parked (Business Support domain map, open question 1) |
+| bss3-048 | `bss.undecided.confidential-service-use-in-usage-report` | Narrowed, then retired when P-15 set the rule |
+| A3 | Approval of payroll, finance or billing access | The tool design follows mgmt-081; which role approves is R-16, listed for confirmation |
+| A6 | Data in a Technical Team sandbox | Only synthetic data, public data and Durion's own non-personal artifacts; no customer or personal data. The rule text is P-78 |
+| bss3-011 | Source of `bss.undecided.tmlu-commitment-coaching-for-team-without-link` | The code stays (still cited); its source is re-pointed from the deleted `tmlu-commitment-mediation` to the raising contract `tmlu-review` |

@@ -89,8 +89,9 @@ Report only; proposed, not in a graph.
 | `pt:capability/member-exchange` | precedes | `pt:capability/responsibility-allocation` | Guarantee 5: reallocation follows the agreed exchange (`pt:journey/member-exchange`, stage 2). Not a capability of this journey |
 | `pt:capability/member-exchange` | precedes | `pt:capability/new-member-onboarding` | Guarantee 5: the incoming member is brought in after the exchange is agreed (`pt:journey/member-exchange`, stage 3). Not a capability of this journey |
 | `pt:capability/member-exchange` | precedes | `pt:capability/tmlu-negotiation` | Guarantee 5: first commitments follow (`pt:journey/member-exchange`, stage 3; context map, "new members"). Not a capability of this journey |
+| `pt:capability/member-exchange` | precedes | `tech:capability/member-transfer-handover` | In an exchange, the fact that it is agreed comes from this capability to the Technical Team's hand-over (third open register, C-29 and tech3-029, 10 December 2026); order only |
 
-Not reported: an edge to `pt:capability/technical-team-member-selection`, `tech:capability/member-transfer-handover` or `tech:capability/membership-change-handling`. They share stage 1 of `mgmt:journey/employee-transfer-between-teams` as different ways an agreed move arises; no source orders them or makes one depend on another. Nor an edge to `bss:capability/access-revocation` or `bss:capability/access-provisioning`: no signal from a team to Identity & access management is described.
+Not reported: an edge to `pt:capability/technical-team-member-selection` or `tech:capability/membership-change-handling`. They share stage 1 of `mgmt:journey/employee-transfer-between-teams` as different ways an agreed move arises; no source orders them or makes one depend on another. Nor an edge to `bss:capability/access-revocation` or `bss:capability/access-provisioning`: no signal from a team to Identity & access management is described.
 
 ## Links
 

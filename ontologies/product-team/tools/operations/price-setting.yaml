@@ -208,11 +208,11 @@ events:
     direction: consumes
     fact: "Pricing options within the published team pricing limit, and the effect of each, as advice"
     personal_data: false
-    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/price-setting/record-price-proposal"
 
 open_questions:
   - "No event is emitted: the prices pass to Sales & customer contracts inside one domain; the pass to Team budget & P&L is Revenue expectation forecasting's own contract."
-  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). The contract id is the one the emitter names today. Decided (third open register bss3-032): bss-financial-advisory writes a new contract for the row to Pricing & subscriptions and pricing-options-given switches to it; this entry takes the new id once it is written. The inbound request event is the Product Team's to name; Go-to-Market proposes pt:event/price-setting/pricing-advice-requested, emitted by a request operation not yet designed here, once the contract id exists."
+  - "Pricing advice is consumed on the conditional input 'Pricing advice' (second open register, Q-053). Settled (third open register bss3-032, 10 December 2026): bss-financial-advisory wrote a new contract for the row to Pricing & subscriptions, bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice, and pricing-options-given now names it. The inbound request event is the Product Team's to name; Go-to-Market proposes pt:event/price-setting/pricing-advice-requested (a name only), emitted by a request operation not yet designed here."
   - "The request to Governance has no event: the context-map row exists (open register 2 pt2-028) but no cross-domain contract is written for it."

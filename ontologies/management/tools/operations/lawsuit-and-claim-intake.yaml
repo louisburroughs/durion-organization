@@ -251,6 +251,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
     operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+  - id: "mgmt:event/corporate-vendor-management/contract-facts-handed-over"
+    direction: consumes
+    fact: "Contract facts for a vendor claim"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim"
+    counterpart: "mgmt:subdomain/procurement"
+    operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+  - id: "mgmt:event/shared-vendor-contract-ownership/contract-facts-handed-over"
+    direction: consumes
+    fact: "Contract facts for a vendor claim"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/procurement-to-disputes-claims-contract-facts-for-a-vendor-claim"
+    counterpart: "mgmt:subdomain/procurement"
+    operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
 
 open_questions:
   - "No operation records a decline: a prepared record or request that is not accepted does not stand and is proposed again (mgmt.declined.claim-intake-not-accepted)."

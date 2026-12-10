@@ -265,6 +265,34 @@ events:
     cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
     counterpart: "bss:subdomain/security-policy-risk"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/financial-fraud-investigation/fraud-loss-and-risk-entry-reported"
+    direction: consumes
+    fact: "The loss and the risk entry from a fraud investigation, for Enterprise risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-enterprise-risk-fraud-loss-and-risk-entry"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-risk-reported"
+    direction: consumes
+    fact: "The risk of an accepted exception or an open shortfall"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/standards-exception-and-non-conformance-handling/exception-lapse-reviewed"
+    direction: consumes
+    fact: "The outcome of the review at lapse of an exception"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/standards-to-enterprise-risk-exception-and-shortfall-risk"
+    counterpart: "mgmt:subdomain/standards"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "bss:event/team-risk-reporting/team-risk-report-approved"
+    direction: consumes
+    fact: "The approved report of the Business Support Team's delivery and budget risks for the quarter, or 'no risk', in the team's own terms"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report"
+    counterpart: "bss:subdomain/project-management"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
 open_questions:
   - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits no event yet for its approved report. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of record-risk-report. Whether a correction is a new report or an operation of its own is for the Technical Team's method and the steward."

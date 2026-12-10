@@ -320,7 +320,14 @@ operations:
     open: true
     open_note: "Proposal of mgmt-finance-investor-relations (Q-028), confirmed by The Board as a new command (C-06, 10 December 2026). Who carries it out (The Board, R-27, item mgmt3-104, 10 December 2026; The Board's own choice): the Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold. Who judges that Accounting may be implicated is not recorded. R-27 is listed for confirmation against Risk & Compliance 10, mgmt2-034 and R-13 (open-register-3/FINAL-SET.md section 9, point 4). The sender emits no event for the instruction, so none is consumed here. A disposal still checks bss:operation/legal-hold-handling/check-legal-hold when it takes effect (Data Management & Security 14)."
 
-events: []
+events:
+  - id: "mgmt:event/controller-fraud-outside-investigation/records-to-preserve-named"
+    direction: consumes
+    fact: "Which records Accounting & financial reporting must preserve under the legal hold Compliance requested"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-accounting-financial-reporting-records-to-preserve"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "mgmt:operation/finance-system-configuration/record-preservation-instruction"
 
 open_questions:
   - "Besides the funding-envelope change, the capability receives Compliance's instruction on which records to preserve under a legal hold (record-preservation-instruction; Q-028, C-06). The capability's other changes (a new team's accounts, an accounting policy, a profit participation rule, billing set-up, a system brought into use) have no contract yet."

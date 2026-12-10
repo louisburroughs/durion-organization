@@ -283,7 +283,14 @@ operations:
     open: true
     open_note: "Who covers the governance role when its holder is the member concerned: R-41 (pt3-081) names the Corporate secretary; its reading for a Management Team member is to be confirmed. The copy is kept as long as its record (P-44, mgmt3-085). The context-map row 'Responsibilities & TMLUs -> Governance' carries the original; no event is written."
 
-events: []
+events:
+  - id: "mgmt:event/termination-decision/case-start-notified"
+    direction: consumes
+    fact: "Notice that a case under the TMLU procedures concerning a Management Team member has started and that the original TMLU is to be handed to Governance; no grounds"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/employment-separation-to-responsibilities-tmlus-case-start-notice"
+    counterpart: "mgmt:subdomain/employment-separation"
+    operation: "mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original"
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links Responsibilities & TMLUs with Records management & retention or Membership & hiring; the row to Governance for the original (open register mgmt2-065) is between two subdomains of the Management Team and has no cross-domain contract."

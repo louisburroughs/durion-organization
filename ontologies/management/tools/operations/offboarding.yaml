@@ -361,6 +361,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/membership-hiring-to-employment-separation-management-team-members-resignation"
     counterpart: "mgmt:subdomain/membership-hiring"
     operation: "mgmt:operation/offboarding/record-departure"
+  - id: "mgmt:event/device-provisioning-and-lifecycle/device-not-returned"
+    direction: consumes
+    fact: "That a leaver's device is not returned"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/workplace-technology-support"
+    operation: "mgmt:operation/offboarding/record-device-not-returned-decision"
+  - id: "mgmt:event/offboarding/device-asset-status-decided"
+    direction: emits
+    fact: "The asset status of a device not returned (written off, recovered or still pending); the device id and the status only"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/workplace-technology-support-to-employment-separation-device-not-returned"
+    counterpart: "mgmt:subdomain/workplace-technology-support"
+    operation: "mgmt:operation/offboarding/record-device-not-returned-decision"
 
 open_questions:
   - "A resignation reaches record-departure from the member's own team under that team's cross-domain contract; the four consumed events are the teams' own ids (second open register, Confirmation 23, 10 December 2026). The leaver signal and the signals to Governance and Payables have no context-map row (contract open question 2), so no event is written for them."

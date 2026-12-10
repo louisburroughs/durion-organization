@@ -177,6 +177,15 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "mgmt:event/financial-fraud-investigation/employee-findings-handed-over"
+    direction: consumes
+    fact: "The findings of a fraud investigation that concern an employee"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-employment-separation-fraud-findings-about-an-employee"
+    counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "mgmt:operation/corrective-outcome-decisions/record-corrective-outcome"
+
 open_questions:
   - "No operation makes the decision: it is made by a person. For a complaint not about a Management Team member it is the Employment and separation officer (third open register, R-21); record-corrective-outcome records it."
   - "No event is defined. The executives' or the board's decision crosses from Strategy & Governance with no context-map row and no cross-domain contract (contract open question 2)."
