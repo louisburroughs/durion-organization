@@ -1,0 +1,24 @@
+---
+id: mgmt:review/open-register-3-round-2/tech-delivery-practices-tooling
+status: draft
+owner: Technical Team (Delivery Practices & Tooling)
+---
+
+# Round 2: tech-delivery-practices-tooling
+
+| Id | Response | Option or wording | Reason, and what would change my mind |
+| --- | --- | --- | --- |
+| mgmt3-040 | Can live with B; Objection to A as drafted | B | The capability that knows the tooling will be late, `mandatory-change-tooling`, sits in CI/CD practices & pipeline tooling; its `issue-late-tooling-notice` and Management's `record-readiness-notice` already use that subdomain, and `mgmt-shared-operations` wrote in round 1 that the Management row follows the Technical agents' choice. A puts Project management (another domain) in between with no Technical row for the readiness fact, against the rule that only agreed messages cross between domains. I could live with A if `tech-team-management` wants Project management as the voice, an internal Technical row "CI/CD practices & pipeline tooling to Project management: readiness of mandatory-change tooling" is drawn, and the two tool designs are re-pointed in the same apply. |
+| mgmt3-050 | Can live with | candidate (a), with `tech-knowledge-engineering`'s method rule | Event ids are stable and `validate_tools.py` pairs the two sides by id, so a rename would break contract checks. Contract tooling must then read the emitters from the operations files, never from the id prefix; the method rule already says so. |
+| pt3-043 | Can live with | candidate (bundle agreed) | I answer only the code in my domain, pt3-043.4 below; I stand aside on the other bundled codes. |
+| tech3-028 | Can live with A only; Objection to B | A | The Q-085 row, the contract output and guarantee 10 already exist; links between teams show in the graph only as `relates_to` edges, and the same edge already exists for `adopter-fault-notification`, `component-advisory-and-withdrawal` and `dependency-watch-tooling` (Technical `graph.yaml`). The role wording says "finding, once, for vulnerability tracking", so it cannot be read as a run-time route. I would accept B if the same rule is applied to all those edges (they are removed too), so the graph stays consistent. |
+| tech3-035 | Can live with A (and B) | A, with a short wording change | I can live with A if Observability pattern adoption's output reads "a security-relevant finding about tooling it recommends; while `tech.undecided.observability-tooling-split` is open it recommends none, so nothing is sent". That keeps A's coverage and my point that no tooling sits there yet. Agent action observability sends on the Q-085 row only, not also on the Automation & agent tooling row. |
+| tech3-042 | Can live with | candidate (A, narrow) | Q-006 settled stale documentation; what is left at a catalog refresh is a stale permission entry. The pipeline checks I own still reject missing or stale documentation before the refresh runs. |
+| tech3-043 | Can live with | candidate (B, narrow) | Matching the migration method with mandatory-change tooling still has no row, so keeping that clause is right; the declared change now crosses on the two-way row with Shared services management. |
+| pt3-043.4 | Can live with | candidate (retire, no replacement) | The OpenAPI document is generated from the implementation, so a difference from the approved contract is stale documentation reported as a finding, not a stop. A team that adopts a blocking contract check gets `pt.declined.blocking-check-failed`; this fits the Technical Team offering checks rather than policing. |
+| Conflict A1 (mgmt3-040, tech3-033) | Can live with | CI/CD practices & pipeline tooling side | Same position as mgmt3-040: the notice starts in CI/CD practices & pipeline tooling at both ends, and the Technical row at line 295 changes to match the tool designs. The condition under which I could accept the Project management side is stated under mgmt3-040. |
+
+## Cross-team conflicts
+
+1. **Where the late-tooling notice starts (A1, mgmt3-040).** This is still open between `mgmt-shared-operations` (Project management) and this agent (CI/CD practices & pipeline tooling); `tech-team-management` has not given a view on Project management's side. Files: `.claude/agents/mgmt-shared-operations.md`, `.claude/agents/tech-team-management.md`. What it changes: a context-map row on both maps and where the C-16 outcome lands. No journey stage and no capability owner change.
+2. **Edge for the Q-085 finding (tech3-028).** `bss-data-management-security` prefers no edge, and this agent wants an edge shaped like the existing ones. What it changes: none of a journey's stages, a capability's owner or a specification's outcome; only one graph edge. If this round does not settle it, park it in the Technical domain map's open questions.
