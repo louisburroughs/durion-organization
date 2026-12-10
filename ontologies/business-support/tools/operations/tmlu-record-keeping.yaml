@@ -239,6 +239,44 @@ operations:
     open: true
     open_note: "What closing does to the record, and what becomes of the record of a member who transfers, are not decided (contract open question 6)."
 
+  - id: "bss:operation/tmlu-record-keeping/hand-over-tmlu-original"
+    purpose: "Hand the original of a member's TMLU to Governance once a termination case concerning that member has started, and record the fact of the hand-over."
+    kind: command
+    when_to_use: >-
+      Use it when the team learns that a termination case concerning one of its members has started and the
+      original of the member's TMLU is needed (open register 2, CONFIRMATIONS point 2: each team keeps its own
+      originals; Governance receives an original only when a termination case starts, from the member's team).
+    when_not_to_use: >-
+      Never before a termination case concerning the member has started: the original stays in the team. It passes
+      the original to Governance only, never to another team or capability, and changes nothing of the member's
+      employment. Who stores it in Governance (the person covering the governance role) is Governance's side.
+    inputs:
+      - fact: "That a termination case concerning a Business Support Team member has started and the original of the member's TMLU is needed"
+        from: "mgmt:subdomain/employment-separation"
+        personal_data: true
+        required: always
+        note: "From the Management Team (mgmt:journey/termination-tmlu-custody). No context-map row brings the request to the team's own Responsibilities & TMLUs (contract open question 1)."
+    outputs:
+      - fact: "The original TMLU record of the member concerned"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+      - fact: "That the original went to Governance for a termination case, and when"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: true
+    preconditions: [4]
+    guarantees: [2, 7, 10]
+    errors:
+      - "bss.not-found.own-tmlu-record-not-found"
+      - "bss.not-permitted.own-tmlu-content-stays-in-team-records"
+    permission: "bss:permission/tmlu-record-keeping/hand-over-tmlu-original"
+    callers:
+      roles:
+        - "bss:role/bss-tmlu-record-keeper"
+      ai_agent: none
+      on_behalf_of: required
+    open: true
+    open_note: "The rule is settled (contract guarantee 10; open register 2, CONFIRMATIONS point 2). Open: the context-map rows for the request in and the original out (contract open question 1), and whether the team keeps a copy (contract open question 7). Operation name chosen by bss-team-management (draft name)."
+
   - id: "bss:operation/tmlu-record-keeping/record-legal-hold"
     purpose: "Record that a legal hold is applied to, or lifted from, TMLU records the team keeps."
     kind: command
@@ -316,7 +354,7 @@ events: []
 
 open_questions:
   - "No event is written: no context-map row or cross-domain contract links the team's own Responsibilities & TMLUs with Records management & retention or with Governance (contract open question 1)."
-  - "No operation hands an original to Governance for a termination case: when and how custody passes is not decided (contract open question 7); the contract stops on bss.undecided.own-original-tmlu-custody."
+  - "hand-over-tmlu-original was added for open register 2, CONFIRMATIONS point 2 (the team keeps its originals and hands one to Governance only when a termination case starts); bss.undecided.own-original-tmlu-custody is no longer raised. Its permission, access capability and lexicon entry need generate_tools.py. Governance's receiving side is mgmt:operation/member-tmlu-record-keeping/hand-over-member-tmlu-original for the Management Team's own records only; no Management operation receives a Business Support original yet (mgmt-strategy-governance)."
   - "Two operations were added by the open register (bss-092): read-commitment-facts (capacity and availability to Work-to-commitment matching, contract guarantee 8) and record-delivered-work-evidence (contract guarantee 9). Which facts beyond capacity and availability count is still not listed (contract open question 8). Their permissions, access capabilities and lexicon entries need generate_tools.py."
   - "Every command but the fact check is closed to unattended AI agents although the mode is deterministic: the rules that would let it run by rule alone are not recorded."
   - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."

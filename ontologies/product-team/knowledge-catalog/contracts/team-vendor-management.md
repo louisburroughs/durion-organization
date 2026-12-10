@@ -26,6 +26,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-082)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-088)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Team vendor management: capability contract
@@ -125,7 +126,7 @@ For the steward:
 
 Parked:
 
-2. **How the signed contract reaches this subdomain**: settled in part (Finance 12): the signature result goes to Outside service contracting, which passes the signed contract on inside the subdomain, and a provider becomes a team vendor only once signed. No context-map row yet carries the result from the signer. Needs agreement from `bss-legal` and `mgmt-strategy-governance`.
+2. Settled (Finance 12; checked in open register 2, confirmation 16): the signature result goes to Outside service contracting, which passes the signed contract on inside the subdomain, and a provider becomes a team vendor only once signed. The result comes back on the two-way rows already drawn to Business Support (signature within the limit) and to the Management Team (above-limit signature).
 3. **Who else may read the team's vendor record** (Contract support, Procurement, Product succession & continuity, Payables): no context-map row carries it.
 4. **What a performance review tests and how often.**
 5. **The retention period for vendor and purchase records**, and the jurisdictions it depends on (US federal and the states involved, which are not listed; Canada).

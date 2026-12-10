@@ -185,7 +185,6 @@ operations:
     guarantees: [2, 3, 4, 8]
     errors:
       - "bss.declined.vendor-assessment-result-not-accepted"
-      - "bss.undecided.vendor-non-conformance-handling"
       - "bss.undecided.vendor-security-requirements-handover-message"
     permission: "bss:permission/vendor-security-requirements/approve-vendor-assessment-result"
     callers:
@@ -199,7 +198,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment result, before it is passed to the team that asked."
     open: true
-    open_note: "Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms; no context-map row carries it to the team or to Contract support yet (contract open question 2); what follows a result of not met beyond recommended terms is open (open question 3)."
+    open_note: "Decided (Data Management & Security 12): the result reaches the team before it chooses and contract drafting as recommended terms; no context-map row carries it to the team or to Contract support yet (contract open question 2). Decided (Legal 3): a result of not met is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying (contract guarantee 9); the approval signs off the result, not the purchase."
 
   - id: "bss:operation/vendor-security-requirements/read-vendor-security-requirements"
     purpose: "Read the published vendor security requirements, the ones that bear on a vendor contract, or an approved assessment result."
@@ -211,7 +210,8 @@ operations:
     when_not_to_use: >-
       It never returns a draft or an unapproved result. It is not a statement that a
       vendor meets the requirements, and it does not say whether a contract may be signed.
-      For a customer or partner contract, whether it applies is not decided.
+      It does not apply to a customer or partner contract whose counterparty is not a vendor
+      (Legal 2: vendor security applies to vendors only).
     inputs:
       - fact: "The contract request"
         from: "bss:subdomain/contract-support"
@@ -234,7 +234,7 @@ operations:
       - "bss.not-ready.vendor-security-requirements-not-approved"
       - "bss.not-ready.vendor-assessment-result-not-approved"
       - "bss.not-found.no-vendor-security-requirement-published"
-      - "bss.undecided.vendor-security-requirements-for-non-vendor-contract"
+      - "bss.declined.vendor-security-requirements-for-vendors-only"
       - "bss.undecided.vendor-security-requirements-handover-message"
     permission: "bss:permission/vendor-security-requirements/read-vendor-security-requirements"
     callers:

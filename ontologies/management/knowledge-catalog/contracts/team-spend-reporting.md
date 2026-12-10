@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 16)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
 ---
 
 # Team spend reporting: capability contract
@@ -106,7 +107,7 @@ Edges to other capabilities of the journey *Advising a team on its budget* (`bss
 1. Supplier spend is in the report (Finance & Investor Relations 1). The context-map rows still name expense and company-card spend only, and the graph has Team purchase payment only `precedes` this capability; both need updating.
 2. *Partly settled* (Finance 8; Team Management 11; Talent Development other 16): each team's agreed budget is written to the books, and the report reads it there (precondition 3). Still open: what is reported for a team that has not yet registered an agreed budget; `mgmt.undecided.team-budget-not-available-for-spend-report` now marks only that case.
 3. The schedule and the period, and spend of a period that is not closed (entry, open question 3). The funding envelope contract's `mgmt.not-ready.period-not-closed` is not reused here because no source says a spend report waits for the close.
-4. *Settled (conflict 5):* Financial Advisory gets the report from the team with its request for advice, not from Payables; no row or cross-domain contract is needed. `bss:catalog/contract/budget-planning-advice` takes the draft budget and the product results as inputs, not the spend report; that is for `bss-financial-advisory`.
+4. *Settled (conflict 5):* Financial Advisory gets the report from the team with its request for advice, not from Payables; no row or cross-domain contract is needed. Anyone other than the team who asks Payables for it is refused (`mgmt.not-permitted.spend-report-to-other-than-the-team`, which replaces the retired `mgmt.undecided.spend-report-readers`; open register 2, Confirmation 16). `bss:catalog/contract/budget-planning-advice` takes the draft budget and the product results as inputs, not the spend report; that is for `bss-financial-advisory`.
 5. Whether the minimum personal data in a report ever includes who claimed or spent (entry, open question 5). The personal-data cells stay flagged until it is reviewed.
 6. The Management Team's own report crosses from Finance & Investor Relations to Team Management with no context-map row (entry, open question 6).
 7. Precondition 1 names a capability with no catalog entry yet (Team and consolidated bookkeeping); its code here is the one the funding envelope contract already uses.

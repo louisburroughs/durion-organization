@@ -82,8 +82,8 @@ Codes are defined in [`errors.md`](errors.md); raised by the capability contract
 | When | Code | What the other side does next |
 | --- | --- | --- |
 | The team asks for its spend report and none has been issued for that period | `mgmt.not-found.spend-report-not-issued` | Asks again once the report has been issued |
-| The team's budget is not available to set the spend against | `mgmt.undecided.team-budget-not-available-for-spend-report` | Open; the question is raised with the steward |
-| A spend report of the team is asked for by someone other than that team | `mgmt.undecided.spend-report-readers` | Open; the team's own report stays available to it |
+| The team has not yet registered an agreed budget in its books (conflict 6 settles where it is registered; what is reported before then is open) | `mgmt.undecided.team-budget-not-available-for-spend-report` | Open; the question is raised with the steward |
+| A spend report of the team is asked for by someone other than that team | `mgmt.not-permitted.spend-report-to-other-than-the-team` (draft name; replaces the retired `mgmt.undecided.spend-report-readers`, conflict 5) | Asks the team, which may share its report; the team's own report stays available to it |
 
 ## Links
 

@@ -12,18 +12,20 @@
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Management 10: a TMLU review or direct
 #          renegotiation comes before an unfulfilled commitment is escalated; coaching is never a condition);
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6);
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
-# Not specified because undecided: when a failed consensus counts as a persistent deadlock; which steps must come
-#          first for a matter that is neither a hiring decision nor an unfulfilled commitment; how the members decide to escalate; what an escalation
-#          holds; what happens when the team resolves the issue itself after escalating. See Open questions in
-#          capabilities/deadlock-escalation.md.
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7: direct
+#          discussion and consensus facilitation come before escalation; any member may escalate once facilitation
+#          has failed), carried through 10 December 2026 (open-register-2/CONFIRMATIONS.md, point 16)
+# Not specified because undecided: what an escalation holds; what happens when the team resolves the issue itself
+#          after escalating. See Open questions in capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
   Taking an issue that stays unresolved after direct discussion, renegotiation, facilitation and conflict coaching
   to the Management Team.
 
   Scenario: An issue the team cannot resolve by consensus is taken to the Management Team
     Given the team has sought consensus on a matter and has not reached it
-    And the team's members have decided to escalate the unresolved issue
+    And Business Support's consensus facilitation has been tried and consensus is still not reached
+    And a member of the team has decided to escalate the unresolved issue
     When the Team governance liaison submits the escalation to the Management Team
     Then the issue is with Governance for resolution
     And the issue stays undecided in the team
@@ -35,6 +37,14 @@ Feature: Deadlock escalation
     When the hiring decision is to be taken to the Management Team
     Then it is not escalated
     And it goes to Business Support's consensus facilitation first
+
+  # Management decisions steward survey, Strategy & Governance 7.
+  Scenario: Any member may escalate a matter once consensus facilitation has failed
+    Given the team has not reached consensus on a matter that is not a reserved matter
+    And Business Support's consensus facilitation has been tried and consensus is still not reached
+    When one member of the team decides to escalate the matter
+    Then the matter is taken to the Management Team
+    And it stays undecided in the team
 
   Scenario: The outcome of an escalated hiring decision returns the matter to the team
     Given a hiring decision of the team has been escalated to the Management Team
@@ -52,7 +62,7 @@ Feature: Deadlock escalation
 
   Scenario: A drafted escalation is not an escalation
     Given an AI agent has assembled the record of steps already taken and drafted the escalation
-    And the team's members have not decided to escalate
+    And no member of the team has decided to escalate
     When the draft is ready
     Then nothing is taken to the Management Team
 

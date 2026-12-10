@@ -14,8 +14,10 @@
 # Decided in Data Management & Security 7 (ontologies/business-support/domain-models/decisions-steward-survey.md):
 # a breach notice is approved in Privacy and data protection; only public messages are approved here.
 # Not covered, because undecided: who approves (the Brand and
-# communications steward or the CEO); how the two halves of the disclosure gate combine; whether a team may
-# adapt the approved message; correction of a released message; what law requires of a breach notice.
+# communications steward or the CEO); how the two halves of the disclosure gate combine; correction of a
+# released message; what law requires of a breach notice.
+# Decided in Strategy & Governance 10 (decisions-steward-survey.md), carried by
+# ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16): the approved outside message governs.
 # See Open questions in capabilities/emergency-communications-coordination.md.
 # The approval in the second scenario rests on the capability's candidate mode (AI-assisted), which is not agreed.
 Feature: Emergency communications coordination
@@ -38,6 +40,13 @@ Feature: Emergency communications coordination
     When the message is to reach the product's customers
     Then the approved message is passed to the product's Product Team
     And the team delivers it to its own customers
+
+  Scenario: The approved outside message governs in an emergency
+    Given an emergency has been declared
+    And an outside message for a product's customers has been approved
+    When the Product Team wants to change or add to the message
+    Then the team delivers the approved message as approved
+    And the change leaves only once it is approved here as a new draft and has passed the disclosure gate
 
   Scenario: Outside a declared emergency nothing is approved here
     Given no emergency has been declared
