@@ -19,6 +19,8 @@ sources:
   - pt:catalog/contract/innovation-sharing
   - tech:catalog/policy/tools-development-sandboxes-are-non-production
   - mgmt:catalog/policy/ip-assignment-reserved-to-the-management-team
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-044)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-042)
 ---
 
 # Innovation generalization

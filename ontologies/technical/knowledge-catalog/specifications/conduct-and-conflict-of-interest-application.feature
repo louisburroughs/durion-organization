@@ -78,6 +78,18 @@ Feature: Conduct and conflict-of-interest application
     Then the handling of the stake is neither judged nor recorded
     And when the stake is disputed the handling is judged and recorded
 
+  Scenario: A disputed stake goes to Governance's intake
+    Given a member's interest in a matter the team is deciding has been raised
+    When the stake is disputed
+    Then the stake goes to Governance's intake in the Management Team
+    And no error is raised in the team, because no refusal arises
+
+  Scenario: Outside a selection a member who declares an interest stands aside under the one shape
+    Given a matter other than a selection is before the Technical Team for a consensus decision
+    And Governance's conflict-of-interest rule is not yet recorded
+    When a member declares an interest in the matter
+    Then the member stands aside and the other members decide by consensus
+
   Scenario: No AI agent declares an interest or stands aside for a member
     Given a matter is before the Technical Team for a consensus decision
     When an AI agent is asked to declare an interest or to stand aside on a member's behalf

@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 10)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
 ---
 
 # Budget tracking and variance: capability contract
@@ -50,8 +51,9 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | The comparison | Actuals against the agreed budget for the period, with the variances | Team budget & P&L; Team finance steward; the Product Team | Open, following the spend report |
 | The stated need set against the budget | The need, its cost, and whether what remains of the agreed budget, worked out from the latest actuals, covers it (covers / does not cover); a shortfall is made known (Finance 8 and 9) | The Product Team, for the stages of the journey that follow; Team finance steward | no |
 | A recorded deferral or refusal | That the team deferred or refused a need it could not cover (Finance 9) | Team budget & P&L | no |
+| A funding request for a running team's shortfall | The stated need, its cost and the shortfall (Finance 9; pt-055) | Product portfolio management (Management Team), as the event `pt:event/budget-tracking-and-variance/extra-funding-requested` under the two-way cross-domain contract `pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests`, on the row "Funding requests; the decision back" (pt2-027) | no |
 
-Nothing leaves the team from this capability. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
+Apart from the funding request, nothing leaves the team from this capability. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
 
 ## Preconditions
 

@@ -93,7 +93,7 @@ Edges to capabilities of `tech:journey/first-tmlu-agreement` only.
 2. How a team's question arrives (entry, open question 2).
 3. How a question the procedures do not answer reaches Governance and how the answer returns; no context-map row flows that way (entry, open question 3).
 4. What makes a case unusual (entry, open question 4). An uncertain case passes to a person with no stop (steward survey, Coaching & Advice 7).
-5. Questions from the Technical Team and the Management Team (entry, open question 5). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
+5. Closed (decisions row bss-065; open register 2, bss2-008): questions from the Technical Team and the Management Team arrive on the drawn row and are answered as a Product Team's (entry, open question 5). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6).
 6. Whether explanations and questions are kept, where, for how long, and as personal data of whom (entry, open question 6).
 7. What happens when the procedures change (entry, open question 7).
 8. A person in the TMLU facilitator role reviews the AI's explanation (steward survey, Coaching & Advice 7); whether before or after it reaches the team follows the capability's mode, which is a candidate. Any law on AI use in employment matters is open (entry, open question 8).

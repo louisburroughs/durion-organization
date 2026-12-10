@@ -23,6 +23,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 6)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 14)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-071)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
 ---
 
 # Agreed price and plan handover: capability contract
@@ -88,8 +90,8 @@ Edges to capabilities of `pt:journey/price-and-plan-change`.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Billing service configuration (Product Team) | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Only plans and prices the team has agreed are handed over (precondition 1) |
-| Billing service configuration (`mgmt:capability/billing-service-configuration`) | requires | Billing service configuration (Product Team) | Revenue collection & billing operations configures what the team hands over (steward survey, Go-to-Market 5). Replaces the earlier `parallel_with` |
+| Agreed price and plan handover | requires | Consensus decision-making (`pt:capability/consensus-decision-making`) | Only plans and prices the team has agreed are handed over (precondition 1) |
+| Billing service configuration (`mgmt:capability/billing-service-configuration`) | requires | Agreed price and plan handover (Product Team) | Revenue collection & billing operations configures what the team hands over (steward survey, Go-to-Market 5). Replaces the earlier `parallel_with` |
 | Subscription order handling (`pt:capability/subscription-order-handling`) | requires | Billing service configuration (`mgmt:capability/billing-service-configuration`) | An order is activated only on a plan and price configured in the billing service. Replaces the earlier `requires` on this capability |
 | Billing service configuration (Product Team) | precedes | Revenue expectation forecasting (`pt:capability/revenue-expectation-forecasting`) | Stage 6 before stage 8; the forecast rests on the prices and plans the team set, not on the configuration |
 
