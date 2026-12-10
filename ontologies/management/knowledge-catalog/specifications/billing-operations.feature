@@ -47,17 +47,19 @@ Feature: Billing operations
     Given a customer starts a subscription within the approved offering
     When the first fee is collected by card on file or prepayment
     Then no person confirms the fee
-    And no separate cap is applied
+    And the fee is no higher than the highest first-period price in the approved offering
 
   Scenario: A start outside the approved offering goes to a person
     Given a customer starts a subscription outside the approved offering
     When the first fee is to be collected
     Then the charge is held for a person to confirm
 
-  Scenario: A charge above the optional cap is held for a person
-    Given the owner of billing has set a cap in billing service configuration
-    When a charge above the cap is to be collected
-    Then the charge is held for a person to confirm
+  # Rests on The Board's P-30 (third open register, item mgmt3-074, 10 December 2026, draft):
+  # the cap is the highest first-period price in the approved offering; no dollar figure.
+  Scenario: A first fee above the highest first-period price is held for a person
+    Given the cap held in billing service configuration is the highest first-period price in the approved offering
+    When a first fee above the cap is to be collected
+    Then the charge is held for a person to decide
 
   Scenario: Sales tax on a billed fee is handled by the billing provider
     Given a fee is invoiced through the standard billing service

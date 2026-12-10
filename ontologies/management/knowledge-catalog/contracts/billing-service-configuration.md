@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-30, P-35)
 ---
 
 # Billing service configuration: capability contract
@@ -61,7 +62,7 @@ The data in the billing service (customers' identities and payment records) is n
 3. For a change to be in effect: a role holder has approved the prepared change ("A configuration change takes effect only once a role holder has approved it"; rests on the capability's candidate mode).
 4. For a new plan to go live: its sales tax treatment has been set here ("A new plan's sales tax treatment is set before the plan goes live"; Finance & Investor Relations 13).
 5. For a correction of a sales tax difference: Tax & statutory filings has decided the difference (Finance & Investor Relations 13).
-6. For billing of a product being wound down to end: its unused prepayments have been refunded (Finance & Investor Relations 7), and customers were given notice 60 days before the end date (P-35, draft).
+6. For billing of a product being wound down to end: its unused prepayments have been refunded (Finance & Investor Relations 7).
 
 ## Guarantees
 

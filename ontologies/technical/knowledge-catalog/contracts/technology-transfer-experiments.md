@@ -23,6 +23,7 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Experimentation & Innovation 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-053)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-041)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043; P-78)
 ---
 
 # Technology transfer experiments: capability contract

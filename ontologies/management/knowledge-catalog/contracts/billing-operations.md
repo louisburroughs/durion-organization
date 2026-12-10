@@ -25,6 +25,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-30)
 ---
 
 # Billing operations: capability contract

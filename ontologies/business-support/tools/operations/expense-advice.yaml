@@ -183,7 +183,7 @@ operations:
       moment: before_effect
       what_is_approved: "That what is passed to Sourcing & purchasing advice is only the budget line and amount the team shared with its request; never the team's purchase."
     open: true
-    open_note: "What passes, when and on whose say is decided (third open register, bss3-034): only the budget line and amount the team shares with its request; nothing automatically. Still open: whether the other teams' budgets pass over this row too (cross-domain contract, open question 5). It is not a stage of this journey; the journey only leads to sourcing advice."
+    open_note: "What passes, when and on whose say is decided (third open register, bss3-034): only the budget line and amount the team shares with its request; nothing automatically. Still open: whether the other teams' budgets pass over this row too (cross-domain contract, open question 4). It is not a stage of this journey; the journey only leads to sourcing advice."
 
   - id: "bss:operation/expense-advice/list-expense-advice"
     purpose: "List the expense advice given, for the review afterwards."

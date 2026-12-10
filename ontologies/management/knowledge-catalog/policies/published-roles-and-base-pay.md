@@ -43,3 +43,5 @@ The Management Team determines the roles and their base pay and publishes them o
 [^2]: Same file, Decisions from review, "Does the hiring and pay model change by country?" and "Do the South Carolina rates carry over to other countries?".
 [^3]: Same file, Human Resources, Talent retention row.
 [^4]: Same file, Decisions from review, "How can team members earn more than base pay?".
+[^5]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, P-41 (mgmt3-081), The Board, 10 December 2026.
+[^6]: Same file, R-33 (mgmt3-111), The Board, 10 December 2026.

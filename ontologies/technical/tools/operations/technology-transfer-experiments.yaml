@@ -48,13 +48,13 @@ operations:
       - fact: "What is transferred"
         from: "open"
         personal_data: false
-        required: open
-        note: "Open: whether a product's application or data may be used (contract open question 3)."
+        required: always
+        note: "Its data: only synthetic or made-up data and the Technical Team's own test accounts (The Board, P-78). Open: where it comes from, and whether a copy of a product's own application may be used (point to confirm; contract open question 3)."
       - fact: "The declared mandatory change and its fixed date"
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: conditional
-        note: "When the trial is for a mandatory change. Open: no context-map row carries it here (contract open question 4)."
+        note: "When the trial is for a mandatory change. Carried on the two-way row with Shared services management (tech3-043, third open register)."
       - fact: "The replacement vendor or component"
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
@@ -70,6 +70,7 @@ operations:
       - "tech.not-ready.no-migration-method-to-try"
       - "tech.not-ready.trial-sandbox-not-available"
       - "tech.declined.trial-outside-tools-development-sandbox"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.declined.running-or-tracking-a-mandatory-change"
       - "tech.declined.outside-technology-transfer-experiments"
@@ -87,7 +88,7 @@ operations:
       moment: before_effect
       what_is_approved: "The judgement of the trial result, before the trial is recorded as judged or the method shown as tried."
     open: true
-    open_note: "Contract open questions 3 and 4: what is transferred and with what data, and how the declared change and the replacement vendor reach this subdomain."
+    open_note: "Contract open questions 3 and 4: where what is transferred comes from (its data is decided, P-78; a copy of a product's own application is a point to confirm), and how the replacement vendor reaches this subdomain (the declared change comes on the two-way row with Shared services management, tech3-043)."
 
   - id: "tech:operation/technology-transfer-experiments/approve-trial-result"
     purpose: "Record the Portability method steward's judgement of a trial result, so that the judged trial is held with the method it tried."
