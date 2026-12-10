@@ -33,7 +33,7 @@ Promises a Product Team that has lost most of its people that members are chosen
 | That a Product Team has lost most of its people | A fact about a team. Open: what "most" means and who reports it | Open (Product portfolio management in the candidate journeys) | no | always |
 | What remains of the team | Which responsibilities and product knowledge are still covered, and by how many members | Product succession & continuity (Product Team); held there | yes (it concerns the remaining members) | always |
 | The technical skills the product needs | Roles and skills, naming no person | Chief technology officer (contributing role) | no | always |
-| Members available for transfer | That a member of the Technical Team is ready and available. Open: no context-map row carries it to the Management Team | Advancement & transfer pathways (Technical Team); held there | yes | when a member is sought by transfer |
+| Members available for transfer | The counts-and-consent view Transfer candidate availability gives a selecting team, for a team that has lost most of its people; the member must agree (Human Resources 10); it never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle). The row from Transfer candidate availability to Product portfolio management is to be drawn | Advancement & transfer pathways (Technical Team; `tech:capability/transfer-candidate-availability`); held there | yes | when a member is sought by transfer |
 
 ## Outputs
 

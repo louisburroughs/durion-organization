@@ -22,11 +22,13 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-081)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Service Management 6)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-21, C-22)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-051, Q-111)
 ---
 
 # Service agreement management: capability contract
 
-Promises Business Support's Service catalog & service levels that when Business Support has decided to change or end one of its services, the service agreement for it is changed or withdrawn by agreement of both sides, and that the agreement in force is always the last one both sides agreed. Limited to `bss:journey/service-change-or-retirement`, stage 3.
+Promises Business Support's Service catalog & service levels that when Business Support has decided to change or end one of its services, the service agreement for it is changed or withdrawn by agreement of both sides, and that the agreement in force is always the last one both sides agreed. Written for `bss:journey/service-change-or-retirement`, stage 3; the second confirmation cycle (10 December 2026) added first agreements (Q-111), renewal on a fixed term (The Board, C-21) and realignment at once when a service standard changes (The Board, C-22), from `mgmt:journey/service-agreement-lifecycle`.
 
 ## Inputs
 
@@ -38,6 +40,10 @@ Promises Business Support's Service catalog & service levels that when Business 
 | Service catalog owner's agreement | That the providing side agrees the changed or withdrawn agreement | Service catalog owner (Business Support) | no | always |
 | The Technical Team's service levels and agreement | For a Technical Team service: the service levels the Technical Team drafted and its agreement as a party (Shared Operations 10) | Technical Team, over the "Service agreements" row with Shared services management. Which Technical Team subdomain is open | no | for a Technical Team service |
 | A lasting shortfall | That a service performance review found a shortfall that lasts (Shared Operations 11) | Service performance review (`mgmt:capability/service-performance-review`, same subdomain) | no | when a review found one |
+| The providing team's drafted service levels | For a new service, the levels the providing team drafted (Shared Operations 10); a Business Support level published before the agreement is in force is marked provisional (Q-111) | Service catalog & service levels (Business Support), or Packaging & dissemination (Technical Team; mgmt-076, tech-081) | no | for a first agreement |
+| The result of the service standards check | That a new service's check against the service standards is finished (Service Management 5) | Service standards alignment (same subdomain) | no | for a first agreement |
+| The renewal term | The fixed term on which an agreement renews (The Board, C-21) | Open: the term length is policy content, not set (Q-076) | no | for a first agreement and each renewal |
+| The changed service standard | A service standard Standards has changed, which an existing agreement must meet at once (The Board, C-22) | Standards (Management context map, Standards to Shared services management, "Service standards") | no | when a service standard changes |
 
 No fact about a person is an input or an output.
 
@@ -47,7 +53,9 @@ No fact about a person is an input or an output.
 | --- | --- | --- | --- |
 | The changed service agreement | The agreement for the service as both sides agreed it after the change | Service catalog & service levels (Business Support), over the "Service agreements" row | no |
 | The withdrawn service agreement | That the agreement for the service has ended, by agreement | Service catalog & service levels (Business Support), over the same row | no |
-| The service agreement in force | The last agreement both sides agreed for a service | Anyone who asks (for example Service level definition, which keeps levels in step with it) | no |
+| The service agreement in force | The last agreement both sides agreed for a service; for a first agreement, also sent to the providing team when it is made (Q-111) | Anyone who asks (for example Service level definition, which keeps levels in step with it); Service catalog & service levels, or Packaging & dissemination, when a first agreement is made | no |
+| The renewed service agreement | That an agreement renewed at the end of its fixed term (The Board, C-21) | The providing team (Service catalog & service levels, or Packaging & dissemination) | no |
+| The realigned service agreement | The agreement as changed at once to meet a changed service standard (The Board, C-22) | The providing team, which brings its service levels into step | no |
 
 ## Preconditions
 
@@ -56,6 +64,7 @@ No fact about a person is an input or an output.
 3. For a withdrawal or change that would move a responsibility a decision from review assigned: the steward has decided it (Service Management 6; scenario "Nothing that moves a responsibility is withdrawn before the steward decides").
 4. For recording a change or a withdrawal: both the Shared services agreement owner and the Service catalog owner have agreed it (graph description "Agreeing"; mode reason; two-way row; scenario "A draft is not an agreement").
 5. For the first agreement of a new Business Support service: its check against the service standards in Service standards alignment is finished (Service Management 5; scenario "A new service's agreement waits for the service standards check").
+6. For a realignment: Standards has approved and published the changed service standard (scenario "A changed service standard changes an agreement at once").
 
 ## Guarantees
 

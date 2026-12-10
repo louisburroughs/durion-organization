@@ -187,7 +187,7 @@ operations:
         from: "tech:subdomain/advancement-transfer-pathways"
         personal_data: true
         required: conditional
-        note: "When a first member is sought by transfer. Open: no context-map row carries it to the Management Team."
+        note: "When a first member is sought by transfer: Transfer candidate availability gives Product portfolio management the same counts-and-consent view it gives a selecting team, on a new row from Transfer candidate availability to Product portfolio management (to be drawn); the member must agree (Human Resources 10). It never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle)."
     outputs:
       - fact: "The first member chosen"
         to: "mgmt:subdomain/product-portfolio-management"
@@ -291,4 +291,4 @@ open_questions:
   - "No event is defined for a person chosen, for the formation of the first members or for a notice to Business Support: no cross-domain contract and no context-map row carries them."
   - "The funding envelope is named as an input fact; the cross-domain contract for it is owned on the Capital planning side."
   - "The proposal comes from a Product Team on the row 'Proposals for new products or ontologies; decisions on new ventures, succession and failure'; no cross-domain contract on that row exists yet."
-  - "Members available for transfer are named as an input fact; the Technical context map sends them to Product Teams and Business Support only."
+  - "Members available for transfer are an input fact: the counts-and-consent view from Transfer candidate availability, on a new row to Product portfolio management (Q-126; C-29). The member transfer hand-over runs for every agreed move the member consents to, its receiver the team the member joins. No event is defined yet."

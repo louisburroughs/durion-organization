@@ -26,12 +26,13 @@ sources:
   - mgmt:catalog/specification/trade-compliance-programme
   - mgmt:catalog/policy/trade-compliance-programme-and-screening-sit-in-compliance
   - mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening
+  - mgmt:catalog/contract/compliance-to-sales-customer-contracts-trade-screening
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 15)
 ---
 
 # Trade-compliance programme and product classification for a Product Team: cross-domain contract
 
-What a Product Team may expect of the trade-compliance programme Compliance publishes: the programme and the guidance to classify its own product, and a place in Compliance where the classification it hands back is held for screening. This contract covers the **programme and classification** half of the row; the screening half is governed by [`compliance-to-product-engineering-trade-compliance-programme-and-screening`](compliance-to-product-engineering-trade-compliance-programme-and-screening.md), whose open question 3 left this half to the programme's own run.
+What a Product Team may expect of the trade-compliance programme Compliance publishes: the programme and the guidance to classify its own product, and a place in Compliance where the classification it hands back is held for screening. This contract covers the whole of the Product engineering row: the programme, and the product's classification back. Under the second confirmation cycle (Q-032, 10 December 2026) the screening of a customer is on its own row, Compliance to Sales & customer contracts, governed by [`compliance-to-sales-customer-contracts-trade-screening`](compliance-to-sales-customer-contracts-trade-screening.md); the earlier screening contract on this row is retired, and the row's label narrows to "Trade-compliance programme" (work item W-04, both maps, for the cartographer).
 
 ## Context-map link realized
 
@@ -98,7 +99,7 @@ Codes are raised by the capability contract `mgmt:catalog/contract/trade-complia
 
 ## Open questions
 
-1. One context-map row is realized by two contracts (screening; programme and classification). Whether the row should be split in the maps, or the two contracts merged, is for the steward.
+1. *Settled (second confirmation cycle, Q-032, 10 December 2026):* the row is split; screening is on the Sales & customer contracts row and its own contract, and this contract alone realizes the Product engineering row, labelled "Trade-compliance programme". Whether the label should also name "each product's classification back" is for the cartographer (the agreed label is "Trade-compliance programme").
 2. *Decided 7 December 2026 (steward survey, Business Support, Legal 15):* Compliance records a team's classification as given, naming the product and the programme version.
 3. What the programme covers and what the guidance contains (capability entry, open questions 1 and 3).
 4. Whether a programme change obliges each team to reclassify, and by when (capability entry, open question 7).

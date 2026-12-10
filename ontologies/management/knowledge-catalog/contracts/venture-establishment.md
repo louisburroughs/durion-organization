@@ -36,7 +36,7 @@ Promises a newly authorized venture that it is stood up as a product with its ma
 | The proposal the venture is built from | The proposal for a new product or ontology. Open: whether the proposers are named in it | New product & ontology proposals (Product Team) | no | always |
 | The funding envelope | The funding set for the venture's product and team | Capital planning | no | always |
 | The technical skills the first members need | Roles and skills, naming no person | Chief technology officer (contributing role) | no | always |
-| Members available for transfer | That a member of the Technical Team is ready and available. Open: no context-map row carries it to the Management Team | Advancement & transfer pathways (Technical Team); held there | yes | when a first member is sought by transfer |
+| Members available for transfer | The counts-and-consent view Transfer candidate availability gives a selecting team; the member must agree (Human Resources 10); it never replaces a running team's own selection (Q-126; C-29, The Board, second confirmation cycle). The row from Transfer candidate availability to Product portfolio management is to be drawn | Advancement & transfer pathways (Technical Team; `tech:capability/transfer-candidate-availability`); held there | yes | when a first member is sought by transfer |
 | That the team runs itself | A fact about a team: it can reach consensus (Strategy & Governance 12) | The team itself | no | to end |
 
 ## Outputs
