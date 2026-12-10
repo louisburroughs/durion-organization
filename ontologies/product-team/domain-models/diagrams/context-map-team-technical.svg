@@ -192,11 +192,11 @@
 <g id="node37" class="node">
 <title>m11</title>
 <path fill="none" stroke="#b0413e" d="M1115,-240.5C1115,-240.5 876,-240.5 876,-240.5 870,-240.5 864,-234.5 864,-228.5 864,-228.5 864,-159.5 864,-159.5 864,-153.5 870,-147.5 876,-147.5 876,-147.5 1115,-147.5 1115,-147.5 1121,-147.5 1127,-153.5 1127,-159.5 1127,-159.5 1127,-228.5 1127,-228.5 1127,-234.5 1121,-240.5 1115,-240.5"/>
-<text text-anchor="middle" x="995.5" y="-224.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">pipeline tooling, CI checks;</text>
-<text text-anchor="middle" x="995.5" y="-207.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">lessons from release incidents</text>
-<text text-anchor="middle" x="995.5" y="-190.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">back (DevOps capacity planning</text>
-<text text-anchor="middle" x="995.5" y="-173.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">reaches the reliability and</text>
-<text text-anchor="middle" x="995.5" y="-156.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">observability practices …</text>
+<text text-anchor="middle" x="995.5" y="-224.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">pipeline tooling, CI checks</text>
+<text text-anchor="middle" x="995.5" y="-207.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">and release practice (Q&#45;126);</text>
+<text text-anchor="middle" x="995.5" y="-190.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">lessons from release incidents</text>
+<text text-anchor="middle" x="995.5" y="-173.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">back (DevOps capacity planning</text>
+<text text-anchor="middle" x="995.5" y="-156.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#8f3431">reaches the reliability and …</text>
 </g>
 <!-- s_devops&#45;&gt;m11 -->
 <g id="edge21" class="edge">

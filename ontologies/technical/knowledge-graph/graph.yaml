@@ -3687,7 +3687,6 @@ nodes:
           roles: ["tech:role/technology-researcher", "tech:role/innovation-generalizer", "tech:role/innovation-disseminator"]
         - name: "Licence and vendor check for the trial"
           roles: ["tech:role/sourcing-analyst", "bss:role/vendor-security-liaison"]
-          gap: "Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined (outside-buying limits are a known gap)."
         - name: "Preparation of the experiment sandbox"
           roles: ["tech:role/sandbox-steward"]
         - name: "Running of the experiment"
@@ -14512,10 +14511,11 @@ edges:
     props:
       stage: 2
   - from: tech:journey/mcp-generator-release
-    to: tech:capability/security-policy-incorporation
+    to: tech:capability/mcp-tool-catalog-generation
     type: uses
     props:
       stage: 3
+      basis: "open-register-2 BOARD-ANSWERS.md C-30 item 3; ROUND-3-OUTCOME.md Q-119 (option B)"
   - from: tech:journey/mcp-generator-release
     to: bss:capability/security-policy-and-standards
     type: uses
@@ -16847,6 +16847,12 @@ edges:
     type: uses
     props:
       stage: 3
+  - from: tech:journey/technology-scouting-to-experiment
+    to: bss:capability/vendor-security-requirements
+    type: uses
+    props:
+      stage: 3
+      basis: "open-register-2 BOARD-ANSWERS.md C-27; ROUND-2-OUTCOME.md Q-067, J11: a uses edge only, no typed edge from practical-experimentation or agent-framework-evaluation"
   - from: tech:journey/technology-scouting-to-experiment
     to: tech:capability/sandbox-provisioning
     type: uses
@@ -24142,12 +24148,13 @@ edges:
     props:
       basis: "bss:catalog/contract/security-policy-risk-to-technical-standards-security-policies; tech:catalog/contract/security-policy-incorporation"
       note: "A policy can be incorporated only once Security policy & risk has approved and published it (precondition 1)."
-  - from: tech:capability/mcp-tool-catalog-generation
-    to: tech:capability/security-policy-incorporation
+  - from: tech:capability/tmlu-record-keeping
+    to: mgmt:capability/tmlu-procedure-stewardship
     type: precedes
     props:
-      basis: "ontologies/technical/domain-models/journey-map.md (Releasing an MCP tool catalog generator); ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3); open-register-2 CONFIRMATIONS.md point 16"
-      note: "Stage 2 before stage 3 of tech:journey/mcp-generator-release; mere order. Where the permission-mapping check sits is decided (AI & Agent Engineering 3: MCP tool generation tests each generator version against an approved permission-mapping standard before release); whether this edge is kept, becomes requires, or the stage is redrawn is not named by a decision."
+      condition: "Only when a termination case concerning the member starts: the team hands the original before Governance records custody"
+      basis: "open-register-2 CONFIRMATIONS.md (2); ROUND-2-OUTCOME.md Q-038, W-23; BOARD-ANSWERS.md C-05"
+      note: "From tech:operation/tmlu-record-keeping/hand-over-tmlu-original (a draft Proposal kept, C-05) to mgmt:operation/tmlu-procedure-stewardship/record-original-custody. Same text as the pt: and bss: edges."
   - from: tech:capability/ontology-check-integration
     to: tech:capability/pipeline-ontology-checks
     type: requires

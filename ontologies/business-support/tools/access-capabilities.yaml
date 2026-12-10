@@ -3710,9 +3710,6 @@ access_capabilities:
   described: true
   permissions:
   - bss:permission/vendor-security-requirements-guidance/read-applicable-vendor-security-requirements
-  - bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result
-  - bss:permission/vendor-security-requirements-guidance/approve-vendor-check-result
-  - bss:permission/vendor-security-requirements-guidance/decline-vendor-check-result
   - bss:permission/vendor-security-requirements-guidance/read-vendor-check-result
   basis: owned_by
   roles:

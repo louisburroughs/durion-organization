@@ -38,6 +38,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/above-limit-purchase-decision
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/above-limit-purchase-decision/propose-purchase-review
+  - mgmt:permission/above-limit-purchase-decision/approve-purchase-exception
+  - mgmt:permission/above-limit-purchase-decision/decline-purchase-exception
+  basis: callers
+  roles:
+  - mgmt:role/chief-executive-officer
+  - mgmt:role/corporate-secretary
 - id: mgmt:access/accounting-policy-reading
   label: Reading the accounting policies
   description: Looking up the published treatment of a matter when recording, paying, billing or planning cash.
@@ -373,6 +385,16 @@ access_capabilities:
   - mgmt:role/chief-executive-officer
   - bss:role/marketing-methods-steward
   - pt:role/product-marketer
+- id: mgmt:access/break-glass-access-custody
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/break-glass-access-custody/request-emergency-access-use
+  - mgmt:permission/break-glass-access-custody/approve-emergency-access-use
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/business-model-development
   label: Develop and revise the corporate business model
   description: Draft a revision of the business model, record an approved one and read the model in force.
@@ -1194,6 +1216,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
+- id: mgmt:access/corporate-vendor-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/corporate-vendor-management/record-vendor-escalation
+  - mgmt:permission/corporate-vendor-management/propose-vendor-exit
+  - mgmt:permission/corporate-vendor-management/record-vendor-exit
+  - mgmt:permission/corporate-vendor-management/hand-over-contract-facts
+  basis: owned_by
+  roles:
+  - mgmt:role/corporate-buyer
 - id: mgmt:access/corporate-vendor-relationship
   label: Manage the corporation's vendors
   description: Take a vendor into management, record experience of its service and its performance reviews, and read its record.
@@ -1387,6 +1421,16 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/management-responsibilities-steward
+- id: mgmt:access/device-provisioning-and-lifecycle
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-recovery
+  - mgmt:permission/device-provisioning-and-lifecycle/record-device-not-returned
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/disclosure-policy-application
   label: Applying the disclosure policy to one's own material
   description: Reading the policy and checking one's own outside material against it before bringing it to the gate.
@@ -1824,6 +1868,7 @@ access_capabilities:
   permissions:
   - mgmt:permission/finance-system-configuration/record-configuration-change-test
   - mgmt:permission/finance-system-configuration/withdraw-configuration-change
+  - mgmt:permission/finance-system-configuration/record-preservation-instruction
   basis: owned_by
   roles:
   - mgmt:role/financial-controller
@@ -2323,6 +2368,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/insurance-programme-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/insurance-programme-management/hand-over-condition-required
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/insurance-programme-work
   label: Run the corporation's insurance claims
   description: Notify the insurer of a claim, record the insurer's answer and the cover in force, and read where an insurance claim stands.
@@ -2487,6 +2541,16 @@ access_capabilities:
   roles:
   - mgmt:role/chief-technology-officer
   - bss:role/ip-recorder
+- id: mgmt:access/ip-ownership-and-assignment-approval
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/ip-ownership-and-assignment-approval/approve-ip-registration
+  - mgmt:permission/ip-ownership-and-assignment-approval/decline-ip-registration
+  basis: owned_by
+  roles:
+  - mgmt:role/portfolio-steward
 - id: mgmt:access/joiner-and-leaver-setup
   label: TODO
   description: TODO
@@ -2943,6 +3007,8 @@ access_capabilities:
   described: false
   permissions:
   - mgmt:permission/mandatory-cross-team-change-coordination/record-method-and-tooling
+  - mgmt:permission/mandatory-cross-team-change-coordination/record-readiness-notice
+  - mgmt:permission/mandatory-cross-team-change-coordination/record-what-gives-way
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
@@ -3058,6 +3124,7 @@ access_capabilities:
   described: false
   permissions:
   - mgmt:permission/new-hire-intake/hand-over-joiner-signal
+  - mgmt:permission/new-hire-intake/record-withdrawal
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
@@ -4110,6 +4177,18 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/service-agreement-management
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/service-agreement-management/propose-service-agreement
+  - mgmt:permission/service-agreement-management/record-service-agreement
+  - mgmt:permission/service-agreement-management/record-agreement-renewal
+  - mgmt:permission/service-agreement-management/record-agreement-realignment
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/service-agreement-reading
   label: Read the service agreements for Business Support services
   description: See what is agreed for a Business Support service, to keep the catalog and service levels in step or to route requests.
@@ -4194,6 +4273,7 @@ access_capabilities:
   described: false
   permissions:
   - mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract-end
+  - mgmt:permission/shared-vendor-contract-ownership/hand-over-contract-facts
   basis: owned_by
   roles:
   - mgmt:role/corporate-buyer
@@ -4766,6 +4846,23 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/treasurer
+- id: mgmt:access/team-risk-reporting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/team-risk-reporting/list-team-risk-inputs
+  - mgmt:permission/team-risk-reporting/propose-team-risk-report
+  - mgmt:permission/team-risk-reporting/record-team-agreement
+  - mgmt:permission/team-risk-reporting/hand-over-team-risk-report
+  - mgmt:permission/team-risk-reporting/read-team-risk-report
+  basis: callers
+  roles:
+  - mgmt:role/enterprise-risk-officer
+  - mgmt:role/management-budget-steward
+  - mgmt:role/management-consensus-facilitator
+  - mgmt:role/management-responsibilities-steward
+  - mgmt:role/management-work-coordinator
 - id: mgmt:access/team-spend-report-issuing
   label: Issuing teams' spend reports
   description: Reporting each team's expense and company-card spend back to it against its budget, and reading the issued reports to answer a team's questions about them.

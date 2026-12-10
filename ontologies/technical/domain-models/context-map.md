@@ -170,11 +170,11 @@ Click a diagram to open it full size. There is one diagram per team.
 
 **Business Support Team**
 
-<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 28 interfaces with 18 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-business-support.svg"><img src="diagrams/context-map-team-business-support.svg" alt="Technical Team interfaces with the Business Support Team: 31 interfaces with 19 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 38 interfaces with 15 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Technical Team interfaces with the Management Team: 42 interfaces with 16 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -197,7 +197,7 @@ Product Teams are where innovation is discovered and where everything the Techni
 | Reusable frameworks & components | frameworks, standard billing integration | Out to the team |
 | Design systems & UX practices | design methods & systems | Out to the team |
 | Shared semantic model registry | shared model registry; originating team governs; notice to the governing team of a difference between the registry and the data catalog | Two-way |
-| CI/CD practices & pipeline tooling | pipeline tooling, CI checks; lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way |
+| CI/CD practices & pipeline tooling | pipeline tooling, CI checks and release practice (Q-126); lessons from release incidents back (DevOps reaches the practices through this row and the reliability row below) | Two-way |
 | Reliability & observability practices | reliability and observability practices & tooling (recovery, incident and capacity-planning practice); lessons from incidents back; the Product Team's end is SRE only, and DevOps capacity planning reaches the practices through the SRE row and the "pipeline tooling, CI checks" row | Two-way |
 | Advancement & transfer pathways | members available for selection; views on advancement and transfer criteria back | Two-way |
 | Automation & agent tooling | Tools that automate customer off-boarding | Out to the team |
@@ -245,8 +245,11 @@ Business Support sets the security and privacy policies the Technical Team build
 | Reliability & observability practices | The security-event format, a published constraint from Security operations & incident response (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations; Technical tooling forwards no security events at run time | Into the Technical Team |
 | Onboarding & capability assessment | Privacy referral for the restricted stores of assessments, development plans (Mentoring & skill growth) and readiness findings (Advancement & transfer pathways); runs alongside the assessment and does not stop it | Out to the team |
 | Mentoring & skill growth | Feedback on Business Support's people-practice materials and training, from Learning effectiveness review, to People-practice training & materials, aggregated with no member names and no assessment, development-plan or coaching content; feedback on a member's own development stays in the team; feedback, not a gate (open register 2, bss2-042) | Out to the team |
-| Automation & agent tooling | A security-relevant finding about recommended agent tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; to be confirmed by `bss-data-management-security`) | Out to the team |
-| Team budget & profit-share allocation | Usage reports, counted per team and per service only (no named individuals), from Service usage & demand reporting (Team Management other 17; receiving subdomain to be confirmed) | Into the Technical Team |
+| Automation & agent tooling | A security-relevant finding about recommended agent tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; agreed by Data Management & Security, Q-082) | Out to the team |
+| Team budget & profit-share allocation | Usage reports, counted per team and per service only (no named individuals), from Service usage & demand reporting (Team Management other 17; receiving subdomain confirmed by Board answer C-11) | Into the Technical Team |
+| Reliability & observability practices | A security-relevant finding about recommended observability or monitoring tooling, once, to Security operations & incident response for vulnerability tracking (Experimentation & Innovation 5; Q-085) | Out to the team |
+| Technology research & experiments | Request for a research agreement with a named partner, to Contract support; the signed agreement, or that none was made, back (Q-084) | Two-way |
+| Team budget & profit-share allocation | The team's calculated share of company profits for a period, from Profit participation calculation (Q-054) | Into the Technical Team |
 
 ### Management Team
 
@@ -291,7 +294,11 @@ The Management Team approves standards, receives technical priorities and risk, 
 | Automation & agent tooling | An account under the shared contract with an AI model provider; the provider selection | Two-way |
 | Component sourcing (build or buy) | Supplier-risk findings for the watch | Into the Technical Team |
 | Component sourcing (build or buy) | A vendor that fails the supplier risk assessment, the exit plan or the vendor security and privacy check, or passes the checks but will not sign on acceptable terms ("returned: terms not agreed"), with the failed check or the reason, returned to the Technical Team; nothing is contracted meanwhile (decided 9 December 2026, leftover L4) | Into the Technical Team |
-| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Out to the team |
+| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026); the board's answer back through Governance (Q-086; Board answer C-02) | Two-way |
+| Responsibilities & TMLUs | Notice from Employment & separation that a termination case under the TMLU procedures concerning a member has started, sent after the member has been told, and that the original TMLU is to be handed to Governance; never the grounds; its own message, separate from the departure notice (Board answer C-01; Q-036, round 3) | Into the Technical Team |
+| Technology research & experiments | Request for the Management Team's agreement to a research partnership, to Strategy; the agreement, or the refusal with its reason, back (Q-084) | Two-way |
+| Advancement & transfer pathways | Members available for selection, from Transfer candidate availability, to Product portfolio management, only for forming a new Product Team's first members or rebuilding a team that has lost most of its people: the same counts-and-consent view a selecting team is given, never replacing a running team's own selection (Board answer C-29; Q-126) | Out to the team |
+| Reliability & observability practices | The approved backup and recovery requirements in force, from Standards, for a revision (open register 2, tech2-030; Q-126) | Into the Technical Team |
 
 ## Candidate roles by domain
 

@@ -210,7 +210,8 @@ operations:
     when_to_use: >-
       Use it when Governance brings back the board's answer on a matter the team sent to it with
       record-board-referral. The answer is recorded as the board's answer and binds the team (The Board's
-      answer C-02).
+      answer C-02), except on a hiring decision, where it is direction and the team must still reach
+      consensus (The Board's answer C-32).
     when_not_to_use: >-
       Never to record the board's answer as the team's own consensus, and never for the outcome of an
       escalation, which is direction recorded by record-escalation-outcome. It takes no answer from anyone
@@ -227,7 +228,7 @@ operations:
         required: always
         note: "Recorded by record-board-referral."
     outputs:
-      - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team"
+      - fact: "The board's answer, recorded as the board's answer and kept apart from the team's own consensus; it binds the team, except on a hiring decision, where it is direction and the team must still reach consensus (C-32)"
         to: "tech:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []

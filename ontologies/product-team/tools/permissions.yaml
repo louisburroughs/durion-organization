@@ -2226,6 +2226,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder record what the Management Team returned on an escalated issue and route it back to the team, never as the team's own decision on a hiring matter.
   described: true
+- id: pt:permission/deadlock-escalation/hand-over-unresolved-matter
+  capability: pt:capability/deadlock-escalation
+  kind: command
+  operations:
+  - pt:operation/deadlock-escalation/hand-over-unresolved-matter
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: pt:permission/deadlock-escalation/read-escalation
   capability: pt:capability/deadlock-escalation
   kind: query
@@ -3686,6 +3696,46 @@ permissions:
   ai_agent: with_person
   description: Pass the team's selected person and the vacancy to the Management Team for employment; personal data leaves the team's records.
   described: true
+- id: pt:permission/member-selection-and-hiring/request-screening
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/request-screening
+  personal_data: false
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/member-selection-and-hiring/request-training
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/request-training
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/member-selection-and-hiring/record-hire-outcome
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/record-hire-outcome
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
+- id: pt:permission/member-selection-and-hiring/record-hiring-ended
+  capability: pt:capability/member-selection-and-hiring
+  kind: command
+  operations:
+  - pt:operation/member-selection-and-hiring/record-hiring-ended
+  personal_data: true
+  approval: false
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: pt:permission/model-decision-record/propose-record
   capability: pt:capability/model-decision-record
   kind: command
@@ -6835,16 +6885,6 @@ permissions:
   approval: true
   ai_agent: unattended
   description: Hand an escalated, disputed or sensitive customer support case to the Support specialist.
-  described: true
-- id: pt:permission/support-request-handling/issue-emergency-message
-  capability: pt:capability/support-request-handling
-  kind: command
-  operations:
-  - pt:operation/support-request-handling/issue-emergency-message
-  personal_data: false
-  approval: true
-  ai_agent: unattended
-  description: In a declared emergency, deliver to the team's own customers the outside message the Management Team's Brand & corporate communications approved, unchanged.
   described: true
 - id: pt:permission/support-request-handling/list-requests
   capability: pt:capability/support-request-handling

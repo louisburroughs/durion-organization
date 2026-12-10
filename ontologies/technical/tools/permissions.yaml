@@ -2226,6 +2226,16 @@ permissions:
   ai_agent: none
   description: TODO
   described: false
+- id: tech:permission/escalation-to-management/record-board-answer
+  capability: tech:capability/escalation-to-management
+  kind: command
+  operations:
+  - tech:operation/escalation-to-management/record-board-answer
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: tech:permission/escalation-to-management/read-escalation
   capability: tech:capability/escalation-to-management
   kind: query
@@ -5596,16 +5606,6 @@ permissions:
   ai_agent: none
   description: Decline a drafted change so that no release contains it; held by a person, never an AI agent.
   described: true
-- id: tech:permission/standard-billing-integration/publish-integration-release
-  capability: tech:capability/standard-billing-integration
-  kind: command
-  operations:
-  - tech:operation/standard-billing-integration/publish-integration-release
-  personal_data: false
-  approval: true
-  ai_agent: with_person
-  description: Make a release of the standard billing integration, with approved changes only, available to every Product Team; changes no product.
-  described: true
 - id: tech:permission/standard-billing-integration/read-integration-release
   capability: tech:capability/standard-billing-integration
   kind: query
@@ -5686,6 +5686,16 @@ permissions:
   ai_agent: with_person
   description: Read the advice the Technical Team gave on a team's requested exception to an approved standard.
   described: true
+- id: tech:permission/standards-proposal-drafting/record-standard-request
+  capability: tech:capability/standards-proposal-drafting
+  kind: command
+  operations:
+  - tech:operation/standards-proposal-drafting/record-standard-request
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: tech:permission/standards-proposal-drafting/propose-standard-draft
   capability: tech:capability/standards-proposal-drafting
   kind: command

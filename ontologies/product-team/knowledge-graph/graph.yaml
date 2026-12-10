@@ -4041,7 +4041,7 @@ nodes:
       trigger: "A set of changes is ready to go to customers"
       outcome: "The release is running in production, or production is safely rolled back, and those affected know what changed"
       hands_from: ["Delivering a product feature", "Fixing a product defect", "Remediating a vulnerability"]
-      hands_to: ["Improvement outcome review (pt-product-evolution)", "Product launch coordination (pt-go-to-market)"]
+      hands_to: ["Improvement outcome review (pt-product-evolution)", "Product launch coordination (pt-go-to-market)", "Team risk reporting (pt-management)"]
       stages:
         - name: "Planning of the release and its risk"
           roles: ["pt:role/delivery-engineer", "pt:role/product-engineer", "pt:role/site-reliability-engineer"]
@@ -4057,9 +4057,9 @@ nodes:
           roles: ["pt:role/site-reliability-engineer", "pt:role/delivery-engineer"]
         - name: "Roll-back when the release fails"
           roles: ["pt:role/delivery-engineer", "pt:role/incident-coordinator"]
-        - name: "Reporting of delivery risk"
-          roles: ["pt:role/delivery-engineer", "mgmt:role/enterprise-risk-officer"]
-          gap: "What delivery risk is reported to Enterprise risk, and when, is not defined"
+        - name: "Periodic delivery-risk input to the team's risk report"
+          roles: ["pt:role/delivery-engineer", "pt:role/work-coordinator"]
+          gap: "What the periodic delivery-risk input holds, and how often it is sent, is Enterprise risk's policy content (mgmt-103)"
   - id: pt:journey/defect-resolution
     type: Journey
     label: "Fixing a product defect"
@@ -4142,7 +4142,7 @@ nodes:
         - name: "Recovery and hardening of the product"
           roles: ["pt:role/delivery-engineer", "pt:role/product-engineer"]
         - name: "Customer and regulator notice"
-          roles: ["bss:role/privacy-officer", "pt:role/support-specialist"]
+          roles: ["bss:role/privacy-officer", "pt:role/support-specialist", "pt:role/customer-success-partner"]
           gap: "Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known"
         - name: "Joint post-incident review"
           roles: ["pt:role/incident-coordinator", "bss:role/security-incident-responder"]
@@ -8257,6 +8257,14 @@ nodes:
       kind: contract
       contract_kind: cross-domain
     sources: ["pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"]
+  - id: pt:contract/consensus-decisions-escalation-to-governance-matters-for-the-board
+    type: Document
+    label: "Consensus decisions & escalation to Governance, matters for the board: cross-domain contract"
+    props:
+      status: draft
+      kind: contract
+      contract_kind: cross-domain
+    sources: ["pt:catalog/contract/consensus-decisions-escalation-to-governance-matters-for-the-board"]
   - id: pt:contract/deadlock-escalation
     type: Document
     label: "Deadlock escalation: capability contract"
@@ -13993,20 +14001,10 @@ edges:
     props:
       role: "vendor-management advice"
   - from: pt:capability/team-vendor-exit-planning
-    to: mgmt:subdomain/procurement
-    type: relates_to
-    props:
-      role: "the vendors every product depends on, with their supplier risk and exit planning"
-  - from: pt:capability/team-vendor-exit-planning
     to: pt:subdomain/sre
     type: relates_to
     props:
       role: "source of which vendor services the product's reliability depends on"
-  - from: pt:capability/team-vendor-exit-planning
-    to: mgmt:subdomain/enterprise-risk
-    type: relates_to
-    props:
-      role: "destination of supplier risk the team reports"
   - from: pt:capability/team-vendor-exit-planning
     to: tech:subdomain/automation-agent-tooling
     type: relates_to
@@ -18657,11 +18655,6 @@ edges:
     props:
       stage: 6
   - from: pt:journey/price-and-plan-change
-    to: pt:capability/billing-integration-operation
-    type: uses
-    props:
-      stage: 6
-  - from: pt:journey/price-and-plan-change
     to: mgmt:capability/billing-service-configuration
     type: uses
     props:
@@ -20060,12 +20053,7 @@ edges:
     props:
       stage: 6
   - from: pt:journey/production-release
-    to: pt:capability/release-deployment
-    type: uses
-    props:
-      stage: 7
-  - from: pt:journey/production-release
-    to: mgmt:capability/enterprise-risk-register
+    to: pt:capability/release-planning-and-rollback
     type: uses
     props:
       stage: 7
@@ -20275,7 +20263,7 @@ edges:
     props:
       stage: 6
   - from: pt:journey/security-incident-product-side
-    to: pt:capability/incident-intake-and-reporting
+    to: pt:capability/customer-breach-notice-delivery
     type: uses
     props:
       stage: 6
@@ -26243,7 +26231,8 @@ edges:
     to: pt:capability/on-call-and-operating-procedures
     type: requires
     props:
-      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14)"
+      basis: "ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 14); open register 2, ROUND-3-OUTCOME Q-049"
+      condition: "Only to confirm a transfer's handover (pt:journey/product-transfer stage 7); not the handover to cover (pt:journey/product-cover-handover)"
       note: "Handover requires approved runbooks and receiving members on call."
   - from: pt:capability/product-handover
     to: pt:capability/production-infrastructure-operation
@@ -26764,6 +26753,9 @@ edges:
   - from: pt:subdomain/consensus-decisions-escalation
     to: pt:contract/consensus-decisions-escalation-to-governance-escalations
     type: documented_by
+  - from: pt:subdomain/consensus-decisions-escalation
+    to: pt:contract/consensus-decisions-escalation-to-governance-matters-for-the-board
+    type: documented_by
   - from: pt:capability/deadlock-escalation
     to: pt:contract/deadlock-escalation
     type: documented_by
@@ -26844,7 +26836,26 @@ edges:
     type: precedes
     props:
       basis: "pt:catalog/contract/facilitation-and-mediation-requests guarantee 4; journey stages 1 and 3"
-      note: "Help is asked for before an issue is escalated; required only for a hiring decision."
+      note: "Every request for consensus facilitation goes through this capability (Management 11); the condition on escalation is carried by deadlock-escalation requires bss:capability/consensus-facilitation. Order only."
+  - from: pt:capability/deadlock-escalation
+    to: bss:capability/consensus-facilitation
+    type: requires
+    props:
+      basis: "deadlock-escalation precondition 3, guarantee 3, error row pt.not-ready.consensus-facilitation-not-tried; Strategy & Governance 7; Business Support Coaching & Advice 1; facilitation-and-mediation-requests guarantee 4; open register 2, Q-049; C-31"
+      note: "Precondition 3: consensus facilitation has been tried (not that it succeeded), for every matter; a reserved matter is referred, not escalated. Consensus facilitation only, not conflict coaching, mediation or escalation-readiness guidance. Replaces bss:capability/consensus-facilitation precedes pt:capability/deadlock-escalation."
+  - from: pt:capability/tmlu-record-keeping
+    to: mgmt:capability/tmlu-procedure-stewardship
+    type: precedes
+    props:
+      basis: "open-register-2 CONFIRMATIONS.md (2); open register 2, Q-038"
+      condition: "Only when a termination case concerning the member starts: the team hands the original before Governance records custody"
+      note: "pt:operation/tmlu-record-keeping/hand-over-tmlu-original, then mgmt:operation/tmlu-procedure-stewardship/record-original-custody."
+  - from: pt:capability/long-absence-cover
+    to: mgmt:capability/leave-administration
+    type: requires
+    props:
+      basis: "Human Resources 16; open register 2, Q-048"
+      note: "The sender is mgmt:operation/leave-administration/record-long-absence. Replaces mgmt:capability/leave-administration precedes pt:capability/long-absence-cover."
   - from: pt:capability/deadlock-escalation
     to: bss:capability/escalation-readiness-guidance
     type: parallel_with
@@ -27177,23 +27188,24 @@ edges:
       basis: "ontologies/product-team/domain-models/journey-map.md"
       note: "Stage 1 before stage 2. Mere order: no context-map row carries the notice, so not triggers."
   - from: pt:capability/outside-service-contracting
-    to: pt:capability/customer-environment-and-data-migration
+    to: pt:capability/vendor-data-recovery
     type: precedes
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 3 before stage 4. Mere order; weak, because what the capability does at stage 4 is open."
-  - from: pt:capability/customer-environment-and-data-migration
+      basis: "pt:journey/team-vendor-exit stages 3 and 4; open register 2, pt2-051; second confirmation cycle Q-063"
+      note: "Stage 3 (contracting of the replacement) before stage 4. Mere order: the recovery does not need the replacement's contract."
+  - from: pt:capability/vendor-data-recovery
     to: bss:capability/contract-ending-and-transfer-support
-    type: parallel_with
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Both in stage 4; no source shows either using the other's output. Weak, as above."
-  - from: pt:capability/customer-environment-and-data-migration
-    to: mgmt:capability/supplier-risk-and-exit-planning
-    type: precedes
+      basis: "Legal 11; open register bss-037; open register 2 pt2-051; second confirmation cycle C-26 item 3 (Q-064)"
+      condition: "Only the data-return terms of the ending vendor contract, passed on the Legal 11 row after the team asked Contract ending and transfer support for support"
+      note: "Precondition 1 of vendor-data-recovery holds only because Contract ending and transfer support passed what the vendor contract obliges on data return (its guarantee 7). It approves nothing about the recovery; replaces customer-environment-and-data-migration parallel_with contract-ending-and-transfer-support (bss-legal agreed, 10 December 2026)."
+  - from: pt:capability/vendor-data-recovery
+    to: pt:capability/team-vendor-exit-planning
+    type: requires
     props:
-      basis: "ontologies/product-team/domain-models/journey-map.md"
-      note: "Stage 4 before stage 5. Mere order; weak, as above."
+      basis: "pt:catalog/contract/vendor-data-recovery precondition 2; second confirmation cycle C-26 item 4 (Q-065)"
+      note: "A recovery starts only once the team is leaving the vendor."
   - from: pt:capability/work-planning
     to: pt:capability/product-retirement-execution
     type: requires
@@ -31222,6 +31234,13 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-022); open-register-2 mgmt2-010"
       condition: "Only for a price, credit or refund outside the team pricing limit; most prices never leave the team"
+  - from: pt:capability/service-credit-and-refund-decisions
+    to: mgmt:capability/above-limit-price-decision
+    type: precedes
+    props:
+      basis: "open register pt-022; Finance 11; open register 2, Q-093"
+      condition: "Only for a credit or refund above the team pricing limit"
+      note: "precedes, not requires, as for price-setting (mgmt2-010): the team's request comes before Governance's recorded exception."
   - from: pt:capability/release-planning-and-rollback
     to: pt:capability/team-risk-reporting
     type: precedes

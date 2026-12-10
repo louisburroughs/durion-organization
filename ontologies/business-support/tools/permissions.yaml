@@ -5616,36 +5616,6 @@ permissions:
   ai_agent: unattended
   description: Lets the holder, or an AI agent acting for the holder, explain to a team which published vendor security requirements apply to a vendor. It changes no requirement and says nothing about whether a vendor meets them.
   described: true
-- id: bss:permission/vendor-security-requirements-guidance/propose-vendor-check-result
-  capability: bss:capability/vendor-security-requirements-guidance
-  kind: command
-  operations:
-  - bss:operation/vendor-security-requirements-guidance/propose-vendor-check-result
-  personal_data: false
-  approval: true
-  ai_agent: unattended
-  description: Lets the holder, or an AI agent acting for the holder, check a vendor's evidence against the published requirements and prepare a result. Nothing reaches the team until a person approves it.
-  described: true
-- id: bss:permission/vendor-security-requirements-guidance/approve-vendor-check-result
-  capability: bss:capability/vendor-security-requirements-guidance
-  kind: command
-  operations:
-  - bss:operation/vendor-security-requirements-guidance/approve-vendor-check-result
-  personal_data: false
-  approval: true
-  ai_agent: none
-  description: Lets a person approve the result of a vendor check so that it is passed to the team that asked. It approves no vendor and no purchase. No AI agent may hold it.
-  described: true
-- id: bss:permission/vendor-security-requirements-guidance/decline-vendor-check-result
-  capability: bss:capability/vendor-security-requirements-guidance
-  kind: command
-  operations:
-  - bss:operation/vendor-security-requirements-guidance/decline-vendor-check-result
-  personal_data: false
-  approval: true
-  ai_agent: none
-  description: Lets a person decline a proposed result of a vendor check so that it is not passed on and the evidence is checked again. It refuses no vendor and no purchase. No AI agent may hold it.
-  described: true
 - id: bss:permission/vendor-security-requirements-guidance/read-vendor-check-result
   capability: bss:capability/vendor-security-requirements-guidance
   kind: query

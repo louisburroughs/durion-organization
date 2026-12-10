@@ -81,8 +81,9 @@ Stage 4 of `pt:journey/team-vendor-exit` uses this capability, alongside `bss:ca
 | --- | --- | --- | --- |
 | `pt:capability/vendor-data-recovery` | requires | `pt:capability/team-vendor-exit-planning` | A recovery starts only once the team is leaving the vendor (precondition 2; Q-065; The Board, C-26 item 4) |
 | `pt:capability/outside-service-contracting` | precedes | `pt:capability/vendor-data-recovery` | Stage 3 (contracting of the replacement) before stage 4. Mere order: the recovery does not need the replacement's contract (Q-063, option A) |
+| `pt:capability/vendor-data-recovery` | requires | `bss:capability/contract-ending-and-transfer-support` | Precondition 1 holds only because the contract's data-return terms were passed on (Legal 11; guarantee 7 of `bss:catalog/contract/contract-ending-and-transfer-support`), after the team asked for support. It approves nothing about the recovery. Replaces the old `customer-environment-and-data-migration` `parallel_with` edge (Q-064; The Board, C-26 item 3; `bss-legal` agreed on 10 December 2026) |
 
-Held: `pt:capability/vendor-data-recovery` `requires` `bss:capability/contract-ending-and-transfer-support` (precondition 1; Legal 11), the redraw of the old `customer-environment-and-data-migration` `parallel_with` edge, waits for `bss-legal`'s agreement (Q-064; The Board, C-26 item 3). Until then precondition 1 holds as written, with no typed edge.
+The `requires` edge to `bss:capability/contract-ending-and-transfer-support` was held until `bss-legal` agreed; it agreed on 10 December 2026 and the edge is drawn (condition: only the data-return terms, passed on after the team asked for support).
 
 ## Links
 

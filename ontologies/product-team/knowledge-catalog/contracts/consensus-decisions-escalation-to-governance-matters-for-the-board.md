@@ -16,7 +16,7 @@ sources: [ontologies/product-team/domain-models/context-map.md, ontologies/manag
 
 # Consensus decisions & escalation to Governance, matters for the board: cross-domain contract
 
-Promises Governance (Management Team) that a Product Team sends it a matter for the board only after an escalation's outcome has returned the matter to the team and the team has still not reached consensus, with each member's position; and promises the team that the board's answer comes back on the same row, through Governance, and that the team records it as the board's answer. Written in the second confirmation cycle (10 December 2026) so that the event the team emits (Q-087) has a contract; the agreed message is a Proposal of `pt-management` that The Board confirmed as a command (C-06).
+Promises Governance (Management Team) that a Product Team sends it a matter for the board only after an escalation's outcome has returned the matter to the team and the team has still not reached consensus, with each member's position; and promises the team that the board's answer comes back on the same row, through Governance, and that the team records it as the board's answer. On a hiring decision the answer is direction: the team must still reach consensus itself and nobody is handed over on it alone (The Board's answer C-32). Written in the second confirmation cycle (10 December 2026) so that the event the team emits (Q-087) has a contract; the agreed message is a Proposal of `pt-management` that The Board confirmed as a command (C-06).
 
 ## Context-map link realized
 
@@ -41,7 +41,7 @@ Event: `pt:event/deadlock-escalation/unresolved-matter-handed-over`, emitted by 
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The board's answer | The board's answer on the matter, brought back through Governance; it binds the team (The Board's answer C-02) | depends on the matter | When the board has answered |
+| The board's answer | The board's answer on the matter, brought back through Governance; it binds the team (The Board's answer C-02), except on a hiring decision, where it is direction (C-32) | depends on the matter | When the board has answered |
 
 ## Permitted interactions
 

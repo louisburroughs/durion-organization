@@ -1197,15 +1197,6 @@ access_capabilities:
   basis: owned_by
   roles:
   - pt:role/customer-insight-steward
-- id: pt:access/customer-notice-delivery
-  label: Deliver notices to the team's customers
-  description: Deliver an approved emergency message, or a breach notice once decided, to the team's own customers.
-  described: true
-  permissions:
-  - pt:permission/support-request-handling/issue-emergency-message
-  basis: owned_by
-  roles:
-  - pt:role/support-specialist
 - id: pt:access/customer-onboarding-follow
   label: Follow a customer's onboarding
   description: See where a customer's onboarding stands, to take over the relationship, answer for the agreed terms or prepare training.
@@ -1305,6 +1296,15 @@ access_capabilities:
   basis: contributes
   roles:
   - pt:role/onboarding-specialist
+- id: pt:access/deadlock-escalation
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/deadlock-escalation/hand-over-unresolved-matter
+  basis: owned_by
+  roles:
+  - pt:role/consensus-facilitator
 - id: pt:access/deadlock-escalation-preparation
   label: Preparing an escalation
   description: 'Preparing the team''s case when consensus has failed: drafting the escalation and the record of steps already taken, and following where it stands.'
@@ -2388,6 +2388,18 @@ access_capabilities:
   - pt:permission/member-departure-handling/record-resignation
   - pt:permission/member-departure-handling/hand-over-resignation
   - pt:permission/member-departure-handling/read-departure
+  basis: owned_by
+  roles:
+  - pt:role/membership-coordinator
+- id: pt:access/member-selection-and-hiring
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - pt:permission/member-selection-and-hiring/request-screening
+  - pt:permission/member-selection-and-hiring/request-training
+  - pt:permission/member-selection-and-hiring/record-hire-outcome
+  - pt:permission/member-selection-and-hiring/record-hiring-ended
   basis: owned_by
   roles:
   - pt:role/membership-coordinator

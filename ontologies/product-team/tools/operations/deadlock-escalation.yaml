@@ -145,7 +145,8 @@ operations:
       for any other matter, binding only on a reserved matter (Management Strategy & Governance 6).
       Use it also when the board's answer on a matter the team sent to the board comes back through Governance:
       it is recorded as the board's answer, kept apart from the team's own consensus, and it binds the team
-      (Q-086 option B; The Board's answer C-02, 10 December 2026).
+      (Q-086 option B; The Board's answer C-02, 10 December 2026), except on a hiring decision, where it is
+      direction: the team must still reach consensus itself and nobody is handed over on it alone (C-32).
     when_not_to_use: >-
       Never to record the outcome as the team's decision on a matter that is not reserved, to open a vacancy
       or to hand anybody over for employment. Never to record the board's answer as the team's own consensus:
@@ -166,7 +167,7 @@ operations:
       - fact: "Direction that returns the matter to the team, binding only on a reserved matter"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
-      - fact: "The board's answer, recorded as the board's answer and binding the team"
+      - fact: "The board's answer, recorded as the board's answer and binding the team (on a hiring decision: direction only, C-32)"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
@@ -183,7 +184,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7). Settled: on any matter the outcome is direction that returns it to the team, binding only on a reserved matter (Strategy & Governance 6; open register 2, pt2-039); a team that still cannot agree after the return sends it to the board through Governance (hand-over-unresolved-matter), and the board's answer binds the team (C-02). The answer is named as an input fact, not a consumed event: Governance's event id for it is mgmt-strategy-governance's to name."
+    open_note: "What follows when the team resolves the issue itself after escalating is open (contract open question 7). Settled: on any matter the outcome is direction that returns it to the team, binding only on a reserved matter (Strategy & Governance 6; open register 2, pt2-039); a team that still cannot agree after the return sends it to the board through Governance (hand-over-unresolved-matter), and the board's answer binds the team (C-02), except on a hiring decision, where it is direction and the team must still reach consensus (C-32). The answer is named as an input fact, not a consumed event: Governance's event id for it is mgmt-strategy-governance's to name."
 
   # Proposal of pt-management (Q-087, consent round 2), confirmed by The Board 10 December 2026 (C-06, item 2).
   - id: "pt:operation/deadlock-escalation/hand-over-unresolved-matter"
@@ -297,6 +298,6 @@ open_questions:
   - "The outcome coming back is named as an input fact of record-escalation-outcome, not as a consumed event; the emitting side is Governance (mgmt:capability/escalated-deadlock-resolution)."
   - "No operation asks Business Support for consensus facilitation or for escalation readiness guidance: the request goes through pt:capability/facilitation-and-mediation-requests (steward survey, Management 11); that facilitation was tried is an input fact, carried on the row 'Requests for consensus facilitation on any matter ...'."
   - "Any member may decide to escalate (Strategy & Governance 7), but the graph has no role id for a team member as such; the callers are the candidate Consensus facilitator and Team governance liaison roles only."
-  - "Settled (Q-087; C-06, 10 December 2026): hand-over-unresolved-matter sends a matter the team still cannot agree after an escalation's return to Governance, which puts it to the board (mgmt:operation/board-reporting/propose-board-pack); the board's answer comes back through Governance and is recorded by record-escalation-outcome, and it binds the team (Q-086; C-02)."
+  - "Settled (Q-087; C-06, 10 December 2026): hand-over-unresolved-matter sends a matter the team still cannot agree after an escalation's return to Governance, which puts it to the board (mgmt:operation/board-reporting/propose-board-pack); the board's answer comes back through Governance and is recorded by record-escalation-outcome, and it binds the team (Q-086; C-02), except on a hiring decision (C-32)."
   - "Whether the event carries personal data depends on what an escalation holds, which is open (contract open question 5); it is flagged true until decided."
   - "No operation withdraws an escalation; what happens when the team resolves the issue itself after escalating is open (contract open question 7)."

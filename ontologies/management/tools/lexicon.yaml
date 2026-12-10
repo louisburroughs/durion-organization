@@ -3569,6 +3569,7 @@ entries:
   operations: []
   documents:
   - bss:contract/product-economics-profit-participation-to-profit-participation-allocation-profit-participation
+  - bss:contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation
   - mgmt:contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules
   related: []
 - key: mgmt:term/profit-share-allocation-management-team
@@ -4339,6 +4340,7 @@ entries:
   - mgmt:operation/new-hire-intake/decline-hire
   - mgmt:operation/new-hire-intake/hand-over-employee
   - mgmt:operation/new-hire-intake/hand-over-joiner-signal
+  - mgmt:operation/new-hire-intake/record-withdrawal
   documents:
   - mgmt:contract/talent-acquisition-to-membership-hiring-procedures-and-hires
   related: []

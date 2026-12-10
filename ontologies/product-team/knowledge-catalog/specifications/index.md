@@ -56,7 +56,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Customer screening referral](customer-screening-referral.feature) | 7 scenarios. | draft |
 | [Customer terms negotiation](customer-terms-negotiation.feature) | 9 scenarios. | draft |
 | [Customer training delivery](customer-training-delivery.feature) | 6 scenarios. | draft |
-| [Deadlock escalation](deadlock-escalation.feature) | 8 scenarios. | draft |
+| [Deadlock escalation](deadlock-escalation.feature) | 12 scenarios. | draft |
 | [Delivery pipeline operation](delivery-pipeline-operation.feature) | 8 scenarios. | draft |
 | [Domain agent scoping](domain-agent-scoping.feature) | 6 scenarios. | draft |
 | [Emergency referral and response](emergency-referral-and-response.feature) | 5 scenarios. | draft |
@@ -94,7 +94,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Member departure handling](member-departure-handling.feature) | 7 scenarios. | draft |
 | [Member exchange](member-exchange.feature) | 7 scenarios. | draft |
 | [Member removal from team](member-removal-from-team.feature) | 7 scenarios. | draft |
-| [Member selection and hiring](member-selection-and-hiring.feature) | 10 scenarios. | draft |
+| [Member selection and hiring](member-selection-and-hiring.feature) | 12 scenarios. | draft |
 | [Model decision record](model-decision-record.feature) | 5 scenarios. | draft |
 | [New account handover](new-account-handover.feature) | 4 scenarios. | draft |
 | [New member onboarding](new-member-onboarding.feature) | 4 scenarios. | draft |
@@ -105,7 +105,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Ontology-grounded answering](ontology-grounded-answering.feature) | 5 scenarios. | draft |
 | [Operating budget planning](operating-budget-planning.feature) | 15 scenarios. | draft |
 | [Opportunity assessment](opportunity-assessment.feature) | 7 scenarios. | draft |
-| [Opportunity management](opportunity-management.feature) | 7 scenarios. | draft |
+| [Opportunity management](opportunity-management.feature) | 9 scenarios. | draft |
 | [Outside service contracting](outside-service-contracting.feature) | 12 scenarios. | draft |
 | [Subscription payment terms](payment-terms-and-service-suspension.feature) | 5 scenarios. | draft |
 | [Permissions catalog maintenance](permissions-catalog-maintenance.feature) | 8 scenarios. | draft |
@@ -177,7 +177,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Team vendor management](team-vendor-management.feature) | 8 scenarios. | draft |
 | [Technical Team member selection](technical-team-member-selection.feature) | 5 scenarios. | draft |
 | [TMLU negotiation](tmlu-negotiation.feature) | 7 scenarios. | draft |
-| [TMLU record keeping](tmlu-record-keeping.feature) | 7 scenarios. | draft |
+| [TMLU record keeping](tmlu-record-keeping.feature) | 8 scenarios. | draft |
 | [TMLU review](tmlu-review.feature) | 9 scenarios. | draft |
 | [Trade-off reporting](trade-off-reporting.feature) | 4 scenarios. | draft |
 | [Usability testing](usability-testing.feature) | 10 scenarios. | draft |

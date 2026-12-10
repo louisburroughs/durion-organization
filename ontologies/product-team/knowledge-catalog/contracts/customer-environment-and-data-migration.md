@@ -93,11 +93,7 @@ It promises nothing about how long a migration takes, what happens to a failed o
 
 ## Related capabilities
 
-The three edges that tied this capability to `pt:journey/team-vendor-exit` rested on the old stage order alone (stage 4 now uses Vendor data recovery, pt2-051; stage 5 uses Team risk reporting). Second confirmation cycle, 10 December 2026: `outside-service-contracting` `precedes` this capability is redrawn as `outside-service-contracting` `precedes` `pt:capability/vendor-data-recovery` (Q-063, option A, consent confirmed by The Board); this capability `precedes` `mgmt:capability/supplier-risk-and-exit-planning` is removed with no redraw (Q-059; The Board, C-26 item 2). One edge is left, held:
-
-| This capability | Edge | Other capability | Why |
-| --- | --- | --- | --- |
-| `pt:capability/customer-environment-and-data-migration` | parallel_with | `bss:capability/contract-ending-and-transfer-support` | Both in stage 4 of the old order; no source shows either using the other's output. Held: its redraw as `vendor-data-recovery` `requires` `contract-ending-and-transfer-support` waits for `bss-legal`'s agreement (Q-064; The Board, C-26 item 3) |
+The three edges that tied this capability to `pt:journey/team-vendor-exit` rested on the old stage order alone (stage 4 now uses Vendor data recovery, pt2-051; stage 5 uses Team risk reporting). Second confirmation cycle, 10 December 2026: `outside-service-contracting` `precedes` this capability is redrawn as `outside-service-contracting` `precedes` `pt:capability/vendor-data-recovery` (Q-063, option A, consent confirmed by The Board); this capability `precedes` `mgmt:capability/supplier-risk-and-exit-planning` is removed with no redraw (Q-059; The Board, C-26 item 2). The `parallel_with` edge to `bss:capability/contract-ending-and-transfer-support` is also removed (Q-064; The Board, C-26 item 3; `bss-legal` agreed on 10 December 2026) and redrawn as `pt:capability/vendor-data-recovery` `requires` it. No edge is left to this capability on the old stage order.
 
 In the graph, `pt:capability/customer-integration-building` also `requires` this capability (the environment the integrations run in; output 3).
 

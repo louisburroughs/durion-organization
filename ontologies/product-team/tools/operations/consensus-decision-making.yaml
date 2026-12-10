@@ -104,7 +104,7 @@ operations:
       Never use it to record a vote, a majority, a tally of positions or a tie-breaker as the outcome: without consensus the only outcome is no decision.
       Nobody gives a position for a member, and no caller or tool derives the outcome for the team.
       Never use it to record the outcome of consensus facilitation or of an escalation as the team's decision: that outcome is direction and only returns the matter to the team, which must then reach consensus itself.
-      The board's answer binds the team but is recorded by Deadlock escalation as the board's answer, never here as what the team decided (Q-086; C-02).
+      The board's answer binds the team (except on a hiring decision, where it is direction, C-32) but is recorded by Deadlock escalation as the board's answer, never here as what the team decided (Q-086; C-02).
       Never use it to record a decision to open a vacancy for a planned hire whose budget check gave "does not fit".
       It is not the team's lasting decision record, which is a separate candidate capability.
     inputs:

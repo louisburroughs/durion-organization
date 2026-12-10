@@ -17,7 +17,7 @@
 #          discussion and consensus facilitation come before escalation; any member may escalate once facilitation
 #          has failed), carried through 10 December 2026 (open-register-2/CONFIRMATIONS.md, point 16);
 #          open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-046, Q-086, Q-087) and BOARD-ANSWERS.md (C-02, C-06):
-#          the team's step is only sending an unresolved matter to Governance; the board's answer binds the team
+#          the team's step is only sending an unresolved matter to Governance; the board's answer binds the team except on a hiring decision (C-32)
 # Not specified because undecided: what an escalation holds; what happens when the team resolves the issue itself
 #          after escalating. See Open questions in capabilities/deadlock-escalation.md.
 Feature: Deadlock escalation
@@ -105,3 +105,12 @@ Feature: Deadlock escalation
     When the board's answer comes back through Governance
     Then the team records it as the board's answer, apart from its own consensus
     And the answer binds the team
+
+  # The Board's answer C-32 (10 December 2026): on a hiring decision the board's answer is direction (the 5 December 2026 rule stands).
+  Scenario: The board's answer on a hiring decision is direction and nobody is handed over on it alone
+    Given the team has sent a hiring decision it could not agree to the board through Governance
+    When the board's answer comes back through Governance
+    Then the team records it as the board's answer, apart from its own consensus
+    And the answer is direction and does not bind the team to take on the person
+    And no vacancy is opened and nobody is handed over for employment on the answer alone
+    And the team must still reach consensus itself

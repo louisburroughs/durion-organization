@@ -71,7 +71,7 @@ digraph G {
   m10 [label="Shipped-component records,\nread for adoption", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
   s_product_engineering -> m10 [color="#b0413e", penwidth=2.2, dir=none];
   m10 -> o_product_engineering [color="#b0413e", penwidth=2.2, dir=forward];
-  m11 [label="pipeline tooling, CI checks;\nlessons from release incidents\nback (DevOps capacity planning\nreaches the reliability and\nobservability practices …", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
+  m11 [label="pipeline tooling, CI checks\nand release practice (Q-126);\nlessons from release incidents\nback (DevOps capacity planning\nreaches the reliability and …", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];
   s_devops -> m11 [color="#b0413e", penwidth=2.2, dir=back];
   m11 -> o_devops [color="#b0413e", penwidth=2.2, dir=forward];
   m12 [label="reliability and observability\npractices & tooling (recovery,\nincident and capacity-planning\npractice); lessons from\nincidents back", shape=box, style="rounded", color="#b0413e", penwidth=1, fontcolor="#8f3431", fontsize=15, margin="0.12,0.06"];

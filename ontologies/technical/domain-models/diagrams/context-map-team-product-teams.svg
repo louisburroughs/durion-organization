@@ -502,18 +502,19 @@
 <!-- m26 -->
 <g id="node70" class="node">
 <title>m26</title>
-<path fill="none" stroke="#158f83" d="M1101.5,-1942.5C1101.5,-1942.5 877.5,-1942.5 877.5,-1942.5 871.5,-1942.5 865.5,-1936.5 865.5,-1930.5 865.5,-1930.5 865.5,-1861.5 865.5,-1861.5 865.5,-1855.5 871.5,-1849.5 877.5,-1849.5 877.5,-1849.5 1101.5,-1849.5 1101.5,-1849.5 1107.5,-1849.5 1113.5,-1855.5 1113.5,-1861.5 1113.5,-1861.5 1113.5,-1930.5 1113.5,-1930.5 1113.5,-1936.5 1107.5,-1942.5 1101.5,-1942.5"/>
-<text text-anchor="middle" x="989.5" y="-1926.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">pipeline tooling, CI checks;</text>
-<text text-anchor="middle" x="989.5" y="-1909.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">lessons from release incidents</text>
-<text text-anchor="middle" x="989.5" y="-1892.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">back (DevOps reaches the</text>
-<text text-anchor="middle" x="989.5" y="-1875.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">practices through this row and</text>
-<text text-anchor="middle" x="989.5" y="-1858.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">the reliability row below)</text>
+<path fill="none" stroke="#158f83" d="M1101.5,-1955C1101.5,-1955 877.5,-1955 877.5,-1955 871.5,-1955 865.5,-1949 865.5,-1943 865.5,-1943 865.5,-1857 865.5,-1857 865.5,-1851 871.5,-1845 877.5,-1845 877.5,-1845 1101.5,-1845 1101.5,-1845 1107.5,-1845 1113.5,-1851 1113.5,-1857 1113.5,-1857 1113.5,-1943 1113.5,-1943 1113.5,-1949 1107.5,-1955 1101.5,-1955"/>
+<text text-anchor="middle" x="989.5" y="-1939" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">pipeline tooling, CI checks</text>
+<text text-anchor="middle" x="989.5" y="-1922" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">and release practice (Q&#45;126);</text>
+<text text-anchor="middle" x="989.5" y="-1905" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">lessons from release incidents</text>
+<text text-anchor="middle" x="989.5" y="-1888" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">back (DevOps reaches the</text>
+<text text-anchor="middle" x="989.5" y="-1871" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">practices through this row and</text>
+<text text-anchor="middle" x="989.5" y="-1854" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">the …</text>
 </g>
 <!-- s_ci_cd_practices_pipeline_tooling&#45;&gt;m26 -->
 <g id="edge51" class="edge">
 <title>s_ci_cd_practices_pipeline_tooling&#45;&gt;m26</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M522.66,-1887.97C621.47,-1889.67 764.04,-1892.13 865.39,-1893.88"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="522.59,-1884.82 513.53,-1887.81 522.48,-1891.12 522.59,-1884.82"/>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M522.66,-1888.76C621.47,-1891.14 764.04,-1894.58 865.39,-1897.03"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="522.61,-1885.6 513.53,-1888.54 522.45,-1891.9 522.61,-1885.6"/>
 </g>
 <!-- s_reliability_observability_practices -->
 <g id="node20" class="node">
@@ -526,18 +527,18 @@
 <!-- m27 -->
 <g id="node71" class="node">
 <title>m27</title>
-<path fill="none" stroke="#158f83" d="M1104,-1840.5C1104,-1840.5 875,-1840.5 875,-1840.5 869,-1840.5 863,-1834.5 863,-1828.5 863,-1828.5 863,-1759.5 863,-1759.5 863,-1753.5 869,-1747.5 875,-1747.5 875,-1747.5 1104,-1747.5 1104,-1747.5 1110,-1747.5 1116,-1753.5 1116,-1759.5 1116,-1759.5 1116,-1828.5 1116,-1828.5 1116,-1834.5 1110,-1840.5 1104,-1840.5"/>
-<text text-anchor="middle" x="989.5" y="-1824.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">reliability and observability</text>
-<text text-anchor="middle" x="989.5" y="-1807.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">practices &amp; tooling (recovery,</text>
-<text text-anchor="middle" x="989.5" y="-1790.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">incident and capacity&#45;planning</text>
-<text text-anchor="middle" x="989.5" y="-1773.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">practice); lessons from</text>
-<text text-anchor="middle" x="989.5" y="-1756.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">incidents back; the Product …</text>
+<path fill="none" stroke="#158f83" d="M1104,-1835.5C1104,-1835.5 875,-1835.5 875,-1835.5 869,-1835.5 863,-1829.5 863,-1823.5 863,-1823.5 863,-1754.5 863,-1754.5 863,-1748.5 869,-1742.5 875,-1742.5 875,-1742.5 1104,-1742.5 1104,-1742.5 1110,-1742.5 1116,-1748.5 1116,-1754.5 1116,-1754.5 1116,-1823.5 1116,-1823.5 1116,-1829.5 1110,-1835.5 1104,-1835.5"/>
+<text text-anchor="middle" x="989.5" y="-1819.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">reliability and observability</text>
+<text text-anchor="middle" x="989.5" y="-1802.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">practices &amp; tooling (recovery,</text>
+<text text-anchor="middle" x="989.5" y="-1785.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">incident and capacity&#45;planning</text>
+<text text-anchor="middle" x="989.5" y="-1768.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">practice); lessons from</text>
+<text text-anchor="middle" x="989.5" y="-1751.5" font-family="Helvetica,sans-Serif" font-size="15.00" fill="#0f6b62">incidents back; the Product …</text>
 </g>
 <!-- s_reliability_observability_practices&#45;&gt;m27 -->
 <g id="edge53" class="edge">
 <title>s_reliability_observability_practices&#45;&gt;m27</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M499.03,-1802.44C596.78,-1800.75 753.18,-1798.06 862.81,-1796.17"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="498.7,-1799.29 489.76,-1802.6 498.81,-1805.59 498.7,-1799.29"/>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M499.03,-1801.66C596.78,-1799.13 753.18,-1795.09 862.81,-1792.25"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="498.67,-1798.52 489.76,-1801.9 498.84,-1804.81 498.67,-1798.52"/>
 </g>
 <!-- s_mentoring_skill_growth -->
 <g id="node21" class="node">
@@ -693,14 +694,14 @@
 <!-- o_ci_cd_practices_pipeline_tooling -->
 <g id="node41" class="node">
 <title>o_ci_cd_practices_pipeline_tooling</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2.5" d="M1342,-1915C1342,-1915 1198,-1915 1198,-1915 1192,-1915 1186,-1909 1186,-1903 1186,-1903 1186,-1889 1186,-1889 1186,-1883 1192,-1877 1198,-1877 1198,-1877 1342,-1877 1342,-1877 1348,-1877 1354,-1883 1354,-1889 1354,-1889 1354,-1903 1354,-1903 1354,-1909 1348,-1915 1342,-1915"/>
-<text text-anchor="middle" x="1270" y="-1891.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#121213">Product Teams</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2.5" d="M1342,-1919C1342,-1919 1198,-1919 1198,-1919 1192,-1919 1186,-1913 1186,-1907 1186,-1907 1186,-1893 1186,-1893 1186,-1887 1192,-1881 1198,-1881 1198,-1881 1342,-1881 1342,-1881 1348,-1881 1354,-1887 1354,-1893 1354,-1893 1354,-1907 1354,-1907 1354,-1913 1348,-1919 1342,-1919"/>
+<text text-anchor="middle" x="1270" y="-1895.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#121213">Product Teams</text>
 </g>
 <!-- o_reliability_observability_practices -->
 <g id="node42" class="node">
 <title>o_reliability_observability_practices</title>
-<path fill="#ffffff" stroke="#158f83" stroke-width="2.5" d="M1342,-1813C1342,-1813 1198,-1813 1198,-1813 1192,-1813 1186,-1807 1186,-1801 1186,-1801 1186,-1787 1186,-1787 1186,-1781 1192,-1775 1198,-1775 1198,-1775 1342,-1775 1342,-1775 1348,-1775 1354,-1781 1354,-1787 1354,-1787 1354,-1801 1354,-1801 1354,-1807 1348,-1813 1342,-1813"/>
-<text text-anchor="middle" x="1270" y="-1789.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#121213">Product Teams</text>
+<path fill="#ffffff" stroke="#158f83" stroke-width="2.5" d="M1342,-1808C1342,-1808 1198,-1808 1198,-1808 1192,-1808 1186,-1802 1186,-1796 1186,-1796 1186,-1782 1186,-1782 1186,-1776 1192,-1770 1198,-1770 1198,-1770 1342,-1770 1342,-1770 1348,-1770 1354,-1776 1354,-1782 1354,-1782 1354,-1796 1354,-1796 1354,-1802 1348,-1808 1342,-1808"/>
+<text text-anchor="middle" x="1270" y="-1784.6" font-family="Helvetica,sans-Serif" font-size="18.00" fill="#121213">Product Teams</text>
 </g>
 <!-- o_mentoring_skill_growth -->
 <g id="node43" class="node">
@@ -864,14 +865,14 @@
 <!-- m26&#45;&gt;o_ci_cd_practices_pipeline_tooling -->
 <g id="edge52" class="edge">
 <title>m26&#45;&gt;o_ci_cd_practices_pipeline_tooling</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1113.87,-1896C1134.94,-1896 1156.5,-1896 1176.59,-1896"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1176.71,-1899.15 1185.71,-1896 1176.71,-1892.85 1176.71,-1899.15"/>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1113.87,-1900C1134.94,-1900 1156.5,-1900 1176.59,-1900"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1176.71,-1903.15 1185.71,-1900 1176.71,-1896.85 1176.71,-1903.15"/>
 </g>
 <!-- m27&#45;&gt;o_reliability_observability_practices -->
 <g id="edge54" class="edge">
 <title>m27&#45;&gt;o_reliability_observability_practices</title>
-<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1116.31,-1794C1136.59,-1794 1157.26,-1794 1176.57,-1794"/>
-<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1176.63,-1797.15 1185.63,-1794 1176.63,-1790.85 1176.63,-1797.15"/>
+<path fill="none" stroke="#158f83" stroke-width="2.2" d="M1116.31,-1789C1136.59,-1789 1157.26,-1789 1176.57,-1789"/>
+<polygon fill="#158f83" stroke="#158f83" stroke-width="2.2" points="1176.63,-1792.15 1185.63,-1789 1176.63,-1785.85 1176.63,-1792.15"/>
 </g>
 <!-- m28&#45;&gt;o_mentoring_skill_growth -->
 <g id="edge56" class="edge">

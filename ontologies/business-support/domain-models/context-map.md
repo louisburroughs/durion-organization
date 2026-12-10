@@ -133,8 +133,8 @@ Click a diagram to open it full size. There is one diagram per domain: its subdo
 | Responsibilities & TMLUs | Identity & access management | the member's handover done | Access is revoked when the departure takes effect; the handover names sole-held access and shared secrets (Data Management & Security 9; Conflict 2) |
 | Team & individual coaching | Membership & hiring | coaching for a new member, on request | New members can ask for coaching |
 | Project management | Team & individual coaching (both ways) | a process improvement to show at a walk, process only, and a request for a walk; improvements shared at walks back | Business Support shares its own improvements at walks, the same as the two-way walk rows for the other teams (open register decision bss-066) |
-| Service usage & demand reporting | Team budget & profit-share allocation | usage reports, counted per team and per service only (no named individuals) | Every team receives a usage report (Team Management other 17); receiving subdomain to be confirmed |
-| Records management & retention | Intellectual property support | Notice to suspend disposal and the hold check at disposal, for the licence clearance record and the IP record | Legal hold handling notifies every holder (Data Management & Security 14); to be confirmed by `bss-data-management-security` |
+| Service usage & demand reporting | Team budget & profit-share allocation | usage reports, counted per team and per service only (no named individuals) | Every team receives a usage report (Team Management other 17); receiving subdomain confirmed by Board answer C-11 |
+| Records management & retention | Intellectual property support | Notice to suspend disposal and the hold check at disposal, for the licence clearance record and the IP record | Legal hold handling notifies every holder (Data Management & Security 14); agreed by Data Management & Security (Q-082) |
 
 All five Team Management subdomains now have recorded links.
 
@@ -206,15 +206,15 @@ Click a diagram to open it full size. There is one diagram per team.
 <!-- generated-diagrams:teams -->
 **Product Teams**
 
-<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Business Support Team interfaces with the Product Teams: 52 interfaces with 24 subdomains (1 more in the table not drawn)" width="100%"></a>
+<a href="diagrams/context-map-team-product-teams.svg"><img src="diagrams/context-map-team-product-teams.svg" alt="Business Support Team interfaces with the Product Teams: 55 interfaces with 24 subdomains (1 more in the table not drawn)" width="100%"></a>
 
 **Technical Team**
 
-<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Business Support Team interfaces with the Technical Team: 29 interfaces with 17 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-technical.svg"><img src="diagrams/context-map-team-technical.svg" alt="Business Support Team interfaces with the Technical Team: 31 interfaces with 17 subdomains" width="100%"></a>
 
 **Management Team**
 
-<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 76 interfaces with 23 subdomains" width="100%"></a>
+<a href="diagrams/context-map-team-management.svg"><img src="diagrams/context-map-team-management.svg" alt="Business Support Team interfaces with the Management Team: 80 interfaces with 23 subdomains" width="100%"></a>
 <!-- /generated-diagrams:teams -->
 
 ### Product Teams
@@ -228,8 +228,8 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Security operations & incident response | incident handling, including confirmation to Product engineering that a hardening closes the cause while the incident is open | Two-way |
 | Marketing methods & training | marketing methods, templates, training | Out to the team |
 | Business analytics methods & training | analytics methods, training | Out to the team |
-| Product economics & profit participation | team P&L explained, profit participation, to Team budget & P&L (Profit participation allocation and Pricing & subscriptions read it there) | Out to the team |
-| Pricing, budgeting & expense advisory | pricing, expense, budget and funding advice | Two-way |
+| Product economics & profit participation | team P&L explained, profit participation, to Team budget & P&L (Profit participation allocation reads it there; Q-089) | Out to the team |
+| Pricing, budgeting & expense advisory | expense, budget and funding advice, with Team budget & P&L (pricing advice has its own rows; Q-089) | Two-way |
 | Contract support | contract drafts for deals, and advice on customer renewals | Two-way |
 | Regulatory & compliance advisory | compliant-path design | Two-way |
 | People-practice training & materials | people-practice training; the team's feedback on the materials, and a new or rebuilding team's request for hiring readiness, back | Two-way |
@@ -263,11 +263,11 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Data governance & stewardship | Quality expectations (advice) and data-problem assessments, to DevOps for customer data inside the product | Out to the team |
 | Data governance & stewardship | The approved assessment of a wrong catalog entry, to Catalog stewardship & change control | Out to the team |
 | Security policy & risk | Requests from Product engineering for an exception to a security policy (among them data other than synthetic or masked data in a sandbox); the decision back | Two-way |
-| Product economics & profit participation | Dispute of a figure that feeds pay, from Team budget & P&L | Into Business Support |
+| Product economics & profit participation | Dispute of a figure in an explained P&L, from Team budget & P&L (Q-095) | Into Business Support |
 | Contract support | Sales and vendor contracts for the signature-limit check and signature within the limit; above the limit, the check's result is that the contract goes to Management Team signature (Governance); the signature result back, or the contract returned to the team with the reason when a listed signer declines (open register 2, bss2-026). The check confirms only that the results that apply to the route are on record, without judging them; a Product Team's own vendor contract within its limits needs no Procurement supplier risk result (decided 9 December 2026, open point 2) | Two-way |
 | Contract support | Support with a single team vendor's exit, requested by Purchasing & outside services | Two-way |
 | Contract support | Signed contract-ending notices, to Product succession & continuity | Out to the team |
-| Intellectual property support | The approved inventory from Catalog stewardship & change control, for recording the bundle as Durion IP by notice | Two-way |
+| Intellectual property support | The approved inventory from Catalog stewardship & change control, for recording the bundle as Durion IP by notice; licence advice for the bundle, on the team's request (Q-129) | Two-way |
 | Intellectual property support | Advice to Domain modeling & context mapping on authorizing reuse of a registered model | Two-way |
 | Candidate screening support | Notice of the hand-over from Membership & hiring, which triggers the applicant-record transfer | Into Business Support |
 | Recruiting partner sourcing | Recruiting-partner services, to Membership & hiring | Out to the team |
@@ -276,6 +276,9 @@ Product Teams are Business Support's customers. Every interface is a service the
 | Vendor management advice | Supplier-risk guidance and checklist, on request, for a team's own vendor contract, to Purchasing & outside services (advice only, no gate) | Out to the team |
 | Regulatory & compliance advisory | Compliant alternatives to a legal question raised in method help, delivered to the team subdomain that asked (named in the message) | Out to the team |
 | Intellectual property support | Licence advice, an optional input to a team's purchase, to Purchasing & outside services (advice only, never a gate) | Out to the team |
+| Security policy & risk | A request for a vendor check and the vendor's evidence, from Purchasing & outside services; the signed-off result back, as advice before the team's choice and not an approval of the purchase (Q-100; Board answer C-27) | Two-way |
+| Pricing, budgeting & expense advisory | Pricing advice for a proposed product, on request, from New product & ontology proposals, and the advice back (Q-089) | Two-way |
+| Pricing, budgeting & expense advisory | Pricing advice to Pricing & subscriptions: the request from Price setting (and Revenue expectation forecasting); the advice back (Q-089) | Two-way |
 
 ### Technical Team
 
@@ -310,8 +313,10 @@ The Technical Team builds or sources components and runs nothing in production. 
 | Security operations & incident response | The security-event format, a published constraint (content owned with Security policy & risk), and a practice naming where a security cause passes to Security operations, for Reliability & observability practices; no run-time forwarding by Technical tooling | Out to the team |
 | Privacy & data protection | Privacy referral for the restricted stores of assessments, development plans and readiness findings, from Onboarding & capability assessment; runs alongside the assessment and does not stop it | Into Business Support |
 | People-practice training & materials | Feedback on Business Support's people-practice materials and training, from Mentoring & skill growth (Learning effectiveness review), aggregated with no member names and no assessment, development-plan or coaching content; feedback, not a gate (open register 2, bss2-042) | Into Business Support |
-| Security operations & incident response | A security-relevant finding about recommended agent tooling, once, from Automation & agent tooling, for vulnerability tracking (Experimentation & Innovation 5; to be confirmed by `bss-data-management-security`) | Into Business Support |
-| Service usage & demand reporting | Usage reports, counted per team and per service only (no named individuals), to Team budget & profit-share allocation (Team Management other 17; receiving subdomain to be confirmed) | Out to the team |
+| Security operations & incident response | A security-relevant finding about recommended agent tooling, once, from Automation & agent tooling, for vulnerability tracking (Experimentation & Innovation 5; agreed by Data Management & Security, Q-082) | Into Business Support |
+| Service usage & demand reporting | Usage reports, counted per team and per service only (no named individuals), to Team budget & profit-share allocation (Team Management other 17; receiving subdomain confirmed by Board answer C-11) | Out to the team |
+| Security operations & incident response | A security-relevant finding about recommended observability or monitoring tooling, once, from Reliability & observability practices, for vulnerability tracking (Experimentation & Innovation 5; Q-085) | Into Business Support |
+| Contract support | A research agreement request from Technology research & experiments; the signed agreement, or that none was made, back (Q-084) | Two-way |
 
 ### Management Team
 
@@ -391,10 +396,14 @@ The Management Team sets the rules Business Support applies (profit rules, role 
 | Privacy & data protection | Privacy referral for the restricted store of the HR/payroll system, from Payroll & benefits (Employment & separation records employment facts); a named holder under the retention schedule | Into Business Support |
 | Regulatory & compliance advisory | Compliant alternatives to a legal question raised in method help, delivered to the team subdomain that asked (named in the message) | Out to the team |
 | Membership & hiring | The hire handed over on the first day, from Talent acquisition | Into Business Support |
-| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026) | Out to the team |
+| Consensus decisions & escalation | A matter the team still cannot agree after an escalation's outcome has returned it to the team, put to the board through Governance (CONFIRMATIONS point 6, 10 December 2026); the board's answer back through Governance (Q-086; Board answer C-02) | Two-way |
 | Responsibilities & TMLUs | The original TMLU of a member when a termination case concerning the member starts, to Governance (the team keeps its own originals otherwise; the person covering the governance role stores it) (CONFIRMATIONS point 2, 10 December 2026) | Out to the team |
 | Records management & retention | Notice to suspend disposal in the outside investigation of suspected financial fraud, to Compliance, which holds it; Accounting & financial reporting is told only what to preserve (CONFIRMATIONS point 5, 10 December 2026) | Out to the team |
-| Service usage & demand reporting | Usage reports, counted per team and per service only (no named individuals), to Team budget & profit-share allocation (Team Management other 17; receiving subdomain to be confirmed) | Out to the team |
+| Service usage & demand reporting | Usage reports, counted per team and per service only (no named individuals), to Team budget & profit-share allocation (Team Management other 17; receiving subdomain confirmed by Board answer C-11) | Out to the team |
+| Responsibilities & TMLUs | The TMLU procedures in force and their changes, from Governance (published once, sent to both TMLU facilitation and Responsibilities & TMLUs; Q-051, option B) | Into Business Support |
+| Marketing methods & training | The published obligations register (marketing, advertising, consent and privacy obligations), read directly from Compliance (Q-097) | Into Business Support |
+| Membership & hiring | The outcome of a hire the team handed over: approval at intake, a decline, or the selected person's withdrawal, from Talent acquisition (Q-104; Board answer C-06) | Into Business Support |
+| Responsibilities & TMLUs | Notice from Employment & separation that a termination case under the TMLU procedures concerning a member has started, sent after the member has been told, and that the original TMLU is to be handed to Governance; never the grounds; its own message, separate from the departure notice (Board answer C-01; Q-036, round 3) | Into Business Support |
 
 ## Candidate roles by domain
 

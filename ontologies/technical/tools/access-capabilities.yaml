@@ -1502,6 +1502,7 @@ access_capabilities:
   described: false
   permissions:
   - tech:permission/escalation-to-management/record-board-referral
+  - tech:permission/escalation-to-management/record-board-answer
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator
@@ -3703,7 +3704,6 @@ access_capabilities:
   permissions:
   - tech:permission/standard-billing-integration/propose-integration-change
   - tech:permission/standard-billing-integration/decline-integration-change
-  - tech:permission/standard-billing-integration/publish-integration-release
   - tech:permission/standard-billing-integration/read-integration-release
   basis: owned_by
   roles:
@@ -3799,6 +3799,15 @@ access_capabilities:
   - tech:permission/standards-publication-and-guidance/publish-proposal-as-advice
   - tech:permission/standards-publication-and-guidance/issue-guidance-answer
   - tech:permission/standards-publication-and-guidance/list-standards-guidance
+  basis: owned_by
+  roles:
+  - tech:role/standards-proposer
+- id: tech:access/standards-proposal-drafting
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/standards-proposal-drafting/record-standard-request
   basis: owned_by
   roles:
   - tech:role/standards-proposer

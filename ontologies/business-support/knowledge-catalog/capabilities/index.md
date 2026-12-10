@@ -148,7 +148,7 @@ What the business can do. Back to the [catalog index](../index.md).
 | [Vacancy definition](vacancy-definition.md) | Describing the role the team needs to fill and asking for the vacancy to be opened under the corporate hiring procedures. | draft |
 | [Vendor dependency advice](vendor-dependency-advice.md) | Advising a Product Team on spotting the vendors its product cannot run without and on preparing for the loss of one: a fallback source, the return of its data and a planned way out. | draft |
 | [Vendor performance review guidance](vendor-performance-review-guidance.md) | Guidance on how a team tracks and reviews how well its vendors are performing. | draft |
-| [Vendor security requirements guidance](vendor-security-requirements-guidance.md) | Explains the security requirements vendors must meet and helps a team check a vendor against them. | draft |
+| [Vendor security requirements guidance](vendor-security-requirements-guidance.md) | Explains the security requirements vendors must meet and the vendor security checklist, helps a team work out which evidence to gather, and points it to the vendor check held in Security policy & risk, whose signed-off result it can... | draft |
 | [Vendor security requirements](vendor-security-requirements.md) | Defines the security requirements vendors must meet and helps assess vendors against them. | draft |
 | [Vendor selection guidance](vendor-selection-guidance.md) | Guidance on the criteria and steps a team uses to choose a vendor. | draft |
 | [Vulnerability tracking](vulnerability-tracking.md) | Tracks known vulnerabilities and threat advisories that affect Durion and tells the owning team what needs fixing (graph description, candidate). | draft |

@@ -134,7 +134,7 @@ digraph G {
   m25 [label="Accessibility practice\nguidance for help content and\ntraining", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_design_systems_ux_practices -> m25 [color="#158f83", penwidth=2.2, dir=none];
   m25 -> o_design_systems_ux_practices [color="#158f83", penwidth=2.2, dir=forward];
-  m26 [label="pipeline tooling, CI checks;\nlessons from release incidents\nback (DevOps reaches the\npractices through this row and\nthe reliability row below)", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
+  m26 [label="pipeline tooling, CI checks\nand release practice (Q-126);\nlessons from release incidents\nback (DevOps reaches the\npractices through this row and\nthe …", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];
   s_ci_cd_practices_pipeline_tooling -> m26 [color="#158f83", penwidth=2.2, dir=back];
   m26 -> o_ci_cd_practices_pipeline_tooling [color="#158f83", penwidth=2.2, dir=forward];
   m27 [label="reliability and observability\npractices & tooling (recovery,\nincident and capacity-planning\npractice); lessons from\nincidents back; the Product …", shape=box, style="rounded", color="#158f83", penwidth=1, fontcolor="#0f6b62", fontsize=15, margin="0.12,0.06"];

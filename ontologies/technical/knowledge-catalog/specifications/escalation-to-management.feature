@@ -12,7 +12,7 @@
 #          Experimentation & Innovation 12)
 # Open register 9 December 2026 (tech-066): no second escalation; ontologies/management/domain-models/reviews/open-register/FINAL-SET.md.
 # Second confirmation cycle, 10 December 2026: the matter goes to the board through Governance (Q-087);
-#          the board's answer comes back through Governance and binds the team (Q-086; The Board's answer C-02);
+#          the board's answer comes back through Governance and binds the team (Q-086; The Board's answer C-02), except on a hiring decision, where it is direction and the team must still reach consensus (C-32);
 #          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md.
 # No separate criteria for a persistent deadlock: any member may escalate once facilitation has failed
 #          (Management Strategy & Governance 7; second confirmation cycle, Q-045).
@@ -70,10 +70,17 @@ Feature: Escalation to Management
     And Business Support's consensus facilitation may be offered again
 
   Scenario: The board's answer binds the team
-    Given the Technical Team has sent a matter it still cannot agree through Governance to The Board
+    Given the Technical Team has sent a matter other than a hiring decision that it still cannot agree through Governance to The Board
     When the board's answer comes back through Governance
     Then the team records it as the board's answer, kept apart from the team's own consensus
     And the answer binds the team
+
+  Scenario: The board's answer on a hiring decision is direction, not a decision
+    Given the Technical Team has sent a hiring decision it still cannot agree through Governance to The Board
+    When the board's answer comes back through Governance
+    Then the team records it as the board's answer, kept apart from the team's own consensus
+    And the answer is direction to the team, which must still reach consensus itself
+    And nobody is handed over on the board's answer alone
 
   Scenario: A drafted referral is not an escalation
     Given an AI agent has assembled the steps already taken and drafted a referral
