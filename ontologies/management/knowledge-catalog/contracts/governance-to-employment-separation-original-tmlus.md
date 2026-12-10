@@ -25,6 +25,7 @@ sources:
   - mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2, 16)
 ---
 
 # Original TMLUs for termination cases: cross-domain contract
@@ -77,9 +78,8 @@ Kind of interface: an agreed message between two domains of one team.
 
 | When | Code | What the other side does next |
 | --- | --- | --- |
-| An original is asked for and Governance holds none for the member | `mgmt.not-found.original-tmlu-not-held` | Employment & separation's own `mgmt.not-ready.original-tmlu-not-obtained` applies; for a Management or Technical Team member the team hands the original over once the case is open, and for a Product Team or Business Support member the route is open |
+| An original is asked for and Governance holds none for the member | `mgmt.not-found.original-tmlu-not-held` | Employment & separation's own `mgmt.not-ready.original-tmlu-not-obtained` applies; the member's own team, whichever team it is, hands the original over once the case is open (Confirmation 2, 10 December 2026) |
 | An original is asked for and no case that may lead to termination is open | `mgmt.declined.original-tmlu-for-termination-cases-only` | Nothing is supplied |
-| Custody has to pass to Governance from a Product Team or from Business Support and no rule says when or how | `mgmt.undecided.original-tmlu-custody-transfer` | Stop and raise the open question |
 
 ## Links
 
@@ -90,7 +90,7 @@ Kind of interface: an agreed message between two domains of one team.
 
 ## Open questions
 
-1. *Settled in part:* for a Management Team member the original passes to Governance when a termination case opens, on the row "Responsibilities & TMLUs -> Governance", and the Management Team keeps a copy; the original is never collected or kept by the person it concerns, and where that person holds the governance role the person newly covering the role collects it (open register 2, mgmt2-065, Board answer 10). A Technical Team member's original passes the same way (Technical Team Management 10). How the original reaches Governance from a Product Team or Business Support is not decided.
+1. *Settled* (Confirmation 2 of the second open register, The Board, 10 December 2026): each team keeps its own originals, Product Teams and Business Support included; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it. `mgmt.undecided.original-tmlu-custody-transfer` is no longer raised. Earlier: for a Management Team member the original passes to Governance when a termination case opens, on the row "Responsibilities & TMLUs -> Governance", and the Management Team keeps a copy; the original is never collected or kept by the person it concerns, and where that person holds the governance role the person newly covering the role collects it (open register 2, mgmt2-065, Board answer 10). A Technical Team member's original passes the same way (Technical Team Management 10).
 2. What happens to the original when the case does not lead to termination, and after a termination: whether it returns to the team, stays in Governance or passes into the employee record, and for how long it is kept.
 3. "No personal data flows back" (context map, section 2) is written for capacity requests from the portfolio; here personal data flows forward, from Governance into Human Resources. Whether the sentence is meant to cover this link is not recorded.
 4. *Resolved* (Management domain map, open question 2): Management Team members have TMLUs, and the link carries their originals as for any team (mgmt2-065).

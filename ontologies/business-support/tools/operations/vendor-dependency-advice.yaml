@@ -96,7 +96,6 @@ operations:
       - "bss.declined.dependency-preparation-stays-with-team"
       - "bss.not-permitted.exit-and-data-return-terms-handled-elsewhere"
       - "bss.undecided.critical-vendor-not-defined"
-      - "bss.undecided.dependency-advice-after-vendor-loss"
       - "bss.undecided.vendor-dependency-facts-handover"
       - "bss.undecided.advice-for-other-teams"
     permission: "bss:permission/vendor-dependency-advice/propose-vendor-dependency-advice"

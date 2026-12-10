@@ -70,7 +70,7 @@ operations:
       - "pt.not-found.customer-contract-not-in-register"
       - "pt.not-ready.off-boarding-data-rules-not-available"
       - "pt.undecided.customer-data-return-terms"
-      - "pt.undecided.retirement-step-ownership"
+      - "pt.not-permitted.off-boarding-step-done-where-it-sits"
     permission: "pt:permission/customer-off-boarding/propose-off-boarding-case"
     callers:
       roles:
@@ -84,7 +84,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the case states the ending, what the contract obliges and how the process and the data rules apply to this customer."
     open: true
-    open_note: "The process and the data rules are not in the repository; data-return terms, the split with Product retirement execution and where a departure's reason is recorded are open (contract open questions 1, 4, 5 and 11). Proposed code bss.not-permitted.departure-from-binding-off-boarding-part is not yet in errors.md."
+    open_note: "The process and the data rules are not in the repository; data-return terms and where a departure's reason is recorded are open (contract open questions 1, 4 and 11). The split with Product retirement execution is settled (contract open question 5; Product Evolution 13, Customer Experience 9): a retirement step other than the per-customer case gives pt.not-permitted.off-boarding-step-done-where-it-sits. Proposed code bss.not-permitted.departure-from-binding-off-boarding-part is not yet in errors.md."
 
   - id: "pt:operation/customer-off-boarding/approve-off-boarding-case"
     purpose: "Approve a prepared off-boarding case, so that the ending of the subscription, the closure of the environment and the return or deletion of data are called for where each sits."

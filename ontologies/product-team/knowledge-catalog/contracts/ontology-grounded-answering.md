@@ -22,6 +22,8 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 13)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Ontology-grounded answering: capability contract
@@ -62,11 +64,13 @@ Promises the Support specialist, Customer support and, through them, the product
 5. A drafted correction that is not approved changes no answer; answers rest on the approved version ("A correction not yet approved changes no answer"; `pt:catalog/contract/catalog-error-correction`, guarantees 1 and 3).
 6. It never changes the meaning of a catalog entry and never describes behaviour the catalog does not yet state ("A question the published language does not answer ..."; grounded-answers contract, Permitted interactions; `pt:catalog/policy/catalog-updated-before-behavior-changes`, statement 1).
 
-It promises nothing about telling customers who were given a wrong answer, finding which customers received an answer resting on a given entry, or how a suspected wrong meaning reaches the catalog (entry, open questions 1, 2 and 4).
+7. Customers given a wrong answer are not told through this capability: Support request handling tells them, from the correction notice (steward survey, Product Ontology 13; `pt:catalog/contract/support-request-handling`, guarantee 10).
+
+It promises nothing about finding which customers received an answer resting on a given entry, or how a suspected wrong meaning reaches the catalog (entry, open questions 1, 2 and 4).
 
 ## Error behaviour
 
-Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist.
+Codes marked *new* are proposed in the notes for the team's `contracts/errors.md`; the others exist. `pt.undecided.customers-told-of-wrong-answers` is no longer used here (open register 2, confirmation 16): Product Ontology 13 decides that Support request handling tells the affected customers (guarantee 7).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -78,7 +82,6 @@ Codes marked *new* are proposed in the notes for the team's `contracts/errors.md
 | Answering is asked to change or correct the meaning of a catalog entry | `pt.not-permitted.answering-changes-no-meaning` (*new*) | No meaning is changed (guarantee 6) | Take the finding to Catalog stewardship & change control |
 | A meaning found wrong or missing is to pass from Customer support to Catalog stewardship & change control and no context-map row carries it | `pt.undecided.support-patterns-to-catalog-handover-not-agreed` | Nothing crosses on an unrecorded link | Stop and raise the open question (entry, open question 4) |
 | Customers given an answer resting on a corrected entry are to be found | `pt.undecided.answers-traced-to-customers` (*new*) | No customer is identified on an assumed trace | Stop and raise the open question (entry, open question 1) |
-| Customers given a wrong answer are to be told, and no rule says whether or how | `pt.undecided.customers-told-of-wrong-answers` (*new*) | Nobody is told on a guess; reusable answers still follow the correction | Stop and raise the open question (entry, open question 1) |
 | Answers are to be sampled and no role, frequency or follow-up is recorded | `pt.undecided.answer-sampling-not-defined` (*new*) | Answers are still given; none is presented as sampled | Stop and raise the open question (entry, open question 3) |
 | A question concerns an individual's personal data | `pt.undecided.privacy-request-routing-from-support` | It is not answered as an ordinary question on an assumed rule | Stop and raise the open question |
 
@@ -111,7 +114,7 @@ Outside this journey, answering requires Approved knowledge publishing (precondi
 
 ## Open questions
 
-1. Whether and how customers given a wrong answer are told, which capability tells them, and how the customers who received an answer resting on a given entry are found (gap on stage 7 of `pt:journey/catalog-error-correction`; gap on stage 2 of `pt:journey/wrong-answer-correction`).
+1. How the customers who received an answer resting on a given entry are found. Settled (Product Ontology 13): customers given a wrong answer are told, by Support request handling (gap on stage 7 of `pt:journey/catalog-error-correction`; gap on stage 2 of `pt:journey/wrong-answer-correction`).
 2. *Settled (open register pt-106 (`ontologies/management/domain-models/reviews/open-register/FINAL-SET.md`); Product Ontology 13):* the correction notice, with what was wrong and since when, crosses on the row "grounded answers"; the cross-domain contract exposes it.
 3. Which role samples answers, how often, and what follows a wrong answer found in a sample.
 4. How Customer support reports a meaning it finds wrong or missing; no context-map row runs back to Catalog stewardship & change control.

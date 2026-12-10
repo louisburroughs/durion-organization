@@ -61,7 +61,7 @@ operations:
       - "mgmt.not-permitted.individual-data-in-risk-reporting"
       - "mgmt.undecided.people-risk-aggregation-level"
       - "mgmt.undecided.people-risk-report-content-and-timing"
-      - "mgmt.undecided.team-people-risk-signal-route"
+      - "mgmt.not-permitted.people-risk-signal-outside-its-route"
     permission: "mgmt:permission/aggregate-people-risk-reporting/propose-people-risk-report"
     callers:
       roles:
@@ -76,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the compiled report is aggregate, holds nothing about one person and may be passed to Enterprise risk."
     open: true
-    open_note: "Which signals a report contains, how they arrive from Talent retention and Employment & separation, and the level of aggregation are open (contract open questions 1 and 2). A team's own people-risk signal has no route (open question 3)."
+    open_note: "Which signals a report contains, how they arrive from Talent retention and Employment & separation, and the level of aggregation are open (contract open questions 1 and 2). A team's own people-risk signal is not taken in here: it reaches Enterprise risk in the team's own approved report (Risk & Compliance 5 and 7; contract open question 3, settled)."
 
   - id: "mgmt:operation/aggregate-people-risk-reporting/approve-people-risk-report"
     purpose: "Approve a compiled people-risk report and pass it to Enterprise risk."

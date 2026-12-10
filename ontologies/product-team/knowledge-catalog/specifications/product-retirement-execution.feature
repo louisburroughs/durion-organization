@@ -17,9 +17,9 @@
 #          Customer Experience 9);
 #          ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
 # The step "an accountable person gives the notice" rests on the graph's candidate mode and its reason.
-# Not specified because undecided: what a customer notice holds and when it is given; which steps other than the
-#          switch-off are done here and which in Customer off-boarding, Customer environment closure, Pricing &
-#          subscriptions and DevOps (Legal 12, Business Support, is carried by its own agent); what shows
+# Settled without a new scenario: the steps are planned and recorded here and carried out in Customer success &
+#          accounts, DevOps and Pricing & subscriptions (Business Support Legal 12; open register 2, confirmation 16).
+# Not specified because undecided: what a customer notice holds and when it is given; what shows
 #          that the retirement is complete and who confirms it; a customer who disputes the ending; what happens to the
 #          team afterwards; a retirement decision changed after execution has begun.
 Feature: Product retirement execution

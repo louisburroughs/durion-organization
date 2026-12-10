@@ -60,11 +60,11 @@ Settled by a recorded decision, a domain or context map, or a catalog rule:
 - **The policy is not changed.** Technical standards may read the published policies and build them into standard proposals; it may not keep its own version of a security policy or change one (same contract, Permitted interactions; same policy, point 3).
 - **The proposal binds nobody until approved.** Only standards approved in Standards bind teams (Technical domain map, Decisions from review, "Who approves technical standards?"). The published security policy itself binds every team already, as Business Support's policy (same policy, points 2 and 4); incorporation adds nothing to that.
 - **No policy covers the need.** Where a proposed standard needs a security policy that does not exist, none is invented here; the need goes to the Security risk architect (`bss.not-found.no-security-policy-covers-question`, same contract).
+- **No generator check here.** MCP tool generation tests each generator version against an approved permission-mapping standard before release (steward survey, AI & Agent Engineering 3; Open questions 1).
 - **Security sits in Business Support.** Security, identity and compliance moved to Business Support's Data Management & Security; the Technical Team applies its policies in standards and tooling (Technical domain map, scope decision "Security, identity & compliance").
 
 Not settled; each is an open question:
 
-- What this capability does at stage 3 of `tech:journey/mcp-generator-release` (Open questions 1).
 - How privacy requirements reach Technical standards (Open questions 2).
 - What happens to an incorporation, or a proposal built on it, when the policy is revised or retired (Open questions 3).
 - Whether a security standard binds before it is incorporated into an approved technical standard (Open questions 4).
@@ -77,7 +77,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- `tech:journey/mcp-generator-release`, stage 3, "Check of the permission mapping against security policy" (with a gap: no capability checks a generated catalog's permission mapping before release), with Security policy and standards (Business Support Team). The specification and contract are written for this journey; they describe the capability itself and leave the stage-3 check open.
+- `tech:journey/mcp-generator-release`, stage 3, "Check of the permission mapping against security policy" (with a gap: no capability checks a generated catalog's permission mapping before release), with Security policy and standards (Business Support Team). The specification and contract are written for this journey; they describe the capability itself; the stage-3 check sits in MCP tool generation (AI & Agent Engineering 3).
 - Also, in the graphs, not taken through phase 5 here: `tech:journey/technical-standard-proposal` (stage 3), `tech:journey/technical-standard-revision` (stage 2), `tech:journey/agent-requirements-proposal` (stage 2), `tech:journey/ai-agent-requirements-proposal` (stage 2), `tech:journey/product-ontology-guideline-revision` (stage 3), `mgmt:journey/technical-standard-approval` (stage 1) and `bss:journey/security-policy-lifecycle` (stage 4).
 
 ## Specification

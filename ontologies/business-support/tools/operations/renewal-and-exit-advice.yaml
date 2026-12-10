@@ -32,8 +32,9 @@ operations:
       decision and has stated which relationship it is and what brings it up. Nothing reaches
       the team until a person approves the advice.
     when_not_to_use: >-
-      Do not use it when the team has not asked, or for a customer contract, which is not
-      decided. It never decides for the team, gives notice, or drafts, negotiates or signs
+      Do not use it when the team has not asked, or for a customer contract: advice on a
+      customer renewal sits in Contract support (contract guarantee 11; Legal 8), and the team
+      is pointed there. It never decides for the team, gives notice, or drafts, negotiates or signs
       terms. It gives no reading of what the signed contract obliges: that is contract
       obligation advice, in Contract support. Where the asker is not a Product Team, stop and
       raise the question.
@@ -83,13 +84,12 @@ operations:
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 4, 6, 8, 9, 10]
+    guarantees: [2, 4, 6, 8, 9, 10, 11]
     errors:
       - "bss.not-ready.vendor-relationship-up-for-decision-not-stated"
       - "bss.declined.renewal-decision-stays-with-team"
       - "bss.declined.renewal-advice-gives-no-contract-reading"
       - "bss.not-permitted.renewal-terms-and-notice-handled-elsewhere"
-      - "bss.undecided.renewal-advice-for-customer-contract"
       - "bss.undecided.renewal-advice-facts-handover"
       - "bss.undecided.vendor-check-required"
       - "bss.undecided.advice-for-other-teams"
@@ -107,7 +107,7 @@ operations:
       moment: before_effect
       what_is_approved: "The advice, before it is given to the team that asked; never the team's decision."
     open: true
-    open_note: "Contract open questions 1, 2, 5 and 6: customer contracts, what the advice is prepared from, whether a security re-check comes first, and whether it waits for contract obligation advice."
+    open_note: "Contract open questions 2, 5 and 6: what the advice is prepared from, whether a security re-check comes first, and whether it waits for contract obligation advice. Customer contracts are settled (Legal 8): pointed to Contract support (guarantee 11)."
 
   - id: "bss:operation/renewal-and-exit-advice/approve-renewal-and-exit-advice"
     purpose: "Approve prepared advice so that it is given to the team that asked."
@@ -277,7 +277,7 @@ open_questions:
   - "No operation for the team to make the request: the request and the facts about the vendor relationship arrive as input facts. Both context maps show the row 'sourcing and vendor advice' as one-way, out to the team."
   - "The event refers to the cross-domain contract for 'sourcing and vendor advice', whose row names Sourcing & purchasing advice, not Vendor management advice, and whose 'Vendor advice' line is open (contract open question 3)."
   - "No operation passes the advice or the team's decision to Contract support: no context-map row joins Vendor management advice and Contract support (contract open question 4)."
-  - "No operation covers a customer contract: no Business Support capability advises on customer renewals (contract open question 1)."
+  - "No operation covers a customer contract: advice on a customer renewal sits in Contract support, by widening contract obligation advice (contract guarantee 11; steward survey, Legal 8)."
   - "No operation records the team's decision: it is the team's, held in its own vendor record."
   - "No operation asks for or depends on a security re-check: whether one must come first is open (contract open question 5)."
   - "The warning that the advice is not ready before the notice date is the operation issue-advice-not-ready-warning (contract guarantee 7; Procurement Advisory 3; open register bss-091). It is the capability's deterministic secondary mode, reviewed after it is sent (second open register bss2-052); it carries no unapproved advice."

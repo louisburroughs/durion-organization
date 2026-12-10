@@ -14,8 +14,11 @@
 #          disagreement is facilitated by a Coaching & Advice member not party to it),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7),
 #          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
-# Not specified because undecided: when a failed consensus counts as a persistent deadlock; by which link an
-# emergency referral leaves this subdomain and what makes an issue one that cannot wait.
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 4: any member may escalate
+#          once facilitation has failed, so no persistent-deadlock criteria are needed; open register 2,
+#          CONFIRMATIONS points 6 and 16)
+# Not specified because undecided: by which link an emergency referral leaves this subdomain and what makes an
+# issue one that cannot wait.
 # See Open questions in capabilities/escalation-to-management-team.md.
 Feature: Escalation to Management Team
   Taking an issue the Business Support Team cannot resolve by consensus to the Management Team for resolution,

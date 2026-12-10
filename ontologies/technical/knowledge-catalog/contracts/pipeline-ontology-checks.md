@@ -19,9 +19,10 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/product-team/domain-models/journey-map.md
-  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 2, 3 and 9; Experimentation & Innovation 4 and 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 3 and 8)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-022)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Pipeline ontology checks: capability contract
@@ -74,7 +75,6 @@ Codes marked (existing) are in a team's `contracts/errors.md`; codes marked (cov
 | The checks are asked for, or what they test, before a release has been made available | `tech.not-ready.pipeline-ontology-checks-not-published` | Nothing changes | Waits for, or asks for, a release |
 | Packaging is to be done and no tools-development sandbox is ready | `tech.not-ready.measurement-sandbox-not-available` (coverage run) | Nothing is packaged elsewhere | Asks the Sandbox steward for a sandbox |
 | A team runs the checks and no ontology is given | `tech.not-found.ontology-to-measure-not-found` (coverage run) | No findings | States which ontology is meant |
-| A coverage check is to run and what coverage means is not agreed | `tech.undecided.coverage-meaning-not-agreed` (coverage run) | No coverage check is in the release under the meaning in doubt | Stops and raises the open question |
 | The Technical Team is asked to run a team's pipeline or the checks for a team, change a team's ontology, approve or block a release, or require a team to adopt the checks | `tech.declined.outside-pipeline-ontology-checks` | Nothing of it is done (guarantees 2, 3 and 4) | The team runs its own pipeline and decides its own release and corrections |
 | A team's findings are to be passed to the Technical Team and the team has not chosen to share them | `tech.declined.outside-pipeline-ontology-checks` | Nothing is passed (guarantee 7) | The findings stay with the team; the team shares them on "ontology validation tooling" if it chooses |
 
@@ -109,3 +109,4 @@ Edges to other capabilities of `pt:journey/feature-delivery` only. Report only; 
 4. Whether Automated testing includes the checks (entry, open question 4).
 5. Fault warnings (entry, open question 5): who warns is settled (Experimentation & Innovation 4; guarantee 9); which capability carries it is not. Findings shared back are settled (Knowledge Engineering 9; guarantee 7).
 6. Guarantee 5 rests on the graph's candidate mode; precondition 1 on a candidate journey.
+7. Settled 7 December 2026: what a coverage check states, domain coverage and guide 6 completeness (Experimentation & Innovation 9); `tech.undecided.coverage-meaning-not-agreed` is no longer raised here (open-register-2 `CONFIRMATIONS.md` point 16).

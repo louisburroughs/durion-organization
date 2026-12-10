@@ -25,8 +25,8 @@ operations:
       until a person approves it.
     when_not_to_use: >-
       It never proposes a goal, a measure, a baseline or a target for any team, the
-      Management Team included. It does not retire the method: no rule covers that, so
-      stop and raise the open question.
+      Management Team included. It does not retire the method: retirement is an approved
+      mark at the scheduled method library review (Marketing & Analytics Enablement 4).
     inputs:
       - fact: "Method need"
         from: "open"

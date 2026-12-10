@@ -36,7 +36,6 @@ Promises Enterprise risk that what it receives as people risk is an aggregate re
 | Complaint trends | Trends in complaints, in aggregate; never an individual case | Employment & separation (Employee relations investigator; graph role edge) | no: supplied as aggregates, as above | Open |
 | Health and safety trends | Health and safety trends (Management glossary) | Organizational well-being (workplace health and safety contract, Outputs) | no | Open |
 | Engagement signals | Engagement signals in aggregate. Open: whether this capability draws on them is not recorded (engagement measurement contract, open question 6) | Organizational well-being | no | Open |
-| A team's own people-risk signal | For example a single-person dependency a team has found. Open: no route is defined (entry, open question 4) | Open | Open | Open |
 
 ## Outputs
 
@@ -75,7 +74,7 @@ All codes are new in this run and are reported for `errors.md`, except where mar
 | No people-risk signal is available in aggregate for the report | `mgmt.not-ready.people-risk-signals-not-available` | No report is compiled; the absence is not a finding that there is no people risk | Asks the contributing roles for their trends |
 | The group is so small that an aggregate could show one person | `mgmt.undecided.people-risk-aggregation-level` | No aggregate for that group is put into a report as it stands: the group is merged with another or withheld, and the reason is given to Enterprise risk (guarantee 8) | Merges or withholds the group; the size below which a group is too small is still open (journey gap; entry, open question 1) |
 | It must be known which signals a report contains, how often it is made, or whether a signal cannot wait | `mgmt.undecided.people-risk-report-content-and-timing` | Nothing is assumed; a report is compiled from the signals supplied | Stops and raises the open question (entry, open questions 2 and 6) |
-| A team's own people-risk signal is offered to this capability, or a Technical Team outcome report is | `mgmt.undecided.team-people-risk-signal-route` | Nothing is taken in over an assumed route | Stops and raises the open question (entry, open questions 4 and 5) |
+| A team's own people-risk signal is offered to this capability, or a Technical Team outcome report is | `mgmt.not-permitted.people-risk-signal-outside-its-route` (new; second open register, Confirmation 16) | Nothing is taken in here | Sends it by its own route: a team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle, from its Team Management (Risk & Compliance 5 and 7); a Technical Team outcome report goes to advancement outcome intake in Talent retention and reaches this capability only inside Talent retention's aggregate trends (Human Resources 9; Talent Development 5) |
 | A people-risk report is asked for and none is held for what is asked | `mgmt.not-found.people-risk-report-not-found` | Nothing is returned; the absence is not a finding that there is no people risk | Checks what is asked for |
 
 Failures after the hand-over (the risk taxonomy is not defined, for example) are the enterprise risk register's own and are in its contract.
@@ -108,7 +107,7 @@ No edge is reported to the other reporting capabilities of stage 1 (team risk re
 
 1. The level of aggregation (entry, open question 1). What happens to a group too small to hide a person is settled (guarantee 8: merged or withheld, with the reason given); the size below which a group counts as too small is not.
 2. Which signals a report contains (entry, open question 2). How the aggregates arrive is settled: the contributors supply aggregates and this capability reads no individual records (guarantee 7; entry, open question 3).
-3. A team's own people-risk signal and the Technical Team's outcome report (entry, open questions 4 and 5).
+3. Settled (Risk & Compliance 5 and 7; Human Resources 9): a team's own people risk, a residual key-person dependency included, reaches Enterprise risk in that team's one approved report per cycle, not through this capability; a Technical Team outcome report goes to advancement outcome intake and arrives here only in Talent retention's aggregate trends. The input row for a team's own signal is removed, and `mgmt.undecided.team-people-risk-signal-route` is replaced here by `mgmt.not-permitted.people-risk-signal-outside-its-route` (second open register, Confirmation 16, 10 December 2026). Entry open questions 4 and 5 are closed by the same decisions.
 4. The grounds on which a compiled report may be left unapproved, beyond a person being identifiable, and what then reaches Enterprise risk for the period.
 5. Whether Enterprise risk may ask for a report outside its cycle, or for more detail than was reported (cross-domain contract, open question 2).
 6. Outside evidence (entry, open question 8).

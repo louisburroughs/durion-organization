@@ -29,7 +29,7 @@ operations:
       An AI agent may draft the mapping; it goes nowhere until the Standards proposer confirms it.
     when_not_to_use: >-
       Do not use it for a draft policy, to change or restate a policy, or to check an MCP generator's
-      permission mapping (that check is undecided).
+      permission mapping (that check sits in MCP tool generation, AI & Agent Engineering 3).
     inputs:
       - fact: "The published security policy"
         from: "bss:subdomain/security-policy-risk"
@@ -49,13 +49,13 @@ operations:
         to: "tech:role/standards-proposer"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [2, 3, 4]
+    guarantees: [2, 3, 4, 6]
     errors:
       - "bss.not-ready.security-policy-not-approved"
       - "bss.not-found.no-security-policy-covers-question"
       - "tech.declined.security-policy-changed-only-by-security-policy-risk"
       - "tech.undecided.privacy-requirements-route-to-technical-standards"
-      - "tech.undecided.generator-security-check-not-defined"
+      - "tech.declined.generator-check-sits-in-mcp-tool-generation"
     permission: "tech:permission/security-policy-incorporation/propose-security-policy-incorporation"
     callers:
       roles:
@@ -68,7 +68,7 @@ operations:
       moment: before_effect
       what_is_approved: "That nothing in the published policy was lost or altered in the mapping, before the draft goes on as a proposal."
     open: true
-    open_note: "Privacy requirements and the permission-mapping check in the generator release are open (contract open questions 1 and 2)."
+    open_note: "Privacy requirements are open (contract open question 2). The permission-mapping check in the generator release is decided to sit in MCP tool generation (AI & Agent Engineering 3); a request for it here is refused with the proposed code tech.declined.generator-check-sits-in-mcp-tool-generation (open register 2, confirmations point 16)."
 
   - id: "tech:operation/security-policy-incorporation/approve-security-policy-incorporation"
     purpose: "Confirm that a mapped draft carries the published policy with nothing lost or altered, so that the proposal can go on to Standards."

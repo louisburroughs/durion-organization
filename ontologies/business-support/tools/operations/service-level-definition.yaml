@@ -75,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 5: what a level promises, a service with no agreement in force, how the reviewed offer reaches this subdomain, and whether the capacity plan binds the level."
+    open_note: "Contract open questions 1, 2, 5 and 10: what a level promises, a service other than the method offer with no agreement in force, whether the capacity plan binds the level, and the level of a retired method during its notice period. The reviewed offer arrives on the review-marks rows (contract open question 4, closed)."
 
   - id: "bss:operation/service-level-definition/record-service-level"
     purpose: "Record the service level the Service catalog owner has set for a service, in step with the service agreement in force."

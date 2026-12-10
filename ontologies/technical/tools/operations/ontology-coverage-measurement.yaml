@@ -202,5 +202,5 @@ open_questions:
   - "No operation records a Product Team's own run of the offered tooling: the results are the team's, and whether they come back is not defined (contract open question 4)."
   - "No operation hands a measurement to Technology portability & migration methods or takes a trial's ontology from Technology transfer experiments: no context-map row (contract open question 5)."
   - "No operation corrects a measurement found wrong at review: what follows is not recorded (contract open question 6)."
-  - "The secondary mode (deterministic: counting entries) has no operation of its own; which part is plain code depends on what coverage means (contract open question 1)."
+  - "The secondary mode (deterministic: counting entries) has no operation of its own; which part is plain code depends on what the coverage definition holds (contract open question 1; the meaning, domain coverage and guide 6 completeness, is settled by Experimentation & Innovation 9)."
   - "Other journeys use this capability (baseline, coaching, practice assessment, the Product Team's pre-release check and rule review); only their shared needs are designed here."

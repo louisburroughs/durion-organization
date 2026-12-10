@@ -112,7 +112,7 @@ Outside this journey, and so not reported as edges: Non-production isolation (`t
 ## Open questions
 
 1. How the need for a sandbox reaches the capability (entry, open question 1): precondition 1 names the fact, not the capability that produces it.
-2. Settled (Talent Development other 14): granting a newly placed person access sits in Identity & access management; the person joins an existing sandbox, and the request is part of Sandbox provisioning. No context-map row yet carries the request and the grant between this subdomain and Identity & access management, and the two error codes the decision needs are not yet defined in `errors.md`.
+2. Settled (Talent Development other 14): granting a newly placed person access sits in Identity & access management; the person joins an existing sandbox, and the request is part of Sandbox provisioning. No context-map row yet carries the request and the grant between this subdomain and Identity & access management, and the two error codes the decision needs are defined in `errors.md` as draft names (open register 2, tech2-034; kept as draft names by The Board, 10 December 2026, point 17). `tech.undecided.sandbox-access-for-a-person` is no longer raised here and is retired (open register 2, confirmation point 16).
 3. Which data may enter a sandbox (entry, open question 3): no customer or personal data unless Business Support's policy allows it (AI & Agent Engineering 12); what that policy allows is not stated.
 4. Where sandbox infrastructure comes from (entry, open question 4): precondition 3 cannot be traced to a capability.
 5. What a sandbox definition holds and where definitions are kept (entry, open question 5): precondition 2 cannot be traced to a capability.

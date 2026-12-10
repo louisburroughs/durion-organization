@@ -42,11 +42,10 @@ operations:
         to: "pt:subdomain/responsibilities-tmlus"
         personal_data: true
     preconditions: [1]
-    guarantees: [1, 2, 5]
+    guarantees: [1, 2, 5, 6]
     errors:
       - "pt.not-permitted.on-call-duty-without-members-agreement"
       - "pt.undecided.nobody-takes-on-call-duty"
-      - "pt.undecided.on-call-cover-during-product-transfer"
       - "pt.undecided.on-call-terms-not-defined"
     permission: "pt:permission/on-call-and-operating-procedures/record-on-call-duty"
     callers:

@@ -30,6 +30,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Escalated deadlock resolution: capability contract
@@ -76,10 +78,11 @@ Promises a team that a decision it escalated because it could not reach consensu
 11. A first TMLU escalated after mediation gets a new perspective and is returned to the team (Team Management 6, Business Support).
 12. An escalation about an unfulfilled commitment is sent back without a TMLU review (Management 10 and other 18, Product Team).
 13. There is no second escalation: a team that still cannot agree after the outcome has returned the matter to it sends the matter to The Board with each member's position, and the status quo stands meanwhile ("A team that still cannot agree sends the matter to The Board"; FINAL-SET tech-066; open register 2, pt2-039, citing Strategy & Governance 6 and 7). Recording that referral is the escalating team's own act.
+14. Anyone may raise a personal stake of someone who would take part in the resolution; that person declares it and stands aside, and the handling is judged and recorded only if the stake is disputed. A disputed stake goes to Governance's intake under Governance's conflict-of-interest rule, or, where it is the stake of someone working in Governance, to complaint intake in Employment & separation; a CEO or CTO who is party steps aside for the other (guarantee 7) (Team Management 10; Team Management 9 as amended; Confirmation 16 of the second open register).
 
 ## Error behaviour
 
-All `mgmt` codes below were new with this contract, except `mgmt.undecided.persistent-deadlock-criteria` and `mgmt.not-permitted.matter-reserved-outside-team`, which exist; `mgmt.not-ready.escalation-conflict-of-interest-check-not-applied` is new with the decisions of 7 December 2026. `mgmt.undecided.escalation-outcome-for-other-matters` and `mgmt.undecided.escalated-deadlock-resolving-authority` are no longer used: Strategy & Governance 6 settles both.
+All `mgmt` codes below were new with this contract, except `mgmt.not-permitted.matter-reserved-outside-team`, which exists; `mgmt.not-ready.escalation-conflict-of-interest-check-not-applied` is new with the decisions of 7 December 2026. No longer used, and retired under Confirmation 16 of the second open register (10 December 2026): `mgmt.undecided.escalation-outcome-for-other-matters` and `mgmt.undecided.escalated-deadlock-resolving-authority` (Strategy & Governance 6 settles both); `mgmt.undecided.persistent-deadlock-criteria` (Strategy & Governance 7: any member may escalate once facilitation has failed, so failed facilitation is the whole criterion, and its absence is `mgmt.not-ready.consensus-facilitation-not-tried`); `mgmt.undecided.conflict-of-interest-in-escalated-resolution` (Team Management 10 and Team Management 9 as amended: guarantee 14).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -91,8 +94,6 @@ All `mgmt` codes below were new with this contract, except `mgmt.undecided.persi
 | The content of coaching is asked for, offered or to be used in the resolution | `mgmt.not-permitted.coaching-content-in-escalation` | The content is not received, recorded or used (guarantee 2) | Carry on with the steps already taken only |
 | An outcome is to be recorded or returned that the Management Team has not reached by consensus | `mgmt.not-permitted.resolution-not-given-by-accountable-role` | Nothing is returned to the team as a resolution (guarantee 5) | Put the escalated decision to the Management Team's consensus |
 | The outcome of an escalated matter that is not reserved is to be recorded or used as the team's decision | `mgmt.declined.escalation-outcome-not-the-teams-decision` | Nothing stands as the team's decision; for a hiring decision no vacancy is opened and nobody is handed over | The team takes the direction back to its own consensus decision |
-| Whether a failed consensus has become a persistent deadlock, beyond failed facilitation, has to be known | `mgmt.undecided.persistent-deadlock-criteria` | The decision stays undecided | Stop and raise the open question |
-| A person who would take part in the resolution, other than a CEO or CTO party to the matter, has a personal stake | `mgmt.undecided.conflict-of-interest-in-escalated-resolution` | Open: the rule's content is not recorded | Stop and raise the open question with Governance (entry, open question 4) |
 | The team reaches consensus itself, or the matter falls away, after it has been escalated | `mgmt.withdrawn.escalated-decision-resolved-in-team` | Open; the handling is not recorded | Open (entry, open question 5) |
 
 ## Rules enforced

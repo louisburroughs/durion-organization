@@ -22,6 +22,7 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 19)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)
 ---
 
 # Product results reporting: capability contract
@@ -101,7 +102,7 @@ None. The edges first reported here were all within `pt:journey/budget-revision`
 
 For the steward:
 
-1. *Settled (Finance 9):* extra funding is a separate funding request to Product portfolio management, which decides with Capital planning; it does not cross as product results and this capability leaves stage 4 of the budget revision journey (guarantee 5). Which Product Team capability sends the request is not named. Earlier text: **How a team asks for funding beyond its budget, and which Management capability decides it** (journey map, gap on stage 4). Whether the statement of the need and its cost travels with the product results, as its own message, or not over this link is not recorded; the Management Team's capital allocation allocates on investment cases only and leaves a change between planning rounds open. The answer would change the stage's capabilities, the fourth output and whether a scenario for a funding request is written. Needs agreement from `mgmt-strategy-governance`, `mgmt-finance-investor-relations` and `pt-finance`.
+1. *Settled (Finance 9):* extra funding is a separate funding request to Product portfolio management, which decides with Capital planning; it does not cross as product results and this capability leaves stage 4 of the budget revision journey (guarantee 5). Which Product Team capability sends the request is not named. *Confirmed by The Board (open register 2, confirmation 9, 10 December 2026):* Product portfolio management answers the request with Capital planning, and the event and its Product Team receiver are named; the request is sent from Team budget & P&L (`budget-tracking-and-variance` and `operating-budget-planning` emit `extra-funding-requested`), whose agent `pt-finance` names the receiver; this capability is not the receiver unless that naming says so, and the row "Funding or capacity received is to be supplied to Team budget & P&L" (`pt.undecided.portfolio-decisions-handover-to-budget-not-agreed`) stays open for the funding envelope and the capacity received. Earlier text: **How a team asks for funding beyond its budget, and which Management capability decides it** (journey map, gap on stage 4). Whether the statement of the need and its cost travels with the product results, as its own message, or not over this link is not recorded; the Management Team's capital allocation allocates on investment cases only and leaves a change between planning rounds open. The answer would change the stage's capabilities, the fourth output and whether a scenario for a funding request is written. Needs agreement from `mgmt-strategy-governance`, `mgmt-finance-investor-relations` and `pt-finance`.
 
 Parked:
 

@@ -22,6 +22,9 @@ sources:
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
+  - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 11)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 8 and 16)
 ---
 
 # Customer environment and data migration: capability contract
@@ -104,7 +107,7 @@ Edges within `pt:journey/team-vendor-exit` only. All three are in the graph and 
 - Specification: [`../specifications/customer-environment-and-data-migration.feature`](../specifications/customer-environment-and-data-migration.feature)
 - Rules: [`access-follows-access-policy`](../../../business-support/knowledge-catalog/policies/access-follows-access-policy.md), [`retention-schedule-and-legal-holds-reach-everything`](../../../business-support/knowledge-catalog/policies/retention-schedule-and-legal-holds-reach-everything.md)
 - Decisions (domain map "Decisions from review" row, ADR or DDR): Product Team domain map, "Where does customer-specific setup sit when a new customer starts (configuration, data migration, integration, customer acceptance)?"
-- Cross-domain contracts it relies on: none written. The row "Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup" has no contract. It was not written here: the existing contracts take the row's "From" side as the owner of what is exposed, which makes it Customer onboarding & education's to write, while the row's text names what DevOps does (open question 6).
+- Cross-domain contracts it relies on: [`customer-onboarding-education-to-devops-data-migration-and-environment`](customer-onboarding-education-to-devops-data-migration-and-environment.md), written by Customer onboarding & education for the row "Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup"; the tool design consumes its setup-request event (open register 2, confirmation 23). What the setup request must hold stays open (open question 6).
 
 ## Open questions
 

@@ -51,7 +51,7 @@ operations:
     preconditions: [1, 2, 3]
     guarantees: [2, 4, 5, 6]
     errors:
-      - "mgmt.undecided.outcome-effect-on-role-and-pay"
+      - "mgmt.not-ready.role-after-move-not-stated"
     permission: "mgmt:permission/advancement-outcome-intake/record-outcome"
     callers:
       roles:
@@ -83,7 +83,7 @@ operations:
     guarantees: [1, 2, 3, 4, 6]
     errors:
       - "mgmt.not-ready.advancement-or-transfer-outcome-not-reported"
-      - "mgmt.undecided.outcome-effect-on-role-and-pay"
+      - "mgmt.not-ready.role-after-move-not-stated"
     permission: "mgmt:permission/advancement-outcome-intake/hand-over-outcome"
     callers:
       roles:

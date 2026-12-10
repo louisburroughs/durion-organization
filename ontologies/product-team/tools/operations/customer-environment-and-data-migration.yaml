@@ -5,7 +5,10 @@
 #
 # Kept visible: no operation here leads a setup, records a customer's
 # acceptance, builds an integration, grants access or moves data at a
-# vendor exit (contract open question 1).
+# vendor exit (Vendor data recovery does; Product Development 11, pt2-051,
+# contract guarantee 7).
+#
+# Sources (added): ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 16 and 23)
 
 id: "pt:tools/operations/customer-environment-and-data-migration"
 status: draft
@@ -32,7 +35,7 @@ operations:
     when_not_to_use: >-
       Do not use it without a stated setup, to build an integration, to set up
       billing or to grant access. Do not use it to return or move data held
-      with a leaving vendor: that use is undecided.
+      with a leaving vendor: that is Vendor data recovery.
     inputs:
       - fact: "The setup request"
         from: "pt:subdomain/customer-onboarding-education"
@@ -67,16 +70,16 @@ operations:
         to: "pt:subdomain/devops"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3, 4, 5, 6]
+    guarantees: [2, 3, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.customer-setup-not-stated"
       - "pt.not-permitted.customer-setup-step-done-where-it-sits"
       - "pt.not-permitted.production-access-granted-in-identity-access-management"
+      - "pt.not-permitted.vendor-exit-data-recovered-in-vendor-data-recovery"
       - "pt.provider-unavailable.cloud-or-technology-provider-unavailable"
       - "pt.undecided.migrated-customer-data-handling-rules"
       - "pt.undecided.customer-access-on-environment-setup"
       - "pt.undecided.failed-migration-or-unaccepted-setup"
-      - "pt.undecided.data-migration-at-vendor-exit"
     permission: "pt:permission/customer-environment-and-data-migration/propose-migration-result"
     callers:
       roles:
@@ -90,7 +93,7 @@ operations:
       moment: before_effect
       what_is_approved: "The environment and the migrated data, before they are handed back for the customer's acceptance."
     open: true
-    open_note: "Contract open questions 1, 2, 3 and 5: a vendor exit, the data handling rules, customer user accounts and a failed migration. A setup the customer does not accept is settled (Customer Experience 1, guarantee 6)."
+    open_note: "Contract open questions 2, 3 and 5: the data handling rules, customer user accounts and a failed migration. A setup the customer does not accept is settled (Customer Experience 1, guarantee 6); a vendor exit is settled (Product Development 11, guarantee 7)."
 
   - id: "pt:operation/customer-environment-and-data-migration/approve-migration-result"
     purpose: "Approve a migration result, so that the environment and the migrated data are handed back to Customer onboarding for the customer's acceptance."
@@ -218,9 +221,15 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/customer-onboarding/setup-request"
+    direction: consumes
+    fact: "The setup request"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-onboarding-education-to-devops-data-migration-and-environment"
+    counterpart: "pt:subdomain/customer-onboarding-education"
+    operation: "pt:operation/customer-environment-and-data-migration/propose-migration-result"
 
 open_questions:
-  - "No event is written: the row 'Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup' has no cross-domain contract (contract Links and open question 6)."
-  - "What the capability does at a vendor exit is open (contract open question 1); no operation covers it."
+  - "The setup request is consumed from Customer onboarding's event on the row 'Customer onboarding & education | DevOps | Data migration and the environment for a new customer's setup' (open register 2, confirmation 23); the contract's Links still says no cross-domain contract was written for the row (open question 6)."
   - "The customer's data may hold personal data of any kind; the data handling rules are not linked, and the personal-data flags have not been reviewed by Data Management & Security."

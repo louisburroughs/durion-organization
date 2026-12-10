@@ -204,6 +204,44 @@ operations:
     open: false
     open_note: "Envelopes reach teams and Financial Advisory only through Product portfolio management (Finance & Investor Relations 1). How Human Resources reads them stays open (contract open question 2) and is not sent from here."
 
+  - id: "mgmt:operation/capital-allocation/give-funding-request-part"
+    purpose: "Give Capital planning's part in the answer on a team's funding request: whether, and how much, the funding envelopes allow."
+    kind: command
+    when_to_use: >-
+      Use it when Product portfolio management passes on a Product Team's request for extra
+      funding and asks for Capital planning's part before it decides (Confirmation 9).
+    when_not_to_use: >-
+      It decides no request and sends nothing to the team: Product portfolio management decides
+      and sends the decision back. It changes no funding envelope and no team budget; a change to
+      an envelope between planning rounds is not covered by any rule yet.
+    inputs:
+      - fact: "A team's funding request, as passed on: the need, its cost and any shortfall against the agreed budget"
+        from: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+        required: always
+        note: "Product Team Finance 9; Confirmation 9 (10 December 2026). No event carries it from Product portfolio management yet."
+      - fact: "The funding envelope for the product and team"
+        from: "mgmt:subdomain/capital-planning"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "Capital planning's part in the answer: whether, and how much, the funding envelopes allow"
+        to: "mgmt:subdomain/product-portfolio-management"
+        personal_data: false
+    preconditions: []
+    guarantees: [7, 8]
+    errors:
+      - "mgmt.not-found.funding-envelope-not-set"
+      - "mgmt.undecided.funding-envelope-change-between-rounds"
+    permission: "mgmt:permission/capital-allocation/give-funding-request-part"
+    callers:
+      roles:
+        - "mgmt:role/treasurer"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "Confirmation 9 (10 December 2026): Product portfolio management answers with Capital planning. The operation id and the event id are draft names (Confirmation 17). What the part holds beyond whether and how much the envelopes allow, and whether a grant changes an envelope between rounds, are open (contract open question 6)."
+
 events:
   - id: "mgmt:event/capital-allocation/funding-envelopes-set"
     direction: emits
@@ -212,6 +250,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
     counterpart: "mgmt:subdomain/product-portfolio-management"
     operation: "mgmt:operation/capital-allocation/hand-over-funding-envelopes"
+  - id: "mgmt:event/capital-allocation/funding-request-part-given"
+    direction: emits
+    fact: "Capital planning's part in the answer on a team's funding request"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/capital-allocation/give-funding-request-part"
 
 open_questions:
   - "Approval is Management Team consensus, then the board through Board reporting (Finance & Investor Relations 2). No event carries the allocation to Board reporting or the consensus back from Team Management: no context-map row or cross-domain contract exists yet."

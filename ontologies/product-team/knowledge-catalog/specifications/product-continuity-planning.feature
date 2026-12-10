@@ -18,8 +18,10 @@
 #          periodic review).
 # The last scenario rests on the candidate journey pt:journey/product-transfer, stage 1, and on Product Evolution 14.
 # Not specified because undecided: what a continuity plan must hold and how often the periodic review takes place; what
-#          may be recorded of a member's intentions and circumstances; what follows when the members cannot agree a plan
-#          at a review; who plans when most members have left.
+#          may be recorded of a member's intentions and circumstances; who plans when most members have left.
+# A review the members cannot agree leaves the earlier plan standing and follows the team's consensus-failure route
+#          (Strategy & Governance 6 and 7; open register 2, confirmation 16); that route is specified with Consensus
+#          decisions & escalation, not here.
 Feature: Product continuity planning
   Planning how a successful product stays supported as the team and its members change.
 

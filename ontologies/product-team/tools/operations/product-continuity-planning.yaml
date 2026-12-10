@@ -132,7 +132,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 4 and 5: what follows when the members cannot agree at a periodic review; no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1)."
+    open_note: "Contract open question 5: no context-map row carries the plan of a decided action to Project management. Settled: consensus is needed at the periodic review only (Product Evolution 1); when the members cannot agree at a review the earlier plan stays and the matter follows the consensus-failure route (contract open question 4; open register 2, confirmation 16)."
 
   - id: "pt:operation/product-continuity-planning/record-vendor-failure-notice"
     purpose: "Record a vendor failure notice against the matching vendor dependency and mark the plan as needing review."

@@ -31,7 +31,7 @@ operations:
       Nothing reaches a customer and nothing is deleted by this operation.
     when_not_to_use: >-
       Never use it before the Management Team's decision.
-      It does not decide which steps are done here and which where the off-boarding decision puts them: that is open.
+      It plans and records the steps; Customer success & accounts, DevOps and Pricing & subscriptions carry them out (Legal 12).
       It plans no sale, spin-off or transfer; use Product handover for those.
     inputs:
       - fact: "The Management Team's decision to retire the product"
@@ -68,7 +68,6 @@ operations:
       - "pt.not-permitted.matter-reserved-outside-team"
       - "pt.not-ready.contracts-to-end-not-listed"
       - "pt.not-ready.retirement-data-rules-not-available"
-      - "pt.undecided.retirement-step-ownership"
     permission: "pt:permission/product-retirement-execution/propose-retirement-plan"
     callers:
       roles:
@@ -79,7 +78,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open question 1: no agreed message carries the decision, the prepared documents or the data rules here. Open question 2 is partly settled: the plan is held here and Work planning schedules it only (Product Evolution 13); the rest is Business Support's Legal 12."
+    open_note: "Contract open question 1: no agreed message carries the decision, the prepared documents or the data rules here. Open question 2 is settled: the plan is held here and Work planning schedules it only (Product Evolution 13); the steps are planned and recorded here and carried out in Customer success & accounts, DevOps and Pricing & subscriptions (Legal 12; open register 2, confirmation 16)."
 
   - id: "pt:operation/product-retirement-execution/issue-customer-retirement-notice"
     purpose: "Give a customer notice that the product is being retired, on the Retirement coordinator's confirmation."
@@ -143,7 +142,7 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "Customer success & accounts, DevOps, Pricing & subscriptions, the Team purchasing coordinator or the Site reliability engineer; which steps are done here is open (contract open question 2)."
+        note: "Customer success & accounts, DevOps, Pricing & subscriptions, the Team purchasing coordinator or the Site reliability engineer, where the steps are carried out; they are planned and recorded here (Legal 12; contract open question 2, settled)."
       - fact: "The data rules"
         from: "bss:subdomain/records-management-retention"
         personal_data: false
@@ -183,7 +182,6 @@ operations:
       - "pt.declined.customer-data-under-legal-hold"
       - "pt.not-permitted.not-part-of-product-retirement"
       - "pt.not-found.product-retirement-not-found"
-      - "pt.undecided.retirement-step-ownership"
       - "pt.undecided.retirement-decision-changed"
     permission: "pt:permission/product-retirement-execution/record-retirement-step"
     callers:
@@ -195,7 +193,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 2, 4 and 7: which steps other than the switch-off order are done here (Legal 12, Business Support); what is returned, kept or deleted and with what evidence; a decision changed after execution has begun. Settled here: a contract waits for its signed notice and data for approved rules, nothing else waits (Product Evolution 12); the switch-off is ordered after the harvest (Product Evolution 10 and 13); one off-boarding case is opened per customer (Customer Experience 9); vendors are ended here, final invoices to Payables and paying cards to Company card administration (Finance & Investor Relations 8)."
+    open_note: "Contract open questions 4 and 7: what is returned, kept or deleted and with what evidence; a decision changed after execution has begun. Settled here: a contract waits for its signed notice and data for approved rules, nothing else waits (Product Evolution 12); the switch-off is ordered after the harvest (Product Evolution 10 and 13); one off-boarding case is opened per customer (Customer Experience 9); vendors are ended here, final invoices to Payables and paying cards to Company card administration (Finance & Investor Relations 8)."
 
   - id: "pt:operation/product-retirement-execution/record-retirement-complete"
     purpose: "Record that the retirement is complete, on the Retirement coordinator's confirmation."
@@ -275,5 +273,5 @@ open_questions:
   - "No event is written: no context-map row and no cross-domain contract carries the retirement decision in, or completion, the end of billing or the notice to the registry out (contract open question 1)."
   - "The retirement decision, the prepared notices and terminations and the data rules are named as input facts only; their cross-domain contracts are the Management Team's and Business Support's to write once rows exist."
   - "No command carries an approval block: the mode is AI-assisted. The accountable person's confirmation is an input of issue-customer-retirement-notice, and record-retirement-complete may not be called by an AI agent."
-  - "No operation deletes or returns data, ends a subscription or switches the product off: the graph places those with DevOps and Pricing & subscriptions, and whether this capability does them is open (contract open question 2)."
+  - "No operation deletes or returns data, ends a subscription or switches the product off: those steps are carried out in Customer success & accounts, DevOps and Pricing & subscriptions, and this capability plans and records them (Legal 12; contract open question 2, settled 10 December 2026)."
   - "One output is personal data (the customer's contact in a notice); the flags have not been reviewed by Data Management & Security."

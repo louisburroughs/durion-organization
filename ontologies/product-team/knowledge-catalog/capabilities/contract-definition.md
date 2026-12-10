@@ -79,7 +79,7 @@ Not settled (open questions):
 
 ## Open questions
 
-1. Whether the team must use the Technical Team's contract template and error scheme, which are proposals, not approved standards.
+1. *Decided* (Product Development 3): the template and error scheme are an optional input; they bind only once approved as a standard in Standards.
 2. The graph has the templates come from Specification & contract methods to this capability, while the context-map row "specification & contract templates" lands in Catalog stewardship & change control, not in Contracts & MCP tool catalog.
 3. What follows an incompatible contract change (guide 5 proposes CI checks of contract compatibility; not ratified).
 4. Whether a contract the Contract and tool curator approves also needs the team's agreement when it binds another domain ("contracts bind other domains", graph mode reason).

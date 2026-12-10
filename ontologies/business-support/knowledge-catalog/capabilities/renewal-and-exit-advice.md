@@ -18,6 +18,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 9)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
@@ -76,11 +77,11 @@ Settled by a recorded source:
 - **The vendor failure was a security or data incident** (`bss:journey/vendor-failure-advice`, stage 4). The advice draws on a summary of the incident's outcome and the notification decision, never on the incident record (Procurement Advisory 10; needs agreement from `bss-data-management-security`).
 - **A vendor already failing.** Renewal and exit advice covers a vendor that is already failing, not only a vendor still to be bought; the team's own dependency and exit plans are drafted and approved in Team vendor exit planning (Purchasing & outside services), and Business Support hands over advice only (Product Team decisions-steward-survey.md, Finance 15; confirmed as the reading of the decision, open register bss-086).
 - **Business Support's own outside training provider.** At stage 6 of `bss:journey/external-training-programme-adoption` the provider is reviewed in People Enablement's Training provider review, held by the People-practice trainer, who decides fit and buys from the Business Support Team's agreed budget; this capability helps on request (People Enablement 8 and 9).
+- **A customer contract that comes up for decision.** Advice on a customer contract renewal sits in Contract support, by widening contract obligation advice to customer renewals; this capability stays with vendors, and the team is pointed to Contract support (decisions-steward-survey.md, Legal 8; contract guarantee 11).
 - **The advice touches what the signed contract obliges** (notice, renewal or termination terms). A reading of the contract is Contract obligation advice, in Contract support, given by the third-party expert service and approved by the Contract counsel (policy `legal-advice-from-third-party-expert-service`; that capability's contract, guarantee 2). This capability gives no reading of its own.
 
 Not settled; each is an open question:
 
-- A customer contract that comes up for decision: the journey's stage 2 records the gap, "No Business Support capability advises on customer renewals; renewal advice is framed for vendors only" (Open questions, 1).
 - What the advice is prepared from, and how each fact reaches Vendor management advice (Open questions, 2).
 - Whether a re-check of the vendor against the current security requirements must come before a renewal (Open questions, 5).
 - A request from a team that is not a Product Team, including the Management Team's own vendors (Open questions, 6).
@@ -122,7 +123,7 @@ Nothing in the Business Support or Management RAG covers the renewal or ending o
 
 ## Open questions
 
-1. **Customer contracts.** The journey covers customer and vendor contracts; this capability is framed for vendors only, and the journey's stage 2 records that no Business Support capability advises on customer renewals. Whether this capability widens, another is added, or a customer renewal has no advice stage is not decided. Needs agreement from `pt-customer-experience` and `pt-go-to-market`.
+1. **Settled: customer contracts** (decisions-steward-survey.md, Legal 8). Advice on a customer contract renewal sits in Contract support, by widening contract obligation advice; this capability stays with vendors. The graph no longer records a gap at the journey's stage 2, whose roles include the Contract counsel; whether stage 2 also `uses` `bss:capability/contract-obligation-advice` for a customer contract is listed for the Business Support steward (`bss-legal`'s capability).
 2. **What the advice is prepared from.** `bss:journey/vendor-renewal-or-exit-advice` gathers "performance, spend and security standing" (stage 1) and reviews alternatives (stage 2); the graph's mode reason names "terms, spend and options". No context-map row carries the team's vendor record, its spend or its contract to Vendor management advice, and "No inventory of each team's vendors is held outside the team" (`bss:journey/buying-rule-change-propagation`, stage 4, gap). Meanwhile the team states them itself.
 3. **No context-map row carries this advice from Vendor management advice to a Product Team.** The subdomain's one row to a Product Team, "Vendor management advice", carries supplier-risk guidance and the checklist only (open register bss-022; contract written, second open register bss2-051). The row "sourcing and vendor advice" names Sourcing & purchasing advice only (that cross-domain contract, open question 2). Needs agreement from `pt-finance`.
 4. **No context-map row joins Vendor management advice and Contract support.** The graph relates this capability to Contract support; the row "vendor contracts" names Sourcing & purchasing advice. Whether the advice, or the team's decision, passes to Contract support directly or only through the team with its own contract request is not recorded. Needs agreement from `bss-legal`.

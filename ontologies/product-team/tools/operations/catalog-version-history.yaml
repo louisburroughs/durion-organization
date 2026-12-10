@@ -191,8 +191,7 @@ operations:
         personal_data: false
     preconditions: []
     guarantees: [1, 2, 8]
-    errors:
-      - "pt.undecided.catalog-history-in-product-transfer"
+    errors: []
     permission: "pt:permission/catalog-version-history/check-history-completeness"
     callers:
       roles:
@@ -201,7 +200,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Decided 7 December 2026 (Product Evolution 15): the whole history passes with its holds. Who holds it afterwards and carries out retention and holds is open (contract open question 1). The output is flagged as no personal data while the contract leaves it open (contract open question 4)."
+    open_note: "Decided 7 December 2026 (Product Evolution 15, confirmed as settling contract open question 1 on 10 December 2026): the whole history passes to the receiving team, which holds it, with its holds. Still open: the output is flagged as no personal data while the contract leaves it open (contract open question 4)."
 
   - id: "pt:operation/catalog-version-history/record-legal-hold"
     purpose: "Record that a legal hold is applied to, or lifted from, catalog history the team holds."

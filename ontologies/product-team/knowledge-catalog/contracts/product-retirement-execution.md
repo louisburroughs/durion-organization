@@ -28,6 +28,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 13)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 8)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 12)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Product retirement execution: capability contract
@@ -43,7 +45,7 @@ Promises the Management Team that a retirement it has decided is carried out by 
 | The prepared notices and terminations | The documents prepared for each affected contract, approved by the Contract counsel and signed where a signature is needed | Contract support, Business Support Team (`bss:catalog/contract/contract-ending-and-transfer-support`); signature by delegated authority or the Management Team. No context-map row carries them here (open question 1) | Open | always, before a contract is ended (Product Evolution 12); not before any other step |
 | The data rules | The approved rules on what customer data is returned, kept or deleted, and whether a legal hold covers any of it | Records management & retention, Business Support Team (graph edge). The context-map row that carries the data rules ends in Customer success & accounts (open question 1) | no | approved, before any data is returned or deleted (Product Evolution 12); not before any other step |
 | That the harvest is done | That the product's innovations and reusable knowledge have been gathered and handed to the Technical Team, or that there is nothing to harvest | Local innovation (same domain; Innovation capture and Innovation sharing) | no | before records are disposed of or the switch-off is ordered (Product Evolution 10) |
-| That a step has been done where it sits | That customers were off-boarded, data returned or deleted, subscriptions ended, vendor arrangements ended, the product switched off | Customer success & accounts; DevOps; Pricing & subscriptions; Team purchasing coordinator; Site reliability engineer (graph edges and contributing roles). Which steps are done here is Open (open question 2) | no | to record the retirement as complete |
+| That a step has been done where it sits | That customers were off-boarded, data returned or deleted, subscriptions ended, vendor arrangements ended, the product switched off | Customer success & accounts; DevOps; Pricing & subscriptions; Team purchasing coordinator; Site reliability engineer (graph edges and contributing roles). The steps are planned and recorded here and carried out there (Legal 12; open question 2) | no | to record the retirement as complete |
 | The Retirement coordinator's confirmation | That the accountable role confirms the plan, a notice, or completion | Retirement coordinator | no | for a notice to be given and for completion to be recorded |
 
 ## Outputs
@@ -99,7 +101,6 @@ New codes are proposed in the notes for the team's `contracts/errors.md`. No sce
 | A signature above the delegated limit, an assignment of intellectual property, a member's move or an ending of employment is asked of the retirement | `pt.not-permitted.not-part-of-product-retirement` | None of it is done here (guarantee 5) | Take it to the Management Team (Governance; Employment & separation) or to Membership & hiring, where each sits |
 | A retirement is looked for and none exists for the product | `pt.not-found.product-retirement-not-found` | Nothing is changed | Check whether a retirement was decided |
 | It must be said what a customer notice holds or when it must be given, and no rule says | `pt.undecided.customer-retirement-notice-terms` | Open: no notice is given on an assumed term | Stop and raise the open question (open question 3) |
-| It must be said whether a step is done here or where the off-boarding decision puts it | `pt.undecided.retirement-step-ownership` | Open: nothing is done twice or assumed done | Stop and raise the open question (open question 2) |
 | Completion is to be reported to Product portfolio management, or the end of billing to the Management Team, and no agreed message carries it | `pt.undecided.retirement-completion-report-not-agreed` | Nothing passes on an unrecorded link | Stop and raise the open question (open question 1) |
 | The retirement decision is changed or withdrawn after execution has begun | `pt.undecided.retirement-decision-changed` | Open | Stop and raise the open question (open question 7) |
 
@@ -141,7 +142,7 @@ Not reported: an edge with `pt:capability/product-handover`. Both are at stage 6
 ## Open questions
 
 1. No context-map row carries the retirement decision to Product succession & continuity, the prepared notices and terminations from Contract support, the data rules from Records management & retention, the end of billing to Revenue collection & billing operations, or completion to Product portfolio management; and no row inside the team links Product succession & continuity with Customer success & accounts, Sales & customer contracts, Pricing & subscriptions or DevOps.
-2. Whether this capability does the steps of a retirement or plans them, has them done where the off-boarding decision puts them, and records them. *Partly settled:* it holds the plan and orders the switch-off (Product Evolution 13); the rest is Business Support's decision Legal 12, carried by its own agent.
+2. *Settled (Product Evolution 13; Business Support decisions steward survey, Legal 12; Customer Experience 9):* this capability holds the retirement plan, orders the switch-off, and plans and records the steps, which Customer success & accounts (one off-boarding case per customer), DevOps and Pricing & subscriptions carry out; Work planning schedules steps only. `pt.undecided.retirement-step-ownership` is no longer raised here (open register 2, confirmation 16, 10 December 2026). Legal 12 also says that data kept under a legal hold or the retention schedule counts as complete and that Product portfolio management confirms completion; that part bears on precondition 4 and open question 5 and is not yet carried into them (listed in the confirm-apply notes).
 3. What a customer notice holds, when and how it is given. No legal point is stated; US federal and state law (states not listed), Canadian federal and provincial law and the customer contracts would bear on it and no source is in the RAG.
 4. What is returned, kept or deleted, in what form and with what evidence; the data rules are not in the repository. No legal point is stated.
 5. What shows the retirement is complete, who confirms it, and whether the team agrees it by consensus.

@@ -337,10 +337,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "pt:event/innovation-sharing/innovation-shared"
+    direction: consumes
+    fact: "The shared innovation: the approved write-up of an innovation discovered in the team, in the team's own terms"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally"
+    counterpart: "pt:subdomain/local-innovation"
+    operation: "tech:operation/product-team-innovation-intake/record-innovation-received"
 
 open_questions:
-  - "No event is defined: the shared innovation crosses on the context-map row 'innovations discovered locally', for which no cross-domain contract exists; Local innovation (Product Team) owns what is exposed and would emit. It is named here as an input fact only."
+  - "The shared innovation crosses on the context-map row 'innovations discovered locally' (cross-domain contract pt:catalog/contract/local-innovation-to-technology-research-experiments-innovations-discovered-locally, owned by Local innovation); this design consumes the event Innovation sharing emits (open register 2, confirmation point 23). The outcome, findings and meaning query going back to Local innovation have no event: no Product Team operation consumes one yet."
   - "The outcome and credit back are handed over by hand-over-outcome-and-credit (open register, tech-079 and pt-075); an experiment's findings by hand-over-experiment-findings and the meaning query by hand-over-meaning-query, with the answer recorded as advice by record-origin-team-advice (open register 2, tech2-044). How long experiment records are kept is policy content and not stated."
   - "No operation runs or records an experiment: where intake ends and Practical experimentation begins is open (contract open question 4)."
   - "No operation handles a withdrawal by the origin team: what then happens is open (entry, open question 7)."

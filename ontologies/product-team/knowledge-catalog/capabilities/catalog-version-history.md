@@ -72,14 +72,13 @@ Settled by a recorded decision or by the sources:
 Decided 7 December 2026 (steward survey):
 
 - **When a version is in force.** Its version is recorded at approval, before publishing, in every journey, and it is in force from release (Product Evolution 16).
-- **A product transfer.** The whole catalog history passes with its holds (Product Evolution 15).
+- **A product transfer.** The whole catalog history passes with its holds to the receiving team, which holds it from then on and, like any team, sets no hold or period of its own (Product Evolution 15; confirmed as settling this question on 10 December 2026).
 - **A source withdrawn after its evidence was handed over.** The withdrawal is recorded here as a note on the evidence's provenance ("source withdrawn on <date>") and the Catalog steward is told. The note is not a version of meaning and changes no version. Evidence already handed over is never changed by the withdrawal; any accepted catalog entry that cites that evidence goes to Rule correctness review and changes only through the normal approval and version route (open register, pt-006).
 
 Not settled; each is an open question:
 
 - How long the history is kept; no retention period is recorded (3).
 - Who is recorded as having approved, and whether that names a person (4).
-- Who holds the history after a transfer and carries out retention and legal holds (1).
 
 ## Rules it depends on
 
@@ -118,7 +117,7 @@ The journey map also shows it at the receipt of a correction notice in a Custome
 
 ## Open questions
 
-1. **What the history owes a handover.** The graph has the Continuity steward contribute "Completeness of the history for handover", and `pt:journey/product-transfer` uses the capability at stage 2. *Partly decided* (Product Evolution 15): the whole history passes, with its holds. Who holds it and carries out retention and legal holds afterwards is not recorded. The ontology itself passes by Product handover (`pt:catalog/contract/product-handover`).
+1. **What the history owes a handover.** The graph has the Continuity steward contribute "Completeness of the history for handover", and `pt:journey/product-transfer` uses the capability at stage 2. *Decided* (Product Evolution 15; confirmed on 10 December 2026): the whole history passes, with its holds, to the receiving team, which holds it afterwards. The ontology itself passes by Product handover (`pt:catalog/contract/product-handover`).
 2. **What "in force" means.** *Decided* (Product Evolution 16): a version is recorded at approval and is in force from release, not from approval or publication.
 3. **Retention.** No retention period is written anywhere in the repository (the Business Support policy's open question 1), and no context-map row carries the retention schedule or a legal hold to Catalog stewardship & change control. Whether the history of approved meaning is ever disposed of is not recorded.
 4. **Who approved.** Whether the Catalog steward approves alone or the team by consensus is a gap on stage 4 of `pt:journey/meaning-approval`. Whether the history records a role, the team or a person is not recorded; if a person, it is personal data held in Catalog stewardship & change control.

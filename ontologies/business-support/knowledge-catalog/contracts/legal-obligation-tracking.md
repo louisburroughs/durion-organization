@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/legal-obligation-tracking
 graph_nodes: [bss:capability/legal-obligation-tracking]
-sources: [bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/privacy-requirements-published-once-for-every-team, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-076)"]
+sources: [bss:catalog/capability/legal-obligation-tracking, bss:catalog/specification/legal-obligation-tracking, bss:catalog/policy/legal-advice-from-third-party-expert-service, bss:catalog/policy/privacy-requirements-published-once-for-every-team, mgmt:catalog/policy/obligations-published-once-for-every-domain, mgmt:catalog/contract/compliance-to-regulatory-compliance-advisory-legal-obligations, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/domain-models/journey-map.md, ontologies/business-support/knowledge-graph/graph.yaml, "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 4)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 6)", "ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 14)", "ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)", "ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-076)", "ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)"]
 ---
 
 # Legal obligation tracking: capability contract
@@ -51,6 +51,7 @@ Privacy & data protection reads privacy obligations from Compliance's register (
 6. Contract support has the assessment a template carrying regulatory terms waits for; no template or clause is changed here (Legal 4; scenario "A template carrying regulatory terms waits for the assessment of the law change behind it").
 7. It promises nothing about completeness: the repository does not record which laws bind Durion or which states are involved (entry, Evidence; no scenario).
 8. Advice on an obligation is given only on request; the obligation binds whether or not advice was asked (Legal 6; scenario "An obligation binds whether or not advice was asked").
+9. A changed obligation is passed only to Compliance (and, for a template's regulatory terms, to Contract support inside Legal). Security policy & risk, Marketing methods & training, Records management & retention, the Management Team's Standards and every other reader take it from Compliance's published register; no other hand-over is made from here (Legal 14). `bss.undecided.obligation-view-handover-message` no longer applies here (second open register, confirmation 16, 10 December 2026). No scenario of its own; it follows from "Tracking keeps no view or register of its own".
 
 ## Error behaviour
 
@@ -65,7 +66,6 @@ Codes marked *new* are proposed in this run and are not in `errors.md` yet.
 | This capability is asked to set or publish a privacy requirement, or to change a template | `bss.not-permitted.obligation-tracking-changes-only-the-view` (*new*) | Nothing is changed (guarantees 5 and 6) | Takes it to Privacy & data protection or Contract support |
 | A register version that is not approved is taken as published | `mgmt.not-ready.obligations-version-not-approved` | The last published version stands | Uses the last published version |
 | The outside service does not deliver its assessment | `bss.provider-unavailable.legal-expert-service-not-delivered` | Nothing is passed on, and no assessment is made in its place (guarantee 2). Open: what happens next | Open (entry, open question 6) |
-| A changed obligation is to pass to a subdomain no context-map row links to Regulatory & compliance advisory for that purpose | `bss.undecided.obligation-view-handover-message` (*new*) | Open | Stops and raises the open question (open question 2) |
 | A change applies in a US state or a Canadian province and it is not recorded whether Durion is there | `bss.undecided.jurisdictions-involved-not-listed` (*new*) | No state or province is assumed (guarantee 1) | Stops and raises the open question (entry, open question 3) |
 
 ## Rules enforced
@@ -99,7 +99,7 @@ After Legal 14 this capability `triggers` `mgmt:capability/obligations-register-
 ## Open questions
 
 1. *Closed by Legal 14:* there is no view beside the register; the register is the single source. How this capability relates to `mgmt:capability/obligations-register-publication`, which also "identifies" obligations, stays open (entry, open question 7).
-2. No context-map row carries a changed obligation to Security policy & risk, Marketing methods & training, Records management & retention (for the retention schedule) or the Management Team's Standards, though journeys use this capability for each (entry, open question 4). Reported, not invented.
+2. *Closed by Legal 14 (second open register, confirmation 16, 10 December 2026):* no row is needed from here to Security policy & risk, Marketing methods & training, Records management & retention (for the retention schedule) or the Management Team's Standards; they read Compliance's published register (guarantee 9). Whether each of them needs a context-map row to the register is Compliance's and theirs, not this capability's.
 3. How a change in the law comes to be known (entry, open question 2); precondition 1 says only that one exists.
 4. Which US states and Canadian provinces the view must cover (entry, open question 3).
 5. Whether obligations arising from signed contracts are passed to Compliance for the register (entry, open question 5).

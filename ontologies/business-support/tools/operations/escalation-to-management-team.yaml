@@ -110,7 +110,6 @@ operations:
       - "bss.not-ready.own-consensus-not-sought"
       - "bss.not-ready.own-failed-consensus-not-judged-by-members"
       - "bss.not-ready.own-consensus-facilitation-not-tried"
-      - "bss.undecided.own-persistent-deadlock-criteria"
     permission: "bss:permission/escalation-to-management-team/hand-over-escalation"
     callers:
       roles:
@@ -118,7 +117,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Only a hiring decision has a context-map row and a cross-domain contract; for any other matter the row and the receiving role are open (contract open questions 1 and 8), and so are the criteria for persistent deadlock (open question 4). The steps that come first are settled (Strategy & Governance 7; open register 2, pt2-039)."
+    open_note: "Only a hiring decision has a context-map row and a cross-domain contract; for any other matter the row and the receiving role are open (contract open questions 1 and 8). The steps that come first are settled (Strategy & Governance 7; open register 2, pt2-039), and no persistent-deadlock criteria are needed: any member may escalate once facilitation has failed (Conflict 4; Coaching & Advice 1; contract open question 4, settled; open register 2, CONFIRMATIONS point 16)."
 
   - id: "bss:operation/escalation-to-management-team/hand-over-emergency-referral"
     purpose: "Refer to the Management Team an issue of the team that crosses teams or cannot wait for consensus."

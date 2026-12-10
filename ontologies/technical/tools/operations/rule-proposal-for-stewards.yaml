@@ -75,7 +75,8 @@ operations:
       meaning to human stewards.
     when_not_to_use: >-
       Never called by an AI agent. It approves no rule in any team's catalog and requires no team
-      to apply the method. Do not describe the version as tested while no test is defined.
+      to apply the method. Do not describe the version as having passed a separate labelling test:
+      none is defined, and its sandbox trial and this approval are the check.
     inputs:
       - fact: "A drafted rule-proposal method version, awaiting approval"
         from: "tech:subdomain/domain-agent-methods"
@@ -90,10 +91,9 @@ operations:
         to: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
     preconditions: [2]
-    guarantees: [4, 5]
+    guarantees: [4, 5, 7]
     errors:
       - "tech.not-found.rule-proposal-method-not-found"
-      - "tech.undecided.proposal-labelling-check-not-defined"
       - "tech.undecided.rule-proposal-method-receiver-not-agreed"
     permission: "tech:permission/rule-proposal-for-stewards/approve-rule-proposal-method"
     callers:
@@ -107,7 +107,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted version may be made available to Product Teams."
     open: true
-    open_note: "Contract open questions 1, 3 and 4: no test of the method is defined, the receiving subdomain is not agreed, and whether the Agent methods engineer approves alone is not recorded."
+    open_note: "Contract open questions 3 and 4: the receiving subdomain is not agreed, and whether the Agent methods engineer approves alone is not recorded. Settled: no separate labelling test; the sandbox trial and this approval are the check (open-register tech-041; contract guarantee 7)."
 
   - id: "tech:operation/rule-proposal-for-stewards/decline-rule-proposal-method"
     purpose: "Decline a drafted version that does not keep proposals labelled or leave meaning to stewards, so that it does not stand."

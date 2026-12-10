@@ -137,16 +137,15 @@ operations:
         from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "For a Management Team member: from member-tmlu-record-keeping when the termination case opens, on the row Responsibilities & TMLUs -> Governance; the team keeps a copy (open register 2, mgmt2-065). A Technical Team member's original comes on the row Technical Team -> Governance; for a Product Team or Business Support member the route is open. Never collected by the person it concerns; where that person holds the governance role, the person newly covering the role collects it (Board answer 10)."
+        note: "For a Management Team member: from member-tmlu-record-keeping when the termination case opens, on the row Responsibilities & TMLUs -> Governance; the team keeps a copy (open register 2, mgmt2-065). A Technical Team member's original comes on the row Technical Team -> Governance; a Product Team or Business Support member's original comes from that team's own TMLU record keeping by the same rule, only when the termination case starts (Confirmation 2, 10 December 2026; the context-map rows are to be drawn). Never collected by the person it concerns; where that person holds the governance role, the person newly covering the role collects it (Board answer 10)."
     outputs:
       - fact: "That an original is held"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [3]
-    guarantees: [3, 4, 6, 8, 9]
+    guarantees: [3, 4, 6, 8, 9, 10]
     errors:
       - "mgmt.declined.original-tmlu-for-termination-cases-only"
-      - "mgmt.undecided.original-tmlu-custody-transfer"
       - "mgmt.not-permitted.original-tmlu-kept-by-person-concerned"
     permission: "mgmt:permission/tmlu-procedure-stewardship/record-original-custody"
     callers:
@@ -161,7 +160,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the original is taken into Governance's custody for this case and no other."
     open: true
-    open_note: "Custody passes when a termination case opens for a Management Team member (open register 2, mgmt2-065) and a Technical Team member (Technical Team Management 10); the route from a Product Team or Business Support stays open (contract open questions 2 and 4). Who covers the governance role is a role question. The originals are held outside this repository."
+    open_note: "Custody passes from the member's own team only when a termination case starts, for every team (open register 2, mgmt2-065; Technical Team Management 10; Confirmation 2, 10 December 2026). Open: the context-map rows from a Product Team and Business Support (contract open question 2), and who covers the governance role (a role question). The originals are held outside this repository."
 
   - id: "mgmt:operation/tmlu-procedure-stewardship/hand-over-original"
     purpose: "Supply the original TMLU held in Governance to Employment & separation for the termination case."
@@ -221,6 +220,6 @@ events:
 
 open_questions:
   - "In tech:journey/first-tmlu-agreement, stage 4, only read-procedures is used: recording a first TMLU passes nothing to Governance (contract guarantee 3). What else the stage asks of this capability is open (contract open question 1)."
-  - "record-original-custody takes an original from a Management Team member's team (member-tmlu-record-keeping, open register 2, mgmt2-065) or the Technical Team; the hand-over itself is the sending team's operation. For a Product Team or Business Support member, custody transfer is not decided."
+  - "record-original-custody takes an original from a Management Team member's team (member-tmlu-record-keeping, open register 2, mgmt2-065) or the Technical Team; the hand-over itself is the sending team's operation. A Product Team or Business Support member's original comes the same way, from that team, only when the termination case starts (Confirmation 2); their sending operations are those teams' to design."
   - "No operation returns or disposes of an original after a case: what happens then, and for how long it is kept, are open."
   - "Employment & separation's request for an original is an input fact, not a command with an approval; the approval on hand-over-original is Governance's own check that a termination case is open."

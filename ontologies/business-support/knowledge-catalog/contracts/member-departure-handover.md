@@ -20,6 +20,10 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 8)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 2)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Conflict 2)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Member departure handover: capability contract
@@ -45,7 +49,7 @@ Promises the Business Support Team that, when one of its members leaves or start
 | The reallocation | Which remaining member has agreed to take which responsibility or commitment, and whether for good or for the absence | Responsibilities & TMLUs (Business Support TMLU record keeper) | yes; held in Responsibilities & TMLUs |
 | The work in progress, handed over | That each piece of the member's open work has been handed to the member who takes it | Project management (Business Support work coordinator; graph, "replanning of the team's work around the change") | yes |
 | That the handover is complete | A fact about the handover, never a commitment's content | Responsibilities & TMLUs, for the closing of the TMLU record (`bss:journey/member-resignation`, stage 4). Access revocation for a leaver or a move comes after the handover (steward survey, Data Management & Security 8); whether Identity & access management is told by this fact or by the leaver signal from joiner and leaver setup is Open (open questions 1 and 3) | yes |
-| What is handed over at the "handover of shared secrets" | Open (open question 3) | Open: Identity & access management; no context-map row | Open |
+| What is handed over at the "handover of shared secrets" | The sole-held access and the shared secrets the departing member holds, named (never a secret itself), and the second holder the team has found (guarantee 12; steward survey, Data Management & Security 9) | Identity & access management, which changes the shared secrets at revocation (context map, Business Support internal links, "Responsibilities & TMLUs | Identity & access management | the member's handover done") | yes |
 
 ## Preconditions
 
@@ -64,6 +68,9 @@ Promises the Business Support Team that, when one of its members leaves or start
 8. What is still open, and what was reallocated to whom, can be read afterwards in Responsibilities & TMLUs (Outputs; *Proposed* shape, no scenario covers it).
 9. For a member who leaves or moves, the team plans its handover to finish before the departure takes effect, and access revocation in Identity & access management follows; revocation is not held back by an unfinished handover, which continues from preserved records and break-glass custody (steward survey, Data Management & Security 8; conflict 2).
 10. A departing member's responsibilities are recorded as reallocated only on the team's consensus; the team, not Identity & access management, keeps its responsibilities, and the membership change is recorded in Membership & hiring, not here ("A departing member's responsibilities are reallocated by the team's consensus"; steward survey, Data Management & Security 8).
+11. A responsibility no present member can or will take stays open and is shown as open (guarantee 8) until the team has decided by consensus between a staffing need passed to Membership & hiring and outside help within its limits, after its own budget check (steward survey, Team Management 9). No scenario yet.
+12. The handover names the sole-held access and the shared secrets the departing member holds, and the team finds a second holder before the access is removed; Identity & access management changes the shared secrets at revocation. The capability itself changes no access (guarantee 7): a second holder's access is granted in Identity & access management under the access policy (steward survey, Data Management & Security 9). No scenario yet.
+13. A handover the member cannot take part in (an immediate departure, a death), or that is unfinished when the departure takes effect, continues from preserved records and break-glass custody; revocation is not held back for it (guarantee 9; steward survey, Conflict 2). For a long absence already begun, the cover is planned from the team's own records (guarantee 4).
 
 ## Error behaviour
 
@@ -72,13 +79,10 @@ All codes below are new with this contract, except where marked.
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A handover is asked for and no departure or long absence of a member of the team is known to the team | `bss.not-ready.departure-or-absence-not-known` | No handover starts; nothing is listed or reallocated | For a resignation, have it received in Membership & hiring (Resignation receipt); otherwise wait until the team is told |
-| A responsibility, commitment or piece of work is to be recorded as reallocated and no remaining member has agreed to take it | `bss.not-ready.taking-member-not-agreed` | It stays open; nothing is recorded as reallocated (guarantee 3) | The remaining members agree who takes it |
+| A responsibility, commitment or piece of work is to be recorded as reallocated and no remaining member has agreed to take it | `bss.not-ready.taking-member-not-agreed` | It stays open; nothing is recorded as reallocated (guarantee 3) | The remaining members agree who takes it. If no present member can or will take it, the team decides by consensus between a staffing need passed to Membership & hiring and outside help within its limits, after its own budget check (guarantee 11; steward survey, Team Management 9) |
 | The capability is asked to end or settle the employment side, or to administer or explain the leave | `bss.not-permitted.employment-side-not-handled-in-team` | Nothing of the employment or the leave is changed or disclosed (guarantees 5 and 6) | Employment & separation for a departure; Payroll & benefits for a leave (Management Team) |
 | The capability is asked to remove, grant or move the member's access | `bss.declined.access-not-changed-in-departure-handover` | No access is changed (guarantee 7) | Take it to Identity & access management (Access revocation, Access provisioning) |
 | The team is to learn of a departure it did not start, or of a long absence, and no source says how or what it is told | `bss.undecided.departure-or-absence-notice-to-team` | Open | Stop and raise the open question (open question 2) |
-| No remaining member agrees to take a responsibility or a commitment | `bss.undecided.responsibility-no-member-takes` | Open; it stays open and is shown as open (guarantee 8) | Stop and raise the open question (open question 6) |
-| Something is to be handed to Identity & access management as "shared secrets", or access is to be transferred to a taking member, and no source says what or how | `bss.undecided.shared-secrets-handover` | Open; no access is changed here (guarantee 7) | Stop and raise the open question (open question 3) |
-| The member cannot take part in the handover | `bss.undecided.handover-without-the-member` | Open | Stop and raise the open question (open question 7) |
 | Responsibilities are to be returned to a member who comes back from a long absence | `bss.undecided.return-from-long-absence` | Open; the cover stands | Stop and raise the open question (open question 8) |
 | A departing member's responsibilities are to be recorded as reallocated and the team has not agreed the reallocation by consensus | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded as reallocated; the responsibilities stay open and are shown so (guarantee 10) | Take the reallocation to the team's consensus decision |
 
@@ -88,7 +92,7 @@ All codes below are new with this contract, except where marked.
 - `bss:catalog/policy/access-follows-access-policy`: guarantee 7 and the error `bss.declined.access-not-changed-in-departure-handover`.
 - Business Support domain map, Decisions from review, "Where does a team member's long absence sit?": guarantees 4 and 5. "Where is a team member's resignation handled?": precondition 2 and guarantee 6. Neither is a catalog entry for the Business Support Team yet.
 
-Guarantee 3 rests on the graph's mode and mode reason, which are candidates. Guarantees 9 and 10 rest on the steward survey, Data Management & Security 8 (7 December 2026). `bss.undecided.handover-and-revocation-order` is no longer used here.
+Guarantee 3 rests on the graph's mode and mode reason, which are candidates. Guarantees 9 and 10 rest on the steward survey, Data Management & Security 8 (7 December 2026); guarantee 11 on Team Management 9; guarantee 12 on Data Management & Security 9; guarantee 13 on Conflict 2. `bss.undecided.handover-and-revocation-order`, `bss.undecided.responsibility-no-member-takes`, `bss.undecided.shared-secrets-handover` and `bss.undecided.handover-without-the-member` are no longer used here: those decisions settle them, and they are retired (open register 2, confirmation point 16).
 
 ## Related capabilities
 
@@ -117,12 +121,12 @@ Not reported, because the sources do not show it:
 
 ## Open questions
 
-1. No context-map row carries anything between Responsibilities & TMLUs and Identity & access management, Employment & separation or Payroll & benefits; the graph's relations are candidates (entry, open question 1).
+1. No context-map row carries anything between Responsibilities & TMLUs and Employment & separation; the graph's relations are candidates (entry, open question 1). The Business Support internal row "Responsibilities & TMLUs | Identity & access management | the member's handover done" now exists, but its reason ("Access is revoked after the handover") reads against Conflict 2 (revocation takes effect with the departure and is not held back by the handover); listed for the cartographer. The row from Payroll & benefits ("The fact of a long absence, of the return and of a non-return") exists for a long absence.
 2. How the team learns of a departure it did not start or of a long absence, and what it is told. Precondition 2 cannot be checked for those cases until it is decided (entry, open question 2).
-3. What the "handover of shared secrets" asks of the team, and whether a taking member is given the access a reallocated responsibility needs through this capability or by a request of their own (entry, open question 3).
+3. Settled; no longer open: the team names sole-held access and shared secrets in its handover and finds a second holder before removal, and Identity & access management changes the shared secrets at revocation (guarantee 12; steward survey, Data Management & Security 9). The second holder's access is granted in Identity & access management, not here (guarantee 7).
 4. Settled; no longer open: the handover is planned first and revocation takes effect with the departure (guarantee 9; steward survey, Data Management & Security 8, 7 December 2026; conflict 2).
 5. The line between this capability, Responsibility allocation and Responsibility cover planning; and how a reallocated commitment reaches the taking member's TMLU (entry, open questions 5 and 6). Settled for a member who leaves or moves: the reallocation is a consensus decision of the team (guarantee 10; steward survey, Data Management & Security 8); still open for cover in a long absence (entry, open question 7). The hand-overs to them stay inside Team Management, where a model may be shared.
-6. No remaining member takes a responsibility, and whether that states a staffing need (entry, open question 8).
-7. The member cannot take part in the handover (entry, open question 9).
+6. Settled; no longer open: when no remaining member takes a responsibility, the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 11; steward survey, Team Management 9).
+7. Settled; no longer open: a handover the member cannot take part in continues from preserved records and break-glass custody (guarantee 13; steward survey, Conflict 2).
 8. The return from a long absence, and what length makes an absence long (entry, open question 10).
 9. Law on leave and on what a team may be told of a departure or an absence: none is stated (US federal and the states involved, not listed; Canada by province). The RAG holds no source.

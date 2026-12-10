@@ -75,7 +75,7 @@ Promises every team one set of published service levels for the marketing and an
 | A level of the method offer is to be set and the method library review is declined or still pending | `bss.not-ready.method-library-review-not-approved` | The last published level stays (guarantee 7) | Wait for the review's approval in Marketing methods & training or Business analytics methods & training, then ask again |
 | A level is to be set for a service other than the method offer and no service agreement is in force for it | `bss.undecided.service-level-without-service-agreement` | Nothing is published | Stops and raises the open question (entry, open question 2). For the method offer, the level is published marked provisional (guarantee 8) |
 | What a service level promises, or its value, is to be stated | `bss.undecided.service-level-performance-measure` | No measure or value is assumed | Stops and raises the open question (entry, open question 1) |
-| The review retired or revised a method and the offer's service level is to change accordingly | `bss.undecided.service-level-after-method-retirement` | The published level stays as it was | Stops and raises the open question (entry, open question 4) |
+| The approved review retired a method that stays readable, marked, for a notice period, and the offer's service level for that method during the notice period is to be stated | `bss.undecided.service-level-after-method-retirement` | The published level stays as it was | Stops and raises the open question (entry, open question 4; open question 10) |
 | Teams are to be told that a service level changed | `bss.undecided.catalog-change-announcement` | The level is published; nothing is promised about a notice | Stops and raises the open question (entry, open question 5) |
 
 ## Rules enforced
@@ -108,9 +108,10 @@ Edges inside `bss:journey/method-library-review` only.
 1. What a service level promises and its values (entry, open question 1).
 2. Whether a level may be published for a service other than the method offer with no service agreement in force (entry, open question 2), and who marks a provisional level no longer provisional, on what notice from Shared services management.
 3. Whether a change made in this journey must first go through the Management Team's service agreement lifecycle (entry, open question 3).
-4. The reviewed offer reaches Service catalog & service levels from Marketing & Analytics Enablement, another domain, and no context-map row carries it; between domains only agreed messages cross.
+4. *(Closed.)* The reviewed offer reaches Service catalog & service levels from Marketing & Analytics Enablement on the context-map rows "Marketing methods & training | Service catalog & service levels | review marks (keep, revise, retire)" and the same from Business analytics methods & training (Marketing & Analytics Enablement 4).
 5. Whether the capacity planned in stage 3 binds the service level or only informs it (entry, open question 7).
 6. The Management row carries "service agreements" and the Technical row "service catalog"; neither names service levels. Whether those teams read the published levels through those rows is not recorded.
 7. How teams are told of a change (entry, open question 5); no operation announces one.
 8. Which Technical Team subdomain drafts its service levels, and whether the Service catalog owner sets them as for Business Support's (entry, open question 11; Shared Operations 10 needs agreement from `tech-experimentation-innovation`).
 9. The code for a method library review not approved (guarantee 7) is not yet in `errors.md`.
+10. What the service level of a retired method is during the notice period in which the retired method stays readable, marked (Marketing & Analytics Enablement 4), is not stated; `bss.undecided.service-level-after-method-retirement` stays open for it. A level changed on an approved review that revises or retires a method follows Marketing & Analytics Enablement 13 like any other change.

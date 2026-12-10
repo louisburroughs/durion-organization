@@ -198,8 +198,17 @@ operations:
     open: true
     open_note: "Contract open question 4: whether Product Teams read the catalog."
 
+events:
+  - id: "tech:event/portability-pattern-capture/portability-pattern-approved"
+    direction: consumes
+    fact: "An approved portability pattern, with the transfer records it draws on"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/technology-portability-migration-methods-to-reference-architectures-patterns-portability-patterns"
+    counterpart: "tech:subdomain/technology-portability-migration-methods"
+    operation: "tech:operation/pattern-catalog-curation/propose-catalog-pattern"
+
 open_questions:
-  - "No event is emitted: the only cross-domain link is the incoming row 'portability patterns', whose contract is owned by the other side; the row 'proven patterns' is inside Architecture & Standards."
+  - "No event is emitted: the row 'proven patterns' is inside Architecture & Standards. The incoming approved portability pattern is consumed by propose-catalog-pattern, mirroring the event Portability pattern capture emits (open register 2, confirmations point 23)."
   - "No operation retires a pattern from the catalog: retirement is not recorded (contract open question 5)."
   - "No operation tells Technology portability & migration methods which patterns were catalogued (contract open question 7)."
   - "Other journeys use this capability; those uses are outside this design."

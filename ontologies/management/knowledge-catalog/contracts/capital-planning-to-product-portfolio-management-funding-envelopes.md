@@ -21,6 +21,7 @@ sources:
   - mgmt:catalog/capability/capital-allocation
   - mgmt:catalog/specification/capital-allocation
   - mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 9)
 ---
 
 # Funding envelopes: cross-domain contract
@@ -47,12 +48,14 @@ Source capability: `mgmt:capability/capital-allocation`.
 | --- | --- | --- | --- |
 | The funding envelope for each product and team | Funding envelope. Open: what it contains (open question 1) | no | When the capital allocation is decided (capability contract, guarantees 1, 2 and 5) |
 | *Proposed:* notice that an envelope has changed, been released or been transferred | A change to an envelope already made known | no | Open (open question 2) |
+| Capital planning's part in the answer on a team's funding request | Whether, and how much, the funding envelopes allow for the request; event `mgmt:event/capital-allocation/funding-request-part-given` (draft name, Confirmation 17), consumed by `mgmt:operation/investment-case-management/decide-funding-request` | no | When Product portfolio management passes on a team's funding request (Confirmation 9, 10 December 2026) |
 
 ## Required
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
 | The investment case for each product and team | The one published message: product, outcome, capacity, cost, timing | no | Before an envelope is set (capability contract, precondition 2). It travels on the opposite link |
+| A team's funding request, passed on | The need, its cost and any shortfall against the agreed budget, as Product portfolio management received it from the team (Product Team Finance 9) | no | Before Capital planning gives its part (Confirmation 9). It travels on the opposite link; no event carries it yet |
 
 No fact about a person crosses this link: an investment case asks for capacity, never for named people.
 
@@ -64,6 +67,7 @@ Kind of interface: an agreed, published message between two domains of one team 
 | --- | --- | --- |
 | Capital planning | Set and make known the funding envelope for each product and team | Change an investment case, or shape a product decision through its financial models (context map, section 2) |
 | Capital planning | | Set an envelope for the corporation's own capital spending (`mgmt:catalog/policy/portfolio-capital-apart-from-corporate-own-spending`) |
+| Capital planning | Give its part in the answer on a team's funding request | Decide the request, or send anything to the team (Confirmation 9: Product portfolio management answers, with Capital planning) |
 | Product portfolio management | Shape the portfolio within the envelopes; ask for funding through an investment case | Ask for funding by any other route than the investment case (context map, section 2: "one published investment case") |
 | Product portfolio management | | Use "portfolio" in a financial sense on this link: it means the product portfolio (context map, section 2) |
 

@@ -5,9 +5,10 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/context-map.md; ontologies/product-team/domain-models/journey-map.md; bss:catalog/policy/access-follows-access-policy; ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 1)
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
 # The approval by the Delivery engineer rests on the graph's candidate mode (AI-led and human-approved) and its reason.
-# Not specified because undecided: what the capability does when a team vendor is exited (pt:journey/team-vendor-exit,
-#          stage 4); the data handling rules for migrated customer data; a failed or partial migration; whether
-#          customer user accounts fall under Identity & access management.
+# Not specified because undecided: the data handling rules for migrated customer data; a failed or partial migration;
+#          whether customer user accounts fall under Identity & access management.
+# Not specified here because settled elsewhere: a team vendor's exit, whose data recovery is Vendor data recovery
+#          (Product Development 11; open register 2, pt2-051); this capability is no longer used by pt:journey/team-vendor-exit.
 Feature: Customer environment and data migration
   Setting up a new customer's environment in the product and migrating the
   customer's data into it as part of customer-specific setup.

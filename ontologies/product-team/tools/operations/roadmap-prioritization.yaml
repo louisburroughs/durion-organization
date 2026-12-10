@@ -171,10 +171,31 @@ operations:
     open: true
     open_note: "Contract open question 1, partly settled (Finance 6): the agreed roadmap goes to Revenue and cost forecasting in Team budget & P&L, the draft budget's only route; the context-map row is not yet written, so the Team finance steward is not yet a caller."
 
-events: []
+events:
+  - id: "pt:event/customer-need-synthesis/need-stated"
+    direction: consumes
+    fact: "The stated need"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/customer-feedback-discovery-to-product-roadmap-improvement-feedback-needs"
+    counterpart: "pt:subdomain/customer-feedback-discovery"
+    operation: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
+  - id: "pt:event/usage-analysis/usage-insights-reported"
+    direction: consumes
+    fact: "Usage insights"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/business-analytics-to-product-roadmap-improvement-usage-insights"
+    counterpart: "pt:subdomain/business-analytics"
+    operation: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
+  - id: "pt:event/r-d-fund-allocation/r-d-fund-committed"
+    direction: consumes
+    fact: "The committed R&D fund, available to the roadmap"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/profit-participation-allocation-to-product-roadmap-improvement-r-d-fund"
+    counterpart: "pt:subdomain/profit-participation-allocation"
+    operation: "pt:operation/roadmap-prioritization/record-prioritization-proposal"
 
 open_questions:
-  - "No event is written: the only cross-domain contract on this capability's links (strategic themes) is emitted by the Management Team, and no cross-domain contract exists for a hand-over this capability emits."
+  - "Three events are consumed (added 10 December 2026 under point 23 of The Board's confirmations): the stated need, usage insights and the committed R&D fund, each on the cross-domain contract that names this capability as the receiving side. The body of feedback (pt:event/feedback-collection-and-consolidation/feedback-consolidated) is not consumed: whether consolidated feedback crosses on its own or only through stated needs is open (feedback and needs cross-domain contract, question 4), and its personal-data flag differs. No event is emitted: no cross-domain contract exists for a hand-over this capability emits; the strategic themes' event is the Management Team's."
   - "The agreed roadmap reaches the draft budget through Revenue and cost forecasting (Finance 6); the context-map row is still to be added (contract open question 1)."
   - "The team's consensus is an input fact to record-agreed-roadmap, not an approval block: the mode is AI-assisted and the decision is made in Consensus decision-making."
   - "The personal-data flags assume needs and insights are stated by kind and name no customer or person (contract open question 7); not reviewed by Data Management & Security."

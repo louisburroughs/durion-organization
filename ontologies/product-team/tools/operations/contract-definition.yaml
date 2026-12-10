@@ -48,8 +48,8 @@ operations:
       - fact: "The contract template"
         from: "tech:subdomain/specification-contract-methods"
         personal_data: false
-        required: open
-        note: "Whether it binds is open (contract open question 1)."
+        required: conditional
+        note: "An optional input the team fits to its own choices; it binds only once approved as a standard (Product Development 3; contract open question 1)."
     outputs:
       - fact: "A drafted contract"
         to: "pt:role/contract-and-tool-curator"
@@ -63,7 +63,6 @@ operations:
       - "pt.not-ready.contract-rule-not-approved"
       - "pt.not-permitted.contract-adds-no-rule"
       - "pt.undecided.cross-domain-link-not-in-context-map"
-      - "pt.undecided.contract-template-binding"
     permission: "pt:permission/contract-definition/propose-contract"
     callers:
       roles:
@@ -77,7 +76,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the drafted contract enforces only approved catalog rules and may stand."
     open: true
-    open_note: "Whether the Technical Team's template binds is open (contract open questions 1 and 2)."
+    open_note: "Decided (Product Development 3): the Technical Team's template binds only once approved as a standard. Still open: which row carries the template (contract open question 2)."
 
   - id: "pt:operation/contract-definition/approve-contract"
     purpose: "Approve a drafted contract, so it stands and Product engineering may build to it."

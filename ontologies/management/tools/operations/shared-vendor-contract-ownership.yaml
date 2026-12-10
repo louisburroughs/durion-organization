@@ -196,6 +196,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/procurement-to-purchasing-outside-services-contracts-with-shared-vendors"
     counterpart: "pt:subdomain/purchasing-outside-services"
     operation: "mgmt:operation/shared-vendor-contract-ownership/publish-shared-vendor-contract"
+  - id: "tech:event/shared-vendor-selection/shared-vendor-selected"
+    direction: consumes
+    fact: "The selection of the vendor"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on"
+    counterpart: "tech:subdomain/component-sourcing-build-or-buy"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
 
 open_questions:
   - "The signed contract is an input fact, not a command from another team: no context-map row carries it from signature to Procurement, so no event is defined for it."

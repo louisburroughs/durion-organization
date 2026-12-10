@@ -17,6 +17,7 @@ sources:
   - ontologies/product-team/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Customer discovery research: capability contract
@@ -54,7 +55,7 @@ Promises whoever relies on customer research that findings on a customer problem
 5. Findings supplied for an opportunity assessment are evidence only: they decide nothing about a venture and authorize nothing ("Findings are evidence for an opportunity assessment and decide nothing").
 6. Research into a new product idea, including among non-customers, is done here, under the Research privacy safeguards widened to cover it; Marketing, not this capability, studies the new market ("Research for a new product idea sits here, including among non-customers"; steward survey, Product Evolution 9).
 
-It promises nothing about which privacy safeguards were applied beyond the published requirements, because none is recorded for customer research (entry, open question 2), and nothing about how many customers took part.
+Outside research into a new product idea (guarantee 6), it promises nothing about which privacy safeguards were applied beyond the published requirements, because none is recorded for other customer research (entry, open question 2), and it promises nothing about how many customers took part.
 
 ## Error behaviour
 
@@ -63,7 +64,7 @@ It promises nothing about which privacy safeguards were applied beyond the publi
 | Research is to start or findings are to be recorded and no research question has been framed | `pt.not-ready.research-question-not-framed` | No findings are recorded | Frame the research question |
 | Findings are looked for and none are recorded for the problem or question | `pt.not-found.discovery-findings-not-found` | Nothing is returned as findings | Have the research done, or use what arrived as feedback |
 | The findings are asked for as a stated need for the roadmap | `pt.declined.findings-are-not-a-stated-need` | Findings stay findings (guarantee 3) | Take the findings to Customer need synthesis |
-| A safeguard for customer research is needed (what participants are told and agree to, recording, keeping of research material) and none is recorded | `pt.undecided.customer-research-privacy-safeguards` | Open; the published privacy requirements still apply (guarantee 4) | Stops and raises the open question (journey-map gap; entry, open question 2) |
+| A safeguard for customer research other than research into a new product idea is needed (what participants are told and agree to, recording, keeping of research material) and none is recorded. Research into a new product idea applies the Research privacy safeguards, widened (guarantee 6; Product Evolution 9) | `pt.undecided.customer-research-privacy-safeguards` | Open; the published privacy requirements still apply (guarantee 4) | Stops and raises the open question (journey-map gap; entry, open question 2) |
 | No published privacy requirement covers the matter | `bss.not-found.no-privacy-requirement-published` (Business Support) | See the Business Support cross-domain contract | Raises the need with the Privacy officer |
 | The findings are to be handed to another subdomain and no context-map row carries them | `pt.undecided.discovery-findings-handover` | The findings remain available through the contributing roles the graph names; Open: the agreed message | Stops and raises the open question (entry, open question 3) |
 | The research would reach people who are not customers of the existing product, and it is for something other than a new product idea | `pt.undecided.research-with-non-customers` | Open; research for a new product idea may include non-customers (guarantee 6) | Stops and raises the open question (entry, open question 6) |
@@ -94,7 +95,7 @@ Edges to capabilities of `pt:journey/new-product-proposal` only.
 
 ## Open questions
 
-1. Privacy safeguards for customer research: no capability covers them, the privacy requirements' row lands in Knowledge acquisition & practitioner research only, and no law is stated because the RAG holds no source (US federal and the states involved, which are not listed; then Canada).
+1. Privacy safeguards for customer research other than research into a new product idea (which applies the Research privacy safeguards, widened: Product Evolution 9; kept open on 10 December 2026 because that decision covers only new-product research, open register 2, confirmation 16): no capability covers them, the privacy requirements' row lands in Knowledge acquisition & practitioner research only, and no law is stated because the RAG holds no source (US federal and the states involved, which are not listed; then Canada).
 2. No context-map row carries the findings to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research, and none carries a research request into this subdomain. The outputs above follow the graph's edges and the journey stages only.
 3. No external-party row connects Customers to Customer feedback & discovery, so the route by which participants are approached is not recorded.
 4. Whether the findings may identify a customer or a person. The "no" in the Outputs table is *Proposed*, not decided.

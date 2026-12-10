@@ -24,6 +24,8 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 4)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-073)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 18)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Vendor sourcing and selection: capability contract
@@ -66,6 +68,7 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 6. A Product Team's own supplier is never chosen here ("A Product Team's own supplier is not chosen in Procurement").
 7. The vendor checks run during the assessment and each records only its result; a chosen supplier is contracted only once every check has passed, supplier risk is among the results Procurement records for a vendor contract of the corporation's own or of a vendor every product depends on, and Signature routing checks only that the results that apply to that route are on record, without judging them (conflict 12; open point 2; Legal does not judge them; a Product Team's own vendor contract needs no Procurement result), and a failed check or an unsigned contract returns the need to selection, with nothing integrated or added to the reusable set before signature (Shared Operations 6 and other 17; "The vendor checks run during the assessment and record only their result"; "A supplier whose check failed returns to selection").
 8. A need for something the corporation or more than one team uses is sourced here, and the Technical Team's build-or-buy outcome is taken as a recommendation (Shared Operations 7; "Something more than one team uses is sourced in Procurement"). How this sits with guarantee 5 is open (open question 6).
+9. Where a recorded decision gives the choice of an outside provider to the domain that has the need, the choice is that domain's and Procurement sources, contracts and holds the contract: Organizational well-being chooses benefits, well-being and outplacement providers (Human Resources 18); the outside auditor is chosen in Governance and ordered through Procurement (Strategy & Governance 8). Otherwise the corporation's supplier is chosen here (`mgmt:catalog/policy/corporate-buying-sits-in-procurement`). Settles `mgmt.undecided.outside-provider-choice-owner`, no longer used here (confirm-apply, point 16, 10 December 2026).
 
 ## Error behaviour
 
@@ -80,7 +83,6 @@ Promises a Management Team subdomain with a need of the corporation that a suppl
 | A choice is asked about and none has been proposed for the need | `mgmt.not-found.supplier-choice-not-found` | Nothing is returned | Checks the need asked about |
 | A need arrives from another domain and no agreed message carries it | `mgmt.undecided.purchase-need-handover-not-agreed` | Open | Stops and raises the open question (open question 1) |
 | A chosen supplier is to be contracted and a vendor check has not been made or has failed | `mgmt.not-ready.vendor-checks-not-passed` | Nothing is signed, integrated or added to the reusable set; the need returns to selection (guarantee 7) | Makes the missing check, or chooses another supplier |
-| The need is another domain's outside expert provider and it is not settled where the provider is chosen | `mgmt.undecided.outside-provider-choice-owner` | No supplier is chosen in Procurement meanwhile | Stops and raises the open question (entry, open questions 1 and 2) |
 | It is needed what a choice is measured against, or how many quotes are required | `mgmt.undecided.supplier-selection-criteria` | Open | Stops and raises the open question (entry, open question 5) |
 | Nobody has confirmed the need and the budget, and no rule says whether that is required before sourcing | `mgmt.undecided.purchase-without-confirmed-budget` | Open | Stops and raises the open question |
 | No supplier answers, or none can meet the need | `mgmt.provider-unavailable.no-supplier-offer` | No supplier is chosen | Open |
@@ -117,7 +119,7 @@ Benefits programme design (`mgmt:capability/benefits-programme-design`) is in th
 
 1. A need from Organizational well-being (benefits providers), and from any other Management domain, reaches Procurement with no context-map row.
 2. The checks are decided to be conditions of signature (Shared Operations 6; needs agreement from `bss-data-management-security`, `bss-procurement-advisory` and `bss-legal`). Still open: how a proposed supplier reaches Compliance and the check results come back (no context-map row links Procurement and Compliance, or Procurement and Business Support's security checks).
-3. Who chooses a benefits provider, and how the Corporate buyer's approval here relates to the approval of the benefits programme in Organizational well-being (entry, open question 1). Needs agreement from `mgmt-human-resources`.
+3. Decided (Human Resources 18): Organizational well-being chooses a benefits, well-being or outplacement provider, and Procurement sources, contracts and holds the contract (guarantee 9). Still open: what the Corporate buyer's approval of a choice means for a provider another domain chooses (whether it is only a record of that domain's choice), and how the need reaches Procurement (open question 1). Needs agreement from `mgmt-human-resources`.
 4. Guarantees 1 and 2 rest on a candidate mode, not on a recorded decision; whether the approval of the choice and of the order are one approval or two is open (entry, open question 6).
 5. What follows when no supplier answers, or the need is withdrawn after a choice was approved: no rule is recorded.
 6. Answered (conflict 22; open points 2 and 4): the Technical Team recommends the vendor and Procurement confirms the vendor checks and contracts with it (guarantee 5); supplier risk covers the corporation's own purchases and the vendors every product depends on, and Procurement produces the result (guarantee 7).

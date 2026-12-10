@@ -244,10 +244,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/innovation-packaging/packaged-innovation-handed-over"
+    direction: consumes
+    fact: "A packaged innovation the Innovation disseminator has approved"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/packaging-dissemination-to-reusable-frameworks-components-reusable-components"
+    counterpart: "tech:subdomain/packaging-dissemination"
+    operation: "tech:operation/component-intake/propose-component-intake"
 
 open_questions:
-  - "No event is written: both rows that carry candidates in are inside the Technical Team, and no cross-domain contract exists for the row from Packaging & dissemination."
+  - "The packaged innovation handed over on the row 'reusable components' is consumed by propose-component-intake (input 'A packaged reusable component'), mirroring the event Innovation packaging emits (open register 2, confirmations point 23). The row from Component sourcing carries sourced or built components inside Architecture & Standards and has no event."
   - "No operation serves Business Support: intake leaves stage 1 of bss:journey/open-source-licence-clearance (steward survey, Architecture & Standards 8)."
   - "withdraw-pending-intake stops pending intake and sends a component already in the set for review in Build-or-buy evaluation (Architecture & Standards 8; tech-044; open register 2, tech2-020). Its permission needs permissions.yaml and access-capabilities.yaml reassembled (generate_tools.py)."
   - "The intake check cannot be judged against criteria until they are recorded (contract open question 1)."

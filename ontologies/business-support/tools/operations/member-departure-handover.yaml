@@ -111,8 +111,6 @@ operations:
       - "bss.declined.own-consensus-not-reached"
       - "bss.not-permitted.employment-side-not-handled-in-team"
       - "bss.declined.access-not-changed-in-departure-handover"
-      - "bss.undecided.responsibility-no-member-takes"
-      - "bss.undecided.shared-secrets-handover"
       - "bss.undecided.return-from-long-absence"
     permission: "bss:permission/member-departure-handover/record-responsibility-reallocation"
     callers:
@@ -121,7 +119,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3, 5, 6 and 8: access for the taking member, whether cover in a long absence is a consensus decision, a responsibility no member takes, and the return from a long absence. A departing member's responsibilities are reallocated by the team's consensus (steward survey, Data Management & Security 8)."
+    open_note: "Contract open questions 5 and 8: whether cover in a long absence is a consensus decision, and the return from a long absence. Settled: a departing member's responsibilities are reallocated by the team's consensus (Data Management & Security 8); a responsibility no present member takes stays open until the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 11; Team Management 9); a taking member's access is granted in Identity & access management, not here (guarantees 7 and 12; Data Management & Security 9)."
 
   - id: "bss:operation/member-departure-handover/record-work-in-progress-handover"
     purpose: "Record that a piece of the departing or absent member's work in progress has been handed over to the member who takes it."

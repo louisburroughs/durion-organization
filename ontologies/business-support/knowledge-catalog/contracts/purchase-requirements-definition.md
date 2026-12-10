@@ -74,7 +74,7 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The review afterwards finds a draft already handed over to be wrong | `bss.undecided.purchase-requirements-found-wrong-at-review` | Open; the team's decisions stay its own | Open: Open question 8 |
 | Drafts are looked for and none has been prepared | `bss.not-found.no-purchase-requirements-drafted` | Nothing is returned as a draft | Asks for the help |
 
-A need that is a technical component is no longer an error: the team is pointed to a service request to the Technical Team (guarantee 6; Procurement Advisory 4), so `bss.undecided.build-or-buy-routing-of-buying-request` is not used here.
+A need that is a technical component is no longer an error: the team is pointed to a service request to the Technical Team (guarantee 6; Procurement Advisory 4), so `bss.undecided.build-or-buy-routing-of-buying-request` is not used here; it is retired (second open register, point 16, confirmed 10 December 2026).
 
 ## Rules enforced
 

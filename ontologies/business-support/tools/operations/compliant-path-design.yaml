@@ -135,7 +135,6 @@ operations:
       - "bss.not-permitted.compliant-path-without-role-holder"
       - "bss.declined.path-choice-stays-with-team"
       - "bss.declined.compliant-path-carried-out-by-team"
-      - "bss.undecided.compliant-path-handover-message"
     permission: "bss:permission/compliant-path-design/propose-compliant-alternatives"
     callers:
       roles:
@@ -143,8 +142,8 @@ operations:
         - "bss:role/contract-counsel"
       ai_agent: with_person
       on_behalf_of: required
-    open: true
-    open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the context-map row's subdomain; in this journey the asker may be the team's Marketing or Business analytics, or the Management Team, which no row connects yet (contract open question 1)."
+    open: false
+    open_note: "The alternatives go to the team subdomain that asked, not to the method steward (Marketing & Analytics Enablement 15). The output names the compliant-path design row's subdomain; in method help the asker is the team's Marketing or Business analytics, or a Management Team subdomain, reached on the one team-level row that names the asking subdomain in the message (open register bss-064; bss.undecided.compliant-path-handover-message retired, second open register confirmation 16)."
 
   - id: "bss:operation/compliant-path-design/read-compliant-alternatives"
     purpose: "Read the compliant alternatives given to a team."

@@ -18,11 +18,13 @@ sources:
   - ontologies/technical/domain-models/context-map.md
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
+  - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 3)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Security policy incorporation: capability contract
 
-Promises Standards (Management Team), and every team a standard may later bind, that a proposed technical standard carries Business Support's published security policy with nothing lost or altered, confirmed by the Standards proposer; and promises Security policy & risk that Technical standards uses only published policies, keeps no version of its own and changes none. Written for `tech:journey/mcp-generator-release`, stage 3; what that stage checks is open (open question 1). The names "mapped draft" and "confirmed incorporation" are *Proposed*.
+Promises Standards (Management Team), and every team a standard may later bind, that a proposed technical standard carries Business Support's published security policy with nothing lost or altered, confirmed by the Standards proposer; and promises Security policy & risk that Technical standards uses only published policies, keeps no version of its own and changes none. Written for `tech:journey/mcp-generator-release`, stage 3; the generator check that stage names sits in MCP tool generation (guarantee 6; open question 1). The names "mapped draft" and "confirmed incorporation" are *Proposed*.
 
 ## Inputs
 
@@ -58,7 +60,9 @@ Promises Standards (Management Team), and every team a standard may later bind, 
 4. Technical standards keeps no version of a security policy and changes none; a change to a policy is for Security policy & risk (scenario "Technical standards keeps no version of its own and changes no policy"; cross-domain contract, Permitted interactions; same policy, point 3).
 5. The proposal binds no team until Standards approves it, and incorporation neither adds to nor takes from the force the published policy already has as Business Support's policy (scenario "The proposal binds no team until Standards approves it"; Technical domain map, "Who approves technical standards?"; same policy, points 2 and 4).
 
-It promises nothing about checking an MCP generator's permission mapping, about privacy requirements, or about what follows the revision or retirement of an incorporated policy (open questions 1 to 3).
+6. No MCP generator's permission mapping is checked here: MCP tool generation tests each generator version against an approved permission-mapping standard before release, and a mapping granting more than `permissions.yaml` allows is referred to Business Support's Data Management & Security (steward survey, AI & Agent Engineering 3). This capability only carries the published policy into a proposed standard, which may be that permission-mapping standard.
+
+It promises nothing about privacy requirements, or about what follows the revision or retirement of an incorporated policy (open questions 2 and 3).
 
 ## Error behaviour
 
@@ -71,7 +75,7 @@ It promises nothing about checking an MCP generator's permission mapping, about 
 | An incorporation is asked about, confirmed or declined and none exists | `tech.not-found.security-policy-incorporation-not-found` (new) | Nothing is changed | Has the mapping drafted |
 | The incorporation is asked to weaken, extend or restate a policy, or to keep a version of it in Technical standards | `tech.declined.security-policy-changed-only-by-security-policy-risk` (new) | Nothing in the policy is changed (guarantee 4) | Takes the change to Security policy & risk |
 | A proposal carrying an incorporated policy is relied on as binding before Standards approves it | `mgmt.not-ready.standard-not-approved` (existing) | It binds no team (guarantee 5) | Takes the proposal through Standards |
-| A generator's permission mapping is to be checked against security policy before release | `tech.undecided.generator-security-check-not-defined` (existing) | Nothing is described as checked on an assumed rule | Stops and raises the open question (open question 1) |
+| A generator's permission mapping is to be checked here against security policy before release | `tech.declined.generator-check-sits-in-mcp-tool-generation` (new, **Proposal**; open register 2, confirmations point 16) | Nothing is described as checked here (guarantee 6) | MCP tool generation tests the generator version against the approved permission-mapping standard (AI & Agent Engineering 3) |
 | Privacy requirements are to be built into a standard | `tech.undecided.privacy-requirements-route-to-technical-standards` (new) | Nothing is incorporated on an assumed route | Stops and raises the open question (open question 2) |
 | An incorporated policy is revised or retired and a proposal or standard built on it is to be kept, redrafted or withdrawn | `tech.undecided.incorporation-after-policy-revision` (new) | The proposal or standard is not changed on an assumed rule | Stops and raises the open question (open question 3) |
 
@@ -88,7 +92,7 @@ Edges to other capabilities of `tech:journey/mcp-generator-release`. Report only
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
 | Security policy incorporation | requires | Security policy and standards (`bss:capability/security-policy-and-standards`, Business Support) | Precondition 1: a published policy exists only because Security policy & risk approved and published it (cross-domain contract; both at stage 3) |
-| MCP tool catalog generation (`tech:capability/mcp-tool-catalog-generation`) | precedes | Security policy incorporation | Stage 2 before stage 3 only. Not `requires`: what stage 3 checks, and whether release waits on it, is open (`tech.undecided.generator-security-check-not-defined`) |
+| MCP tool catalog generation (`tech:capability/mcp-tool-catalog-generation`) | precedes | Security policy incorporation | Stage 2 before stage 3 only, as the graph still draws it. AI & Agent Engineering 3 puts the generator check in MCP tool generation, against an approved standard this capability may have helped propose; whether the edge is kept, removed or redrawn is listed for the graph in the open register 2 confirmation notes |
 
 Not reported: an edge with Sandbox provisioning, Cross-context validation, Component maintenance and release or the Product Team's capabilities; no source shows anything passing between them and this capability.
 
@@ -102,7 +106,7 @@ Not reported: an edge with Sandbox provisioning, Cross-context validation, Compo
 
 ## Open questions
 
-1. What stage 3 of `tech:journey/mcp-generator-release` checks, where it sits and whether release waits on it (entry, open question 1; for the steward).
+1. Decided (steward survey, AI & Agent Engineering 3): the generator check sits in MCP tool generation and release waits on it (guarantee 6); `tech.undecided.generator-security-check-not-defined` is retired here and replaced by the proposed `tech.declined.generator-check-sits-in-mcp-tool-generation` (open register 2, confirmations point 16). Stage 3 of `tech:journey/mcp-generator-release` still names this capability (entry, open question 1).
 2. How privacy requirements reach Technical standards (entry, open question 2).
 3. What follows the revision or retirement of an incorporated policy (entry, open question 3).
 4. Whether a security standard binds before incorporation (entry, open question 4).

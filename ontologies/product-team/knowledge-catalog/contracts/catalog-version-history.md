@@ -21,6 +21,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 15)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-006)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Catalog version history: capability contract
@@ -63,7 +64,7 @@ Promises the team, and whoever must answer for what the product's rules were, th
 5. History a legal hold covers is kept, and the team sets no legal hold and no retention period of its own (scenario "Catalog history under a legal hold is kept").
 6. It records only approved meaning, and it approves, judges and corrects nothing (capability entry, Exceptions; rests on the capability's candidate mode; no scenario).
 7. A version is recorded at approval and is in force from the release that carries it, not from approval or publication (scenario "A version is in force from release"; Product Evolution 16).
-8. On a transfer, the whole catalog history passes to the receiving team with the legal holds that cover it; no part is left behind and no hold is dropped (scenario "The whole history passes on a transfer, with its holds"; Product Evolution 15).
+8. On a transfer, the whole catalog history passes to the receiving team, which holds it from then on, with the legal holds that cover it; no part is left behind and no hold is dropped (scenario "The whole history passes on a transfer, with its holds"; Product Evolution 15).
 9. When a source is withdrawn after its evidence was handed over, the withdrawal is recorded as a note on the evidence's provenance ("source withdrawn on <date>"), the Catalog steward is told, and no recorded version is changed by the note (scenario "A source withdrawn after its evidence was handed over is noted in the history"; open register pt-006). The note is not meaning, so guarantee 6 is not widened.
 
 ## Error behaviour
@@ -80,7 +81,6 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | Disposal of history is asked for and a legal hold covers it | `pt.declined.catalog-history-under-legal-hold` (new) | The history is kept (guarantee 5) | Wait for Records management & retention (Business Support Team) to lift the hold |
 | Disposal of history is asked for and no retention period is set for it | `pt.undecided.catalog-history-retention-period` (new) | The history is kept | Stop and raise the open question (open question 3) |
 | It must be said who approved and no rule says whether a role, the team or a person is recorded | `pt.undecided.approver-of-meaning-not-defined` (new) | Open | Stop and raise the open question (open question 4) |
-| It must be said who holds the history after a transfer and carries out retention and legal holds | `pt.undecided.catalog-history-in-product-transfer` (new) | The whole history passes with its holds (guarantee 8); nothing more is assumed | Stop and raise the open question (open question 1) |
 
 ## Rules enforced
 
@@ -109,7 +109,7 @@ The edge `pt:capability/approved-knowledge-publishing` requires `pt:capability/c
 
 ## Open questions
 
-1. *Partly decided* (Product Evolution 15): the whole history passes on a transfer, with its holds (guarantee 8). Still open: who holds it and carries out retention and legal holds afterwards.
+1. *Decided* (Product Evolution 15; confirmed as settling this question on 10 December 2026, point 16 of The Board's confirmations): the whole history passes on a transfer to the receiving team, which then holds it, with the legal holds that cover it (guarantee 8); the receiving team, like any team, sets no hold or retention period of its own (guarantee 5). `pt.undecided.catalog-history-in-product-transfer` is no longer raised. The missing context-map row to Product succession & continuity stays (Links).
 2. *Decided* (Product Evolution 16): a version is recorded at approval and is in force from release (guarantee 7).
 3. No retention period is recorded for catalog history, no context-map row brings the retention schedule or a legal hold to this subdomain, and whether the history of approved meaning is ever disposed of is not recorded.
 4. Whether the approver recorded is a role, the team or a person (gap on stage 4 of `pt:journey/meaning-approval`), and so whether the history holds personal data.

@@ -18,6 +18,9 @@ sources:
   - tech:catalog/contract/emergency-referral-and-response
   - mgmt:catalog/capability/common-consensus-decision-making
   - pt:catalog/invariant/consensus-not-voting
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 1)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Work coordination
@@ -66,11 +69,11 @@ Settled by a source:
 - **A decision being carried out is not reopened here.** Coordination carries out a recorded team decision or a binding emergency decision in the team's work; it does not change either (journey stages "Carrying out of the decision in team plans" and "Carrying out of binding decisions in the team").
 - **Coordination carries no hand-off itself.** *Proposed,* from context-map design principle 4: what one domain hands another (for example "promising results" from Technology research & experiments to Generalization & validation) crosses on that domain's own context-map row; coordination watches that it is met.
 - **Only the team's own work.** The Technical Team "runs nothing in production" (Technical domain map); no Product Team's work is coordinated here.
+- **A clash needs the agreement of those affected.** A clash between domains is settled by the agreement of the members whose work is affected; whole-team consensus in Consensus decisions & escalation is kept for a dispute; priorities agreed in a clash feed Team work planning directly (Team Management 1; open register tech-065).
+- **An unmet dependency is replanned.** When a dependency the plan counts on cannot be met in time, the team replans in Team work planning and reports a remaining gap to Team risk reporting (Team Management 14).
 
 Not settled; each is an open question:
 
-- Whether the members' agreement on a clash is the whole team's consensus or the agreement of the members whose work is affected (open question 1).
-- What follows when a dependency cannot be met in time (open question 2).
 - Whether a binding emergency decision may override priorities the team agreed by consensus (open question 3).
 - Whether a prompt may name the member who carries the work (open question 4).
 
@@ -103,8 +106,8 @@ A dependency or hand-off between pieces of planned work names no one in itself. 
 
 ## Open questions
 
-1. **Who agrees priorities in a clash between domains?** The graph says "members"; no source says whether that is the whole team's consensus (stage 4 of the journey, Consensus decision-making) or the agreement of the members whose work is affected. The operating model, as evidence, has members "agree expectations with affected colleagues" and act "independently within agreed delegated authority". The answer changes the specification's outcome for a clash.
-2. **What follows when a dependency cannot be met in time:** replanning in Team work planning, a clash put to the members, or a report to Team risk reporting (the journey "hands to" it). No rule is recorded.
+1. *Closed (Team Management 1; open register tech-065; open register 2, confirmation 16):* priorities in a clash are agreed by the members whose work is affected; whole-team consensus only for a dispute (scenario "A clash needs the agreement of the members affected, not the whole team").
+2. *Closed (Team Management 14; open register 2, confirmation 16):* the team replans in Team work planning and reports a remaining gap to Team risk reporting (scenario "A dependency that cannot be met in time is replanned").
 3. **Whether a binding emergency decision may override priorities the team agreed by consensus** (`mgmt.undecided.emergency-binding-decision-scope`; emergency contract open question 5).
 4. **Whether a prompt names a member** and what an AI agent may read to watch dependencies. *Proposed:* it reads only the team's work plan and the progress of the team's work (Progress tracking's output); the plan's naming of members is itself open (team work planning, open question 6).
 5. **No context-map row** carries prompts or agreed priorities from Project management to the team's other domains.

@@ -7,11 +7,11 @@
 #          ontologies/technical/domain-models/journey-map.md (tech:journey/first-tmlu-agreement, stage 4),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 4),
-#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065; Board answer 10)
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065; Board answer 10),
+#          ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
 # rules: mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance,
 #        pt:catalog/policy/team-keeps-its-own-tmlu-records
-# Not covered, because undecided: the content of the procedures beyond the interim points; when and how
-# custody of an original passes to Governance from a Product Team or Business Support; a case that does not
+# Not covered, because undecided: the content of the procedures beyond the interim points; a case that does not
 # lead to termination; retention of an original; who covers the governance role (a role question).
 # See Open questions in capabilities/tmlu-procedure-stewardship.md.
 Feature: TMLU procedure stewardship
@@ -76,3 +76,12 @@ Feature: TMLU procedure stewardship
     When the original of that member's TMLU is to be taken into Governance's custody
     Then the person newly covering the governance role collects and stores it
     And the member it concerns does not collect or keep it
+
+  # ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
+  Scenario: Any team's original passes to Governance only when a termination case starts
+    Given a member of a Product Team or of the Business Support Team has an original TMLU kept by that team
+    When no case that may lead to the member's termination is open
+    Then the team keeps the original and Governance holds nothing of it
+    When Employment & separation opens a case that may lead to the member's termination
+    Then the member's team hands the original over to Governance
+    And the person covering the governance role stores it
