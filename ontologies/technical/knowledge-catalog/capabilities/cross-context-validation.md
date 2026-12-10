@@ -59,15 +59,15 @@ Settled by a recorded decision or a catalog rule:
 - **Only what holds up passes on.** Only validated innovations are packaged for others (context-map row "validated innovations", "Validated innovations are packaged for others"); an item not shown to work beyond its origin is not handed on as one.
 - **Validation binds no team.** Adoption is driven by demonstrated value; only Standards-approved standards bind (Technical domain map, purpose).
 - **Agent tooling leaves meaning to human stewards.** When the item is agent tooling, one of the checks beyond its origin context is that the tooling still leaves meaning to human stewards in other teams' contexts (steward survey decision, Experimentation & Innovation 15; product ontology guidelines, rule 5, "Domain agents propose; human stewards decide meaning", Established). Needs agreement from `tech-ai-agent-engineering`.
-- **Agent tooling follows the full innovation path.** Tooling built from a domain agent method or from another team's process is validated in use beyond its origin team, in at least one product; tooling not shown to work is returned to Automation & agent tooling; tooling that holds up goes on to Reuse readiness assessment (steward survey decision, AI & Agent Engineering 11, as amended in review; the number of teams is parked as policy content).
+- **Agent tooling follows the full innovation path.** Tooling built from a domain agent method or from another team's process is validated in use beyond its origin team, in at least one product; tooling not shown to work is returned to Automation & agent tooling; tooling that holds up goes on to Reuse readiness assessment (steward survey decision, AI & Agent Engineering 11, as amended in review). Use beyond the origin team means at least one Product Team other than the origin team (The Board, P-77, tech3-060, 10 December 2026).
+- **Beyond the origin means two other products.** An item counts as working beyond its origin only where it passed in at least two products other than the origin team's, each with its own ontology, at least one of them a real Product Team's product (The Board, P-70, tech3-053, 10 December 2026).
 - **Pipeline tooling is not validated here.** CI/CD practices & pipeline tooling releases it directly to the Product Teams (steward survey decision, Delivery Practices & Tooling 4).
-- **No customer or personal data unless Business Support's policy allows it** (steward survey decision, AI & Agent Engineering 12).
+- **No customer or personal data in a Technical Team sandbox.** Only synthetic or made-up data and the Technical Team's own test accounts (steward survey decision, AI & Agent Engineering 12; The Board, P-78, tech3-061, 10 December 2026). A run in a Product Team's own sandbox follows that team's data rule.
 
 Not settled; each is an open question:
 
-- How many teams or contexts must be tried (Open questions, 2; parked as policy content).
 - What happens to an item other than agent tooling that is not shown to work (Open questions, 4).
-- What Business Support's policy allows into a validation run (Open questions, 5).
+- Whether public data and Durion's own non-personal artifacts, such as a real product's ontology, may enter a Technical Team sandbox for a run (Open questions, 5; point to confirm).
 
 ## Rules it depends on
 
@@ -90,13 +90,13 @@ Not settled; each is an open question:
 
 ## Personal data
 
-None is described. A validation result describes an item and where it works; it names teams and products, not people. Domain agent tooling works on a product ontology's sources, which can include practitioner research material; which data may enter a sandbox is not stated (`tech.undecided.sandbox-data-rules-not-stated`), so no validation run is promised on real data.
+None is described. A validation result describes an item and where it works; it names teams and products, not people. Domain agent tooling works on a product ontology's sources, which can include practitioner research material; no customer or personal data enters a Technical Team sandbox (The Board, P-78), so no validation run there is promised on real data; whether a product's own ontology may enter is a point to confirm (`tech.undecided.sandbox-data-rules-not-stated`, narrowed).
 
 ## Open questions
 
 1. **From Automation & agent tooling to Generalization & validation.** No context-map row carries agent tooling from Automation & agent tooling (AI & Agent Engineering) to this subdomain; the only rows into it are "promising results" from Technology research & experiments. The tooling is not shown to pass through Innovation generalization in this journey. Needs agreement from `tech-ai-agent-engineering` (run notes, `handovers_without_row`).
-2. **What "beyond its origin" means here. Decided in part** (AI & Agent Engineering 11): in use beyond its origin team, in at least one product, as in Experimentation & Innovation 10. How many teams count is parked as policy content (I-2); which record shows the use is not said.
-3. **Product Teams' sandboxes. Decided** (Q-126, confirmed by The Board on 10 December 2026): allowed at a willing Product Team's choice, on the terms of Experimentation & Innovation 14 (Exceptions above; contract guarantee 10); `tech.undecided.validation-in-product-team-sandbox` retires with no replacement, and the stage 3 gap of `tech:journey/innovation-generalization-and-validation` goes. Still open: which context-map row carries the item and the run's outcome between Generalization & validation and the Product Team.
+2. **What "beyond its origin" means here. Decided** (The Board, P-70, tech3-053, 10 December 2026): products other than the origin team's, each with its own ontology; at least two, one of them a real Product Team's product. For agent tooling also (AI & Agent Engineering 11; The Board, P-77): in use by at least one Product Team other than the origin team. Which record shows the use is not said.
+3. **Product Teams' sandboxes. Decided** (Q-126, confirmed by The Board on 10 December 2026): allowed at a willing Product Team's choice, on the terms of Experimentation & Innovation 14 (Exceptions above; contract guarantee 10); `tech.undecided.validation-in-product-team-sandbox` retires with no replacement, and the stage 3 gap of `tech:journey/innovation-generalization-and-validation` goes (tech3-021, third open register; The Board confirms the stage change). *Decided* (tech3-034, round 3): the two-way row Generalization & validation to a willing Product Team's SRE (Sandbox environment provisioning) carries the item and its checks out and the run's outcome back.
 4. **An item that does not hold up. Settled for agent tooling** (AI & Agent Engineering 11): it returns to Automation & agent tooling. For other items, whether it returns, ends or is recorded somewhere is not recorded.
 5. **Data in validation runs. Decided in part** (AI & Agent Engineering 12): no customer or personal data unless Business Support's policy allows it; what that policy allows is not stated. Needs agreement from `bss-data-management-security`.
 6. **Readiness before packaging. Settled for agent tooling** (AI & Agent Engineering 11): Reuse readiness assessment follows validation. The journey's stages still need the change (graph changes listed by `tech-ai-agent-engineering`).

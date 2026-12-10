@@ -283,5 +283,5 @@ open_questions:
   - "Settled (second-register confirmation 2): hand-over-tmlu-original passes the original to Governance only when a termination case starts; pt.undecided.original-tmlu-custody is no longer raised."
   - "No operation closes or moves the record of a member who leaves, is removed or transfers (contract open question 6)."
   - "No operation produces records for a case (pt:journey/tmlu-record-retention, stage 3): how that is done without exposing other members' records is not recorded."
-  - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such."
+  - "The member's own access to the member's TMLU record is not designed: the graph has no role id for a team member as such, and none is added (R-34, The Board's choice, third open register)."
   - "TMLU records are personal data held in the team; no review of the personal-data flags by Data Management & Security has been done."

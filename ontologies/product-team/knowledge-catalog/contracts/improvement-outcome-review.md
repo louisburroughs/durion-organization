@@ -115,13 +115,13 @@ Not reported: `requires` from Roadmap prioritization (no source makes a judgemen
 
 For the steward:
 
-1. **How a measurable intended result is expressed.** *Partly settled (Product Evolution 18):* every roadmap item states a measurable intended result when it is handed on, in Roadmap item handoff, and the review compares against it. The form of the result is not recorded.
+1. **How a measurable intended result is expressed.** *Settled (Product Evolution 18; third open register P-55, pt3-060, 10 December 2026):* every roadmap item states, when handed on, one named measure and its source, the baseline at hand-off, the target, when it is checked, and no personal data. `pt.undecided.intended-result-form-not-defined` retires.
 
 Parked:
 
-2. Which evidence must be present before a conclusion is drafted, and how long after release.
+2. Which evidence beyond the named measure must be present before a conclusion is drafted. (How long after release is now stated by each item, P-55.)
 3. No context-map row from DevOps to Product roadmap & improvement carries the release.
-4. Whether the row "feedback & needs" carries feedback on a released change. Needs agreement from `pt-customer-experience`.
+4. Whether the row "feedback & needs" carries feedback on a released change. Needs agreement from `pt-customer-experience`. Settled in part (open register 2, Q-140; third open register pt3-024): feedback reaches the review only as stated needs, with no person named. *Optional addition accepted in the consent, not yet designed:* a fallback event from Customer feedback & discovery carrying feedback evidence on the improvement, aggregated and anonymised, naming no person unless `bss:capability/data-protection-impact-checks` has been done; it would be consumed by this capability, never by Roadmap prioritization. No such event exists yet.
 5. Whether a judgement informs product health (row "product health").
 6. Whether the team agrees a judgement by consensus, or only the roadmap change it leads to.
 7. Whether usage insights or feedback on a change can identify a customer or a person; if so, the personal-data columns change.

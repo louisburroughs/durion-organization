@@ -171,5 +171,5 @@ events: []
 open_questions:
   - "No event is written: the row 'progress & trade-offs' runs inside the Management domain (Project management to Consensus decisions & escalation), so no cross-domain contract carries it; the approved report is an output fact."
   - "No context-map row links Project management with Team budget & P&L, so the budget effect is named as an input fact from the Team finance steward (contract open question 3)."
-  - "The graph has no role id for a team member as such, so 'the members read the report' cannot be expressed in callers.roles."
+  - "The graph has no role id for a team member as such, so 'the members read the report' cannot be expressed in callers.roles. Settled (R-34, The Board's choice, third open register): no such role is added; the callers stay the existing roles."
   - "Whether a report holds personal data depends on whether it names a member's capacity; the outputs are flagged false until capacity is defined (contract open question 2). No review by Data Management & Security has been done."

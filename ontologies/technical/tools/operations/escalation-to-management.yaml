@@ -94,7 +94,7 @@ operations:
         from: "bss:subdomain/consensus-facilitation-escalation-support"
         personal_data: false
         required: always
-        note: "For every matter (Team Management 3)."
+        note: "For every matter (Team Management 3). No test of being stuck: any member may escalate once facilitation was tried and brought no consensus, on the team's own statement; Business Support checks only that facilitation took place (P-17, 10 December 2026). The event bss:event/consensus-facilitation/help-ended, consumed below, closes the facilitation request; it carries no outcome and is not a precondition (bss3-042)."
     outputs:
       - fact: "That the Technical Team has an issue it cannot resolve by consensus, what the issue is and which steps have been taken"
         to: "mgmt:subdomain/governance"

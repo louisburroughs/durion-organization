@@ -9,13 +9,21 @@
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Legal 7; Data Management & Security 13),
-#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19)
+#          ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-19),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (mgmt3-043, mgmt3-044)
 # rules: mgmt:catalog/policy/disputes-and-claims-handled-in-disputes-claims,
 #        bss:catalog/policy/who-may-request-a-legal-hold
-# Not covered, because undecided: how served papers pass from Governance; what passes back to Employment &
+# Not covered, because undecided: when a vendor issue becomes a claim; what passes back to Employment &
 # separation for a claim by an employee or former employee; what must be done by when after service; the release of the
 # hold. See Open questions in capabilities/lawsuit-and-claim-intake.md.
 Feature: Lawsuit and claim intake
+
+  # Third open register, mgmt3-043.
+  Scenario: Served papers reach Disputes & claims from Governance on the day received
+    Given legal papers are served on the corporation through its registered agent
+    When Governance receives them
+    Then they are passed to Disputes & claims on the day received
+    And intake prepares the claim record for the role holder to confirm
 
   Scenario: A lawsuit or claim against the corporation is recorded once the role holder confirms it
     Given a lawsuit, claim or legal demand has been made against the corporation

@@ -181,6 +181,6 @@ operations:
 open_questions:
   - "No event is written for the single-holder responsibility passed to Product succession & continuity (another domain of the Product Team): no cross-domain contract carries it."
   - "Contract open question 4: which capability sets the team's responsibilities out (precondition 2) is not named, so the source of that input is the subdomain only."
-  - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only."
+  - "A member's agreement must come from the member concerned, but the graph has no role id for a team member as such; callers are the candidate roles only. Settled (R-34, The Board's choice, third open register): no such role is added; 'any member' is written in the notes and the callers stay the existing roles."
   - "Guarantees 3 and 6 (never decides a new member is needed; never changes a TMLU) have no error code for an attempt to do either."
   - "Contract open question 6: whether check-allocation-coverage may run unattended (secondary mode ai-autonomous) waits on what AI may read; TMLUs are confidential to the team."

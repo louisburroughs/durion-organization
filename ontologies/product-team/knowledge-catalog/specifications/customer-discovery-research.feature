@@ -9,10 +9,11 @@
 #          ontologies/product-team/domain-models/context-map.md ("Customer feedback & discovery | Product roadmap & improvement | feedback & needs");
 #          ontologies/product-team/domain-models/domain-map.md (Product Evolution, "The Management Team decides whether to authorize a new venture");
 #          bss:catalog/policy/privacy-requirements-published-once-for-every-team (points 2 and 4)
-# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9)
-# Not specified because undecided: the content of the widened Research privacy safeguards; how findings
-#          cross to Product design & UX, New product & ontology proposals or Knowledge acquisition & practitioner research
-#          (no context-map row); whether findings may identify a customer or a person; what happens when too few
+# decisions: ontologies/product-team/domain-models/decisions-steward-survey.md (Product Evolution 9);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-52, P-57: draft policy content,
+#            needs evidence)
+# Not specified because undecided: how findings cross to Product design & UX or Knowledge acquisition & practitioner
+#          research (no context-map row); who agrees that non-customers are approached; whether findings may identify a customer or a person; what happens when too few
 #          customers take part or a participant withdraws; who may be researched for a new product idea.
 #          See Open questions in capabilities/customer-discovery-research.md.
 Feature: Customer discovery research
@@ -51,3 +52,21 @@ Feature: Customer discovery research
     When the Customer insight steward explores their problems
     Then the research is done in Customer feedback & discovery under the Research privacy safeguards, widened to cover it
     And Marketing, not this capability, studies the new market
+
+  # Open register 3, P-57 (The Board, 10 December 2026; draft, needs evidence).
+  Scenario: Discovery research follows the safeguards
+    Given a discovery study is to be held with customers
+    When a participant is approached
+    Then taking part is voluntary and does not affect the service the customer gets
+    And the purpose, the recording, who will see the material and how long it is kept are explained before the session
+    And what is gathered is used for discovery only
+    And the findings name needs, never a person
+
+  # Open register 3, P-52 (The Board, 10 December 2026; draft, needs evidence).
+  Scenario: Recordings are deleted 90 days after the findings are written
+    Given findings from a discovery session have been written
+    And no legal hold applies to the session material
+    When 90 days have passed since the findings were written
+    Then the recordings of the session are deleted
+    And masked notes and transcripts are kept for 2 years
+    And the consent records are kept as long as the material they cover

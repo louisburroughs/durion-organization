@@ -4,9 +4,8 @@
 # capability: pt:capability/shipped-component-inventory
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 6); ontologies/product-team/knowledge-graph/graph.yaml; ontologies/product-team/domain-models/domain-map.md; ontologies/product-team/domain-models/journey-map.md; ontologies/business-support/domain-models/journey-map.md; pt:catalog/policy/team-records-the-components-its-product-ships; tech:catalog/policy/one-register-of-recommendations-and-adoptions
 # Roles are candidates from the Product Team graph. No times or thresholds are stated because none is recorded.
-# Not specified because undecided: whether licence advice must be on record before a component is shipped; how the
-#          inventory reaches Security operations & incident response or the Technical Team's register; which tooling
-#          generates it; what an entry holds beyond component and version.
+# Not specified because undecided: which tooling generates it; what an entry holds beyond component and version.
+# Licence advice before shipping is settled (third open register, pt3-047, 10 December 2026); its scenario below is draft.
 Feature: Shipped component inventory
   Recording which third-party and open-source components and versions the
   product ships, using the Technical Team's tooling.
@@ -35,3 +34,11 @@ Feature: Shipped component inventory
     When the answer is looked for
     Then it is taken from the team's own inventory
     And neither the Technical Team's register of recommendations and adoptions nor a licence clearance record is used in its place
+
+  # Third open register, pt3-047 licence-advice-before-shipping, replaced by a guarantee (10 December 2026; bss-legal consented).
+  Scenario: A component may ship without licence advice, and the inventory says so
+    Given a third-party or open-source component has no licence advice on record
+    When the product is built with it
+    Then the inventory records the component
+    And marks it "no licence advice on record"
+    And nothing stops the build or the release for want of the advice

@@ -61,6 +61,7 @@ Promises Pricing, budgeting & expense advisory, and whoever else in Financial Ad
 6. The view is built once for each closed period and never from a period that is not closed. Scenarios: "The view is built once for each closed period"; "No view is built from a period that is not closed" (Financial Advisory 1).
 7. A planned cost is never put into the view; questions on it go to Pricing, budgeting & expense advisory. Scenario: "A planned cost is not put into the view" (Financial Advisory 1).
 8. Until the cost allocation method, the report definitions and the reporting standards are agreed, the view states the interim method it was built on and is labelled provisional. Scenario: "Until the method and definitions are agreed, the view is built on a provisional method" (Financial Advisory 2).
+9. Outside Financial Advisory the view is read only by the team that owns the product, the Financial controller (`mgmt:role/financial-controller`), and the Portfolio steward (`mgmt:role/portfolio-steward`) only for a portfolio decision on that product. Scenario: "Only the named readers outside Financial Advisory read the view" (third open register, R-10).
 
 ## Error behaviour
 

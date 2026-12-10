@@ -134,7 +134,7 @@ Not reported: edges to `pt:capability/customer-contract-register` and `mgmt:capa
 
 For the steward:
 
-1. Settled (Legal 10; third open register, R-37 and pt3-030, The Board, 10 December 2026): such decisions are taken in Purchasing & outside services. The Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation, an exit and the exit plan are the team's by consensus. Precondition 4, guarantee 10 and the operation `record-vendor-renewal-decision` follow. Scenarios for them are still to be written in the specification.
+1. Settled (Legal 10; third open register, R-37 and pt3-030, The Board, 10 December 2026): such decisions are taken in Purchasing & outside services. The Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation, an exit and the exit plan are the team's by consensus. Precondition 4, guarantee 10, three scenarios and the operation `record-vendor-renewal-decision` follow.
 
 Parked:
 
