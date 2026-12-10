@@ -93,12 +93,12 @@ operations:
         from: "open"
         personal_data: false
         required: conditional
-        note: "When a matter in the board's reserved set is put after the Management Team's consensus (Strategy & Governance 1). Open: by which link. A matter about a person is personal data, held in Governance."
+        note: "When a matter in the board's reserved set is put after the Management Team's consensus (Strategy & Governance 1). Among them: the Management Team's view, given by consensus, and the candidates it proposes for a successor CEO or CTO; the board chooses and appoints (Confirmation 1 of open register 2). Open: by which link. A matter about a person is personal data, held in Governance."
       - fact: "Notice that an outside fraud investigation is open"
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: conditional
-        note: "Open register 2, mgmt2-031 (contract guarantee 9): when an outside investigation of a suspected fraud implicating someone in Accounting & financial reporting opens. Not the findings. Open: no context-map row carries it."
+        note: "Open register 2, mgmt2-031 (contract guarantee 9): whenever an outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting opens (Confirmations 4 and 20). Not the findings. The context-map row from Compliance to Governance is to be drawn."
       - fact: "The result of a closed outside fraud investigation"
         from: "mgmt:subdomain/compliance"
         personal_data: false

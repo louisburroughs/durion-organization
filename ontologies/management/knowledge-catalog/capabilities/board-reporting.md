@@ -75,7 +75,7 @@ Settled by a recorded decision or a map (each is a matter the board decides or a
 Settled by the open registers (9 and 10 December 2026):
 
 - **A shared emergency decision the CEO and the CTO cannot agree in time** goes to the board, and Governance tells the board at once through this capability, outside the board-pack cycle (open register mgmt-087; the operation `issue-shared-emergency-notice`, open register 2, mgmt2-043).
-- **An outside investigation of a suspected fraud implicating someone in Accounting & financial reporting**: Governance is told that it is open and, when it closes, its result (the established loss and the control failures found) goes to the board through the board pack. Governance reports it and acts on none of it (open register 2, mgmt2-031, mgmt2-032).
+- **An outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting**: Governance is told whenever one is open (Confirmations 4 and 20 of the second open register, 10 December 2026) and, when it closes, its result (the established loss and the control failures found) goes to the board through the board pack. Governance reports it and acts on none of it (open register 2, mgmt2-031, mgmt2-032).
 - **The later review of an emergency's binding decisions** sits in Enterprise risk; its result comes to Governance over row 42 and reaches the board through the board pack (open register 2, mgmt2-042). Who reviews is a role question.
 
 Settled by the capability's candidate mode:

@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-041)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (15, 23)
 ---
 
 # Emergency declaration and coordination: capability contract
@@ -127,7 +128,7 @@ Not reported as edges: Lawsuit and claim intake and Financial fraud investigatio
 
 1. *Decided 9 December 2026 (open register, mgmt-087):* when an emergency touches both domains, each founder role decides its own part and they decide the shared part together, or the board does (guarantee 11); the undecided code for the declaring authority is no longer raised here. Still open: which role in Enterprise risk declares (a role question). The rest was decided on 7 December 2026 (guarantee 8).
 2. The criteria for declaring (entry, open question 2).
-3. What a closure must record (entry, open question 3). Closing in Enterprise risk was decided (guarantee 9); the operation `record-emergency-closure` is added to the tool design (open register, mgmt-041). *Decided 10 December 2026 (second open register, mgmt2-042):* the review afterwards sits in Enterprise risk, in this capability (guarantee 12; operation `record-binding-decision-review`); who reviews is a role question. `mgmt.undecided.emergency-closure` is no longer used in any Management contract or tool design (second open register, mgmt2-046).
+3. What a closure must record (entry, open question 3). Closing in Enterprise risk was decided (guarantee 9); the operation `record-emergency-closure` is added to the tool design (open register, mgmt-041). *Decided 10 December 2026 (second open register, mgmt2-042):* the review afterwards sits in Enterprise risk, in this capability (guarantee 12; operation `record-binding-decision-review`); who reviews is a role question. The earlier code for an undecided closure is retired, with no replacement code: the closure is an input from Enterprise risk, `record-emergency-closure`, guarantee 9 (second open register, mgmt2-046 and pt2-011; The Board's confirmations of 10 December 2026, point 15).
 4. What the binding decisions may cover beyond their duration (entry, open question 4).
 5. What a notice of a loss must hold (entry, open question 5).
 6. A referral from a Management domain goes through the Management Team's Consensus decisions & escalation (steward survey Risk & Compliance 2), but no context-map row carries it yet (entry, open question 6).

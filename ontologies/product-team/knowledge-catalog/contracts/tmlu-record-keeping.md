@@ -21,6 +21,9 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 8)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 9)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 2 and 16)
+  - ontologies/management/domain-models/decisions-steward-survey.md (mgmt2-065; second-register confirmation 2)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
 ---
 
 # TMLU record keeping: capability contract
@@ -37,6 +40,7 @@ Promises a Product Team and each of its members that a negotiated TMLU is held i
 | The retention schedule | How long a TMLU record is kept and when it is disposed of | Records management & retention, Business Support Team (graph relation). No context-map row (open question 1); no period is recorded (open question 2) | no | when disposal is asked for |
 | A legal hold, or its lifting | That a legal hold covers TMLU records the team keeps, or no longer does | Records management & retention (graph relation; `pt:journey/tmlu-record-retention`, stage 2). No context-map row (open question 1) | Open: a hold may name whose records it covers | when a hold is placed or lifted |
 | The TMLU procedures | The procedures a TMLU record follows; content not recorded | Governance, Management Team (`pt:journey/tmlu-agreement`, stage 4). No context-map row to Responsibilities & TMLUs (open question 4) | no | Open |
+| A request for the original, for a termination case | That a termination case concerning the member has started and Governance needs the original TMLU (stage 2 of `mgmt:journey/termination-tmlu-custody`) | Governance, Management Team. Which subdomain tells the team that the case has started is Open (open question 7) | yes | when a termination case concerning the member starts |
 
 ## Outputs
 
@@ -46,6 +50,8 @@ Promises a Product Team and each of its members that a negotiated TMLU is held i
 | A fact about a record | That a member has, or does not have, a current TMLU in the team, and when it was last recorded; never its content | Roles of the team that need it (Work coordinator, Membership coordinator, Consensus facilitator) | yes |
 | That a facilitated first TMLU has been recorded | The fact only that the first TMLU whose negotiation it facilitated has been recorded; never its content (steward survey, Management 9) | TMLU facilitation, Business Support Team (context map, "TMLU negotiation & reviews") | yes (that a named member's first TMLU is recorded); no content |
 | That a record is held, kept or disposed of | That a legal hold is applied or lifted on the team's TMLU records, or that a record has been disposed of | Responsibilities & TMLUs. Confirmation to Records management & retention is Open (open question 1) | Open |
+| The original TMLU, for a termination case | The member's original TMLU record | Governance, Management Team, only when a termination case concerning the member starts; the person covering the governance role stores it, never the person it concerns (second-register confirmation 2). No context-map row carries it yet (open question 1) | yes |
+| That the original was handed over | The fact only that the original went to Governance for a termination case | Responsibilities & TMLUs (the team's own records) | yes |
 
 ## Preconditions
 

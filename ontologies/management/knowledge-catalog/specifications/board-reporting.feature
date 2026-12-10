@@ -75,7 +75,7 @@ Feature: Board reporting
     Then nothing is sent to the board as a shared emergency decision
 
   Scenario: The result of an outside fraud investigation reaches the board
-    Given Compliance has told Governance that an outside investigation of a suspected fraud implicating someone in Accounting & financial reporting is open
+    Given Compliance has told Governance that an outside investigation of a suspected fraud implicating anyone in Accounting & financial reporting is open
     When the investigation closes
     Then the established loss and the control failures found go to the board in the board pack
     And Governance neither investigates nor decides any outcome on them
