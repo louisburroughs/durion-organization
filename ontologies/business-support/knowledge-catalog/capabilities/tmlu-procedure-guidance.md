@@ -4,7 +4,7 @@ status: draft
 steward: TBD
 version: 0.1.0
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11)]
+sources: [ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/business-support/knowledge-graph/graph.yaml, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11), ontologies/business-support/domain-models/decisions-steward-survey.md (bss-065), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-008)]
 ---
 
 # TMLU procedure guidance
@@ -50,7 +50,7 @@ One of three things has happened:
 - The guidance is asked to keep or supply a TMLU: not permitted (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`).
 - The team does not ask: it applies the procedures itself. Guidance is never a condition of a TMLU.
 - The question comes from the Business Support Team itself: it proceeds (steward survey, Coaching & Advice 6).
-- The question comes from the Technical Team or the Management Team: open (open question 5). The first is the case of the journey this entry was written for.
+- The question comes from the Technical Team or the Management Team: it proceeds as for a Product Team, on the row from TMLU facilitation to each team's Responsibilities & TMLUs (decisions row bss-065): advice only, no approval. The first is the case of the journey this entry was written for.
 
 ## Rules it depends on
 
@@ -70,7 +70,7 @@ One of three things has happened:
 - `mgmt:journey/mgmt-member-tmlu`, stage 1
 - `pt:journey/tmlu-agreement`, stage 2
 
-This entry, its specification and its contract were written for the first of these. The scenarios speak of "a team"; the sources settle the service for a Product Team only (open question 5). The roll-out of a changed procedure is not covered (open question 7).
+This entry, its specification and its contract were written for the first of these. The scenarios speak of "a team"; the service is settled for every team (decisions row bss-065; Coaching & Advice 6; open question 5, closed). The roll-out of a changed procedure is not covered (open question 7).
 
 ## Specification
 

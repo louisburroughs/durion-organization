@@ -38,8 +38,10 @@ Feature: Recommendation and adoption register
   Scenario: A team's own purchase of a recommended component is recorded as an adoption
     Given the register shows a component Durion has recommended
     And a team buys that component within its limits
+    And the team's product's shipped-component record shows that the product embeds the component
     When the adoption is recorded
     Then the register shows the team among the teams that adopted the component, as for any adopter
+    And the adoption is read from the shipped-component record, not from the team's purchase order
     And ordering under a shared vendor's contract through Procurement adds no approval gate on the team's purchase
 
   Scenario: The standard billing integration is entered marked "required by policy"

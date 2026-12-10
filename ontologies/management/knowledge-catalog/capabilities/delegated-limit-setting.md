@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-066)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-038)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
 ---
 
 # Delegated limit setting
@@ -74,7 +76,7 @@ No external constraint is stated. Whether Delaware (US) law or the corporate doc
 
 ## Used by
 
-- `mgmt:journey/delegated-limit-setting`, stage 3, "Drafting of the limits".
+- `mgmt:journey/delegated-limit-setting`, stage 3, "Drafting of the limits". In the same journey, stage 2 ("Risk and capital input") uses [Risk appetite setting](risk-appetite-setting.md), where a revision of the appetite may also be drafted (open register 2, mgmt2-038), and stage 1 ("Collection of evidence on current limits") reads the number of exceptions to the team pricing limit from the records of [Above-limit price decision](above-limit-price-decision.md); no separate count is kept (mgmt2-058).
 - Also, per the graphs: `bss:journey/pricing-advice`, `bss:journey/profit-rule-or-limit-change-impact`, `bss:journey/buying-rule-change-propagation`, `bss:journey/delegated-limits-publication`; `pt:journey/product-purchase-to-payment`, `pt:journey/price-and-plan-change`, `pt:journey/pricing-limit-change`.
 
 ## Specification
@@ -91,7 +93,7 @@ No external constraint is stated. Whether Delaware (US) law or the corporate doc
 2. Settled on 7 December 2026: the Management Team decides a limit by consensus and the board does not approve it (Strategy & Governance 1).
 3. Settled on 7 December 2026: only three limits exist; there is no "spending" limit (Strategy & Governance 5). The Management context map's row to Product Teams still reads "Pricing, spending, outside-buying and signature limits out" and needs correcting.
 4. Settled on 7 December 2026: the limits are published once, through Business Support's service catalog, and Governance's record governs (Strategy & Governance 5). The same context-map row still sends the limits to Product Teams directly.
-5. What evidence a limit must rest on, beyond the board-approved risk appetite, which drafting waits for. The journey collects spend, pricing advice and guidance (stage 1) and capital input (stage 2); no source says these are required, and no context-map row carries them to Governance.
+5. What evidence a limit must rest on, beyond the board-approved risk appetite, which drafting waits for. The journey collects spend, pricing advice and guidance (stage 1) and capital input (stage 2); no source says these are required, and no context-map row carries them to Governance. One piece of evidence is settled: stage 1 reads the number of above-limit price exceptions from the recorded exceptions (open register 2, mgmt2-058).
 6. When a new limit takes effect, and what happens to commitments made under the earlier one.
 7. Whether the Management, Business Support and Technical Teams work within the same limits as Product Teams. The graph description says "every team"; the context-map rows name Product Teams and Business Support's catalog.
 8. How often the limits are reviewed. The journey is a cycle; no interval is recorded.

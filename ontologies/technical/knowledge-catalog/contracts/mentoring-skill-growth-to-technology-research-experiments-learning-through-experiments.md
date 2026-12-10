@@ -96,7 +96,7 @@ An **agreed message between partner domains** inside the Technical Team (context
 ## Open questions
 
 1. The row runs both ways. Whether one contract should cover both halves, or Technology research & experiments should own a second contract for the experiments it offers to members, is not decided; this contract is named from the side that wrote it.
-2. *Closed:* the Technology researcher agrees to host (Talent Development 8), and the member's own agreement is needed, agreed with the Mentor as a revision of the plan (open register tech-061); the undecided code `tech.undecided.member-joining-experiment-agreement-not-defined` is no longer used here (open register 2, tech2-011).
+2. *Closed:* the Technology researcher agrees to host (Talent Development 8), and the member's own agreement is needed, agreed with the Mentor as a revision of the plan (open register tech-061); the undecided code for this question is no longer used here (open register 2, tech2-011).
 3. Whether the member is named in what the experiment records, and who on the experiment's side may read it (capability entry, open question 7).
 4. When a learning experiment ends, and what each side is told (capability entry, open question 4).
 5. No event is defined on this contract yet; the learning experiment crosses as a fact the partner reads.

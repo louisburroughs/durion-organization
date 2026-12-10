@@ -6,7 +6,7 @@
 # Scope: bss:journey/business-data-asset-onboarding, stage 4, and the capability contract only.
 # Kept visible: no operation makes or changes a data catalog entry, changes a registered model's
 # meaning, or sets an asset's owner, steward or classification. The data catalog entry is an input
-# fact. No events: the row "data catalog, stewardship" has no cross-domain contract yet.
+# fact. Events on the row "data catalog, stewardship" follow its cross-domain contract (open-register-2 tech2-051).
 
 id: "tech:tools/operations/registry-and-data-catalog-alignment"
 status: draft
@@ -242,8 +242,24 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "bss:event/data-catalog-maintenance/data-asset-retired"
+    direction: consumes
+    fact: "That an asset the data catalog recorded has been retired; it triggers a comparison for the models registered for it"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"
+    counterpart: "bss:subdomain/data-governance-stewardship"
+    operation: "tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
+  - id: "tech:event/registry-and-data-catalog-alignment/alignment-difference-listed"
+    direction: emits
+    fact: "That a comparison found a difference between a registry entry and a data catalog entry, with the side it lies on"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/data-governance-stewardship-to-shared-semantic-model-registry-data-catalog-stewardship"
+    counterpart: "bss:subdomain/data-governance-stewardship"
+    operation: "tech:operation/registry-and-data-catalog-alignment/check-registry-and-catalog-entries"
+
 open_questions:
-  - "Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed and the governing team told. Decided 9 December 2026 (FINAL-SET.md tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping over the existing two-way shared model registry row, as an output of this capability. The contract names no event ids yet, so none is emitted here."
-  - "The knowledge formats of the registry and the data catalog are not recorded (contract open question 2)."
-  - "The cross-domain contract for the row data catalog, stewardship is written (draft, FINAL-SET.md tech-056); it names no event ids, so no event is emitted (contract open question 5)."
+  - "Settled 7 December 2026 (Knowledge Engineering 5): neither side changes automatically; the difference is listed and the governing team told. Decided 9 December 2026 (FINAL-SET.md tech-056): the governing team's notice and the retirement notice land in Domain modeling & context mapping over the existing two-way shared model registry row, as an output of this capability; that row has no cross-domain contract of its own, so no event is named for the notice here."
+  - "Settled 10 December 2026 (open-register-2 tech2-052): no storage format is set; the comparison uses the fields both sides share."
+  - "Event ids on the row data catalog, stewardship are named on this side (open-register-2 tech2-051); Business Support's emitting operation for data-asset-retired and its consumer of alignment-difference-listed are its own to add, so the tool check warns until then."
   - "Other journeys use this capability; their review points are outside this design."

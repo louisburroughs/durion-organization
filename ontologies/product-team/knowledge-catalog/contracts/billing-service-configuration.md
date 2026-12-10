@@ -25,9 +25,9 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-071)
 ---
 
-# Billing service configuration (Product Team): capability contract
+# Agreed price and plan handover: capability contract
 
-Label: "Agreed price and plan handover" (open register pt-071; the id is unchanged).
+Label: "Agreed price and plan handover" (open register pt-071; the id `pt:capability/billing-service-configuration` is unchanged; older text that calls it "Billing service configuration (Product Team)" means this capability, open register 2 pt2-035).
 
 Promises customers and the team that what the billing service is configured with is what the team agreed: the team hands over its agreed prices and plans, a person approves the hand-over before it goes, and Revenue collection & billing operations (Management Team) configures them as a service without re-checking the price (steward survey, Go-to-Market 5). It states no law. The grouping of inputs and outputs is *Proposed*.
 
@@ -39,13 +39,15 @@ Promises customers and the team that what the billing service is configured with
 | The product's prices | The prices the team has agreed by consensus | Pricing & subscriptions (Price setting) | no | always |
 | The configuration as it stands | What is configured in the billing service now | Revenue collection & billing operations (Management Team) | no | when a change is handed over |
 | The approval or the decline | The Pricing steward's decision on a proposed hand-over | Pricing steward | no | for a hand-over to go |
+| The acceptance of the hand-over | That Revenue collection & billing operations has configured what was handed over, or has returned it with reasons; it is that the prices and plans are configured, not a re-check of the price (Go-to-Market 5) | Revenue collection & billing operations (Management Team), on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030) | no | after a hand-over |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The proposed hand-over | The agreed plans and prices, and what would change in the billing service | Pricing steward | no |
-| The agreed prices and plans, handed over | What the team agreed, to be configured in the billing service | Revenue collection & billing operations (Management Team; steward survey, Go-to-Market 5). Open: no context-map row carries it | no |
+| The agreed prices and plans, handed over | What the team agreed, to be configured in the billing service | Revenue collection & billing operations (Management Team; steward survey, Go-to-Market 5), on the row Pricing & subscriptions to the Management Team, "Agreed prices and plans for configuration in central billing, without re-checking the price", widened to two-way (open register 2 pt2-030) | no |
+| The acceptance of the hand-over, held | Configured, or returned with reasons, for each hand-over | Sales & customer contracts (`pt:capability/sales-readiness-confirmation` reads it, same domain; open register 2 pt2-030) | no |
 
 ## Preconditions
 

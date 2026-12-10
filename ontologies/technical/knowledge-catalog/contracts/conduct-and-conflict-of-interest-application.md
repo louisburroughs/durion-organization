@@ -39,7 +39,7 @@ The content of the code and of the rule is not in a catalog. Wherever this contr
 | The code of conduct and the conflict-of-interest rule | The code and the rule the team applies; content not in a catalog | Governance, Management Team (Technical Team context map, "Code of conduct and conflict-of-interest rule", into the Technical Team) | no | always |
 | The matter under decision | Which matter is before the team for a consensus decision; in hiring, the selection for a vacancy | Consensus decisions & escalation (Consensus decision-making); in hiring, Membership & hiring (Member selection) | depends on the matter; yes in hiring (it names candidates), held in Membership & hiring | always |
 | A member's declaration | That a member has an interest in the matter, and of what kind | The member, personally | yes; *Proposed:* held in Consensus decisions & escalation, the team's own records | when a member has an interest |
-| That the member stands aside | That the member takes no part in the decision | The member, personally | yes; held as above | when the rule requires it (Open: when that is) |
+| That the member stands aside | That the member takes no part in the decision | The member, personally | yes; held as above | when the member has declared an interest (guarantee 8; Board answer 9) |
 
 ## Outputs
 

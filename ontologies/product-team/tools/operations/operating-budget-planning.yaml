@@ -355,6 +355,7 @@ events:
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-accounting-financial-reporting-agreed-budget"
     counterpart: "mgmt:subdomain/accounting-financial-reporting"
+    operation: "pt:operation/operating-budget-planning/hand-over-agreed-budget"
   - id: "pt:event/operating-budget-planning/extra-funding-requested"
     direction: emits
     fact: "A funding request for a new product's first budget: the need for funding beyond what the team holds, with its cost (Finance 9; pt-055; pt2-027)"

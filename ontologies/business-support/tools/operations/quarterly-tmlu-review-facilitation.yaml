@@ -203,6 +203,6 @@ events: []
 open_questions:
   - "How a request for support arrives, and what intake may record of a confidential service, is not decided (contract open question 1)."
   - "Reminders are sent only on dates a team gives when it asks for them (steward survey, Coaching & Advice 7); the review interval stays Governance's and is not recorded (contract open question 2)."
-  - "No context-map row carries TMLU facilitation to the Technical or Management Teams, so no caller is defined for them (contract open question 4)."
+  - "The context-map rows carry TMLU facilitation to the Technical and Management Teams (decisions row bss-065; contract open question 4, closed); no cross-domain contract is written for them yet."
   - "What AI may be given to prepare an agenda is not decided (contract open question 5)."
   - "The cross-domain contract for 'TMLU negotiation & reviews' does not yet expose support with a review, so no event is emitted (contract open question 6)."

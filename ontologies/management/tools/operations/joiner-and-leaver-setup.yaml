@@ -290,7 +290,7 @@ operations:
 events: []
 
 open_questions:
-  - "Of the leaver side only the order of steps from Shared Operations 14 is designed (request-leaver-access-revocation). Recovering devices, closing accounts after the legal hold check and the role holder's confirmation in the graph's secondary mode have no operation yet. The two operations added for Shared Operations 13 and 14 need permissions.yaml and access-capabilities.yaml regenerated."
+  - "Of the leaver side the order of steps from Shared Operations 14 (request-leaver-access-revocation) and the closing of accounts after the legal hold check (record-leaver-account-closure, open register 2 mgmt2-051) are designed. Recovering devices and the role holder's confirmation in the graph's secondary mode have no operation yet. The two operations added for Shared Operations 13 and 14 need permissions.yaml and access-capabilities.yaml regenerated."
   - "No event is defined: the joiner signal, the request for access and its outcome, and the security and access policies each cross a domain or team boundary with no cross-domain contract. A context-map row for the access hand-over (Workplace technology & support and Identity & access management) is being added with the decision of 4 December 2026; its cross-domain contract is the next step (contract open question 3). The joiner signal and the policies still have no context-map row."
   - "The decision of 4 December 2026 places creating the new employee's accounts in this capability. No operation is defined for it: the contract has no separate guarantee for creating the accounts."
   - "The joiner signal is an input fact from Talent acquisition, not a command with an approval: the setup never gates the hire."

@@ -16,6 +16,8 @@ sources:
   - bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-067)
 ---
 
 # Member TMLU agreement

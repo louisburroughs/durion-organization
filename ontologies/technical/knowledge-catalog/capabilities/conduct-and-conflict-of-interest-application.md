@@ -17,6 +17,9 @@ sources:
   - pt:catalog/invariant/consensus-not-voting
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Board answer 9)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-012)
 ---
 
 # Conduct and conflict-of-interest application
@@ -70,11 +73,11 @@ Settled by a source:
 - **A member who has stood aside does not turn the decision into a vote.** The decision is still reached by consensus ([consensus, never voting](../../../product-team/knowledge-catalog/invariants/consensus-not-voting.md), worded for a Product Team; the Technical domain map states consensus for this team).
 - **An AI agent declaring or standing aside for a member.** Never: the mode is human-only (graph; candidate).
 - **An interest declared in a selection, until Governance's rule is recorded.** The member who declares it stands aside and the other members select. If too few remain to reach consensus, the route for a failed hiring decision applies: Business Support's consensus facilitation, then Governance, with the matter returned to the team, which must then agree itself (Technical decisions from the steward survey, Team Management 7; Management domain map, Decisions from review, 5 December 2026).
+- **One shape for every team, and an interest raised by someone other than the member.** Anyone may raise a member's stake; the member declares it and stands aside, and the handling is judged and recorded only if the stake is disputed; a disputed stake goes to Governance's intake. No refusal arises, so no error code applies. The shape is the same as the Management Team's decision conflict handling and every team uses it until Governance's rule exists: Technical Team Management 8 (each team keeps its own shape) is superseded by Management Team Management 10 (Board answer 9; Management steward survey, Team Management 10 and Team Management 9 as amended; open register 2, tech2-012).
 
 Not settled; each is an open question:
 
-- What counts as an interest, and, outside a selection, when a member must stand aside: the rule's content is not recorded (Open questions 1).
-- **An interest raised by someone other than the member.** Anyone may raise a member's stake; the member declares it and stands aside, and the handling is judged and recorded only if the stake is disputed. The shape is the same as the Management Team's decision conflict handling; the rule is Governance's (Management steward survey, Team Management 10).
+- What counts as an interest, and whether a member who has stood aside may still inform the discussion: the rule's content is not recorded (Open questions 1).
 - A candidate for membership who has a tie to a member, seen from the candidate's side (the common contract's error row speaks of "a member, or a candidate for membership") (Open questions 4).
 - Outside a selection, whether the decision can still be completed when so many members stand aside that few or none remain (Open questions 5).
 - A decision already taken when an interest comes to light (Open questions 5).
@@ -110,7 +113,7 @@ That a named member has an interest in a matter, what kind of interest it is, an
 
 1. **The content of the code of conduct and of the conflict-of-interest rule is not recorded**: what counts as an interest, whether every interest must be declared, when standing aside is required and who says so, and whether a member who has stood aside may still inform the discussion. Needs agreement from `mgmt-strategy-governance`. The common versions leave the same point open (Consensus decision-making (common), open question 5; Member selection (common), open question 4) and their contracts stop on it (`mgmt.undecided.personal-stake-in-decision`).
 2. **No catalog entry states that every team applies the code and the rule Governance sets.** The decision is in the Management domain map only. Whether a Management policy should state it is for the Management catalog.
-3. **An interest the member has not declared.** Who may raise it, and what follows, is not recorded.
+3. *Closed (open register 2, tech2-012; Board answer 9):* anyone may raise an interest the member has not declared; the member declares it and stands aside, and a disputed stake goes to Governance's intake (see Exceptions).
 4. **Candidates.** Whether a candidate's tie to a member is the member's interest to declare, the candidate's, or both; and whether it is asked of candidates at all. In hiring this touches applicant records, which sit in Business Support.
 5. **The decision after standing aside.** For a selection this is settled until Governance's rule is recorded (Team Management 7): the member stands aside, the others select, and if too few remain the failed-hiring route applies. Still not recorded: whether consensus of the remaining members is the team's consensus in other matters, what happens there when too few remain, and what happens to a decision taken before an interest came to light.
 6. **No context-map row carries a conduct complaint** from the Technical Team's Consensus decisions & escalation to Employment & separation (complaint intake). The graph relation and `tech:journey/conflict-of-interest-declaration`, stage 3, show the hand-over; the link is not on either team's map. Who decides that a conduct concern has become a complaint is not recorded either.

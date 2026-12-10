@@ -13,6 +13,7 @@ sources:
   - pt:catalog/capability/member-selection-and-hiring
   - mgmt:rag/organizational-operating-model
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # Team hiring within procedures
@@ -58,7 +59,7 @@ Settled by a source:
 - **No selection by consensus.** Nobody is handed over: the Management Team makes its own collective decisions by consensus (Management domain map, Consensus decisions & escalation). A selection the team cannot reach by consensus goes to Business Support's coaching and then to the CEO or the CTO; what the CEO or the CTO decides is direction to the team, not its selection, and nobody is handed over on it alone: the team must first reach consensus on a person itself (decisions of 5 December 2026, Management domain map, Decisions from review). What happens if the team still cannot reach consensus is not recorded.
 - **No budget confirmation.** None is a condition of the hand-over. The team's own check of the planned hire against its operating budget is made at stage 2, its result binds at the opening of the vacancy (stage 3: no vacancy is opened unless the hire fits the existing budget), and nobody confirms or approves it (decisions of 5 December 2026, same table).
 - **A published condition of employment is not met.** The hire is declined at intake on that condition and on no other ground ([hire approval on published conditions only](../policies/hire-approval-on-published-conditions.md); the decision speaks of "the hire a team has selected"). What the team then does with its vacancy is open.
-- **The role to be filled is a C-level role** (steward survey decision, Team Management 14; needs agreement from `mgmt-strategy-governance`). For the CEO and CTO founder roles the board states the need, defines the vacancy and selects; the team checks the hire against its budget and gives its view; the hand-over of the selected person for employment is unchanged and is made here. For any other C-suite role, held as a regular team member, the team runs this hiring journey as for any member, within the role the board has set.
+- **The role to be filled is a C-level role** (steward survey decision, Team Management 14, as corrected by Board answer 1, open register mgmt2-011, 10 December 2026). **A founder is not hired** ("We can't hire a founder. Founders found the company."). When a founder leaves, the board appoints the successor CEO or CTO; the appointment sits in Governance. The Management Team assists through its own hiring journey and gives the board its view; the board, not the team, makes the appointment. `mgmt:journey/mgmt-member-hiring` has no founder-role branch, variant or deviation. Which steps of the journey assist, where the hand-over to the board sits, and whether the person the board appoints is handed over for employment here are not settled (open question 3). For any other C-suite role, held as a regular team member, the team runs this hiring journey as for any member, within the role the board has set.
 
 Not settled; each is an open question:
 

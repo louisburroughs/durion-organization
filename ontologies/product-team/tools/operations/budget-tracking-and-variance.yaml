@@ -253,12 +253,18 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "No context-map row from Team budget & P&L to Product portfolio management yet, so no event is defined; the permission is to be added when permissions are reassembled."
+    open_note: "Settled by open register 2, pt2-027: emits pt:event/budget-tracking-and-variance/extra-funding-requested under the two-way pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests. Open: the decision back has no event id or receiving operation, and the Management side (mgmt:capability/investment-case-management) is a Proposal."
 
-events: []
+events:
+  - id: "pt:event/budget-tracking-and-variance/extra-funding-requested"
+    direction: emits
+    fact: "A running team's funding request: the stated need, its cost and the shortfall against the agreed budget (Finance 9; pt-055; pt2-027)"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
 
 open_questions:
-  - "No event is written: this capability receives the spend report and the usage report (input facts under the Management Team's and Business Support's cross-domain contracts) and emits nothing across a domain boundary."
+  - "One event is written (pt2-027): the funding request. Otherwise this capability receives the spend report and the usage report (input facts under the Management Team's and Business Support's cross-domain contracts)."
   - "The mode is deterministic 'against thresholds' and no threshold is recorded (contract open question 1); a builder cannot flag variances until they are set."
   - "If the spend report shows spend by person, the comparison's personal-data flags stand and Data Management & Security must review them; if not, they become false."
   - "Added by the open register apply (pt-055 and Finance 9): record-need-deferral and request-extra-funding, with their permissions to be added when permissions are reassembled. This capability sends the funding request for a running team's shortfall; Operating budget planning sends it for a new product's first budget."
