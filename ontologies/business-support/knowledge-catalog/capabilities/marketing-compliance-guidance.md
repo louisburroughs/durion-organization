@@ -79,7 +79,6 @@ Resting on the graph's mode (candidate):
 Not settled; each is an open question:
 
 - Which methods and templates a change in marketing rules affects (no register links them to the obligations they carry).
-- By which route teams using a flagged method or template are told.
 - Which US states, and whether Canada, the constraints must cover.
 
 ## Rules it depends on
@@ -116,7 +115,7 @@ The RAG holds no source on advertising law, marketing-consent law (commercial em
 3. Settled (Marketing & Analytics Enablement 2): the steward approves; Privacy & data protection and Regulatory & compliance advisory confirm new or changed constraints. No context-map row yet carries the confirmations back to Marketing methods & training.
 4. No register links methods and templates to the obligations they carry, so which ones a change affects cannot be shown (gap in `bss:journey/marketing-rule-change-update`, stage 2).
 5. Settled (Marketing & Analytics Enablement 3 and 5; second open register, points confirmed, point 16): teams using a flagged method or template are told by the flag on it, on the published-once row "marketing methods, templates, training", Out to the team; `bss.undecided.template-update-notice-to-teams` is retired. The gap in `bss:journey/marketing-rule-change-update`, stage 4, is for the steward to close.
-6. How a changed marketing obligation reaches this subdomain from the Management Team's obligations register or from Legal obligation tracking (`bss:journey/marketing-rule-change-update`, stage 1): no row; `bss.undecided.obligation-view-handover-message` already names Marketing methods & training.
+6. How a changed marketing obligation reaches this subdomain from the Management Team's obligations register or from Legal obligation tracking (`bss:journey/marketing-rule-change-update`, stage 1): no row; `bss.undecided.obligation-view-handover-message` already names Marketing methods & training. Compliance's obligations register is the single source (Legal 14), but no decision names a row by which this subdomain reads it, so the code stays open here (second open register, confirm-apply).
 7. Which US states, and whether Canada, the constraints must cover: the states where Durion's customers and the people its marketing reaches are located are not listed.
 8. Settled (Marketing & Analytics Enablement 8): a new Product Team capability in Go-to-Market checks a team's own material, using this guidance; the capability does not exist in the Product Team graph yet (needs agreement from `pt-go-to-market`).
 9. What the "Compliance and data-use check" of a team's practice (`bss:journey/team-practice-harvest`, stage 3) does with a practice that cannot be made compliant is not recorded.

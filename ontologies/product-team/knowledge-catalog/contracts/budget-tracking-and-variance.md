@@ -43,6 +43,7 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | Revenue and cost actuals | What the product earned and cost in the period, from the books (Finance 8) | Accounting & financial reporting (Management Team). Open: no context-map row or cross-domain contract yet (question 3) | no | for a comparison, and to work out the remaining budget |
 | The cost of issued service credits and refunds | Part of the cost actuals from the books: once issued through central billing, a cost that reduces net subscription profit (Finance 10) | Accounting & financial reporting (Management Team), with the actuals | Open: no, if only totals are carried | for a comparison |
 | The unplanned need and its cost | A need the budget may not cover, with what it would cost | Team finance steward; Team purchasing coordinator. Open: whether any member may state it (question 7) | no | to set a need against the budget |
+| The decision back on a funding request | Whether, and how much, extra funding is granted, for a running team's shortfall or a new product's first budget | Product portfolio management (Management Team), which answers with Capital planning (`mgmt:capability/investment-case-management`), as the event `mgmt:event/investment-case-management/funding-request-decided` under `pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests` (Finance 9; The Board's confirmation 9, 10 December 2026) | no | after each funding request the team sent |
 
 ## Outputs
 
@@ -52,6 +53,7 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | The stated need set against the budget | The need, its cost, and whether what remains of the agreed budget, worked out from the latest actuals, covers it (covers / does not cover); a shortfall is made known (Finance 8 and 9) | The Product Team, for the stages of the journey that follow; Team finance steward | no |
 | A recorded deferral or refusal | That the team deferred or refused a need it could not cover (Finance 9) | Team budget & P&L | no |
 | A funding request for a running team's shortfall | The stated need, its cost and the shortfall (Finance 9; pt-055) | Product portfolio management (Management Team), as the event `pt:event/budget-tracking-and-variance/extra-funding-requested` under the two-way cross-domain contract `pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests`, on the row "Funding requests; the decision back" (pt2-027) | no |
+| The recorded decision back | The decision on a funding request, recorded against the request it answers, for the team's consensus on any revision of its budget (confirmation 9) | Team budget & P&L; Team finance steward | no |
 
 Apart from the funding request, nothing leaves the team from this capability. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
 
@@ -72,6 +74,7 @@ Apart from the funding request, nothing leaves the team from this capability. Th
 5. The remaining budget is worked out from the latest actuals from the books, and a shortfall is made known to the team (scenario "An unplanned need and its cost are set against what remains of the budget"; Finance 8 and 9).
 6. A deferral or refusal of a need is recorded here; a revised draft budget goes to the team's consensus, and extra funding is a separate funding request to Product portfolio management, never carried inside a comparison or a results report. This capability sends that request for a running team's shortfall (pt-055, 9 December 2026; the operation `request-extra-funding`), and the operation `record-need-deferral` records a deferral or refusal (scenarios "A deferral or refusal of a need is recorded in budget tracking" and "Covering a shortfall goes through a revised budget or a separate funding request"; Finance 9).
 7. An issued service credit or refund is in the comparison as a cost from the books that reduces net subscription profit; one decided but not issued is not (scenario "An issued credit or refund reaches the team from the books as a cost"; Finance 10).
+8. The decision back on a funding request, whether it was sent from here or from Operating budget planning, is received and recorded here against the request it answers (operation `record-funding-decision`). Recording it changes no budget and opens no vacancy: a grant is taken into the budget only by a revision the team agrees by consensus (Finance 9; The Board's confirmation 9, 10 December 2026; `pt:catalog/invariant/consensus-not-voting`). No scenario of its own yet.
 
 It promises nothing about which variances are flagged for the team's decision or about the periods compared (questions 1 and 2).
 

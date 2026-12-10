@@ -1,6 +1,6 @@
 # Tool design for one capability. Specification-first: nothing here is implemented or deployed.
 # Written from mgmt:catalog/contract/workplace-asset-register.
-# Scope: the leaver side only (journey mgmt:journey/voluntary-separation, stage 5).
+# Scope: the leaver side only (journey mgmt:journey/voluntary-separation, stage 6, "Removal of access, then recovery of devices").
 id: "mgmt:tools/operations/workplace-asset-register"
 status: draft
 steward: TBD

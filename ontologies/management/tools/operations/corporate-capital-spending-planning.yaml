@@ -132,12 +132,11 @@ operations:
         to: "mgmt:subdomain/procurement"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 4, 7, 8]
+    guarantees: [2, 4, 7, 8, 9]
     errors:
       - "mgmt.declined.consensus-not-reached"
       - "mgmt.undecided.routine-or-larger-capital-item"
       - "mgmt.undecided.capital-item-beyond-budget-or-cash"
-      - "mgmt.undecided.personal-stake-in-decision"
       - "mgmt.not-ready.capital-item-not-decided"
     permission: "mgmt:permission/corporate-capital-spending-planning/record-routine-item-decision"
     callers:

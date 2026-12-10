@@ -59,7 +59,7 @@ operations:
     errors:
       - "mgmt.not-ready.fraud-prevention-strategy-not-received"
       - "mgmt.undecided.fraud-controls-not-defined"
-      - "mgmt.undecided.fraud-control-ai-limits-not-set"
+      - "mgmt.not-permitted.release-by-requester"
       - "mgmt.undecided.fraud-controls-outside-named-areas"
     permission: "mgmt:permission/financial-fraud-controls/record-transaction-check"
     callers:
@@ -76,7 +76,7 @@ operations:
       moment: after_effect
       what_is_approved: "Afterwards, that the outcomes of the checks stand."
     open: true
-    open_note: "Settled: a control holds but never rejects, a role other than the requester releases, and a period locks only with alerts cleared or carried forward (Finance & Investor Relations 9). Open: what the controls are and the AI's limits beyond holding (contract open questions 1 and 4). The release operation and the codes for a self-release and an uncleared alert are to be added (knock-on notes)."
+    open_note: "Settled: a control holds but never rejects, a role other than the requester releases, and a period locks only with alerts cleared or carried forward (Finance & Investor Relations 9). The AI's limit is settled with it: it may hold, never reject (Confirmation 16 of open register 2 retires mgmt.undecided.fraud-control-ai-limits-not-set; a control asked to reject returns mgmt.not-permitted.release-by-requester). Open: what the controls are (contract open question 1). The release operation and the codes for a self-release and an uncleared alert are to be added (knock-on notes)."
 
   - id: "mgmt:operation/financial-fraud-controls/issue-fraud-alert"
     purpose: "Raise an alert for an anomaly a control has found."

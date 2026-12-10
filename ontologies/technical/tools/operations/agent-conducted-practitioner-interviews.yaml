@@ -39,7 +39,7 @@ operations:
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false
         required: always
-        note: "Row 'interview & observation agents'; its cross-domain contract was not found (contract open question 6)."
+        note: "Row 'interview & observation agents', cross-domain contract tech:catalog/contract/practitioner-research-methods-to-domain-agent-methods-interview-observation-agents; taken in through the two events consumed below."
       - fact: "The practitioner research safeguards"
         from: "tech:subdomain/practitioner-research-methods"
         personal_data: false

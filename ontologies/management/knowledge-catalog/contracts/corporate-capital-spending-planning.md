@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Corporate capital spending planning: capability contract
@@ -65,6 +67,7 @@ Promises whoever needs a capital item for the corporation that the item is plann
 6. A case prepared with the help of AI decides nothing; the members judge the priorities and whether an item is taken to the board ("An AI agent prepares the case and does not decide"; graph mode and mode reason, candidates).
 7. No item is treated as routine on an assumed line: while the line between routine and larger items is not set, the question is raised and not answered here (entry, open question 1; no scenario).
 8. The decision on a routine item is recorded here, and that recorded capital decision is what Corporate purchasing waits for before it buys; for a larger item, the board's approval recorded through Board reporting is ("A recorded capital decision reaches Procurement"; steward survey decision, Shared Operations 9).
+9. A member with a personal stake in an item declares it and stands aside, in Decision conflict handling (`mgmt:capability/decision-conflict-handling`); anyone may raise a stake, and the stake is judged only if disputed, outside the team; the item is still decided by the team's consensus (steward survey decision, Team Management 10; second open register, Confirmation 16). What standing aside covers is raised there, not here.
 
 ## Error behaviour
 
@@ -82,7 +85,6 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | The board did not approve a larger item | `mgmt.declined.board-approval-not-given` (exists) | The item is not approved; nothing is passed to Procurement | Open: what the team may then do is not recorded |
 | What the plan provides for is to be passed to Procurement and the item is not decided or approved at its level | `mgmt.not-ready.capital-item-not-decided` | Nothing is passed on (guarantee 4) | Takes the item to the team's decision or to the board |
 | The item does not fit the team's budget, or the check against funding and cash | `mgmt.undecided.capital-item-beyond-budget-or-cash` | Open | Stops and raises the open question (open question 4) |
-| A member has a personal stake in the item | `mgmt.undecided.personal-stake-in-decision` (exists) | Open | Stops and raises the open question with Governance |
 
 ## Rules enforced
 

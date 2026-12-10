@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: mgmt:capability/workplace-asset-register
 # sources: ontologies/management/knowledge-graph/graph.yaml (the capability's description, mode reason and edges),
-#          ontologies/management/domain-models/journey-map.md (Closing out a resignation or retirement, stage 5;
+#          ontologies/management/domain-models/journey-map.md (Closing out a resignation or retirement, stage 6;
 #          Recovering technology from a leaver, outcome and stage 6),
 #          ontologies/management/domain-models/domain-map.md (Shared Operations; Decisions from review, where
 #          granting a new employee's access sits, 4 December 2026),

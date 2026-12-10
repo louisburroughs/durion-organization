@@ -81,14 +81,16 @@ Promises whoever brings a collective matter to the team that it ends in one of t
 | A decision on opening a vacancy is asked for and no membership need has been put to the team | `pt.not-ready.membership-need-not-put-to-team` | No decision on a vacancy is made | State the need (`pt:capability/membership-need-identification`), then bring it to the team |
 | A decision on opening a vacancy is asked for and the result of the budget check is not known to the team | Open: no code is defined | No decision on a vacancy is made | Check the planned hire against the team budget (`pt:capability/operating-budget-planning`), then bring the matter to the team |
 | A decision on opening a vacancy is asked for and the result of the budget check is "does not fit" | `pt.declined.hire-does-not-fit-budget` | Opening the vacancy is not a decision of the team, whatever the members' positions; no vacancy is defined or opened (guarantee 7) | Do not open the vacancy. A revised draft budget never opens it in this hiring journey; a later check gives "fits" only in a new hiring journey restarted from the need, against the agreed budget in force at the time of that check (open question 8; open register 2, pt2-024) |
-| A candidate for membership has a stake in the matter, or it must be said whether the member whose own matter it is counts as having a personal stake | `pt.undecided.personal-stake-in-decision` | Open: only a member's personal stake and a shared stake are settled (guarantee 9) | Stop and raise the open question (open question 3) |
-| A failed consensus may have become a persistent deadlock | `pt.undecided.persistent-deadlock-criteria` | The matter stays undecided | Stop and raise the open question (domain map, open question 2) |
+| A member who has declared a personal stake particular to them (the member whose removal is decided, or a candidate on their own selection) is to take part in deciding the matter | `pt.not-permitted.member-with-stake-stands-aside` (exists) | The member stands aside; the decision is reached by consensus of the other members; a stake every decider shares raises nothing (guarantee 9) | Decide without that member; the member whose removal is decided is heard first (open register, pt-099) |
+
+The earlier rows for `pt.undecided.personal-stake-in-decision` (settled by Management other 18 and open register pt-099) and `pt.undecided.persistent-deadlock-criteria` (escalation now turns on failed facilitation, Strategy & Governance 7) were removed on 10 December 2026 (second-register confirmation 16).
 
 ## Rules enforced
 
 - `pt:catalog/invariant/consensus-not-voting`: guarantees 1 to 3 and the first two error rows.
 - `pt:catalog/policy/team-selects-its-own-members` (point 3): the selection at stage 6 is a collective decision; guarantee 5.
-- Preconditions 3 and 5 and guarantees 4, 7 and 8 rest on the decisions of 5 December 2026 (Management domain map, Decisions from review); no policy or invariant in a catalog states them yet.
+- `mgmt:catalog/policy/hiring-within-corporate-procedures`, the numbered point that a team's budget-check result binds the vacancy (second-register confirmation 3: an application policy, not an invariant; the point is added on the Management side): precondition 5 and guarantee 7.
+- Precondition 3 and guarantees 4 and 8 rest on the decisions of 5 December 2026 (Management domain map, Decisions from review) and, for guarantee 8 on matters other than hiring, on Strategy & Governance 7; no policy or invariant in a catalog states them yet.
 
 ## Related capabilities
 
@@ -113,8 +115,8 @@ No longer hold (decision of 5 December 2026: the need is not agreed by a consens
 ## Open questions
 
 1. What counts as consensus, and who must take part for a decision to stand, are not defined. Guarantee 1 cannot be checked more closely until they are.
-2. The escalation procedure and the criteria for persistent deadlock are still to define (domain map, open question 2). The decision of 5 December 2026 on where a failed hiring consensus goes (guarantee 8) sets the route only and leaves both open.
-3. Settled for a member with a personal stake (declares it and stands aside) and for a stake every decider shares (goes ahead with every stake declared): guarantee 9, steward survey, Management other 18. Still open: whether a candidate for membership takes part, and whether the member whose own TMLU or removal is decided counts as having a personal stake.
+2. Settled for the escalation procedure (Management decisions steward survey, Strategy & Governance 7; second-register confirmation 16): direct discussion and consensus facilitation come before escalation, and any member may escalate once facilitation has failed (guarantee 8). No operation here waits on criteria for a "persistent deadlock" any longer; whether the domain map's open question 2 needs further criteria as policy content is parked (open register 2, pt2-067, P).
+3. Settled (steward survey, Management other 18; open register, pt-099): a member with a personal stake declares it and stands aside; a stake every decider shares goes ahead with every stake declared; a candidate stands aside from the decision on their own selection; the member whose removal is decided stands aside and is heard first; no member is barred from a TMLU they are party to. That a member's own TMLU is not a stake stays a Proposal (pt-099 (c)).
 4. Settled (open register, pt-124): the need's approval sits with the membership role (a role, not one person; who holds it is a role question), the role description is agreed inside the consensus to open the vacancy, and selection is always collective and never delegated; only preparing (screening, interviewing, drafting) may be delegated, the consensus then covering the result. The need is not a consensus decision of its own (decision of 5 December 2026).
 5. No time limit is recorded for any decision, hiring included.
 6. Guarantee 6 and the "reserved outside the team" row have no scenario in the specification.

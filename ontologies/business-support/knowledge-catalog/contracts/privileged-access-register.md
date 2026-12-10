@@ -96,7 +96,7 @@ The `parallel_with` edge to Identity lifecycle management at stage 6 is reported
 - Specification: [`../specifications/privileged-access-register.feature`](../specifications/privileged-access-register.feature)
 - Rules: [`../policies/access-follows-access-policy.md`](../policies/access-follows-access-policy.md), [`../policies/emergency-access-not-held-in-identity-access-management.md`](../policies/emergency-access-not-held-in-identity-access-management.md)
 - Decisions: Business Support domain map, Decisions from review, "Does Identity & access management hold emergency (break-glass) access?" and "Who holds the company-wide view of key-person dependency?"; Business Support decisions from the steward survey, Data Management & Security 9 (7 December 2026)
-- Cross-domain contracts it relies on: none. No context-map row carries a declaration of accounts into Identity & access management, a flag out of it to the holding team, or the read access of Workplace technology & support, so none was written (open questions 2 and 3).
+- Cross-domain contracts it relies on: none. No context-map row carries a declaration of accounts into Identity & access management (open question 2). The rows carrying flags to each team's Membership & hiring and the register read by Workplace technology & support are drawn, but no cross-domain contract is written for them (open question 3).
 
 ## Open questions
 

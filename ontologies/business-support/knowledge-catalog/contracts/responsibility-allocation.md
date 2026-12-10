@@ -22,6 +22,9 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
   - bss:catalog/contract/tmlu-needs-identification
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 4)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Responsibility allocation: capability contract
@@ -77,9 +80,7 @@ Codes marked (exists) are in the team's [`errors.md`](errors.md); the others are
 | An allocation is to be recorded and the member has not agreed to carry the responsibility | `bss.not-ready.own-allocation-member-not-agreed` | Nothing is recorded; the responsibility is shown as not allocated (guarantee 2) | The member and the rest of the team agree, or another member takes it. If no present member can or will take it, the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 9; steward survey, Team Management 9) |
 | An AI agent is to decide or record an allocation | `bss.not-permitted.own-responsibility-allocation-by-ai-agent` | Nothing is decided or recorded (guarantee 3) | The members act themselves |
 | The allocation is asked to grant, move or remove access | `bss.declined.own-allocation-changes-no-access` | No access is changed (guarantee 5) | Take it to Identity & access management (Access provisioning, Access revocation) |
-| First responsibilities are to be recorded and the team has not agreed them by consensus | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded; the first TMLU does not start (guarantee 6) | Take the allocation to the team's consensus decision |
-| It matters to the caller whether an allocation other than first responsibilities needs the team's consensus | `bss.undecided.own-allocation-consensus` | Open; nothing is recorded on the caller's assumption | Stop and raise the open question (open question 1) |
-| No member agrees to take a responsibility | `bss.undecided.responsibility-no-member-takes` (exists) | Open; the responsibility stays not allocated and is shown so | Stop and raise the open question (open question 2) |
+| An allocation (first responsibilities or any other) is to be recorded and the team has not agreed it by consensus | `bss.declined.own-consensus-not-reached` (exists) | Nothing is recorded; for first responsibilities, the first TMLU does not start (guarantees 6 and 8) | Take the allocation to the team's consensus decision |
 | The member and the rest of the team do not agree on the member's first responsibilities | `bss.undecided.own-first-responsibilities-not-agreed` | Open; nothing is recorded, and the first TMLU has no allocation to rely on | Stop and raise the open question (open question 2) |
 | The list of the team's responsibilities is needed and no source says where it comes from | `bss.undecided.own-responsibilities-list-source` | Open | Stop and raise the open question (open question 3) |
 | Responsibilities are to be returned to a member who comes back from a long absence | `bss.undecided.return-from-long-absence` (exists) | Open; the cover stands | Stop and raise the open question (open question 6) |
@@ -91,7 +92,7 @@ No policy or invariant in a catalog governs the allocation itself.
 - `bss:catalog/policy/access-follows-access-policy`: guarantee 5 and the error `bss.declined.own-allocation-changes-no-access`.
 - Business Support domain map, Responsibilities & TMLUs row: the capability as a whole.
 
-Guarantees 2 and 3 rest on the graph's mode and mode reason, which are candidates. Guarantee 6 rests on the steward survey, Team Management 5; guarantee 7 on Coaching & Advice 5.
+Guarantees 2 and 3 rest on the graph's mode and mode reason, which are candidates. Guarantee 6 rests on the steward survey, Team Management 5; guarantee 7 on Coaching & Advice 5; guarantee 8 on Team Management 4 (an allocation binds the team; confirmed for this code by open register 2, confirmation point 16); guarantee 9 on Team Management 9. `bss.undecided.own-allocation-consensus` and `bss.undecided.responsibility-no-member-takes` are no longer used here and are retired (point 16).
 
 ## Related capabilities
 
@@ -118,8 +119,8 @@ Not reported: an edge to `bss:capability/work-to-commitment-matching` (it matche
 
 ## Open questions
 
-1. Settled for first responsibilities, of a new or transferred member: the team's consensus (precondition 3; steward survey, Team Management 5). Still open: whether other allocations need it where a journey has no consensus stage (`bss:journey/responsibility-reallocation`, stage 2, has one).
-2. What happens when the member and the rest of the team do not agree, or no member takes a responsibility.
+1. Settled; no longer open: every allocation needs the team's consensus, first responsibilities (Team Management 5) and any other (Team Management 4; guarantee 8). Journeys that use this capability without a consensus stage are listed for the graph.
+2. Settled in part: when no member takes a responsibility, the team decides by consensus between a staffing need and outside help, after its own budget check (guarantee 9; Team Management 9). Still open: what happens when the member and the rest of the team do not agree on the member's first responsibilities (`bss.undecided.own-first-responsibilities-not-agreed`; Team Management 6 names the route for a first TMLU only).
 3. Where the list of the team's responsibilities comes from; no link to the service catalog is recorded.
 4. In what record the allocation is kept, and whether it is anything apart from the member's TMLU.
 5. Where this capability ends and Member departure handover starts when a member leaves or is on long absence.

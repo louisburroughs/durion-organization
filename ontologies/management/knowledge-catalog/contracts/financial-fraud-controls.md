@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (Confirmation 16)
 ---
 
 # Financial fraud controls: capability contract
@@ -75,8 +76,7 @@ All codes are *new*, proposed in this run's notes. No scenario covers the `undec
 | The controls are to be operated and no fraud-prevention strategy has reached Accounting & financial reporting | `mgmt.not-ready.fraud-prevention-strategy-not-received` | No control is operated as if the strategy called for it | Asks Compliance for the strategy |
 | A transaction is to be checked and what the controls for its area require is not recorded | `mgmt.undecided.fraud-controls-not-defined` | The transaction is neither passed nor blocked by guess (guarantee 7) | Stops and raises the open question (entry, open question 2) |
 | A held payment or claim is to be released by the role that requested it, or a control is to reject a transaction | `mgmt.not-permitted.release-by-requester` | The item stays held and is not rejected (guarantee 8) | Has a role other than the requester release it |
-| It is asked what the AI may block by itself | `mgmt.undecided.fraud-control-ai-limits-not-set` | Open | Stops and raises the open question (entry, open question 5) |
-| A period is to be locked and an alert for it is neither cleared nor carried forward with a reason | Code to be added (see the knock-on notes for this domain) | The period does not lock (guarantee 9) | Clears the alert or carries it forward with a reason |
+| A period is to be locked and an alert for it is neither cleared nor carried forward with a reason | `mgmt.not-ready.fraud-alerts-not-cleared` | The period does not lock (guarantee 9) | Clears the alert or carries it forward with a reason |
 | A finding about a person is asked of the controls | `mgmt.not-permitted.finding-about-a-person-by-fraud-controls` | No finding is made (guarantee 6); the alert stands as what was detected | Takes the matter to financial fraud investigation |
 | An alert concerns the accountable role holder or someone else in Accounting & financial reporting | None: the alert passes to Compliance by named hand-over (guarantee 10) | It is not reviewed by the person it concerns; Compliance has an outside investigator investigate | Hands it to Compliance |
 | A control is to be changed | `mgmt.undecided.fraud-control-change-authority` | The control stays as it was | Stops and raises the open question (entry, open question 7) |
@@ -111,7 +111,7 @@ Edges to other capabilities of the journey *Closing the books for a period* (`mg
 1. The content of the strategy and of the controls (entry, open questions 1 and 2): guarantees 1 and 2 promise that controls run, not what they test.
 2. Settled: hold, never reject, and release by another role (Finance & Investor Relations 9). No operation yet holds or releases a transaction; one is needed (knock-on notes).
 3. Settled: the period locks only with every alert cleared or carried forward with a reason (Finance & Investor Relations 9).
-4. The limits the AI works within (entry, open question 5); holding is now within them.
+4. *Settled* (Finance & Investor Relations 9; open register 2 Confirmation 16, 10 December 2026): a control, the AI included, may hold a payment or claim but never reject it, and a role other than the requester releases it (guarantee 8); `mgmt.undecided.fraud-control-ai-limits-not-set` is no longer raised here. What else the AI may do within an area (entry, open question 5) is not recorded.
 5. Settled: an alert about someone in Accounting & financial reporting goes to Compliance by named hand-over (Finance & Investor Relations 9). The context-map row for findings to Compliance does not exist yet.
 6. Who changes a control (entry, open question 7): no guarantee covers a change.
 7. The control status for Compliance's testing and fraud risk for Enterprise risk cross a domain boundary with no context-map row (entry, open question 9).

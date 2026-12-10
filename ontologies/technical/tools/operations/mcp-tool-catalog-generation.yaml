@@ -289,6 +289,20 @@ events:
     cross_domain_contract: "tech:catalog/contract/mcp-tool-generation-to-contracts-mcp-tool-catalog-mcp-generators"
     counterpart: "pt:subdomain/contracts-mcp-tool-catalog"
     operation: "tech:operation/mcp-tool-catalog-generation/approve-generator-release"
+  - id: "tech:event/openapi-specification-generation/openapi-generation-tooling-released"
+    direction: consumes
+    fact: "That a release of the OpenAPI generation tooling is available, with what the OpenAPI document holds"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml"
+    counterpart: "tech:subdomain/api-documentation-contract-tooling"
+    operation: "tech:operation/mcp-tool-catalog-generation/propose-generator-version"
+  - id: "tech:event/permissions-file-tooling/permissions-file-tooling-released"
+    direction: consumes
+    fact: "That a release of the permissions file tooling is available, with what it checks and the file format it expects"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/api-documentation-contract-tooling-to-mcp-tool-generation-openapi-yaml-permissions-yaml"
+    counterpart: "tech:subdomain/api-documentation-contract-tooling"
+    operation: "tech:operation/mcp-tool-catalog-generation/propose-generator-version"
 
 open_questions:
   - "No operation generates a product's catalog: that is pt:capability/mcp-catalog-generation, run by the team."

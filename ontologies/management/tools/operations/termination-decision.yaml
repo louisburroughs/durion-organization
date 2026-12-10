@@ -85,7 +85,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Whether every case draws on the original TMLU is open (entry, open question 4); the context-map row has no cross-domain contract, so no event is defined."
+    open_note: "Whether every case draws on the original TMLU is open (entry, open question 4). The request goes to Governance, which receives the original from the member's own team once the case starts (Confirmation 2, 10 December 2026); the original comes back under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus."
 
   - id: "mgmt:operation/termination-decision/record-termination-decision"
     purpose: "Record the Management Team's decision about one employee: employment is to be terminated, or it is not."
@@ -160,9 +160,18 @@ operations:
       on_behalf_of: required
     open: false
 
+events:
+  - id: "mgmt:event/tmlu-procedure-stewardship/original-tmlu-supplied"
+    direction: consumes
+    fact: "The original TMLU, supplied to the case"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-employment-separation-original-tmlus"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/termination-decision/record-termination-decision"
+
 open_questions:
   - "No operation makes the decision: the CEO and the CTO make it together (the board for a C-level executive; contract guarantee 7). record-termination-decision records it."
-  - "No event is defined. The original TMLU crosses from Governance (another domain) on a context-map row that has no cross-domain contract; Governance owns what is exposed."
+  - "The original TMLU crosses from Governance under mgmt:catalog/contract/governance-to-employment-separation-original-tmlus; the consumed event is Governance's own id (second open register, Confirmation 23, 10 December 2026). Governance receives the original from the member's own team only when a termination case starts, and the person covering the governance role stores it (Confirmation 2)."
   - "The hand-over to termination execution stays inside Employment & separation; no cross-domain contract is needed."
   - "No operation tells the person's team anything: what the team is told is open (contract Outputs)."
   - "The capability is human-only, so every operation, the query included, allows no AI agent."
