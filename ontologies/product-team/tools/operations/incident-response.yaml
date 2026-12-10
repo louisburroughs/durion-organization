@@ -223,6 +223,28 @@ events:
     cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
     counterpart: "bss:subdomain/security-operations-incident-response"
     operation: "pt:operation/incident-response/request-security-incident-handling"
+  # Consumers named in open register 2, confirmation 23.
+  - id: "pt:event/incident-intake-and-reporting/reported-incident"
+    direction: consumes
+    fact: "The reported incident"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/customer-support-to-sre-reported-incidents"
+    counterpart: "pt:subdomain/customer-support"
+    operation: "pt:operation/incident-response/record-incident"
+  - id: "bss:event/security-incident-response/joint-incident-handling"
+    direction: consumes
+    fact: "Coordination of a security incident affecting the product, with the containment and recovery decisions"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "pt:operation/incident-response/record-incident-handling"
+  - id: "bss:event/out-of-hours-security-response/product-team-reached"
+    direction: consumes
+    fact: "Coordination of a security incident affecting the product, started outside working hours"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-operations-incident-response-to-sre-incident-handling"
+    counterpart: "bss:subdomain/security-operations-incident-response"
+    operation: "pt:operation/incident-response/record-incident-handling"
 
 open_questions:
   - "No operation passes incident status to Customer support: no context-map row carries it from SRE (contract open question 3)."

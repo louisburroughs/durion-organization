@@ -52,13 +52,12 @@ Promises every team, and Employment & separation, one code of conduct in force, 
 
 ## Error behaviour
 
-Codes are defined in the Management Team's [`errors.md`](errors.md); all are new with this contract.
+Codes are defined in the Management Team's [`errors.md`](errors.md); all are new with this contract. `mgmt.undecided.code-of-conduct-decision-authority` is no longer raised: the Management Team agrees a change by consensus and it is in force once published (Strategy & Governance 3; the code is not in the board's reserved set, Strategy & Governance 1); it is retired under Confirmation 16 of the second open register (10 December 2026).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | The code is asked for and none is in force | `mgmt.not-found.code-of-conduct-not-in-force` | No draft is given in its place (guarantee 2) | Stops; what a team or an investigation does meanwhile is open (entry, open question 3). A team's own code names the same gap from its side (for example `tech.not-found.conduct-code-or-rule-not-available`) |
-| A drafted change is to be put in force and no decision on it is recorded | `mgmt.not-ready.code-of-conduct-change-not-decided` | The code in force stands | Takes the draft to the decision |
-| No rule says who decides the code, or whether the board approves it | `mgmt.undecided.code-of-conduct-decision-authority` | No change comes into force | Stops and raises the open question (entry, open question 2) |
+| A drafted change is to be put in force and the Management Team has not agreed it, or it has not been published | `mgmt.not-ready.code-of-conduct-change-not-decided` | The code in force stands | Takes the draft to the Management Team's consensus, then to Operating procedure documentation |
 | A team, or anyone outside Governance, sets or changes the code | `mgmt.not-permitted.code-of-conduct-set-outside-governance` | The code in force stands (guarantees 1 and 4) | Brings the wish to Governance as a change need |
 | The code changes while an investigation is measuring conduct against it | `mgmt.undecided.code-of-conduct-changed-during-investigation` | Open | Stops and raises the open question (entry, open question 3) |
 
@@ -90,7 +89,7 @@ No edge to Legal constraint explanation (`bss:capability/legal-constraint-explan
 
 ## Open questions
 
-1. The content of the code, and who decides it (entry, open questions 1 and 2). Preconditions 1 and 2 cannot be met until both are answered.
+1. The content of the code (entry, open question 1); precondition 2 cannot be met until a code is in force. Who decides is settled (Strategy & Governance 3; entry, open question 2).
 2. No context-map row carries the code to the Management Team's own teams domain, to Business Support's People-practice training & materials, or the legal obligations from Compliance to Governance (entry, open questions 4 and 5).
 3. Guarantee 5 has no scenario; guarantee 2 rests on a candidate journey stage.
 4. Other teams' journeys use this capability where they apply the code; the contract covers only reading the code in force for that.

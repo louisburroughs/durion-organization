@@ -155,6 +155,7 @@ operations:
     errors:
       - "mgmt.not-ready.investment-case-not-received"
       - "mgmt.not-permitted.corporate-own-capital-spending"
+      - "mgmt.not-ready.management-consensus-not-reached"
       - "mgmt.not-ready.board-decision-not-given"
       - "mgmt.declined.board-approval-not-given"
       - "mgmt.undecided.funding-envelope-change-between-rounds"
@@ -170,7 +171,7 @@ operations:
       moment: before_effect
       what_is_approved: "The capital allocation the Management Team agreed by consensus, put through Board reporting."
     open: false
-    open_note: "Approval settled by Finance & Investor Relations 2: Management Team consensus, then the board. An error code for an allocation without consensus is still to be added; what follows a board refusal is not recorded."
+    open_note: "Approval settled by Finance & Investor Relations 2: Management Team consensus, then the board. An allocation without consensus returns mgmt.not-ready.management-consensus-not-reached; what follows a board refusal is not recorded."
 
   - id: "mgmt:operation/capital-allocation/hand-over-funding-envelopes"
     purpose: "Pass the funding envelopes of a decided allocation to Product portfolio management."

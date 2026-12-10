@@ -238,6 +238,6 @@ events:
 
 open_questions:
   - "The mode is deterministic, which needs no approval block. The three change operations carry one because the graph's secondary mode and its reason have a role approve each change; whether that holds is for the steward (contract open question 6)."
-  - "No event is written: billing data and the subscription in place are now carried by Subscription order handling (Go-to-Market 3); the stop or resumption from Revenue collection & billing operations has no event id agreed on both sides."
+  - "The only event is the consumed release of the standard billing integration (open register 2, confirmation 23). Billing data and the subscription in place are carried by Subscription order handling (Go-to-Market 3); the stop or resumption from Revenue collection & billing operations has no event id agreed on both sides."
   - "Putting the subscription in the billing service belongs to Subscription order handling (Go-to-Market 3); the former record-subscription-in-billing-service operation was removed."
   - "Which facts about a customer's means of payment pass through the integration, and the policy they fall under, are not recorded (contract open question 4); the personal-data flags are provisional."
