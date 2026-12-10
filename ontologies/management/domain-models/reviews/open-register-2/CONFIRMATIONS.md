@@ -11,3 +11,4 @@ The 25 points in the "To confirm" section of [`LEFT-OPEN.md`](LEFT-OPEN.md) were
 | # | Point | Answer |
 | --- | --- | --- |
 | 1 | Which steps of the Management Team's hiring journey assist the board's appointment of a successor CEO or CTO, and where the hand-over to the board sits (`mgmt2-011`) | A: the team states the need, describes the role, and screens and proposes candidates, giving its view by consensus; the board chooses and appoints (Governance); the appointee then joins through the usual new-hire intake. To be checked against the founding documents once they are in the RAG |
+| 2 | Original TMLU custody beyond the Management Team's own case (`mgmt2-065`, `bss-035`) | B: each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it; Business Support follows the same rule |
