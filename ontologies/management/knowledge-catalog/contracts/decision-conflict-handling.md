@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Decision conflict handling: capability contract

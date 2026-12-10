@@ -333,7 +333,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the request states the need and cost the team means to ask funding for."
 
-    open: true
+    open: false
     open_note: "Added from FINAL-SET.md (pt-055). Settled by open register 2, pt2-027: emits pt:event/operating-budget-planning/extra-funding-requested under the two-way pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests. Settled (The Board's confirmation 9, 10 December 2026): mgmt:capability/investment-case-management answers with Capital planning and emits mgmt:event/investment-case-management/funding-request-decided, which pt:operation/budget-tracking-and-variance/record-funding-decision receives for this request too; nothing is received here."
 
 events:

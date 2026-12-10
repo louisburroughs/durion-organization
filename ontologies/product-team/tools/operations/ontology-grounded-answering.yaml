@@ -235,8 +235,17 @@ operations:
       moment: after_effect
       what_is_approved: "The withdrawal, reviewed afterwards."
 
+events:
+  - id: "pt:event/approved-knowledge-publishing/published-language-for-grounded-answers"
+    direction: consumes
+    fact: "The published language, and that it has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/catalog-stewardship-change-control-to-customer-support-grounded-answers"
+    counterpart: "pt:subdomain/catalog-stewardship-change-control"
+    operation: "pt:operation/ontology-grounded-answering/check-grounding"
+
 open_questions:
   - "The mode reason says a role samples answers afterwards and names none; the Support specialist (owner) is a Proposed reviewer."
-  - "No event is emitted: this capability is the receiving side of the grounded-answers contract and owns no cross-domain contract."
+  - "No event is emitted: this capability is the receiving side of the grounded-answers contract and owns no cross-domain contract. It consumes Approved knowledge publishing's event on that contract (open register 2, confirmation 23)."
   - "Personal-data flags on questions and answers are true because a request may name the customer contact; not reviewed by Data Management & Security."
-  - "Telling customers given a wrong answer, and finding them, has no operation: undecided (gap on stage 7)."
+  - "Telling customers given a wrong answer sits in Support request handling (steward survey, Product Ontology 13); finding them has no operation and stays open (gap on stage 2 of pt:journey/wrong-answer-correction)."

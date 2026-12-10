@@ -59,7 +59,6 @@ operations:
     preconditions: [1]
     guarantees: [1, 3, 6]
     errors:
-      - "bss.undecided.authority-follow-up-route"
       - "bss.undecided.jurisdictions-involved-not-listed"
       - "bss.not-permitted.privacy-inquiry-answered-through-compliance"
     permission: "bss:permission/privacy-request-handling/propose-inquiry-facts"
@@ -74,7 +73,7 @@ operations:
       moment: before_effect
       what_is_approved: "Exactly which facts and records go to Compliance, before anything is released."
     open: true
-    open_note: "Whether follow-up questions after a breach notice are an inquiry led from Compliance is open (contract open question 1)."
+    open_note: "Decided (Data Management & Security 7): later inquiries after a breach notice are led from Compliance, with Privacy & data protection supplying the facts (contract open question 1). Still open: the route that carries the request in and the facts out (contract open question 2)."
 
   - id: "bss:operation/privacy-request-handling/approve-inquiry-facts"
     purpose: "Approve the drafted facts and records, so that they are supplied to Compliance and what was supplied is recorded."

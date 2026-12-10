@@ -100,7 +100,7 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 ## Open questions
 
 1. No context-map row carries material to Compliance for the check, or the outcome back, for any subdomain, and none links Governance and Compliance for the shared gate (entry, open question 8). The same gap is recorded on Governance's side (disclosure policy contract, open question 1).
-2. *Settled (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16):* one gate in Disclosure policy gives one decision with Compliance's check as an input and tells the submitter (guarantee 4); `mgmt.undecided.disclosure-gate-two-halves` is no longer raised here. The capability entry's open question 1 and the specification still describe two halves; they are not changed here (entry and specification are history until retested).
+2. *Settled (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16):* one gate in Disclosure policy gives one decision with Compliance's check as an input and tells the submitter (guarantee 4); `mgmt.undecided.disclosure-gate-two-halves` is no longer raised here. The capability entry's open question 1 is closed with it.
 3. Precondition 2 cannot be met today for a capital raise: nothing on securities and offering rules is published in the register (entry, open question 3).
 4. Guarantees 5 and 6 have no scenario; guarantee 3 rests on a candidate mode.
 5. The Management glossary's "Disclosure gate" and "Cleared for release" are marked to be confirmed by this domain and by Strategy & Governance. As used here they are consistent with the glossary; "cleared against obligations" (this half only) is narrower than "cleared for release" (both halves) and is a new term in this run's notes.

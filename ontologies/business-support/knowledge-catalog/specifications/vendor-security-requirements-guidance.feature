@@ -72,6 +72,14 @@ Feature: Vendor security requirements guidance
     Then the partner may be engaged
     And no risk above appetite is accepted by anyone
 
+  Scenario: A vendor that does not meet a requirement is a risk the owning team handles
+    Given a team has received an approved result of a vendor check
+    And the result says the vendor does not meet a published requirement
+    When the owning team decides what to do about the vendor
+    Then the team handles the risk by an exception recorded in Security policy & risk, a compensating control, or not buying
+    And no risk above appetite is accepted by anyone
+    And the guidance chooses none of these for the team
+
   Scenario: A changed requirement starts a re-check of a recruiting partner
     Given a recruiting partner who handles personal data has been checked
     When a vendor security requirement that applies to the partner changes

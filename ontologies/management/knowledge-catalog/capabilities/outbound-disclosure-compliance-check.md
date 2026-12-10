@@ -56,7 +56,6 @@ Settled by the sources:
 Not settled; each is an open question:
 
 - No obligation is published for the subject and place of the material.
-- The two halves of the gate disagree, or are to be given as one decision.
 - Which material must come to the gate at all.
 - What tells material returned for change from material that is stopped.
 - The material is changed after it was cleared.

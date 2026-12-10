@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 24)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-014)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Usability testing: capability contract
@@ -64,7 +65,6 @@ Promises the Product designer that usability findings rest on sessions with user
 | Findings are looked for and none are recorded | `pt.not-found.usability-findings-not-found` | Nothing changes | Check what was tried, or have it tried |
 | A design that changes a user workflow is to be built and has not been usability-tested | `pt.not-ready.workflow-change-not-usability-tested` | It is not built (guarantee 4) | Have it tested |
 | Session material is to be placed in a sandbox or another development store | `pt.not-permitted.production-data-in-development-store` | It is not placed there (guarantee 5) | Keep it in the product research repository, or ask Security policy & risk for an exception |
-| A safeguard for sessions with users is needed and none is recorded | `pt.undecided.usability-session-privacy-safeguards` | No session material is recorded on an assumption | Stop and ask Research privacy safeguards (open question 4) |
 | It must be known who may take part, or how they are recruited | `pt.undecided.usability-participant-recruitment` | Nobody is recruited on an assumption | Stop and raise the open question (open question 5) |
 | Too few users take part, or a participant withdraws | `pt.undecided.research-participation-shortfall-or-withdrawal` (existing) | Nothing further is assumed | Stop and raise the open question |
 
@@ -96,5 +96,5 @@ Not yet in the graph (Product Development 15): Usability testing `requires` Rese
 1. Settled on 7 December 2026 (Product Development 14): any change to a user workflow is tested before build; otherwise at the team's choice.
 2. No context-map row between Customer feedback & discovery and Product design & UX, although the graph relates them.
 3. No external-party row connects the product's users to Product design & UX.
-4. Where session material is kept is settled (Product Development 15: the product research repository, restricted access, its own retention; needs agreement from `bss-data-management-security`). What the safeguards and the retention period are is not recorded; the law depends on the participants' states (and provinces), which are not listed.
+4. Where session material is kept, and the safeguards that apply to it, are settled (Product Development 15; conflict 24: the product research repository held by Product design & UX, with consent, restricted access, only aggregates leaving it, retention set under Records management & retention's schedule; guarantee 5). `pt.undecided.usability-session-privacy-safeguards` is retired (open register 2, confirmation 16). The retention period itself is set in that schedule and the safeguards' detailed content in Research privacy safeguards, neither of them here; the law depends on the participants' states (and provinces), which are not listed.
 5. Who may take part and how they are recruited.

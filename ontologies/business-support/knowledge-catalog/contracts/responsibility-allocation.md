@@ -38,7 +38,7 @@ Promises a Business Support Team member and the rest of the team that a responsi
 | The team's identified needs | The needs the team identified, with TMLU facilitation's support where the team asked for it | TMLU facilitation, Coaching & Advice (`bss:capability/tmlu-needs-identification`). No context-map row for this input (open question 7) | no | before responsibilities are allocated, in every journey, where the team asked for the support (steward survey, Coaching & Advice 5) |
 | The current spread and gaps | Which member carries which responsibility, and which responsibility no member carries | Responsibilities & TMLUs (the team's own records) | yes; held in Responsibilities & TMLUs | always |
 | The member's agreement | That the member agrees to carry the responsibility | The member concerned, in person (no role in the graph stands for a member) | yes | always, before an allocation is recorded |
-| The team's consensus on the allocation | That the team agrees the allocation by consensus | Consensus decisions & escalation (`bss:capability/consensus-decision-making`) | yes | always for first responsibilities, of a new or transferred member (steward survey, Team Management 5); for other allocations Open (open question 1) |
+| The team's consensus on the allocation | That the team agrees the allocation by consensus | Consensus decisions & escalation (`bss:capability/consensus-decision-making`) | yes | always: for first responsibilities, of a new or transferred member (steward survey, Team Management 5), and for every other allocation, since an allocation binds the team (Team Management 4; for a departing member, Data Management & Security 8) |
 
 ## Outputs
 
@@ -52,7 +52,7 @@ Promises a Business Support Team member and the rest of the team that a responsi
 
 1. The person to whom a responsibility is allocated is a member of the Business Support Team (specification, all scenarios, Given; for a new hire made true as `bss:catalog/contract/new-member-onboarding` precondition 1 records).
 2. For first responsibilities: the new member has been passed on from onboarding for the allocation of first responsibilities, or has arrived by transfer ("A new member's first responsibilities are allocated by the team's consensus", Given; `bss:catalog/contract/new-member-onboarding`, guarantee 1; steward survey, Team Management 5).
-3. For first responsibilities: the team has agreed the allocation by consensus ("First responsibilities are not allocated without the team's consensus"; steward survey, Team Management 5; made true by `bss:capability/consensus-decision-making`).
+3. The team has agreed the allocation by consensus: for first responsibilities ("First responsibilities are not allocated without the team's consensus"; steward survey, Team Management 5) and for any other allocation, which binds the team (steward survey, Team Management 4; Data Management & Security 8 for a departing member's responsibilities); made true by `bss:capability/consensus-decision-making`.
 
 ## Guarantees
 
@@ -62,6 +62,8 @@ Promises a Business Support Team member and the rest of the team that a responsi
 4. The allocation negotiates and records no TMLU commitment: that is TMLU negotiation's and TMLU record keeping's ("An allocation negotiates no TMLU and grants no access"; `bss:journey/new-member-onboarding`, stages 3 and 4).
 5. The allocation grants, moves and removes no access (same scenario; `bss:catalog/policy/access-follows-access-policy`).
 6. A new or transferred member's first responsibilities are recorded only on the team's consensus, and the first TMLU is negotiated only after that allocation ("First responsibilities come before the first TMLU, for a transferred member too"; "First responsibilities are not allocated without the team's consensus"; steward survey, Team Management 5).
+8. Any allocation, not only first responsibilities, is recorded only on the team's consensus (precondition 3; steward survey, Team Management 4). No scenario yet for an allocation other than first responsibilities.
+9. A responsibility no present member can or will take stays not allocated and is shown so until the team has decided by consensus between a staffing need passed to Membership & hiring and outside help within its limits, after its own budget check (steward survey, Team Management 9). No scenario yet.
 7. Responsibilities are allocated after the team's needs are identified, in every journey, a rebuilt team included; where the team asked TMLU facilitation for support, the allocation follows it ("The team's needs are identified before responsibilities are allocated"; steward survey, Coaching & Advice 5).
 
 ## Error behaviour

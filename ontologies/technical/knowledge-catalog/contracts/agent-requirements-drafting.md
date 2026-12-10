@@ -60,7 +60,6 @@ Promises the Technical Team's Technical standards and Agent evaluation tooling t
 4. The draft sets no team's autonomy level, judges no team's agent and approves no release; each Product Team owns and oversees its own agent (scenario "The Product Team keeps owning and overseeing its own agent"; Product Team policy, points 1 and 2).
 5. Nothing is submitted to Standards from here: AI agent requirements are drafted only here, AI agent standards proposal hands the finished draft to Technical standards, and Technical standards submits it (scenario "A confirmed draft is handed on through AI agent standards proposal, not submitted from here"; decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4; Technical context map, section 4, the row "AI agent and backup-and-recovery requirements proposed for approval" is Technical standards').
 6. A draft is not offered as criteria for agent evaluation tooling; the criteria come from the Product Team's own catalog and approved standards (scenario "A draft is not used as evaluation criteria"; decisions-steward-survey, AI & Agent Engineering 5).
-
 7. The confirmed draft crosses to Technical standards only on the Technical context map row "finished AI agent requirements draft, for submission" from Automation & agent tooling (Technical context map, section 1; decisions-steward-survey, AI & Agent Engineering 5 and Architecture & Standards 4).
 
 ## Error behaviour

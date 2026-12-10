@@ -65,10 +65,11 @@ The graph also relates this capability to Talent acquisition ("destination of te
 8. A declined proposal ends "declined" (Strategy & Governance 12).
 9. A proposal from any team carries all three parts, a proposed ontology included (Strategy & Governance 12).
 10. The decision is the Management Team's consensus (Strategy & Governance 1, Strategy & Governance 12).
+11. A member of the Management Team with a personal stake in the proposal declares it and stands aside, and anyone may raise it; the handling is judged and recorded only if the stake is disputed, in the Management Team's decision conflict handling, and a disputed stake goes to Governance's intake (or, for someone in Governance, to complaint intake in Employment & separation) (Team Management 10; Team Management 9 as amended; Confirmation 16 of the second open register, 10 December 2026).
 
 ## Error behaviour
 
-Strategy & Governance 1 and 12 settled whose decision it is and which team's proposal is accepted, so `mgmt.undecided.venture-decision-authority` and `mgmt.undecided.venture-proposal-from-other-team` are no longer used here.
+Strategy & Governance 1 and 12 settled whose decision it is and which team's proposal is accepted, so `mgmt.undecided.venture-decision-authority` and `mgmt.undecided.venture-proposal-from-other-team` are no longer used here. `mgmt.undecided.personal-stake-in-decision` is no longer raised here either: Team Management 10 gives the shape (guarantee 11).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -80,7 +81,6 @@ Strategy & Governance 1 and 12 settled whose decision it is and which team's pro
 | A team, or anyone outside the Management Team's decision, treats a proposal as authorized | `mgmt.not-permitted.venture-authorization-outside-management-team` | The proposal is not a venture (guarantee 3) | Submit the proposal for the Management Team's decision |
 | What a proposal is judged on is needed and no criteria exist | `mgmt.undecided.venture-authorization-criteria` | Open | Stops and raises the open question (entry, open question 2) |
 | The proposal is to be authorized in part, with conditions, or sent back for more work | `mgmt.undecided.venture-decision-other-than-authorized-or-declined` | Open | Stops and raises the open question (entry, open question 6) |
-| A member of the Management Team has a personal stake in the proposal | `mgmt.undecided.personal-stake-in-decision` | Open: no source says how this changes the decision | Stops and raises the open question with Governance, which sets the conflict-of-interest rule |
 
 ## Rules enforced
 

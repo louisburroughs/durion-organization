@@ -26,6 +26,8 @@ sources:
   - bss:catalog/contract/legal-hold-requests
   - bss:catalog/contract/legal-hold-handling
   - ontologies/business-support/knowledge-graph/graph.yaml (candidate capabilities and roles; none agreed)
+  - ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 13; open register bss-048)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Legal hold requests (Legal domain): cross-domain contract
