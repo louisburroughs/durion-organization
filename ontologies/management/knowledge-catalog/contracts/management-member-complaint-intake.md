@@ -64,6 +64,7 @@ Promises whoever raises a complaint about a Management Team member, and the plac
 9. A complaint that concerns several members, or members at several levels, goes wholly to the board (Strategy & Governance 14).
 10. Protection of the complainant starts at intake, on a new Governance to Organizational well-being row; the board does the same for a C-level case (Strategy & Governance 14).
 11. Findings reach the executives on a new row and the decision returns to Governance for applying; a named coordinator or investigator who is party to the matter is replaced (Strategy & Governance 14).
+12. Of a complaint, the corporate records keep only that "a decision was made"; nothing else about the person is kept there (Strategy & Governance 8; `mgmt.undecided.personal-matter-in-corporate-records` retired under Confirmation 16 of the second open register, 10 December 2026).
 
 ## Error behaviour
 
@@ -79,8 +80,6 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); the new one
 | What a complaint holds, or in what form, must be known | `mgmt.undecided.management-member-complaint-content` | Nothing beyond the facts in Inputs is asked for | Stops and raises the open question (entry, open question 1) |
 | The person who raised the complaint withdraws it | `mgmt.undecided.management-member-complaint-withdrawn` | Nothing further is passed on on an assumed rule | Stops and raises the open question (entry, open question 5) |
 | The complaint about a member below C-level also concerns a C-level executive, who would be a decider | `mgmt.undecided.listed-decider-party-to-matter` (existing) | The outcome is not given to that executive on the list's account | Stops and raises the open question (entry, open question 6) |
-| Something of the complaint is to be kept in the corporate records | `mgmt.undecided.personal-matter-in-corporate-records` (existing) | Nothing about the person is kept there | Stops and raises the open question (entry, open question 7) |
-
 ## Rules enforced
 
 - `mgmt:catalog/policy/complaints-about-management-team-members-received-in-governance`: preconditions 1 and 2; guarantees 1 and 3 to 6; the three `not-permitted` errors.

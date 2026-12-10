@@ -118,8 +118,8 @@ New codes are listed in the open register apply notes (Error codes needed).
 
 - Capability entry: [`../capabilities/controller-fraud-outside-investigation.md`](../capabilities/controller-fraud-outside-investigation.md)
 - Specification: [`../specifications/controller-fraud-outside-investigation.feature`](../specifications/controller-fraud-outside-investigation.feature)
-- Decisions: steward survey Risk & Compliance 15 and Finance & Investor Relations 9; open register mgmt-065; second open register mgmt2-008, mgmt2-022, mgmt2-031 to mgmt2-034, mgmt2-097.
-- Cross-domain contracts it relies on: none written. The outside investigator is an external party. The rows it uses: Accounting & financial reporting to Compliance (row 117, named hand-over); Compliance to Employment & separation (mgmt2-022, to be drawn); the rows that carry the messages to Accounting & financial reporting and Governance are listed in the second open register's apply notes.
+- Decisions: steward survey Risk & Compliance 15 and Finance & Investor Relations 9; open register mgmt-065; second open register mgmt2-008, mgmt2-022, mgmt2-031 to mgmt2-034, mgmt2-097; The Board's confirmations of 10 December 2026, points 4, 5 and 20.
+- Cross-domain contracts it relies on: none written. The outside investigator is an external party. The rows it uses: Accounting & financial reporting to Compliance (named hand-over); Compliance to Employment & separation (mgmt2-022); Compliance to Accounting & financial reporting (the loss amount and control failures, and what to preserve) and Compliance to Governance (notice and result), drawn under confirmation 20; Disputes & claims and Enterprise risk are inside Risk & Compliance.
 
 ## Open questions
 
@@ -128,4 +128,4 @@ New codes are listed in the open register apply notes (Error codes needed).
 3. *Decided (mgmt2-032):* the route applies to anyone in Accounting & financial reporting.
 4. Reporting to an authority (needs evidence, mgmt2-035). *Decided:* preserving records by the legal hold route (mgmt2-034); apart from HR's investigation (mgmt2-033).
 5. *Decided (mgmt2-022):* the row Compliance to Employment & separation; row 117 carries the named hand-over.
-6. Whether Accounting & financial reporting is a hold-notice holder (second open register, "Still open"); the restricted-repository Proposal of `bss-data-management-security` is not adopted (entry, Personal data).
+6. *Decided (confirmations of 10 December 2026, point 5):* Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve (guarantee 12). Still open: no context-map row from Compliance to Records management & retention is named for the request (the request goes through `bss:capability/legal-hold-handling`, needs agreement from `bss-data-management-security`); the restricted-repository Proposal of `bss-data-management-security` is not adopted (entry, Personal data).
