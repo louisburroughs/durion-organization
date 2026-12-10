@@ -16,6 +16,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-093)
 ---
 
 # Above-limit price decision: capability contract
@@ -34,7 +35,7 @@ Promises a team that a price, credit or refund above its team pricing limit is d
 
 | Output | Kind of fact | To | Personal data |
 | --- | --- | --- | --- |
-| The answer to the request | Approved as a recorded exception, or declined with reasons | The team that asked | no |
+| The answer to the request | Approved as a recorded exception, or declined with reasons | The team that asked: Pricing & subscriptions, or Customer success & accounts for a credit or refund (Q-093); Revenue collection & billing operations applies a credit or refund once the recorded exception exists | no |
 | The recorded exception | The one price, credit or refund approved | Governance (record); read at stage 1 of `mgmt:journey/delegated-limit-setting` as evidence that a limit may no longer fit (open register 2, mgmt2-058) | no |
 
 ## Preconditions
@@ -73,6 +74,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md) once added; 
 | Above-limit price decision | relates_to | Delegated limit setting (`mgmt:capability/delegated-limit-setting`) | The limit it works within; changed only there |
 | Above-limit price decision | relates_to | Above-limit contract signature (`mgmt:capability/above-limit-contract-signature`) | The counterpart for a contract |
 | Price setting (`pt:capability/price-setting`) | precedes | Above-limit price decision | Only for a price, credit or refund outside the team pricing limit; not `requires`, as most prices never leave the team (open register 2, mgmt2-010; basis FINAL-SET pt-022) |
+| Service credit and refund decisions (`pt:capability/service-credit-and-refund-decisions`) | precedes | Above-limit price decision | Only for a credit or refund above the team pricing limit (Q-093; `pt-customer-experience`'s edge, not yet in the graph) |
 
 ## Links
 
