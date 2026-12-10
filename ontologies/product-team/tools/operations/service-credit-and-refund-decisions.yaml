@@ -221,8 +221,23 @@ events:
     cross_domain_contract: "pt:catalog/contract/customer-success-accounts-to-revenue-collection-billing-operations-service-credits-and-refunds-decided"
     counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
     operation: "pt:operation/service-credit-and-refund-decisions/approve-credit-or-refund-decision"
+  - id: "bss:event/contract-obligation-advice/approved-obligation-advice"
+    direction: consumes
+    fact: "Advice on what the contract obliges"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-customer-success-accounts-advice-on-what-a-contract-obliges"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
+  - id: "bss:event/credit-and-refund-advice/financial-effect-advice"
+    direction: consumes
+    fact: "Advice on the financial effect"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-customer-success-accounts-advice-on-the-financial-effect"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/service-credit-and-refund-decisions/propose-credit-or-refund-decision"
 
 open_questions:
+  - "The two Business Support advice events are consumed by the proposal of a case, only when the team has asked for the advice (open register 2, confirmation 23). The emitter marks the financial-effect advice as personal data and the input above does not: not reviewed by Data Management & Security."
   - "The team pricing limit has no value and no stated measure, so no operation can check a credit or refund against it (contract open question 1)."
   - "Whether the decision is the Customer success partner's alone or the team's by consensus; the approver here follows the graph's candidate owner (contract open question 2)."
   - "No operation records what central billing did with a decision: the context-map row is one-way (contract open question 5)."

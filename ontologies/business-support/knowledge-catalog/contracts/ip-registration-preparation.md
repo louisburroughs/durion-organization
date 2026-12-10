@@ -97,11 +97,11 @@ No edge is reported to `bss:capability/ip-assignment-preparation` (stage 1) beyo
 - Specification: [`../specifications/ip-registration-preparation.feature`](../specifications/ip-registration-preparation.feature)
 - Rules: [`../policies/legal-advice-from-third-party-expert-service.md`](../policies/legal-advice-from-third-party-expert-service.md); [`../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md`](../../../management/knowledge-catalog/policies/ip-assignment-reserved-to-the-management-team.md)
 - Decisions: Business Support domain map, Intellectual property support row and Decisions from review, "Is legal advice given in-house or by an outside expert service?"; Management domain map, Decisions from review, "Who approves IP assignments and owns Durion's intellectual property?"
-- Cross-domain contracts it relies on: none. The row "IP assignments for approval" carries assignments only; the Patent & trademark offices and the outside service are external parties with no contract.
+- Cross-domain contracts it relies on: none. The row now reads "IP assignments and registrations for approval, and the decision back", but its cross-domain contract ([`intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval.md`](intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval.md)) covers assignments only; widening it to registrations is listed in the second open register's confirm-apply notes for `bss-legal`. The Patent & trademark offices and the outside service are external parties with no contract.
 
 ## Open questions
 
-1. *Partly closed by Strategy & Governance 13:* registrations are approved in Product portfolio management, on Legal's advice, with a decline recorded. By which message is still open (entry, open question 1).
+1. *Closed by Strategy & Governance 13 and Conflict 11 (second open register, confirmation 16, 10 December 2026):* registrations are approved in Product portfolio management, on Legal's advice, with a decline recorded; the application goes and the decision comes back on the two-way row "IP assignments and registrations for approval, and the decision back" (both context maps). `mgmt.undecided.ip-registration-approval` is no longer raised here. No cross-domain contract covers registrations on that row yet (Links).
 2. Which IP Durion registers, where, and who chooses (entry, open question 2).
 3. *Closed by Strategy & Governance 13:* a filing waits for an executed assignment (guarantee 7).
 4. Who files, and how prosecution and office fees are handled (entry, open questions 5 to 7).

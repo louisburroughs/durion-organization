@@ -91,8 +91,8 @@ operations:
       - fact: "That the team agrees the allocation by consensus"
         from: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
-        required: conditional
-        note: "Always for first responsibilities of a new or transferred member (steward survey, Team Management 5); for other allocations open (contract open question 1)."
+        required: always
+        note: "For first responsibilities of a new or transferred member (steward survey, Team Management 5) and for every other allocation, which binds the team (Team Management 4; contract precondition 3 and guarantee 8)."
       - fact: "The needs the team identified, with TMLU facilitation's support where the team asked for it"
         from: "bss:subdomain/tmlu-facilitation"
         personal_data: false

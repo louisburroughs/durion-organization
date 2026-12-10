@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-055)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)
 ---
 
 # Budget tracking and variance: capability contract
@@ -55,7 +56,7 @@ Promises a Product Team that it can see its actuals against its agreed budget, a
 | A funding request for a running team's shortfall | The stated need, its cost and the shortfall (Finance 9; pt-055) | Product portfolio management (Management Team), as the event `pt:event/budget-tracking-and-variance/extra-funding-requested` under the two-way cross-domain contract `pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests`, on the row "Funding requests; the decision back" (pt2-027) | no |
 | The recorded decision back | The decision on a funding request, recorded against the request it answers, for the team's consensus on any revision of its budget (confirmation 9) | Team budget & P&L; Team finance steward | no |
 
-Apart from the funding request, nothing leaves the team from this capability. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
+Apart from the funding request, nothing leaves the team from this capability; the decision back returns here on the same two-way row. The journeys show the comparison informing Business Support's advice and financial risk reporting; no context-map row carries it out (question 4).
 
 ## Preconditions
 
@@ -137,3 +138,4 @@ Parked:
 6. Settled in part (Finance 8): the agreed budget goes to Accounting & financial reporting and the team makes the comparison from the actuals. Settled (conflict 6): the books register the agreed budget once; Payables reads it there and compares all spend, supplier spend included, against it, and does not hold it.
 7. **Who may state an unplanned need.**
 8. **Personal data** if the spend report shows spend by person; **people costs and supplier spend** in the comparison; **carry-over of unspent profit-share funds**.
+9. Settled (The Board's confirmation 9, 10 December 2026): the decision back on a funding request is answered by Product portfolio management with Capital planning (`mgmt:capability/investment-case-management`) and received here (guarantee 8). A scenario for guarantee 8 is still to be written in the specification.

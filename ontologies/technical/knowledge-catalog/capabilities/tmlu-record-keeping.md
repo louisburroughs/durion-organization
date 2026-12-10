@@ -94,9 +94,7 @@ Settled by a source:
 
 Not settled; each is an open question:
 
-- How the original is handed over once a termination case opens (`mgmt:journey/termination-tmlu-custody`, stage 2, gap; when it passes is settled, Team Management 10).
 - How long a TMLU record is kept, and from when the period runs.
-- Whether an AI agent may read TMLU records for gap and dependency analysis.
 - How the team confirms to Records management that it has carried out a hold or a disposal (`tech:journey/team-records-retention-and-hold`, stage 4, gap).
 
 ## Rules it depends on
@@ -129,12 +127,12 @@ A member's TMLU and every earlier version of it are personal to the member and c
 
 ## Open questions
 
-1. **No context-map row links Responsibilities & TMLUs (Technical Team) with Records management & retention** (the retention schedule and legal-hold notices in, any confirmation back) **or with Governance** (the TMLU procedures in, an original out for a termination case). The Governance links are now decided (Team Management 10) and wait for the context maps. The graph relates the capability to both; the Business Support context map's rows for the Technical Team do not include Records management & retention, and the Management context map carries originals only between Governance and Employment & separation.
+1. **No context-map row links Responsibilities & TMLUs (Technical Team) with Records management & retention** (the retention schedule and legal-hold notices in, any confirmation back) **or with Governance** for the TMLU procedures coming in. The row for an original out for a termination case now exists in the Technical context map ("The original TMLU when a termination case opens (the team keeps a copy)"). The graph relates the capability to both; the Business Support context map's rows for the Technical Team do not include Records management & retention, and the Management context map carries originals only between Governance and Employment & separation.
 2. **How long a TMLU record is kept**, from when the period runs (the member leaving the team, leaving Durion, or the TMLU being superseded), and whether earlier versions follow the same period. The retention schedule has no catalog entry.
-3. **AI access.** Who in the team reads a TMLU is settled: the member, the affected colleagues and whoever holds the record (Talent Development other 12). Whether "restricted AI access for gap/dependency analysis" (operating model, proposed) is allowed is not decided.
+3. *Closed (Talent Development other 12; open register 2, confirmation 16):* only the member, the affected colleagues and whoever holds the record read a TMLU; an AI agent gets no content for gap and dependency analysis. If The Board reads the decision otherwise, this reopens.
 4. **What the TMLU procedures require of a record** (what it holds, how agreement is shown, whether versions are kept). They sit in Governance and are not in a catalog.
 5. **Closing on a transfer.** Settled (Talent Development 4): the record stays closed in the Technical Team, the receiving team negotiates a new TMLU without it (`tech:journey/transfer-to-product-team`, stage 6), and closing comes before the outcome report. What closing does on a resignation is not stated.
-6. **How custody of an original passes to Governance.** When is settled: only when a termination case opens, and the team keeps a copy (Team Management 10). What "the original" is where the team's record is the only one, and how it is handed over, are not recorded.
+6. *Closed (Team Management 10; open register 2, confirmations 2 and 16):* only when a termination case opens, the original is sent from the team to Governance, where the person covering the governance role stores it, and the team keeps a copy (tool design operation `hand-over-tmlu-original`, a Proposal). Left as work, not a decision: what "the original" is where the team's record is the only one, and the form of the hand-over, for a cross-domain contract.
 7. **How the team confirms a hold or a disposal** to Records management, and how the team learns that a hold is lifted.
 8. **What "current" requires** when a member's responsibilities change before the TMLU is revised, and how a temporary revision during a long absence (`tech:journey/long-absence-cover`, stage 4) is kept apart from the standing TMLU.
 9. **Whether "the team keeps its own TMLU records" gets a Technical Team catalog entry**, or one entry for every team in the Management catalog.
