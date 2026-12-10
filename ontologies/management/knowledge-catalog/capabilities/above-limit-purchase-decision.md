@@ -62,7 +62,7 @@ Not settled; each is an open question:
 
 ## Used by
 
-- No journey stage is placed here yet, and no typed edge is in the graph. `pt-finance` proposes `pt:capability/product-purchasing` `precedes` this capability, only for a purchase above the outside-buying limit (a *Proposal*, as `price-setting` `precedes` `above-limit-price-decision`); it is not adopted.
+- `pt:journey/product-purchase-to-payment` (*Buying for the product, from need to payment*), stage 4, on the branch `above-limit-purchase` only, where the purchase is above the outside-buying limit; it rejoins at stage 5 (The Board, D-07, 10 December 2026). The typed edge `pt:capability/product-purchasing` `precedes` this capability, only above the outside-buying limit, is in the Product Team graph (The Board, D-06).
 
 ## Specification
 

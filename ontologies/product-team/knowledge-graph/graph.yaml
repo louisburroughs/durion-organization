@@ -3074,6 +3074,13 @@ nodes:
       trigger: "A member identifies a good or outside service the product needs"
       outcome: "The item is received, the supplier is paid by Payables and the spend shows against the team's budget"
       hands_to: ["Management: supplier payment"]
+      branches:
+        - key: above-limit-purchase
+          when: "the purchase is above the outside-buying limit"
+          from_stage: 4
+          to_stage: 4
+          rejoins: 5
+          decision: "BOARD-ANSWERS.md, D-07 (confirmed), 10 December 2026 (ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md); D-06"
       stages:
         - name: "Check of the need against budget and buying limits"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward"]
@@ -3084,6 +3091,7 @@ nodes:
           roles: ["bss:role/sourcing-advisor", "bss:role/vendor-security-liaison", "pt:role/team-purchasing-coordinator"]
         - name: "Ordering of the good or service"
           roles: ["pt:role/team-purchasing-coordinator", "pt:role/team-finance-steward"]
+          gap: "Which Governance role decides an above-limit purchase is not agreed (Management open question 13); a declined request ends the journey with no order."
         - name: "Confirmation of receipt and submission for payment"
           roles: ["pt:role/team-purchasing-coordinator"]
         - name: "Invoice processing and payment of the supplier"
@@ -31268,3 +31276,11 @@ edges:
     props:
       basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-06, 10 December 2026); apply-2/pt-finance.md"
       condition: "only above the outside-buying limit"
+  - from: pt:journey/product-purchase-to-payment
+    to: mgmt:capability/above-limit-purchase-decision
+    type: uses
+    props:
+      basis: "ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (D-07 confirmed, 10 December 2026)"
+      stage: 4
+      branch: above-limit-purchase
+      adds: true
