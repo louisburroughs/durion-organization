@@ -26,6 +26,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6 and 16)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02, C-06, C-31, C-32)
+  - ontologies/management/domain-models/reviews/open-register-3/REVISIT.md (E-0 to E-3)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (section 2; P-17; R-34, R-40, R-42)
 ---
 
 # Deadlock escalation
@@ -44,9 +46,9 @@ The graph relates the capability to Governance in the Management Team ("receipt 
 
 Candidates from the graph; none is agreed.
 
-- **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`), whose description includes "preparing an escalation when consensus fails, without any authority over members or decisions".
-- **Contributing:** Team governance liaison (`pt:role/team-governance-liaison`): "Submission of the escalation to the Management Team and routing of the resolution back to the team".
-- **Any member of the team** may decide to escalate once consensus facilitation has failed (Management decisions steward survey, Strategy & Governance 7); the members own the case (graph mode reason). The graph has no role for a team member as such.
+- **Accountable:** Consensus facilitator (`pt:role/consensus-facilitator`), whose description includes "preparing an escalation when consensus fails, without any authority over members or decisions". It sends the matter to the Management Team and records the Management Team's decision (The Board, E-3; R-40, R-42, 10 December 2026).
+- **Contributing, in the graph:** Team governance liaison (`pt:role/team-governance-liaison`): "Submission of the escalation to the Management Team and routing of the resolution back to the team". Under E-3 that submission and recording are the Consensus facilitator's; the graph text is for the steward to change.
+- **Any member of the team** may decide to escalate once consensus facilitation has failed (Management decisions steward survey, Strategy & Governance 7; P-17); the members own the case (graph mode reason). No role is added for a team member as such (R-34, The Board's choice).
 - **In the journey, on other sides:** Business Support's Consensus facilitator (`bss:role/consensus-facilitator`); in the Management Team, the Chief executive officer and the Chief technology officer at the resolution stage. Which Management role receives the escalation is not recorded.
 
 ## How it is done
@@ -59,7 +61,7 @@ The team has sought consensus on a matter it must decide collectively, has not r
 
 ## Ends when
 
-The issue is with the Management Team (Governance) for resolution and still undecided in the team; and, when the Management Team gives its outcome, the outcome has been routed back to the team (graph, Team governance liaison). Recording a decision the team then reaches is Team decision record.
+The issue is with the Management Team (Governance) for a decision and still undecided in the team; and, when the Management Team gives its decision, the Consensus facilitator has recorded it as the Management Team's decision and routed it back to the team (E-3). Recording a decision the team then reaches is Team decision record.
 
 ## Exceptions
 

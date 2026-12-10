@@ -297,7 +297,68 @@ operations:
       moment: before_effect
       what_is_approved: "That the assessment is recorded against the named team vendor."
     open: true
-    open_note: "Added by The Board's answer D-05 (10 December 2026) from pt-finance's Q-053 Proposal; draft name. What a performance review tests and how often is open (contract open question 4), and so is who decides a renewal, a renegotiation or an exit (open question 1)."
+    open_note: "Added by The Board's answer D-05 (10 December 2026) from pt-finance's Q-053 Proposal; draft name. What a performance review tests and how often is open (contract open question 4). Who decides a renewal, a renegotiation or an exit is settled (R-37): see record-vendor-renewal-decision."
+
+  - id: "pt:operation/team-vendor-management/record-vendor-renewal-decision"
+    purpose: "Record the decision to renew a team vendor on unchanged terms, to renegotiate with it, or to leave it, against that team vendor."
+    kind: command
+    when_to_use: >-
+      Use it when a team vendor's contract comes up for renewal or the team
+      weighs a renegotiation or an exit (stage 3, "Decision to renew,
+      renegotiate or exit", of pt:journey/team-vendor-review-and-renewal). The Team purchasing
+      coordinator decides a renewal on unchanged terms within budget and limit;
+      a renegotiation or an exit stands only on the team's consensus (R-37).
+    when_not_to_use: >-
+      It signs nothing, gives no notice and pays nothing. Never record a
+      renegotiation or an exit on the coordinator's say alone, a vote or a
+      tie-breaker. Renewal advice is an input, never a precondition. An exit
+      is then planned in Team vendor exit planning.
+    inputs:
+      - fact: "The team vendor and its signed contract"
+        from: "pt:subdomain/purchasing-outside-services"
+        personal_data: true
+        required: always
+        note: "From the team vendor record. Personal data only where the vendor or its contact is a person."
+      - fact: "Business Support's approved renewal and exit advice"
+        from: "bss:subdomain/vendor-management"
+        personal_data: false
+        required: conditional
+        note: "When the team asked for it; advice only, never a precondition (pt3-030). Consumed here for the renewal side as bss:event/renewal-and-exit-advice/renewal-and-exit-advice; the exit side is consumed by Team vendor exit planning."
+      - fact: "Whether a renewal on unchanged terms fits the team budget and the published outside-buying limit"
+        from: "pt:role/team-finance-steward"
+        personal_data: false
+        required: conditional
+        note: "For a renewal on unchanged terms. The limit's rule is P-31; above it the Management Team decides (above-limit route)."
+      - fact: "That the Product Team has agreed by consensus to renegotiate or to leave the vendor"
+        from: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+        required: conditional
+        note: "For a renegotiation or an exit (R-37); recorded by the Consensus facilitator (R-34)."
+    outputs:
+      - fact: "The renewal decision (renewed on unchanged terms, to be renegotiated, or to be left), with who decided it: the Team purchasing coordinator, or the team's consensus decision id"
+        to: "pt:subdomain/purchasing-outside-services"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [6, 10]
+    errors:
+      - "pt.not-found.team-vendor-not-found"
+      - "pt.declined.consensus-not-reached"
+      - "pt.declined.purchase-not-within-budget"
+      - "pt.not-ready.above-limit-item-not-decided"
+    permission: "pt:permission/team-vendor-management/record-vendor-renewal-decision"
+    callers:
+      roles:
+        - "pt:role/team-purchasing-coordinator"
+        - "pt:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    approval:
+      required: true
+      approver: "The Team purchasing coordinator, for a renewal on unchanged terms within budget and limit; the Product Team by consensus, recorded by the Consensus facilitator, for a renegotiation or an exit (R-37)"
+      moment: before_effect
+      what_is_approved: "The renewal decision recorded against the named team vendor."
+    open: true
+    open_note: "Added by the third open register (pt3-030, once R-37 was answered, 10 December 2026); draft name. Retires pt.undecided.vendor-renewal-decision-route. A renewal on changed terms or outside budget recorded on the coordinator's decision alone needs a new code (proposed: pt.not-permitted.renewal-beyond-coordinator-authority; not yet in errors.md, so not listed). Whether a renegotiated contract is tested against the limits again is not stated. The permission is added when permissions are reassembled."
 
 events:
   - id: "bss:event/vendor-performance-review-guidance/vendor-performance-review-guidance"
@@ -307,8 +368,15 @@ events:
     cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
     counterpart: "bss:subdomain/vendor-management"
     operation: "pt:operation/team-vendor-management/record-vendor-review"
+  - id: "bss:event/renewal-and-exit-advice/renewal-and-exit-advice"
+    direction: consumes
+    fact: "Approved advice on whether and how to renew, renegotiate or end a vendor relationship; consumed here for the renewal side"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/sourcing-purchasing-to-purchasing-outside-services-sourcing-and-vendor-advice"
+    counterpart: "bss:subdomain/vendor-management"
+    operation: "pt:operation/team-vendor-management/record-vendor-renewal-decision"
 
 open_questions:
-  - "The only event is the consumed vendor performance review guidance (D-05, 10 December 2026): this capability exposes nothing over a context-map row, and the signed vendor contract reaches it from Outside service contracting inside the same subdomain (Finance 12). Who outside the subdomain may read the team vendor record stays open (contract open question 3); list-team-vendors keeps pt.undecided.signed-vendor-contract-handover-not-agreed for it."
-  - "Performance review is recorded by record-vendor-review (D-05); renewal has no operation: who decides a renewal, a renegotiation or an exit is for the steward (contract open question 1)."
+  - "The events consumed are the vendor performance review guidance (D-05, 10 December 2026) and the renewal side of renewal and exit advice (pt3-030): this capability exposes nothing over a context-map row, and the signed vendor contract reaches it from Outside service contracting inside the same subdomain (Finance 12). Who outside the subdomain may read the team vendor record stays open (contract open question 3); list-team-vendors keeps pt.undecided.signed-vendor-contract-handover-not-agreed for it."
+  - "Performance review is recorded by record-vendor-review (D-05); the renewal decision by record-vendor-renewal-decision (pt3-030, R-37: the Team purchasing coordinator renews on unchanged terms within budget and limit; a renegotiation or an exit by the team's consensus)."
   - "The personal-data flags are set true wherever a vendor, its contact or its signatory may be a person; Data Management & Security has not reviewed them."

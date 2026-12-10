@@ -52,7 +52,7 @@ operations:
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
         required: conditional
-        note: "To start a trial before the vendor and licence checks: the licence allows evaluation use without anyone signing for Durion, or licence clearance has been given (precondition 6; Q-118, C-10). Who judges a given licence is evidence (contract open question 1)."
+        note: "To start a trial before the vendor and licence checks: the licence allows evaluation use without anyone signing for Durion, or licence clearance has been given (precondition 6; Q-118, C-10). The trial owner judges it: the Agent tooling engineer for an agent framework, otherwise the Technology researcher; unclear terms go to Contract counsel (bss:role/contract-counsel) and the trial waits (The Board, R-52, tech3-075). Licence clearance itself stays in Component sourcing."
       - fact: "The vendor and licence assessment"
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false

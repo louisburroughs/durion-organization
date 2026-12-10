@@ -144,6 +144,14 @@ operations:
         to: "bss:subdomain/membership-hiring"
         personal_data: true
       - fact: "The hire approval"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Technical Team's own hire (third open register, conflict A7)."
+      - fact: "The hire approval"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Management Team's own hire; consumed by mgmt:operation/team-hiring-within-procedures/hand-over-selected-member (third open register, mgmt3-057)."
+      - fact: "The hire approval"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [1, 2, 3]
@@ -163,7 +171,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the hire meets the published conditions of employment, and nothing else."
     open: true
-    open_note: "Whether a hire can be approved while no condition is published is open (conditions contract, error behaviour)."
+    open_note: "Settled (third open register, mgmt3-064 option A): no hire is approved until the conditions of employment are published; conditions the law requires, such as eligibility verification, apply in any case. Still open: what the team is told beyond the approval, and the order of the offer, the checks and the approval (open question 9 of the domain map)."
 
   - id: "mgmt:operation/new-hire-intake/decline-hire"
     purpose: "Decline a selected hire on the published condition that is not met."
@@ -186,6 +194,14 @@ operations:
       - fact: "The decline with the condition it rests on"
         to: "bss:subdomain/membership-hiring"
         personal_data: true
+      - fact: "The decline with the condition it rests on"
+        to: "tech:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Technical Team's own hire (third open register, conflict A7)."
+      - fact: "The decline with the condition it rests on"
+        to: "mgmt:subdomain/membership-hiring"
+        personal_data: true
+        note: "For the Management Team's own hire; consumed by mgmt:operation/team-hiring-within-procedures/hand-over-selected-member (third open register, mgmt3-057)."
       - fact: "The decline with the condition it rests on"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true

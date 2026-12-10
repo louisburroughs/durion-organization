@@ -4,9 +4,11 @@
 # capability: bss:capability/analytics-method-library
 # sources: ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 1),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 4),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Marketing & Analytics Enablement 15),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-02, P-03, R-04)
 # Roles named here are candidate roles from the graph; none is agreed.
-# No scenario states how long a retired method stays readable: the notice period is not recorded.
+# The notice period (90 days, P-02) and the review point (yearly, early if unused for six months, P-03) are
+# policy content The Board set in the third open register; they are draft until the apply is confirmed.
 Feature: Analytics method library
   The shared analytics methods are published and kept current, and
   Product Teams and the Management Team use them to produce their own
@@ -36,11 +38,23 @@ Feature: Analytics method library
   Scenario: At the scheduled review each method is marked to keep, revise or retire
     Given the scheduled review point of the library is reached
     And usage and satisfaction evidence for the methods has been gathered
-    When the analytics methods steward approves the review of the methods
+    When the analytics methods steward proposes and approves the review of the methods
     Then each published analytics method is marked to keep, to revise or to retire
     And a method marked to revise stays published as last approved until a revised method is approved
-    And a method marked to retire stays readable, marked retired, for a notice period
+    And a method marked to retire stays readable, marked retired, for 90 days after the retirement is approved
     And Service catalog & service levels receives all three marks
+
+  Scenario: A method unused for six months is reviewed early
+    Given an analytics method was published less than a year ago
+    And usage reports show no use of it for six months
+    Then the method's review point is reached
+
+  Scenario: A retired method goes to the archive after its notice period
+    Given a published analytics method was marked to retire at an approved review
+    And 90 days have passed since the retirement was approved
+    When a team looks for the method in the shared library
+    Then the method is not presented as a shared method
+    And the method is in the archive
 
   Scenario: A legal question raised in method help is referred to Legal
     Given a team asks for help applying a published analytics method

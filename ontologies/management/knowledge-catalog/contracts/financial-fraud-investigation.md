@@ -74,7 +74,7 @@ Promises the corporation that suspected financial fraud is investigated with a p
 
 ## Error behaviour
 
-All codes are *new*, proposed in this run's notes, except `mgmt.undecided.vendor-issue-to-claim-handover`, which exists. No scenario covers the `undecided` ones; they stop and raise the open question.
+All codes are draft. No scenario covers the `undecided` ones; they stop and raise the open question. `mgmt.undecided.vendor-issue-to-claim-handover` is no longer raised here (third open register, mgmt3-044): the failure and the loss are reported to Disputes & claims on the decided row (guarantee 4), and intake decides whether it is a claim.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -82,7 +82,6 @@ All codes are *new*, proposed in this run's notes, except `mgmt.undecided.vendor
 | The suspicion concerns an area the capability does not cover (payroll, for example) | `mgmt.undecided.fraud-investigation-outside-named-areas` | Nothing is assumed about the area | Stops and raises the open question (entry, open question 10) |
 | The suspicion implicates the Financial controller or anyone else in Accounting & financial reporting | `mgmt.not-permitted.controller-fraud-investigated-in-finance` | It is not investigated here (guarantee 8) | Hands it to Compliance by name; Compliance has an outside investigator investigate |
 | Records are to be preserved and Accounting & financial reporting may not request a legal hold | `mgmt.undecided.fraud-records-preservation-route` | No hold is requested over an assumed route | Stops and raises the open question (entry, open question 4) |
-| A finding shows a supplier or another party owes the corporation and it is not defined when it becomes a claim | `mgmt.undecided.vendor-issue-to-claim-handover` | It is not handed to Disputes & claims on an assumption | Stops and raises the open question (entry, open question 5) |
 | It is asked whether the facts are reported to law enforcement or another authority | `mgmt.undecided.fraud-report-to-authorities` | Nothing is reported by this capability | Stops and raises the open question (entry, open question 6) |
 | An outcome about an employee's conduct is asked of the investigation | `mgmt.not-permitted.conduct-outcome-by-fraud-investigation` | No outcome is decided (guarantee 5) | Takes the findings to Employment & separation on the row drawn under Confirmation 20 |
 | The investigation is asked to pursue recovery from a supplier or another party | `mgmt.not-permitted.claim-pursuit-by-fraud-investigation` | No claim is pursued (guarantee 4) | Reports the failure for a claim |
@@ -101,7 +100,8 @@ Edges to other capabilities of the journey *Pursuing a claim against a supplier 
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Financial fraud investigation | precedes | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | Order only: stage 1 before stage 2, and the journey lists the investigation among the sources of the reported failure. No context-map row carries the report and when it becomes a claim is undecided, so no `requires` or `triggers` is claimed |
+| Financial fraud investigation | precedes | Lawsuit and claim intake (`mgmt:capability/lawsuit-and-claim-intake`) | Order only: stage 1 before stage 2, and the journey lists the investigation among the sources of the reported failure. The row to Disputes & claims is decided (Risk & Compliance 15); intake decides whether the reported failure is a claim, so no `requires` or `triggers` is claimed |
+| Financial fraud investigation | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Journey `mgmt:journey/suspected-financial-fraud`, main branch only (`branch: main`): the loss and the risk entry go to the register after the findings are established (Q-026; third open register, mgmt3-028, 10 December 2026). A graph change for the steward |
 
 ## Links
 

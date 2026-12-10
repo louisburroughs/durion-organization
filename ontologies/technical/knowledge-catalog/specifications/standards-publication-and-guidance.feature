@@ -9,9 +9,11 @@
 #          mgmt:catalog/contract/standards-publication-and-versioning, pt:catalog/contract/architecture-and-framework-selection,
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 5)
 # rules: none in a catalog; recorded in the domain and context maps only (see "Rules it depends on" in the entry)
-# Not covered, because undecided: how a team's question reaches Technical standards; when a proposal is shown to
-# teams; what follows a review that finds guidance wrong; guidance on a new version. See Open questions in
+# Not covered, because undecided: how a team's question reaches Technical standards; what follows a review that
+# finds guidance wrong; guidance on a new version. See Open questions in
 # capabilities/standards-publication-and-guidance.md.
+# Sources also: ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-047: when a
+#          proposal may be shown).
 Feature: Standards publication and guidance
 
   Scenario: An approved standard is given guidance to meet it
@@ -38,6 +40,14 @@ Feature: Standards publication and guidance
     Given a proposed standard has not been approved by Standards
     When it is shown to the teams
     Then it is marked as advice
+    And it binds no team
+
+  # Third open register, tech3-047 (10 December 2026).
+  Scenario: A proposal may be shown from its submission until Standards decides
+    Given a proposed standard has been submitted to Standards
+    And Standards has not yet decided it
+    When it is shown to the teams
+    Then it is marked "proposed, not approved"
     And it binds no team
 
   Scenario: Nothing unapproved is given guidance as a standard

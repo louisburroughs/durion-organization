@@ -143,21 +143,28 @@ operations:
       moment: before_effect
       what_is_approved: "That the proposed pricing options and their effect may be given as advice to those who asked."
     open: true
-    open_note: "Where the advice arrives is decided (second confirmation cycle, Q-089): New product & ontology proposals for a proposed product, Pricing & subscriptions for an existing one; the row to Team budget & P&L no longer carries pricing advice. Both rows are still to be drawn and have no cross-domain contract yet (contract open question 11). Still open: the record of the advice (contract open question 8)."
+    open_note: "Where the advice arrives is decided (second confirmation cycle, Q-089): New product & ontology proposals for a proposed product, Pricing & subscriptions for an existing one; the row to Team budget & P&L no longer carries pricing advice. Both rows are drawn and each has its own cross-domain contract and event (third open register, bss3-032). Still open: the record of the advice (contract open question 8)."
 
 events:
   - id: "bss:event/pricing-advice/pricing-options-given"
     direction: emits
-    fact: "Pricing options within the published team pricing limit, and the effect of each, as advice"
+    fact: "Pricing options within the published team pricing limit, and the effect of each, as advice, for an existing product"
     personal_data: false
-    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-pricing-subscriptions-pricing-advice"
     counterpart: "pt:subdomain/pricing-subscriptions"
+    operation: "bss:operation/pricing-advice/approve-pricing-options"
+  - id: "bss:event/pricing-advice/proposed-product-pricing-options-given"
+    direction: emits
+    fact: "Pricing options within the team pricing limit as it would apply, and the effect of each, as advice, for a proposed product"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice"
+    counterpart: "pt:subdomain/new-product-ontology-proposals"
     operation: "bss:operation/pricing-advice/approve-pricing-options"
 
 open_questions:
   - "No operation for the request: it arrives as an input fact, so that it does not read as a gate. It comes from New product & ontology proposals for a proposed product and from Pricing & subscriptions for an existing one (second confirmation cycle, Q-089)."
-  - "The event's counterpart is Pricing & subscriptions, consumed by pt:operation/price-setting/record-price-proposal on its conditional input (Q-053). Its cross_domain_contract still names the Team budget & P&L contract, as Q-053 says, although that row narrows to expense, budget and funding advice (Q-089): a contract for the pricing rows is not named by any source. For a proposed product, no consumer on the New product & ontology proposals side is named (product-business-model-outline reads the advice; the operation is pt-product-evolution's to name)."
-  - "The team pricing limit has no value, and no check or read operation on it is designed here: publication sits in Service catalog & service levels, and no context-map row carries the limit to this subdomain (contract open questions 1 and 7)."
+  - "Two events, one per row (third open register, bss3-032): `pricing-options-given` (existing product) is consumed by pt:operation/price-setting/record-price-proposal on its conditional input (Q-053) and now names the Pricing & subscriptions contract; `proposed-product-pricing-options-given` (proposed product) has no consumer yet: product-business-model-outline reads the advice and the consuming operation is pt-product-evolution's to name. The inbound request event ids are the Product Team's to name, so no consumes entry for them is written here."
+  - "The team pricing limit's values are decided (third open register, P-31) but not yet published, and no check or read operation on it is designed here: publication sits in Service catalog & service levels, and no context-map row carries the limit to this subdomain (contract open questions 1 and 7)."
   - "A proposed product has no product results: the propose operation grounds the options in cost estimates and comparable products (survey decision, Financial Advisory 10); no operation fetches the estimates, because where they come from is open."
   - "A preferred price outside the limit goes from Price setting (Product Team) to Governance as a request (survey decision, Product Team Go-to-Market 7; contract guarantee 10). It is not this capability's hand-over, so no operation or event for it is designed here."
   - "The decision on the price is not reported back by any recorded message: no record operation for it is designed."

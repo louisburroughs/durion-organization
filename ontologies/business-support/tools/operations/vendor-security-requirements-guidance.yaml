@@ -112,7 +112,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: always
-        note: "Signed off by bss:operation/vendor-security-requirements/approve-vendor-assessment-result. Read on the row 'vendor security requirements' (Security policy & risk to Vendor management advice); no event carries it here."
+        note: "Signed off by bss:operation/vendor-security-requirements/approve-vendor-assessment-result, which emits bss:event/vendor-security-requirements/vendor-assessment-result-approved. Read on the row 'vendor security requirements' (Security policy & risk to Vendor management advice), where that event is added read-only to the existing contract; no second contract (third open register bss3-024, 10 December 2026)."
     outputs:
       - fact: "Explanation of the signed-off result"
         to: "bss:role/vendor-relationship-advisor"

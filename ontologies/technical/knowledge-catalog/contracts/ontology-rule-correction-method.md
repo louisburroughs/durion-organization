@@ -23,6 +23,8 @@ sources:
   - guidelines/product-ontology/08-how-to-build.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-007)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-126, confirmed in BOARD-ANSWERS.md)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-036)
+  - tech:catalog/contract/ontology-engineering-methods-to-catalog-stewardship-change-control-rule-correction-method
 ---
 
 # Ontology rule correction method: capability contract
@@ -43,7 +45,7 @@ Promises Product Teams an approved method for correcting an accepted catalog or 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The approved correction method | How to correct an accepted catalog or graph entry found wrong and trace what was built on it, with its version | Product Teams: Catalog steward (`pt:role/catalog-steward`), Practitioner researcher (`pt:role/practitioner-researcher`) and Domain modeler (`pt:role/domain-modeler`). Receiving subdomain Open: the graph names Catalog stewardship & change control, no context-map row reaches it (open question 1) | no |
+| The approved correction method | How to correct an accepted catalog or graph entry found wrong and trace what was built on it, with its version | Catalog stewardship & change control, Product Team (cross-domain contract for "The method for correcting a wrong catalog entry"; event `tech:event/ontology-rule-correction-method/method-version-approved`): Catalog steward (`pt:role/catalog-steward`), Practitioner researcher (`pt:role/practitioner-researcher`) and Domain modeler (`pt:role/domain-modeler`) | no |
 | The correction method for agents | What domain agents need to pick up a corrected rule | Domain agent methods, Technical Team (row "knowledge-engineering method"). Open: the alignment needs agreement from `tech-ai-agent-engineering` (open question 5) | no |
 | That a revision is declined | The drafted revision does not stand; the last approved version stays the method | Ontology methodologist | no |
 

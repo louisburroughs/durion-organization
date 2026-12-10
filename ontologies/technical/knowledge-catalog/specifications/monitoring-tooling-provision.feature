@@ -17,6 +17,9 @@
 # observability and what is fitted for an agent's trail; a team's monitoring need; what the approval checks;
 # personal data in what the tooling captures; retiring tooling. See Open questions in
 # capabilities/monitoring-tooling-provision.md.
+# Guarantee 10 (a security-relevant finding goes once to Security operations & incident response) has a scenario
+# from the third open register (tech3-012); what counts as security-relevant is P-14 (bss3-061), Business Support's
+# policy content, accepted by The Board on 10 December 2026 and still draft.
 Feature: Monitoring tooling provision
 
   Scenario: A version of the monitoring tooling is offered only once the Observability tooling engineer has approved it
@@ -47,3 +50,17 @@ Feature: Monitoring tooling provision
     When a Product Team chooses not to use it
     Then the team is not required to use it
     And only a standard approved in the Management Team's Standards subdomain would bind the team
+
+  Scenario: A security-relevant finding about offered tooling goes once to Security operations
+    Given a version of the monitoring tooling is offered
+    And a fault is found in it that exposes or could expose data or secrets, lets a person or agent act beyond its permissions, bypasses a login, permission or logging control, or matches a published vulnerability
+    When the finding is recorded
+    Then it is sent once, from Reliability & observability practices, to Security operations & incident response for vulnerability tracking
+    And it carries no personal data and no run-time security events
+    And the warning to the tooling's adopters does not repeat the security notice
+
+  Scenario: A doubtful finding is sent
+    Given a fault is found in an offered version of the monitoring tooling
+    And it is not clear whether the fault is security-relevant
+    When the finding is recorded
+    Then it is sent once to Security operations & incident response for vulnerability tracking

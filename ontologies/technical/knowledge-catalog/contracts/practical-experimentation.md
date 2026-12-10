@@ -21,6 +21,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 9, extended to every technology trial)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-118, Q-126)
   - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-10, D-11)
+  - ontologies/management/domain-models/reviews/open-register-3/BOARD-ANSWERS.md (R-52, tech3-075)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-78, tech3-061; A6)
 ---
 
 # Practical experimentation: capability contract
@@ -71,7 +73,7 @@ Not promised, because nothing recorded supports it: any reply to an origin team 
 
 ## Error behaviour
 
-`tech.undecided.sandbox-data-rules-not-stated`, `tech.not-ready.trial-awaits-licence-clearance` and `tech.declined.customer-data-in-early-trial` are existing (Technical `errors.md`; the last two reused from Agent framework evaluation under Q-118); every other code is new and is reported in the run notes.
+`tech.undecided.sandbox-data-rules-not-stated`, `tech.not-ready.trial-awaits-licence-clearance` and `tech.declined.customer-data-in-early-trial` are existing (Technical `errors.md`; the last two reused from Agent framework evaluation under Q-118); `tech.declined.data-not-allowed-in-sandbox` is new with the third open register (P-78) and is in the notes `open-register-3/apply-3/tech-experimentation-innovation.md`; every other code is new and is reported in the run notes.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
@@ -81,8 +83,9 @@ Not promised, because nothing recorded supports it: any reply to an origin team 
 | An experiment or its findings are asked for and none is recorded | `tech.not-found.experiment-not-found` | Nothing changes | Checks which experiment is meant |
 | The experiment is asked to run in production or to reach a production system, to record a recommendation, to buy or license something, or to offer the item to another team as tried | `tech.declined.outside-practical-experimentation` | Nothing runs in production, is recommended, bought or offered (guarantees 1 and 4) | Goes to the recommendation and adoption register for a recommendation; to Component sourcing for buying; to Generalization & validation for reuse |
 | A learning member is to join an experiment and its researcher has not agreed to host | `tech.not-ready.researcher-has-not-agreed-to-host` (existing; reused, open register 2, FINAL-SET tech2-034) | The member does not join (guarantee 5) | Asks the Technology researcher to agree, or the member and mentor plan another experiment |
-| The trial needs data, and the rules for which data may enter a sandbox are not stated | `tech.undecided.sandbox-data-rules-not-stated` (existing) | No such data is used | Stops and raises the open question (entry, open question 2) |
-| A trial is to start before the vendor and licence checks and the technology's licence does not allow evaluation use without someone signing for Durion, and licence clearance has not been given | `tech.not-ready.trial-awaits-licence-clearance` (existing; replaces `tech.undecided.trial-licence-terms-not-defined`, Q-118) | No trial starts; nothing is accepted on Durion's behalf (guarantee 6) | Waits for licence clearance (Vendor and licence assessment, with Open-source licence advice) |
+| The trial would put customer data, personal data or any other data than synthetic or made-up data and the Technical Team's own test accounts into the sandbox | `tech.declined.data-not-allowed-in-sandbox` (new, P-78) | No such data enters the sandbox | Runs the trial on synthetic data or the team's own test accounts |
+| The trial would use public data or Durion's own non-personal artifacts, and whether P-78 allows them is not yet confirmed | `tech.undecided.sandbox-data-rules-not-stated` (narrowed, P-78) | No such data is used | Stops and raises the point to confirm (sandbox policy, point 4) |
+| A trial is to start before the vendor and licence checks and the technology's licence does not allow evaluation use without someone signing for Durion, and licence clearance has not been given; or the trial owner finds the terms unclear and Contract counsel has not yet answered | `tech.not-ready.trial-awaits-licence-clearance` (existing; replaces `tech.undecided.trial-licence-terms-not-defined`, Q-118; widened for R-52) | No trial starts; nothing is accepted on Durion's behalf (guarantee 6) | Waits for licence clearance (Vendor and licence assessment, with Open-source licence advice), or for Contract counsel's answer on unclear terms |
 | Customer data is to be used in a trial that starts before the vendor and licence checks | `tech.declined.customer-data-in-early-trial` (existing) | No customer data is used (guarantee 6) | Runs the trial without customer data |
 
 ## Rules enforced
@@ -111,8 +114,8 @@ Edges to other capabilities of `tech:journey/agent-framework-recommendation` onl
 
 ## Open questions
 
-1. *Decided* (Q-118; The Board, C-10, 10 December 2026): the trial rule of AI & Agent Engineering 9 applies to every technology trial (precondition 6, guarantee 6). Still open, as evidence: whether a given licence allows evaluation use without signing (licence text and governing law; US state contract law, state unknown; in Canada provincial law).
-2. Data in the sandbox (entry, open question 2): the data input is open.
+1. *Decided* (Q-118; The Board, C-10, 10 December 2026): the trial rule of AI & Agent Engineering 9 applies to every technology trial (precondition 6, guarantee 6). *Decided* (The Board, R-52, 10 December 2026): the trial owner judges whether the licence allows evaluation use (the Agent tooling engineer for an agent framework, otherwise the Technology researcher), and unclear terms go to Contract counsel while the trial waits. Still open, as evidence: what a given licence permits (licence text and governing law; US state contract law, state unknown; in Canada provincial law).
+2. *Decided* (The Board, P-78, tech3-061, 10 December 2026): only synthetic or made-up data and the Technical Team's own test accounts enter a sandbox; no customer or personal data. Point to confirm: whether public data and Durion's own non-personal artifacts are also allowed (FINAL-SET A6 says yes; P-78's wording does not).
 3. *Decided* (The Board, D-11, 10 December 2026): the route of findings to Component sourcing and to Automation & agent tooling (entry, open question 5) is the two rows inside the Technical context map, now drawn; the fourth output is no longer open, and `tech.undecided.experiment-findings-handover-not-agreed` is retired with no replacement. The division with Agent framework evaluation is settled: it records and decides a framework trial (AI & Agent Engineering 9).
 4. Guarantee 2 rests on the graph's candidate mode; the outcomes in guarantee 3 on candidate journeys, not on a recorded decision.
 5. No law is stated; evidence is needed on what evaluation and open-source licences permit in a trial, for the US (federal and the states involved, not listed) and Canada.

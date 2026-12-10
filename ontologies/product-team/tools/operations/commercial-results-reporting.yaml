@@ -40,10 +40,10 @@ operations:
         required: always
         note: "Flagged until decided: what customer data may be used is open (contract open question 6)."
       - fact: "Billing and revenue data"
-        from: "open"
-        personal_data: false
-        required: open
-        note: "No capability or context-map row brings it to the team (contract open question 2)."
+        from: "mgmt:subdomain/revenue-collection-billing-operations"
+        personal_data: true
+        required: conditional
+        note: "For the team's own product only, as collected by the billing service, read-only; not the booked revenue. On the row Revenue collection & billing operations to Business analytics (third open register pt3-048, round 3). Customer personal data only as Business Support's privacy policy allows; flagged until that policy is applied. No cross-domain contract or event is written yet, so nothing is consumed here."
       - fact: "The team's agreed sales targets and marketing goals"
         from: "pt:subdomain/sales-customer-contracts"
         personal_data: false
@@ -67,13 +67,12 @@ operations:
         to: "pt:subdomain/business-analytics"
         personal_data: false
     preconditions: [1, 2]
-    guarantees: [1, 2, 3, 4, 5, 6]
+    guarantees: [1, 2, 3, 4, 5, 6, 7]
     errors:
       - "pt.not-ready.analysis-method-not-recorded"
       - "pt.not-ready.analytics-data-not-prepared"
       - "pt.undecided.commercial-results-content-undefined"
       - "pt.undecided.commercial-results-period-undefined"
-      - "pt.undecided.billing-and-revenue-data-source-undefined"
       - "pt.undecided.customer-data-use-in-analysis"
     permission: "pt:permission/commercial-results-reporting/record-commercial-results-report"
     callers:
@@ -82,7 +81,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1, 2, 4, 5 and 6: what the report holds, the source of billing and revenue data, the periods, the reporting standard and customer data."
+    open_note: "Contract open questions 1, 4, 5 and 6: what the report holds, the periods, the reporting standard and customer data. Settled (third open register pt3-048): billing and revenue data come from Revenue collection & billing operations on their own row (contract open question 2); its contract and event are still to be written."
 
   - id: "pt:operation/commercial-results-reporting/read-commercial-results-report"
     purpose: "Read the commercial results report for a period: the figures and, apart from them, the commentary."

@@ -50,13 +50,13 @@ Settled by a recorded source:
 - **One counsel relationship** (People Enablement 17). Outside counsel gives the legal answer to every request; a Business Support role instructs it and approves only the fit to Durion's terms. The one relationship is Business Support's advisory one; disputes and inquiries keep their own route (Risk & Compliance 14), and a matter that becomes a claim passes to Disputes & claims (`mgmt-risk-compliance`'s reading, Q-105, second confirmation cycle).
 - **In a capacity shortfall the remedy is the team's choice**, made by consensus before this capability is used (`bss:journey/capacity-shortfall-response`, stage 3, "Choice of remedy": Consensus decision-making, Team capacity planning).
 - **Buying from outside is allowed within limits**, and the limits are the Management Team's (domain map, Scope decisions, "Buying services from outside"; Decisions from review, "Who sets the limits ...?"). The limits have no values.
-- **Business Support buys, in or out of a capacity shortfall** (Service Management 1; Q-105, second confirmation cycle, 10 December 2026): outside counsel for its own legal work (advice, drafting and IP work) is bought from its own team budget (Team budget & profit-share allocation), against the published outside-buying limit, through a purchase stage (sourcing advice on request, contract, signature routing) before the engagement. Procurement Advisory gives sourcing options advice, quote comparison and vendor selection guidance on request; it buys nothing and confirms no spend. Which role buys is role question bss-014.
+- **Business Support buys, in or out of a capacity shortfall** (Service Management 1; Q-105, second confirmation cycle, 10 December 2026): outside counsel for its own legal work (advice, drafting and IP work) is bought from its own team budget (Team budget & profit-share allocation), against the published outside-buying limit, through a purchase stage (sourcing advice on request, contract, signature routing) before the engagement. Procurement Advisory gives sourcing options advice, quote comparison and vendor selection guidance on request; it buys nothing and confirms no spend. *Which role buys* (The Board, R-02, bss3-070, third open register, 10 December 2026): the Regulatory advisor decides that outside counsel is needed and buys it.
+- **No separate limit for Business Support** (The Board, P-05, bss3-053, third open register; draft). The Management Team's outside-buying limit applies (P-31: one purchase up to 10% of the team's approved yearly budget, with a dollar cap The Board sets at the first operating budget); above it, the above-limit route applies, where the CEO decides and the Corporate secretary records the exception (R-31).
 - **A firm that does not deliver in a shortfall** returns the matter to the choice of remedy, stage 3 of the capacity journey (Service Management 2).
 
 Not settled; each is an open question:
 
-- Which role buys (role question bss-014).
-- The fee is above the outside-buying limit.
+- How a fee above the outside-buying limit is carried through the above-limit route (P-05 sends it there; no operation or row is designed here).
 - The firm cannot deliver, or delivers late, outside a capacity shortfall.
 - The brief would carry something that identifies a person.
 - The firm's advice and the third-party expert service's advice differ.

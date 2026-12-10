@@ -118,7 +118,7 @@ For the steward:
 Parked (numbers follow the entry):
 
 1. What "commercial results" hold.
-2. Where billing and revenue data for the report comes from. Needs agreement from `mgmt-finance-investor-relations`.
+2. Settled (third open register pt3-048, round 3, consent of `mgmt-finance-investor-relations`, `bss-data-management-security`, `bss-financial-advisory` and `pt-go-to-market`, 10 December 2026): billing and revenue data come from Revenue collection & billing operations on their own one-way row to Business analytics, read-only, for the team's own product only, and not as booked revenue (guarantee 7). Still open: the cross-domain contract and event for the row; and, as a note for Business Support's privacy policy, that payment card data does not pass on this row.
 4. The reporting period and how often.
 5. Whether the report must follow Business Support's reporting standards. Needs agreement from `bss-marketing-analytics-enablement`.
 6. Customer data and personal data in the report; no law is stated. Needs agreement from `bss-data-management-security`.

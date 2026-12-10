@@ -61,8 +61,10 @@ Promises the team that every rule found is classified as one of four kinds, that
 3. Every drafted external constraint names the jurisdiction it applies in, and none is presented as applying everywhere (scenario "An external constraint names the jurisdiction it applies in").
 4. A rule that states how the software is built is not drafted as a policy or an invariant; it is set apart as a technical choice, linked to the business decision it implements (scenario "A technical choice is kept apart from business meaning").
 5. Each drafted state model names states, allowed transitions, guards and triggers, in terms of business meaning (scenario "A state model is drafted for an important lifecycle").
-6. Nothing drafted here is approved meaning or a rule of the product, and the capability approves none; the meaning is approved in Catalog stewardship & change control under the team's decision rights, the first model by team consensus (scenario "A rule found is classified by its kind and drafted for approval"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`; Product Ontology 1).
+6. Nothing drafted here is approved meaning or a rule of the product, and the capability approves none; the meaning is approved in Meaning approval under the team's decision rights, the first model by team consensus (scenario "A rule found is classified by its kind and drafted for approval"; `pt:catalog/policy/evidence-becomes-knowledge-only-through-the-catalog`; Product Ontology 1, cited as settling this guarantee by the third open register, pt3-045 open question 7).
 7. The decision behind each drafted business rule goes to Model decision record as a Domain Decision Record; a technical choice set apart goes to Product engineering's ADR set, and the two link both ways (scenario "A rule's decision is recorded as a Domain Decision Record"; Product Ontology 3).
+8. When the product's documents, code or stories state the same rule differently, each version is listed as a gap on the draft rule and none is chosen on an assumption; the conflict goes to the steward only where its answer changes a journey's stages, a capability's owner or a specification's outcome (guide 8, step 16) (scenario "Conflicting versions of a rule are listed as gaps"; third open register, pt3-043.6 and pt3-045 open question 3, 10 December 2026; Product Ontology 17).
+9. A rule that depends on the US state or the country is drafted as one rule with a variant per jurisdiction, each naming its jurisdiction: US federal or state first, then Canada. No state is assumed; a state not yet known is listed as an open question on the rule (scenario "A rule that depends on where it applies is drafted with a variant per jurisdiction"; third open register, pt3-045 open question 5, 10 December 2026).
 
 ## Error behaviour
 
@@ -76,8 +78,6 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | A technical choice is to be drafted as a policy or an invariant | `pt.not-permitted.technical-choice-not-a-catalog-rule` (new) | Nothing is drafted as a catalog rule (guarantee 4) | Set it apart as a technical choice |
 | A draft is to be approved here, or used as a rule of the product | `pt.not-permitted.rule-draft-is-not-approved-meaning` (new) | Nothing is approved (guarantee 6) | Take the draft to Meaning approval |
 | A draft or a classified rule is asked for and none exists | `pt.not-found.rule-draft-not-found` (new) | Nothing is changed | Check which rule is meant |
-| The product's documents, code or stories state the same rule differently | `pt.undecided.conflicting-rule-sources` (new) | No version of the rule is drafted on an assumption | Stop and raise the open question (open question 3) |
-| A rule depends on the US state or the country involved and no rule says how it is drafted | `pt.undecided.location-dependent-rule-drafting` (new) | The location is left as an open question in the draft | Stop and raise the open question (open question 5) |
 
 ## Rules enforced
 
@@ -109,7 +109,7 @@ Report only; proposed, not in a graph. Edges to capabilities of `pt:journey/exis
 
 1. *Decided* (Product Ontology 3): yes, as a Domain Decision Record (guarantee 7).
 2. *Decided* (Product Ontology 1): under the team's decision rights; the first model by team consensus.
-3. What follows when the documents, the code and the stories state a rule differently; guide 8 proposes putting a conflict to the steward only when its answer changes a journey, an owner or an outcome.
+3. *Decided* (third open register, pt3-043.6 and pt3-045, 10 December 2026): each version is listed as a gap and none is chosen on an assumption; the conflict goes to the steward only under guide 8 step 16 (guarantee 8). `pt.undecided.conflicting-rule-sources` retires with no replacement.
 4. *Decided* (Product Ontology 3; second confirmation cycle, 10 December 2026, Q-057): technical choices are recorded in Product engineering's ADR set; a choice set apart here passes inside the domain to Model decision record and reaches Product engineering on the row "Domain modeling & context mapping | Product engineering | Links between Domain Decision Records and ADRs, both ways". `pt.undecided.technical-choice-destination` is retired with no replacement.
 5. How a rule that depends on the US state or the country involved is drafted (guide 7, *Proposed*).
 6. Whether the row "specification & contract templates" carries the ADR and DDR practice. *Decided* (second confirmation cycle, Q-055): the method for agents' candidate rules reaches the domain on the row "domain agent methods" to Knowledge acquisition & practitioner research and is consumed by `propose-rule-classification`; no row to Catalog stewardship & change control is added.

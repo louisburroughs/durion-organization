@@ -96,27 +96,10 @@ Feature: Deadlock escalation
     Then it is not escalated
     And it is taken to where it is reserved
 
-  # Open register, tech-066; second-register confirmation 6; open-register-2 Q-087 (The Board's answer C-06).
-  Scenario: A matter the team still cannot agree after an escalation's outcome is sent to the board through Governance
-    Given an escalation's outcome has returned a matter to the team as direction and is recorded
-    And the team has sought consensus on the matter again and still not reached it
-    When the team sends the matter on with each member's position
-    Then the matter goes to Governance, which puts it to the board
-    And there is no second escalation
-    And nothing is decided for the team and the status quo stands until the board answers
-
-  # Open-register-2 Q-086, option B; The Board's answer C-02 (10 December 2026).
-  Scenario: The board's answer binds the team and is recorded as the board's answer
-    Given the team has sent a matter it could not agree to the board through Governance
-    When the board's answer comes back through Governance
-    Then the team records it as the board's answer, apart from its own consensus
-    And the answer binds the team
-
-  # The Board's answer C-32 (10 December 2026): on a hiring decision the board's answer is direction (the 5 December 2026 rule stands).
-  Scenario: The board's answer on a hiring decision is direction and nobody is handed over on it alone
-    Given the team has sent a hiring decision it could not agree to the board through Governance
-    When the board's answer comes back through Governance
-    Then the team records it as the board's answer, apart from its own consensus
-    And the answer is direction and does not bind the team to take on the person
-    And no vacancy is opened and nobody is handed over for employment on the answer alone
-    And the team must still reach consensus itself
+  # The Board, E-0 and E-3 (third open register, 10 December 2026). Replaces the three scenarios on sending a matter
+  # to the board and on the board's answer (tech-066; Q-086; Q-087; C-02; C-06; C-32 as far as it concerned the board).
+  Scenario: The team never sends a matter to The Board
+    Given the team has escalated a matter to the Management Team
+    When members of the team disagree with the Management Team's decision
+    Then nothing is sent from the team to The Board
+    And The Board weighs in only if the Management Team cannot reach consensus, which is recorded on the Management side
