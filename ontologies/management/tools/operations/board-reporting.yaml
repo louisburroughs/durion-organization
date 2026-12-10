@@ -303,6 +303,15 @@ operations:
     open: true
     open_note: "Added by open register 2, mgmt2-043, from open register mgmt-087 (contract guarantee 8). The form of the notice is not recorded, and which role sends it is a role question (candidate roles only)."
 
+events:
+  - id: "mgmt:event/risk-appetite-reporting/risk-appetite-reporting"
+    direction: consumes
+    fact: "The approved report of the aggregate risk position against the risk appetite"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-governance-risk-appetite-reporting"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/board-reporting/propose-board-pack"
+
 open_questions:
   - "No events are defined: no cross-domain contract exists for any hand-over of this capability. The row Enterprise risk to Governance (risk appetite reporting) is Enterprise risk's to write; the board is an external party."
   - "The capital allocation, borrowing and capital-raise terms are matters for the board after the Management Team's consensus (Finance & Investor Relations 2)."

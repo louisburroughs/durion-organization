@@ -215,6 +215,15 @@ operations:
     open: true
     open_note: "The executed assignment is recorded in the one IP record kept in Intellectual property support for Product portfolio management (Strategy & Governance 13; conflict 11). Which listed signatory signs is open (contract open question 2). The mode's rule puts an approval on this recording."
 
+events:
+  - id: "bss:event/ip-assignment-preparation/prepared-ip-assignment-for-approval"
+    direction: consumes
+    fact: "The prepared IP assignment"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "bss:subdomain/intellectual-property-support"
+    operation: "mgmt:operation/ip-ownership-and-assignment-approval/propose-ip-assignment-check"
+
 open_questions:
   - "No event is written: no cross-domain contract carries the decision back to Intellectual property support, and the row 'IP assignments for approval' is Business Support's to expose."
   - "The prepared assignment is an input fact from Business Support; no operation here receives, changes or redrafts it."

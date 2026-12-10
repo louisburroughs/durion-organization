@@ -152,8 +152,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
-
+events:
+  - id: "mgmt:event/investor-feedback-handling/investor-feedback"
+    direction: consumes
+    fact: "Investor feedback"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/existing-investor-relations-to-strategy-investor-feedback"
+    counterpart: "mgmt:subdomain/existing-investor-relations"
+    operation: "mgmt:operation/investor-feedback-intake/record-investor-feedback"
 open_questions:
   - "No event is defined: the row from Existing investor relations to Strategy is owned on the other side and has no cross-domain contract; nothing is emitted from Strategy on a row."
   - "The hand-over of investor feedback is an input fact from another domain, not a command with an approval."

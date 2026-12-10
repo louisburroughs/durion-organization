@@ -239,6 +239,15 @@ operations:
     open: true
     open_note: "Who may read a claim record, which can identify the other party, is not recorded (entry, open question 9)."
 
+events:
+  - id: "mgmt:event/payment-dispute-handling/chargeback-handed-back"
+    direction: consumes
+    fact: "A chargeback handed back, with its evidence"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/revenue-collection-billing-operations-to-disputes-claims-chargebacks-the-billing-provider-hands-back"
+    counterpart: "mgmt:subdomain/revenue-collection-billing-operations"
+    operation: "mgmt:operation/lawsuit-and-claim-intake/propose-claim-record"
+
 open_questions:
   - "No operation records a decline: a prepared record or request that is not accepted does not stand and is proposed again (mgmt.declined.claim-intake-not-accepted)."
   - "No operation asks for a legal hold to be released: who asks and who decides is open (contract open question 4)."

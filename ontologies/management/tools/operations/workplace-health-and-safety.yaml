@@ -199,6 +199,15 @@ operations:
     open: true
     open_note: "The level of aggregation that keeps a person unidentifiable is not decided (entry open question 7). Passing the trends to Enterprise risk is aggregate people-risk reporting's, which has no contract yet."
 
+events:
+  - id: "mgmt:event/health-and-safety-obligation-tracking/health-and-safety-obligations-published"
+    direction: consumes
+    fact: "The health and safety obligations, as published"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-organizational-well-being-health-and-safety-obligations"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "mgmt:operation/workplace-health-and-safety/record-follow-up"
+
 open_questions:
   - "No event is defined: the context-map rows to Compliance and to Enterprise risk have no cross-domain contract (contract Links)."
   - "No operation requests a device: no context-map row links Organizational well-being and Workplace technology & support; the need is recorded in the follow-up (contract open question 2)."

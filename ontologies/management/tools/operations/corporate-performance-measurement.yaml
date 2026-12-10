@@ -173,8 +173,14 @@ operations:
     open: true
     open_note: "Whether Existing investor relations or Business Support roles may read the measures is open: journeys use them there and no context-map row carries them (contract open question 2)."
 
-events: []
-
+events:
+  - id: "bss:event/goal-and-measure-setting-methods/goal-and-measure-method-approved"
+    direction: consumes
+    fact: "The goal and measure-setting method"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/business-analytics-methods-training-to-strategy-analytics-methods-training"
+    counterpart: "bss:subdomain/business-analytics-methods-training"
+    operation: "mgmt:operation/corporate-performance-measurement/propose-measure"
 open_questions:
   - "No event is defined: the hand-over to Board reporting stays inside the Strategy & Governance domain, and no cross-domain contract carries the measures or the financial actuals."
   - "The primary mode is deterministic; choosing and baselining a measure fall under the secondary mode (AI-assisted), so approve-measure carries a human approval although the primary mode asks for none."

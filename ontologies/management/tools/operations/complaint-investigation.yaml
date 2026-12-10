@@ -202,6 +202,21 @@ operations:
     open: false
     open_note: ""
 
+events:
+  - id: "mgmt:event/code-of-conduct-stewardship/code-in-force-for-investigations"
+    direction: consumes
+    fact: "The code of conduct in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-employment-separation-code-of-conduct"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/complaint-investigation/record-findings"
+  - id: "mgmt:event/management-member-complaint-intake/complaint-about-a-management-team-member"
+    direction: consumes
+    fact: "A complaint about a Management Team member below C-level, for investigation"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-employment-separation-complaints-about-management-team-members"
+    counterpart: "mgmt:subdomain/governance"
+    operation: "mgmt:operation/complaint-investigation/record-findings"
 open_questions:
   - "No event is defined. The complaint arrives from Governance on a context-map row whose cross-domain contract Governance has not written; the findings for the C-level executives have no row (contract open question 2)."
   - "No operation chooses another investigator when the investigator is the subject (contract open question 1)."

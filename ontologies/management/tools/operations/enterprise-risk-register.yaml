@@ -185,7 +185,41 @@ events:
     cross_domain_contract: "tech:catalog/contract/architecture-decision-practice-adrs-to-enterprise-risk-technical-risk"
     counterpart: "tech:subdomain/architecture-decision-practice-adrs"
     operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
-
+  - id: "mgmt:event/cash-flow-and-treasury-management/financial-exposure-reported"
+    direction: consumes
+    fact: "Financial exposure"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-enterprise-risk-financial-exposure"
+    counterpart: "mgmt:subdomain/capital-planning"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/aggregate-people-risk-reporting/aggregate-people-risk-reported"
+    direction: consumes
+    fact: "The approved people-risk report"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/organizational-well-being-to-enterprise-risk-aggregate-people-risk"
+    counterpart: "mgmt:subdomain/organizational-well-being"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "mgmt:event/team-failure-determination/product-and-delivery-risk-passed"
+    direction: consumes
+    fact: "The product and delivery risk"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-enterprise-risk-product-and-delivery-risk"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "bss:event/policy-non-conformance-handling/open-risk-reported"
+    direction: consumes
+    fact: "The risk a team's shortfall against a security or privacy policy leaves open, as rated in an approved assessment"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
+  - id: "bss:event/security-risk-assessment/security-risk-rated"
+    direction: consumes
+    fact: "That a security risk has been rated and its assessment approved"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/security-policy-risk-to-enterprise-risk-security-risk"
+    counterpart: "bss:subdomain/security-policy-risk"
+    operation: "mgmt:operation/enterprise-risk-register/record-risk-report"
 open_questions:
   - "Events consumed (confirmations of 10 December 2026, point 23): the Product Team's report after customer data loss without a security breach and its AI-agent risk report (both from SRE, each keeping its own route, open register pt-029), and the Technical Team's technical risk report; all three are inputs of record-risk-report. Not consumed: `pt:event/release-deployment/delivery-risk-reported`, because its contract `pt:catalog/contract/devops-to-enterprise-risk-delivery-risk` is retired and delivery risk reaches the register inside the team's approved report from `pt:capability/release-planning-and-rollback` (confirmation 10); the Product Team's `team-risk-reporting` emits no event yet for its approved report. The register summary to Product portfolio management (Strategy & Governance 11) has no event: no cross-domain contract exists for its row yet."
   - "The mode allows no separate command for the review: it is carried as the after-effect approval of record-risk-report. Whether a correction is a new report or an operation of its own is for the Technical Team's method and the steward."

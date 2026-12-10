@@ -275,7 +275,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/product-portfolio-management-to-capital-planning-investment-cases"
     counterpart: "mgmt:subdomain/capital-planning"
     operation: "mgmt:operation/investment-case-management/hand-over-investment-case"
-
+  - id: "mgmt:event/capital-allocation/funding-envelopes-set"
+    direction: consumes
+    fact: "The funding envelope for each product and team"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
+    counterpart: "mgmt:subdomain/capital-planning"
+    operation: "mgmt:operation/investment-case-management/propose-investment-case"
+  - id: "mgmt:event/capital-allocation/funding-request-part-given"
+    direction: consumes
+    fact: "Capital planning's part in the answer on a team's funding request"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/capital-planning-to-product-portfolio-management-funding-envelopes"
+    counterpart: "mgmt:subdomain/capital-planning"
+    operation: "mgmt:operation/investment-case-management/decide-funding-request"
 open_questions:
   - "What workforce planning takes from the portfolio (the cases, their capacity element or a separate capacity request) is open; no operation or event hands anything to Talent acquisition."
   - "Product results come from a Product Team and funding envelopes from Capital planning; both are named as input facts, and no cross-domain contract on those rows exists yet."

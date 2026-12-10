@@ -157,7 +157,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
     counterpart: "bss:subdomain/product-economics-profit-participation"
     operation: "mgmt:operation/calculated-allocation-confirmation/decline-calculated-allocation"
-
+  - id: "bss:event/profit-participation-calculation/calculated-allocation-returned"
+    direction: consumes
+    fact: "The calculated allocation: a team's share as calculated under the rules, returned"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/accounting-financial-reporting-to-product-economics-profit-participation-profit-participation-rules"
+    counterpart: "bss:subdomain/product-economics-profit-participation"
+    operation: "mgmt:operation/calculated-allocation-confirmation/check-allocation-against-books"
 open_questions:
   - "Settled (second open register, mgmt2-006, bss2-020): calculated-allocation-confirmed carries the confirmed outcome only and is consumed by bss:operation/profit-participation-calculation/issue-profit-participation; calculated-allocation-declined carries the decline and its reason and is consumed by bss:operation/profit-participation-calculation/propose-profit-participation to start the recalculation."
   - "No operation recalculates a figure or takes a team's dispute of an issued figure: the first is Business Support's and the second goes first to Product economics & profit participation (Financial Advisory 9)."

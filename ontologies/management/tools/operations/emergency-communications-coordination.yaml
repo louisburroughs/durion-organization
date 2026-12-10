@@ -212,7 +212,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/brand-corporate-communications-to-customer-support-emergency-messages"
     counterpart: "pt:subdomain/customer-support"
     operation: "mgmt:operation/emergency-communications-coordination/publish-emergency-message"
-
+  - id: "mgmt:event/emergency-declaration-and-coordination/emergency-declared-for-communications"
+    direction: consumes
+    fact: "That an emergency is declared"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-brand-corporate-communications-declared-emergencies"
+    counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/emergency-communications-coordination/propose-emergency-messages"
 open_questions:
   - "Corporate communications already emits the same fact on the same cross-domain contract (mgmt:event/corporate-communications/emergency-message-approved); which capability carries emergency messages is open (contract open question 4)."
   - "No event carries messages to and from Compliance's check: no context-map row. Breach notices are approved in Privacy & data protection (Data Management & Security 7)."

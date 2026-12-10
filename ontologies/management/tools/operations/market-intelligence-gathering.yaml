@@ -135,8 +135,14 @@ operations:
     open: true
     open_note: "Whether a Product Team role may read it is open: a Product Team journey uses the capability and no context-map row carries it (contract open question 2)."
 
-events: []
-
+events:
+  - id: "bss:event/analytics-method-library/analytics-method-published"
+    direction: consumes
+    fact: "Published analytics method"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/business-analytics-methods-training-to-strategy-analytics-methods-training"
+    counterpart: "bss:subdomain/business-analytics-methods-training"
+    operation: "mgmt:operation/market-intelligence-gathering/record-market-intelligence"
 open_questions:
   - "No event is defined: the external parties connect through an anti-corruption layer with no cross-domain contract, and the output stays inside Strategy."
   - "The contract has no precondition, so no operation lists one."

@@ -203,7 +203,13 @@ events:
     cross_domain_contract: "tech:catalog/contract/component-sourcing-build-or-buy-to-procurement-selection-of-vendors-every-product-depends-on"
     counterpart: "tech:subdomain/component-sourcing-build-or-buy"
     operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
-
+  - id: "bss:event/contract-drafting/shared-vendor-contract-draft"
+    direction: consumes
+    fact: "The approved draft contract"
+    personal_data: true
+    cross_domain_contract: "bss:catalog/contract/contract-support-to-procurement-contract-drafting-for-shared-vendors"
+    counterpart: "bss:subdomain/contract-support"
+    operation: "mgmt:operation/shared-vendor-contract-ownership/record-shared-vendor-contract"
 open_questions:
   - "The signed contract is an input fact, not a command from another team: no context-map row carries it from signature to Procurement, so no event is defined for it."
   - "No operation hands contract facts to Disputes & claims or escalates with the vendor: no context-map row or rule exists to write them from (contract open questions 2 and 6). The end of the contract is recorded by record-shared-vendor-contract-end (open register 2, mgmt2-051; guarantees 8 and 12)."

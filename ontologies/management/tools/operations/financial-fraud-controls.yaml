@@ -196,6 +196,15 @@ operations:
     open: true
     open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 9). The item that is released reaches Payables, or the area where it arose (the contract names the subdomain where the transaction arose). The operation shows a person's confirmation before an outward effect, which mgmt-082(b) shows as an ai-led-human-approved secondary mode; the capability's graph mode has none (see the notes, Open points)."
 
+events:
+  - id: "mgmt:event/fraud-prevention-strategy/strategy-published"
+    direction: consumes
+    fact: "The fraud-prevention strategy, or its revision"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-accounting-financial-reporting-fraud-prevention-strategy"
+    counterpart: "mgmt:subdomain/compliance"
+    operation: "mgmt:operation/financial-fraud-controls/record-transaction-check"
+
 open_questions:
   - "No operation changes a control: who may change one, and whether Compliance agrees, is not recorded (mgmt.undecided.fraud-control-change-authority has no operation that raises it). Under the mode's rule such a command would have to be unattended, and nothing says an AI may change a control by itself."
   - "A held transaction is released by issue-held-transaction-release (Finance & Investor Relations 9: hold, never reject; a role other than the requester releases; open register item mgmt-040). Its permission is added with scripts/generate_tools.py."
