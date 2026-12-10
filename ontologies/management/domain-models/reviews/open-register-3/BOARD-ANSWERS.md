@@ -40,3 +40,7 @@ owner: Management Team
 | R-22 | mgmt3-099 | Who records a Standards consensus decision | Standards steward, with the CTO's agreement; the consensus facilitator contributes the team record (recommended) |
 | R-23 | mgmt3-100 | Who agrees the Management Team's share of corporate profits | The board; budget steward prepares, Financial controller supplies figures (recommended) |
 | R-24 | mgmt3-101 | Who takes a member's resignation | Each team's membership role; the Employment and separation officer receives it on the employment side (recommended) |
+| R-25 | mgmt3-102 | Who takes a complaint from intake to investigation | Employee relations investigator, never someone named in the complaint (recommended) |
+| R-26 | mgmt3-103 | Product Team contact for Standards exceptions, AI-agent risk reports and model-provider notices | Split by task: Governance liaison sends exception requests (Product engineer prepares); Work coordinator sends the risk report (SRE contributes); provider notices by task (recommended) |
+| R-27 | mgmt3-104 | Who carries out a legal hold and approves a record-preservation instruction in the finance system | **The Financial controller approves and carries it out, unless Accounting may be implicated; then the Records manager places the hold** (The Board's choice; not the recommended option) |
+| R-28 | mgmt3-105 | Who records an adoption in the Technical Team's register | The adopting team: Product engineer in a Product Team; Workplace technology administrator for corporate adoptions (recommended) |
