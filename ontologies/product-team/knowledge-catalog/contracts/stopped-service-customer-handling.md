@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-33, P-34)
 ---
 
 # Stopped-service customer handling: capability contract
@@ -111,6 +112,6 @@ Edges within `mgmt:journey/non-payment-stop-and-resume` only.
 2. The steps a customer takes to restore service; billing holds them and none is published to the team.
 3. No context-map row carries the plan and subscription state from Pricing & subscriptions to Customer support. Needs agreement from `pt-go-to-market`.
 4. Settled for a dispute of the stop (steward survey, Finance & Investor Relations 6): it goes to Revenue collection & billing operations. No context-map row carries it yet.
-5. Whether customer success acts on a stopped account. When a stopped subscription passes to off-boarding is settled (Finance & Investor Relations 6: after a set period, once Revenue collection & billing operations ends it); the period is not set.
+5. Whether customer success acts on a stopped account. When a stopped subscription passes to off-boarding is settled (Finance & Investor Relations 6: after a set period, once Revenue collection & billing operations ends it), and the period is set as draft: 90 days, with reminders at 30 and 60 days (open register 3, P-34). Still open: how the period is published to the team; until it is, `pt.undecided.off-boarding-after-non-payment` stands and no end date is told. The code retires once the period is published (for the Product Team steward).
 6. Whether a service credit or refund may be considered for a stopped account.
 7. What is kept of the enquiry and answer, who may read it and for how long. What the law requires (US federal and the states involved, not listed; Canada federal and provincial) has no source in the RAG.

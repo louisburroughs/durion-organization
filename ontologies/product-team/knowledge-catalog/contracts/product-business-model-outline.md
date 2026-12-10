@@ -92,7 +92,7 @@ Not reported: an edge from Opportunity assessment (reported in that contract as 
 - Specification: [`../specifications/product-business-model-outline.feature`](../specifications/product-business-model-outline.feature)
 - Rules: none in the catalog
 - Decisions: none recorded for this capability.
-- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-product-portfolio-management-proposals`](new-product-ontology-proposals-to-product-portfolio-management-proposals.md) carries the outline as part of the proposal.
+- Cross-domain contracts it relies on: [`new-product-ontology-proposals-to-product-portfolio-management-proposals`](new-product-ontology-proposals-to-product-portfolio-management-proposals.md) carries the outline as part of the proposal; [`bss:catalog/contract/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice`](../../../business-support/knowledge-catalog/contracts/pricing-budgeting-expense-advisory-to-new-product-ontology-proposals-pricing-advice.md) carries the pricing advice request and the advice back (bss3-032).
 
 ## Open questions
 

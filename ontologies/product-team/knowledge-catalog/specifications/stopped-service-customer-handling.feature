@@ -8,9 +8,10 @@
 #          ontologies/product-team/domain-models/journey-map.md (Answering a customer whose service is stopped for non-payment),
 #          ontologies/management/domain-models/journey-map.md (Stopping and resuming service for non-payment, stage 4 and outcome)
 # rules: pt:catalog/policy/subscription-fees-by-card-on-file-or-prepayment
-# decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6)
+# decisions: ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 6);
+#            ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-34: 90 days, draft)
 # Not covered, because undecided: the steps a customer takes to pay; whether customer success acts on a
-# stopped account; the set period after which a stopped subscription ends; whether a credit or refund may be
+# stopped account; how the 90-day period is published to the team; whether a credit or refund may be
 # considered for a stopped account.
 # See Open questions in capabilities/stopped-service-customer-handling.md.
 Feature: Stopped-service customer handling

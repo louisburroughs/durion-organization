@@ -13,6 +13,7 @@ sources:
   - tech:catalog/contract/sandbox-provisioning
   - tech:catalog/contract/customer-off-boarding-automation-tooling
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-78, tech3-061; A6)
 ---
 
 # Non-production isolation

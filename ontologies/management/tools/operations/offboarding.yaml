@@ -65,7 +65,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the departure is established by one of the recorded ways of leaving; never the resignation itself."
     open: true
-    open_note: "A retirement follows the resignation route (steward survey Human Resources 2). From whom a death reaches offboarding is open (contract Inputs), and the rows that carry a resignation have no cross-domain contract."
+    open_note: "A retirement follows the resignation route (steward survey Human Resources 2). From whom a death reaches offboarding is open (contract Inputs). Each team's resignation arrives under that team's cross-domain contract (events below); the Employment and separation officer receives it (R-24)."
 
   - id: "mgmt:operation/offboarding/hand-over-ending-of-pay-and-benefits"
     purpose: "Pass the ending of a leaving person's pay and benefits to Payroll & benefits."

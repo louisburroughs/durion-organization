@@ -68,7 +68,7 @@ It promises nothing about how or when the Management Team decides, or against wh
 | A decision is to be recorded and no proposal has been submitted | `pt.not-ready.venture-proposal-not-submitted` | Nothing is held as a venture decision | Submit the proposal first |
 | A proposal is looked for and none exists | `pt.not-found.venture-proposal-not-found` | Nothing is returned as a proposal | Check whether one was prepared |
 | A submitted proposal is to be withdrawn, or a declined one submitted again | `pt.undecided.venture-proposal-withdrawal-or-resubmission` | Open: the submitted proposal and any decision stay as they are | Stops and raises the open question (open question 4) |
-| The caller asks whether the proposal meets the incubation criteria | `pt.undecided.incubation-criteria-undefined` | Open: no criteria exist | Stops and raises the open question (domain map, open question 5) |
+| The caller asks whether the proposal meets the incubation criteria, or for their figures | `pt.undecided.incubation-criteria-undefined` (narrowed by P-56, pt3-061: the form is decided, the figures are not) | Open: no figure is assumed. Product portfolio management sets the envelope, time box and milestones when it authorizes a venture; a proposal is not judged against them here | Stops and raises the open question (domain map, open question 5) |
 
 A decline by the Management Team is not an error of this capability: it is an outcome, held under guarantee 4. Its code, if any, belongs to the contract for `mgmt:capability/new-venture-authorization`.
 

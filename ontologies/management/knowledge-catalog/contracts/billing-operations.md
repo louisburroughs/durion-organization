@@ -66,7 +66,7 @@ Promises a Product Team and the corporation that every fee due on a subscription
 4. A payment that is not collected is detected and passed on for follow-up, and the fee is never left owing on customer credit ("A payment that is not collected is found and no credit is given"; policy, point 4).
 5. Sales tax on a billed fee is handled by the billing provider ("Sales tax on a billed fee is handled by the billing provider"; policy, point 5).
 6. Billing does not attribute revenue to a team, stop or resume service, or record anything in the books: those are other capabilities' (entry, Where it sits; no scenario).
-7. A first fee the customer starts within the approved offering is collected with no person present; no separate cap is required. A start outside the approved offering, and, where the owner of billing has set the optional cap in billing service configuration, a charge above it, are held for a person to confirm ("A start outside the approved offering goes to a person"; point 3).
+7. A first fee the customer starts within the approved offering is collected with no person present. The cap on such an unattended first fee is the highest first-period price in the approved offering, with no fixed dollar figure (The Board, P-30, third open register item mgmt3-074, 10 December 2026, draft). A start outside the approved offering, and a first fee above the cap, are held for a person to decide ("A start outside the approved offering goes to a person"; "A first fee above the highest first-period price is held for a person"; point 3; P-30).
 
 ## Error behaviour
 

@@ -13,6 +13,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 25)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-056)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-025)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-26, P-47, P-58, P-59)
 ---
 
 # Corporate bonus rule setting
@@ -61,7 +62,7 @@ The rules are decided and in force, and available to Payroll & benefits and to t
 
 ## Open questions
 
-1. The content of the rules (pt-051, policy content).
-2. *Settled in part* (10 December 2026, open register 2, mgmt2-056): Management Team consensus decides the rules; the board approves only the profit rules the Management Team is paid under. How often they are reviewed stays open (mgmt2-057, policy content).
+1. *Draft content set* (The Board, P-58, with P-47 and P-59): see Exceptions. Evidence still needed (US state wage law; Canadian provincial rules).
+2. *Settled* (open register 2, mgmt2-056; open register 3, P-26): Management Team consensus decides the rules; the board approves only the profit rules the Management Team is paid under; they are reviewed yearly.
 3. *Settled* (9 December 2026, CONFIRMATIONS point 25): the accountable role is the Governance rules steward (a candidate role).
 4. Whether `mgmt-finance-investor-relations` reads `profit-participation-rule-setting` as covering any of this; I keep them apart.

@@ -70,7 +70,7 @@ It promises nothing about whether the idea meets incubation criteria, which are 
 | The assembled case is declined at approval | `pt.declined.opportunity-assessment-not-accepted` | The draft does not stand | Change the case and propose it again |
 | The idea falls within the existing product's scope | `pt.declined.idea-within-existing-product-scope` | No assessment for a proposal is approved (guarantee 3) | Treat the idea as an improvement of the existing product (Product roadmap & improvement). Open: how it gets there |
 | An assessment is looked for and none exists for the idea | `pt.not-found.opportunity-assessment-not-found` | Nothing is returned as an assessment | Have one prepared |
-| The caller asks whether the idea meets the incubation criteria | `pt.undecided.incubation-criteria-undefined` | Open: no criteria exist | Stops and raises the open question (domain map, open question 5) |
+| The caller asks whether the idea meets the incubation criteria, or for their figures | `pt.undecided.incubation-criteria-undefined` (narrowed by P-56, pt3-061: the form is decided, the figures are not) | Open: no figure is assumed. Product portfolio management sets the envelope, time box and milestones when it authorizes a venture; an idea is not judged against them here | Stops and raises the open question (domain map, open question 5) |
 
 ## Rules enforced
 
