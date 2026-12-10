@@ -51,7 +51,7 @@ Finds a new technology, tool or method outside Durion and investigates it throug
 | --- | --- | --- | --- |
 | 1 | Scouting of the technology | Technology scouting, Model provider watch | Technology researcher, Model provider watcher, Agent tooling engineer |
 | 2 | Selection for the research agenda | Research agenda setting | Technology researcher, Innovation generalizer, Innovation disseminator |
-| 3 | Licence and vendor check for the trial<br>*Gap:* Whether a trial-only licence or evaluation agreement needs the Management Team's Procurement, and within what limit, is not defined (outside-buying limits are a known gap). | Vendor and licence assessment, Licence clearance record keeping, Vendor security requirements guidance (Business Support Team) | Sourcing analyst, Vendor security liaison (Business Support Team) |
+| 3 | Licence and vendor check for the trial | Vendor and licence assessment, Licence clearance record keeping, Vendor security requirements guidance (Business Support Team), Vendor security requirements (Business Support Team) | Sourcing analyst, Vendor security liaison (Business Support Team) |
 | 4 | Preparation of the experiment sandbox | Sandbox provisioning, Non-production isolation | Sandbox steward |
 | 5 | Running of the experiment | Practical experimentation, Agent framework evaluation | Technology researcher, Agent tooling engineer, Mentor |
 | 6 | Recording of findings | Practical experimentation | Technology researcher |
@@ -649,7 +649,7 @@ Takes a new or revised portable generator from design to a release Product Teams
 | --- | --- | --- | --- |
 | 1 | Intake of the input contracts | OpenAPI specification generation, Permissions file tooling | API contract steward, MCP generator maintainer |
 | 2 | Building of the generator | MCP tool catalog generation | MCP generator maintainer |
-| 3 | Check of the permission mapping against security policy | Security policy incorporation, Security policy and standards (Business Support Team) | Standards proposer, MCP generator maintainer, Security risk architect (Business Support Team) |
+| 3 | Check of the permission mapping against security policy | MCP tool catalog generation, Security policy and standards (Business Support Team) | Standards proposer, MCP generator maintainer, Security risk architect (Business Support Team) |
 | 4 | Testing of the generator in a sandbox | Sandbox provisioning, Cross-context validation | MCP generator maintainer, Sandbox steward, Innovation generalizer |
 | 5 | Release and registration of the generator version | Recommendation and adoption register | Component maintainer, MCP generator maintainer |
 | 6 | Generation of the product's MCP tool catalog | MCP catalog generation (Product Team), Agent tool exposure (Product Team) | Contract and tool curator (Product Team), Product engineer (Product Team) |

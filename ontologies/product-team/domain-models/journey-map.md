@@ -48,7 +48,7 @@ Takes a release candidate from planning to a deployed release, or back to the pr
 - **Trigger:** A set of changes is ready to go to customers
 - **Outcome:** The release is running in production, or production is safely rolled back, and those affected know what changed
 - **Comes from:** Delivering a product feature; Fixing a product defect; Remediating a vulnerability
-- **Leads to:** Improvement outcome review (pt-product-evolution); Product launch coordination (pt-go-to-market)
+- **Leads to:** Improvement outcome review (pt-product-evolution); Product launch coordination (pt-go-to-market); Team risk reporting (pt-management)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Takes a release candidate from planning to a deployed release, or back to the pr
 | 4 | Deployment to production | Release deployment | Delivery engineer, Site reliability engineer |
 | 5 | Watch on the release after deployment | Reliability monitoring | Site reliability engineer, Delivery engineer |
 | 6 | Roll-back when the release fails | Release planning and rollback, Incident response | Delivery engineer, Incident coordinator |
-| 7 | Reporting of delivery risk<br>*Gap:* What delivery risk is reported to Enterprise risk, and when, is not defined | Release deployment, Enterprise risk register (Management Team) | Delivery engineer, Enterprise risk officer (Management Team) |
+| 7 | Periodic delivery-risk input to the team's risk report<br>*Gap:* What the periodic delivery-risk input holds, and how often it is sent, is Enterprise risk's policy content (mgmt-103) | Release planning and rollback | Delivery engineer, Work coordinator |
 
 ### Fixing a product defect
 
@@ -117,7 +117,7 @@ Takes a security incident affecting the product from detection to a product cont
 | 3 | Escalation when the incident grows | Security incident escalation (Business Support Team), Emergency referral and response | Security incident responder (Business Support Team), Team governance liaison |
 | 4 | Preservation of evidence and logs<br>*Gap:* No product-side capability for preserving incident evidence | Production AI agent oversight, Legal hold handling (Business Support Team) | Site reliability engineer, Records manager (Business Support Team) |
 | 5 | Recovery and hardening of the product | Backup and restore operation, Live product maintenance, Secure coding | Delivery engineer, Product engineer |
-| 6 | Customer and regulator notice<br>*Gap:* Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known | Breach notification (Business Support Team), Incident intake and reporting | Privacy officer (Business Support Team), Support specialist |
+| 6 | Customer and regulator notice<br>*Gap:* Notice duties depend on the US states (and, if relevant, Canadian provinces) of the affected people; those states are not known | Breach notification (Business Support Team), Customer breach notice delivery | Privacy officer (Business Support Team), Support specialist, Customer success partner |
 | 7 | Joint post-incident review | Post-incident review, Post-incident review (Business Support Team) | Incident coordinator, Security incident responder (Business Support Team) |
 | 8 | Building of the review fixes | Secure coding | Product engineer |
 
@@ -636,7 +636,7 @@ Sets or revises the product's prices and plans within the team pricing limit and
 | 3 | Setting of prices with pricing advice | Price setting, Pricing advice (Business Support Team), Budget and limit guidance (Business Support Team) | Pricing steward, Pricing and budget advisor (Business Support Team) |
 | 4 | Check against the team pricing limit<br>*Gap:* The pricing limit's value is not defined. | Delegated limit setting (Management Team), Delegated limits publication (Business Support Team), Service catalog publication (Business Support Team), Price setting | Pricing steward, Service catalog owner (Business Support Team) |
 | 5 | Team agreement of prices and plans | Consensus decision-making, Team decision record | Consensus facilitator, Pricing steward |
-| 6 | Configuration in the billing service | Agreed price and plan handover, Billing integration operation, Billing service configuration (Management Team) | Pricing steward, Delivery engineer, Billing operations specialist (Management Team) |
+| 6 | Configuration in the billing service | Agreed price and plan handover, Billing service configuration (Management Team) | Pricing steward, Delivery engineer, Billing operations specialist (Management Team) |
 | 7 | Notice and migration of existing subscribers<br>*Gap:* Notice obligations depend on each contract and on the customer's state or province (open). | Subscription order handling, Contract obligation advice (Business Support Team) | Pricing steward, Customer success partner, Contract counsel (Business Support Team) |
 | 8 | Update of revenue expectations | Revenue expectation forecasting | Pricing steward, Team finance steward |
 

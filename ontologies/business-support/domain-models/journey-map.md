@@ -939,7 +939,7 @@ Gives the Management Team the history of which steps were taken on an escalated 
 
 - **Kind:** event
 - **Trigger:** A team escalates an unresolved issue to the Management Team
-- **Outcome:** The Management Team knows which earlier steps (direct discussion, renegotiation, conflict coaching) were taken and can decide its next step
+- **Outcome:** Governance (Management Team) knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can take up the escalation
 - **Comes from:** Consensus facilitation (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Governance (Management Team): escalated deadlock resolution
 
@@ -1212,7 +1212,7 @@ A team that wants outside recruiting help is shown suitable partners and helped 
 | --- | --- | --- | --- |
 | 1 | Intake of the request and the hiring need | Service request intake | Service request coordinator, Recruiting partner liaison, Membership coordinator (Product Team) |
 | 2 | Search for suitable recruiting partners | Recruiting partner search, Sourcing options advice, Recruiting partner performance review | Recruiting partner liaison, Sourcing advisor |
-| 3 | Vendor security and privacy check of candidate-data handling | Vendor security requirements guidance, Data protection impact checks | Vendor security liaison, Privacy officer |
+| 3 | Vendor security and privacy check of candidate-data handling | Vendor security requirements guidance, Vendor security requirements, Data protection impact checks | Vendor security liaison, Privacy officer |
 | 4 | Choice of partner by the team | Vendor selection guidance | Team purchasing coordinator (Product Team), Membership coordinator (Product Team), Vendor relationship advisor |
 | 5 | Negotiation and signature of the partner contract | Recruiting partner engagement support, Contract drafting, Signature routing, Outside service contracting (Product Team) | Recruiting partner liaison, Contract counsel, Delegated contract signatory, Team purchasing coordinator (Product Team) |
 | 6 | Purchase and payment set-up | Team vendor management (Product Team), Product purchasing (Product Team), Purchase submission for payment (Product Team), Team purchase payment (Management Team) | Team purchasing coordinator (Product Team), Payables specialist (Management Team) |
@@ -1454,7 +1454,7 @@ Brings a marketing or analytics programme from an outside training provider into
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Search for a provider and programme | External training programme sourcing, Sourcing options advice | Marketing and analytics trainer, People-practice trainer, Sourcing advisor |
-| 2 | Contract with the provider | Contract drafting, Signature routing, Vendor security requirements guidance | Contract counsel, Delegated contract signatory, Vendor security liaison, People-practice trainer |
+| 2 | Contract with the provider | Contract drafting, Signature routing, Vendor security requirements guidance, Vendor security requirements | Contract counsel, Delegated contract signatory, Vendor security liaison, People-practice trainer |
 | 3 | Adaptation of the programme to Durion's methods | Marketing training delivery, Analytics training delivery | Marketing and analytics trainer, Marketing methods steward, Analytics methods steward |
 | 4 | Review of the provider's results<br>*Gap:* Renewal or ending of the provider arrangement has no capability on the Business Support side for its own vendors. | Vendor performance review guidance, Service satisfaction measurement | Marketing and analytics trainer, Vendor relationship advisor |
 
@@ -1647,7 +1647,7 @@ Applies standard sourcing and vendor advice when People Enablement and a team lo
 | --- | --- | --- | --- |
 | 1 | Receipt of the partner requirements | Recruiting partner search, Sourcing options advice | Recruiting partner liaison, Sourcing advisor |
 | 2 | Comparison of partner offers | Quote comparison | Sourcing advisor, Recruiting partner liaison |
-| 3 | Vendor checks on the partner, including candidate-data security | Vendor selection guidance, Vendor security requirements guidance, Data protection impact checks | Vendor relationship advisor, Vendor security liaison, Privacy officer |
+| 3 | Vendor checks on the partner, including candidate-data security | Vendor selection guidance, Vendor security requirements guidance, Vendor security requirements, Data protection impact checks | Vendor relationship advisor, Vendor security liaison, Privacy officer |
 | 4 | Hand-back for engagement | Recruiting partner engagement support | Recruiting partner liaison |
 
 ### Advising a team when a vendor fails to deliver
@@ -2167,7 +2167,7 @@ Takes a member's unmet TMLU commitment through direct discussion, renegotiation,
 | 2 | Renegotiation of the commitment | TMLU negotiation, TMLU commitment negotiation support | Business Support TMLU record keeper, TMLU facilitator |
 | 3 | Conflict coaching over the unfulfilled commitment | Conflict coaching suitability check, Conflict coaching | Conflict coach |
 | 4 | Escalation to the Management Team | Escalation to Management Team, Unresolved issue handover, Escalation process history, Escalated deadlock resolution (Management Team) | Business Support consensus steward, Consensus facilitator, Chief executive officer (CEO) (Management Team) |
-| 5 | Recording of the outcome in the TMLU record<br>*Gap:* The team hands the original to Governance only when a termination case starts; whether a copy stays with the team is not decided (second open register, confirmation 2, 10 December 2026). | TMLU record keeping | Business Support TMLU record keeper |
+| 5 | Recording of the outcome in the TMLU record | TMLU record keeping | Business Support TMLU record keeper |
 
 ### Making a team decision by consensus
 

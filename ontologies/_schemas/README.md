@@ -67,7 +67,7 @@ A capability is `owned_by` the one role of its team that is accountable for it, 
 - A `uses` edge with `props.branch: <key>` belongs to that branch only, and carries exactly one of `replaces: <capability id>` (the unbranched `uses` edge at the same stage it displaces) or `adds: true`. An edge without `branch` belongs to every route.
 - A stage whose roles change on a branch carries `variants`, each with the `branch` key and the whole list of `roles` on that route.
 - A branch that sends the work into another journey with its own trigger and outcome is a `hands_to`, not a branch.
-- `scripts/validate_graphs.py` checks the keys, stage ranges, `rejoins`, `replaces` targets, `omits`, variant roles and that every branch is used; branched edges are left out of the comparison with a journey's shape. A branch with no decision is a warning. The generated journey map shows a branch's capabilities and roles in the stages it changes.
+- `scripts/validate_graphs.py` checks the keys, stage ranges, `rejoins`, `replaces` targets, `omits`, variant roles and that every branch is used (a branch shown only through a stage's `variants` counts as used: The Board, C-13, 10 December 2026); branched edges are left out of the comparison with a journey's shape. A branch with no decision is a warning. The generated journey map shows a branch's capabilities and roles in the stages it changes.
 
 **Catalog concepts** (*Proposed* by the Technical Team, first used for the journey *Hiring a team member*; not yet approved as a standard) use the existing types. Each carries `props.status` and names its catalog entry in `sources`.
 

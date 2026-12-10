@@ -22,7 +22,7 @@ Expected behaviour, in Gherkin. Back to the [catalog index](../index.md).
 | [Business data ownership assignment](business-data-ownership-assignment.feature) | 6 scenarios. | draft |
 | [Complaint route signposting](complaint-route-signposting.feature) | 4 scenarios. | draft |
 | [Compliant-path design](compliant-path-design.feature) | 6 scenarios. | draft |
-| [Consensus decision-making](consensus-decision-making.feature) | 9 scenarios. | draft |
+| [Consensus decision-making](consensus-decision-making.feature) | 10 scenarios. | draft |
 | [Consensus facilitation](consensus-facilitation.feature) | 12 scenarios. | draft |
 | [Contract drafting](contract-drafting.feature) | 11 scenarios. | draft |
 | [Contract ending and transfer support](contract-ending-and-transfer-support.feature) | 9 scenarios. | draft |

@@ -2092,7 +2092,7 @@ Gets every Product Team to make a required change in its own product by a fixed 
 | 1 | Recognition of the forcing change | Supplier risk and exit planning, Regulatory requirements translation, Model provider watch (Technical Team), Recommended component watch (Technical Team) | Corporate buyer, Standards steward, Model provider watcher (Technical Team) |
 | 2 | Declaration of the change as mandatory<br>*Gap:* Whether declaring a change mandatory is a consensus decision or on the CEO/CTO list is open (open question 6). | Mandatory cross-team change coordination | Shared services agreement owner, Chief technology officer (CTO) |
 | 3 | Trial of the migration method | Technology transfer experiments (Technical Team) | Portability method steward (Technical Team) |
-| 4 | Supply of method and tooling | Cross-team migration method (Technical Team), Migration method development (Technical Team), Mandatory change tooling (Technical Team) | Portability method steward (Technical Team), Pipeline tooling engineer (Technical Team) |
+| 4 | Supply of method and tooling | Cross-team migration method (Technical Team), Mandatory change tooling (Technical Team) | Portability method steward (Technical Team), Pipeline tooling engineer (Technical Team) |
 | 5 | Planning and doing of the work in each product | Mandatory change planning (Product Team), Release deployment (Product Team) | Work coordinator (Product Team), Delivery engineer (Product Team), Product engineer (Product Team) |
 | 6 | Tracking of progress to the date | Mandatory cross-team change coordination, Mandatory change tooling (Technical Team) | Shared services agreement owner |
 | 7 | Handling of teams that will miss the date<br>*Gap:* What happens when a team misses the date (cover, exception, escalation) is not set in the domain map. | Standards exception and non-conformance handling, Enterprise risk register | Standards steward, Enterprise risk officer |
@@ -2133,7 +2133,7 @@ Closes a departing person's accounts and recovers their devices and licences.
 | 3 | Transfer of critical accounts the leaver held alone | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 4 | Preservation of mailbox and chat under retention rules or legal hold | Company software administration, Retention schedule management (Business Support Team), Legal hold handling (Business Support Team) | Workplace technology administrator, Records manager (Business Support Team) |
 | 5 | Check for legal holds before any disposal | Legal hold handling (Business Support Team) | – |
-| 6 | Recovery of devices from a remote location<br>*Gap:* What happens when a device is not returned is not set (who decides, whether a wipe is forced). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support agent |
+| 6 | Recovery of devices from a remote location<br>*Gap:* Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support agent |
 | 7 | Release of licences and update of the asset register<br>*Gap:* The hold is re-checked when the disposal takes effect (open register mgmt-032). | Renewal and licence tracking, Workplace asset register | Corporate buyer, Workplace technology administrator |
 
 ### Resolving a workplace support request
@@ -2248,7 +2248,7 @@ Registers critical single-holder accounts for emergency access and uses that acc
 | --- | --- | --- | --- |
 | 1 | Registration of the critical account | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Delivery engineer (Product Team), Access administrator (Business Support Team) |
 | 2 | Report of the single-holder dependency as risk | Enterprise risk register, Key dependency tracking (Product Team) | Enterprise risk officer, Continuity steward (Product Team) |
-| 3 | Request to use emergency access<br>*Gap:* Who may ask for emergency access and who authorises its use is not set. | Break-glass access custody | Workplace technology administrator |
+| 3 | Request to use emergency access<br>*Gap:* Two-person rule (The Board, C-17): the dependent team asks, a holder of a different role authorises; which roles is a role question (Q-070). | Break-glass access custody | Workplace technology administrator |
 | 4 | Recovery and hand-over to the authorised holder | Break-glass access custody, Access provisioning (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 5 | Record and reset after use | Break-glass access custody, Security monitoring (Business Support Team) | Workplace technology administrator, Security incident responder (Business Support Team) |
 
@@ -2368,7 +2368,7 @@ Takes a corporate or shared vendor's failure to perform to correction or to a cl
 | 1 | Report and record of the failure | Corporate vendor management, Workplace user support | Corporate buyer, Workplace support agent |
 | 2 | Contract position | Contract obligation advice (Business Support Team) | Contract counsel (Business Support Team) |
 | 3 | Escalation with the vendor | Corporate vendor management, Shared vendor contract ownership | Corporate buyer, Chief technology officer (CTO) |
-| 4 | Hand-over as a claim<br>*Gap:* The point at which a vendor issue becomes a claim is not defined (unlike chargebacks). | Claim pursuit, Lawsuit and claim intake | Disputes and claims coordinator |
+| 4 | Hand-over as a claim<br>*Gap:* The point at which a vendor issue becomes a claim is not defined (unlike chargebacks); once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19). | Claim pursuit, Lawsuit and claim intake | Disputes and claims coordinator |
 
 ### Reviewing company-wide vendor spend
 
@@ -2421,7 +2421,7 @@ Takes a person the Management Team has hired from employment to working in the t
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Onboarding into the team's work and ways of working | New member onboarding, Joiner and leaver setup, Onboarding and feedback training and materials (Business Support Team) | Management Team membership steward, Management Team work coordinator, Workplace technology administrator, People-practice trainer (Business Support Team) |
-| 2 | Allocation of responsibilities to the new member<br>*Gap:* TMLUs for Management Team members are proposed in the operating model but not ratified. | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator |
+| 2 | Allocation of responsibilities to the new member | Responsibility allocation, Member TMLU agreement, Commitment matching | Management Team responsibilities steward, Management Team work coordinator |
 
 ### Handing over a departing Management Team member's responsibilities
 
@@ -2496,7 +2496,7 @@ Regularly checks and resets who in the Management Team holds which responsibilit
 
 ### Agreeing and reviewing a Management Team member's TMLU
 
-Gives each Management Team member an agreed and current TMLU, if the proposal that Management Team members have TMLUs is ratified.
+Gives each Management Team member an agreed and current TMLU.
 
 - **Kind:** lifecycle
 - **Trigger:** A member joins the Management Team, their responsibilities change, or a TMLU review falls due
@@ -2506,9 +2506,9 @@ Gives each Management Team member an agreed and current TMLU, if the proposal th
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Identification of what the TMLU must cover<br>*Gap:* TMLUs for Management Team members are not ratified; the whole journey depends on that decision. | Member TMLU agreement, TMLU needs identification (Business Support Team), TMLU procedure guidance (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
+| 1 | Identification of what the TMLU must cover | Member TMLU agreement, TMLU needs identification (Business Support Team), TMLU procedure guidance (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
 | 2 | Negotiation of the commitments | Member TMLU agreement, TMLU commitment negotiation support (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
-| 3 | Agreement and keeping of the TMLU<br>*Gap:* Whether Management Team members have TMLUs is not ratified; until it is nothing is recorded as established practice. | Member TMLU agreement, TMLU procedure stewardship, Member TMLU record keeping | Management Team responsibilities steward, Governance rules steward |
+| 3 | Agreement and keeping of the TMLU | Member TMLU agreement, TMLU procedure stewardship, Member TMLU record keeping | Management Team responsibilities steward, Governance rules steward |
 | 4 | Periodic review of the TMLU | Member TMLU agreement, Quarterly TMLU review facilitation (Business Support Team) | Management Team responsibilities steward, TMLU facilitator (Business Support Team) |
 | 5 | Conflict coaching over a disputed commitment | Conflict coaching (Business Support Team), Conflict coaching suitability check (Business Support Team) | Conflict coach (Business Support Team), Management Team responsibilities steward |
 
@@ -2663,7 +2663,7 @@ Finds and reduces places where the Management Team's work depends on a single me
 | 2 | Reduction through shared knowledge and deputies | Key-person dependency management, Responsibility deputy cover | Management Team responsibilities steward |
 | 3 | Custody of emergency access to single-held accounts | Break-glass access custody | Workplace technology administrator |
 | 4 | Referral of dependencies only a new member can relieve | Membership needs assessment | Management Team membership steward |
-| 5 | Reporting of the aggregate people-risk signal<br>*Gap:* A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9); the Management Team has no context-map row to Enterprise risk for its own report and no capability is named to send it. | Aggregate people-risk reporting, Enterprise risk register | Management Team responsibilities steward, Enterprise risk officer |
+| 5 | Reporting of the aggregate people-risk signal<br>*Gap:* A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5). | Aggregate people-risk reporting, Enterprise risk register, Team risk reporting | Management Team responsibilities steward, Enterprise risk officer |
 
 ### Applying the code of conduct within the Management Team
 
@@ -2721,6 +2721,7 @@ The one shape of hiring a team member for every team: from a need for a new memb
 
 ## Capabilities in no journey
 
-1 of this team's 214 capabilities are used by no journey of any team:
+2 of this team's 216 capabilities are used by no journey of any team:
 
 - **Above-limit price decision** (Governance)
+- **Above-limit purchase decision** (Governance)
