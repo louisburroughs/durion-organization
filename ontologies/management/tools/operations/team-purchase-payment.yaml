@@ -36,7 +36,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: true
         required: always
-        note: "Or from bss:subdomain/team-budget-profit-share-allocation for the Business Support Team's own purchases, which that team confirms against its budget (Business Support decision Team Management 12). Flagged because a supplier may be an individual. An input fact, not a request that is approved."
+        note: "Carries the team's confirmation that what was bought was received (Shared Operations 9; Product Team contract purchasing-outside-services-to-payables-purchases-for-payment). Or from bss:subdomain/team-budget-profit-share-allocation for the Business Support Team's own purchases, which that team confirms against its budget (Business Support decision Team Management 12). Flagged because a supplier may be an individual. An input fact, not a request that is approved."
       - fact: "The team's limit"
         from: "mgmt:subdomain/governance"
         personal_data: false
@@ -141,7 +141,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: always
-        note: "Shared Operations 9 (the requester confirms receipt before payment). Open: which row carries it (contract open question 8; needs agreement from pt-finance)."
+        note: "Shared Operations 9 (the requester confirms receipt before payment). For a Product Team it comes with the purchase for payment (event pt:event/purchase-submission-for-payment/purchase-for-payment; contract open question 8)."
     outputs:
       - fact: "The payment"
         to: "external party: suppliers"
@@ -165,9 +165,18 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Release (Finance & Investor Relations 4) and the checks (other 18) are settled; the Treasurer, who schedules runs, is no longer a caller. Receipt is settled: the team that made the purchase confirms it before payment (Shared Operations 9; mgmt.not-ready.receipt-not-confirmed). Still open: how the checks' clearance and the receipt confirmation reach Payables for a team's own purchase (contract open questions 6 and 8). The design keeps a person in the session although the mode is deterministic."
+    open_note: "Release (Finance & Investor Relations 4) and the checks (other 18) are settled; the Treasurer, who schedules runs, is no longer a caller. Receipt is settled: the team that made the purchase confirms it before payment (Shared Operations 9; mgmt.not-ready.receipt-not-confirmed). For a Product Team the confirmation comes with the purchase for payment. Still open: how the checks' clearance reaches Payables for a team's own purchase (contract open question 6). The design keeps a person in the session although the mode is deterministic."
+
+events:
+  - id: "pt:event/purchase-submission-for-payment/purchase-for-payment"
+    direction: consumes
+    fact: "The purchase for payment: that the team made a purchase within its limits and received it, with the supplier, the amount and the team"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/purchasing-outside-services-to-payables-purchases-for-payment"
+    counterpart: "pt:subdomain/purchasing-outside-services"
+    operation: "mgmt:operation/team-purchase-payment/record-team-purchase-for-payment"
 
 open_questions:
-  - "No event is defined: on the row from Product Teams to Payables the Product Team is the emitting side, and its cross-domain contract is not written; the payment for recording stays inside Finance & Investor Relations."
+  - "The purchase for payment arrives as the Product Team's event under its cross-domain contract (open register 2, Confirmation 23); the payment for recording stays inside Finance & Investor Relations."
   - "record-team-purchase-for-payment takes the Business Support Team's own purchases (Team Management 12), but no context-map row carries them to Payables yet. No operation takes a purchase from the Technical Team or the Management Team's own budget."
   - "The personal-data flags are set where a supplier may be an individual; Data Management & Security has not reviewed them."

@@ -12,6 +12,7 @@ sources:
   - ontologies/business-support/domain-models/context-map.md
   - mgmt:rag/organizational-operating-model
   - pt:catalog/policy/team-keeps-its-own-tmlu-records
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (2)
 ---
 
 # The TMLU procedures, and the original TMLUs for termination cases, sit in Governance
@@ -42,3 +43,4 @@ Draft. Not agreed until the steward approves it. It states the Management Team's
 [^3]: `ontologies/management/domain-models/context-map.md`, section 3, Business Support Team and Governance ("TMLU procedures", out to the team); `ontologies/business-support/domain-models/context-map.md`, Management Team, TMLU facilitation ("TMLU procedures", into Business Support).
 [^4]: `ontologies/management/domain-models/domain-map.md`, Decisions from review, "Who owns the TMLU procedures?"; "Responsibilities confirmed in review" ("Holding original TMLUs for cases that lead to termination (teams keep their own records otherwise)"). `mgmt:rag/organizational-operating-model`, "Accountability through the TMLU" (evidence).
 [^5]: `ontologies/management/domain-models/context-map.md`, section 1, Governance to Employment & separation ("Original TMLUs for termination cases"); domain map, Employment & separation row ("It draws on the original TMLUs that Governance holds").
+[^6]: `ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md`, Confirmation 2 (The Board, 10 December 2026); open register 2, mgmt2-065; Technical Team Management 10.
