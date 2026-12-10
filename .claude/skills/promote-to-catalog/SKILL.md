@@ -5,7 +5,7 @@ description: 'Move agreed meaning from a domain model into the knowledge catalog
 
 # Promote to the catalog and graph
 
-Skills grant no invention. If a step needs a design choice that the repository, a cited source or the user has not already settled, stop and ask the user, or put it to the domain agent that owns the subdomain (see `.claude/README.md`). Catalog definitions and rules are taken from the recorded decision or a cited source. If the wording isn't there, ask.
+Skills grant no invention. If a step needs a design choice that the repository, a cited source or the user has not already settled, stop and ask the user, or put it to the domain agent that owns the subdomain (see `.claude/README.md`). Catalog definitions and rules are taken from the recorded decision or a cited source. If the wording isn't there, ask. Write each entry to `write-plainly`: say plainly what the decision or source means, and cite it rather than copying it.
 
 **Precondition:** a row in "Decisions from review", or an explicit request from the user. A domain model marked `status: draft` is not agreement. The graphs already hold each team's domains and subdomains; add to them, and don't remove or re-type those nodes.
 

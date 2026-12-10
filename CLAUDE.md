@@ -83,6 +83,8 @@ Don't skip steps. In particular, **don't change a `graph.yaml` to reflect a draf
 
 **Knowledge-graph ids:** `<prefix>:<kind>/<slug>` with prefixes `mgmt`, `bss`, `tech`, `pt` (the team node is `<prefix>:team`; domains are `<prefix>:domain/<slug>`, subdomains `<prefix>:subdomain/<slug>`, capabilities `<prefix>:capability/<slug>`, roles `<prefix>:role/<slug>` (type `Actor`) and journeys `<prefix>:journey/<slug>` (type `Journey`)). Ids are stable: rename the `label`, never the id. Only the node and edge types listed in [`ontologies/_schemas/README.md`](ontologies/_schemas/README.md) are allowed; add a type there and to the JSON Schema before using it.
 
+**Plain writing:** write for readers who are not specialists, clearly and briefly: the point first, short sentences, everyday words, every term explained once. Reference specialist documents (laws, standards, contracts, schemas, research notes) instead of copying them, and say in a sentence what they mean for the reader. Machine-read formats keep their format. The `write-plainly` skill has the rules and a checklist; every skill and agent that writes prose follows it.
+
 **Front matter:** domain models and catalog entries start with YAML front matter (`id`, `status`, `owner`/`steward`, `version` or `sources`). Statuses: `draft`, `proposed`, `accepted`, `retired`.
 
 **RAG:** add every document to the team's `rag/manifest.yaml` (id `<prefix>:rag/<slug>`, kind, path, owner, licence, reviewed date). Prefer adding a Markdown text copy next to binary documents for retrieval. Don't commit material you aren't licensed to store.

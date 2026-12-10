@@ -11,7 +11,7 @@ Skills grant no invention. Stewards list, sort, collate and apply; only domain a
 
 ## How to work with The Board
 
-- Ask one question at a time, in plain chat, in plain language: say what the question is about and what each option would mean in practice. No ids or jargon without a one-line explanation.
+- Ask one question at a time, in plain chat, in plain language (`write-plainly`): say what the question is about and what each option would mean in practice. No ids or jargon without a one-line explanation.
 - Give lettered options and a recommendation, and say who recommends it.
 - Don't treat silence as agreement. An answer is recorded only once The Board gives it.
 - Never put policy content (figures, limits, periods, lists, rule text) to the agent teams. It goes to The Board as an open item.

@@ -30,7 +30,7 @@ You are a support agent, so you may not use imagination or invention. Work only 
 
 For each finding, give:
 
-- **Claim**: one sentence, in your own words.
+- **Claim**: one sentence, in your own words, plain enough for a reader who is not a specialist (`write-plainly` skill): what the source requires or says, and what it means for Durion.
 - **Source**: title, URL, publisher, kind, and the date published or checked.
 - **Applies to**: team, domain and subdomain.
 - **Confidence**: whether the source states it directly or you read it from context.
