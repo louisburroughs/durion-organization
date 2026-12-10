@@ -22,10 +22,10 @@ A Product Team does not send disputes to The Board itself.
 
 - Product Team domain map, open question 2: says a team that still cannot agree after the Management Team's direction "sends the matter to The Board with each member's position", that the matter "reaches The Board through Governance", and that the Management Team's outcome is direction, binding only on a reserved matter.
 - Open register 1 (tech-066, pt-116) and open register 2 (pt2-039; Strategy & Governance 6 and 7, confirmation 6): the decisions behind that wording.
-- This register: R-40 (pt3-080, the Consensus facilitator sends an unresolved matter to the board and records the answer) and pt3-082 (the Governance liaison calls the hand-over to the board).
+- This register: R-40 (pt3-080, the Consensus facilitator sends an unresolved matter to the board and records the answer), pt3-082 (the Governance liaison calls the hand-over to the board) and tech3-078 (R-55: which Technical Team role records the board referral and the board's answer, in `tech:journey/unresolved-issue-escalation`). pt3-082 and tech3-078 are held until the revisit.
 - Decision C-32 (open register 2): the board's answer binds a team except on a hiring decision.
 - The other teams' maps and CLAUDE.md, which describe escalation to Governance and then The Board.
 
 ## 2. Role questions not yet answered
 
-R-41 to R-44 (pt3-081, pt3-082, pt3-083, pt3-084) were sent but not answered. pt3-082 depends on point 1. Ask them again before `FINAL-SET.md` is written.
+R-41 to R-44 (pt3-081, pt3-082, pt3-083, pt3-084) were sent but not answered. R-41, R-43 and R-44 are asked again after R-54. R-42 (pt3-082) and R-55 (tech3-078) depend on point 1 and wait for the revisit.
