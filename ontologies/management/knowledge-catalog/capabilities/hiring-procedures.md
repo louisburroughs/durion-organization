@@ -83,7 +83,7 @@ Still missing: the US states and Canadian provinces involved, so no state, provi
 1. The content of the hiring procedures is not defined (operating model, "To define"; Product Team domain map, open question 3). No scenario states what a procedure requires.
 2. Which role approves the procedures, and whether the Management Team agrees them by consensus, is a candidate only (roles are parked: Management domain map, open question 7).
 3. Where and how the procedures are published is not recorded. The domain map names the company intranet for roles and base pay, not for the procedures.
-4. What "corporate personnel and budget procedures" includes beyond the hiring procedures (the budget part is the gap in stage 2 of the journey).
+4. What "corporate personnel and budget procedures" includes beyond the hiring procedures. *Budget part settled (third open register, P-19, The Board, 10 December 2026):* a team checks a hire against its own agreed operating budget, counting full cost (published base pay, employer taxes and benefits) for the rest of the budget period; no corporate approval; if it does not fit, the vacancy is not opened ([hiring within corporate procedures](../policies/hiring-within-corporate-procedures.md), point 7). The personnel part is still not defined.
 5. No capability collects the teams' feedback on the procedures (gap in `mgmt:journey/hiring-procedure-maintenance`, stage 1).
 6. No agreed message tells Business Support's People Enablement when the procedures change (gap in the Business Support journey map).
 7. Whether the same procedures cover a transfer from the Technical Team or a member exchange, or only an outside hire.

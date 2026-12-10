@@ -82,7 +82,7 @@ Codes with the prefix `bss` are new with this contract and are reported for the 
 | A security risk is put forward to be reported as a team risk | `bss.declined.own-security-risk-not-reported-as-team-risk` | It is not reported under this contract (guarantee 7) | Takes it to Security policy & risk |
 | It is needed how a team risk is described or rated beyond the headings P-32 sets, and nothing is defined | `bss.undecided.own-team-risk-not-defined` | Open | Stops and raises the open question (open question 2) |
 | A report is to go and the team has not agreed its own treatment, and no rule says whether that must come first | `bss.undecided.own-team-risk-treatment-before-reporting` | Open | Stops and raises the open question (open question 4) |
-| A residual key-person dependency is to be reported to the register | `bss.undecided.own-key-person-dependency-risk-reporting` | Nothing is reported on an assumption | Stops and raises the open question (open question 5) |
+| A residual key-person dependency is to be reported in aggregate and could point to one member in a small team | `bss.undecided.own-key-person-dependency-risk-reporting` | Nothing about the dependency is reported on an assumption; the rest of the report goes | Stops and raises the open question (open question 5) |
 | The register cannot take the report because the enterprise risk taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
 
 ## Rules enforced
@@ -101,7 +101,7 @@ Edges to other capabilities of `mgmt:journey/enterprise-risk-reporting-cycle` on
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Team risk reporting (`bss:capability/team-risk-reporting`) | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | The reported risk is what the register takes in (guarantee 2; stage 1, then stage 2; `bss:journey/team-risk-reporting`, outcome). Not `triggers` or `requires`: no agreed link carries the report (open question 1), and the register draws risk from every domain and team |
+| Team risk reporting (`bss:capability/team-risk-reporting`) | precedes | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | The reported risk is what the register takes in (guarantee 2; stage 1, then stage 2; `bss:journey/team-risk-reporting`, outcome). Not `triggers` or `requires`: the register draws risk from every domain and team, and a missing report blocks nothing (guarantee 8) |
 
 No edge to Security risk assessment (`bss:capability/security-risk-assessment`), in the same stage: security risk is reported separately (guarantee 7). No edge to the Technical Team's Team risk reporting, Technical risk reporting, the Product Team's Financial risk reporting or the Management Team's other stage 1 capabilities: each is another reporter into the same register and no source relates them. Risk insight sharing (`mgmt:capability/risk-insight-sharing`, stage 6) returns insight to reporting teams; any edge is that contract's to report (open question 7).
 
@@ -111,16 +111,16 @@ No edge to Security risk assessment (`bss:capability/security-risk-assessment`),
 - Specification: [`../specifications/team-risk-reporting.feature`](../specifications/team-risk-reporting.feature)
 - Rules: none in the Business Support catalog. Receiving side: [Enterprise risk register contract](../../../management/knowledge-catalog/contracts/enterprise-risk-register.md).
 - Decisions: Business Support domain map, Decisions from review, "Who holds the company-wide view of key-person dependency?". None recorded on team risk reporting itself.
-- Cross-domain contracts it relies on: none. No context-map row runs from Project management to Enterprise risk (open question 1).
+- Cross-domain contracts it relies on: [`enterprise-risk-to-bss-project-management-team-risk-report`](../../../management/knowledge-catalog/contracts/enterprise-risk-to-bss-project-management-team-risk-report.md) (Management catalog; third open register, bss3-044).
 
 ## Open questions
 
-1. No context-map row carries the team's own risks from Project management (Business Support Team) to Enterprise risk (Management Team); guarantee 2 and the second output rest on the graph relation and candidate journeys only.
-2. What a team risk is and what a report must hold; precondition 1 rests on it.
-3. When reporting happens, how the team learns that an enterprise reporting period has opened, and whether a report is given when there is nothing to report.
-4. Whether the team's own treatment must be agreed by consensus before the report goes, and whether the report needs the team's consensus beyond the Work coordinator's approval.
-5. Whether a residual key-person dependency is reported to the register at all, given the decision that nobody holds the company-wide view; and how it is put without pointing to one member in a small team.
+1. Settled; no longer open: the row "Project management | Enterprise risk (both ways)" carries the report, mirrored from the Management map, on `mgmt:catalog/contract/enterprise-risk-to-bss-project-management-team-risk-report` (third open register, bss3-044; the mirror row is drawn in its apply).
+2. What a team risk is and how it is described or rated. Settled in part: what a report holds, at headline level (guarantee 8; The Board, P-32). Precondition 1 rests on the rest.
+3. Settled; no longer open: a report goes each quarter within 15 working days of quarter end, and says "no risk" when there is none; Enterprise risk reminds on the due date (guarantee 8; The Board, P-32).
+4. Whether the team's own treatment must be agreed by consensus before the report goes, and whether the report needs the team's consensus beyond the Work coordinator's approval. The Management contract for the row says the team agrees its report "by its own consensus"; this contract has the Work coordinator approve it (a point to confirm with `mgmt-risk-compliance`).
+5. Settled in part: key-person risk is reported in aggregate (guarantee 8; P-32), and residual dependency goes into the team's own risk report (mgmt3-025, D-04). Still open: how it is put without pointing to one member in a small team.
 6. Whether a divergence found in budget-to-actuals tracking is by itself a risk to report, and whether a risk to a published service level is reported here or from Service Management.
-7. What comes back: no row carries risk insight from Enterprise risk to this team.
+7. Settled in part: the row now carries "risk insight back" from Enterprise risk (bss3-044). Still open: no event carries it yet, so no operation here takes it in (Management contract for the row, open question 2).
 8. Whether drafting and approval are two steps by different role holders.
 9. Guarantee 7 has no scenario.

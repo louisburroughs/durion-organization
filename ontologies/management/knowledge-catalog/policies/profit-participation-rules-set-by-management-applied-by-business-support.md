@@ -28,7 +28,7 @@ The rules under which each team's profit participation is worked out are set in 
 6. **The Management Team's share** (draft). It is a percentage of distributable profit. The Management Team proposes it each year and the board sets it; no percentage is proposed until the profit definitions are agreed. The Management Team budget steward prepares the proposal and the Financial controller supplies the figures.[^4]
 7. **Products not yet profitable** (draft). Each approved product gets its own funding envelope, an amount and a period from its costed business model, set by the Management Team at the investment decision, released in phases and reviewed at each one. No figure is set.[^4]
 
-Points 4 to 7 are The Board's answers of 10 December 2026 (recommended options accepted). Point 4 is marked "needs evidence" for none of its parts, but rests on no outside source; points 4 and 7 were proposed by other domains' agents (`pt-finance`, `bss-financial-advisory`) and are written here because the rules sit in this subdomain.
+Points 4 to 7 are The Board's answers of 10 December 2026 (recommended options accepted); none rests on an outside source. Points 4, 5 and 7 were proposed by other domains' agents (`pt-finance`, `bss-financial-advisory`) and are written here because the rules sit in this subdomain.
 
 ## Classification
 

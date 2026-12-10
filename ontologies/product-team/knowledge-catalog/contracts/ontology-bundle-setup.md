@@ -32,18 +32,20 @@ Promises the team, and the roles that build on the bundle, that the product's on
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's decision on the bundle | The ontology's name, its prefix and the team's decision rights for substantive changes, as agreed by consensus | Consensus decisions & escalation (Consensus decision-making). Open: no context-map row carries it into Product Ontology (open question 4). The decision rights require consensus for the first model, the context map and agent tool exposures, and say how ordinary entries are approved (Product Ontology 1) | no | always |
-| The stewardship allocation | Which domain's stewardship has been allocated as a responsibility | Responsibilities & TMLUs (Responsibility allocation). Open: no row carries it (open question 4); whether a steward is recorded as a role or a named member (open question 2) | open | always |
+| The team's decision on the bundle | The ontology's name, its prefix and the team's decision rights for substantive changes, as agreed by consensus | Consensus decisions & escalation (Consensus decision-making), on context-map row 130 (open question 4). The decision rights require consensus for the first model, the context map and agent tool exposures, and say how ordinary entries are approved (Product Ontology 1) | no | always |
+| The stewardship allocation | Which role holds the stewardship of each domain, as a role id (`<prefix>:role/<slug>`); who holds the role stays in the team's own records | Responsibilities & TMLUs (Responsibility allocation), on the new row "Responsibilities & TMLUs to Catalog stewardship & change control: stewardship of each domain allocated as a responsibility, by role" (open questions 2 and 4; the row is not yet drawn) | no | always |
 | The domain list | The product's domains, which the stewardship follows | Domain modeler (`pt:role/domain-modeler`), Domain modeling & context mapping | no | always |
-| The layout and identifier conventions | The bundle layout, identifier and front-matter conventions | Ontology engineering methods (Technical Team). Open: which row carries them (open question 5) | no | open |
-| An explicit publication decision | A decision to publish or license some of the curated catalog | Open: where it is made is not recorded | no | when one is made |
+| The layout and identifier conventions | The bundle layout, identifier and front-matter conventions, an input the team adopts | Ontology engineering methods (Technical Team), on the existing context-map row 366 (open question 5) | no | always |
+| The prefix check | Whether the proposed prefix is already listed in the shared model registry | The team's own check against the shared model registry (Technical Team, Shared semantic model registry); the registry approves nothing (open question 6) | no | always |
+| An explicit publication decision | A decision to publish part of the curated catalog | Consensus decisions & escalation (Consensus decision-making), as the team's consensus decision on row 130 (open question 7). Licensing to others stays reserved outside the team (guarantee 5) | no | when one is made |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The ontology bundle | The bundle with its name, prefix, root index and routing description, licence, record of stewards and decision rights, and the status of each layer | Catalog stewardship & change control; read by the team's members and domain agents | open (the record of stewards; open question 2) |
+| The ontology bundle | The bundle with its name, prefix, root index and routing description, licence, record of stewards and decision rights, and the status of each layer | Catalog stewardship & change control; read by the team's members and domain agents | no (each steward is a role id, never a named member; open question 2) |
 | The prefix | The bundle's permanent prefix | Contract and tool curator (`pt:role/contract-and-tool-curator`), Contracts & MCP tool catalog, for contracts, tools and graph ids (inside one domain) | no |
+| The new prefix entry | The prefix, recorded by the team in the shared model registry once setup records it | Shared semantic model registry (Technical Team). Open: no context-map row names this hand-over | no |
 | The status of each layer | Which layers are empty, drafted or in use | Catalog stewardship & change control | no |
 
 ## Preconditions

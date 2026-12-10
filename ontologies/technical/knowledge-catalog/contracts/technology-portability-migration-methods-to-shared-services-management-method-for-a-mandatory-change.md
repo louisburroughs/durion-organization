@@ -11,7 +11,7 @@ context_map_link:
   carries: "The method for a mandatory change every team must make by a fixed date"
   maps: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md]
 graph_nodes: [tech:subdomain/technology-portability-migration-methods, mgmt:subdomain/shared-services-management]
-sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/cross-team-migration-method, tech:catalog/specification/cross-team-migration-method, tech:catalog/contract/cross-team-migration-method, mgmt:catalog/contract/mandatory-cross-team-change-coordination, mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management]
+sources: [ontologies/technical/domain-models/context-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/domain-map.md, ontologies/management/domain-models/domain-map.md, tech:catalog/capability/cross-team-migration-method, tech:catalog/specification/cross-team-migration-method, tech:catalog/contract/cross-team-migration-method, mgmt:catalog/contract/mandatory-cross-team-change-coordination, mgmt:catalog/policy/mandatory-cross-team-change-declared-in-shared-services-management, ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md]
 ---
 
 # Technology portability & migration methods to Shared services management, the method for a mandatory change: cross-domain contract
@@ -20,7 +20,7 @@ Promises the Management Team that the method it receives for a mandatory change 
 
 ## Context-map link realized
 
-- Technical Team context map, section 4, Management Team: "Technology portability & migration methods | The method for a mandatory change every team must make by a fixed date | Out to the team" (`ontologies/technical/domain-models/context-map.md`).
+- Technical Team context map, section 4, Management Team: "Technology portability & migration methods | A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date | Two-way" (`ontologies/technical/domain-models/context-map.md`; widened before the third open register, confirmed by tech3-043).
 - Management Team context map, Other Durion teams: "Technical Team | Shared services management | The method for a mandatory change every team must make by a fixed date | Into the Management Team" (`ontologies/management/domain-models/context-map.md`).
 
 The two maps word what crosses identically. The Management map names the Technical Team and no subdomain; the sending subdomain is taken from the Technical map.
@@ -42,7 +42,7 @@ Source capability: `tech:capability/cross-team-migration-method`. Receiving capa
 
 | What | Kind of fact | Personal data | When it is needed |
 | --- | --- | --- | --- |
-| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | no | Before the method is supplied. Open: the row runs one way, out of the Technical Team; no row carries the declaration to it (open question 1) |
+| The declared mandatory change and its fixed date | That a change is mandatory, what it is and by when | no | Before the method is supplied. Carried on the same row, now two-way (tech3-043, third open register; open question 1) |
 
 ## Permitted interactions
 
@@ -81,7 +81,7 @@ Kind of interface: an **agreed message** from the Technical Team to the Manageme
 
 ## Open questions
 
-1. No row carries the declared change and its date from Shared services management to the Technical Team; the Management contract records the same gap (its open question 4).
+1. *Settled* (tech3-043, third open register, 10 December 2026): the Technical context map's row is two-way, "A declared mandatory change that starts the method; the method for a mandatory change every team must make by a fixed date"; the declared change and its date reach the Technical Team on it. Still to do: the `carries` field gives the method only; whether the Management map's mirror is two-way is for the cartographer; no event id is defined for the declaration; the Management contract's open question 4 should be closed on its side.
 2. How the method reaches the teams that must make the change: passed on by Shared services management, or published by the Technical Team (`tech:journey/mandatory-change-method-supply`, stage 5).
 3. "Every team" (both context maps) or "every Product Team" (Management decision and glossary).
 4. Settled (Experimentation & Innovation 8; Architecture & Standards 14): only the change by the fixed date binds a team; the method is offered and is supplied only after a trial. `tech.undecided.migration-method-binding-on-teams` is no longer raised here (open register 2, confirmation point 16).
