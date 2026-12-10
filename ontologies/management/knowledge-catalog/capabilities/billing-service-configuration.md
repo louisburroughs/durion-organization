@@ -20,6 +20,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 15)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 3)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
 ---
 
 # Billing service configuration
@@ -109,7 +110,7 @@ No outside evidence is in the RAG for this capability. Nothing in this entry sta
 4. Who may approve a change, and whether the Financial controller's view on consistency with the finance system is needed before approval.
 5. What happens when a change is wrong after it took effect, and how customers charged wrongly are put right.
 6. What looking after the billing data covers, and which of Business Support's security and privacy policies bind it.
-7. How a need reaches this capability from a Product Team and from the Technical Team (billing requirements): no row carries a configuration need.
+7. *Settled for a Product Team* (second open register, pt2-030): a team's agreed prices and plans arrive on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way, and the acceptance of the hand-over (configured, or returned with reasons) goes back on it to `pt:capability/billing-service-configuration`, read by `pt:capability/sales-readiness-confirmation`; the acceptance is not a re-check of the price. Still open: how a need reaches this capability from the Technical Team (billing requirements).
 8. Outside rules that bear on billing configuration (card-data security, sales tax on new plans, notice to customers of a price change; US federal and the states involved, then Canada) have no source in the RAG.
 9. **Settled (Finance & Investor Relations 13, 7 December 2026):** this capability sets a new plan's sales tax treatment before the plan goes live; a plan does not go live without it. A sales tax difference found later is corrected here only after Tax & statutory filings has decided it. What the treatment must be (which states, which product taxability) is not stated and no source is in the RAG.
 10. **Settled (Finance & Investor Relations 7):** at a product's financial wind-down, billing for the product ends only after the unused prepayments have been refunded.

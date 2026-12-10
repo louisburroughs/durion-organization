@@ -8,7 +8,8 @@
 #          team-records-retention-and-hold), ontologies/business-support/knowledge-graph/graph.yaml
 #          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation;
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Team Management 8,
-#          Coaching & Advice 12)
+#          Coaching & Advice 12); ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118);
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017, Board answer 8; bss2-060)
 # rules: bss:catalog/policy/business-support-team-keeps-its-own-tmlu-records,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything,
 #        bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record
@@ -22,7 +23,7 @@ Feature: TMLU record keeping
 
   Scenario: A new member's negotiated first TMLU is recorded in the team's own TMLU records
     Given a new member of the Business Support Team and the rest of the team have negotiated the member's commitments
-    And the member and the colleagues the TMLU affects have agreed the TMLU
+    And the team has agreed the TMLU by consensus
     And the negotiated commitments have been passed on to be recorded
     When the Business Support TMLU record keeper has them recorded
     Then the commitments are held as the member's current TMLU in the team's own TMLU records

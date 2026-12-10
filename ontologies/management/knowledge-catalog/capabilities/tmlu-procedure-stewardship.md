@@ -63,12 +63,17 @@ Settled by the sources:
 - Until the full procedures are published, Governance issues interim TMLU procedures now; TMLUs may be negotiated and facilitated meanwhile, and facilitation is not blocked (Strategy & Governance 4).
 - Under the interim procedures, a negotiated TMLU becomes agreed when the member and the colleagues affected agree it and the team confirms it by consensus. A facilitation that ends without agreement ends as one, with conflict coaching as the next step. In a team being rebuilt, the formed members hold the team's side, and TMLUs are agreed before hiring returns to the team (Strategy & Governance 4).
 
+Settled by open register 2 (10 December 2026, mgmt2-065, Board answer 10):
+
+- **A Management Team member's original** passes to Governance by the same route as the other teams: only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, in one hand-over from `mgmt:capability/member-tmlu-record-keeping` (Responsibilities & TMLUs) on the row "Responsibilities & TMLUs -> Governance: the original Management TMLU record when a termination case opens (the team keeps a copy)". The team keeps a copy and records only the fact of the hand-over. Governance is a subdomain of the Management Team, not a team: the Management Team keeps both the copy and the original.
+- **The record is never kept by the person it concerns.** Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original. Who covers the role is a role question and stays open.
+- A Technical Team member's original passes the same way (Technical Team Management 10; Management context map, row Technical Team -> Governance).
+
 Not settled; each is an open question:
 
 - The content of the interim procedures beyond the points above.
-- When and how custody of an original passes from the team to Governance, and what the team keeps.
+- When and how custody of an original passes to Governance from a Product Team or from Business Support, and what the team keeps.
 - A case does not lead to termination after all: what happens to the original held in Governance.
-- A Management Team member's TMLU: whether such TMLUs exist is not ratified.
 - A procedure changes while a negotiation is under way.
 
 ## Rules it depends on

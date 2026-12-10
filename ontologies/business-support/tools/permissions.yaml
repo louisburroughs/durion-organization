@@ -4854,8 +4854,8 @@ permissions:
   personal_data: false
   approval: false
   ai_agent: with_person
-  description: TODO
-  described: false
+  description: Lets the self-management coach report to the team that team coaching has ended so the team's record of the request closes; it notes no outcome and nothing that was said.
+  described: true
 - id: bss:permission/team-coaching/read-coaching-status
   capability: bss:capability/team-coaching
   kind: query
