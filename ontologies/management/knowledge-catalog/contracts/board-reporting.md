@@ -128,7 +128,7 @@ No edge is reported between Board reporting and Consensus decision-making (`mgmt
 - Specification: [`../specifications/board-reporting.feature`](../specifications/board-reporting.feature)
 - Rules: [`../policies/profit-participation-rules-set-by-management-applied-by-business-support.md`](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md), [`../policies/portfolio-capital-apart-from-corporate-own-spending.md`](../policies/portfolio-capital-apart-from-corporate-own-spending.md)
 - Decisions: Management domain map, Decisions from review: "The Management Team sets the profit rules it is paid under. Is there a check?"; "Where does approval of the corporation's own capital spending sit?"; "Who sets the C-level roles?"; "Is there an independent audit of Durion's books and controls?"; "Are the board member, the outside auditor and the registered agent roles?"
-- Cross-domain contracts it relies on: none written. The row "Enterprise risk to Governance, Risk appetite reporting" is for Enterprise risk to write, as the owner of what is exposed. The board is an external party, not a domain; no cross-domain contract was written for it (open question 2).
+- Cross-domain contracts it relies on: [`governance-to-talent-acquisition-board-appointees`](governance-to-talent-acquisition-board-appointees.md) (row 168; Q-018); `pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations` (a Product Team's unresolved matter, Q-087). The row "Enterprise risk to Governance, Risk appetite reporting" is for Enterprise risk to write, as the owner of what is exposed. The board is an external party, not a domain; no cross-domain contract was written for it (open question 2).
 
 ## Open questions
 

@@ -340,7 +340,7 @@ events:
     operation: "mgmt:operation/board-reporting/propose-board-pack"
 
 open_questions:
-  - "No events are defined: no cross-domain contract exists for any hand-over of this capability. The row Enterprise risk to Governance (risk appetite reporting) is Enterprise risk's to write; the board is an external party."
+  - "Events: risk appetite reporting in (Enterprise risk's contract); a Product Team's unresolved matter in (Q-087); the board's appointee out to Talent acquisition (Q-018, governance-to-talent-acquisition-board-appointees). The board's answer on a team's unresolved matter passes inside Governance to escalated-deadlock-resolution with no event. The board is an external party."
   - "The capital allocation, borrowing and capital-raise terms are matters for the board after the Management Team's consensus (Finance & Investor Relations 2)."
   - "The mode's rule puts an approval block on issue-board-pack and record-board-decision; both are acts of the accountable role holder in person (secondary mode human-only), so the block restates who acts and is not a second approval."
   - "The board's reserved set (Strategy & Governance 1) is the list propose-board-pack checks a matter against; it is not closed, and a later recorded decision may add to it."
