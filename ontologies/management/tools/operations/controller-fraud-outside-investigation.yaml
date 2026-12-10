@@ -66,8 +66,9 @@ operations:
     when_to_use: >-
       Use it when the engagement of the outside investigator is in place, Compliance has requested a
       legal hold covering the records through Legal hold handling, and the Compliance officer has
-      decided what is to be investigated. Governance is then told that an investigation of the
-      Financial controller is open, for the board.
+      decided what is to be investigated. Governance is then told that an investigation of someone
+      in Accounting & financial reporting is open, for the board, whoever is investigated, and
+      Accounting & financial reporting is told only what to preserve.
     when_not_to_use: >-
       Never before the engagement is in place or before the legal hold is requested, and never by or
       with an AI agent. It involves no one in Accounting & financial reporting, gives the person
@@ -81,7 +82,7 @@ operations:
         from: "mgmt:subdomain/compliance"
         personal_data: false
         required: always
-        note: "Requested directly by Compliance through bss:capability/legal-hold-handling at stage 3 of mgmt:journey/suspected-financial-fraud (open register 2, mgmt2-034)."
+        note: "Requested directly by Compliance through bss:capability/legal-hold-handling at stage 3 of mgmt:journey/suspected-financial-fraud (open register 2, mgmt2-034). Compliance holds the hold notice (confirmations of 10 December 2026, point 5)."
       - fact: "The engagement of the investigator"
         from: "mgmt:subdomain/procurement"
         personal_data: false

@@ -26,6 +26,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (4, 5, 20)
 ---
 
 # Outside investigation of fraud implicating someone in Accounting & financial reporting: capability contract
@@ -128,4 +129,4 @@ New codes are listed in the open register apply notes (Error codes needed).
 3. *Decided (mgmt2-032):* the route applies to anyone in Accounting & financial reporting.
 4. Reporting to an authority (needs evidence, mgmt2-035). *Decided:* preserving records by the legal hold route (mgmt2-034); apart from HR's investigation (mgmt2-033).
 5. *Decided (mgmt2-022):* the row Compliance to Employment & separation; row 117 carries the named hand-over.
-6. *Decided (confirmations of 10 December 2026, point 5):* Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve (guarantee 12). Still open: no context-map row from Compliance to Records management & retention is named for the request (the request goes through `bss:capability/legal-hold-handling`, needs agreement from `bss-data-management-security`); the restricted-repository Proposal of `bss-data-management-security` is not adopted (entry, Personal data).
+6. *Decided (confirmations of 10 December 2026, point 5):* Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve (guarantee 12). The request travels on the existing row between Compliance and the Business Support Team ("Legal hold requests ..."); how `bss:capability/legal-hold-handling` keeps the notice with Compliance and tells Accounting & financial reporting only what to preserve is for `bss-data-management-security` (needs agreement from `bss-data-management-security`). The restricted-repository Proposal of `bss-data-management-security` is not adopted (entry, Personal data).

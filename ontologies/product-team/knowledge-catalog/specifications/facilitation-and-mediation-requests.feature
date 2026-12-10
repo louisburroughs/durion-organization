@@ -16,9 +16,13 @@
 #          (ontologies/business-support/domain-models/decisions-steward-survey.md, Coaching & Advice 4): a person asks
 #          and AI may only draft; the team's own operation is the request; the team's record closes when Business
 #          Support reports that the help has ended.
-# Not specified because undecided: by which context-map link the request reaches Business Support; what the request says about the matter and the members; what
-#          happens when a request is withdrawn or changed; whether a matter that is not a hiring decision must go to
-#          facilitation before escalation. See Open questions in capabilities/facilitation-and-mediation-requests.md.
+# Decided (Coaching & Advice 4; Product Team context map, row "Requests for consensus facilitation on any matter
+#          ..."): the request reaches Business Support through Service request intake on that row.
+#          (ontologies/management/domain-models/decisions-steward-survey.md, Strategy & Governance 7): every matter
+#          goes to consensus facilitation before escalation. Carried through 10 December 2026
+#          (open-register-2/CONFIRMATIONS.md, point 16).
+# Not specified because undecided: what the request says about the matter and the members; what happens when a
+#          request is withdrawn or changed. See Open questions in capabilities/facilitation-and-mediation-requests.md.
 Feature: Facilitation, coaching and advice requests
   Asking Business Support for consensus facilitation, coaching or advice when the team cannot reach consensus or
   settle a disagreement on its own. The team and its members stay the ones who settle it.
@@ -44,6 +48,13 @@ Feature: Facilitation, coaching and advice requests
 
   Scenario: A hiring decision without consensus is taken to consensus facilitation before it is escalated
     Given the team has not reached consensus on opening a vacancy or on selecting a candidate
+    When the team takes the matter further
+    Then consensus facilitation is asked of Business Support first
+    And the matter is escalated to the Management Team only if it stays unresolved after facilitation
+
+  # Management decisions steward survey, Strategy & Governance 7.
+  Scenario: Any matter without consensus is taken to consensus facilitation before it is escalated
+    Given the team has not reached consensus on a matter that is not a hiring decision and not a reserved matter
     When the team takes the matter further
     Then consensus facilitation is asked of Business Support first
     And the matter is escalated to the Management Team only if it stays unresolved after facilitation

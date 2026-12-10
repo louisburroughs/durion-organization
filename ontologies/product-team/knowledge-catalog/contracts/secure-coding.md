@@ -85,7 +85,6 @@ New codes are proposed in the run's notes; those marked existing are defined.
 | A change departs from an approved standard and no exception has been granted (precondition 3) | `pt.declined.choice-departs-from-approved-standard` (existing) | The change does not stand (guarantee 3) | Change it to fit the standard, or ask for an exception through Architecture and framework selection |
 | An exception has been asked for and Standards has not decided | `pt.not-ready.standards-exception-not-decided` (existing) | Nothing is recorded as granted | Wait for Standards' decision |
 | The team is asked to decide an exception to an approved standard itself | `pt.not-permitted.matter-reserved-outside-team` (existing) | No exception is decided here (guarantee 3) | Ask Standards through Architecture and framework selection |
-| An interim exception to a published security policy is wanted | `bss.undecided.security-policy-exception-route` (existing) | The policy applies as published | Stop and raise the open question (open question 3) |
 | The capability is asked to deploy a change itself | `pt.not-permitted.deployment-sits-in-devops` (existing) | Nothing is deployed here (guarantee 4) | Pass the release to Release deployment in DevOps |
 | A hardening change is to be released while the security incident is open and Security operations & incident response has not confirmed it closes the cause (precondition 5) | `pt.not-ready.hardening-not-confirmed-by-security-operations` | Nothing is passed to DevOps (guarantee 4) | Ask Security operations & incident response for confirmation |
 | Rated security-test findings are to arrive in Product engineering | `bss.undecided.security-test-findings-handover-message` (existing) | Open | Stop and raise the open question (open question 5) |
@@ -124,7 +123,7 @@ Question 1 is for the steward; the rest are parked.
 
 1. Settled on 7 December 2026 (Product Development 2): Security operations & incident response confirms a hardening before release while the incident is open (precondition 5). Needs agreement from `bss-data-management-security`; no context-map row yet carries the confirmation.
 2. No security policy content and no approved standard is written, so preconditions 2 and 3 cannot yet be checked.
-3. Whether an interim exception to a published security policy can be asked for, and who grants it.
+3. **An interim exception to a published security policy.** *Settled* (Business Support Data Management & Security 11; Product Development 15): exceptions sit in Security policy & risk (Business Support Team), which the team asks; until one is granted the policy applies as published, and nothing is decided here (guarantee 6). `bss.undecided.security-policy-exception-route` is no longer cited here (open register 2, confirmation 16; its retirement is for `bss-data-management-security`).
 4. Where hardening ends and Live product maintenance begins; and whether a security standard from Security policy & risk binds before Standards approves it.
 5. No context-map row carries rated security-test findings or vulnerability notices into Product engineering.
 6. The security-policies row runs one way; no row carries a question, a request for help or a shortfall back to Security policy & risk.

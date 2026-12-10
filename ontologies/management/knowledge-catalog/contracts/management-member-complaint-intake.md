@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Human Resources 5)
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-013)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 8)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Management member complaint intake: capability contract
