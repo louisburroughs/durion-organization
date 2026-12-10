@@ -362,3 +362,93 @@ The Board answered these on 10 December 2026 (`ontologies/management/domain-mode
 | D-09 | Billing integration event (Q-122) | The specific event `tech:event/component-maintenance-and-release/billing-integration-released` stays. Nothing to change. |
 | D-10 | Technical interview code | `tech.not-ready.agent-interview-method-not-piloted` retires; `agent-conducted-practitioner-interviews` raises `tech.not-ready.method-version-not-trialled`. |
 | D-11 | Technical findings rows | Both rows are drawn (Technology research & experiments to Component sourcing, and to Automation & agent tooling). `tech.undecided.experiment-findings-handover-not-agreed` is retired, with no replacement: `practical-experimentation`'s contract, entry and tool design no longer cite it. |
+
+## The third open register (10 December 2026)
+
+The items left unsettled after the second open register were gathered into a third register (`ontologies/management/domain-models/reviews/open-register-3/`). The agent teams settled the items they could in consent rounds (`ROUND-2-OUTCOME.md`, `ROUND-3-OUTCOME.md`). The Board accepted the recommended option on every policy and evidence question, answered the 55 role questions one by one, and then settled the escalation path on the revisit (`BOARD-ANSWERS.md`, `REVISIT.md`). Source of every row: `FINAL-SET.md`, `BOARD-ANSWERS.md` and `REVISIT.md` in that folder, carried through by the domain agents' notes in `apply-3/` and the steward's notes in `apply-3/steward-tech.md`. All rows are drafts; the policy rows (P) are policy content, not approved standards.
+
+### The escalation path (REVISIT.md, E-0 to E-3)
+
+| Choice | Question | Decision |
+| --- | --- | --- |
+| E-0 | The path | A team that cannot reach consensus goes to Business Support for mediation, then to the **Management Team for a decision**. The Board weighs in only when the **Management Team** cannot reach consensus. A team does not send disputes to The Board itself. |
+| E-1 | Which teams | All teams but the Management Team: every Product Team, the Durion Product Team, the Business Support Team and the Technical Team. The Management Team's own disagreements keep their path: Business Support coaching, then the CEO or the CTO, then The Board. |
+| E-2 | Is the Management Team's decision binding | Binding, except on a hiring decision, where it is direction and the team must still reach consensus (keeps C-32's hiring exception). |
+| E-3 | Who sends the matter to the Management Team | The Technical Team's **Consensus facilitator** sends it and records the Management Team's decision (R-55 settles the same way). Referrals to The Board are recorded on the Management side. |
+
+**What E-0 to E-3 supersede in this team's record.** `REVISIT.md` names: open register 1 tech-066 (the team sends the matter to The Board with each member's position); open register 2 pt2-039, Strategy & Governance 6 and 7 and confirmation 6; and C-32 as far as it makes the board's answer bind a team. Through them, the Technical rows that sent a team's matter to The Board are superseded as well: Q-086 and Q-087 with C-02 and C-06 (the board's answer back through Governance and the operations `record-board-referral` and `record-board-answer`, which are removed), D-03 (the journey outcome, reworded), tech3-027 (a new stage for referral to the board through Governance, not applied), and the route to The Board in the retired TMLU negotiation row. The hiring exception of C-32 stays (E-2). The row "Where does a hiring decision go when the team cannot reach consensus on it?" in the domain map keeps mediation and the Management Team and loses the last step to The Board.
+
+### Role answers (BOARD-ANSWERS.md)
+
+| Choice | Question | Decision |
+| --- | --- | --- |
+| R-28 (mgmt3-105) | Who records an adoption in the Technical Team's register | The adopting team: the Product engineer in a Product Team; the Workplace technology administrator for corporate adoptions. Contributing `relates_to` edges are added to `recommendation-and-adoption-register`; its owner stays the Component maintainer. To confirm: the record says adoption is read, not reported (Architecture & Standards 9). |
+| R-32 (mgmt3-110) | Who requests, authorises and carries out a use of the two-person rule (emergency access to a critical account) | By case: the team's responsibilities role or the owning function requests; the team's consensus (recorded by its facilitator) or the owning function authorises; the Access administrator carries out. No Technical operation requests it yet: it needs a contract row. |
+| R-41 (pt3-081) | Who covers the role keeping TMLU originals when its holder is the member concerned | Corporate secretary; if one person holds both roles, the team names another member by consensus. Applied to the Technical Team's `tmlu-record-keeping` as the same question; to confirm. |
+| R-45 (tech3-068) | Who warns adopters when a delivery tool is faulty | The supplying engineering role (pipeline, observability or API contract tooling) warns its adopters; the Innovation disseminator is removed from stage 3 of `tech:journey/delivery-tooling-fault-response`. |
+| R-46 (tech3-069) | Roles of stages added without roles | The role that owns each stage's capability is accountable; the Off-boarding automation engineer contributes. Stages 5, 6 and 8 of `tech:journey/off-boarding-automation-release` now carry roles. |
+| R-47 (tech3-070) | Is the Technology researcher named at stage 5 of innovation validation; who approves withdrawing a packaged innovation | Not named; the Innovation disseminator proposes a withdrawal and the Innovation generalizer approves it. |
+| R-48 (tech3-071) | A role for a member giving feedback; stage 2 of the talent-practice review | No new role; the Talent pathway steward is accountable, the Capability assessor contributes, the Business Support trainer is removed from stage 2 of `tech:journey/talent-practice-review`. The Reward and retention specialist stays on the stage because R-48 does not mention it. |
+| R-49 (tech3-072) | Who writes the "no business decision" reason in architecture decision recording | The Reference architect always writes it, from what the team tells it (The Board's choice, not the recommended option). To confirm: the capability's mode is AI-autonomous. |
+| R-50 (tech3-073) | Who decides between revising and withdrawing a reference pattern | Reference architect; the Observability tooling engineer and Component maintainer contribute. |
+| R-51 (tech3-074) | Who confirms a demonstration honestly shows the value | Innovation generalizer, against the validation evidence; the Innovation disseminator contributes. |
+| R-52 (tech3-075) | Who judges that a software licence allows evaluation use | The trial owner: the Agent tooling engineer for agent frameworks, the trial's owning role elsewhere; unclear terms go to Contract counsel and the trial waits (The Board's choice). To confirm: evaluation made no licence judgement before. |
+| R-53 (tech3-076) | Which roles record in the Technical Team's management tool designs; who records a match | Approval stays with the member, those affected or the team; the recording roles are the accountable roles in the role map for each capability; no new role. |
+| R-54 (tech3-077) | Which role asks for and reads the view of members available for selection | The CTO is accountable, with the Portfolio steward contributing (The Board's choice). Edges from both roles to `transfer-candidate-availability` are added. |
+| R-55 (tech3-078) | Which Technical Team role records the board referral and the board's answer | The Consensus facilitator records the referral to the Management Team and its decision (settled by the revisit, E-3). |
+
+### Policy and evidence answers (BOARD-ANSWERS.md: the recommended option accepted)
+
+| Choice | Question | Decision |
+| --- | --- | --- |
+| P-69 (tech3-052) | How personal data is kept out of ontology drafts made from product artifacts | A: the tooling reads only inside the Product Team's environment; drafts hold structure and wording, never values; suspected personal data is listed as "found, not copied". Needs evidence; Business Support preferred masking before hand-over. |
+| P-70 (tech3-053) | What counts as validating an innovation beyond its origin | A: at least two products other than the origin team's, each with its own ontology, one of them a real Product Team's product. |
+| P-71 (tech3-054) | How retired sandbox records are protected and kept | A: read-only, readable only by the Sandbox steward and the role that made the record, every read logged; write-ups kept while their item is in the register plus 1 year; agent logs 90 days; a legal hold overrides. Needs evidence. |
+| P-72 (tech3-055) | Who may read member feedback on talent practices, and for how long | A: only the Talent pathway steward and Capability assessor, kept apart from progress records; unnamed summaries after the review; raw feedback deleted within 12 months. Needs evidence. |
+| P-73 (tech3-056) | Waiting period before asking again to place a declined person | A: no wait; a further ask states what changed; a new readiness finding or assessment counts as a change. |
+| P-74 (tech3-057) | How long a record of a declined placement is kept | A: 2 years from the decline, or until 1 year after employment ends if later. Needs evidence. |
+| P-75 (tech3-058) | Share of research capacity reserved for scouted work | A: 20%, reviewed each cycle. |
+| P-76 (tech3-059) | What AI may do on its own to maintain a sandbox | A: apply security patches and minor updates, rebuild from the recorded definition, retire a sandbox idle 30 days with nothing linked; all within a monthly spending cap; a person reviews afterwards. No figure for the cap is set. |
+| P-77 (tech3-060) | How many Product Teams must have used a tool for use beyond its origin | A: at least one Product Team other than the origin team. |
+| P-78 (tech3-061) | What data may go into a tools-development sandbox | A: synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data. Needs evidence. To confirm against conflict A6, which also allowed public data and Durion's own non-personal artifacts. |
+| P-79 (tech3-062) | Content of the permission-mapping standard for generated tools | A: six rules (a tool exists only for an operation with a permission entry; it carries exactly that permission; approval stays; no agent-callable tool if "no agent"; the personal-data flag is carried; any widening is a failed test). Proposed content for Standards, not an approved standard. |
+| P-80 (tech3-063) | After how long a readiness finding lapses | A: 12 months; the same period makes a listed ready member "unselected for long". |
+| P-81 (tech3-064) | What counts as enough mentors, and a persistent shortfall | A: every developing member has a mentor within 4 weeks; no mentor guides more than 3; the shortfall persists if missed at two quarterly checks in a row. |
+| P-82 (tech3-065) | Limit for paid training | A: no separate limit; limited by the team's agreed training budget line; above it the team decides by consensus. |
+| P-83 (tech3-066) | What a technology transfer must preserve | A: nothing covered before is uncovered after, no new inconsistency, every passing scenario still passes; losses are listed as gaps; the check blocks nothing. |
+| P-84 (tech3-067) | What counts as an ambiguity a domain agent must flag | A: six kinds; seeded passages pass if every seeded case of three kinds and at least 80% of the rest are found. The three kinds are not named. |
+| P-14 (bss3-061) | When a fault in a tool counts as security-relevant | Defined tests: it exposes or could expose data or secrets, lets a person or agent act beyond permissions, bypasses a login, permission or logging control, or matches a published vulnerability; when in doubt, send it. |
+| P-61 (pt3-066) | How rules are chosen for review | A: a signal, high risk (money, legal duties, personal data, customer outcome), or 12 months old; the 12 months is not based on any law or source. Written into `rule-correctness-review-method`. |
+| E-01 | Which US states and Canadian provinces Durion's people and customers are in | Not known yet; parked. Federal-only answers stand and say that state and provincial law is not checked. |
+| E-03, E-04 | Law and other websites for the research list | All accepted; already added to `.claude/research-sources.yaml`. |
+
+### Items settled by the teams' consent (FINAL-SET.md)
+
+| Item | Question | Decision |
+| --- | --- | --- |
+| tech3-021 | Stage 3 gap of `tech:journey/innovation-generalization-and-validation` | The gap is removed. The Board is to confirm (section 9, point 11). |
+| tech3-022 | Stage 2 gap of `tech:journey/research-partnership` | The gap is removed. Which Management role agrees stays a role question. |
+| tech3-023 | Stage 3 gap of `tech:journey/research-partnership` | Narrowed to "What the research agreement must settle (ownership of results, intellectual property, data sharing) is not defined."; no new `uses` of `strategic-partnership-planning`. |
+| tech3-024 | Stage 8 gap of `tech:journey/ontology-method-development` | The gap is cleared; a stage note and `uses` of the two method capabilities are added. |
+| tech3-025 | Stage 3 of `tech:journey/mcp-generator-release` | The Standards proposer leaves; the roles are the MCP generator maintainer and the Security risk architect (contributor); the stage name is kept. The Board is to confirm. |
+| tech3-026 | Intake gap at stage 1 of `tech:journey/technical-standard-proposal` | Replaced by `standards-proposal-drafting` (a `uses` edge at stage 1). |
+| tech3-027 | New stage for referral to the board through Governance | **Not applied:** superseded by E-0. |
+| tech3-028 | Security finding about monitoring tooling | `monitoring-tooling-provision` `relates_to` `bss:subdomain/security-operations-incident-response`, once, for vulnerability tracking. |
+| tech3-029 | Member exchange and the hand-over | `pt:capability/member-exchange` `precedes` `tech:capability/member-transfer-handover` (order only). |
+| tech3-030 | Availability and rebuilding | `transfer-candidate-availability` `parallel_with` `mgmt:capability/product-team-rebuilding` (not `requires`). |
+| tech3-036 | Method for correcting a catalog entry | New cross-domain contract Ontology engineering methods to Catalog stewardship & change control; its Document node is in the graph. |
+| tech3-038 | Availability for cover or redeployment | `tech.undecided.availability-for-cover-or-redeployment-not-defined` added; nothing is shown for these uses. |
+| tech3-039 | Security-relevant finding about agent tooling | One event, sent once; new cross-domain contract Automation & agent tooling to Security operations & incident response; its Document node is in the graph. |
+| tech3-040 | Allocation row to payroll | The row is drawn; the contract and event are not written; the code stays. |
+| tech3-041 | `tech.not-ready.transfer-selection-not-received` | Id kept, reworded to "no agreed move received". |
+| tech3-042, tech3-043, tech3-044, tech3-045 | Narrowed undecided codes | Narrowed as FINAL-SET says (stale permission entries; migration route without the declared change; the member's agreement; who may ask for a readiness review). |
+| tech3-046 | Resubmission of a returned proposal | May be put forward again as a new version answering each recorded reason, no limit. `tech.undecided.standard-proposal-resubmission-after-decline` retires; `tech.declined.resubmission-without-response-to-reasons` is added. |
+| tech3-010 | `tech.undecided.approved-backup-requirements-route-to-practice` | Retired, no replacement; no contract or tool design cites it. |
+| mgmt3-040 (A1) | Late tooling for a mandatory change | The notice starts in CI/CD practices & pipeline tooling at both ends, two-way; `tech.not-ready.mandatory-change-tooling-late` is reworded. |
+| A7 | Hire outcomes back to the Technical Team | `hiring-within-corporate-procedures` consumes the three events. |
+| A9 | A move into the Management Team | The receiver cells apply only where such a move is agreed; whether a Technical member may move stays for The Board. |
+| tech3-015 | Case-start notice | `hand-over-tmlu-original` consumes `mgmt:event/termination-decision/case-start-notified` on the new Management contract. |
+
+### Not applied by the steward, and points to confirm
+
+See `ontologies/management/domain-models/reviews/open-register-3/apply-3/steward-tech.md`. Among them: tech3-027 (superseded by E-0); the sandbox data rule against conflict A6 (P-78); what happens after the Management Team's direction on a hiring decision if the team still cannot agree; R-49 against the capability's mode; R-52 against the earlier record that evaluation makes no licence judgement; R-28 against "read, not reported"; and the two 12-month periods of P-80.
