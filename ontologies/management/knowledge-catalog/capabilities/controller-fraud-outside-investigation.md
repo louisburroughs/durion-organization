@@ -23,13 +23,14 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (4, 5, 20)
 ---
 
 # Outside investigation of fraud implicating someone in Accounting & financial reporting
 
 Has fraud that implicates the Financial controller, or anyone else in Accounting & financial reporting, investigated by an outside investigator, instructed by Compliance, so that nobody investigates their own area or themselves.
 
-Candidate capability, proposed by the open register decision mgmt-065 (9 December 2026) and widened by the second open register, mgmt2-032 (10 December 2026). Nothing here is agreed. The graph label still names the Financial controller only; its widening is listed in the second open register's apply notes (graph id unchanged).
+Candidate capability, proposed by the open register decision mgmt-065 (9 December 2026) and widened by the second open register, mgmt2-032 (10 December 2026). Nothing here is agreed. The widened graph label was confirmed by The Board on 10 December 2026 (confirmations, point 4; graph id unchanged).
 
 ## Where it sits
 
@@ -75,7 +76,6 @@ Not settled; each is an open question:
 
 - Whether and by whom suspected fraud is reported to an authority (needs evidence, second open register mgmt2-035; same point as in `mgmt:capability/financial-fraud-investigation`, open question 6).
 - What qualifies an outside investigator (policy content, second open register mgmt2-030).
-- Whether Accounting & financial reporting is a hold-notice holder for the financial records the hold covers (second open register, FINAL-SET "Still open", mgmt2-034).
 
 ## Rules it depends on
 
@@ -111,4 +111,5 @@ No outside evidence is in the RAG for this capability. See the legal points abov
 3. *Decided 10 December 2026 (second open register, mgmt2-032):* the route covers anyone in Accounting & financial reporting.
 4. Reporting to an authority: needs evidence (mgmt2-035). *Decided 10 December 2026:* preservation by the legal hold route (mgmt2-034); the investigation stays apart from Human Resources' (mgmt2-033).
 5. *Decided 10 December 2026 (second open register, mgmt2-022):* the row Compliance to Employment & separation is drawn; the named hand-over from Accounting & financial reporting to Compliance is row 117 of the Management context map.
-6. Whether Accounting & financial reporting is a hold-notice holder (second open register, "Still open").
+6. *Decided 10 December 2026 (The Board's confirmations, point 5):* Compliance holds the hold notice; Accounting & financial reporting is told only what to preserve. The Proposal under Personal data stays not adopted.
+7. *Decided 10 December 2026 (The Board's confirmations, points 4 and 20):* the wording "anyone in Accounting & financial reporting" is confirmed for the label, branch condition and error text; Governance is told whenever someone in Accounting & financial reporting is investigated; a context-map row is drawn for each reader of the findings.

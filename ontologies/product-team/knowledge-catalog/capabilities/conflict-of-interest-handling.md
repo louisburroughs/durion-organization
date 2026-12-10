@@ -74,7 +74,7 @@ Settled by the open register (pt-099, 9 December 2026):
 - **The member whose removal is decided** declares the stake, stands aside and is heard first.
 - **A member's own TMLU is not a stake to stand aside from:** the member takes part as a party to it, and no member is barred from a TMLU they are party to. This part, (c), stays a *Proposal*.
 - Governance's conflict-of-interest rule is recorded (Product Team "Management other 18" and "Finance 2"; Management "Team Management 10"). The earlier statement that it is "not recorded anywhere" is out of date.
-- The wording of `pt.undecided.personal-stake-in-decision`: "A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision."
+- The wording of `pt.undecided.personal-stake-in-decision`: "A member declares a stake particular to them and stands aside; a stake every decider shares is declared and does not stop the decision." Since the question is settled, the code is no longer raised by any contract or tool design and is to be retired; a member who has declared a stake and would take part raises `pt.not-permitted.member-with-stake-stands-aside` (second-register confirmation 16, 10 December 2026).
 
 Not settled; each is an open question:
 

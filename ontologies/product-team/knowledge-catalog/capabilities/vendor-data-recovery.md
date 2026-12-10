@@ -72,7 +72,7 @@ No catalog rule entry applies.
 
 | Journey | Stage |
 | --- | --- |
-| `pt:journey/team-vendor-exit` | 4, Return of data and closure of the contract, alongside `bss:capability/contract-ending-and-transfer-support`, in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is not yet in the graph) |
+| `pt:journey/team-vendor-exit` | 4, Return of data and closure of the contract, alongside `bss:capability/contract-ending-and-transfer-support`, in place of `pt:capability/customer-environment-and-data-migration` (open register 2, pt2-051; the `uses` edge is in the graph) |
 
 It is the receiving end of the Legal 11 row at that stage.
 
