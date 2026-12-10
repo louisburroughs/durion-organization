@@ -163,19 +163,19 @@ events:
     direction: emits
     fact: "The screening result for a prospective customer a Product Team referred"
     personal_data: true
-    cross_domain_contract: "mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"
-    counterpart: "pt:subdomain/product-engineering"
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-sales-customer-contracts-trade-screening"
+    counterpart: "pt:subdomain/sales-customer-contracts"
     operation: "mgmt:operation/sanctions-and-export-screening/record-party-screening"
   - id: "mgmt:event/sanctions-and-export-screening/match-decision"
     direction: emits
     fact: "The decision on a match for a prospective customer a Product Team referred"
     personal_data: true
-    cross_domain_contract: "mgmt:catalog/contract/compliance-to-product-engineering-trade-compliance-programme-and-screening"
-    counterpart: "pt:subdomain/product-engineering"
+    cross_domain_contract: "mgmt:catalog/contract/compliance-to-sales-customer-contracts-trade-screening"
+    counterpart: "pt:subdomain/sales-customer-contracts"
     operation: "mgmt:operation/sanctions-and-export-screening/record-match-decision"
 
 open_questions:
-  - "The events name Product engineering as counterpart because the Product Team context map places the row there; both graphs place the referral and the action on the result in Sales & customer contracts (cross-domain contract open question 1)."
+  - "Settled (second confirmation cycle, Q-032): the screening row is Compliance to Sales & customer contracts, so the events name Sales & customer contracts and the new cross-domain contract; the row itself is still to be drawn in both maps (W-04)."
   - "No event carries a result to Procurement: no context-map row or cross-domain contract carries a vendor to Compliance or a result back."
   - "Rescreening on a list change has no operation: how it is done is not decided."
   - "The personal-data flags need review by Data Management & Security (Business Support)."

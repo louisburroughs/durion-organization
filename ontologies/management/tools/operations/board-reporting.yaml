@@ -251,7 +251,7 @@ operations:
       - fact: "The board's appointment of a successor CEO or CTO"
         to: "mgmt:subdomain/talent-acquisition"
         personal_data: true
-        note: "Only for a successor CEO or CTO appointed by the board, for new-hire intake, on drawn row 168 (Q-018; contract guarantee 11). No event is named yet; the id is Governance's to name."
+        note: "Only for a successor CEO or CTO appointed by the board, for new-hire intake, on drawn row 168 (Q-018; contract guarantee 11). Event mgmt:event/board-reporting/successor-appointed (draft name given by Governance)."
     preconditions: [3]
     guarantees: [3, 4, 6, 11, 13]
     errors:
@@ -324,6 +324,13 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-governance-risk-appetite-reporting"
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "mgmt:operation/board-reporting/propose-board-pack"
+  - id: "mgmt:event/board-reporting/successor-appointed"
+    direction: emits
+    fact: "The board's appointee as successor CEO or CTO, for the usual new-hire intake"
+    personal_data: true
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-talent-acquisition-board-appointees"
+    counterpart: "mgmt:subdomain/talent-acquisition"
+    operation: "mgmt:operation/board-reporting/record-board-decision"
   - id: "pt:event/deadlock-escalation/unresolved-matter-handed-over"
     direction: consumes
     fact: "A matter the team still could not agree after an escalation's outcome, with each member's position, sent to Governance for the board"
