@@ -79,7 +79,6 @@ operations:
       - "pt.not-found.team-vendor-not-found"
       - "pt.not-permitted.shared-vendor-exit-planning-stays-with-procurement"
       - "pt.undecided.vendor-exit-at-product-end"
-      - "pt.undecided.vendor-exit-handover-not-agreed"
     permission: "pt:permission/team-vendor-exit-planning/propose-vendor-exit-plan"
     callers:
       roles:
@@ -93,7 +92,7 @@ operations:
       moment: before_effect
       what_is_approved: "The drafted dependency assessment and exit plan for the team vendor, before they stand."
     open: true
-    open_note: "Contract open questions 2, 4, 5 and 6: the plan at a product's end, the hand-overs with no context-map row, what an assessment tests, and planning before the provider is a team vendor."
+    open_note: "Contract open questions 2, 5 and 6: the plan at a product's end, what an assessment tests, and planning before the provider is a team vendor. Settled for this operation (contract open question 4, narrowed in open register 2, confirmation 16): its inputs from SRE and Product engineering travel on drawn rows, so pt.undecided.vendor-exit-handover-not-agreed is no longer raised here; read-vendor-exit-plan keeps it for readers outside the subdomain."
 
   - id: "pt:operation/team-vendor-exit-planning/approve-vendor-exit-plan"
     purpose: "Approve the drafted assessment and plan so that they stand for the team vendor."

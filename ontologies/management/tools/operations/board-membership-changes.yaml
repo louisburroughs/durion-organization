@@ -65,10 +65,10 @@ operations:
         required: conditional
         note: "Open: who may propose a change is not recorded."
       - fact: "The decision on the change"
-        from: "open"
+        from: "mgmt:subdomain/existing-investor-relations"
         personal_data: true
-        required: open
-        note: "Open: how a change is approved (contract open question 1)."
+        required: conditional
+        note: "When the change has been decided: the stockholders' election (Shareholder vote administration) or the investor agreement, both in Existing investor relations; Governance records it (Finance & Investor Relations other 19; Confirmation 16 of open register 2)."
     outputs:
       - fact: "The prepared resolution and register update"
         to: "mgmt:role/corporate-secretary"
@@ -76,7 +76,6 @@ operations:
     preconditions: [1]
     guarantees: [1, 2, 4]
     errors:
-      - "mgmt.undecided.board-change-approval-not-defined"
       - "mgmt.undecided.board-composition-rules-not-recorded"
       - "mgmt.undecided.nominee-conflict-of-interest-check"
     permission: "mgmt:permission/board-membership-changes/propose-board-change"
@@ -92,7 +91,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the nomination or proposal is taken up and papers are prepared for it; never the choice of who sits."
     open: true
-    open_note: "How a change is approved, the board's composition rules and the check of a nominee against the conflict-of-interest rule are open (contract open questions 1 and 2)."
+    open_note: "A change follows the stockholders' election or the investor agreement (contract open question 1, settled). Open: who may propose a change other than an investors' nomination, the board's composition rules and the check of a nominee against the conflict-of-interest rule (contract open questions 1 and 2)."
 
   - id: "mgmt:operation/board-membership-changes/approve-board-change"
     purpose: "Approve the prepared resolution and register update of a decided change, and pass the change on for the register of directors."
@@ -109,10 +108,10 @@ operations:
         personal_data: true
         required: always
       - fact: "The decision on the change"
-        from: "open"
+        from: "mgmt:subdomain/existing-investor-relations"
         personal_data: true
         required: always
-        note: "Open: who decides (contract Inputs)."
+        note: "The stockholders' election or the investor agreement (Finance & Investor Relations other 19; Confirmation 16 of open register 2)."
     outputs:
       - fact: "The approved change, for the register of directors"
         to: "mgmt:subdomain/governance"

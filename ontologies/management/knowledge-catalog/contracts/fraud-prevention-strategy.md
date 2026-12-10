@@ -20,6 +20,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16, 20)
 ---
 
 # Fraud-prevention strategy: capability contract
@@ -101,7 +102,7 @@ Edges to other capabilities of *Investigating suspected financial fraud* (`mgmt:
 
 1. Who agrees the strategy (entry, open question 1).
 2. Its content and review interval (entry, open question 2).
-3. *Settled for findings (steward survey Finance & Investor Relations 9, as amended by the second open register's Confirmation 20; confirmations of 10 December 2026, point 16):* findings reach Compliance without names, or by named hand-over where someone in Accounting & financial reporting is implicated, over the row Accounting & financial reporting to Compliance; `mgmt.undecided.fraud-findings-link-not-agreed` is no longer raised here. Still open: how the operation of the controls comes back (entry, open question 3), and whether financial fraud investigation now `requires` this capability (no decision names the edge).
+3. *Settled for findings (steward survey Finance & Investor Relations 9, as amended; second open register mgmt2-032; confirmations of 10 December 2026, points 16 and 20):* findings reach Compliance without names, or by named hand-over where someone in Accounting & financial reporting is implicated, over the row Accounting & financial reporting to Compliance; `mgmt.undecided.fraud-findings-link-not-agreed` is no longer raised here. Still open: how the operation of the controls comes back (entry, open question 3), and whether financial fraud investigation now `requires` this capability (no decision names the edge).
 4. Whether the strategy reaches Payables directly (entry, open question 4).
 5. Whether payroll is covered (entry, open question 5).
 6. Whether the strategy is an obligation in the obligations register (entry, open question 6).

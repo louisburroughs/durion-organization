@@ -31,7 +31,7 @@ operations:
         from: "mgmt:subdomain/accounting-financial-reporting"
         personal_data: false
         required: conditional
-        note: "When the strategy is revised from a fraud case; only what bears on the strategy. Open: no context-map row carries findings to Compliance (contract open question 3)."
+        note: "When the strategy is revised from a fraud case; only what bears on the strategy, without names, over the row Accounting & financial reporting to Compliance (steward survey Finance & Investor Relations 9; confirmations of 10 December 2026, point 16)."
       - fact: "Control test results for the fraud controls"
         from: "mgmt:subdomain/compliance"
         personal_data: false
@@ -54,7 +54,6 @@ operations:
     errors:
       - "mgmt.undecided.fraud-prevention-strategy-agreement-not-set"
       - "mgmt.undecided.fraud-prevention-strategy-content-not-defined"
-      - "mgmt.undecided.fraud-findings-link-not-agreed"
       - "mgmt.not-permitted.fraud-strategy-operates-no-control-and-finds-no-facts"
       - "mgmt.undecided.fraud-control-change-authority"
     permission: "mgmt:permission/fraud-prevention-strategy/record-fraud-prevention-strategy"

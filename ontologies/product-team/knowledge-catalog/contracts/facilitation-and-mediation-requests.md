@@ -24,6 +24,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management 11, Management 14)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 4)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-065)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 16)
 ---
 
 # Facilitation, coaching and advice requests: capability contract
@@ -44,7 +46,7 @@ Promises the team that when it cannot reach consensus, or members cannot settle 
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The request for consensus facilitation | That the team wants help reaching consensus on a decision | Consensus facilitation & escalation support, Business Support Team (graph relation; `bss:catalog/contract/consensus-facilitation`, first input). No context-map row carries it; whether it passes through service request intake is Open (open question 2) | Open: what the request says of the members (open question 3) |
+| The request for consensus facilitation | That the team wants help reaching consensus on a decision | Consensus facilitation & escalation support, Business Support Team (graph relation; `bss:catalog/contract/consensus-facilitation`, first input), on the Product Team context-map row "Requests for consensus facilitation on any matter, and for a check of remaining steps; facilitation, and notice that help has ended, back" (Consensus decisions & escalation, two-way); it reaches Coaching & Advice through Service request intake as a catalog service (Business Support steward survey, Coaching & Advice 4) | Open: what the request says of the members (open question 3) |
 | The request for conflict coaching or advice | That people in a disagreement want coaching and advice | Conflict coaching & advice, Business Support Team (both context maps, "conflict coaching") | yes: it is about named members; what it says is Open (open question 3) |
 | The request for a check of remaining steps | That the team or a member wants guidance on which resolution steps remain before an escalation | Consensus facilitation & escalation support, Business Support Team (`bss:capability/escalation-readiness-guidance`; steward survey, Management 11) | Open: what the request says of the members (open question 3) |
 | That help has been asked for | A fact about the request: which service was asked for and that it is open; never anything said | Consensus decisions & escalation (Consensus facilitator, Team governance liaison); for a later escalation it is one of the steps taken | yes; held in the team |

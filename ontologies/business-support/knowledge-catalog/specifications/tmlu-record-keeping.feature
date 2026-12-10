@@ -17,8 +17,11 @@
 #          recorded; matching receives commitment facts only; evidence of delivered work goes to the record keeper.
 # Decided 7 December 2026 (steward survey, Coaching & Advice 12): a legal hold needs no approval of the team's
 #          TMLU steward or record keeper; Records management & retention sets the hold and the holder carries it out.
-# Not covered, because undecided: the retention period; who in the team may see a record; what closing a record does; custody of the original
-# in a termination case; producing records for a case. See capabilities/tmlu-record-keeping.md.
+# Decided 10 December 2026 (The Board, open register 2, CONFIRMATIONS point 2): the team keeps its originals and
+#          hands one to Governance only when a termination case concerning the member starts.
+# Not covered, because undecided: the retention period; who in the team may see a record; what closing a record does;
+# whether a copy stays with the team after an original is handed over; producing records for a case. See
+# capabilities/tmlu-record-keeping.md.
 Feature: TMLU record keeping
 
   Scenario: A new member's negotiated first TMLU is recorded in the team's own TMLU records

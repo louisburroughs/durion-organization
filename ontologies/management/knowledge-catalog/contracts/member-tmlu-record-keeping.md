@@ -20,6 +20,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-064)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (point 2)
 ---
 
 # Member TMLU record keeping: capability contract
@@ -105,5 +106,5 @@ New codes are listed in the run's notes for `contracts/errors.md`.
 2. The retention period and its start (entry, open question 2).
 3. No context-map row for the schedule, a hold or the TMLU procedures (entry, open question 3).
 4. *Settled (open register mgmt2-064, 10 December 2026):* an AI agent reads facts only, never content (guarantee 8).
-5. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* custody passes at stage 2 of `mgmt:journey/termination-tmlu-custody` when a termination case opens; the team keeps a copy (guarantee 6). Still open: who covers the governance role (a role question).
+5. *Settled (open register mgmt2-065, amended by Board answer 10, 10 December 2026):* custody passes at stage 2 of `mgmt:journey/termination-tmlu-custody` when a termination case opens; the team keeps a copy (guarantee 6). Confirmed on 10 December 2026 (second open register, Confirmation 2): each team keeps its own originals; Governance receives an original only when a termination case starts, from the member's team, and the person covering the governance role stores it. Still open: who covers the governance role (a role question).
 6. Law on a TMLU as an employment record: none is stated.

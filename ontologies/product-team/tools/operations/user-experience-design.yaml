@@ -186,7 +186,14 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/design-method-guidance/design-method-offered"
+    direction: consumes
+    fact: "An offered design method"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/design-systems-ux-practices-to-product-design-ux-design-methods-systems"
+    counterpart: "tech:subdomain/design-systems-ux-practices"
+    operation: "pt:operation/user-experience-design/propose-design"
 
 open_questions:
   - "No event is written: designs pass to Product engineering inside the Product Development domain, which shares its model."

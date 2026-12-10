@@ -140,7 +140,6 @@ operations:
       - "mgmt.not-permitted.signatory-not-on-signing-list"
       - "mgmt.not-ready.signing-authority-change-not-approved"
       - "mgmt.provider-unavailable.bank-change-not-confirmed"
-      - "mgmt.undecided.cash-movement-authority-not-defined"
       - "mgmt.undecided.treasury-controls-link-not-recorded"
     permission: "mgmt:permission/treasury-controls-administration/record-control-change"
     callers:
@@ -222,7 +221,6 @@ operations:
       - "mgmt.not-ready.payment-run-not-approved"
       - "mgmt.not-permitted.release-by-scheduler-or-payer"
       - "mgmt.undecided.signing-authority-not-defined"
-      - "mgmt.undecided.cash-movement-authority-not-defined"
     permission: "mgmt:permission/treasury-controls-administration/issue-payment-run-release"
     callers:
       roles:
@@ -230,7 +228,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 4). The releasing role has no agreed id (open register item mgmt-114, a role question, parked): the Financial controller is shown as a candidate caller because the Treasurer schedules and approves and the Payables specialist pays. Whether the mandate needs two authorizations is Governance's to record."
+    open_note: "Added from open register item mgmt-040 (Finance & Investor Relations 4). The releasing role has no agreed id (open register item mgmt-114, a role question, parked): the Financial controller is shown as a candidate caller because the Treasurer schedules and approves and the Payables specialist pays. Whether the mandate needs two authorizations is Governance's to record; until the mandate in Governance's list says, the release stops on mgmt.undecided.signing-authority-not-defined (mgmt.undecided.cash-movement-authority-not-defined retired, open register 2 Confirmation 16)."
 
 open_questions:
   - "No event is defined: this capability receives the signing authority from Governance (the emitting side of the cross-domain contract) and passes its outputs inside Finance & Investor Relations or to an external party."

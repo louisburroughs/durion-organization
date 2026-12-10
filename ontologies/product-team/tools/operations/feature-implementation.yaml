@@ -216,7 +216,36 @@ operations:
     open: true
     open_note: "Contract open question 3: no row carries progress from Product engineering back to Project management."
 
-events: []
+events:
+  # Consumers named in open register 2, confirmation 23.
+  - id: "pt:event/work-planning/planned-work"
+    direction: consumes
+    fact: "The work the team has planned for itself, from an approved plan"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/project-management-to-product-engineering-planned-work"
+    counterpart: "pt:subdomain/project-management"
+    operation: "pt:operation/feature-implementation/propose-feature-change"
+  - id: "pt:event/contract-definition/contract-approved"
+    direction: consumes
+    fact: "The approved contract, and that a contract has changed"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog"
+    counterpart: "pt:subdomain/contracts-mcp-tool-catalog"
+    operation: "pt:operation/feature-implementation/propose-feature-change"
+  - id: "pt:event/mcp-catalog-generation/mcp-tool-catalog-generated"
+    direction: consumes
+    fact: "That the MCP tool catalog has been generated, and whether it is complete"
+    personal_data: false
+    cross_domain_contract: "pt:catalog/contract/contracts-mcp-tool-catalog-to-product-engineering-contracts-mcp-catalog"
+    counterpart: "pt:subdomain/contracts-mcp-tool-catalog"
+    operation: "pt:operation/feature-implementation/propose-feature-change"
+  - id: "tech:event/adoption-support/adoption-help-given"
+    direction: consumes
+    fact: "That a team adopting a packaged reusable asset has been given help"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/packaging-dissemination-to-product-engineering-packaged-reusable-assets"
+    counterpart: "tech:subdomain/packaging-dissemination"
+    operation: "pt:operation/feature-implementation/propose-feature-change"
 
 open_questions:
   - "No event is written: no cross-domain contract carries progress from Product engineering to Project management, the method into a Product Team, or discoveries to Local innovation."
