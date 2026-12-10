@@ -71,3 +71,11 @@ owner: Management Team
 | R-44 | pt3-084 | Who brings a rule's meaning to approval | Catalog steward brings and records it; the approval is the team's, by consensus or its set decision rights (recommended) |
 | R-42 | pt3-082 | Which Product Team roles call the new hiring and escalation operations | Membership coordinator calls screening, training and the other hiring operations; the **Consensus facilitator** calls the hand-over to the Management Team (settled by the revisit, `REVISIT.md` E-3) |
 | R-55 | tech3-078 | Which Technical Team role records the board referral and the board's answer | The **Consensus facilitator** records the referral to the Management Team and its decision (settled by the revisit, `REVISIT.md` E-3) |
+
+## Evidence questions asked again (10 December 2026)
+
+| No. | Ids | Question | The Board's answer |
+|---|---|---|---|
+| E-01 | bss3-085, mgmt3-116, bss3-087, bss3-084, mgmt3-112 | Which US states and Canadian provinces Durion's people and customers are in | **Not known yet; park.** Federal-only answers stand, saying plainly that state and provincial law is not checked |
+| E-03 | mgmt3-115, pt3-086, mgmt3-113, mgmt3-114, pt3-092 | Law websites to add to the research list | **All three:** delcode.delaware.gov, laws-lois.justice.gc.ca, ethics.gc.ca |
+| E-04 | mgmt3-112, bss3-088 | Further websites to add | **All:** www.e-verify.gov, fightspam.gc.ca, crtc.gc.ca, www.ecfr.gov |
