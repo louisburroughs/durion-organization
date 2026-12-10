@@ -60,14 +60,14 @@ Candidate, from the graph: mode **human-only**; provider **in-house**. Reason gi
 
 One of, from the journeys that use it:
 
-- A new member has joined the Business Support Team and has been passed on from onboarding for the first TMLU (`bss:journey/new-member-onboarding`, stage 4, after the allocation of first responsibilities at stage 3; [New member onboarding](new-member-onboarding.md), "Ends when"). In `tech:journey/transfer-to-business-support`, stage 6, "Onboarding into the Business Support Team", the new member is one who has moved from the Technical Team with a handover.
+- A new member has joined the Business Support Team and has been passed on from onboarding for the first TMLU (`bss:journey/new-member-onboarding`, stage 5, after the identification of needs at stage 3 and the allocation of first responsibilities at stage 4; open register 2, bss2-001; [New member onboarding](new-member-onboarding.md), "Ends when"). In `tech:journey/transfer-to-business-support`, stage 6, "Onboarding into the Business Support Team", the new member is one who has moved from the Technical Team with a handover.
 - A review shows commitments that no longer fit (`bss:journey/tmlu-review-cycle`, stage 4).
 - A commitment that is not being met is to be renegotiated (`bss:journey/unfulfilled-commitment-resolution`, stage 2), only after a TMLU review of it has been held (steward survey, Team Management 7, 7 December 2026).
 - A member is to cover a responsibility (`bss:journey/key-person-cover-planning`, stage 2), or responsibilities have been reallocated after a change in services (`bss:journey/responsibility-reallocation`, stage 3).
 
 ## Ends when
 
-The member and the rest of the team have negotiated the member's commitments, the team has agreed them by consensus, and the agreed commitments have been passed to TMLU record keeping (`bss:capability/tmlu-record-keeping`) to be recorded in the team's own TMLU records (`bss:journey/new-member-onboarding`, stage 4, "Negotiation and recording of the first TMLU"; outcome "a recorded first TMLU").
+The member and the rest of the team have negotiated the member's commitments, the team has agreed them by consensus, and the agreed commitments have been passed to TMLU record keeping (`bss:capability/tmlu-record-keeping`) to be recorded in the team's own TMLU records (`bss:journey/new-member-onboarding`, stage 5, "Negotiation and recording of the first TMLU"; outcome "a recorded first TMLU").
 
 For a first TMLU, of a new or transferred member, the order is decided: first responsibilities are allocated by the team's consensus, then the first TMLU is negotiated and agreed by consensus, then recorded, all in Responsibilities & TMLUs (steward survey, Team Management 5, 7 December 2026). The Business Support journeys still put negotiation and recording in one stage, with no separate agreement stage (listed for the graph).
 
@@ -108,7 +108,7 @@ The operating model's section "Accountability through the TMLU" is evidence, not
 ## Used by
 
 - `tech:journey/transfer-to-business-support`, "Transferring a member to the Business Support Team", stage 6, Onboarding into the Business Support Team.
-- Not taken through phase 5 yet: `bss:journey/new-member-onboarding` (stage 4), `bss:journey/tmlu-review-cycle` (4), `bss:journey/unfulfilled-commitment-resolution` (2), `bss:journey/key-person-cover-planning` (2), `bss:journey/responsibility-reallocation` (3), `bss:journey/tmlu-establishment-for-new-member` (3).
+- Not taken through phase 5 yet: `bss:journey/new-member-onboarding` (stage 5), `bss:journey/tmlu-review-cycle` (4), `bss:journey/unfulfilled-commitment-resolution` (2), `bss:journey/key-person-cover-planning` (2), `bss:journey/responsibility-reallocation` (3), `bss:journey/tmlu-establishment-for-new-member` (3).
 
 ## Specification
 

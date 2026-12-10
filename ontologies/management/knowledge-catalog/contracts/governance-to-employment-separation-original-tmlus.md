@@ -23,6 +23,8 @@ sources:
   - mgmt:catalog/specification/tmlu-procedure-stewardship
   - mgmt:catalog/contract/tmlu-procedure-stewardship
   - mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
 ---
 
 # Original TMLUs for termination cases: cross-domain contract
