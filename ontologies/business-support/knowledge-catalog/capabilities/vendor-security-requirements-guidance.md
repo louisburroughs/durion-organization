@@ -35,7 +35,7 @@ The graph relates the capability to two other places:
 - **Security policy & risk** (Business Support, Data Management & Security), "setting of the vendor security requirements". The context map carries the row "Security policy & risk | Vendor management advice | vendor security requirements | Vendors must meet security requirements"; its cross-domain contract exists. The requirements are set there and only explained here.
 - **Purchasing & outside services** (Product Team, Finance), "application of the requirements to its vendors". The row "Vendor management advice" (supplier-risk guidance and checklist, on request, for a team's own vendor contract, out to the team) carries the security part of that guidance together with Vendor dependency advice (open register bss-022); the row "sourcing and vendor advice" names Sourcing & purchasing advice and is left as it is. A request, the vendor's evidence or a result in the other direction is still open (Open questions, 3).
 
-A second capability is described as assessing vendors: Vendor security requirements (`bss:capability/vendor-security-requirements`, Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. Which of the two holds the check is not recorded (Open questions, 1; Cross-team conflict in the run's notes).
+A second capability is described as assessing vendors: Vendor security requirements (`bss:capability/vendor-security-requirements`, Security policy & risk) "helps assess vendors against them", with the Security risk architect approving each result. Where the check sits is decided: Security policy & risk assesses a vendor against versioned requirements and signs off the result, not the purchase (decisions-steward-survey.md, Legal 3), and for a recruiting partner the check is held there by Vendor security requirements (open register bss-041). What that leaves for this capability is Open questions, 1.
 
 ## Roles
 
@@ -73,13 +73,13 @@ Settled by a recorded source:
 - **The data classification sets which requirements apply.** The requirements explained or checked against are those the classification of the data the vendor will handle makes apply (decisions-steward-survey.md, Data Management & Security 12).
 - **The check comes before the team's choice.** Its approved result reaches the team before it chooses the vendor; security and privacy results reach contract drafting as recommended terms the team adopts, which is Security policy & risk's and Contract support's side (Data Management & Security 12).
 - **A recruiting partner who handles personal data.** The vendor security check (with the privacy impact check) is a condition of engaging the partner. A partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite. Otherwise another partner is sought. A changed requirement starts a re-check (People Enablement 10, as amended in review).
+- **Any vendor that does not meet a requirement.** A "not met" is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying; nobody accepts it above appetite (decisions-steward-survey.md, Legal 3). This capability chooses none of the three.
 - **The Management Team's own purchases.** Vendor security, privacy, supplier-risk and sanctions checks run during vendor assessment and are conditions of signature; a failed check returns the purchase to selection (Management decisions-steward-survey.md, Shared Operations 6; needs agreement from `bss-data-management-security` and `bss-legal`).
 
 Not settled; each is an open question:
 
 - The content of the requirements: none is in the repository (`bss:catalog/capability/vendor-security-requirements`, open question 10), so nothing can be explained or checked today.
 - Which evidence from a vendor is acceptable (`bss:journey/vendor-security-check`, stage 2, gap).
-- What follows when a vendor does not meet a requirement, outside a recruiting partner handling personal data and the Management Team's own purchases (`bss:journey/vendor-security-check`, stage 4, gap).
 - A request from a team that is not a Product Team (Open questions, 5).
 
 ## Rules it depends on

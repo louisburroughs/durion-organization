@@ -22,7 +22,7 @@ sources:
 
 # Workplace asset register: capability contract
 
-Promises whoever recovers a departing employee's technology that the register tells which workplace devices and company software the person holds, and that it shows each one as no longer held by that person once its recovery or release is reported. It records only: it recovers nothing, closes no account and removes no access. It covers the leaver side only (`mgmt:journey/voluntary-separation`, stage 5); registration on purchase, issue, loss, disposal, planning and the books are not in this draft.
+Promises whoever recovers a departing employee's technology that the register tells which workplace devices and company software the person holds, and that it shows each one as no longer held by that person once its recovery or release is reported. It records only: it recovers nothing, closes no account and removes no access. It covers the leaver side only (`mgmt:journey/voluntary-separation`, stage 6, "Removal of access, then recovery of devices"); registration on purchase, issue, loss, disposal, planning and the books are not in this draft.
 
 ## Inputs
 
@@ -75,8 +75,8 @@ Promises whoever recovers a departing employee's technology that the register te
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Workplace asset register (`mgmt:capability/workplace-asset-register`) | requires | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | Precondition 3 holds only because the leaver side of the setup recovered the device ("recovering devices and closing accounts when they leave", graph; same stage 5; graph mode reason: the register is kept "from device-management, purchasing and joiner-leaver records") |
-| Offboarding (`mgmt:capability/offboarding`) | precedes | Workplace asset register | Order of the journey (stage 2, then stage 5); the request itself goes to Joiner and leaver setup, so no `requires` is reported |
+| Workplace asset register (`mgmt:capability/workplace-asset-register`) | requires | Joiner and leaver setup (`mgmt:capability/joiner-and-leaver-setup`) | Precondition 3 holds only because the leaver side of the setup recovered the device ("recovering devices and closing accounts when they leave", graph; same stage 6; graph mode reason: the register is kept "from device-management, purchasing and joiner-leaver records") |
+| Offboarding (`mgmt:capability/offboarding`) | precedes | Workplace asset register | Order of the journey (stage 2, then stage 6); the request itself goes to Joiner and leaver setup, so no `requires` is reported |
 
 Access revocation (`bss:capability/access-revocation`) is in the same stage; no source relates it to the register, so no edge is reported.
 
@@ -92,7 +92,7 @@ Access revocation (`bss:capability/access-revocation`) is in the same stage; no 
 
 1. A device that is not returned (entry, open question 1). It decides what the register shows at the end of the journey.
 2. Which states an asset may be in (entry, open question 2).
-3. Who reports a recovery and a release in this journey: the leaver side of Joiner and leaver setup has no contract, and Device provisioning and lifecycle and Renewal and licence tracking are not listed in stage 5 (entry, open question 3).
+3. Who reports a recovery and a release in this journey: the leaver side of Joiner and leaver setup has no contract, and Device provisioning and lifecycle and Renewal and licence tracking are not listed in stage 6 (entry, open question 3).
 4. The leaver signal has no context-map row, and precondition 1 rests on it (entry, open question 4).
 5. Who is told that the register is up to date, and whether Offboarding's close-out waits for it (entry, open question 6).
 6. How long the register keeps a past holder recorded against an asset (entry, open question 5).

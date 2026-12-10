@@ -65,7 +65,7 @@ Codes are defined in the Management Team's [`errors.md`](errors.md); all are new
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
-| The rule is asked for and none is in force | `mgmt.not-found.conflict-of-interest-rule-not-in-force` | No draft is given in its place (guarantee 2) | Stops; the applying team's own code then holds (for example `mgmt.undecided.personal-stake-in-decision`) |
+| The rule is asked for and none is in force | `mgmt.not-found.conflict-of-interest-rule-not-in-force` | No draft is given in its place (guarantee 2) | Stops; the applying team follows the one shape meanwhile: the member declares the stake and stands aside, and the handling is judged and recorded only if the stake is disputed (Team Management 10; Confirmation 16 of the second open register) |
 | A drafted change is to be put in force and no decision on it is recorded | `mgmt.not-ready.conflict-of-interest-rule-change-not-decided` | The rule in force stands | Takes the draft to the decision |
 | A team, or anyone outside Governance, sets or changes the rule | `mgmt.not-permitted.conflict-of-interest-rule-set-outside-governance` | The rule in force stands (guarantees 1 and 3) | Brings the wish to Governance as a change need |
 | The rule changes while a decision it bears on is under way | `mgmt.undecided.conflict-of-interest-rule-changed-mid-decision` | Open | Stops and raises the open question (entry, open question 6) |

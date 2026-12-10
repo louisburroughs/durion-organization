@@ -98,7 +98,7 @@ operations:
         from: "pt:subdomain/knowledge-acquisition-practitioner-research"
         personal_data: false
         required: always
-        note: "Research privacy safeguards (Product Development 15); their content and the retention period are not recorded (contract open question 4)."
+        note: "Research privacy safeguards (Product Development 15; conflict 24): consent, restricted access, only aggregates leaving the repository, retention under Records management & retention's schedule. The period itself is set in that schedule, not here (contract open question 4)."
     outputs:
       - fact: "The usability findings"
         to: "pt:subdomain/product-design-ux"
@@ -108,7 +108,6 @@ operations:
     errors:
       - "pt.not-found.design-not-found"
       - "pt.not-permitted.production-data-in-development-store"
-      - "pt.undecided.usability-session-privacy-safeguards"
       - "pt.undecided.research-participation-shortfall-or-withdrawal"
     permission: "pt:permission/usability-testing/record-usability-findings"
     callers:
@@ -117,7 +116,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 3 and 4: users as an external party, and the safeguards' content and retention period. The false flag on the output is Proposed."
+    open_note: "Contract open question 3: users as an external party. The safeguards are settled (Product Development 15, conflict 24; open register 2, confirmation 16); the retention period is set in Records management & retention's schedule. The false flag on the output is Proposed."
 
   - id: "pt:operation/usability-testing/read-usability-findings"
     purpose: "Read the usability findings recorded against a design, prototype or feature."

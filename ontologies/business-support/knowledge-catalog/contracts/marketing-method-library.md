@@ -110,5 +110,5 @@ Within `bss:journey/marketing-method-lifecycle`: `bss:capability/marketing-metho
 3. The method need from Service request intake and the listing in the service catalog have no context-map row (entry, open question 6).
 4. Sharing of a team's practice (entry, open question 7).
 5. What the scheduled review point is (entry, open question 11).
-6. How teams are told that a method carries a superseded constraint: the decision says they are told, not by which route; no operation sends the notice.
+6. Settled (Marketing & Analytics Enablement 3; second open register, points confirmed, point 16): teams are told that a method carries a superseded constraint by the flag on the published method, on the published-once row "marketing methods, templates, training", Out to the team; `bss.undecided.template-update-notice-to-teams` is retired. No operation sends a separate notice.
 7. The legal question referral to Regulatory & compliance advisory has no context-map row.

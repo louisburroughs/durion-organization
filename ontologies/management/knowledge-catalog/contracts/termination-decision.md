@@ -62,14 +62,14 @@ Promises every employee and every team that employment is ended by the corporati
 | A team, or anyone acting outside the Management Team's decision, asks for a person's employment to be ended or records it as ended; or a decision is recorded without the agreement of both the CEO and the CTO (the board for a C-level executive) | `mgmt.not-permitted.termination-reserved-to-management-team` | No decision is recorded and the person remains an employee (guarantees 1, 2 and 7) | Puts a termination case for decision to both, and seeks advice if they cannot agree |
 | A decision is asked for and no termination case has been prepared | `mgmt.not-ready.termination-case-not-prepared` | No decision is recorded | Has the case prepared in Employment & separation |
 | In a collective separation, the notices and consultation that apply are not done | `mgmt.not-ready.notices-and-consultation-not-done` (existing) | No decision is recorded for a person passed on by the measure | Completes the notices and consultation |
-| The case rests on the member's TMLU and the original has not been obtained from Governance | `mgmt.not-ready.original-tmlu-not-obtained` | No decision is recorded on a copy (guarantee 5) | Asks Governance for the original TMLU |
+| The case rests on the member's TMLU and the original has not been obtained from Governance | `mgmt.not-ready.original-tmlu-not-obtained` | No decision is recorded on a copy (guarantee 5) | Asks Governance for the original TMLU. Governance receives it from the member's own team (whichever team) once the case starts, and the person covering the governance role stores it (second open register, Confirmation 2, 10 December 2026) |
 | The grounds for a termination, or the steps that must come first, are asked | `mgmt.undecided.termination-grounds-and-process` | Nothing is assumed | Stops and raises the open question (entry, open question 3) |
 | A recorded decision is asked for and none exists for the person | `mgmt.not-found.termination-decision-not-made` | Nothing is returned as a decision | Checks whether a case has been put for decision |
 
 ## Rules enforced
 
 - `mgmt:catalog/invariant/only-management-ends-employment`: guarantees 1 to 4 and the error `mgmt.not-permitted.termination-reserved-to-management-team`.
-- Governance holds the original TMLUs for cases that lead to termination (Management domain map and context map; no catalog rule): precondition 3 and guarantee 5.
+- Governance holds the original TMLUs for cases that lead to termination (Management domain map and context map; `mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance`): precondition 3 and guarantee 5. Each team keeps its own originals; Governance receives one only when a termination case starts, from the member's team (Business Support follows the same rule), and the person covering the governance role stores it (second open register, Confirmation 2, 10 December 2026).
 - "Personal data stays inside this domain" (Management domain map; no catalog entry): guarantee 6.
 - No external constraint is enforced: the law on ending a person's employment is not in the RAG (open question 1).
 
@@ -87,7 +87,7 @@ The edge from termination execution to this capability is in that contract.
 - Specification: [`../specifications/termination-decision.feature`](../specifications/termination-decision.feature)
 - Rules: [`../invariants/only-management-ends-employment.md`](../invariants/only-management-ends-employment.md)
 - Decisions: Management domain map, Decisions from review: "Who owns employment termination?", "Who owns the TMLU procedures?", "Where is a team member's resignation handled?"
-- Cross-domain contracts it relies on: none written. The context-map row Governance to Employment & separation ("Original TMLUs for termination cases") has no cross-domain contract; Governance owns what is exposed, so it is not written here.
+- Cross-domain contracts it relies on: [`governance-to-employment-separation-original-tmlus`](governance-to-employment-separation-original-tmlus.md) (draft; Governance owns what is exposed) for the row Governance to Employment & separation ("Original TMLUs for termination cases").
 
 ## Open questions
 

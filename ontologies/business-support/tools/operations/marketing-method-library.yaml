@@ -251,7 +251,7 @@ operations:
 
 open_questions:
   - "Retirement is marked at review (Marketing & Analytics Enablement 4); no operation ends a retired method's readability, because the notice period is not recorded (contract open question 1)."
-  - "No operation tells teams that a method carries a superseded constraint (Marketing & Analytics Enablement 3): the route of the notice is not recorded (contract open question 6)."
+  - "Teams are told that a method carries a superseded constraint by the flag read through read-published-method, on the row 'marketing methods, templates, training', Out to the team (Marketing & Analytics Enablement 3; contract open question 6, settled); no operation sends a separate notice."
   - "No operation refers a legal question raised in method help to Regulatory & compliance advisory (Marketing & Analytics Enablement 15); no context-map row carries the referral (contract open question 7)."
   - "The rows 'marketing methods, training', Out to the team, for Product Teams and for the Management Team have no cross-domain contract, so no event is written."
   - "The usage evidence from Service usage & demand reporting and the review marks to Service catalog & service levels now have context-map rows (contract open question 2, settled), but no cross-domain contract, so no event is written for either."

@@ -7,13 +7,14 @@
 #          ontologies/business-support/domain-models/context-map.md (design principle 2; row "vendor security requirements"),
 #          ontologies/business-support/domain-models/journey-map.md (bss:journey/vendor-security-check, outcome),
 #          bss:catalog/contract/security-policy-risk-to-vendor-management-vendor-security-requirements (Permitted interactions),
-#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12; People Enablement 10)
+#          ontologies/business-support/domain-models/decisions-steward-survey.md (Data Management & Security 12; People Enablement 10; Legal 3; bss-041)
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/privacy-requirements-published-once-for-every-team
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.
-# No scenario covers which evidence is acceptable, what follows a "not met" for a vendor other than a recruiting partner
-# handling personal data, which of this capability and Vendor security requirements holds the check, how the security
-# check and the privacy impact check combine, or a team that is not a Product Team: each is an open question in the
-# capability entry.
+# The check is held in Security policy & risk by Vendor security requirements, which signs off the result (Legal 3;
+# open register bss-041). The second scenario still names the Vendor security liaison as approver; whether it changes
+# or is removed is listed for the steward (contract open question 1).
+# No scenario covers which evidence is acceptable, how the security check and the privacy impact check combine, or a
+# team that is not a Product Team: each is an open question in the capability entry.
 Feature: Vendor security requirements guidance
   Explains the security requirements vendors must meet and helps a team check a vendor against them.
   The team decides what to do about the vendor; the guidance never becomes a purchase decision.

@@ -20,6 +20,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 12)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9, Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # New venture authorization: capability contract

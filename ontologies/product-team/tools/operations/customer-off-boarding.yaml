@@ -296,10 +296,17 @@ operations:
     open: false
     open_note: ""
 
-events: []
+events:
+  - id: "tech:event/customer-off-boarding-automation-tooling/off-boarding-tools-approved"
+    direction: consumes
+    fact: "That approved off-boarding tools are available, and which process they were built to"
+    personal_data: false
+    cross_domain_contract: "tech:catalog/contract/automation-agent-tooling-to-customer-success-accounts-tools-that-automate-customer-off-boarding"
+    counterpart: "tech:subdomain/automation-agent-tooling"
+    operation: "pt:operation/customer-off-boarding/propose-off-boarding-case"
 
 open_questions:
-  - "No event is written: the three context-map rows that end in Customer success & accounts (process, data rules, tools) are owned on the other side and have no cross-domain contract; no row carries the calls to DevOps, Pricing & subscriptions or billing."
+  - "The tools are consumed from the Technical Team's event on its cross-domain contract (open register 2, confirmation 23); whether the tools are a condition of off-boarding stays open (contract open question 1). No event is written for the process or the data rules (Business Support emits them on its own contracts; no consumes is added here because this pass names only the warnings listed for the Product Team), and no row carries the calls to DevOps, Pricing & subscriptions or billing."
   - "The off-boarding process and the data rules are not in the repository, so the steps of a case cannot be designed further (contract open question 1)."
   - "The Pricing steward and the Delivery engineer read an off-boarding on the journeys' evidence; the graph gives those roles no edge to this capability."
   - "The personal-data flags have not been reviewed by Data Management & Security."

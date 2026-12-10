@@ -89,7 +89,6 @@ operations:
     errors:
       - "tech.not-found.tmlu-record-not-found"
       - "tech.not-permitted.tmlu-content-stays-in-the-team"
-      - "tech.undecided.tmlu-record-access-within-the-team"
     permission: "tech:permission/tmlu-record-keeping/read-tmlu-record"
     callers:
       roles:
@@ -97,7 +96,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "Who reads is decided (the member, the affected colleagues and the record holder; Talent Development other 12), but the graph has no role id for a team member as such, so only the TMLU steward role is listed as a caller. Restricted AI access for gap and dependency analysis is not decided (contract open question 3). A reader outside those three has no error code yet."
+    open_note: "Who reads is decided (the member, the affected colleagues and the record holder; Talent Development other 12), but the graph has no role id for a team member as such, so only the TMLU steward role is listed as a caller. A reader outside those three, an AI agent for gap and dependency analysis included, gets tech.not-permitted.tmlu-content-stays-in-the-team; tech.undecided.tmlu-record-access-within-the-team is no longer raised (open register 2, confirmation 16)."
 
   - id: "tech:operation/tmlu-record-keeping/check-tmlu-record"
     purpose: "Tell whether a member has a current TMLU in the team's records and when it was last agreed, never its content."

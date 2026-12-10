@@ -94,7 +94,7 @@ Edges inside `mgmt:journey/capital-raise`, and only what the sources show.
 - Capability entry: [`../capabilities/outbound-disclosure-compliance-check.md`](../capabilities/outbound-disclosure-compliance-check.md)
 - Specification: [`../specifications/outbound-disclosure-compliance-check.feature`](../specifications/outbound-disclosure-compliance-check.feature)
 - Rules: [`../policies/disclosure-gate-for-what-leaves-the-company.md`](../policies/disclosure-gate-for-what-leaves-the-company.md), [`../policies/obligations-published-once-for-every-domain.md`](../policies/obligations-published-once-for-every-domain.md)
-- Decisions: steward survey Risk & Compliance 12 (`ontologies/management/domain-models/decisions-steward-survey.md`): the check is a step of a sale's stage 7, and a step that relies on a Compliance result resting on a legal obligation waits for it. Otherwise the gate rests on the context map's design text and the graph's candidate capability.
+- Decisions: steward survey Strategy & Governance 10 (one gate, one decision in Disclosure policy, this check an input); steward survey Risk & Compliance 12 (`ontologies/management/domain-models/decisions-steward-survey.md`): the check is a step of a sale's stage 7, and a step that relies on a Compliance result resting on a legal obligation waits for it. Otherwise the gate rests on the context map's design text and the graph's candidate capability.
 - Cross-domain contracts it relies on: none written. The row "Compliance to New investor relations, Securities and offering rules" carries rules, not material or a check result; it belongs with the obligations register's outputs and no contract for it exists yet.
 
 ## Open questions

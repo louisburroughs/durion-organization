@@ -40,7 +40,7 @@ The capability is a proposal in the graph. The access policy for privileged acco
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The register | Who holds administrative access to each critical system, account or shared secret | Held in Identity & access management; readable by the holding team for what it holds and by Workplace technology & support for break-glass (Data Management & Security 9) | yes |
-| The single-holder flags | Which critical systems, accounts or shared secrets are held by a single person or a single team | The holding team, not Enterprise risk (Data Management & Security 9). Open: no context-map row carries it yet (open question 3) | yes |
+| The single-holder flags | Which critical systems, accounts or shared secrets are held by a single person or a single team | The holding team's Membership & hiring, not Enterprise risk (Data Management & Security 9; open register bss-058), on the rows "Single-holder flags, to Membership & hiring" for the Product Team, the Technical Team and the Management Team (Business Support context map) | yes |
 | The pointer to Workplace technology & support | That emergency access is held there, not here | Open: who receives it | no |
 
 ## Preconditions
@@ -67,7 +67,6 @@ The capability is a proposal in the graph. The access policy for privileged acco
 | --- | --- | --- | --- |
 | It is not defined what counts as administrative access, a critical system or a shared secret | `bss.undecided.privileged-access-not-defined` | Nothing is recorded on an assumed definition | Stops and raises the open question with Security policy & risk (entry, open question 1) |
 | A team's accounts that the register cannot see have not been declared | `bss.not-ready.privileged-accounts-not-declared` | The register shows only what Identity & access management holds; it is not reported as complete for that team | Open: how a declaration is made (entry, open question 2) |
-| A flag is to be passed to the holding team and no context-map row carries it yet | `bss.undecided.single-holder-flag-handover-message` | The flag stays in the register and the holding team is told directly | Raises the open question (entry, open question 3); where the flag goes is decided |
 | Sole-held access is to be removed and the team has no second holder yet | `bss.not-ready.second-holder-not-found` (*new*) | The access is not removed (guarantee 8) | The team finds a second holder |
 | Someone other than the holding team or Workplace technology & support asks to read the register | `bss.not-permitted.privileged-access-register-read` (*new*) | Nothing is returned (guarantee 9) | Asks the holding team |
 | The register holds nothing for the person, team or system named | `bss.not-found.no-privileged-access-recorded` | Nothing is returned | Checks what was named; if nothing is recorded, nothing is to be done |
@@ -103,7 +102,7 @@ The `parallel_with` edge to Identity lifecycle management at stage 6 is reported
 
 1. What the register covers: precondition 2 is not yet true (entry, open question 1).
 2. How access the register cannot see is declared, for every team (entry, open question 2).
-3. The rows that carry a flag to the holding team and the read access of Workplace technology & support; where the flag goes is decided (Data Management & Security 9; entry, open question 3).
+3. Settled (Data Management & Security 9; open register bss-058; confirmed 10 December 2026 under The Board's point 16): the flag goes to the holding team's Membership & hiring, and the rows that carry it, and Workplace technology & support's read of the register, are drawn in the Business Support context map, so `bss.undecided.single-holder-flag-handover-message` is no longer raised. Still open: no cross-domain contract is written for those rows (entry, open question 3).
 4. Settled (Data Management & Security 9): flags go only to the holding team.
 5. Settled (Data Management & Security 9): the team names shared secrets and sole-held access in its handover and finds a second holder; Identity & access management changes shared secrets at revocation.
 6. Settled (Data Management & Security 9): the holding team and Workplace technology & support may read the register; which roles in the holding team is not recorded.

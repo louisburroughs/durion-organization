@@ -14,6 +14,7 @@ sources:
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - mgmt:catalog/policy/obligations-published-once-for-every-domain
   - mgmt:catalog/capability/disclosure-policy
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 10)
 ---
 
 # Outbound disclosure compliance check
@@ -52,6 +53,7 @@ Settled by the sources:
 - A result is Compliance's half of the gate only. Material has passed the gate only when both halves are passed ([policy](../policies/disclosure-gate-for-what-leaves-the-company.md), point 2).
 - A result the AI has prepared is not a result until a role holder has approved it (graph, mode; candidate).
 - Every outward raise document passes the check: offering filings (New investor relations) and periodic disclosures (Existing investor relations) are submitted only after outside counsel prepares them and the check clears them (steward survey Finance & Investor Relations 14).
+- The gate's one decision is given in Disclosure policy (Governance), with this check's outcome as an input, and Governance tells the one who brought the material (steward survey Strategy & Governance 10; confirmations of 10 December 2026, point 16).
 
 Not settled; each is an open question:
 
