@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/responsibility-allocation
 # sources: ontologies/business-support/domain-models/domain-map.md (Responsibilities & TMLUs),
-#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stages 3 to 5),
+#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stages 4 to 6, stages 3 to 5 before open register 2, bss2-001),
 #          ontologies/business-support/knowledge-graph/graph.yaml (mode, mode reason and roles of the capability),
 #          bss:catalog/contract/new-member-onboarding (guarantees 1 and 2),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Coaching & Advice 5)

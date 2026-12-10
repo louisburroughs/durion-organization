@@ -23,6 +23,8 @@ sources:
   - mgmt:catalog/contract/emergency-declaration-and-coordination
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
   - bss:catalog/policy/security-incidents-coordinated-below-declared-emergency
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
 ---
 
 # Emergency declaration and coordination for Business Support's security operations: cross-domain contract
@@ -48,7 +50,7 @@ Enterprise risk subdomain, Risk & Compliance domain, Management Team, for what g
 | The declaration | That the referred incident is declared an emergency, coordinated from Enterprise risk | no | When it is declared and recorded (capability contract, guarantee 2) |
 | The decision not to declare | That the incident stays with Security operations & incident response below the level of a declared emergency | no | When a person decides not to declare (guarantee 3) |
 | Binding decisions that bind Business Support | What was decided and that it binds the team | Open | When recorded (guarantee 6) |
-| The closure | That the emergency is closed and the matter returned | no | Open (capability contract, open question 3) |
+| The closure | Enterprise risk closes the emergency (`mgmt:operation/emergency-declaration-and-coordination/record-emergency-closure`; Management contract guarantee 9) and tells Security operations & incident response over this row: the binding decisions stop binding and the matter is Business Support's again. Until the closure arrives the emergency stays declared; no code stands in for it (steward survey Risk & Compliance 1; second open register, mgmt2-046, as worded for Product Teams in pt2-011) | no | When Enterprise risk closes the emergency |
 
 ## Required
 

@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
 ---
 
 # Price setting
@@ -52,7 +53,7 @@ A new product, a market or cost change, analysis findings or a launch calls for 
 
 ## Ends when
 
-The team has agreed the prices by consensus and they stand as the product's prices, within the team pricing limit or, while the limit has no value, marked for re-check; or a price outside the limit has gone to Governance as a request; or the proposal is dropped. Agreed prices are then handed over for configuration in the billing service ([Billing service configuration](billing-service-configuration.md); Revenue collection & billing operations configures them, Go-to-Market 5) and feed [Revenue expectation forecasting](revenue-expectation-forecasting.md).
+The team has agreed the prices by consensus and they stand as the product's prices, within the team pricing limit or, while the limit has no value, marked for re-check; or a price outside the limit has gone to Governance as a request; or the proposal is dropped. Agreed prices are then handed over for configuration in the billing service ([Agreed price and plan handover](billing-service-configuration.md); Revenue collection & billing operations configures them, Go-to-Market 5) and feed [Revenue expectation forecasting](revenue-expectation-forecasting.md).
 
 ## Exceptions
 

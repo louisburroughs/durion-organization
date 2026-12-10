@@ -4,7 +4,7 @@
 # capability: bss:capability/tmlu-record-keeping
 # sources: ontologies/business-support/domain-models/domain-map.md (Responsibilities & TMLUs; Decisions from
 #          review, "Who keeps TMLU records?", "How far do legal holds and the retention schedule reach?"),
-#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 4;
+#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 5, stage 4 before open register 2, bss2-001;
 #          team-records-retention-and-hold), ontologies/business-support/knowledge-graph/graph.yaml
 #          (mode reason and relations of the capability), bss:catalog/contract/tmlu-negotiation;
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5, Team Management 8,

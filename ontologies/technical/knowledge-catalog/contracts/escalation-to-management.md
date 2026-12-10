@@ -122,7 +122,7 @@ No edge to `tech:capability/advancement-and-transfer-reporting`: the persistent 
 2. *Closed (Talent Development 6):* a persistent mentor shortfall is not escalated here; Advancement and transfer reporting carries it, and escalation follows only a failed consensus. `tech:journey/mentor-capacity`, stage 5, still lists this capability.
 3. The escalation procedure and the criteria for persistent deadlock are still to define.
 4. *Closed (Team Management 3, 7 December 2026):* Business Support's consensus facilitation comes first for every matter.
-5. *Closed (Team Management 3; Management Strategy & Governance 6; open register 2, pt2-039):* the Management Team's outcome returns the matter to the team for every matter, which must then agree itself; it binds only on a reserved matter, which is referred rather than escalated. `tech.undecided.escalation-outcome-for-other-matters` is not used here.
+5. *Closed (Team Management 3; Management Strategy & Governance 6; open register 2, pt2-039):* the Management Team's outcome returns the matter to the team for every matter, which must then agree itself; it binds only on a reserved matter, which is referred rather than escalated.
 6. What an escalation holds, and how a matter resting on a member's TMLU or on candidates is put without content that stays in the team.
 7. Which Management role receives and resolves a Technical Team escalation.
 8. How the members' judgement that consensus has failed is reached, and whether one member may escalate.

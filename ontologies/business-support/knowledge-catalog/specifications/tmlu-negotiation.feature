@@ -6,7 +6,7 @@
 # sources: ontologies/business-support/domain-models/domain-map.md (Team Management: "Responsibilities & TMLUs";
 #          Decisions from review, "Who keeps TMLU records?");
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode, mode reason and relations of the capability);
-#          ontologies/business-support/domain-models/journey-map.md ("Onboarding a new Business Support Team member", stages 2 to 4);
+#          ontologies/business-support/domain-models/journey-map.md ("Onboarding a new Business Support Team member", stages 2 to 5, stages 2 to 4 before open register 2, bss2-001);
 #          ontologies/technical/domain-models/journey-map.md ("Transferring a member to the Business Support Team", stage 6);
 #          bss:catalog/contract/new-member-onboarding (guarantees 1 and 2);
 #          bss:catalog/contract/tmlu-commitment-negotiation-support (guarantee 5);

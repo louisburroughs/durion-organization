@@ -3,7 +3,7 @@
 # steward: TBD
 # capability: bss:capability/work-to-commitment-matching
 # sources: ontologies/business-support/domain-models/domain-map.md (Project management; Responsibilities & TMLUs),
-#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 5;
+#          ontologies/business-support/domain-models/journey-map.md (new-member-onboarding, stage 6, stage 5 before open register 2, bss2-001;
 #          team-work-planning-cycle, stages 3 and 5), ontologies/business-support/knowledge-graph/graph.yaml
 #          (mode, mode reason and relations of the capability);
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)

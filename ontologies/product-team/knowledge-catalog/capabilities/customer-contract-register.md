@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019)
 ---
 
 # Customer contract register
@@ -57,6 +58,8 @@ The signed contract is in the register with what it obliges the team to do and t
 Settled by a recorded rule or decision:
 
 - **Chargeback evidence.** At stage 2 of `mgmt:journey/card-chargeback`, evidence is supplied by an evidence-supply step in Sales & customer contracts, drawn from this register; Customer dispute referral still never refers a chargeback (steward survey, Go-to-Market 16). It stays the operation `hand-over-chargeback-evidence` of this capability, with no new capability, and stage 2 of `mgmt:journey/card-chargeback` keeps its use of this capability; stage 2 still names the hand-over to Revenue collection & billing operations (open register pt-057, Board choice B). Which role supplies the evidence is a parked role question (pt-058). The request and the evidence travel on the existing two-way row Sales & customer contracts to the Management Team, "Requests for chargeback evidence; the evidence back"; no new row is drawn (open register 2 pt2-034).
+
+- **Notice contact for a breach notice.** An approved breach notice is delivered in writing to each affected customer's notice contact as recorded in this register, which Customer success & accounts reads (open register 2 pt2-019; `pt:capability/customer-breach-notice-delivery`). What an entry holds otherwise stays open (open question 1).
 
 - **Signature record of a within-limit signing.** The register keeps the signed contract and the fact that it was signed and under which authority; the signature record itself (who signed, when, under which entry of the signing authority register and which limit) is kept by Contract support in `bss:capability/delegated-contract-signing` (open register 2 bss2-027).
 

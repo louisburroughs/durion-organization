@@ -22,6 +22,7 @@ sources:
   - mgmt:catalog/policy/disclosure-gate-for-what-leaves-the-company
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-003)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
 ---
 
 # Product launch coordination
@@ -75,6 +76,7 @@ Settled by decision (steward survey, Go-to-Market 10):
 - **The launch decision** is the team's: it decides go or no-go by consensus, recorded in the Team decision record.
 - **Readiness.** Each area (sales, support, education) confirms its own readiness explicitly. Sales readiness is confirmed by `pt:capability/sales-readiness-confirmation`, which this capability `requires`; for a launch that sells it is not confirmed until Revenue collection & billing operations has accepted the hand-over of the agreed prices and plans (open register pt-109). Support readiness is confirmed by `pt:capability/support-launch-readiness-confirmation` in Customer Experience, reached through `pt:journey/release-education-readiness`.
 - **An area is not ready.** The team decides by consensus to wait or to go without it.
+- **Proposal** (open register 2 pt2-030, part 3; not a decision): a launch "sells" when its release puts a new or changed plan or price on sale, and this capability marks it so when it takes the launch in; any other launch has no billing condition on sales readiness.
 - **The launch review** is run by this capability, on stage 6 of the journey.
 
 Settled by decision (steward survey, Customer Experience 10):

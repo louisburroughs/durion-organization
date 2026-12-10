@@ -18,6 +18,7 @@ sources:
   - tech:catalog/contract/shared-model-fault-notification
   - tech:catalog/contract/shared-semantic-model-registry-to-domain-modeling-context-mapping-shared-model-registry
   - ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-022)
 ---
 
 # Model adoption record

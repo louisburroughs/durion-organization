@@ -63,6 +63,38 @@ operations:
     open: true
     open_note: "The context-map rows are decided but not yet recorded (contract open question 1); what intake may record of a confidential service is open (contract open question 6). Callers in the other teams are not defined (contract open question 9)."
 
+  - id: "bss:operation/consensus-facilitation/issue-facilitation-offer"
+    purpose: "Offer a newly formed team facilitation of its first consensus decisions at start-up."
+    kind: command
+    when_to_use: >-
+      Use it when a new team has been formed, to offer it facilitation of its first consensus
+      decisions (steward survey, Coaching & Advice 4). The team accepts only by asking through
+      its own request operation.
+    when_not_to_use: >-
+      The offer is not a request and starts no facilitation; a team that does not ask is not
+      facilitated and needs no approval. It waits for no first TMLU (Coaching & Advice 5).
+    inputs:
+      - fact: "That a new team has been formed"
+        from: "open"
+        personal_data: false
+        required: always
+        note: "How Coaching & Advice learns that a team has been formed is not defined (entry, open question 2; journey stage 1 gap). Added for open register 2, bss2-002."
+    outputs:
+      - fact: "Offer of consensus facilitation at start-up"
+        to: "pt:subdomain/consensus-decisions-escalation"
+        personal_data: false
+    preconditions: []
+    guarantees: [6, 9]
+    errors: []
+    permission: "bss:permission/consensus-facilitation/issue-facilitation-offer"
+    callers:
+      roles:
+        - "bss:role/consensus-facilitator"
+      ai_agent: with_person
+      on_behalf_of: required
+    open: true
+    open_note: "The source of the input is open: how Coaching & Advice learns a team has been formed is not defined (contract open question 3)."
+
   - id: "bss:operation/consensus-facilitation/propose-discussion-plan"
     purpose: "Prepare an agenda and a summary of the options for a facilitated discussion, for the facilitator to use or leave."
     kind: command

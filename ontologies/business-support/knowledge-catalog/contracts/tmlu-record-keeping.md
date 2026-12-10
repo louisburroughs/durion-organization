@@ -24,6 +24,10 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-060)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # TMLU record keeping: capability contract

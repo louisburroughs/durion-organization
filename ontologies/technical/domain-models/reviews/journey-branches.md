@@ -6,6 +6,7 @@ version: 0.1.0
 sources:
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-063, tech2-064, tech2-066, mgmt2-097, mgmt2-098)
   - ontologies/_schemas/README.md
   - ontologies/_schemas/knowledge-graph.schema.json
   - scripts/validate_graphs.py
@@ -13,7 +14,7 @@ sources:
 
 # Showing a branch in a journey
 
-**Outcome (9 December 2026).** The Board adopted option B as a Technical Team proposal and had it applied to `mgmt:journey/suspected-financial-fraud` only (open register confirmations, follow-up to point 12). The shape is in `ontologies/_schemas/README.md` ("Branches") and is checked by `scripts/validate_graphs.py`; the journey map generator shows it. It is not an approved standard, and no rule was added to the product-ontology guidelines. The other journeys in section 6 were not changed. Open question 1 stays open: the fraud journey's stage 5 still uses `financial-fraud-investigation` on every route, and the stage's gap says so.
+**Outcome (9 December 2026).** The Board adopted option B as a Technical Team proposal and had it applied to `mgmt:journey/suspected-financial-fraud` only (open register confirmations, follow-up to point 12). The shape is in `ontologies/_schemas/README.md` ("Branches") and is checked by `scripts/validate_graphs.py`; the journey map generator shows it. It is not an approved standard, and no rule was added to the product-ontology guidelines. The other journeys in section 6 were not changed. Open question 1 stayed open then; it and the other four questions of section 7 were answered on 10 December 2026 (second open register; see section 7).
 
 **Proposal.** Everything below is a Technical Team (Knowledge Engineering) proposal in answer to The Board's request (open register, point 12 of `CONFIRMATIONS.md`, from `mgmt-065`). It is not a standard and nothing in a graph has been changed. Adopting it needs agreement from `mgmt-strategy-governance` (it governs this repository's graphs) and Standards if it is to become a rule for product ontologies; the Management domain agents that own the journeys listed at the end would apply it.
 
@@ -193,8 +194,10 @@ I did not search every review note in the Technical and Product Team folders lin
 
 ## 7. Open questions
 
-1. In the fraud journey, does the Financial controller route also replace `financial-fraud-investigation` at stage 5, or does Compliance report from the outside investigator's findings under that stage's existing use? Owner: `mgmt-risk-compliance` (with `mgmt-finance-investor-relations`).
-2. Is a branch that sends a journey into another journey (vulnerability exploited, discrimination alleged) a branch of this shape or a `hands_to`? This proposal would use `hands_to`; it should be confirmed by the owning agents.
-3. Does a branch ever need a stage the main route lacks, or a loop back? None of the journeys listed does clearly; if one does, option D is the one to revisit.
-4. Whether the `variants` and `replaces` property names are acceptable, or the Management Team's Standards subdomain wants them in the product-ontology guidelines as Proposed rules (needs agreement from `mgmt-shared-operations`).
-5. Whether a branch condition needs a decision row of its own each time (this proposal asks for the decision on the branch, as for deviations).
+All five were answered in the second open register, confirmed by The Board on 10 December 2026 (`ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md`).
+
+1. In the fraud journey, does the Financial controller route also replace `financial-fraud-investigation` at stage 5, or does Compliance report from the outside investigator's findings under that stage's existing use? Owner: `mgmt-risk-compliance` (with `mgmt-finance-investor-relations`). **Decided (mgmt2-097):** on branch `controller-implicated`, a branch `uses` edge at stage 5 to `mgmt:capability/controller-fraud-outside-investigation` with `replaces: mgmt:capability/financial-fraud-investigation`, and the stage 5 gap is removed.
+2. Is a branch that sends a journey into another journey (vulnerability exploited, discrimination alleged) a branch of this shape or a `hands_to`? This proposal would use `hands_to`; it should be confirmed by the owning agents. **Decided (tech2-063, option A):** a `hands_to`, not a branch. For `bss:journey/vulnerability-remediation` no entry is added to `props.branches` and the stage 5 gap becomes "If the vulnerability has been exploited, the journey hands to `bss:journey/security-incident-response`." The discrimination case is left to its owning agents.
+3. Does a branch ever need a stage the main route lacks, or a loop back? None of the journeys listed does clearly; if one does, option D is the one to revisit. **Decided (tech2-064, option A):** no; option B stands. A branch has no stages of its own and does not loop; option D is revisited only when a domain agent records a journey that needs one.
+4. Whether the `variants` and `replaces` property names are acceptable, or the Management Team's Standards subdomain wants them in the product-ontology guidelines as Proposed rules (needs agreement from `mgmt-shared-operations`). **Decided (mgmt2-098, option A):** `branches`, `variants`, `replaces`, `adds` and `omits` are acceptable as named and stay a Technical Team proposal in `ontologies/_schemas/README.md`; no rule goes into guide 9 now; the names reach Standards only with the other `props` conventions or the graph-types decision (mgmt2-053).
+5. Whether a branch condition needs a decision row of its own each time (this proposal asks for the decision on the branch, as for deviations). **Decided (tech2-066, option A):** yes. Each declared branch's `decision` names the "Decisions from review" row (domain map or decisions file, and date, or a FINAL-SET or CONFIRMATIONS id) that adopted it; one row may cover several branches if it names each by journey and key; an empty `decision` stays a validator warning.

@@ -64,6 +64,7 @@ operations:
       - "mgmt.undecided.fraud-investigation-outside-named-areas"
       - "mgmt.undecided.fraud-investigation-employee-joining-hr"
       - "mgmt.undecided.fraud-records-preservation-route"
+      - "mgmt.not-permitted.controller-fraud-investigated-in-finance"
     permission: "mgmt:permission/financial-fraud-investigation/record-investigation"
     callers:
       roles:
@@ -71,7 +72,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Settled: a suspicion implicating someone in Accounting & financial reporting is not investigated here but handed to Compliance by name (Finance & Investor Relations 9); its code is to be added (knock-on notes). How an employee case joins HR's investigation and how records are preserved are open (contract open questions 3 and 4)."
+    open_note: "Settled: a suspicion implicating someone in Accounting & financial reporting is not investigated here but handed to Compliance by name (Finance & Investor Relations 9), where controller-fraud-outside-investigation replaces this capability at stages 4 and 5 of the branch controller-implicated (second open register, mgmt2-032, mgmt2-097); the hand-over is refused here with mgmt.not-permitted.controller-fraud-investigated-in-finance. On that branch Compliance requests the legal hold (mgmt2-034). How an employee case on the main route joins HR's investigation and how records are preserved on the main route are open (contract open questions 3 and 4)."
 
   - id: "mgmt:operation/financial-fraud-investigation/record-findings"
     purpose: "Record the facts and the loss the investigation has established."

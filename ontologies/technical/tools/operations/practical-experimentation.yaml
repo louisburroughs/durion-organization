@@ -70,6 +70,7 @@ operations:
     errors:
       - "tech.not-ready.experiment-sandbox-not-ready"
       - "tech.not-ready.experiment-purpose-not-stated"
+      - "tech.not-ready.researcher-has-not-agreed-to-host"
       - "tech.undecided.sandbox-data-rules-not-stated"
       - "tech.undecided.trial-licence-terms-not-defined"
       - "tech.declined.outside-practical-experimentation"

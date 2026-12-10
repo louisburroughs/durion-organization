@@ -20,6 +20,11 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 15)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-032)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-033)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-034)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-097)
 ---
 
 # Financial fraud investigation: capability contract
@@ -107,9 +112,9 @@ Edges to other capabilities of the journey *Pursuing a claim against a supplier 
 ## Open questions
 
 1. Delivery of the findings to the four destinations the graph names (entry, open question 3): Compliance (Finance & Investor Relations 9) and Disputes & claims (Risk & Compliance 15) are settled; guarantee 7 holds findings for Employment & separation and Enterprise risk until a link is agreed. The decided row to Disputes & claims still has to be drawn in the context map, and a cross-domain contract written for it.
-2. Settled: a suspicion that implicates someone in Accounting & financial reporting, the investigator included, goes to Compliance by named hand-over and an outside investigator (Finance & Investor Relations 9; guarantee 8). The context-map row and how the outside investigator is engaged are not recorded.
-3. Joining HR's investigation where an employee is involved (entry, open question 2).
-4. Preserving records (entry, open question 4).
+2. Settled: a suspicion that implicates someone in Accounting & financial reporting, the investigator included, goes to Compliance by named hand-over and an outside investigator (Finance & Investor Relations 9; guarantee 8). That route covers anyone in Accounting & financial reporting, and on the branch `controller-implicated` of `mgmt:journey/suspected-financial-fraud` `mgmt:capability/controller-fraud-outside-investigation` replaces this capability at stages 4 and 5 (second open register, mgmt2-032, mgmt2-097). From the outside investigator's findings, Accounting & financial reporting receives only the established loss amount and the control failures it must correct, for stage 6 (mgmt2-031).
+3. Joining HR's investigation where an employee is involved, on the main route (entry, open question 2). On the outside route the investigation stays apart from HR's (mgmt2-033).
+4. Preserving records on the main route (entry, open question 4). On the outside route Compliance requests the legal hold at stage 3 (mgmt2-034).
 5. When a finding becomes a claim (entry, open question 5).
 6. Reporting to an authority (entry, open question 6); no source in the RAG.
 7. What the AI may read and analyse, and which security, privacy and retention rules bind the investigation record (entry, open question 8; Personal data).

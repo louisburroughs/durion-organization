@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 2)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-042)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-043)
@@ -66,7 +67,7 @@ Settled by a recorded decision or a map (each is a matter the board decides or a
 - The Management Team's profit rules: the Management Team sets the profit rules it is paid under, and the board approves ([policy](../policies/profit-participation-rules-set-by-management-applied-by-business-support.md), point 3).
 - The Management Team's share of corporate profits is allocated to whatever the team decides, with the board's approval (domain map, Team budget & profit-share allocation).
 - The corporation's own capital spending: routine spending is decided inside the Management Team; larger items go to the board (domain map, Decisions from review, "Where does approval of the corporation's own capital spending sit?").
-- The C-level roles are set by the board (Decisions from review, "Who sets the C-level roles?").
+- The C-level roles are set by the board (Decisions from review, "Who sets the C-level roles?"). A founder is not hired: when a founder leaves, the board appoints the successor CEO or CTO, and the appointment sits in Governance; the Management Team's hiring journey assists and gives the board its view, which reaches the board as a matter put to it (open register 2, mgmt2-011, Board answer 1). Which hiring steps assist and where the hand-over to the board sits are points to confirm.
 - A complaint about a C-level executive goes to the board, which manages an external investigator and decides the outcome (Decisions from review). Such a complaint is personal data.
 - The outside auditor reports to the board (Decisions from review, "Is there an independent audit of Durion's books and controls?"); the board appoints the auditor (steward survey decisions, Strategy & Governance 1 and 8).
 - The board's reserved set (Strategy & Governance 1; Finance & Investor Relations 2): only these matters are put to the board for approval, each after the Management Team's consensus; see open question 2. A recorded decision on a larger capital item reaches Procurement before Corporate purchasing buys (Shared Operations 9).

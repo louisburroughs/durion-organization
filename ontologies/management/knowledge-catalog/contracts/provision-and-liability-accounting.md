@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
 ---
 
 # Provision and liability accounting: capability contract

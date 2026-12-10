@@ -256,6 +256,44 @@ operations:
     open: true
     open_note: "The callers listed are the roles on the links the context maps carry, and the People-practice trainer, who reads the register directly (steward survey, Business Support, People Enablement 3); the context map says every domain consumes the publication, so the list is not complete."
 
+  - id: "mgmt:operation/obligations-register-publication/read-required-condition-entry"
+    purpose: "Give Talent acquisition the register entry of a condition of employment the law requires, so that the published condition cites it."
+    kind: query
+    when_to_use: >-
+      Use it in Talent acquisition when a condition of employment the law requires is to be
+      published in Conditions of employment publication: the published condition cites this entry
+      and does not restate the legal text.
+    when_not_to_use: >-
+      Not for a condition Durion sets itself: that is published in Talent acquisition alone and is
+      not in the register. Not for advice on how to meet the condition. An empty answer is not a
+      statement that the law requires nothing.
+    inputs:
+      - fact: "The condition of employment, and the place where it matters, the entry is asked for"
+        from: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        required: always
+        note: "Named by kind only (for example a condition for hiring in a US state); never a person."
+    outputs:
+      - fact: "A legally required condition of employment"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: false
+        note: "The register entry from the last published version, cited by mgmt:capability/conditions-of-employment-publication (open register mgmt-089; open register 2, mgmt2-044)."
+    preconditions: []
+    guarantees: [2, 4, 6, 10]
+    errors:
+      - "mgmt.not-found.obligation-not-in-register"
+      - "mgmt.not-ready.obligations-version-not-approved"
+      - "mgmt.undecided.jurisdictions-not-listed"
+    permission: "mgmt:permission/obligations-register-publication/read-required-condition-entry"
+    callers:
+      roles:
+        - "mgmt:role/compliance-officer"
+        - "mgmt:role/people-and-pay-framework-steward"
+      ai_agent: unattended
+      on_behalf_of: required
+    open: true
+    open_note: "Added by the second open register (mgmt2-044) for the output of contract guarantee 10 (open register mgmt-089). The Talent acquisition caller listed is the accountable role of mgmt:capability/conditions-of-employment-publication in the graph (a candidate)."
+
 events:
   - id: "mgmt:event/obligations-register-publication/register-version-published"
     direction: emits

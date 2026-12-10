@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-085)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-087)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-088)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-060)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # Executive decision list
@@ -81,6 +83,7 @@ Settled by the open register (9 December 2026):
 
 - **The list holds the decisions recorded and no others** (mgmt-088): the outcome of a complaint about a member below C-level (CEO and CTO jointly); the CTO's agreement to a shared vendor's risk assessment and exit plan; the CTO's agreement to a standard; the subjects on which the CEO's or the CTO's answer settles a Management Team deadlock; a termination (both); and binding emergency decisions by domain. Everything else outside the board's reserved set is decided by Management Team consensus. A later addition needs a recorded decision and the board's approval.
 - **Classification of the own-deadlock subjects** (mgmt-085, Option A): Governance keeps it on this list and the board approves a change. Technical matters (the CTO settles) are Standards and Shared services management where the matter is technical, plus the Technical Team's standards proposals; strategy and product direction (the CEO settles); people and hiring (direction only); the reserved debt, equity and sale of the company (both, no tie-breaker); finance and sales (direction only), which include a team's pricing or contract above the limit. A matter that fits no subject, or two (Governance's own operating rules, Risk & Compliance outside an emergency, Workplace technology, Procurement), is direction only and is never a tie-break inside the team.
+- **A founder is not hired** (open register 2, mgmt2-011, Board answer 1): when a founder leaves, the board appoints the successor CEO or CTO, and the appointment sits in Governance; the Management Team's hiring journey (`mgmt:journey/mgmt-member-hiring`) assists and gives the board its view, and the board, not the team, appoints. The list follows the appointment as it follows any board decision on a C-level role (`mgmt:journey/c-level-role-change`, stage 4; open question 7). Which hiring steps assist, and where the hand-over to the board sits, are points to confirm.
 - **The reserved set is a decision list, not separate policy content** (open register 2, mgmt2-060): Governance keeps the classification on this list and the board approves a change. Which matters are "weighty enough" to be reserved stays policy content (mgmt2-061) and is not answered here.
 - **An emergency that touches both the CEO's and the CTO's domains** (mgmt-087): each decides the part in their own domain and they decide the shared part together by consensus, for the emergency's duration only, reviewed afterwards as for any emergency decision. If they cannot agree in the time the emergency allows, the shared part goes to the board, the tie-breaker for the founder-level pair (the C-suite may have tie-breakers, teams may not). Governance tells the board at once through [Board reporting](board-reporting.md). If one executive is unavailable, the other acts, as recorded.
 

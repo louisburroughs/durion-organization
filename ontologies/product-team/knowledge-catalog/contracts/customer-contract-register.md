@@ -28,6 +28,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-023)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-034)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-019)
 ---
 
 # Customer contract register: capability contract
@@ -53,6 +54,7 @@ Promises the Product Team, and those who read from it, that the register holds t
 | The register entry | The signed contract, what it obliges the team to do and the service levels promised | Sales & customer contracts (held there) | yes, as the contract |
 | The service levels promised to each customer | The promised service levels, by customer | SRE and Pricing & subscriptions (context-map rows "Service levels promised to each customer"); Customer support, which designs its support service against them (steward survey, Customer Experience 6; context-map row "Service levels promised to each customer, read from the contract register", agreed by Go-to-Market, open register 2 pt2-023) | Open: no where the customer is an organization |
 | The recorded non-renewal | That the contract is not renewed and ends, for off-boarding | Customer success & accounts (Customer off-boarding) (steward survey, Legal 9) | Open, as the contract |
+| A customer's notice contact | The notice contact recorded for each affected customer, read for the delivery of an approved breach notice in writing (open register 2 pt2-019, a **Proposal** of `pt-customer-experience` taken by consent; `pt:capability/customer-breach-notice-delivery`) | Customer success & accounts (Customer success partner) | Open: yes where the contact is a named person |
 | What a contract obliges | The obligations in an entry | Customer success & accounts (graph: renewals and account reviews). Open: no context-map row names it | Open, as the contract |
 | Chargeback evidence | What the confirmed entry shows of the customer's agreement to the terms and charges in question | Revenue collection & billing operations, Management Team (stage 2 of `mgmt:journey/card-chargeback`; Go-to-Market 16), on the same two-way row (open register 2 pt2-034) | Open, kept to the minimum the chargeback needs |
 

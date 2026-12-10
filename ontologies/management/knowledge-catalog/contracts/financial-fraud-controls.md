@@ -18,6 +18,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-040)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-031)
 ---
 
 # Financial fraud controls: capability contract
@@ -32,6 +33,7 @@ Promises the corporation that transactions in payments, expenses, cards, billing
 | A transaction to check | A supplier payment, an expense claim, card spend, a billing item, refund or credit, a bank payment release, or an entry in the books, with the area it belongs to | Payables; Revenue collection & billing operations; Capital planning; Accounting & financial reporting (all in the same domain) | yes, flagged: it may belong to an employee, a card holder, a customer or a person at a supplier; held in the subdomain where it arises | always |
 | The period to be locked | Which period is under review | Accounting & financial reporting (period close; same subdomain) | no | at the review and lock of a period. Open: what the controls then do (entry, open question 4) |
 | The wish to see alerts | Which area or period; an input fact, not a request that is approved | Financial controller; financial fraud investigation (same subdomain) | no | when alerts are reviewed or an investigation starts |
+| The control failures found by an outside fraud investigation | The control failures Accounting & financial reporting must correct at stage 6 ("Correction of controls and booking of the loss") of `mgmt:journey/suspected-financial-fraud` on the branch `controller-implicated`; only the control failures, never the findings in full (second open register, mgmt2-031) | Compliance (Risk & Compliance; `mgmt:capability/controller-fraud-outside-investigation`) | no | when an outside investigation has found control failures |
 
 ## Outputs
 

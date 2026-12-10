@@ -34,10 +34,10 @@ operations:
       setup, it stops.
     inputs:
       - fact: "The need for a change"
-        from: "open"
+        from: "pt:subdomain/pricing-subscriptions"
         personal_data: false
         required: always
-        note: "An input fact, not a request that is approved. In the journey it comes from pt:subdomain/pricing-subscriptions; no context-map row carries it."
+        note: "An input fact, not a request that is approved. For a team's agreed prices and plans it comes from pt:subdomain/pricing-subscriptions on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (second open register, pt2-030); other needs may come from elsewhere in the Management Team."
       - fact: "The current configuration"
         from: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
@@ -99,8 +99,8 @@ operations:
       - fact: "The configuration in effect"
         to: "mgmt:subdomain/revenue-collection-billing-operations"
         personal_data: false
-      - fact: "That the change is in effect, or was declined"
-        to: "open"
+      - fact: "The acceptance of the hand-over: the agreed prices and plans are configured"
+        to: "pt:subdomain/pricing-subscriptions"
         personal_data: false
     preconditions: [1, 2, 3, 4, 5, 6]
     guarantees: [1, 4, 6, 8, 9]
@@ -120,7 +120,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the prepared change takes effect in the billing service."
     open: true
-    open_note: "Who may approve, and what follows for existing subscribers or a change found wrong, are open (contract open questions 3 and 4). Nothing carries the outcome back to whoever stated the need (open question 6). Settled: a new plan goes live only with its sales tax treatment set, a sales tax correction waits for Tax & statutory filings' decision (Finance & Investor Relations 13), and billing of a wound-down product ends after refunds (Finance & Investor Relations 7); preconditions 4 to 6 apply only to those changes."
+    open_note: "Who may approve, and what follows for existing subscribers or a change found wrong, are open (contract open questions 3 and 4). Settled (second open register, pt2-030): for a team's agreed prices and plans, the acceptance (configured) goes back to Pricing & subscriptions on the row widened to two-way, received by pt:capability/billing-service-configuration and read by pt:capability/sales-readiness-confirmation; it states only that billing is configured and never re-checks the price. Settled: a new plan goes live only with its sales tax treatment set, a sales tax correction waits for Tax & statutory filings' decision (Finance & Investor Relations 13), and billing of a wound-down product ends after refunds (Finance & Investor Relations 7); preconditions 4 to 6 apply only to those changes."
 
   - id: "mgmt:operation/billing-service-configuration/decline-configuration-change"
     purpose: "Decline a prepared change, so that it does not stand and the configuration is unchanged."

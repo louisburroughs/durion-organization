@@ -22,6 +22,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance other 18)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L3)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-005)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
 ---
 
 # Team vendor exit planning
@@ -37,7 +39,7 @@ Subdomain **Purchasing & outside services**, in the Product Team's **Finance** d
 The graph relates the capability to five subdomains outside its own:
 
 - **Vendor management** (Business Support Team): vendor-management advice, over the context-map row "Purchasing & outside services | sourcing and vendor advice | Into the Product Team".
-- **Procurement** (Management Team): "the vendors every product depends on, with their supplier risk and exit planning". The context-map row "Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team" carries the contracts; no row carries supplier risk or exit plans either way (open question 4).
+- **Procurement** (Management Team): "the vendors every product depends on, with their supplier risk and exit planning". The context-map row "Purchasing & outside services | Contracts with vendors every product depends on | Into the Product Team" carries the contracts; no row carries supplier risk or exit plans either way (open question 4). For a team's own vendor nothing goes to Procurement: decided 10 December 2026 (pt2-005), stage 5 of `pt:journey/team-vendor-exit` no longer uses `mgmt:capability/supplier-risk-and-exit-planning`; it becomes "Input to the team's risk report" and uses `pt:capability/team-risk-reporting` only, and the journey hands to "Management: Enterprise risk, through pt:capability/team-risk-reporting".
 - **SRE** (Product Team, Product Development domain): "source of which vendor services the product's reliability depends on". No context-map row carries it (open question 4).
 - **Enterprise risk** (Management Team): "destination of supplier risk the team reports". Decided 9 December 2026 (open point 2): a team vendor's risk reaches Enterprise risk through the team's own risk report; the team makes and keeps its own supplier risk result, with Procurement Advisory's guidance and checklist on request, and nobody outside the team approves it. Decided 9 December 2026 (L3): the dependency and second-source view is an input to the team's one risk report (`pt:capability/team-risk-reporting`, Project management), which sends it to Enterprise risk; the vendor risk is not sent by a route of its own. The Product Team context map's row from Purchasing & outside services to the Management Team becomes an internal input (the cartographer's change).
 - **Automation & agent tooling** (Technical Team): "watch on AI model providers; notice to the team when a model changes or is ending" (domain map, Decisions from review, "Who watches the risk from AI agents and from the AI model providers they depend on?"). The notice goes to Product engineering, which passes it to Purchasing & outside services and to SRE inside the team; each Product Team records the AI models it depends on with the components it ships (steward survey, Finance other 18). No context-map row inside the team yet carries the notice from Product engineering to this subdomain (open question 4).
@@ -122,7 +124,7 @@ For the steward:
 
 1. Settled (Finance 15, with Finance 7): the plan is drafted and approved in this capability, by its accountable role; Business Support hands over advice only. `bss:journey/vendor-dependency-preparation`, stage 5, still uses Consensus decision-making; that journey is Business Support's.
 2. **What the capability does when the product ends.** The description is about replacing a vendor. At stage 3 of the wind-down nothing is replaced: suppliers are settled and cards withdrawn. A product's end leaves shared vendors untouched (Finance 13). Whether ending every team vendor at a product's end is this capability, Team vendor management or Product retirement execution, and what it hands to Payables and Company card administration, is not recorded.
-3. **Who carries out the exit** (gives notice, ends the contract, sees the data returned). Contract support prepares documents "for the Product Team or the Management Team to carry out"; no source says which, or where in the Product Team.
+3. **Who carries out the exit** (gives notice, ends the contract, sees the data returned). Contract support prepares documents "for the Product Team or the Management Team to carry out"; no source says which, or where in the Product Team. Settled in part (pt2-051, 10 December 2026): the return of data at stage 4 of `pt:journey/team-vendor-exit` ("Return of data and closure of the contract") sits in `pt:capability/vendor-data-recovery` (DevOps), alongside `bss:capability/contract-ending-and-transfer-support`, which passes it what the vendor contract obliges on data return. Who decides renewals and exits inside Purchasing & outside services stays a role question (register row pt2-071).
 
 Parked:
 

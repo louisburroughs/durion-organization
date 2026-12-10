@@ -154,6 +154,48 @@ operations:
     open: false
     open_note: ""
 
+  - id: "tech:operation/observability-pattern-design/withdraw-observability-pattern"
+    purpose: "Withdraw the observability pattern of a reference architecture withdrawn as retired, and tell Reliability & observability practices."
+    kind: command
+    when_to_use: >-
+      Use it when Reference architecture publication has withdrawn a retired architecture and the
+      pattern is not to be revised for another architecture (Architecture & Standards 12). A revision
+      goes through propose-observability-pattern and approve-observability-pattern instead.
+    when_not_to_use: >-
+      Never called by an AI agent. It changes nothing in any product and requires no team to stop
+      using the pattern; it withdraws no architecture itself.
+    inputs:
+      - fact: "That the reference architecture is withdrawn"
+        from: "tech:subdomain/reference-architectures-patterns"
+        personal_data: false
+        required: always
+      - fact: "The Reference architect's decision"
+        from: "tech:role/reference-architect"
+        personal_data: false
+        required: always
+    outputs:
+      - fact: "That a pattern is revised or withdrawn"
+        to: "tech:subdomain/reliability-observability-practices"
+        personal_data: false
+    preconditions: [4]
+    guarantees: [6]
+    errors:
+      - "tech.not-found.reference-architecture-not-found"
+      - "tech.not-found.no-observability-pattern-described"
+    permission: "tech:permission/observability-pattern-design/withdraw-observability-pattern"
+    callers:
+      roles:
+        - "tech:role/reference-architect"
+      ai_agent: none
+      on_behalf_of: required
+    approval:
+      required: true
+      approver_role: "tech:role/reference-architect"
+      moment: before_effect
+      what_is_approved: "That the pattern of the retired architecture is withdrawn and Reliability & observability practices is told."
+    open: true
+    open_note: "Added by open register 2, tech2-020 (Architecture & Standards 12). Who decides between revising and withdrawing is parked (tech-095), and whether the row 'observability patterns' carries the notice is open (contract open question 6)."
+
   - id: "tech:operation/observability-pattern-design/read-observability-pattern"
     purpose: "Read the approved observability pattern of a reference architecture."
     kind: query
@@ -198,5 +240,5 @@ events:
     operation: "tech:operation/observability-pattern-design/approve-observability-pattern"
 
 open_questions:
-  - "No operation revises or withdraws a pattern. At retirement of its architecture the pattern is revised or withdrawn and Reliability & observability practices is told (Architecture & Standards 12; contract guarantee 6); the operation is not written in this pass because a new operation needs permissions.yaml regenerated, and who decides between revising and withdrawing is open (contract open question 6)."
+  - "At retirement of its architecture the pattern is revised or withdrawn and Reliability & observability practices is told (Architecture & Standards 12; contract guarantee 6). withdraw-observability-pattern carries the withdrawal (open register 2, tech2-020; its permission needs permissions.yaml and access-capabilities.yaml reassembled); a revision uses the propose and approve operations. Who decides between revising and withdrawing is parked (tech-095)."
   - "Other journeys use this capability (tech:journey/monitoring-tooling-lifecycle); those uses are outside this design."

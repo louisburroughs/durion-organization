@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (People Enablement 3)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 13)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (mgmt-089)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-044)
 ---
 
 # Obligations register publication: capability contract
@@ -125,4 +126,4 @@ No edge is reported to Hiring procedures or Role and pay frameworks: in this jou
 3. What the approval covers (entry, open question 9), and who defines the required controls (entry, open question 7).
 4. Outputs to Organizational well-being and Enterprise risk have a context-map row and no `relates_to` edge from this capability in the graph; the outputs follow the context map.
 5. The existing code `mgmt.not-ready.payroll-rules-not-published-for-work-location` (payroll tax withholding) is the payroll-side view of `mgmt.not-found.obligation-not-in-register`; they are not merged here.
-6. *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source of a legally required condition of employment (guarantee 10). Closed.
+6. *Decided 9 December 2026 (open register, mgmt-089):* the register is the single source of a legally required condition of employment (guarantee 10). Closed. The tool design gives Talent acquisition the entry to cite through the query `read-required-condition-entry` (second open register, mgmt2-044).

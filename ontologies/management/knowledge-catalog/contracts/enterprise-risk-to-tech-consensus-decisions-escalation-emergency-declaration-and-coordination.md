@@ -22,6 +22,8 @@ sources:
   - ontologies/management/domain-models/domain-map.md (Decisions from review, "Who declares and coordinates an emergency that crosses teams or cannot wait for consensus, and makes the binding decisions?")
   - mgmt:catalog/contract/emergency-declaration-and-coordination
   - mgmt:catalog/policy/cross-team-emergencies-declared-in-enterprise-risk
+  - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 1)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-046)
 ---
 
 # Emergency declaration and coordination for the Technical Team: cross-domain contract

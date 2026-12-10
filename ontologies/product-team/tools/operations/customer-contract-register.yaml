@@ -216,6 +216,9 @@ operations:
       - fact: "What a contract obliges"
         to: "pt:subdomain/customer-success-accounts"
         personal_data: true
+      - fact: "A customer's notice contact"
+        to: "pt:subdomain/customer-success-accounts"
+        personal_data: true
     preconditions: [2]
     guarantees: [1, 2]
     errors:
@@ -231,7 +234,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Readers outside Go-to-Market have no context-map row (contract open question 4)."
+    open_note: "Readers outside Go-to-Market have no context-map row (contract open question 4). The notice contact is read by the Customer success partner to deliver an approved breach notice (open register 2 pt2-019)."
 
   - id: "pt:operation/customer-contract-register/check-contract-record-disposal"
     purpose: "Tell whether a contract record may be disposed of: its retention period has passed and no legal hold covers it."

@@ -29,6 +29,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-010)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-058)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-028)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-021)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-035)
 ---
 
 # Price setting: capability contract
@@ -42,7 +44,7 @@ Promises the team that the product's prices are the ones it has agreed by consen
 | The plans to be priced | The plans and what each includes | Pricing & subscriptions (Plan and subscription design) | no | always |
 | Findings for the proposal | Market, customer and usage findings | Business analytics (Business analyst) | no; findings are about the customer base, not a named person | when available |
 | Pricing advice | Options and their financial effect, as advice | Pricing, budgeting & expense advisory (Business Support Team). Open: the context-map row lands in Team budget & P&L | no | when the team asked for it |
-| Team P&L explained | Financial Advisory's explanations and analyses of the team's results, as advice | Read in Team budget & P&L, where the one message "team P&L explained" lands (steward survey, Financial Advisory 3) | no | when available |
+| Team P&L explained | Financial Advisory's explanations and analyses of the team's results, as advice, and the issued profit participation itself (open register 2 bss2-021) | Read in Team budget & P&L, where the one message "team P&L explained" lands (steward survey, Financial Advisory 3; the row is reworded to include the issued profit participation, open register 2 bss2-021) | no | when available |
 | The team pricing limit | The limit as published, or that it has no value | Service catalog & service levels (Business Support Team). Open: no row lands it in Pricing & subscriptions; its value is not defined | no | always |
 | The team's agreement | That the team has agreed the proposal by consensus: each plan's prices and the discount range a role may grant on it (steward survey, Legal 10) | Consensus decisions & escalation (team decision record) | no | for prices to stand |
 

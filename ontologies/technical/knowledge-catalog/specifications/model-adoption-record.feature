@@ -12,7 +12,10 @@
 #        tech:catalog/policy/shared-semantic-models-are-governed-by-the-team-that-built-them (point 1);
 #        tech:catalog/policy/product-teams-stay-accountable-for-their-ontologies (points 1 and 2)
 # decisions: ontologies/technical/domain-models/decisions-steward-survey.md (Knowledge Engineering 6)
-# Not covered, because undecided: how an adoption or a shared decision not to adopt reaches the record;
+# decisions: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-022: a shared decision not
+#            to adopt arrives from the Product Team's record-adoption-decline and is recorded by record-shared-non-adoption;
+#            the scenarios below already state what is promised)
+# Not covered, because undecided: how an adoption reaches the record;
 # the versioning convention; how a team leaves the record; retention; readers outside the registry.
 # See Open questions in capabilities/model-adoption-record.md.
 Feature: Model adoption record

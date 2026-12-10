@@ -20,6 +20,10 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 12)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-060)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # TMLU record keeping
@@ -43,7 +47,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support TMLU record keeper (`bss:role/bss-tmlu-record-keeper`).
 - **Contributing:** none recorded in the graph.
-- **In `bss:journey/new-member-onboarding`, stage 4:** Business Support TMLU record keeper and TMLU facilitator (`bss:role/tmlu-facilitator`); the facilitator supports "without holding any TMLU record" (graph).
+- **In `bss:journey/new-member-onboarding`, stage 5:** Business Support TMLU record keeper and TMLU facilitator (`bss:role/tmlu-facilitator`); the facilitator supports "without holding any TMLU record" (graph).
 - **In `bss:journey/team-records-retention-and-hold`:** the Records manager (`bss:role/records-manager`) is named beside the record keeper.
 
 ## How it is done
@@ -56,7 +60,7 @@ The fixed rules themselves (what a record holds, who may see it, how long it is 
 
 One of, from the journeys that use it:
 
-- The member and the rest of the team have negotiated the member's commitments and passed them on to be recorded: a first TMLU (`bss:journey/new-member-onboarding`, stage 4; `bss:catalog/contract/tmlu-negotiation`, guarantee 1), a reviewed or renegotiated one (`bss:journey/tmlu-review-cycle`, stage 5; `bss:journey/responsibility-reallocation`, stage 3), or the outcome of an unfulfilled commitment (`bss:journey/unfulfilled-commitment-resolution`, stage 5).
+- The member and the rest of the team have negotiated the member's commitments and passed them on to be recorded: a first TMLU (`bss:journey/new-member-onboarding`, stage 5; `bss:catalog/contract/tmlu-negotiation`, guarantee 1), a reviewed or renegotiated one (`bss:journey/tmlu-review-cycle`, stage 5; `bss:journey/responsibility-reallocation`, stage 3), or the outcome of an unfulfilled commitment (`bss:journey/unfulfilled-commitment-resolution`, stage 5).
 - A member leaves the team and the member's TMLU record is to be closed (`bss:journey/member-resignation`, stage 4; `bss:journey/member-departure-other-separation`, stage 3).
 - A retention period ends, or a legal hold is placed on or lifted from records the team keeps (`bss:journey/team-records-retention-and-hold`, stages 2 and 3; `bss:journey/legal-hold`, stage 4).
 - The Management Team needs the original in a case that leads to termination (`mgmt:journey/termination-tmlu-custody`, stage 2).
@@ -75,8 +79,8 @@ Settled by a source:
 - **The team sets no retention rule and no hold.** Records management & retention sets the rules and whoever holds the record carries them out ([policy](../policies/retention-schedule-and-legal-holds-reach-everything.md)). Legal, Disputes & claims and Compliance may each request a hold from Records management & retention (domain map, Decisions from review).
 - **A legal hold needs no approval in the team.** Records management & retention sets hold rules and the team, as holder, carries them out; no role in the team approves or can withhold a hold (steward survey, Coaching & Advice 12, 7 December 2026). The graph's mode reason, which asks for a role holder's approval, states the old position.
 - **The original for a termination case is the Management Team's to hold** (domain map, Decisions from review).
-- **A TMLU is agreed by those affected before it is recorded.** First responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by those affected (the member and the colleagues the TMLU affects; whole-team consensus only for a dispute), then recorded (steward survey, Team Management 5, 7 December 2026; conflict 20, The Board, 9 December 2026).
-- **Matching receives commitment facts only.** Work-to-commitment matching, in Project management, receives capacity and availability, never the content of a TMLU; evidence of delivered work comes to the Business Support TMLU record keeper (steward survey, Team Management 8).
+- **A TMLU is agreed by consensus before it is recorded.** For the Business Support Team's own members, first responsibilities are allocated by consensus, then the first TMLU is negotiated and agreed by the team's consensus, then recorded (steward survey, Team Management 5, 7 December 2026); a renegotiation after a held TMLU review needs the consensus of the member and the team (open register, bss-118). Conflict 20 (agreement of those affected, whole-team consensus only for a dispute) applies to the other teams' TMLUs, not to these records (The Board, answer 8, 10 December 2026; open register 2, tech2-017).
+- **Matching receives commitment facts only.** Work-to-commitment matching, in Project management, receives capacity and availability, never the content of a TMLU; evidence of delivered work comes to the Business Support TMLU record keeper (steward survey, Team Management 8). An AI agent proposing matches reads only those facts, through `read-commitment-facts`, under an access grant limited to that operation and recorded in Identity & access management (open register 2, bss2-060).
 
 Not settled; each is an open question:
 
@@ -97,7 +101,7 @@ The operating model's section "Accountability through the TMLU" is evidence, not
 
 ## Used by
 
-- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 4, Negotiation and recording of the first TMLU.
+- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 5, Negotiation and recording of the first TMLU.
 - Not taken through phase 5 yet: `bss:journey/tmlu-review-cycle` (stage 5), `bss:journey/unfulfilled-commitment-resolution` (5), `bss:journey/responsibility-reallocation` (3), `bss:journey/member-resignation` (4), `bss:journey/member-departure-other-separation` (3), `bss:journey/team-records-retention-and-hold` (2 and 3), `bss:journey/legal-hold` (4), `bss:journey/tmlu-establishment-for-new-member` (4), `mgmt:journey/termination-tmlu-custody` (2).
 
 ## Specification
@@ -116,9 +120,9 @@ A member's TMLU and everything in it are personal to the member and confidential
 
 1. **No context-map row** carries the retention schedule or a legal hold from Records management & retention to the team's own Responsibilities & TMLUs, a confirmation back, the TMLU procedures in from Governance, or an original out to Governance.
 2. **How long a TMLU record is kept**, from when the period runs, and whether earlier versions follow it. No period is recorded.
-3. **Who in the team may see the content** of a member's TMLU, and whether an AI agent may read TMLU records at all.
+3. **Who in the team may see the content** of a member's TMLU, and whether an AI agent may read TMLU content at all. (An AI agent proposing matches reads commitment facts only, never content: open register 2, bss2-060.)
 4. **What the TMLU procedures require of a record.** Not in a catalog.
-5. Settled; no longer open: those affected agree a TMLU before it is recorded; whole-team consensus only for a dispute (steward survey, Team Management 5, 7 December 2026; conflict 20).
+5. Settled; no longer open: a first TMLU is agreed by the team's consensus (steward survey, Team Management 5, 7 December 2026) and a renegotiation after a held review by the consensus of the member and the team (open register, bss-118) before it is recorded. Conflict 20 applies to the other teams, not to the Business Support Team's own records (The Board, answer 8; open register 2, tech2-017).
 6. **What closing a record does**, and what becomes of the record of a member who transfers to another team.
 7. **Custody of the original in a termination case**: when and how it passes, and what stays with the team (`bss:journey/unfulfilled-commitment-resolution`, stage 5, gap).
 8. Settled; no longer open: a legal hold needs no approval in the team and cannot be withheld (steward survey, Coaching & Advice 12, 7 December 2026).

@@ -69,7 +69,7 @@ The content of the code and of the rule is not in a catalog. Wherever this contr
 
 ## Error behaviour
 
-Codes with the prefix `tech` are to be defined in the Technical Team's [`errors.md`](errors.md). `tech.undecided.interest-identified-not-declared` is retired with no replacement and `mgmt.undecided.personal-stake-in-decision` is no longer used here (open register 2, tech2-012; Board answer 9). `tech.not-ready.too-few-members-to-decide` is a *Proposal* (tech2-034).
+Codes with the prefix `tech` are to be defined in the Technical Team's [`errors.md`](errors.md). After open register 2 (tech2-012; Board answer 9) no undecided code is raised for a declared or raised interest: the one shape of guarantee 8 applies. `tech.not-ready.too-few-members-to-decide` is a *Proposal* (tech2-034).
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

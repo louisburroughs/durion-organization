@@ -21,6 +21,8 @@ sources:
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 4)
+  - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
 ---
 
 # TMLU procedure stewardship: capability contract
@@ -34,7 +36,7 @@ Promises every team, and Business Support's TMLU facilitation, one set of TMLU p
 | A proposed change to the TMLU procedures | A draft; never the procedures | Governance (Governance rules steward; candidate) | no | when the procedures are set or changed |
 | The approval of the change | The Management Team's agreement, followed by publication through Operating procedure documentation (Strategy & Governance 3) | Consensus decisions & escalation (Management Team); Operating procedure documentation (Governance) | no | before a change is in force |
 | That a case that may lead to termination is open, and which member it concerns | A fact about the case; never its grounds | Employment & separation (`mgmt:capability/termination-decision`); held there | yes | when an original is taken into custody or supplied |
-| The original TMLU of the member concerned | The member's original Team Member Letter of Understanding | The member's own team, Responsibilities & TMLUs (TMLU record keeping). Open: no context-map row; when and how custody passes is not decided | yes; held in Governance once in custody, outside this repository | when an original is taken into custody |
+| The original TMLU of the member concerned | The member's original Team Member Letter of Understanding | The member's own team, Responsibilities & TMLUs (TMLU record keeping). For a Management Team member: `mgmt:capability/member-tmlu-record-keeping`, on the row "Responsibilities & TMLUs -> Governance: the original Management TMLU record when a termination case opens (the team keeps a copy)" (open register 2, mgmt2-065); for a Technical Team member, the row Technical Team -> Governance (Technical Team Management 10). For a Product Team or Business Support member: Open, no context-map row and no recorded route | yes; held in Governance once in custody, outside this repository | when a termination case opens |
 
 ## Outputs
 
@@ -58,6 +60,8 @@ Promises every team, and Business Support's TMLU facilitation, one set of TMLU p
 3. Governance holds no original and no copy of a TMLU that is in no case that leads to termination; a newly agreed TMLU stays in the team's own TMLU records ("A newly agreed TMLU stays in the team's own TMLU records"; policy, point 4; `pt:catalog/policy/team-keeps-its-own-tmlu-records`).
 4. For a case that leads to termination, the original TMLU is held in Governance ("The original TMLU is held in Governance for a case that leads to termination"; policy, point 4).
 5. An original is supplied to Employment & separation for the termination case, and nothing of it to anyone else ("An original TMLU is supplied to the termination case only"; policy, point 5).
+8. For a Management Team member, custody of the original passes to Governance only when a termination case opens, at stage 2 of `mgmt:journey/termination-tmlu-custody`, in one hand-over from Responsibilities & TMLUs; the member's team, the Management Team, keeps a copy and records only the fact of the hand-over. Governance is the Management Team's own subdomain, not a separate team, so both the copy and the original stay with the Management Team ("A Management TMLU original passes to Governance when a termination case opens"; open register 2, mgmt2-065, Board answer 10).
+9. The original is never collected or kept by the person it concerns. Where the member whose employment is ending holds the governance role, the person newly covering that role collects and stores the original ("The holder of the governance role never keeps their own original"; Board answer 10). Who covers the role is a role question and stays open.
 6. Stewardship negotiates, agrees and changes no TMLU and decides nothing about a case: the TMLU is the member's and the team's, the decision Employment & separation's. No scenario.
 7. Interim TMLU procedures are in force until the full procedures are published; they say that a negotiated TMLU is agreed by the member and the colleagues affected and confirmed by the team's consensus, that a facilitation without agreement ends as one with conflict coaching next, and that in a rebuild the formed members hold the team's side and TMLUs are agreed before hiring returns to the team. Negotiation and facilitation are not held back meanwhile ("Interim TMLU procedures are in force until the full procedures are published"; "The interim procedures say how a negotiated TMLU becomes agreed"; "In a rebuild, TMLUs are agreed before hiring returns to the team"; Strategy & Governance 4).
 

@@ -15,6 +15,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 8)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # Team work planning
@@ -33,7 +34,7 @@ Candidates from the graph; none is agreed.
 
 - **Accountable:** Business Support work coordinator (`bss:role/bss-work-coordinator`).
 - **Contributing:** none recorded in the graph.
-- **In `bss:journey/new-member-onboarding`, stage 5:** Business Support work coordinator.
+- **In `bss:journey/new-member-onboarding`, stage 6:** Business Support work coordinator.
 
 ## How it is done
 
@@ -46,13 +47,13 @@ The reason says "the team approves": the work plan binds the team, so the team a
 One of, from the journeys that use it:
 
 - A planning period starts, or new work arrives that changes the plan (`bss:journey/team-work-planning-cycle`, trigger and stage 2); work and commitments diverge (same journey, stage 5).
-- A new member has first responsibilities and a first TMLU and is to be included in the plan (`bss:journey/new-member-onboarding`, stage 5).
+- A new member has first responsibilities and a first TMLU and is to be included in the plan (`bss:journey/new-member-onboarding`, stage 6).
 - A member leaves or is on long absence, responsibilities are reallocated, or cover is to be built (`bss:journey/member-resignation`, stage 3; `bss:journey/member-departure-other-separation`, stage 2; `bss:journey/long-absence-cover`, stage 3; `bss:journey/responsibility-reallocation`, stage 4; `bss:journey/key-person-cover-planning`, stage 3).
 - Work is to be scheduled for a service request, a complaint remedy, a review of the method library, a process change, or because spending diverges from the budget (`bss:journey/service-request-fulfilment`, stage 4; `bss:journey/service-complaint-resolution`, stage 3; `bss:journey/method-library-review`, stage 3; `bss:journey/team-process-improvement`, stage 3; `bss:journey/operating-budget-cycle`, stage 5; `mgmt:journey/service-performance-review`, stage 4).
 
 ## Ends when
 
-The plan, as drafted or revised, has been agreed by the team's consensus and is the team's current work plan, against which progress is tracked (`bss:journey/team-work-planning-cycle`, outcome and stage 4). In onboarding: the plan includes the new member (`bss:journey/new-member-onboarding`, stage 5).
+The plan, as drafted or revised, has been agreed by the team's consensus and is the team's current work plan, against which progress is tracked (`bss:journey/team-work-planning-cycle`, outcome and stage 4). In onboarding: the plan includes the new member (`bss:journey/new-member-onboarding`, stage 6).
 
 ## Exceptions
 
@@ -76,7 +77,7 @@ No rule in a catalog governs this capability, and none was written. It rests on 
 
 ## Used by
 
-- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 5, Inclusion of the member in the team's work plan.
+- `bss:journey/new-member-onboarding`, "Onboarding a new Business Support Team member", stage 6, Inclusion of the member in the team's work plan.
 - Not taken through phase 5 yet: `bss:journey/team-work-planning-cycle` (stages 2 and 5), `bss:journey/service-request-fulfilment` (4), `bss:journey/service-complaint-resolution` (3), `bss:journey/method-library-review` (3), `bss:journey/member-resignation` (3), `bss:journey/member-departure-other-separation` (2), `bss:journey/long-absence-cover` (3), `bss:journey/key-person-cover-planning` (3), `bss:journey/responsibility-reallocation` (4), `bss:journey/operating-budget-cycle` (5), `bss:journey/team-process-improvement` (3), `mgmt:journey/service-performance-review` (4).
 
 ## Specification
@@ -96,7 +97,7 @@ Which member is planned to do which work is a fact about members, held in Projec
 1. **No context-map row brings work items or demand into Project management** from Service Management (service request intake, usage and demand reporting), though `bss:journey/team-work-planning-cycle`, stage 1, uses them.
 2. Settled; no longer open: the team agrees its plan by consensus, and the work coordinator drafts it and confirms the record (steward survey, Team Management 4, 7 December 2026).
 3. **The planning period**: no source gives a length or a cadence.
-4. Settled; no longer open: work is planned first, then matched to commitments, in the onboarding journey's stage 5 as in the planning cycle (steward survey, Team Management 8, 7 December 2026).
+4. Settled; no longer open: work is planned first, then matched to commitments, in the onboarding journey's stage 6 as in the planning cycle (steward survey, Team Management 8, 7 December 2026).
 5. **What the plan may hold about a member**, and whether an AI agent drafting it may read the members' commitments (see TMLU record keeping, open question on what Project management reads).
 6. **How knowledge transfer for cover is planned** (`bss:journey/key-person-cover-planning`, stage 3, gap).
 7. **Role question, parked:** who holds the Business Support work coordinator role is a role question for the Management domain map's open questions.

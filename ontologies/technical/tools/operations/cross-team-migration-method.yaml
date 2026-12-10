@@ -123,7 +123,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "That the method is offered and supplied only after a trial is settled (Experimentation & Innovation 8; its two error codes are not yet defined); which teams it reaches and by which route are open (contract open question 2)."
+    open_note: "That the method is offered and supplied only after a trial is settled (Experimentation & Innovation 8; codes tech.declined.migration-method-trial-declined and tech.declined.migration-method-offered-not-required, open register 2, tech2-035); a method that cannot be ready by the fixed date raises tech.not-ready.migration-method-late-for-fixed-date and Shared services management is told (guarantee 7; open register 2, tech2-034, Proposal). Which teams it reaches and by which route are open (contract open question 2)."
 
   - id: "tech:operation/cross-team-migration-method/read-migration-method"
     purpose: "Read the method supplied for a declared mandatory change, or learn that none has been supplied."
