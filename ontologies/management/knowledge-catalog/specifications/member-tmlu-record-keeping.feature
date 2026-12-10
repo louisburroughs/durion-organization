@@ -62,13 +62,21 @@ Feature: Member TMLU record keeping
     Then nothing passes to Governance
     And the record stays in the team's own TMLU records
 
-  # Open register mgmt2-065, amended by Board answer 10 (10 December 2026).
+  # Open register mgmt2-065, amended by Board answer 10 (10 December 2026); second confirmation cycle, Q-036 and C-01.
   Scenario: The original passes to Governance when a termination case opens and the team keeps a copy
     Given a member has a current TMLU in the Management Team's own TMLU records
-    And Employment & separation has opened a termination case concerning the member
+    And Employment & separation has told the team, after telling the member, that a termination case concerning the member has started
     When the original is handed over
     Then the original is kept in Governance, within the Management Team
     And the team keeps a copy and records only the fact of the hand-over
+
+  # Second confirmation cycle, Q-033 (10 December 2026).
+  Scenario: The copy of a handed-over original is marked as a copy and stays in the team
+    Given the team has handed a member's original TMLU to Governance for a termination case
+    When the team's own TMLU records are read
+    Then the team's copy is marked as a copy
+    And the record shows the fact and date of the hand-over
+    And the copy is never sent elsewhere or offered in place of the original
 
   Scenario: The original is never kept by the person it concerns
     Given a termination case has opened concerning a member who holds the governance role

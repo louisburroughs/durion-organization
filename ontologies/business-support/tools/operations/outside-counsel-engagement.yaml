@@ -28,9 +28,9 @@ operations:
       Counsel on a dispute is instructed from the Management Team's Disputes & claims.
       Counsel for a financing is instructed from one named Finance & Investor Relations
       subdomain, through Corporate purchasing (Legal advises that subdomain on request and
-      does not instruct). Do not use it while who buys the firm's
-      services, and from which budget, is unsettled for the case at hand. It pays nobody
-      and waives no limit.
+      does not instruct). Do not use it before Business Support has bought the firm's
+      services from its own team budget (Q-105). A matter that becomes a claim passes to
+      Disputes & claims. It pays nobody and waives no limit.
     inputs:
       - fact: "The specialist need"
         from: "bss:subdomain/regulatory-compliance-advisory"
@@ -45,13 +45,13 @@ operations:
       - fact: "The outside-buying limit"
         from: "bss:subdomain/service-catalog-service-levels"
         personal_data: false
-        required: open
-        note: "In a capacity shortfall it is tested at the purchase stage before the engagement (Service Management 1); elsewhere open. The limit has no value."
+        required: always
+        note: "Tested at the purchase stage before every engagement (Service Management 1; Q-105). The limit has no value."
       - fact: "The completed purchase"
         from: "bss:subdomain/team-budget-profit-share-allocation"
         personal_data: false
-        required: conditional
-        note: "In a capacity shortfall: bought from Business Support's own team budget, within its limits, through sourcing advice, a contract and signature routing before the engagement (Service Management 1)."
+        required: always
+        note: "Bought from Business Support's own team budget, against the published outside-buying limit, through sourcing advice on request, a contract and signature routing before the engagement, in or out of a capacity shortfall (Service Management 1; Q-105). Which role buys is role question bss-014."
     outputs:
       - fact: "The brief"
         to: "external party: external law firms"
@@ -66,7 +66,6 @@ operations:
       - "bss.declined.dispute-counsel-instructed-from-disputes-claims"
       - "bss.declined.financing-counsel-instructed-from-finance-investor-relations"
       - "bss.not-permitted.law-firm-instructed-without-role-holder"
-      - "bss.undecided.outside-counsel-buying-and-budget"
       - "bss.undecided.delegated-limit-values"
       - "bss.undecided.personal-data-to-legal-expert-service"
     permission: "bss:permission/outside-counsel-engagement/hand-over-counsel-brief"
@@ -76,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "In a capacity shortfall Business Support buys from its own team budget before the engagement, and the Regulatory advisor, not the work coordinator, starts it (Service Management 1 and 2). Outside a shortfall, who buys, from which budget and against which limit, and what may go to the firm when a brief identifies a person are open (contract open questions 2 and 5). In a capacity shortfall the firm may take more of the work and never stands in for the roles (Legal 17); the error code for that refusal is not yet defined (survey knock-on notes, bss-legal)."
+    open_note: "Business Support buys from its own team budget, against the published outside-buying limit, before every engagement for its own legal work, and the Regulatory advisor, not the work coordinator, starts it (Service Management 1 and 2; Q-105, second confirmation cycle; bss.undecided.outside-counsel-buying-and-budget retired). Which role buys (bss-014) and what may go to the firm when a brief identifies a person are open (contract open question 5). In a capacity shortfall the firm may take more of the work and never stands in for the roles (Legal 17); the error code for that refusal is not yet defined (survey knock-on notes, bss-legal)."
 
   - id: "bss:operation/outside-counsel-engagement/record-counsel-advice"
     purpose: "Record the advice or drafting an external law firm returns for a brief."

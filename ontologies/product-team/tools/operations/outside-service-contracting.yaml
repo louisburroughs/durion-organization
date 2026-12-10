@@ -57,7 +57,7 @@ operations:
         required: conditional
         note: "When the contract is for hosting or a provider chosen there (steward survey, Product Development 16). No context-map row yet."
       - fact: "Vendor selection guidance: the criteria and steps for the team's choice of vendor"
-        from: "bss:subdomain/sourcing-purchasing"
+        from: "bss:subdomain/vendor-management"
         personal_data: false
         required: conditional
         note: "When the team asked for it; advice, never an approval (bss:catalog/policy/procurement-advice-is-advisory). The vendor is chosen before the decision to engage it. Consumed as bss:event/vendor-selection-guidance/vendor-selection-guidance (Q-052 and Q-053, second confirmation cycle, 10 December 2026)."

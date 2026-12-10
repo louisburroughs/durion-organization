@@ -350,6 +350,20 @@ events:
     cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
     counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
     operation: "pt:operation/operating-budget-planning/record-alternative-decision"
+  - id: "bss:event/funding-and-phasing-options/alternatives-set-out"
+    direction: consumes
+    fact: "Funding, phasing or lower-cost alternatives for a plan that does not fit, as advice (Q-053, 10 December 2026)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/operating-budget-planning/record-alternative-decision"
+  - id: "bss:event/expense-advice/expense-advice"
+    direction: consumes
+    fact: "Advice on how an expense affects the team's product economics and budget and, when it does not fit, that alternatives are offered (Q-053, 10 December 2026)"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/pricing-budgeting-expense-advisory-to-team-budget-pl-advice"
+    counterpart: "bss:subdomain/pricing-budgeting-expense-advisory"
+    operation: "pt:operation/operating-budget-planning/propose-revised-budget"
   - id: "pt:event/operating-budget-planning/agreed-budget-handed-over"
     direction: emits
     fact: "The operating budget, or an agreed change to it, as the team recorded it after its consensus (Finance 8; pt2-027)"

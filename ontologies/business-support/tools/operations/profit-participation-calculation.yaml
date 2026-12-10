@@ -206,7 +206,7 @@ operations:
         from: "pt:subdomain/team-budget-pl"
         personal_data: false
         required: always
-        note: "An input fact, not a command the team must have approved. Which Product Team subdomain the team's dispute comes from is not stated (contract, Inputs)."
+        note: "An input fact, not a command the team must have approved. It comes from Team budget & P&L, on the row widened to 'Dispute of a figure in an explained P&L' (second confirmation cycle, Q-095)."
     outputs:
       - fact: "A dispute about the rules, passed on"
         to: "mgmt:subdomain/accounting-financial-reporting"
@@ -302,5 +302,6 @@ open_questions:
   - "The profit participation rules arrive as an input fact over the Management Team's cross-domain contract; no read operation on the rules is designed here, they are Accounting & financial reporting's."
   - "A case returned as undecided has no recorded route beyond the Management cross-domain contract's error rows: no separate hand-over operation is designed."
   - "The profit participation statement is not defined (contract open question 5): the issued fact is named by kind only."
-  - "Teams without a product, and the Technical, Business Support and Management Teams' own shares (contract open question 7): no operation or event is designed for them."
+  - "Teams without a product, and the Business Support and Management Teams' own shares (contract open question 7): no operation or event is designed for them. The Technical Team's share is issued on the same event, `profit-participation-issued`, one per team per period, under bss:catalog/contract/product-economics-profit-participation-to-team-budget-profit-share-allocation-profit-participation (second confirmation cycle, Q-054); until the format point (one event naming more than one contract) is settled, the event's fields keep naming the Product Team contract and counterpart."
+  - "A participation that feeds pay is never calculated on the interim cost allocation method (second confirmation cycle, Q-091): once `bss.not-ready.cost-allocation-method-not-in-force` is defined in errors.md, add it to `propose-profit-participation`'s errors."
   - "The secondary mode (deterministic) would let the calculation run by rule with no approval; nothing decides when it applies, and the reason for the mode says each result is approved before issue."

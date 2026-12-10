@@ -9,8 +9,9 @@
 #          pt:catalog/policy/team-owns-and-oversees-its-own-ai-agent,
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 4; AI & Agent Engineering 5)
 # Not covered, because undecided: how agent method knowledge reaches the draft; what the requirements hold;
-# consultation before submission; what follows a return; which Management node is Standards' one approval
-# capability. See Open questions in capabilities/ai-agent-standards-proposal.md.
+# what follows a return; which Management node is Standards' one approval capability. See Open questions in
+# capabilities/ai-agent-standards-proposal.md. Not covered, because it sits elsewhere: hearing the teams the
+# requirements would bind, in Standards proposal drafting (Q-004, 10 December 2026; tech2-034).
 Feature: AI agent standards proposal
 
   Scenario: Approved AI agent requirements are submitted to Standards

@@ -90,13 +90,7 @@ Codes marked (existing) are in the Technical `errors.md`; the others are new and
 
 ## Related capabilities
 
-Edges to other capabilities of `mgmt:journey/mandatory-cross-team-change` only. Report only; proposed.
-
-| This capability | Edge | Other capability | Why |
-| --- | --- | --- | --- |
-| `mgmt:capability/mandatory-cross-team-change-coordination` | precedes | `tech:capability/migration-method-development` | Journey order (stage 2, declaration, then stage 3). Not `requires`: this capability also develops methods with no declared change (precondition 1), and whether it drafts the method of a declared change is open (entry, open question 1) |
-
-Not reported: an edge to Cross-team migration method or Mandatory change tooling (both in stage 3; the division of work with Cross-team migration method is open, entry open question 1); an edge to Mandatory change planning (stage 4), because `pt:journey/mandatory-change-implementation` puts the team's planning before its use of the method (entry, open question 6).
+None. The contract was first written for `mgmt:journey/mandatory-cross-team-change`; this capability leaves that journey (its stage 4 `uses` edge is removed: Q-126, J5, confirmed by The Board on 10 December 2026, C-30 item 4), so the edge reported earlier (`mgmt:capability/mandatory-cross-team-change-coordination` precedes this capability; never drawn in a graph) is withdrawn. Not reported: an edge to Cross-team migration method (which drafts and supplies the method of a declared change itself) or to Mandatory change planning (entry, open question 6).
 
 ## Links
 
@@ -108,9 +102,9 @@ Not reported: an edge to Cross-team migration method or Mandatory change tooling
 
 ## Open questions
 
-1. Division with Cross-team migration method (entry, open question 1): the second output is open.
+1. *Decided* (Q-126; The Board, 10 December 2026): Cross-team migration method drafts and supplies the method of a declared mandatory change; this capability keeps the other portability needs (guarantee 6). `tech.undecided.migration-method-development-for-mandatory-change` retires; the request is declined with `tech.declined.outside-migration-method-development`.
 2. Closed: "without losing its ontology" is measured against the product's catalog and graph before the transfer (Experimentation & Innovation 9); a method tried only on a sample application is marked "ontology check missing" (open register tech-053; open register 2, tech2-010); the check is run in Ontology consistency checking and Ontology coverage measurement (FINAL-SET tech2-041). Which role runs it is a role question (parked).
-3. Whether a method for a mandatory change is tried before it is supplied (entry, open question 3).
+3. Closed by Experimentation & Innovation 8: a method for a mandatory change is supplied only after a trial, which runs through Technology transfer experiments; the supply sits in Cross-team migration method, not here.
 4. The portability need from other domains and the ontology checks (entry, open questions 4 and 5): parts of the first and fourth inputs are open.
 5. Order against the Product Team's planning (entry, open question 6).
 6. Guarantees 2 and 3 rest on the graph's candidate mode and a candidate journey; guarantees 4 and 5 on recorded decisions and draft catalog entries.

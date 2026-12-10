@@ -63,7 +63,7 @@ The drafting inputs (backup and recovery patterns from Reference architectures &
 6. Nothing in the corporate continuity plan is set or changed here ("The proposal does not set the corporate continuity plan"; same policy, points 1 and 2).
 7. Backup and recovery requirements reach Standards only as submitted by Technical standards, and are decided in Standards' one approval capability ("Backup and recovery requirements reach Standards only through Technical standards"; steward survey, Architecture & Standards 4).
 
-Not promised, because nothing recorded supports it: what a testable form requires (entry, open question 1); what the requirements hold (open question 4); that the teams are consulted first (open question 5).
+Not promised, because nothing recorded supports it: what a testable form requires (entry, open question 1); what the requirements hold (open question 4). The hearing of the teams the requirements would bind is not promised here: it sits in `tech:capability/standards-proposal-drafting` (its precondition 6 and guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034; open question 5).
 
 ## Error behaviour
 
@@ -80,7 +80,6 @@ New codes are reported in the run notes; the others exist in `contracts/errors.m
 | The proposal is asked to set or change the corporate continuity plan | `tech.declined.continuity-plan-not-set-here` | The plan is unchanged (guarantee 6) | Takes it to Enterprise risk (Corporate continuity planning) |
 | It is needed what a testable form requires | `tech.undecided.backup-requirements-testability-not-defined` | Nothing is submitted on an assumed form | Stops and raises the open question (entry, open question 1) |
 | It is needed what the requirements must hold | `tech.undecided.standard-proposal-content-not-defined` | Nothing is submitted on an assumed content | Stops and raises the open question (entry, open question 4) |
-| Requirements are to be submitted and it is needed whether the teams must be consulted first | `tech.undecided.standards-consultation-before-submission` | Nothing is submitted on an assumed rule | Stops and raises the open question (entry, open question 5) |
 | A submitted proposal is asked for and none exists | `tech.not-found.standard-proposal-not-found` | Nothing is returned | Checks which proposal is meant |
 | Returned requirements are to be submitted again | `tech.undecided.standard-proposal-resubmission-after-decline` | The returned proposal stays as returned | Stops and raises the open question |
 
@@ -113,6 +112,6 @@ Edges to other capabilities of `mgmt:journey/technical-standard-approval`. Repor
 2. No row from Enterprise risk for the corporate continuity plan (entry, open question 2): precondition 4.
 3. Decided (tech-042, 9 December 2026): Reliability & observability practices drafts, this capability only submits, and the row from Reliability & observability practices to Technical standards is Technical-internal (entry, open question 3). Carried as a merge (open register 2, tech2-030): this capability's drafting operation is removed, `propose-backup-recovery-requirements` in Backup and recovery practice drafts with its inputs, and `tech.undecided.backup-requirements-input-route` (the continuity-plan route, still open) is raised there, not here.
 4. What the requirements hold (entry, open question 4).
-5. Consultation before submission (entry, open question 5).
+5. Consultation before submission: settled (Q-004, second confirmation cycle, 10 December 2026). The hearing of binding teams sits in `tech:capability/standards-proposal-drafting` (precondition 6, guarantee 8, `tech.not-ready.binding-teams-not-heard`; tech2-034); `tech.undecided.standards-consultation-before-submission` is removed from this contract with no replacement (entry, open question 5).
 6. Which Management node is Standards' one approval capability (decided in principle, Architecture & Standards 4; entry, open question 6).
 7. Guarantees 1 to 3 rest on the graph's candidate mode; guarantees 4 to 6 on draft domain maps and a draft Management policy; guarantee 7 on a Board decision of 7 December 2026.

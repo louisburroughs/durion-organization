@@ -68,20 +68,19 @@ The capability never ends with a vendor chosen, refused, contracted or paid, and
 Settled by a recorded source:
 
 - **Only published requirements are explained or checked against.** Vendor management advice may "Read the published requirements; explain them to a team in its guidance" and may not "Treat a draft as a requirement; set, change or waive a requirement" (cross-domain contract `security-policy-risk-to-vendor-management-vendor-security-requirements`, Permitted interactions).
-- **No result of a check reaches the team until a role has approved it** (graph, mode reason; candidate).
+- **No check is made, and no result produced, approved or declined, here.** A team that asks whether a vendor meets the requirements is pointed to the check in Security policy & risk; a result is explained only once signed off there (Legal 3; bss-041; Q-100 option (a); C-27 A).
 - **A result is not a purchase decision.** It says what is met and what is missing; the team places its own orders and manages its own vendors within its limits ([policy](../policies/procurement-advice-is-advisory.md)). The security requirements themselves are a constraint the team accepts as it is, "with an explanation and help to meet them" (context map, design principle 2).
 - **Privacy requirements are not set or checked here.** They are published in Privacy & data protection ([policy](../policies/privacy-requirements-published-once-for-every-team.md)); at stage 3 of this journey the privacy side of a recruiting partner's handling of candidate data is Data protection impact checks (`bss:capability/data-protection-impact-checks`, Privacy & data protection).
-- **The vendor's evidence has not been provided.** Nothing is checked on a guess; the team provides it and asks again.
-- **The data classification sets which requirements apply.** The requirements explained or checked against are those the classification of the data the vendor will handle makes apply (decisions-steward-survey.md, Data Management & Security 12).
-- **The check comes before the team's choice.** Its approved result reaches the team before it chooses the vendor; security and privacy results reach contract drafting as recommended terms the team adopts, which is Security policy & risk's and Contract support's side (Data Management & Security 12).
+- **The data classification sets which requirements apply.** The requirements explained are those the classification of the data the vendor will handle makes apply (decisions-steward-survey.md, Data Management & Security 12).
+- **The check comes before the team's choice.** The result signed off in Security policy & risk reaches the team before it chooses the vendor, and the team is told so here; security and privacy results reach contract drafting as recommended terms the team adopts, which is Security policy & risk's and Contract support's side (Data Management & Security 12).
 - **A recruiting partner who handles personal data.** The vendor security check (with the privacy impact check) is a condition of engaging the partner. A partner who fails is not engaged unless the owning team accepts the risk in writing, for a limited time and within appetite, where the policy allows it, or an exception is recorded in Security policy & risk; nobody accepts a risk above appetite. Otherwise another partner is sought. A changed requirement starts a re-check (People Enablement 10, as amended in review).
 - **Any vendor that does not meet a requirement.** A "not met" is a risk the owning team handles by an exception in Security policy & risk, a compensating control, or not buying; nobody accepts it above appetite (decisions-steward-survey.md, Legal 3). This capability chooses none of the three.
 - **The Management Team's own purchases.** Vendor security, privacy, supplier-risk and sanctions checks run during vendor assessment and are conditions of signature; a failed check returns the purchase to selection (Management decisions-steward-survey.md, Shared Operations 6; needs agreement from `bss-data-management-security` and `bss-legal`).
 
 Not settled; each is an open question:
 
-- The content of the requirements: none is in the repository (`bss:catalog/capability/vendor-security-requirements`, open question 10), so nothing can be explained or checked today.
-- Which evidence from a vendor is acceptable (`bss:journey/vendor-security-check`, stage 2, gap).
+- The content of the requirements: none is in the repository (`bss:catalog/capability/vendor-security-requirements`, open question 10), so nothing can be explained today.
+- Which evidence from a vendor is acceptable (`bss:journey/vendor-security-check`, stage 2, gap): a question of the check in Security policy & risk; here only what the published requirements ask for is named.
 - A request from a team that is not a Product Team (Open questions, 5).
 
 ## Rules it depends on

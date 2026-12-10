@@ -163,7 +163,7 @@ events:
     operation: "tech:operation/openapi-specification-generation/publish-openapi-generation-tooling"
 
 open_questions:
-  - "No event goes to a Product Team: no context-map row carries API documentation & contract tooling to a team (contract open question 1)."
+  - "No event goes to a Product Team from here: a release reaches teams only through CI/CD practices & pipeline tooling on the row 'pipeline tooling, CI checks' (contract guarantee 6), whose cross-domain contract does not list this tooling yet."
   - "The issue operation is a command because it writes the team's own document; it needs no approval in deterministic mode, and the team's Contract and tool curator reviews the API documentation in the Product Team's own capability."
   - "No operation withdraws a faulty release or warns teams using it; no capability for it is recorded."
   - "Other journeys use this capability (generator release, catalog refresh set-up, standards revision, contract release cycle); only their shared needs are designed here."

@@ -116,12 +116,12 @@ operations:
         from: "open"
         personal_data: false
         required: always
-        note: "From the team that asks; no context-map row carries it (contract open question 2)."
+        note: "From the team that asks: for a Product Team, Purchasing & outside services on the two-way row decided in the second confirmation cycle (Q-100; The Board's C-27, 10 December 2026; drawn by the cartographer); for the Management Team, Procurement (mgmt-073, bss-041). No row carries it from the Technical Team (contract open question 2). Stays 'open' because the asking subdomain differs by team."
       - fact: "The vendor's evidence"
         from: "open"
         personal_data: false
         required: always
-        note: "Provided through the team that asks. Which evidence is acceptable, and whether it holds personal data, are open (contract open question 4)."
+        note: "Provided through the team that asks, on the same rows. Which evidence is acceptable, and whether it holds personal data, are open (contract open question 4)."
       - fact: "Privacy requirements for vendors"
         from: "bss:subdomain/privacy-data-protection"
         personal_data: false
@@ -155,7 +155,7 @@ operations:
       moment: before_effect
       what_is_approved: "The assessment result, before it is passed to the team that asked."
     open: true
-    open_note: "Which of this capability and Vendor security requirements guidance holds the assessment is open (contract open question 6); which evidence is acceptable is open (open question 4)."
+    open_note: "Decided (The Board, 10 December 2026, C-27; Q-100 option (a)): this capability holds the vendor check; Vendor security requirements guidance only explains, helps gather evidence and reads the signed-off result (contract guarantee 11, open question 6). Which evidence is acceptable is open (open question 4); which role signs off is a role question."
 
   - id: "bss:operation/vendor-security-requirements/approve-vendor-assessment-result"
     purpose: "Approve a proposed assessment result so that it is passed to the team that asked."

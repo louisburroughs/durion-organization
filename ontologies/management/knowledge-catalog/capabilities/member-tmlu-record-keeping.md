@@ -18,13 +18,16 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/CONFIRMATIONS.md (point 26)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-064)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-001)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-033)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-3-OUTCOME.md (Q-036)
 ---
 
 # Member TMLU record keeping
 
 Keeping the Management Team's own Team Member Letter of Understanding (TMLU) records current and held in the team, and carrying out the retention schedule and any legal hold on them. Candidate capability added by The Board's confirmation of open register item bss-035 (9 December 2026), with the other three teams' TMLU record keeping as its model.
 
-**Conditional.** Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13), a record-keeping capability sitting in Responsibilities & TMLUs. Whether the proposal that members have TMLUs is ratified stays open in the domain map (open question 2); until it is, nothing is recorded as established practice (see [Member TMLU agreement](member-tmlu-agreement.md), Exceptions). Nothing here is agreed until its steward approves it.
+Management Team members have TMLUs agreed by consensus (steward survey, Coaching & Advice 13), a record-keeping capability sitting in Responsibilities & TMLUs. The earlier condition of ratification is met and `mgmt.undecided.management-tmlu-not-ratified` is no longer raised here (second confirmation cycle, Q-001, 10 December 2026). Nothing here is agreed until its steward approves it.
 
 ## Where it sits
 

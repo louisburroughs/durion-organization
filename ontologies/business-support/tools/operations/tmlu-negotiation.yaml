@@ -100,6 +100,11 @@ operations:
         personal_data: true
         required: open
         note: "Whether anything of it comes with the member is not decided (contract open question 1)."
+      - fact: "The TMLU procedures in force and their changes"
+        from: "mgmt:subdomain/governance"
+        personal_data: false
+        required: open
+        note: "Consumes mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force, the one event published once and sent to TMLU facilitation and here (open register 2 confirm-apply, Q-051 option B). No events entry yet: Governance's cross-domain contract for Responsibilities & TMLUs is not written. Open until the procedures' content is recorded (contract open question 4)."
     outputs:
       - fact: "That the negotiation is open"
         to: "bss:subdomain/responsibilities-tmlus"

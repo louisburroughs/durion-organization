@@ -37,7 +37,7 @@ The graph ties the capability to four subdomains in other domains, as destinatio
 - Disputes & claims (Risk & Compliance): "destination of cases that lead to a claim".
 - Enterprise risk (Risk & Compliance): "destination of the loss for risk reporting and insurance".
 
-Rows to Compliance, Disputes & claims and Employment & separation are decided (Finance & Investor Relations 9; Risk & Compliance 15; Confirmation 20, 10 December 2026); none is decided to Enterprise risk on this capability's route (Open questions 3).
+Rows to all four are decided: Compliance, Disputes & claims and Employment & separation (Finance & Investor Relations 9; Risk & Compliance 15; Confirmation 20, 10 December 2026), and Enterprise risk on the main branch, carrying only the loss and the risk entry (second confirmation cycle, Q-026, 10 December 2026; Open questions 3).
 
 ## Roles
 

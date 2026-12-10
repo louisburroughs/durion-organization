@@ -100,6 +100,14 @@ operations:
       - fact: "The TMLU procedures in force"
         to: "bss:subdomain/tmlu-facilitation"
         personal_data: false
+      - fact: "The TMLU procedures in force"
+        to: "bss:subdomain/responsibilities-tmlus"
+        personal_data: false
+        note: "Same event, second consumer on row 339 (Q-051 option B): bss:operation/tmlu-negotiation/record-negotiation-opened."
+      - fact: "The TMLU procedures in force"
+        to: "mgmt:subdomain/responsibilities-tmlus"
+        personal_data: false
+        note: "Same event, Management consumer mgmt:operation/member-tmlu-agreement/propose-tmlu-draft (Q-050); the row Governance -> Responsibilities & TMLUs is to be drawn."
     preconditions: [1]
     guarantees: [1, 2, 7]
     errors:
@@ -181,7 +189,7 @@ operations:
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [3, 4]
-    guarantees: [5, 6]
+    guarantees: [5, 6, 11, 12]
     errors:
       - "mgmt.not-found.original-tmlu-not-held"
       - "mgmt.not-permitted.original-tmlu-outside-termination-case"
@@ -210,6 +218,20 @@ events:
     cross_domain_contract: "mgmt:catalog/contract/governance-to-tmlu-facilitation-tmlu-procedures"
     counterpart: "bss:subdomain/tmlu-facilitation"
     operation: "mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change"
+  - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
+    direction: emits
+    fact: "The TMLU procedures in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-bss-responsibilities-tmlus-tmlu-procedures"
+    counterpart: "bss:subdomain/responsibilities-tmlus"
+    operation: "mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change"
+  - id: "mgmt:event/tmlu-procedure-stewardship/tmlu-procedures-in-force"
+    direction: emits
+    fact: "The TMLU procedures in force"
+    personal_data: false
+    cross_domain_contract: "mgmt:catalog/contract/governance-to-responsibilities-tmlus-tmlu-procedures"
+    counterpart: "mgmt:subdomain/responsibilities-tmlus"
+    operation: "mgmt:operation/tmlu-procedure-stewardship/approve-procedure-change"
   - id: "mgmt:event/tmlu-procedure-stewardship/original-tmlu-supplied"
     direction: emits
     fact: "The original TMLU, supplied to the case"
@@ -223,3 +245,5 @@ open_questions:
   - "record-original-custody takes an original from a Management Team member's team (member-tmlu-record-keeping, open register 2, mgmt2-065) or the Technical Team; the hand-over itself is the sending team's operation. A Product Team or Business Support member's original comes the same way, from that team, only when the termination case starts (Confirmation 2); their sending operations are those teams' to design."
   - "No operation returns or disposes of an original after a case: what happens then, and for how long it is kept, are open."
   - "Employment & separation's request for an original is an input fact, not a command with an approval; the approval on hand-over-original is Governance's own check that a termination case is open."
+  - "No operation sends a routine request for an original (The Board, second confirmation cycle, C-01; Q-036 item 3): Employment & separation's case notice tells the team the original is to be handed to Governance. If it does not arrive, Governance follows up under mgmt.not-found.original-tmlu-not-held, only after the member has been told the case has started, naming no grounds (contract guarantee 11). The team keeps a marked copy; Governance holds the original only (Q-033; guarantee 12)."
+  - "tmlu-procedures-in-force is one event listed once per consumer (TMLU facilitation, Business Support's Responsibilities & TMLUs, the Management Team's Responsibilities & TMLUs), each entry naming its own cross-domain contract (Q-051 option B; Q-050). Whether one entry may name several contracts is the format point of Q-054."

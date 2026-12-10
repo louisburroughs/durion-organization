@@ -29,12 +29,17 @@ operations:
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
         required: conditional
-        note: "Always, except where the findings are those of an outside fraud investigation (next input; contract precondition 1)."
+        note: "Always, except where the findings are those of a fraud investigation (the next two inputs; contract precondition 1)."
       - fact: "Findings of an outside fraud investigation that concern an employee"
         from: "mgmt:subdomain/compliance"
         personal_data: true
         required: conditional
         note: "When Compliance's outside investigation of suspected fraud implicating someone in Accounting & financial reporting has closed with findings about an employee; on the context-map row Compliance to Employment & separation (open register-2 mgmt2-022, mgmt2-033). Acted on without re-investigating (contract guarantee 8)."
+      - fact: "Findings of a fraud investigation in Accounting & financial reporting that concern an employee"
+        from: "mgmt:subdomain/accounting-financial-reporting"
+        personal_data: true
+        required: conditional
+        note: "Main branch of mgmt:journey/suspected-financial-fraud (nobody in Accounting & financial reporting implicated), from financial-fraud-investigation, on the context-map row Accounting & financial reporting to Employment & separation (Confirmation 20; Q-025, second confirmation cycle, 10 December 2026). Taken as given, never re-investigated (contract guarantee 8). Its cross-domain contract is not yet written, so no consumed event is named."
       - fact: "Whom the complaint is about"
         from: "mgmt:subdomain/employment-separation"
         personal_data: true
