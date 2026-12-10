@@ -34,6 +34,8 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-123)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-024)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-027)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (3)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (9)
 ---
 
 # Operating budget planning: capability contract

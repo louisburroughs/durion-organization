@@ -5,13 +5,23 @@
 # sources: ontologies/product-team/knowledge-graph/graph.yaml (description and mode reason);
 #          ontologies/product-team/domain-models/journey-map.md (Building the ontology of an existing product, stage 17);
 #          guidelines/product-ontology/08-how-to-build.md (step 18);
-#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2)
+#          ontologies/product-team/domain-models/decisions-steward-survey.md (Product Ontology 2, Product Ontology 10,
+#          Product Development other 17)
 # rules: none in the catalog; guidelines rule 11 (Proposed)
 # Decided 7 December 2026 (Product Ontology 2): concept nodes wait for approved meaning.
+# Decided 7 December 2026 (Product Development other 17; Product Ontology 10 as amended), confirmed as settling
+# this capability's question on 10 December 2026: a fault found by the checks blocks only where an approved
+# standard, or a check the team adopted into its own pipeline, makes it blocking.
 # Not covered, because undecided: which node and edge types a product graph may use; whether candidate
-# capabilities and roles are nodes; what follows a fault found by the checks. See Open questions in
-# capabilities/knowledge-graph-authoring.md.
+# capabilities and roles are nodes. See Open questions in capabilities/knowledge-graph-authoring.md.
 Feature: Knowledge graph authoring
+
+  Scenario: A fault found by the checks is a finding the Domain modeler weighs
+    Given the validation tooling has found a fault in a prepared graph change
+    When the change is put to the Domain modeler
+    Then the fault is before the Domain modeler as a finding, recorded with the change
+    And the Domain modeler weighs it under the team's agreed decision rights
+    And the fault stops the merge only if an approved standard, or a check the team adopted into its own pipeline, makes it blocking
 
   Scenario: A graph change stands only once the Domain modeler has approved it
     Given AI has prepared a change to the product's knowledge graph

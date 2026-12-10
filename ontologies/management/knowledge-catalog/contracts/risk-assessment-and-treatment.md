@@ -19,6 +19,8 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-037)
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance other 18)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Risk assessment and treatment: capability contract
@@ -63,6 +65,8 @@ Promises the domain or team that owns a risk that the risk is assessed and ranke
 6. Ranking a risk and agreeing a treatment are done by people; an AI agent may score and chase follow-up, and never records an agreement nobody gave (graph mode reason; candidate).
 7. Nothing is assessed until it is entered in the register: a candidate limit or a revenue concentration is entered first and assessed before funding envelopes are set ("A risk not yet in the register is not assessed"; steward survey Risk & Compliance 6; domain map, Decisions from review, 7 December 2026).
 8. The conditions of employment the risk position requires are supplied to Insurance programme management, which passes them to Talent acquisition; nothing is sent to Talent acquisition from here directly (steward survey Risk & Compliance 3). No scenario yet.
+9. A treatment the owner and Enterprise risk do not agree goes to Governance, which gives direction; a treatment that meets a legal obligation binds the owner and is not put to Governance (steward survey Strategy & Governance other 18; confirmations of 10 December 2026, point 16). No scenario yet.
+10. Nobody accepts a residual risk above the appetite: Enterprise risk keeps treating it with the owning domain or team until it is within appetite, and if it cannot be, Governance drafts a change to the appetite for the board to approve; a risk within appetite is accepted by the domain or team that owns it (Management domain map, Decisions from review, "Who accepts a residual risk that stays above the risk appetite after treatment?", 7 December 2026; Strategy & Governance other 18). No scenario yet.
 
 ## Error behaviour
 
@@ -109,8 +113,8 @@ No edge is reported to `mgmt:capability/capital-allocation` (same stage): no sou
 ## Open questions
 
 1. *Decided in part (steward survey Risk & Compliance 6):* the input is the assessment of a candidate limit entered in the register first, made before funding envelopes are set. Its form, and whether a context-map row to Governance carries it, are open (entry, open question 1). The decision supports `requires` from delegated limit setting to this capability (steward-survey knock-on notes).
-2. Who accepts a residual risk above the appetite (entry, open question 2).
-3. What follows a disagreement on a treatment (entry, open question 3).
+2. *Settled (Management domain map, Decisions from review, 7 December 2026; confirmations of 10 December 2026, point 16):* nobody accepts a residual risk above the appetite (guarantee 10); `mgmt.undecided.risk-position-above-appetite` is no longer raised here. The specification has no scenario for it yet.
+3. *Settled (steward survey Strategy & Governance other 18; confirmations of 10 December 2026, point 16):* a disagreement on a treatment goes to Governance for direction, and a treatment meeting a legal obligation binds (guarantee 9); `mgmt.undecided.risk-treatment-disagreement` is no longer raised here. Open: which context-map row carries the disagreement to Governance (Enterprise risk to Governance, row 42, carries reports; no decision names this message on it).
 4. The scoring and ranking method, and the risk appetite (entry, open question 4).
 5. How a proposed treatment reaches the owner and progress comes back (entry, open question 5): the rows into Enterprise risk run one way.
 6. Whether the capability is confirmed, since the graph marks it a proposal (entry, open question 8).

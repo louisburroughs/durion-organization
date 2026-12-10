@@ -24,8 +24,9 @@ operations:
       provided to teams until a person approves it.
     when_not_to_use: >-
       It makes no study, sizes no market and reports nothing about any competitor. It
-      states no legal limit on research on a guess and does not retire a method: where no
-      source covers the point, stop and raise the open question.
+      states no legal limit on research on a guess: where no source covers the point, stop
+      and raise the open question. It does not retire a method: retirement is an approved
+      mark at the scheduled method library review (Marketing & Analytics Enablement 4).
     inputs:
       - fact: "Method need"
         from: "pt:subdomain/marketing"
@@ -42,11 +43,10 @@ operations:
         to: "bss:role/marketing-methods-steward"
         personal_data: false
     preconditions: [1]
-    guarantees: [2, 3]
+    guarantees: [2, 3, 5]
     errors:
       - "bss.declined.marketing-and-analysis-stay-with-team"
       - "bss.undecided.legal-limits-of-competitor-research"
-      - "bss.undecided.method-revision-or-retirement"
     permission: "bss:permission/market-and-competitor-research-methods/propose-method"
     callers:
       roles:
@@ -59,7 +59,7 @@ operations:
       moment: before_effect
       what_is_approved: "The new or revised research method, before any team can pick it up."
     open: true
-    open_note: "Legal limits on competitor research have no source (contract open question 4); revision and retirement are not covered by any capability (open question 3)."
+    open_note: "Legal limits on competitor research have no source (contract open question 4). Revision is a new release through this operation and retirement an approved mark at the scheduled review (contract guarantee 5 and open question 3, settled; Marketing & Analytics Enablement 4; bss.undecided.method-revision-or-retirement retired); which capability marks these methods at the review is open (contract open question 2)."
 
   - id: "bss:operation/market-and-competitor-research-methods/approve-method"
     purpose: "Approve a proposed research method so that it is among the methods teams pick up."

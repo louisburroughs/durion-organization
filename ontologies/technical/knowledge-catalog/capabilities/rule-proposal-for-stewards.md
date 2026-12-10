@@ -102,7 +102,7 @@ None is needed to define the method. A team applying it may draft proposals from
 
 ## Open questions
 
-1. **Testing the method.** "No capability defines how a domain agent method is tested for keeping proposals labelled and leaving decisions to human stewards; the method is checked only through use" (gap, `tech:journey/domain-agent-method-release`, stage 5).
+1. **Testing the method.** Decided: no separate test is defined for keeping proposals labelled and leaving decisions to human stewards; the version's sandbox trial (stage 4 of `tech:journey/domain-agent-method-release`) and the Agent methods engineer's approval are the check (open-register tech-041). `tech.undecided.proposal-labelling-check-not-defined` is no longer raised (open-register-2 CONFIRMATIONS point 16). The graph no longer carries the earlier stage 5 gap (checked 10 December 2026).
 2. **Decision behind a rule.** "Whether Model decision record also holds the decision behind each business rule, or only modeling and context-boundary choices, is not stated" (gap, this journey, stage 13). Whether a rule proposal must name where its decision is recorded depends on it. Needs agreement from `pt-product-ontology`.
 3. **Receiving subdomain.** The context maps carry the method to Knowledge acquisition & practitioner research; the graph relates this capability to Catalog stewardship & change control. Needs agreement from `pt-product-ontology`.
 4. **Approver.** The mode reason says "a role holder"; this entry takes the accountable role. Whether the Ontology methodologist also approves is not recorded.

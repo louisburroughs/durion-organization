@@ -55,7 +55,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Contract open questions 1 to 4: cover during a transfer, what happens when nobody agrees, the terms of on-call, and no context-map row to Responsibilities & TMLUs."
+    open_note: "Contract open questions 2 to 4: what happens when nobody agrees, the terms of on-call, and no context-map row to Responsibilities & TMLUs. Cover during a transfer is settled: both teams hold on-call for an overlap (Product Evolution 14 and 15, guarantee 6)."
 
   - id: "pt:operation/on-call-and-operating-procedures/propose-runbook"
     purpose: "Draft or update a runbook for running the product or handling an incident."

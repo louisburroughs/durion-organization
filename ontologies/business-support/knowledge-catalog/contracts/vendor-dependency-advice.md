@@ -22,6 +22,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15)
+  - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-086)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/OUTCOME.md (point 2)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/open-points/leftovers/OUTCOME.md (L4)
   - bss:catalog/contract/vendor-management-to-purchasing-outside-services-vendor-management-advice

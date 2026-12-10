@@ -21,6 +21,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 3)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 9)
+  - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (16)
 ---
 
 # Certification and external audits: capability contract
@@ -110,8 +111,8 @@ Control testing and Outside auditor arrangement are in the same stage. Whether a
 
 1. Decided (Risk & Compliance 9): the Management Team decides which certification to seek, on Standards' proposal. The codes `mgmt.undecided.certification-decision-owner` and `mgmt.undecided.certification-body-contact-point` are no longer used here.
 2. Decided (Risk & Compliance 9): Standards deals with the certification body; Compliance is not the single point of contact.
-3. How a certification audit, the outside audit and control testing divide one cycle (entry, open question 3). Needs agreement from `mgmt-risk-compliance` and `mgmt-strategy-governance`.
-4. The row that carries findings to Compliance (they go there: Shared Operations 3), and how records reach Standards from Business Support (entry, open questions 4 and 6). Needs agreement from `mgmt-risk-compliance` and `bss-data-management-security` (Records management & retention).
+3. Decided (Risk & Compliance 9): certification stays in its own journey in Standards, which deals with the certification body; control testing is Compliance's, and the outside audit of the books is arranged in Governance (`mgmt:catalog/policy/outside-audit-arranged-in-governance`). `mgmt.undecided.audit-and-control-testing-split-not-defined` is no longer used here (confirm-apply, point 16, 10 December 2026). Whether Compliance's control testing still needs the code for its own split with the outside audit is for `mgmt-risk-compliance`.
+4. Decided (Risk & Compliance 9; Shared Operations 3): findings, a refusal or a loss reach Compliance as shortfalls on the context-map row from Standards to Compliance; `mgmt.undecided.audit-shortfall-link-not-agreed` is no longer used here (confirm-apply, point 16). Still open: how records reach Standards from Business Support (entry, open question 6). Needs agreement from `bss-data-management-security` (Records management & retention).
 5. Who signs the engagement; the body is bought in Procurement (Shared Operations 7; entry, open question 5).
 6. Whether the link with the certification bodies should have a contract of its own: the template allows an external party as one end of a cross-domain contract, and the standing brief covers hand-overs to another domain only.
 7. What a certification standard requires of its audits, and which certifications Durion seeks: no source in the RAG.

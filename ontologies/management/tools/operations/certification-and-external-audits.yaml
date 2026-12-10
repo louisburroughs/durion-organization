@@ -49,7 +49,6 @@ operations:
     guarantees: [1]
     errors:
       - "mgmt.undecided.certification-evidence-link-not-agreed"
-      - "mgmt.undecided.audit-and-control-testing-split-not-defined"
     permission: "mgmt:permission/certification-and-external-audits/propose-audit-evidence"
     callers:
       roles:
@@ -138,7 +137,7 @@ operations:
     when_to_use: >-
       Use it when the certification body gives its outcome of an audit handed to it: the certification
       gained, kept or not, with its findings.
-    when_not_to_use: "Do not use it to set a control's status or to close a finding: those sit in Compliance. Findings go to Compliance (Shared Operations 3), but no context-map row carries them yet."
+    when_not_to_use: "Do not use it to set a control's status or to close a finding: those sit in Compliance. Findings go to Compliance on the context-map row from Standards (Shared Operations 3; Risk & Compliance 9)."
     inputs:
       - fact: "The body's outcome"
         from: "external party: standards and certification bodies"
@@ -157,7 +156,6 @@ operations:
     errors:
       - "mgmt.not-ready.certification-audit-not-handed-over"
       - "mgmt.provider-unavailable.certification-body-not-delivering"
-      - "mgmt.undecided.audit-shortfall-link-not-agreed"
     permission: "mgmt:permission/certification-and-external-audits/record-audit-outcome"
     callers:
       roles:
@@ -165,7 +163,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Findings, a refusal and a loss go to Compliance as shortfalls (Shared Operations 3; Risk & Compliance 9); the context-map row that carries them is open (contract open question 4)."
+    open_note: "Findings, a refusal and a loss go to Compliance as shortfalls on the context-map row from Standards (Shared Operations 3; Risk & Compliance 9; contract open question 4). Still open: whether a finding may name a person."
 
   - id: "mgmt:operation/certification-and-external-audits/read-certification-status"
     purpose: "Tell which certifications stand as gained or kept on a certification body's outcome, and which audits are handed over and waiting."

@@ -52,7 +52,7 @@ operations:
         from: "pt:subdomain/purchasing-outside-services"
         personal_data: false
         required: open
-        note: "Preparation, or a vendor that has failed, is ending a service or is not renewed; in the second case the way out is Renewal and exit advice's (steward survey, Finance 15); whether this capability leaves those stages is open (contract open question 3)."
+        note: "Preparation, or a vendor that has failed, is ending a service or is not renewed; in the second case the way out is Renewal and exit advice's and the team is pointed there (steward survey, Finance 15; open register bss-086; contract guarantee 8); whether this capability leaves those stages is a graph question (contract open question 3)."
       - fact: "Whether the vendor is one every product depends on"
         from: "open"
         personal_data: false
@@ -88,7 +88,7 @@ operations:
         to: "bss:role/vendor-relationship-advisor"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 4, 6, 7]
+    guarantees: [2, 4, 6, 7, 8]
     errors:
       - "bss.not-ready.vendor-dependency-not-stated"
       - "bss.not-permitted.shared-vendor-dependency-stays-with-procurement"
