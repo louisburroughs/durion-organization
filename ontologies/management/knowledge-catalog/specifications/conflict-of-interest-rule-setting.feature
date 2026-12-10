@@ -7,10 +7,11 @@
 #          other teams), ontologies/management/domain-models/journey-map.md (Revising an operating rule),
 #          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 1 and 3;
 #          Team Management 9 and 10), ontologies/product-team/domain-models/decisions-steward-survey.md
-#          (Management other 18; Finance 2)
+#          (Management other 18; Finance 2),
+#          ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 # rules: mgmt:catalog/policy/code-of-conduct-and-conflict-of-interest-rule-set-in-governance
-# Not covered, because undecided: what standing aside covers in detail; whether the rule reaches a board
-# nominee; a change while a decision is under way.
+# Not covered, because undecided: whether the rule reaches a board nominee; a change while a decision is
+# under way; whether interests are declared ahead of a matter.
 # See Open questions in capabilities/conflict-of-interest-rule-setting.md.
 Feature: Conflict-of-interest rule setting
 

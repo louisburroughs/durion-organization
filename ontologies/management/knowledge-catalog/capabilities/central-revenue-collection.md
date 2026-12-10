@@ -16,6 +16,7 @@ sources:
   - mgmt:catalog/contract/team-and-consolidated-bookkeeping
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-38)
 ---
 
 # Central revenue collection

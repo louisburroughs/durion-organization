@@ -57,8 +57,9 @@ Promises whoever prepares a venture proposal, and Product portfolio management w
 3. An outline that is not approved is never part of a venture proposal ("An outline that is not approved is not part of a proposal").
 4. The outline requests no funding and is not an investment case: it reaches Product portfolio management only as part of the proposal and nothing is sent to Capital planning ("The outline asks for no funding"; Management context map, section 2).
 5. The outline names no person and holds no personal data (Inputs and Outputs; no scenario).
+6. What the outline says the product would need before it pays for itself is the costed business model from which the Management Team, at the investment decision, sets the product's own funding envelope and period, released in phases and reviewed at each one (third open register P-01, bss3-049, 10 December 2026; draft). The outline sets no envelope. No scenario yet.
 
-It promises nothing about whether the product will be funded, how a product that is not yet profitable is funded, or whether its pricing fits any limit (open questions 2 and 5).
+It promises nothing about whether the product will be funded, or whether its pricing fits any limit (open question 5).
 
 ## Error behaviour
 
@@ -68,8 +69,7 @@ It promises nothing about whether the product will be funded, how a product that
 | The outline is asked for as part of a proposal and has not been approved | `pt.not-ready.business-model-outline-not-approved` | It is not part of the proposal (guarantee 3) | Take the draft to approval |
 | The drafted outline is declined at approval | `pt.declined.business-model-outline-not-accepted` | The draft does not stand | Change the draft and propose it again |
 | An outline is looked for and none exists for the proposed product | `pt.not-found.business-model-outline-not-found` | Nothing is returned as an outline | Have one prepared |
-| The outline is to state how the product is funded before it pays for itself | `pt.undecided.funding-of-unprofitable-product` | Open: the outline states the need only | Stops and raises the open question (domain map, open question 4) |
-| The caller asks whether the outline meets the incubation criteria | `pt.undecided.incubation-criteria-undefined` | Open: no criteria exist | Stops and raises the open question (domain map, open question 5) |
+| The caller asks for the figures of the incubation criteria (funding envelope, time box, number of periods) | `pt.undecided.incubation-criteria-undefined` (narrowed by P-56: the form is decided, the figures are not) | Open: no figure is assumed. The envelope, time box and milestones are set by Product portfolio management when it authorizes a venture (P-56) | Stops and raises the open question (domain map, open question 5) |
 
 ## Rules enforced
 
@@ -96,8 +96,8 @@ Not reported: an edge from Opportunity assessment (reported in that contract as 
 
 ## Open questions
 
-1. What an outline must contain; the incubation criteria are not defined.
-2. How a product that is not yet profitable is funded; the operating model's line on corporate retained funds and new-product incubation is marked proposed there.
+1. What an outline must contain. *Settled in part (third open register P-56, pt3-061):* incubation criteria take the form of a funding envelope, a time box and milestones set by Product portfolio management at authorization, with a review (never automatic) after missed milestones, losses beyond the envelope over a set number of periods, or a team that cannot keep the product supported; the figures are decided later.
+2. *Settled (third open register P-01, bss3-049, 10 December 2026; draft):* a product that is not yet profitable has its own funding envelope and period, set by the Management Team at the investment decision from its costed business model, released in phases and reviewed at each one (guarantee 6). No figure is proposed. `pt.undecided.funding-of-unprofitable-product` retires.
 3. How the outline relates to the investment case prepared at stage 2.
 4. No context-map row carries Pricing & subscriptions' experience or Business Support's explanation of product economics into this subdomain, or the outline to Team budget & P&L of the new or receiving team. Pricing advice for the proposed product is settled (open register 2, Q-089 (a)): it comes and goes on its own two-way row with Pricing, budgeting & expense advisory, as a conditional input only.
 5. Whether pricing assumptions must fit the team pricing limit of the existing product.

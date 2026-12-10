@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 2)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Management other 18)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-27, P-40)
 ---
 
 # The code of conduct and the conflict-of-interest rule are set in Governance and applied by every team
@@ -52,3 +53,4 @@ Draft. Not agreed until the steward approves it.
 [^5]: `ontologies/management/domain-models/decisions-steward-survey.md`, Team Management 10.
 [^6]: Same file, Team Management 9 (as amended in review).
 [^7]: Same file, Strategy & Governance 3.
+[^8]: `ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md`, section 4: P-40 (mgmt3-080) and P-27 (mgmt3-071), The Board, 10 December 2026 (recommended options accepted; draft policy content).

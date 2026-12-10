@@ -95,10 +95,10 @@ None is reported. The residual key-person dependency can point to one member in 
 
 ## Open questions
 
-1. **Cycle length and content of the report** are Enterprise risk's policy content (Risk & Compliance 5); not set here.
+1. *Settled (The Board, third open register P-32, mgmt3-076, 10 December 2026):* quarterly, within 15 working days of the quarter's end; the report holds top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments (contract guarantee 9). Enterprise risk's policy content; no catalog policy states it yet.
 2. **What a team risk is**: no definition or rating scale is recorded; the enterprise risk taxonomy is not defined.
-3. **Accountable role** (Q-083, kind R): which role assembles the report and records the team's consensus; parked in the Management domain map's open question 13.
-4. **A team too small to hide a person**: whether any aggregate of the Management Team's key-person dependency avoids pointing to one person; the size below which a group is too small is policy content (Q-044).
+3. *Settled (The Board's role answer R-30, mgmt3-107, 10 December 2026):* see Roles. The graph's `owned_by` edge is still to be added.
+4. **A team too small to hide a person**: the size is set: no group under 5 is reported, and a smaller group is merged or withheld with the reason sent to Enterprise risk (The Board, P-15, mgmt3-084 with bss3-062, 10 December 2026). The Management Team may itself be smaller than that, so its key-person dependency may always be merged or withheld; what then reaches Enterprise risk beyond the reason is not recorded.
 5. **Same people on both sides**: whether the Management Team reporting to its own Enterprise risk needs any safeguard is not recorded; none is proposed here.
 6. **Use in the enterprise risk cycle**: whether `mgmt:journey/enterprise-risk-reporting-cycle` stage 1 also uses this capability, as it uses the other teams'.
 7. **What comes back**: the row is two-way ("risk insight back"), but no operation here receives risk insight from `mgmt:capability/risk-insight-sharing`.

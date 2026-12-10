@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/context-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-38)
 ---
 
 # Central revenue collection: capability contract

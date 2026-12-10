@@ -6,7 +6,8 @@
 # Kept visible: no operation here changes a TMLU commitment, states a staffing need, keeps a
 # TMLU record or passes the content of a TMLU on. Decided (steward survey, Team Management 8,
 # 7 December 2026): work is planned first, then matched; matching, and an AI agent proposing a
-# match, reads commitment facts only (capacity, availability); a match stands on the member's
+# match, reads commitment facts only (capacity, availability and, since The Board's P-09 of
+# 10 December 2026, the names of the team responsibilities held or covered); a match stands on the member's
 # acceptance within the agreed plan, and the work coordinator only confirms that the record
 # matches that acceptance (the mode still needs a named role to confirm before effect).
 
@@ -78,11 +79,11 @@ operations:
         personal_data: true
         required: always
         note: "The plan the team agreed by consensus; a draft is not enough (steward survey, Team Management 8)."
-      - fact: "Facts about members' commitments: capacity and availability"
+      - fact: "Facts about members' commitments: capacity, availability and the names of the team responsibilities each member holds or covers"
         from: "bss:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "Commitment facts only, never the content of a TMLU (steward survey, Team Management 8)."
+        note: "Commitment facts only, never the content of a TMLU, what was committed or how well (steward survey, Team Management 8; The Board, P-09, 10 December 2026)."
     outputs:
       - fact: "The proposed match of planned work to members"
         to: "bss:role/bss-work-coordinator"

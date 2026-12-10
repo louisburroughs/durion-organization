@@ -140,7 +140,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "Where consent is recorded, a person present and piloted versions are decided (Product Ontology 5 and 6). A withdrawal is decided (open register 2, tech2-049): nothing more is recorded from the practitioner. Still open: the form of consent, a shortfall in a round that is not a pilot and what happens to records already made (contract open questions 1 and 4). The error codes for a missing consent record (`pt.not-ready.practitioner-consent-not-recorded`), a session with no person present (`pt.not-permitted.ai-session-without-person`) and an unpiloted version (`pt.not-ready.research-method-version-not-piloted`) are defined in errors.md."
+    open_note: "Where consent is recorded, a person present and piloted versions are decided (Product Ontology 5 and 6). A withdrawal is decided (open register 2, tech2-049): nothing more is recorded from the practitioner. The form of consent was decided 10 December 2026 (P-60). Still open: a shortfall in a round that is not a pilot and what happens to records already made (contract open question 4). The error codes for a missing consent record or a missing separate yes (`pt.not-ready.practitioner-consent-not-recorded`), a session with no person present (`pt.not-permitted.ai-session-without-person`) and an unpiloted version (`pt.not-ready.research-method-version-not-piloted`) are defined in errors.md."
 
   - id: "pt:operation/practitioner-interviews-and-observation/record-findings"
     purpose: "Record the findings drawn from research records (goal, value, decisions, inputs, outcomes, exceptions, constraints, and differences between what is said and done), with provenance and no practitioner's personal details."

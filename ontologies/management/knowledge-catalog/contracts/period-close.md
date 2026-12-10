@@ -21,6 +21,7 @@ sources:
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-37, P-38)
 ---
 
 # Period close: capability contract

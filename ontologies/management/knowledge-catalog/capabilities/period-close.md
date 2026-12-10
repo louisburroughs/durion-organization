@@ -15,6 +15,7 @@ sources:
   - mgmt:catalog/contract/funding-envelope-accounting
   - ontologies/management/knowledge-graph/graph.yaml (candidate capability, roles and journeys; none agreed)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 7)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-37)
   - ontologies/management/domain-models/decisions-steward-survey.md (Finance & Investor Relations 9)
 ---
 

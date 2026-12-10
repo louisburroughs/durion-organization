@@ -18,6 +18,7 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/knowledge-graph/graph.yaml
   - ontologies/technical/domain-models/decisions-steward-survey.md (AI & Agent Engineering 12)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (P-78, tech3-061; A6)
 ---
 
 # Non-production isolation: capability contract
@@ -61,7 +62,7 @@ Not promised, because nothing recorded supports it: whether public data and Duri
 
 ## Error behaviour
 
-`tech.not-found.sandbox-not-found` and `tech.undecided.sandbox-data-rules-not-stated` exist; the other codes are new and are reported in the run notes for `errors.md`.
+`tech.not-found.sandbox-not-found` and `tech.undecided.sandbox-data-rules-not-stated` exist (the second narrowed by P-78); `tech.declined.data-not-allowed-in-sandbox` is new with the third open register; the other codes are new and are reported in the run notes for `errors.md`.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |

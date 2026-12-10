@@ -47,7 +47,7 @@ Promises a team that asks for it a view of how a planned or recurring expense af
 | Advice on the effect on product economics | How the expense affects the team's product economics. What it is measured in is Open (entry, open question 4) | Team budget & P&L (Product Team) | no |
 | Advice on the effect on the budget | How the expense affects the team's operating budget, including that it does not fit when it does not | Team budget & P&L (Product Team) | no |
 | Offer of alternatives | When it does not fit: that funding, phasing or cost alternatives are offered. The alternatives themselves come from Funding and phasing options (`bss:capability/funding-and-phasing-options`) | Team budget & P&L (Product Team) | no |
-| The team's budget, for sourcing advice | Context-map row "team budgets". What is passed on, and when, is Open (cross-domain contract, open questions 2 and 3) | Sourcing & purchasing advice (Business Support, Procurement Advisory) | no (subject to Open question 6) |
+| The budget line and amount the team shares, for sourcing advice | Context-map row "team budgets": only the budget line and amount the team shares with its request for sourcing advice; nothing of a team's budget passes automatically (third open register, bss3-034) | Sourcing & purchasing advice (Business Support, Procurement Advisory) | no (subject to Open question 6) |
 | Record of the advice | Open (entry, open question 9) | Open | Open |
 
 ## Preconditions
@@ -68,8 +68,9 @@ Promises a team that asks for it a view of how a planned or recurring expense af
 7. Without product results or a forecast, the team still receives partial advice on the effect on its budget alone, naming the missing inputs. Scenario: "Without product results or a forecast, partial advice still goes out" (Financial Advisory 5).
 8. The advice rests only on what the team shared with its request; the Business Support Team reads no forecast or spend report of the team directly. Scenario: "The advisor works from what the team shares" (Financial Advisory 7).
 9. Nothing is given to the team until a Business Support role has reviewed the advice. Scenario: "The advice is reviewed before the team receives it" (Financial Advisory 4). The tool design shows it as two operations, `propose-expense-advice` (AI prepares, nothing reaches the team) and `approve-expense-advice` (a Business Support role accepts and issues, approval before the effect), the same as Budget planning advice; `bss.declined.expense-advice-not-accepted` belongs to the approve operation (open register bss-080). The graph's mode is ai-led-human-approved.
+10. Nothing of the team's budget passes to Sourcing & purchasing advice automatically: only the budget line and amount the team shares with its request for sourcing advice are passed on. Scenario: "Only what the team shares of its budget reaches sourcing advice" (third open register, bss3-034).
 
-"Does not fit" is an output (guarantee 4), not an error; so is partial advice (guarantee 7), which replaces the error `bss.undecided.no-product-results-baseline` here.
+"Does not fit" is an output (guarantee 4), not an error; so is partial advice (guarantee 7), which replaces the error `bss.undecided.no-product-results-baseline` here. `bss.undecided.team-budget-handover-to-sourcing` is no longer raised here and retires: what passes to sourcing advice is decided (guarantee 10; third open register, bss3-034).
 
 ## Error behaviour
 
@@ -82,7 +83,6 @@ Codes are defined in [`errors.md`](errors.md) where marked existing; the others 
 | The effect depends on a limit for outside buying | `bss.undecided.delegated-limit-values` (existing) | The expense is not presented as within the limits | Open: the limits have no values yet |
 | The request comes from a team that is not a Product Team, or concerns one employee's expense | `bss.undecided.advice-for-other-teams` (existing) | Open | Open: entry open question 6 |
 | The reviewing role does not accept the prepared advice (guarantee 9) | `bss.declined.expense-advice-not-accepted` (survey knock-on notes; replaces `bss.undecided.expense-advice-found-wrong-at-review` once the review comes before issue, Financial Advisory 4) | Nothing is given to the team | The advice is prepared again |
-| The team's budget is to be passed to Sourcing & purchasing advice | `bss.undecided.team-budget-handover-to-sourcing` | Nothing is passed on by an unrecorded rule | Open: cross-domain contract, open questions 2 and 3 |
 | Advice is looked for and none has been given | `bss.not-found.no-expense-advice-given` | Nothing is returned as advice | Asks for the advice |
 
 ## Rules enforced

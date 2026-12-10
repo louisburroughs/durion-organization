@@ -43,7 +43,7 @@ operations:
         from: "bss:subdomain/security-policy-risk"
         personal_data: false
         required: conditional
-        note: "No customer or personal data unless Business Support's policy allows it (steward survey decision, AI & Agent Engineering 12). Open: what that policy allows, and no context-map row carries it (contract open question 1)."
+        note: "Only synthetic or made-up data and the Technical Team's own test accounts; no customer or personal data (AI & Agent Engineering 12; The Board, P-78, tech3-061). Point to confirm: public data and Durion's own non-personal artifacts. No context-map row carries the rule (contract open question 1)."
     outputs:
       - fact: "The isolated sandbox"
         to: "tech:subdomain/technology-research-experiments"
@@ -54,6 +54,7 @@ operations:
       - "tech.not-found.sandbox-not-found"
       - "tech.not-found.isolation-rules-not-available"
       - "tech.declined.sandbox-connection-to-production"
+      - "tech.declined.data-not-allowed-in-sandbox"
       - "tech.undecided.sandbox-data-rules-not-stated"
     permission: "tech:permission/non-production-isolation/record-sandbox-isolated"
     callers:
@@ -62,7 +63,7 @@ operations:
       ai_agent: unattended
       on_behalf_of: required
     open: true
-    open_note: "What the isolation rules hold and what Business Support's policy allows into a sandbox are open (contract open questions 1 and 2). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
+    open_note: "What the isolation rules hold is open (contract open question 2); which data may enter is decided (P-78) except public data and Durion's own non-personal artifacts (contract open question 1). The isolated sandbox goes to the role that stated the need; to the Off-boarding automation engineer in Automation & agent tooling no context-map row carries it."
 
   - id: "tech:operation/non-production-isolation/record-isolation-breach"
     purpose: "Record that a tools-development sandbox was found to reach a production system or a Product Team's sandbox, or to hold customer or personal data Business Support's policy does not allow, so that the Sandbox steward knows of the breach and the roles that tested tools in it are told to test them again."
