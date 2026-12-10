@@ -38,7 +38,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "An input fact: declared by Management Team consensus on a recorded decision, it triggers the method (steward survey decision, Shared Operations 4). Open: no context-map row carries it to the Technical Team (contract open question 2)."
+        note: "An input fact: declared by Management Team consensus on a recorded decision, it triggers the method (steward survey decision, Shared Operations 4). Carried on the two-way row with Shared services management (tech3-043, third open register); no event id exists for it yet."
       - fact: "The replacement vendor or component"
         from: "tech:subdomain/component-sourcing-build-or-buy"
         personal_data: false
@@ -75,7 +75,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "How the declaration reaches the Technical Team, and whether the method waits for the replacement or is matched with the tooling, are open (contract open questions 2 and 3)."
+    open_note: "The declaration reaches the Technical Team on the two-way row with Shared services management (tech3-043). Whether the method waits for the replacement or is matched with the tooling is open (contract open question 3); tech.undecided.migration-method-route-not-agreed, narrowed, covers only those routes and the method's route to the teams."
 
   - id: "tech:operation/cross-team-migration-method/issue-migration-method"
     purpose: "Supply the method the Portability method steward has decided to Shared services management, for the declared change and its fixed date."

@@ -64,24 +64,23 @@ Promises the Management Team that what reaches Enterprise risk as the Business S
 5. A report decides nothing about a risk: it is no assessment or ranking against the risk appetite, and the team's own treatment stays the team's decision ("Reporting decides nothing about the risk and changes neither plan nor budget"; `mgmt:catalog/contract/enterprise-risk-register`, guarantee 7).
 6. A report changes neither the team's work plan nor its operating budget (same scenario).
 7. A security risk is not reported as a team risk: it is reported from Security policy & risk (Business Support context map, "security risk"). No scenario.
+8. One approved report goes each quarter, within 15 working days of quarter end, and says "no risk" when there is none. It holds the team's top risks, AI agent risk, delivery risk, security and vendor dependencies, key-person risk in aggregate, changes and treatments. A missing report is marked "not reported" by Enterprise risk and is never a gate on the team's work (The Board, P-32, 10 December 2026; mgmt3-076). No scenario yet.
 
 ## Error behaviour
 
-Codes with the prefix `bss` are new with this contract and are reported for the Business Support Team's [`errors.md`](errors.md). The `mgmt` codes exist in the Management Team's vocabulary and are raised on the receiving side.
+Codes with the prefix `bss` are new with this contract and are reported for the Business Support Team's [`errors.md`](errors.md). The `mgmt` codes exist in the Management Team's vocabulary and are raised on the receiving side. `bss.undecided.own-team-risk-report-link-not-agreed` is no longer used (the row and contract exist, bss3-044), and neither is `bss.undecided.own-team-risk-reporting-point-not-defined` (the cycle is quarterly, P-32); neither does this contract cite `mgmt.undecided.risk-report-link-not-agreed` any more.
 
 | When | Code | What is guaranteed afterwards | What the caller does next |
 | --- | --- | --- | --- |
 | A report is to reach the Management Team, or to be read as reported, and the Work coordinator has not approved it | `bss.not-ready.own-team-risk-report-not-approved` | Nothing is reported (guarantee 1) | Puts the drafted risk list to the Work coordinator; the Management side waits or asks again |
 | A report is to be approved and no risk list has been drafted | `bss.not-ready.own-team-risk-list-not-drafted` | Nothing is approved or reported | Drafts the risk list first |
 | The Work coordinator declines the drafted risk list | `bss.declined.own-team-risk-report-not-accepted` | The draft does not stand and nothing is reported | Changes the draft and proposes it again |
-| A report is asked for and the plan and budget data show no risk | `bss.not-found.own-no-team-risk-to-report` | Open: whether a report saying so is given (open question 3) | Nothing; asks again at the next reporting point |
+| The team's risks are listed and the plan and budget data show no risk | `bss.not-found.own-no-team-risk-to-report` | The list is empty; the quarter's report says "no risk" (guarantee 8) | Draft the "no risk" report for approval |
 | A report is asked about and none exists | `bss.not-found.own-team-risk-report-not-found` | Nothing is returned; a draft is not returned in its place | Checks which report is meant |
 | A draft or a report names a member or holds a fact about one person | `bss.not-permitted.own-member-named-in-team-risk-report` | Nothing about the person is reported (guarantee 4) | Puts the risk as a responsibility or a piece of work, without the member |
 | The capability is asked to assess or rank a risk for the enterprise, or to change the work plan or the operating budget | `bss.declined.own-outside-team-risk-reporting` | Nothing changes (guarantees 5 and 6) | Enterprise risk for assessment; Team work planning or Operating budget management for the plan or the budget; the team's consensus for its own treatment |
 | A security risk is put forward to be reported as a team risk | `bss.declined.own-security-risk-not-reported-as-team-risk` | It is not reported under this contract (guarantee 7) | Takes it to Security policy & risk |
-| The approved report is to reach Enterprise risk, and no context-map row carries it | `bss.undecided.own-team-risk-report-link-not-agreed` | Open; the approved report stays in the team. The receiving side raises `mgmt.undecided.risk-report-link-not-agreed` | Stops and raises the open question (open question 1) |
-| It is needed what makes something a team risk, or what a report must hold, and nothing is defined | `bss.undecided.own-team-risk-not-defined` | Open | Stops and raises the open question (open question 2) |
-| It is needed when reporting happens, and no reporting point is agreed | `bss.undecided.own-team-risk-reporting-point-not-defined` | Open | Stops and raises the open question (open question 3) |
+| It is needed how a team risk is described or rated beyond the headings P-32 sets, and nothing is defined | `bss.undecided.own-team-risk-not-defined` | Open | Stops and raises the open question (open question 2) |
 | A report is to go and the team has not agreed its own treatment, and no rule says whether that must come first | `bss.undecided.own-team-risk-treatment-before-reporting` | Open | Stops and raises the open question (open question 4) |
 | A residual key-person dependency is to be reported to the register | `bss.undecided.own-key-person-dependency-risk-reporting` | Nothing is reported on an assumption | Stops and raises the open question (open question 5) |
 | The register cannot take the report because the enterprise risk taxonomy is not defined | `mgmt.undecided.risk-taxonomy-not-defined` (exists; raised by the register) | The report is kept as given | Nothing; the team does not translate |
@@ -94,6 +93,7 @@ No catalog policy or invariant governs this capability (entry, "Rules it depends
 - Management domain map, Enterprise risk (risk drawn "from every domain and team"): guarantee 2.
 - Business Support context map, row "Security policy & risk | security risk": guarantee 7.
 - Graph mode (AI-led and human-approved; candidate): guarantee 1 and preconditions 2 and 3.
+- The Board, P-32 (third open register, 10 December 2026): guarantee 8.
 
 ## Related capabilities
 

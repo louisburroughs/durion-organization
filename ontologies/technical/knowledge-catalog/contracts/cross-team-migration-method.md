@@ -24,6 +24,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 4)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-034)
   - ontologies/management/domain-models/reviews/open-register-2/register-technical.md (tech2-035)
+  - ontologies/management/domain-models/reviews/open-register-3/FINAL-SET.md (tech3-043)
 ---
 
 # Cross-team migration method: capability contract

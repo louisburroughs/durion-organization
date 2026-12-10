@@ -67,7 +67,7 @@ Not settled; each is an open question:
 - A person asked declines, or withdraws while covering.
 - A Technical Team member is the person available (whether Technical Team people may provide cover as individuals is not decided; gap at stage 3 of `mgmt:journey/product-cover-arrangement`).
 - The situation is, or becomes, a declared emergency (Enterprise risk decides that, stage 2 of the same journey; how cover joins the coordination is not recorded).
-- The product's critical accounts cannot be reached without emergency access (who may ask for its use is not set; [Break-glass access custody](break-glass-access-custody.md), open question 1).
+- The product's critical accounts cannot be reached without emergency access. It is used only with an authorisation by a holder of a role different from the requester's (C-17); by case, the team's responsibilities role or the owning function requests, the team's consensus or the owning function authorises, and the Access administrator carries it out (The Board, R-32, 10 December 2026); without the authorisation, nothing is recovered (`mgmt.not-ready.emergency-access-not-authorised`, open register 3, mgmt3-045).
 
 ## Rules it depends on
 
@@ -106,7 +106,7 @@ The people arranged as cover are named people, and the terms they agree are abou
 5. Settled (Strategy & Governance 11): a Technical Team member covers only by joining the team.
 6. What shows that the product's team, a rebuilt team or a successor team can take the product back, and who decides it (stage 6 of the same journey names the Portfolio steward).
 7. The terms agreed with a person who steps in (duration, time, pay, the person's own team's work) are not recorded. Whether stepping in changes the person's TMLU, team membership or profit share is not recorded.
-8. How the use of break-glass access to recover the product's critical accounts is asked for: no context-map row links Product portfolio management and Workplace technology & support, and who may ask for emergency access is not set.
+8. How the use of break-glass access to recover the product's critical accounts is asked for: no context-map row links Product portfolio management and Workplace technology & support. Who asks and authorises is settled by case (R-32), but which of those cases applies when Product portfolio management arranges cover for a team that cannot run its product is not stated.
 9. Whether the cover situation is passed to Enterprise risk on the row "Product and delivery risk" (whose contract covers the failure determination only), and how cover joins a declared emergency's coordination.
 10. Whether arranging cover is reserved only in an emergency (Product Team domain map) or also outside one (Management domain map).
 11. Who arranges cover when the holder of the accountable role is unavailable, or has a personal stake in a person considered: a role question (Management domain map, open question 7) and a question for Governance's conflict-of-interest rule, which is not recorded.
