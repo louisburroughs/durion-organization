@@ -85,5 +85,5 @@ The capability also `relates_to` the subdomain Enterprise risk (`mgmt:subdomain/
 
 ## Open questions
 
-1. What the appetite states and how often it is reviewed (policy content).
+1. *In part set (third open register, P-22, mgmt3-066; draft):* the appetite is stated per category: for each of six categories, one plain sentence, a level (averse, cautious or open) and up to two measurable tolerances. Still open: which six categories and how often the appetite is reviewed (policy content).
 2. Who accepts a residual risk above the appetite.
