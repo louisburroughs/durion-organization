@@ -21,6 +21,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 5)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 5)
   - bss:catalog/contract/tmlu-needs-identification
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # Responsibility allocation: capability contract
@@ -96,11 +97,11 @@ Edges to capabilities of `bss:journey/new-member-onboarding` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/tmlu-needs-identification` | precedes | `bss:capability/responsibility-allocation` | Guarantee 7: the team's needs are identified before responsibilities are allocated (steward survey, Coaching & Advice 5; the same row is in the TMLU needs identification contract). Mere order, and only where the team asks for the support; `bss:journey/new-member-onboarding` stages 3 and 4 are to be reordered (listed for the graph by Coaching & Advice) |
-| `bss:capability/new-member-onboarding` | precedes | `bss:capability/responsibility-allocation` | Onboarding passes the new member on for the allocation of first responsibilities (its contract, guarantee 1; stage 2 before stage 3). Not `requires`: precondition 2 holds for first responsibilities only, and this capability is used in seven other journeys without onboarding |
-| `bss:capability/responsibility-allocation` | precedes | `bss:capability/tmlu-negotiation` | Stage 3 before stage 4; the allocation is an input of the negotiation. For a first TMLU the order is now decided (guarantee 6; steward survey, Team Management 5); whether the edge becomes `requires` is listed for the graph |
+| `bss:capability/tmlu-needs-identification` | precedes | `bss:capability/responsibility-allocation` | Guarantee 7: the team's needs are identified before responsibilities are allocated (steward survey, Coaching & Advice 5; the same row is in the TMLU needs identification contract). Mere order, and only where the team asks for the support; in `bss:journey/new-member-onboarding` needs identification is stage 3 and allocation stage 4 (open register 2, bss2-001) |
+| `bss:capability/new-member-onboarding` | precedes | `bss:capability/responsibility-allocation` | Onboarding passes the new member on for the allocation of first responsibilities (its contract, guarantee 1; stage 2 before stage 4). Not `requires`: precondition 2 holds for first responsibilities only, and this capability is used in seven other journeys without onboarding |
+| `bss:capability/responsibility-allocation` | precedes | `bss:capability/tmlu-negotiation` | Stage 4 before stage 5; the allocation is an input of the negotiation. For a first TMLU the order is now decided (guarantee 6; steward survey, Team Management 5); whether the edge becomes `requires` is listed for the graph |
 | `bss:capability/responsibility-allocation` | requires | `bss:capability/consensus-decision-making` | Precondition 3: first responsibilities are allocated by the team's consensus (steward survey, Team Management 5). Not yet in the graph; listed for it |
-| `bss:capability/responsibility-allocation` | precedes | `bss:capability/team-work-planning` | Stage 3 before stage 5; the work coordinator matches allocated responsibilities to the team's planned work (graph, contributing role) |
+| `bss:capability/responsibility-allocation` | precedes | `bss:capability/team-work-planning` | Stage 4 before stage 6; the work coordinator matches allocated responsibilities to the team's planned work (graph, contributing role) |
 
 Not reported: an edge to `bss:capability/work-to-commitment-matching` (it matches work to TMLU commitments, not to the allocation) or to `bss:capability/tmlu-record-keeping` (nothing of the allocation is shown to reach the TMLU record except through the negotiation).
 
