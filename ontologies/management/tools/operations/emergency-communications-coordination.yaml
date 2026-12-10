@@ -220,6 +220,6 @@ events:
     counterpart: "mgmt:subdomain/enterprise-risk"
     operation: "mgmt:operation/emergency-communications-coordination/propose-emergency-messages"
 open_questions:
-  - "Corporate communications already emits the same fact on the same cross-domain contract (mgmt:event/corporate-communications/emergency-message-approved); which capability carries emergency messages is open (contract open question 4)."
+  - "Settled (The Board, second confirmation cycle, C-24; Q-141): this capability is the one emitter of the approved emergency message; corporate communications no longer emits it. It is consumed by pt:operation/incident-intake-and-reporting/issue-emergency-message; support-request-handling no longer delivers it."
   - "No event carries messages to and from Compliance's check: no context-map row. Breach notices are approved in Privacy & data protection (Data Management & Security 7)."
   - "No operation receives the declaration as an event: the row from Enterprise risk is owned on that side and has no contract yet."

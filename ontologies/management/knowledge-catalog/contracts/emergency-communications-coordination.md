@@ -114,6 +114,6 @@ No edge to Support request handling (`pt:capability/support-request-handling`, s
 1. Settled by Data Management & Security 7: breach notices, inside or outside a declared emergency, are approved in Privacy & data protection, and notices to authorities go on the Data protection authorities row.
 2. Who approves, and how the two halves of the disclosure gate combine (entry, open questions 3 and 5).
 3. No row brings the inputs or carries the approved notice back (entry, open question 4).
-4. The overlap with Corporate communications, which states guarantee 4's outcome too (entry, open question 6).
+4. *Settled* (The Board, second confirmation cycle, C-24; Q-141): this capability is the one emitter of the approved emergency message, delivered by `pt:capability/incident-intake-and-reporting`; Corporate communications no longer emits it.
 5. Guarantee 7 has no scenario.
 6. Needs agreement from `bss-data-management-security` (breach notices and the decision to notify), `mgmt-risk-compliance` (declaration, the obligations check, dealings with regulators) and `pt-customer-experience` (delivery to the team's customers).
