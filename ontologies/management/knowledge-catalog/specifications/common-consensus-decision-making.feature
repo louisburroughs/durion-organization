@@ -8,7 +8,8 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review, 4 and 5 December 2026);
 #          mgmt:rag/organizational-operating-model, section "Consensus, not voting" (evidence, working draft)
 # A slot: written once for "the team"; each team's filler adds only bindings and recorded differences.
-# Not specified because undecided: what counts as consensus, who must take part, criteria for persistent deadlock.
+# Not specified because undecided: what counts as consensus, who must take part. No criteria for persistent deadlock
+#          are needed (Q-045; mgmt.undecided.persistent-deadlock-criteria retired, third open register mgmt3-012).
 #          See the entry's Differences and Open questions.
 # Decided 7 December 2026 (steward survey: Management other 18 and Finance 2, Product Team; Team Management 10,
 #          Management Team): a member with a personal stake declares it and stands aside; a decision every decider

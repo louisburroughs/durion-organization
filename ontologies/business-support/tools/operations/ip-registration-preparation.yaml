@@ -133,7 +133,7 @@ operations:
       moment: before_effect
       what_is_approved: "The prepared application, before it is put forward for Management Team approval."
     open: true
-    open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13), on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11; mgmt.undecided.ip-registration-approval no longer raised, second open register confirmation 16). The cross-domain contract for that row is widened to registrations, keeping its id, and the event prepared-ip-registration-for-approval is emitted here (second confirmation cycle, Q-107). Still open: Governance's consuming operations (approve-ip-registration, decline-ip-registration) are mgmt-strategy-governance's to write."
+    open_note: "The application goes for approval to Product portfolio management (Strategy & Governance 13), on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11; mgmt.undecided.ip-registration-approval no longer raised, second open register confirmation 16). The cross-domain contract for that row is widened to registrations, keeping its id, and the event prepared-ip-registration-for-approval is emitted here (second confirmation cycle, Q-107); Governance consumes it in approve-ip-registration and decline-ip-registration. What the IP recorder's approval covers stays open."
 
   - id: "bss:operation/ip-registration-preparation/hand-over-ip-registration-filing"
     purpose: "File an application the Management Team has approved with the offices."
@@ -148,7 +148,7 @@ operations:
         from: "mgmt:subdomain/product-portfolio-management"
         personal_data: false
         required: always
-        note: "Approved there, on Legal's advice, with a decline recorded (Strategy & Governance 13); the decision comes back on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11)."
+        note: "Approved there, on Legal's advice, with a decline recorded (Strategy & Governance 13); the decision comes back on the row 'IP assignments and registrations for approval, and the decision back' (Conflict 11), carried by Governance's event mgmt:event/ip-ownership-and-assignment-approval/ip-registration-decided (third open register, bss3-037). One IP record; no second approval here."
       - fact: "The prepared application, held where the capability sits"
         from: "bss:subdomain/intellectual-property-support"
         personal_data: false
@@ -257,8 +257,15 @@ events:
     cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
     counterpart: "mgmt:subdomain/product-portfolio-management"
     operation: "bss:operation/ip-registration-preparation/approve-prepared-ip-registration-application"
+  - id: "mgmt:event/ip-ownership-and-assignment-approval/ip-registration-decided"
+    direction: consumes
+    fact: "The decision on the registration: approved, or declined with its reason"
+    personal_data: false
+    cross_domain_contract: "bss:catalog/contract/intellectual-property-support-to-product-portfolio-management-ip-assignments-for-approval"
+    counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "bss:operation/ip-registration-preparation/hand-over-ip-registration-filing"
 
 open_questions:
-  - "Decided (second confirmation cycle, 10 December 2026, Q-107): the row 'IP assignments and registrations for approval; the decision back' carries the application out and the decision back, under the widened cross-domain contract (id kept). The event for the decision back is not named yet (Governance's); until then hand-over-ip-registration-filing takes the decision as an input fact with no consumes entry."
+  - "Decided (second confirmation cycle, 10 December 2026, Q-107): the row 'IP assignments and registrations for approval; the decision back' carries the application out and the decision back, under the widened cross-domain contract (id kept). Third open register (bss3-037): hand-over-ip-registration-filing consumes Governance's ip-registration-decided."
   - "Which IP Durion registers and where, who files, prosecution and office fees are open (contract open questions 2 to 4)."
   - "Personal data is marked false pending the open question on applications that identify a person; to be reviewed by Data Management & Security."
