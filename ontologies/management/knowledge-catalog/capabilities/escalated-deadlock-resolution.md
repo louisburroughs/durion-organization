@@ -103,7 +103,7 @@ Settled on 7 December 2026: the outcome for a matter that is not a hiring decisi
 2. The criteria for persistent deadlock beyond "facilitation has failed", and how long a stall may last before the escalating team is told (policy content).
 3. What an escalated decision may hold, and how a matter that rests on a member's TMLU, on candidates or on coaching is put without content that must stay where it is held.
 4. What the conflict-of-interest rule requires of a person with a personal stake; the rule's content is not recorded.
-5. What happens when the team resolves the matter itself after escalating, and when it still cannot reach consensus after the matter is returned to it.
+5. What happens when the team resolves the matter itself after escalating. (When it still cannot reach consensus after the matter is returned to it, it sends the matter to The Board: FINAL-SET tech-066; open register 2, pt2-039.)
 6. No context-map row carries the outcome back to any team, and none carries the escalation of a Business Support or Technical Team matter that is not a hiring decision. Reported as hand-overs with no row.
 7. Whether an unfulfilled commitment (a Business Support journey) is an escalated deadlock is not recorded.
 8. Whether the operating model's "action to protect team autonomy and performance" after repeated deadlock is part of this capability or of Product portfolio management (team failure determination) is not recorded.
