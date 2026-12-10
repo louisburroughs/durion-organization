@@ -4897,9 +4897,9 @@ access_capabilities:
   - mgmt:role/chief-technology-officer
   - tech:role/standards-proposer
 - id: mgmt:access/technical-team-placement
-  label: TODO
-  description: TODO
-  described: false
+  label: Record a declined placement
+  description: Lets the people and pay framework steward record that the Technical Team declined a placement, so it returns to Talent acquisition as an uncompleted placement.
+  described: true
   permissions:
   - mgmt:permission/technical-team-placement/record-placement-decline
   basis: owned_by
@@ -4981,9 +4981,9 @@ access_capabilities:
   roles:
   - mgmt:role/employment-and-separation-officer
 - id: mgmt:access/termination-decision
-  label: TODO
-  description: TODO
-  described: false
+  label: Notify a team that a termination case has started
+  description: Lets the Employment and separation officer tell the person's team that a termination case has started, so the team hands over the original TMLU.
+  described: true
   permissions:
   - mgmt:permission/termination-decision/notify-team-of-case-start
   basis: callers
