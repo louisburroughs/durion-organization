@@ -28,7 +28,7 @@ digraph G {
     d_mgmt_domain_risk_compliance [label="Risk & Compliance", fillcolor="#1c2e48", color="#1c2e48", fontcolor="#ffffff", fontsize=22];
     r_compliance_officer [label="Compliance officer", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_continuity_and_emergency_coordinator [label="Continuity and\nemergency coordinator", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
-    r_disputes_and_claims_coordinator [label="Disputes and claims\ncoordinator", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
+    r_disputes_and_claims_coordinator [label="Disputes and claims\nlead", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_enterprise_risk_officer [label="Enterprise risk\nofficer", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_trade_compliance_officer [label="Trade compliance\nofficer", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
   }
@@ -56,6 +56,9 @@ digraph G {
     r_management_membership_steward [label="Management Team\nmembership steward", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_management_responsibilities_steward [label="Management Team\nresponsibilities\nsteward", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
     r_management_work_coordinator [label="Management Team work\ncoordinator", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
+  }
+  subgraph cluster_nohome { label="No home domain recorded"; fontsize=22; style="rounded,dashed"; color="#727986"; margin=26;
+    r_outside_financing_counsel [label="Outside financing\ncounsel", fillcolor="#ffffff", color="#158f83", fontcolor="#121213", fontsize=17];
   }
   d_mgmt_domain_finance_investor_relations -> r_billing_operations_specialist [color="#158f83", penwidth=2.2, dir=none];
   d_mgmt_domain_strategy_governance -> r_board_member [color="#158f83", penwidth=2.2, dir=none];

@@ -313,7 +313,7 @@ Handles a team's challenge to its product P&L or profit participation figure, tr
 | --- | --- | --- | --- |
 | 1 | Intake of the team's question | Service request intake | Service request coordinator, Team finance steward (Product Team), Profit participation steward (Product Team) |
 | 2 | Tracing of the figure to its source | Product results explanation, Cost allocation, Profit participation calculation | Product economics analyst, Profit participation calculator |
-| 3 | Correction in the books where the error lies there<br>*Gap:* No agreed message carries a correction request from Financial Advisory to Accounting & financial reporting. | Team and consolidated bookkeeping (Management Team) | Financial controller (Management Team) |
+| 3 | Correction in the books where the error lies there | Team and consolidated bookkeeping (Management Team) | Financial controller (Management Team) |
 | 4 | Recalculation and reissue of the figures | Product P&L reporting, Profit participation calculation | Product economics analyst, Profit participation calculator |
 | 5 | Escalation of a disagreement on the rules themselves<br>*Gap:* Where a team's disagreement with how a rule is applied goes, and who decides it, is open; Financial Advisory applies the rules and does not decide them. | Profit participation rule-setting (Management Team) | Financial controller (Management Team) |
 
@@ -341,7 +341,7 @@ Gives a Product Team priced options for a new or changed plan, grounded in its p
 - **Kind:** request
 - **Trigger:** A Product Team asks for advice on a new price, plan, subscription or discount
 - **Outcome:** The team holds costed pricing options within the limits and decides its prices itself
-- **Leads to:** Price setting and plan design (pt-go-to-market); Billing service configuration (mgmt-finance-investor-relations)
+- **Leads to:** Price setting and plan design (pt-go-to-market); Billing service configuration (mgmt-finance-investor-relations); Above-limit price decision (mgmt-strategy-governance), requested by the team
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -349,7 +349,7 @@ Gives a Product Team priced options for a new or changed plan, grounded in its p
 | 2 | Check of the published team pricing limit<br>*Gap:* The team pricing limit is not yet defined (CLAUDE.md, Known gaps). | Delegated limits publication, Delegated limit setting (Management Team) | Service catalog owner, Pricing and budget advisor |
 | 3 | Analysis of product results and cost drivers | Product P&L reporting, Cost driver analysis | Product economics analyst |
 | 4 | Preparation of pricing options and their effect | Pricing advice, Revenue expectation forecasting (Product Team) | Pricing and budget advisor, Business analyst (Product Team) |
-| 5 | Decision on prices by the team<br>*Gap:* What happens when the team's preferred price falls outside the limit (who it goes to) is not described in the domain maps. | Price setting (Product Team), Plan and subscription design (Product Team) | Pricing steward (Product Team) |
+| 5 | Decision on prices by the team | Price setting (Product Team), Plan and subscription design (Product Team) | Pricing steward (Product Team) |
 
 ### Advising a team on its budget
 
@@ -426,16 +426,17 @@ Tells a Product Team what a service credit or refund it is considering or has pr
 
 - **Kind:** event
 - **Trigger:** A Product Team considers or promises a service credit or refund to a customer
-- **Outcome:** The team decides the credit or refund within the team pricing limit knowing its financial effect, and the effect shows correctly in its product results
+- **Outcome:** The team decides the credit or refund within the team pricing limit, or requests a recorded decision above it, knowing its financial effect, and the effect shows correctly in its product results
 - **Comes from:** Service level breach or customer complaint (pt-customer-success)
 - **Leads to:** Credit and refund issuance (mgmt-finance-investor-relations); Contract obligation advice (bss-legal)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
+- **Branch** *above-limit-credit-or-refund*: the credit or refund is above the team pricing limit (stages 4 to 4, then rejoins at stage 5; decided: open-register-3 FINAL-SET bss3-031 (consent round 2, ROUND-2-OUTCOME 2.1), 10 December 2026; the deciding role follows R-31 (BOARD-ANSWERS.md): the CEO decides and the Corporate secretary records the exception). Its route is shown in the stages as *above-limit-credit-or-refund:*.
 | 1 | Request from Customer success & accounts | Service credit and refund decisions (Product Team), Service request intake | Customer success partner (Product Team), Service request coordinator |
 | 2 | Check of the team pricing limit and the contract terms | Delegated limits publication, Contract obligation advice | Service catalog owner, Contract counsel |
 | 3 | Assessment of the effect on revenue, P&L and participation | Credit and refund advice | Service credit financial advisor, Profit participation calculator |
-| 4 | Decision by the team | Service credit and refund decisions (Product Team) | Customer success partner (Product Team) |
+| 4 | Decision by the team | Service credit and refund decisions (Product Team)<br>*above-limit-credit-or-refund:* Above-limit price decision (Management Team) as well | Customer success partner (Product Team)<br>*above-limit-credit-or-refund:* Customer success partner (Product Team), Chief executive officer (CEO) (Management Team), Corporate secretary (Management Team) |
 | 5 | Issue through central billing | Refund and credit issuance (Management Team) | Billing operations specialist (Management Team), Financial controller (Management Team) |
 | 6 | Reflection in the product results | Product P&L reporting, Profit participation calculation | Product economics analyst, Profit participation calculator |
 
@@ -617,7 +618,7 @@ Helps a team understand the legal constraints on what it wants to do and, where 
 | 3 | Specialist advice from outside counsel where needed | Outside counsel engagement | Regulatory advisor |
 | 4 | Design of compliant alternatives with the team | Compliant-path design, Data protection impact checks | Regulatory advisor, Contract counsel, Privacy officer |
 | 5 | Team choice of a path | Consensus decision-making (Product Team) | Consensus facilitator (Product Team) |
-| 6 | Referral to the Management Team where the constraint is a reserved matter<br>*Gap:* No capability covers referral of a legal question that only the Management Team's Compliance can settle; route not decided. | Deadlock escalation (Product Team), Standards exception and non-conformance handling (Management Team) | Compliance officer (Management Team) |
+| 6 | Referral to the Management Team where the constraint is a reserved matter<br>*Gap:* The team refers a reserved matter to the Management Team's Compliance (Q-046: referred, not escalated). Legal's compliant alternatives say the matter is reserved and name Compliance. The Compliance capability that receives it is not named (open-register-3 bss3-039). | Standards exception and non-conformance handling (Management Team) | Compliance officer (Management Team) |
 
 ### Tracking a change in the law
 
@@ -681,11 +682,11 @@ Supplies the legal analysis, contract history and earlier advice that a dispute 
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Referral of the dispute | Customer dispute referral (Product Team), Lawsuit and claim intake (Management Team) | Account executive (Product Team), Disputes and claims coordinator (Management Team) |
+| 1 | Referral of the dispute | Customer dispute referral (Product Team), Lawsuit and claim intake (Management Team) | Account executive (Product Team), Disputes and claims lead (Management Team) |
 | 2 | Preservation of the records | Legal hold requests, Legal hold handling | Legal hold requester, Records manager |
 | 3 | Assembly of contract history and earlier advice<br>*Gap:* No capability keeps a record of advice Legal has given, apart from licence clearance. | Dispute case support, Customer contract register (Product Team) | Contract counsel |
 | 4 | Legal analysis for the case | Dispute case support | Regulatory advisor, Contract counsel |
-| 5 | Hand-over to Disputes & claims and its outside counsel | Dispute case support, Outside counsel instruction (Management Team), Defence direction (Management Team) | Contract counsel, Disputes and claims coordinator (Management Team) |
+| 5 | Hand-over to Disputes & claims and its outside counsel | Dispute case support, Outside counsel instruction (Management Team), Defence direction (Management Team) | Contract counsel, Disputes and claims lead (Management Team) |
 
 ### Engagement of outside counsel for specialist advice
 
@@ -698,7 +699,7 @@ Obtains specialist advice or drafting from an external law firm and translates i
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Definition of the question for counsel | Outside counsel engagement | Regulatory advisor, Contract counsel |
-| 2 | Choice and engagement of the law firm | Outside counsel engagement, Vendor selection guidance, Contract drafting | Contract counsel, Sourcing advisor |
+| 2 | Choice and engagement of the law firm | Outside counsel engagement, Vendor selection guidance, Contract drafting | Regulatory advisor, Contract counsel, Sourcing advisor |
 | 3 | Translation of the advice into Durion's terms | Outside counsel engagement | Regulatory advisor, Contract counsel |
 | 4 | Payment of the firm | Supplier invoice processing (Management Team), Supplier payment (Management Team) | Payables specialist (Management Team) |
 
@@ -902,7 +903,7 @@ Takes a TMLU commitment a member has not fulfilled through direct discussion, re
 - **Trigger:** A team finds that a member's TMLU commitment is not being fulfilled
 - **Outcome:** The commitment is fulfilled or renegotiated, or the people concerned settle it themselves with conflict coaching, or the team escalates with a known process history
 - **Comes from:** Quarterly TMLU review (this domain)
-- **Leads to:** Escalation support (this domain); Governance (Management Team): escalated deadlock resolution; Employment & separation (Management Team) where termination follows
+- **Leads to:** Escalation support (this domain); Management Team: escalated deadlock resolution (decision); Employment & separation (Management Team) where termination follows
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -939,9 +940,9 @@ Gives the Management Team the history of which steps were taken on an escalated 
 
 - **Kind:** event
 - **Trigger:** A team escalates an unresolved issue to the Management Team
-- **Outcome:** Governance (Management Team) knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can take up the escalation
+- **Outcome:** The Management Team knows that consensus facilitation took place, and which other earlier steps (direct discussion, renegotiation, conflict coaching) were taken as information only, never their content or whether the people settled, and can decide. Its decision binds the team, except on a hiring decision, where it is direction and the team must still reach consensus (The Board, E-0 to E-2, 10 December 2026; open-register-3/REVISIT.md)
 - **Comes from:** Consensus facilitation (this domain); Resolving an unfulfilled TMLU commitment (this domain)
-- **Leads to:** Governance (Management Team): escalated deadlock resolution
+- **Leads to:** Management Team: escalated deadlock resolution (decision)
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
@@ -949,7 +950,7 @@ Gives the Management Team the history of which steps were taken on an escalated 
 | 2 | Management Team's enquiry to Business Support<br>*Gap:* How the enquiry reaches Business Support is not defined. | Escalated deadlock resolution (Management Team), Escalation process history | Chief executive officer (CEO) (Management Team), Consensus facilitator |
 | 3 | Report of the process history<br>*Gap:* Format of the process history and the consent needed to share it are not decided. | Escalation process history | Consensus facilitator, Conflict coach |
 | 4 | Offer of conflict coaching if not yet tried<br>*Gap:* Whether the Management Team may send an issue back for conflict coaching is not recorded. | Conflict coaching | Conflict coach |
-| 5 | Resolution under reserved authority<br>*Gap:* Management Team's step; outside this domain. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team) |
+| 5 | Decision by the Management Team<br>*Gap:* Management Team's step; outside this domain. | Escalated deadlock resolution (Management Team) | Chief executive officer (CEO) (Management Team) |
 
 ### Facilitating a new member's first TMLU
 
@@ -1486,7 +1487,7 @@ Reviews whether the shared marketing and analytics methods, templates, standards
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Gathering of usage and satisfaction evidence | Service usage recording, Team usage reporting, Service satisfaction measurement | Service demand analyst |
-| 2 | Review of methods, templates, standards and training<br>*Gap:* The review may mark a method keep, revise or retire; which role marks it is a role question not yet agreed. | Marketing method library, Analytics method library, Reporting standards definition, Marketing template provision, Marketing training delivery, Analytics training delivery | Marketing methods steward, Analytics methods steward, Marketing and analytics trainer |
+| 2 | Review of methods, templates, standards and training | Marketing method library, Analytics method library, Reporting standards definition, Marketing template provision, Marketing training delivery, Analytics training delivery | Marketing methods steward, Analytics methods steward, Marketing and analytics trainer |
 | 3 | Planning of capacity for the coming period | Demand and capacity planning, Team work planning | Service demand analyst, Business Support work coordinator |
 | 4 | Update of the offer in the service catalog | Service catalog publication, Service level definition | Service catalog owner |
 
@@ -1666,7 +1667,7 @@ Supports a team whose vendor has missed what it owes, from first report to remed
 | 2 | Escalation of a security or data incident at the vendor<br>*Gap:* Only if the failure is a security or data incident; handled by bss-data-management-security. | Security incident response, Breach notification | Security incident responder, Privacy officer |
 | 3 | Advice on what the contract provides | Contract obligation advice | Contract counsel, Vendor relationship advisor |
 | 4 | Advice on remedy, replacement or exit | Renewal and exit advice, Vendor dependency advice, Sourcing options advice | Vendor relationship advisor, Sourcing advisor |
-| 5 | Pursuit of a claim against the vendor<br>*Gap:* Whether a claim on a team's own vendor is pursued by the team or by the Management Team is not stated in the domain maps. | Claim pursuit (Management Team), Dispute case support | Disputes and claims coordinator (Management Team), Contract counsel |
+| 5 | Pursuit of a claim against the vendor<br>*Gap:* Whether a claim on a team's own vendor is pursued by the team or by the Management Team is not stated in the domain maps. | Claim pursuit (Management Team), Dispute case support | Disputes and claims lead (Management Team), Contract counsel |
 | 6 | Team decision on the course | Team vendor management (Product Team), Consensus decision-making (Product Team) | Team purchasing coordinator (Product Team), Consensus facilitator (Product Team) |
 
 ### Keeping the buying and vendor guidance current
@@ -1930,12 +1931,12 @@ Preserves the records a dispute, claim, inquiry or audit needs across everything
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Receipt of the hold request | Legal hold handling, Legal hold requests | Records manager, Legal hold requester, Disputes and claims coordinator (Management Team), Compliance officer (Management Team) |
+| 1 | Receipt of the hold request | Legal hold handling, Legal hold requests | Records manager, Legal hold requester, Disputes and claims lead (Management Team), Compliance officer (Management Team) |
 | 2 | Setting of what the hold covers | Legal hold handling, Data catalog maintenance, Personal data inventory | Records manager, Data steward, Regulatory advisor |
 | 3 | Notice to record holders to suspend disposal | Legal hold handling | Records manager |
 | 4 | Suspension of disposal by each holder<br>*Gap:* How holders confirm they have applied the hold is not described. | Company software administration (Management Team), Corporate records keeping (Management Team), Production AI agent oversight (Product Team), Live product maintenance (Product Team), TMLU record keeping (Product Team), TMLU record keeping (Technical Team), TMLU record keeping | Workplace technology administrator (Management Team), Corporate secretary (Management Team), Site reliability engineer (Product Team), TMLU steward (Product Team), TMLU steward (Technical Team), Business Support TMLU record keeper |
 | 5 | Upkeep of the hold while the matter runs<br>*Gap:* New holders or record kinds that appear during the matter need to be added; no step is described. | Legal hold handling | Records manager |
-| 6 | Lifting of the hold and return to normal retention | Legal hold handling, Retention schedule management | Records manager, Legal hold requester, Disputes and claims coordinator (Management Team), Compliance officer (Management Team) |
+| 6 | Lifting of the hold and return to normal retention | Legal hold handling, Retention schedule management | Records manager, Legal hold requester, Disputes and claims lead (Management Team), Compliance officer (Management Team) |
 
 ### Producing records for an inquiry, audit or dispute
 
@@ -1948,7 +1949,7 @@ Finds and hands over the company records a government inquiry, an audit or a dis
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Receipt of the production request | Records production, Government inquiry response (Management Team), Lawsuit and claim intake (Management Team), Outside auditor arrangement (Management Team) | Records manager, Compliance officer (Management Team), Disputes and claims coordinator (Management Team), Corporate secretary (Management Team) |
+| 1 | Receipt of the production request | Records production, Government inquiry response (Management Team), Lawsuit and claim intake (Management Team), Outside auditor arrangement (Management Team) | Records manager, Compliance officer (Management Team), Disputes and claims lead (Management Team), Corporate secretary (Management Team) |
 | 2 | Advice on what must and need not be produced | Legal constraint explanation, Dispute case support | Regulatory advisor, Contract counsel |
 | 3 | Time-limited access to restricted records | Access provisioning, Restricted repository management | Access administrator, Records manager |
 | 4 | Finding and collection of the records<br>*Gap:* Records held by other teams (product data, mail and chat, team records) must be collected from their holders; the request route to them is not described. | Records production, Data catalog maintenance | Records manager, Data steward |
@@ -2191,7 +2192,7 @@ Takes an issue the Business Support Team cannot resolve by consensus to the Mana
 
 - **Kind:** event
 - **Trigger:** The team cannot reach consensus, or an issue crosses teams or cannot wait for consensus
-- **Outcome:** The Management Team's outcome has returned the matter to the team as direction (binding only on a reserved matter), and the team has reached consensus on it and recorded it, or, still unable to agree, has sent it to The Board with each member's position. The Board's answer binds the team, except on a hiring decision, where it is direction only: the team must still reach consensus, and nobody is handed over on the board's answer alone (The Board, C-32 and D-03, 10 December 2026)
+- **Outcome:** The Management Team's decision has been recorded by the team's Consensus facilitator and applied. It binds the team, except on a hiring decision, where it is direction and the team must still reach consensus itself; nobody is handed over on the Management Team's decision alone (The Board, E-0 to E-3, 10 December 2026; open-register-3/REVISIT.md, which replaces the earlier route through The Board)
 - **Comes from:** Making a team decision by consensus (this domain); Resolving an unfulfilled TMLU commitment (this domain)
 - **Leads to:** Emergency declaration and coordination (Management Team, enterprise risk) for issues that cannot wait
 

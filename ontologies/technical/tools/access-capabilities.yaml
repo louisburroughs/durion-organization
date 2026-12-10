@@ -204,6 +204,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - tech:role/talent-pathway-steward
+- id: tech:access/agent-action-observability
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - tech:permission/agent-action-observability/hand-over-security-relevant-finding
+  basis: owned_by
+  roles:
+  - tech:role/observability-tooling-engineer
 - id: tech:access/agent-action-trail-tooling
   label: Hand over and withdraw agent action trail tooling
   description: Offer released trail tooling and its reader to Reliability & observability practices to fit into monitoring, and withdraw the approval of trail tooling whose later validation or packaging failed.
@@ -368,7 +377,6 @@ access_capabilities:
   - tech:permission/agent-action-observability/approve-agent-observability-tooling
   - tech:permission/agent-action-observability/decline-agent-observability-tooling
   - tech:permission/agent-action-observability/list-agent-observability-tooling
-  - tech:permission/agent-action-observability/refer-security-relevant-finding
   basis: owned_by
   roles:
   - tech:role/observability-tooling-engineer
@@ -1494,16 +1502,6 @@ access_capabilities:
   - tech:permission/escalation-to-management/hand-over-escalation
   - tech:permission/escalation-to-management/record-escalation-outcome
   - tech:permission/escalation-to-management/read-escalation
-  basis: owned_by
-  roles:
-  - tech:role/consensus-facilitator
-- id: tech:access/escalation-to-management
-  label: TODO
-  description: TODO
-  described: false
-  permissions:
-  - tech:permission/escalation-to-management/record-board-referral
-  - tech:permission/escalation-to-management/record-board-answer
   basis: owned_by
   roles:
   - tech:role/consensus-facilitator

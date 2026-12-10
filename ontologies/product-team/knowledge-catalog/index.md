@@ -12,4 +12,4 @@ Read this index first, then one group's index. What each folder holds is in the 
 | [Invariants](invariants/index.md) | 1 | Rules that must always hold |
 | State models | 0 | Lifecycles of key entities |
 | [Specifications](specifications/index.md) | 180 | Expected behaviour, in Gherkin |
-| [Contracts](contracts/index.md) | 215 | What each capability and each link between domains promises |
+| [Contracts](contracts/index.md) | 216 | What each capability and each link between domains promises |

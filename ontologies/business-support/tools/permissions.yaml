@@ -2736,6 +2736,26 @@ permissions:
   ai_agent: none
   description: See whether the Business Support Team has an open vacancy and candidates for it.
   described: true
+- id: bss:permission/member-selection/request-screening
+  capability: bss:capability/member-selection
+  kind: command
+  operations:
+  - bss:operation/member-selection/request-screening
+  personal_data: false
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: bss:permission/member-selection/request-training
+  capability: bss:capability/member-selection
+  kind: command
+  operations:
+  - bss:operation/member-selection/request-training
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: bss:permission/member-selection/list-candidates
   capability: bss:capability/member-selection
   kind: query

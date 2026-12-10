@@ -46,10 +46,9 @@ access_capabilities:
   - mgmt:permission/above-limit-purchase-decision/propose-purchase-review
   - mgmt:permission/above-limit-purchase-decision/approve-purchase-exception
   - mgmt:permission/above-limit-purchase-decision/decline-purchase-exception
-  basis: callers
+  basis: owned_by
   roles:
   - mgmt:role/chief-executive-officer
-  - mgmt:role/corporate-secretary
 - id: mgmt:access/accounting-policy-reading
   label: Reading the accounting policies
   description: Looking up the published treatment of a matter when recording, paying, billing or planning cash.
@@ -1497,6 +1496,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/disputes-and-claims-coordinator
+- id: mgmt:access/due-diligence-support
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/due-diligence-support/hand-over-counterparty-financial-findings
+  basis: owned_by
+  roles:
+  - mgmt:role/investor-relations-officer
 - id: mgmt:access/emergency-access-custody
   label: Hold and use emergency access to critical accounts
   description: The work of keeping emergency access to registered critical accounts, using it to recover an account whose holder is unavailable, and recording each use and reset. For people only; no AI agent.
@@ -1647,6 +1655,15 @@ access_capabilities:
   basis: contributes
   roles:
   - mgmt:role/reward-and-retention-specialist
+- id: mgmt:access/enterprise-risk-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/enterprise-risk-register/record-team-report-overdue
+  basis: owned_by
+  roles:
+  - mgmt:role/enterprise-risk-officer
 - id: mgmt:access/enterprise-risk-register-contribution
   label: Contribute to and read the enterprise risk register
   description: Report control status, continuity and supplier-dependence risks into the register and read it.
@@ -3084,6 +3101,7 @@ access_capabilities:
   permissions:
   - mgmt:permission/member-tmlu-record-keeping/record-agreed-member-tmlu
   - mgmt:permission/member-tmlu-record-keeping/check-member-tmlu-record
+  - mgmt:permission/member-tmlu-record-keeping/read-member-tmlu-content
   - mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed
   - mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-legal-hold
   - mgmt:permission/member-tmlu-record-keeping/dispose-member-tmlu-record
@@ -3355,6 +3373,16 @@ access_capabilities:
   roles:
   - mgmt:role/chief-executive-officer
   - mgmt:role/chief-technology-officer
+- id: mgmt:access/own-deadlock-handling
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
+  - mgmt:permission/own-deadlock-handling/record-board-answer
+  basis: owned_by
+  roles:
+  - mgmt:role/management-consensus-facilitator
 - id: mgmt:access/own-deadlock-route-keeping
   label: Keeping the route for the Management Team's own deadlocks
   description: Recording a deadlock, taking it to Business Support for coaching, recording the outcome of coaching and referring what is unresolved to the CEO or the CTO.
@@ -4214,6 +4242,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/shared-services-agreement-owner
+- id: mgmt:access/service-standards-alignment
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/service-standards-alignment/check-realigned-agreement
+  basis: owned_by
+  roles:
+  - mgmt:role/shared-services-agreement-owner
 - id: mgmt:access/service-standards-alignment-review
   label: Reviewing service agreements against service standards
   description: See where a service agreement does and does not meet the approved service standards, to supply the current standards and their versions.
@@ -4857,12 +4894,8 @@ access_capabilities:
   - mgmt:permission/team-risk-reporting/record-team-agreement
   - mgmt:permission/team-risk-reporting/hand-over-team-risk-report
   - mgmt:permission/team-risk-reporting/read-team-risk-report
-  basis: callers
+  basis: owned_by
   roles:
-  - mgmt:role/enterprise-risk-officer
-  - mgmt:role/management-budget-steward
-  - mgmt:role/management-consensus-facilitator
-  - mgmt:role/management-responsibilities-steward
   - mgmt:role/management-work-coordinator
 - id: mgmt:access/team-spend-report-issuing
   label: Issuing teams' spend reports
@@ -5334,6 +5367,15 @@ access_capabilities:
   basis: owned_by
   roles:
   - mgmt:role/people-and-pay-framework-steward
+- id: mgmt:access/workplace-asset-register
+  label: TODO
+  description: TODO
+  described: false
+  permissions:
+  - mgmt:permission/workplace-asset-register/record-device-asset-status
+  basis: owned_by
+  roles:
+  - mgmt:role/workplace-technology-administrator
 - id: mgmt:access/workplace-asset-register-leaver-holdings-view
   label: See what a leaver holds
   description: Look up the devices and company software a departing employee holds, to release the licences bought for them.

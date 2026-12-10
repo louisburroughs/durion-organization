@@ -378,10 +378,10 @@ Takes an employee's conduct complaint about someone below the Management Team fr
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Signposting to the right route | Complaint route signposting (Business Support Team), Conflict coaching suitability check (Business Support Team) | Self-management coach (Business Support Team), Conflict coach (Business Support Team) |
-| 2 | Intake and recording of the complaint<br>*Gap:* How a complaint passes from intake to investigation is a parked role question (open question 7). | Complaint intake | Employee relations investigator |
+| 2 | Intake and recording of the complaint | Complaint intake | Employee relations investigator |
 | 3 | Protection and support for the complainant | Complainant protection and support | Well-being and safety coordinator |
 | 4 | Investigation under the code of conduct | Complaint investigation, Code of conduct stewardship, Obligations register publication | Employee relations investigator, Governance rules steward, Compliance officer |
-| 5 | Decision and application of the outcome<br>*Gap:* Whether the investigator also decides the outcome, or someone else does, is not decided. | Corrective outcome decisions | Employee relations investigator |
+| 5 | Decision and application of the outcome | Corrective outcome decisions | Employment and separation officer |
 | 6 | Follow-up protection after the outcome | Complainant protection and support | Well-being and safety coordinator |
 
 ### Handling a wage complaint
@@ -577,7 +577,7 @@ Revises the corporate business model from evidence of how it works in practice, 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Collection of evidence on how the model works | Business model development, Product results reporting (Product Team), Product P&L reporting (Business Support Team) | Portfolio steward, Team finance steward (Product Team), Product economics analyst (Business Support Team) |
-| 2 | Confirmation of who may change the model<br>*Gap:* Who may change the business model is a capability description, not a recorded decision. | Reserved authority definition | Governance rules steward |
+| 2 | Confirmation of who may change the model | Reserved authority definition | Governance rules steward |
 | 3 | Drafting of the revised model<br>*Gap:* Changes to profit participation rules sit in Accounting & financial reporting and need its agreement. | Business model development, Profit participation rule-setting | Chief executive officer (CEO), Portfolio steward, Financial controller |
 | 4 | Decision on the revision<br>*Gap:* Whether the board must approve a business-model change is not decided. | Consensus decision-making, Board reporting | Chief executive officer (CEO), Chief technology officer (CTO), Management Team consensus facilitator, Corporate secretary |
 | 5 | Publication of the revised model | Internal corporate announcements, Operating procedure documentation | Brand and communications steward, Governance rules steward |
@@ -639,11 +639,11 @@ Brings the corporate measures, risk and control findings and matters for approva
 
 ### Resolving a team's deadlock
 
-Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which resolves it and returns it to the team.
+Takes a decision a Product, Business Support or Technical Team cannot reach by consensus through facilitation and conflict coaching and, if still unresolved, to the Management Team, which decides it. The decision binds the team, except on a hiring decision, where it is direction and the team must still reach consensus; The Board weighs in only when the Management Team cannot reach consensus (The Board, E-0 to E-3, open-register-3/REVISIT.md).
 
 - **Kind:** event
 - **Trigger:** A team cannot reach consensus on a matter
-- **Outcome:** The matter is resolved, by the team or by the Management Team, recorded, and the team carries out the outcome
+- **Outcome:** The matter is resolved, by the team or by the Management Team's decision (binding, except on a hiring decision, where it is direction), recorded, and the team carries out the outcome
 - **Comes from:** Consensus decision in each team (pt:journey/consensus-decision and the Team Management domains of Business Support and the Technical Team)
 - **Leads to:** The team concerned: carrying out of the outcome
 
@@ -651,11 +651,11 @@ Takes a decision a Product, Business Support or Technical Team cannot reach by c
 | --- | --- | --- | --- |
 | 1 | Team attempt at consensus and request for facilitation | Consensus decision-making (Product Team), Facilitation, coaching and advice requests (Product Team), Consensus facilitation (Business Support Team) | Consensus facilitator (Product Team), Consensus facilitator (Business Support Team) |
 | 2 | Conflict coaching | Conflict coaching suitability check (Business Support Team), Conflict coaching (Business Support Team) | Conflict coach (Business Support Team), Consensus facilitator (Product Team) |
-| 3 | Preparation and escalation to the Management Team<br>*Gap:* The escalation procedure and the criteria for persistent deadlock are not yet defined (Product Team domain map open question 2). | Deadlock escalation (Product Team), Escalation readiness guidance (Business Support Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Team governance liaison (Product Team), Business Support consensus steward (Business Support Team), Consensus facilitator (Technical Team), Consensus facilitator (Business Support Team) |
+| 3 | Preparation and escalation to the Management Team | Deadlock escalation (Product Team), Escalation readiness guidance (Business Support Team), Escalation to Management Team (Business Support Team), Escalation to Management (Technical Team) | Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward (Business Support Team), Consensus facilitator (Business Support Team) |
 | 4 | Consultation on the steps already taken<br>*Gap:* The record must carry steps taken only, never coaching content. | Escalation process history (Business Support Team), Unresolved issue handover (Business Support Team) | Consensus facilitator (Business Support Team), Conflict coach (Business Support Team), Management Team consensus facilitator |
 | 5 | Check for conflicts of interest | Conflict-of-interest rule setting, Decision conflict handling | Governance rules steward, Management Team consensus facilitator |
-| 6 | Resolution of the deadlock by the Management Team | Escalated deadlock resolution, Consensus decision-making, Own-deadlock handling | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator, Team governance liaison (Product Team) |
-| 7 | Recording, return and carrying out of the decision | Team decision recording, Team decision record (Product Team) | Management Team consensus facilitator, Team governance liaison (Product Team), Consensus facilitator (Product Team) |
+| 6 | Resolution of the deadlock by the Management Team | Escalated deadlock resolution, Consensus decision-making, Own-deadlock handling | Chief executive officer (CEO), Chief technology officer (CTO), Governance rules steward, Management Team consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward (Business Support Team) |
+| 7 | Recording, return and carrying out of the decision | Team decision recording, Team decision record (Product Team) | Management Team consensus facilitator, Consensus facilitator (Product Team), Consensus facilitator (Technical Team), Business Support consensus steward (Business Support Team) |
 
 ### Setting and revising delegated limits
 
@@ -769,7 +769,7 @@ Receives what arrives through the registered agent or official mail and routes i
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Receipt and recording of the item | Corporate records keeping | Corporate secretary, Registered agent |
-| 2 | Routing to the owner | Lawsuit and claim intake, Government inquiry response, Regulatory filings and inspections | Corporate secretary, Disputes and claims coordinator, Compliance officer |
+| 2 | Routing to the owner | Lawsuit and claim intake, Government inquiry response, Regulatory filings and inspections | Corporate secretary, Disputes and claims lead, Compliance officer |
 | 3 | Legal hold where needed | Legal hold handling (Business Support Team) | Records manager (Business Support Team) |
 | 4 | Acknowledgement by the owner and closure of the routing record<br>*Gap:* No capability tracks acknowledgement; where the registered agent role is held by an outside provider, no anti-corruption layer is named for it. | Corporate records keeping | Corporate secretary |
 
@@ -891,7 +891,7 @@ Determines from results and risk signals whether a Product Team is failing and c
 | --- | --- | --- | --- |
 | 1 | Collection of results and risk signals | Product results reporting (Product Team), Product health assessment (Product Team), Enterprise risk register | Team finance steward (Product Team), Enterprise risk officer |
 | 2 | Hearing of the team<br>*Gap:* No capability gives the team a hearing before determination; the step is a proposal. | Product P&L review (Product Team) | Team governance liaison (Product Team), Portfolio steward |
-| 3 | Determination of failure<br>*Gap:* The criteria for 'failing' are not defined. | Team failure determination | Portfolio steward, Chief executive officer (CEO), Chief technology officer (CTO) |
+| 3 | Determination of failure<br>*Gap:* The criteria for 'failing' are an envelope, a time box and milestones that Product portfolio management sets (P-56); their figures are not set. | Team failure determination | Portfolio steward, Chief executive officer (CEO), Chief technology officer (CTO) |
 | 4 | Choice of response | Product cover arrangement, Product Team rebuilding, Product succession and retirement | Portfolio steward, Chief technology officer (CTO) |
 | 5 | Reporting of the risk | Risk assessment and treatment | Enterprise risk officer |
 
@@ -1133,9 +1133,9 @@ Takes a loss or a claim against the corporation that may be insured from notice 
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Notice of the loss or claim to Enterprise risk | Lawsuit and claim intake, Financial fraud investigation, Emergency declaration and coordination | Disputes and claims coordinator, Financial controller, Continuity and emergency coordinator |
+| 1 | Notice of the loss or claim to Enterprise risk | Lawsuit and claim intake, Financial fraud investigation, Emergency declaration and coordination | Disputes and claims lead, Financial controller, Continuity and emergency coordinator |
 | 2 | Notification of the insurer | Insurance programme management | Enterprise risk officer |
-| 3 | Handling of the insurance claim alongside any defence<br>*Gap:* How much control the insurer takes over a defence depends on the policy; nothing is recorded. | Insurance programme management, Defence direction | Enterprise risk officer, Disputes and claims coordinator |
+| 3 | Handling of the insurance claim alongside any defence<br>*Gap:* How much control the insurer takes over a defence depends on the policy; nothing is recorded. | Insurance programme management, Defence direction | Enterprise risk officer, Disputes and claims lead |
 | 4 | Recovery and recording of what the insurance covers | Dispute settlement and resolution, Provision and liability accounting | Enterprise risk officer, Financial controller |
 | 5 | Update of the risk register | Enterprise risk register | Enterprise risk officer |
 
@@ -1300,7 +1300,7 @@ Leads the corporation's response to any government inquiry or audit as its singl
 | 1 | Receipt of the notice and passing to Compliance | Corporate records keeping, Regulatory filings and inspections, Government inquiry response | Corporate secretary, Compliance officer |
 | 2 | Request for a legal hold | Government inquiry response, Legal hold handling (Business Support Team) | Compliance officer, Records manager (Business Support Team) |
 | 3 | Gathering of facts and records from the subject's owner | Government inquiry response, Tax assessment handling, Employee record keeping, Records production (Business Support Team) | Compliance officer, Financial controller, Employment and separation officer, Payroll and benefits administrator, Privacy officer (Business Support Team), Records manager (Business Support Team) |
-| 4 | Legal advice on the position | Legal constraint explanation (Business Support Team), Outside counsel instruction | Regulatory advisor (Business Support Team), Disputes and claims coordinator |
+| 4 | Legal advice on the position | Legal constraint explanation (Business Support Team), Outside counsel instruction | Regulatory advisor (Business Support Team), Disputes and claims lead |
 | 5 | Responses to the agency | Government inquiry response, Outbound disclosure compliance check | Compliance officer |
 | 6 | Carrying out of the outcome<br>*Gap:* An agency penalty is agreed in Disputes & claims within delegated limits and by the CEO above a limit, once Governance lists it (Risk & Compliance 13); the role that decides within limits (a Disputes and claims lead) is a parked role question. | Control remediation follow-up, Provision and liability accounting, Dispute settlement and resolution | Compliance officer, Financial controller |
 | 7 | Report of the outcome and release of the hold<br>*Gap:* No capability names the release of a legal hold. | Board reporting, Enterprise risk register, Regulator relationship management | Corporate secretary, Compliance officer, Enterprise risk officer |
@@ -1316,10 +1316,10 @@ Takes a legal hold requested from Compliance or Disputes & claims, including on 
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Need for a hold raised | Government inquiry response, Lawsuit and claim intake, Tax assessment handling | Compliance officer, Disputes and claims coordinator, Financial controller |
-| 2 | Request to Records management & retention | Government inquiry response, Lawsuit and claim intake, Legal hold requests (Business Support Team) | Compliance officer, Disputes and claims coordinator, Legal hold requester (Business Support Team) |
+| 1 | Need for a hold raised | Government inquiry response, Lawsuit and claim intake, Tax assessment handling | Compliance officer, Disputes and claims lead, Financial controller |
+| 2 | Request to Records management & retention | Government inquiry response, Lawsuit and claim intake, Legal hold requests (Business Support Team) | Compliance officer, Disputes and claims lead, Legal hold requester (Business Support Team) |
 | 3 | Application of the hold by every holder of records<br>*Gap:* Who carries out a legal hold on records a team holds is an open role question (domain map, open question 7). | Legal hold handling (Business Support Team) | Records manager (Business Support Team) |
-| 4 | Release of the hold<br>*Gap:* No capability covers releasing a legal hold or who decides the release. | – | Compliance officer, Disputes and claims coordinator, Records manager (Business Support Team) |
+| 4 | Release of the hold<br>*Gap:* No capability covers releasing a legal hold or who decides the release. | – | Compliance officer, Disputes and claims lead, Records manager (Business Support Team) |
 
 ### Tracking and reporting health and safety obligations
 
@@ -1398,12 +1398,12 @@ Takes a lawsuit, claim or legal demand against the corporation, by any party, fr
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Receipt through the registered agent or official mail | Corporate records keeping | Corporate secretary, Registered agent |
-| 2 | Intake and recording of the claim | Lawsuit and claim intake, Dispute case support (Business Support Team) | Disputes and claims coordinator, Regulatory advisor (Business Support Team) |
-| 3 | Legal hold | Lawsuit and claim intake, Legal hold handling (Business Support Team) | Disputes and claims coordinator, Records manager (Business Support Team) |
+| 2 | Intake and recording of the claim | Lawsuit and claim intake, Dispute case support (Business Support Team) | Disputes and claims lead, Regulatory advisor (Business Support Team) |
+| 3 | Legal hold | Lawsuit and claim intake, Legal hold handling (Business Support Team) | Disputes and claims lead, Records manager (Business Support Team) |
 | 4 | Notification of insurers and recording of the exposure | Insurance programme management, Enterprise risk register, Provision and liability accounting | Enterprise risk officer, Financial controller |
-| 5 | Instruction of outside counsel | Outside counsel instruction, Corporate purchasing | Disputes and claims coordinator, Corporate buyer |
-| 6 | Direction of the defence<br>*Gap:* Who in the Management Team decides to settle, and at what level the board is involved, is not recorded. | Defence direction, Dispute case support (Business Support Team), Records production (Business Support Team) | Disputes and claims coordinator, Contract counsel (Business Support Team), Records manager (Business Support Team) |
-| 7 | Settlement, judgment or withdrawal<br>*Gap:* The board decides material matters (Risk & Compliance 13); no stage or capability carries that decision yet. | Dispute settlement and resolution, Above-limit contract signature | Disputes and claims coordinator, Chief executive officer (CEO) |
+| 5 | Instruction of outside counsel | Outside counsel instruction, Corporate purchasing | Disputes and claims lead, Corporate buyer |
+| 6 | Direction of the defence<br>*Gap:* Who decides to settle is set (P-24, third open register): the Disputes and claims lead inside the delegated limit, the CEO between, the board above the material figure or on a listed kind of matter. The delegated limit and the material figure have no value yet. Contract counsel contributes only where the claim concerns a contract (R-07). | Defence direction, Dispute case support (Business Support Team), Records production (Business Support Team) | Disputes and claims lead, Regulatory advisor (Business Support Team), Contract counsel (Business Support Team), Records manager (Business Support Team) |
+| 7 | Settlement, judgment or withdrawal<br>*Gap:* The board decides material matters (P-24); no stage or capability carries that decision yet, and the material figure has no value. | Dispute settlement and resolution, Above-limit contract signature | Disputes and claims lead, Chief executive officer (CEO) |
 | 8 | Payment, recording and reporting<br>*Gap:* No capability names paying a settlement or judgment; supplier payment is the nearest fit. | Supplier payment, Provision and liability accounting, Board reporting, Enterprise risk register | Payables specialist, Financial controller, Corporate secretary, Enterprise risk officer |
 | 9 | Payment of counsel | Supplier invoice processing | Payables specialist |
 
@@ -1419,10 +1419,10 @@ Takes over a customer disagreement that a Product Team refers as a dispute or cl
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Referral by the Product Team with the contract and facts<br>*Gap:* The point at which a customer disagreement counts as a dispute to refer is not defined. | Customer dispute referral (Product Team), Customer contract register (Product Team) | Account executive (Product Team), Customer success partner (Product Team) |
-| 2 | Intake and first legal reading | Lawsuit and claim intake, Dispute case support (Business Support Team), Contract obligation advice (Business Support Team) | Disputes and claims coordinator, Contract counsel (Business Support Team) |
+| 2 | Intake and first legal reading | Lawsuit and claim intake, Dispute case support (Business Support Team), Contract obligation advice (Business Support Team) | Disputes and claims lead, Contract counsel (Business Support Team) |
 | 3 | Legal hold and insurer notice | Legal hold handling (Business Support Team), Insurance programme management | Records manager (Business Support Team), Enterprise risk officer |
-| 4 | Direction of the case | Defence direction, Outside counsel instruction | Disputes and claims coordinator |
-| 5 | Resolution and return to the team | Dispute settlement and resolution, Service credit and refund decisions (Product Team), Refund and credit issuance | Disputes and claims coordinator, Customer success partner (Product Team), Billing operations specialist |
+| 4 | Direction of the case | Defence direction, Outside counsel instruction | Disputes and claims lead |
+| 5 | Resolution and return to the team | Dispute settlement and resolution, Service credit and refund decisions (Product Team), Refund and credit issuance | Disputes and claims lead, Customer success partner (Product Team), Billing operations specialist |
 | 6 | Recording in the books and register | Provision and liability accounting, Enterprise risk register | Financial controller, Enterprise risk officer |
 
 ### Handling a chargeback handed back as a legal claim
@@ -1437,10 +1437,10 @@ Takes over a card chargeback once the third-party billing provider hands it back
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Routine handling of the chargeback<br>*Gap:* Who in a Product Team supplies chargeback evidence is an open role question (domain map, open question 7). | Payment dispute handling | Billing operations specialist |
-| 2 | Hand-over with evidence to Disputes & claims | Payment dispute handling, Escalated chargeback takeover | Billing operations specialist, Disputes and claims coordinator |
+| 2 | Hand-over with evidence to Disputes & claims | Payment dispute handling, Escalated chargeback takeover | Billing operations specialist, Disputes and claims lead |
 | 3 | Legal reading of the claim | Dispute case support (Business Support Team) | Regulatory advisor (Business Support Team) |
-| 4 | Handling as a claim | Escalated chargeback takeover, Defence direction | Disputes and claims coordinator, Customer success partner (Product Team) |
-| 5 | Resolution and recording | Dispute settlement and resolution, Team and consolidated bookkeeping | Disputes and claims coordinator, Financial controller |
+| 4 | Handling as a claim | Escalated chargeback takeover, Defence direction | Disputes and claims lead, Customer success partner (Product Team) |
+| 5 | Resolution and recording | Dispute settlement and resolution, Team and consolidated bookkeeping | Disputes and claims lead, Financial controller |
 
 ### Pursuing a claim against a supplier or other party
 
@@ -1454,10 +1454,10 @@ Pursues what a supplier or any other party owes the corporation, from the report
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Report of the failure | Corporate vendor management, Team vendor management (Product Team), Financial fraud investigation | Corporate buyer, Team purchasing coordinator (Product Team), Financial controller |
-| 2 | Intake and assessment of the claim | Lawsuit and claim intake, Contract obligation advice (Business Support Team), Dispute case support (Business Support Team) | Disputes and claims coordinator, Contract counsel (Business Support Team) |
-| 3 | Decision to pursue<br>*Gap:* Who decides whether a claim is worth pursuing is not recorded. | Claim pursuit | Disputes and claims coordinator |
-| 4 | Pursuit of the claim, with counsel where needed | Claim pursuit, Outside counsel instruction | Disputes and claims coordinator |
-| 5 | Recovery and recording | Dispute settlement and resolution, Provision and liability accounting | Disputes and claims coordinator, Financial controller |
+| 2 | Intake and assessment of the claim | Lawsuit and claim intake, Contract obligation advice (Business Support Team), Dispute case support (Business Support Team) | Disputes and claims lead, Contract counsel (Business Support Team) |
+| 3 | Decision to pursue<br>*Gap:* Who decides whether a claim is worth pursuing is not recorded. | Claim pursuit | Disputes and claims lead |
+| 4 | Pursuit of the claim, with counsel where needed | Claim pursuit, Outside counsel instruction | Disputes and claims lead |
+| 5 | Recovery and recording | Dispute settlement and resolution, Provision and liability accounting | Disputes and claims lead, Financial controller |
 | 6 | Update of supplier risk | Supplier risk and exit planning, Enterprise risk register | Corporate buyer, Enterprise risk officer |
 
 ## Finance & Investor Relations
@@ -1585,9 +1585,9 @@ Takes a customer's card chargeback raised through the billing provider to a reco
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
 | 1 | Receipt of the chargeback from the billing provider | Payment dispute handling, Billing provider management | Billing operations specialist |
-| 2 | Gathering of evidence from the Product Team<br>*Gap:* The evidence is supplied by a new evidence-supply step in Sales & customer contracts, drawn from the contract register (Go-to-Market 16); no capability names that step yet, and who supplies it is a parked role question (domain map open question 7). | Payment dispute handling, Customer dispute referral (Product Team), Customer contract register (Product Team) | Billing operations specialist, Customer success partner (Product Team) |
+| 2 | Gathering of evidence from the Product Team<br>*Gap:* The evidence is supplied by the Account executive (R-38) from the contract register (Go-to-Market 16); no capability names that step yet. | Payment dispute handling, Customer dispute referral (Product Team), Customer contract register (Product Team) | Billing operations specialist, Customer success partner (Product Team), Account executive (Product Team) |
 | 3 | Response through the billing provider | Payment dispute handling | Billing operations specialist |
-| 4 | Hand-over to Disputes & claims when the provider returns it as a legal claim | Escalated chargeback takeover | Disputes and claims coordinator |
+| 4 | Hand-over to Disputes & claims when the provider returns it as a legal claim | Escalated chargeback takeover | Disputes and claims lead |
 | 5 | Recording of the outcome in the books | Team and consolidated bookkeeping, Provision and liability accounting | Financial controller |
 
 ### Issuing a service credit or refund
@@ -1891,7 +1891,7 @@ Takes a fraud alert or report in payments, expenses, cards, billing or the books
 | 2 | Containment of the exposure | Company card administration, Treasury controls administration, Company software administration | Payables specialist, Treasurer, Workplace technology administrator |
 | 3 | Preservation of records<br>*Gap:* Compliance holds the legal hold notice and Accounting & financial reporting is told only what to preserve (Confirmation 5 of open register 2, 10 December 2026); which Accounting & financial reporting capability receives it is not decided. | Legal hold handling (Business Support Team) | Records manager (Business Support Team), Compliance officer |
 | 4 | Investigation of the facts and loss<br>*Gap:* Where an investigation involves an employee, how it joins HR's employee relations investigation is not stated. On the branch controller-implicated it does not join it: the outside investigation stays apart and its findings go to Employment & separation (open register 2, mgmt2-033). | Financial fraud investigation<br>*controller-implicated:* Outside investigation of fraud implicating someone in Accounting & financial reporting in place of Financial fraud investigation | Financial controller<br>*controller-implicated:* Compliance officer |
-| 5 | Reporting of findings and follow-on action | Financial fraud investigation, Corrective outcome decisions, Claim pursuit, Insurance programme management<br>*controller-implicated:* Outside investigation of fraud implicating someone in Accounting & financial reporting in place of Financial fraud investigation | Financial controller, Employment and separation officer, Disputes and claims coordinator, Enterprise risk officer<br>*controller-implicated:* Compliance officer, Employment and separation officer, Disputes and claims coordinator, Enterprise risk officer |
+| 5 | Reporting of findings and follow-on action | Financial fraud investigation, Corrective outcome decisions, Claim pursuit, Insurance programme management<br>*controller-implicated:* Outside investigation of fraud implicating someone in Accounting & financial reporting in place of Financial fraud investigation | Financial controller, Employment and separation officer, Disputes and claims lead, Enterprise risk officer<br>*controller-implicated:* Compliance officer, Employment and separation officer, Disputes and claims lead, Enterprise risk officer |
 | 6 | Correction of controls and booking of the loss | Financial fraud controls, Fraud-prevention strategy, Provision and liability accounting | Financial controller, Compliance officer<br>*controller-implicated:* Compliance officer |
 
 ### Changing the finance system's configuration
@@ -2014,7 +2014,7 @@ Takes an approved standard that is no longer needed from a request or proposal t
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
-| 1 | Receipt of the retirement request<br>*Gap:* No intake capability for retirement requests from other teams. | – | Standards proposer (Technical Team), Product engineer (Product Team) |
+| 1 | Receipt of the retirement request | Standards proposal drafting (Technical Team) | Standards proposer (Technical Team), Product engineer (Product Team) |
 | 2 | Technical assessment of what depends on the standard | Recommendation and adoption register (Technical Team), Standards check definition (Technical Team) | Standards proposer (Technical Team), Component maintainer (Technical Team) |
 | 3 | Drafting of the retirement proposal | Standards proposal drafting (Technical Team), Component advisory and withdrawal (Technical Team) | Standards proposer (Technical Team), Reference architect (Technical Team) |
 | 4 | Impact review in Standards<br>*Gap:* No capability traces which teams, service agreements and controls depend on a standard. | Technical standards approval, Service standards alignment | Standards steward, Shared services agreement owner |
@@ -2132,8 +2132,8 @@ Closes a departing person's accounts and recovers their devices and licences.
 | 2 | Revocation of access | Access revocation (Business Support Team), Joiner and leaver setup | Access administrator (Business Support Team), Workplace technology administrator |
 | 3 | Transfer of critical accounts the leaver held alone | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 4 | Preservation of mailbox and chat under retention rules or legal hold | Company software administration, Retention schedule management (Business Support Team), Legal hold handling (Business Support Team) | Workplace technology administrator, Records manager (Business Support Team) |
-| 5 | Check for legal holds before any disposal | Legal hold handling (Business Support Team) | – |
-| 6 | Recovery of devices from a remote location<br>*Gap:* Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support agent |
+| 5 | Check for legal holds before any disposal | Legal hold handling (Business Support Team) | Records manager (Business Support Team), Workplace technology administrator |
+| 6 | Recovery of devices from a remote location<br>*Gap:* Employment & separation decides what follows a device not returned; remote lock at once, remote wipe only after the hold check clears (The Board, C-20). When a device counts as not returned is policy content (Q-074). The hold is re-checked when the disposal takes effect (open register mgmt-032). | Device provisioning and lifecycle | Workplace technology administrator, Workplace support agent, Employment and separation officer |
 | 7 | Release of licences and update of the asset register<br>*Gap:* The hold is re-checked when the disposal takes effect (open register mgmt-032). | Renewal and licence tracking, Workplace asset register | Corporate buyer, Workplace technology administrator |
 
 ### Resolving a workplace support request
@@ -2248,7 +2248,7 @@ Registers critical single-holder accounts for emergency access and uses that acc
 | --- | --- | --- | --- |
 | 1 | Registration of the critical account | Break-glass access custody, Privileged access register (Business Support Team) | Workplace technology administrator, Delivery engineer (Product Team), Access administrator (Business Support Team) |
 | 2 | Report of the single-holder dependency as risk | Enterprise risk register, Key dependency tracking (Product Team) | Enterprise risk officer, Continuity steward (Product Team) |
-| 3 | Request to use emergency access<br>*Gap:* Two-person rule (The Board, C-17): the dependent team asks, a holder of a different role authorises; which roles is a role question (Q-070). | Break-glass access custody | Workplace technology administrator |
+| 3 | Request to use emergency access | Break-glass access custody | Workplace technology administrator |
 | 4 | Recovery and hand-over to the authorised holder | Break-glass access custody, Access provisioning (Business Support Team) | Workplace technology administrator, Access administrator (Business Support Team) |
 | 5 | Record and reset after use | Break-glass access custody, Security monitoring (Business Support Team) | Workplace technology administrator, Security incident responder (Business Support Team) |
 
@@ -2296,11 +2296,13 @@ Selects, contracts, manages and ends the relationship with a vendor the corporat
 
 | # | Stage | Capabilities | Roles |
 | --- | --- | --- | --- |
+- **Branch** *single-subdomain-vendor*: The vendor is used by one subdomain only (stages 5 to 5; proposed). Its route is shown in the stages as *single-subdomain-vendor:*.
+- **Branch** *wider-vendor*: The vendor is used by more than one subdomain, or by the corporation as a whole (stages 5 to 5; proposed). Its route is shown in the stages as *wider-vendor:*.
 | 1 | Requirements and sourcing | Vendor sourcing and selection, Sourcing strategy and spend overview | Corporate buyer, Workplace technology planner |
 | 2 | Screening and security review | Sanctions and export screening, Vendor security requirements (Business Support Team) | Trade compliance officer, Vendor security liaison (Business Support Team) |
 | 3 | Contracting | Contract drafting (Business Support Team), Contract negotiation support (Business Support Team), Signature routing (Business Support Team) | Contract counsel (Business Support Team), Corporate buyer, Delegated contract signatory (Business Support Team) |
 | 4 | Performance management | Corporate vendor management | Corporate buyer, Workplace technology administrator |
-| 5 | Exit and contract closure<br>*Gap:* Getting Durion's data back or destroyed at vendor exit has no Procurement-side capability. | Corporate vendor management, Contract ending and transfer support (Business Support Team), Records disposal (Business Support Team) | Corporate buyer, Contract counsel (Business Support Team) |
+| 5 | Exit and contract closure<br>*Gap:* Getting Durion's data back or destroyed at vendor exit has no Procurement-side capability. | Corporate vendor management, Contract ending and transfer support (Business Support Team), Records disposal (Business Support Team)<br>*single-subdomain-vendor:* Corporate vendor management as well<br>*wider-vendor:* Corporate vendor management as well | Corporate buyer, Contract counsel (Business Support Team) |
 
 ### Renewing or ending a subscription or licence
 
@@ -2368,7 +2370,7 @@ Takes a corporate or shared vendor's failure to perform to correction or to a cl
 | 1 | Report and record of the failure | Corporate vendor management, Workplace user support | Corporate buyer, Workplace support agent |
 | 2 | Contract position | Contract obligation advice (Business Support Team) | Contract counsel (Business Support Team) |
 | 3 | Escalation with the vendor | Corporate vendor management, Shared vendor contract ownership | Corporate buyer, Chief technology officer (CTO) |
-| 4 | Hand-over as a claim<br>*Gap:* The point at which a vendor issue becomes a claim is not defined (unlike chargebacks); once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19). | Claim pursuit, Lawsuit and claim intake | Disputes and claims coordinator |
+| 4 | Hand-over as a claim<br>*Gap:* The point at which a vendor issue becomes a claim is not defined (unlike chargebacks); once it is one, the Corporate buyer hands the contract facts to Disputes & claims (The Board, C-19). | Claim pursuit, Lawsuit and claim intake, Corporate vendor management, Shared vendor contract ownership | Disputes and claims lead, Corporate buyer |
 
 ### Reviewing company-wide vendor spend
 
@@ -2654,7 +2656,7 @@ Finds and reduces places where the Management Team's work depends on a single me
 
 - **Kind:** cycle
 - **Trigger:** A scheduled review, or a change in membership or responsibilities
-- **Outcome:** Single-person dependencies are known, reduced or covered, and the team's aggregate people-risk signal is reported
+- **Outcome:** Single-person dependencies are known, reduced or covered, and any dependency left goes into the team's own risk report (Team risk reporting)
 - **Leads to:** Hiring a Management Team member (this domain); Team risk reporting (this domain)
 
 | # | Stage | Capabilities | Roles |
@@ -2663,7 +2665,7 @@ Finds and reduces places where the Management Team's work depends on a single me
 | 2 | Reduction through shared knowledge and deputies | Key-person dependency management, Responsibility deputy cover | Management Team responsibilities steward |
 | 3 | Custody of emergency access to single-held accounts | Break-glass access custody | Workplace technology administrator |
 | 4 | Referral of dependencies only a new member can relieve | Membership needs assessment | Management Team membership steward |
-| 5 | Input to the team's risk report<br>*Gap:* A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5). | Aggregate people-risk reporting, Team risk reporting | Management Team responsibilities steward |
+| 5 | Input to the team's risk report<br>*Gap:* A team's own people risk reaches Enterprise risk only in that team's one approved report for the cycle (Risk & Compliance 5 and 7; Human Resources 9). Team risk reporting sends the Management Team's report (The Board, C-14); what the report holds and the cycle's length are Enterprise risk's policy content (Risk & Compliance 5). | Team risk reporting | Management Team responsibilities steward |
 
 ### Applying the code of conduct within the Management Team
 

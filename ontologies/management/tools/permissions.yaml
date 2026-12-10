@@ -2566,6 +2566,16 @@ permissions:
   ai_agent: with_person
   description: Lets the holder release an approved answer to the prospective investor who asked; this is the step at which confidential company information leaves the company.
   described: true
+- id: mgmt:permission/due-diligence-support/hand-over-counterparty-financial-findings
+  capability: mgmt:capability/due-diligence-support
+  kind: command
+  operations:
+  - mgmt:operation/due-diligence-support/hand-over-counterparty-financial-findings
+  personal_data: false
+  approval: true
+  ai_agent: with_person
+  description: TODO
+  described: false
 - id: mgmt:permission/emergency-communications-coordination/propose-emergency-messages
   capability: mgmt:capability/emergency-communications-coordination
   kind: command
@@ -2916,6 +2926,16 @@ permissions:
   ai_agent: unattended
   description: Report a risk to Enterprise risk in one's own terms and have it recorded in the enterprise risk register, translated there into the risk taxonomy.
   described: true
+- id: mgmt:permission/enterprise-risk-register/record-team-report-overdue
+  capability: mgmt:capability/enterprise-risk-register
+  kind: command
+  operations:
+  - mgmt:operation/enterprise-risk-register/record-team-report-overdue
+  personal_data: false
+  approval: true
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/enterprise-risk-register/read-risk-register
   capability: mgmt:capability/enterprise-risk-register
   kind: query
@@ -4776,6 +4796,16 @@ permissions:
   ai_agent: with_person
   description: TODO
   described: false
+- id: mgmt:permission/member-tmlu-record-keeping/read-member-tmlu-content
+  capability: mgmt:capability/member-tmlu-record-keeping
+  kind: query
+  operations:
+  - mgmt:operation/member-tmlu-record-keeping/read-member-tmlu-content
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/member-tmlu-record-keeping/record-member-tmlu-record-closed
   capability: mgmt:capability/member-tmlu-record-keeping
   kind: command
@@ -5596,6 +5626,26 @@ permissions:
   ai_agent: none
   description: Record what the CEO or the CTO decided on a referred Management Team deadlock, as direction to the team where it is a hiring decision.
   described: true
+- id: mgmt:permission/own-deadlock-handling/hand-over-matter-to-board
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/hand-over-matter-to-board
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
+- id: mgmt:permission/own-deadlock-handling/record-board-answer
+  capability: mgmt:capability/own-deadlock-handling
+  kind: command
+  operations:
+  - mgmt:operation/own-deadlock-handling/record-board-answer
+  personal_data: true
+  approval: false
+  ai_agent: none
+  description: TODO
+  described: false
 - id: mgmt:permission/pay-and-reward-decisions/check-pay-within-published-rates
   capability: mgmt:capability/pay-and-reward-decisions
   kind: query
@@ -7216,6 +7266,16 @@ permissions:
   ai_agent: with_person
   description: Decline a drafted amendment to a service agreement, so that nothing passes on and the agreement stays as it was.
   described: true
+- id: mgmt:permission/service-standards-alignment/check-realigned-agreement
+  capability: mgmt:capability/service-standards-alignment
+  kind: query
+  operations:
+  - mgmt:operation/service-standards-alignment/check-realigned-agreement
+  personal_data: false
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/shared-vendor-contract-ownership/record-shared-vendor-contract
   capability: mgmt:capability/shared-vendor-contract-ownership
   kind: command
@@ -9056,6 +9116,16 @@ permissions:
   ai_agent: unattended
   description: Record in the asset register that a device has come back from a person who is leaving, and the state it is in.
   described: true
+- id: mgmt:permission/workplace-asset-register/record-device-asset-status
+  capability: mgmt:capability/workplace-asset-register
+  kind: command
+  operations:
+  - mgmt:operation/workplace-asset-register/record-device-asset-status
+  personal_data: true
+  approval: false
+  ai_agent: unattended
+  description: TODO
+  described: false
 - id: mgmt:permission/workplace-asset-register/record-software-released
   capability: mgmt:capability/workplace-asset-register
   kind: command

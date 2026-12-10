@@ -151,18 +151,14 @@ operations:
     purpose: "Record the Management Team's decision on an issue the team escalated, and route it back to the team."
     kind: command
     when_to_use: >-
-      Use it when the Management Team has given its decision on an issue the team escalated. The decision is
-      recorded as the Management Team's decision, apart from the team's own consensus. It binds the team on
-      every matter except a hiring decision; on a hiring decision it is direction, the matter goes back to the
-      team's own consensus and nobody is handed over on it alone (E-2, third open register; decisions of
-      5 December 2026). If the Management Team could not reach consensus and The Board weighed in, that referral
-      is recorded on the Management side (E-3); what comes back here is still recorded as the Management Team's
-      decision. The Consensus facilitator records it (E-3; R-40).
+      Use it when the Management Team has given its decision on an issue the team escalated, recorded apart
+      from the team's own consensus. It binds the team except on a hiring decision, where it is direction and
+      the matter goes back to the team's consensus (E-2, third open register). Any referral to The Board is
+      recorded on the Management side; the Consensus facilitator records what comes back here (E-3; R-40).
     when_not_to_use: >-
-      Never to record the Management Team's decision as the team's own consensus, and never, on a hiring
-      decision, to open a vacancy or to hand anybody over for employment on it. It does not record a decision of
-      the team: that is Team decision record. It does not cover the team resolving the issue itself after
-      escalating: that handling is not decided. It records no referral to The Board: that is Management's.
+      Never to record the Management Team's decision as the team's own consensus, or, on a hiring decision, to
+      open a vacancy or hand anybody over on it. A decision of the team is Team decision record. It does not
+      cover the team resolving the issue itself after escalating, and it records no referral to The Board.
     inputs:
       - fact: "The Management Team's decision on the escalated issue"
         from: "mgmt:subdomain/governance"
