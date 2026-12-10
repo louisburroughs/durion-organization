@@ -6,12 +6,14 @@
 #          ontologies/management/domain-models/context-map.md (sections 1 and 3),
 #          ontologies/technical/domain-models/journey-map.md (tech:journey/first-tmlu-agreement, stage 4),
 #          ontologies/management/knowledge-graph/graph.yaml (candidate),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 4)
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 3, 4),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-065; Board answer 10)
 # rules: mgmt:catalog/policy/tmlu-procedures-and-originals-sit-in-governance,
 #        pt:catalog/policy/team-keeps-its-own-tmlu-records
 # Not covered, because undecided: the content of the procedures beyond the interim points; when and how
-# custody of an original passes to Governance; a case that does not lead to termination; a Management Team
-# member's TMLU; retention of an original. See Open questions in capabilities/tmlu-procedure-stewardship.md.
+# custody of an original passes to Governance from a Product Team or Business Support; a case that does not
+# lead to termination; retention of an original; who covers the governance role (a role question).
+# See Open questions in capabilities/tmlu-procedure-stewardship.md.
 Feature: TMLU procedure stewardship
 
   Scenario: Business Support's TMLU facilitation receives the TMLU procedures in force
@@ -61,3 +63,16 @@ Feature: TMLU procedure stewardship
     Given the original TMLU of a member is held in Governance
     When anyone other than Employment & separation asks for the original or its content
     Then nothing of the original is given
+
+  Scenario: A Management TMLU original passes to Governance when a termination case opens
+    Given a Management Team member's TMLU is kept in the Management Team's Responsibilities & TMLUs
+    When Employment & separation opens a case that may lead to the member's termination
+    Then the original passes to Governance in one hand-over
+    And the Management Team keeps a copy and records only the fact of the hand-over
+    And before the case opened Governance held nothing of the TMLU
+
+  Scenario: The holder of the governance role never keeps their own original
+    Given a case that may lead to termination concerns the member who holds the governance role
+    When the original of that member's TMLU is to be taken into Governance's custody
+    Then the person newly covering the governance role collects and stores it
+    And the member it concerns does not collect or keep it

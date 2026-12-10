@@ -134,20 +134,20 @@ operations:
         personal_data: true
         required: always
       - fact: "The original TMLU of the member concerned"
-        from: "open"
+        from: "mgmt:subdomain/responsibilities-tmlus"
         personal_data: true
         required: always
-        note: "From the member's own team; no context-map row carries it and when custody passes is not decided."
+        note: "For a Management Team member: from member-tmlu-record-keeping when the termination case opens, on the row Responsibilities & TMLUs -> Governance; the team keeps a copy (open register 2, mgmt2-065). A Technical Team member's original comes on the row Technical Team -> Governance; for a Product Team or Business Support member the route is open. Never collected by the person it concerns; where that person holds the governance role, the person newly covering the role collects it (Board answer 10)."
     outputs:
       - fact: "That an original is held"
         to: "mgmt:subdomain/employment-separation"
         personal_data: true
     preconditions: [3]
-    guarantees: [3, 4, 6]
+    guarantees: [3, 4, 6, 8, 9]
     errors:
       - "mgmt.declined.original-tmlu-for-termination-cases-only"
       - "mgmt.undecided.original-tmlu-custody-transfer"
-      - "mgmt.undecided.management-tmlu-not-ratified"
+      - "mgmt.not-permitted.original-tmlu-kept-by-person-concerned"
     permission: "mgmt:permission/tmlu-procedure-stewardship/record-original-custody"
     callers:
       roles:

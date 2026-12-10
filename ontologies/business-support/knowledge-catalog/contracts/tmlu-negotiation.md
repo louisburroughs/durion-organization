@@ -28,6 +28,7 @@ sources:
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 7)
   - ontologies/business-support/domain-models/decisions-steward-survey.md (Team Management 16)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-118)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-001)
 ---
 
 # TMLU negotiation: capability contract
@@ -54,7 +55,7 @@ Promises a Business Support Team member and the rest of the team that the member
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
 | The negotiated commitments | What the member and the rest of the team have negotiated as the member's commitments | Responsibilities & TMLUs: TMLU record keeping (`bss:capability/tmlu-record-keeping`; Business Support TMLU record keeper), for the team's own TMLU records | yes; never leaves the team's own TMLU records |
-| That the negotiation is open or has concluded | A fact about the negotiation, never its content | Membership & hiring (Business Support membership coordinator); Project management (Business Support work coordinator; `bss:journey/new-member-onboarding`, stage 5) | yes |
+| That the negotiation is open or has concluded | A fact about the negotiation, never its content | Membership & hiring (Business Support membership coordinator); Project management (Business Support work coordinator; `bss:journey/new-member-onboarding`, stage 6) | yes |
 | That a transferred member's first TMLU is pending | That the first TMLU is not yet agreed and has gone to mediation or escalation; never its content (steward survey, Team Management 6) | Membership & hiring (Business Support membership coordinator), for the report of the transfer; Consensus facilitation & escalation support (Coaching & Advice), for the mediation | yes |
 
 ## Preconditions
@@ -71,7 +72,7 @@ Promises a Business Support Team member and the rest of the team that the member
 2. The negotiated commitments are held in the Business Support Team's own TMLU records; only a fact about the negotiation leaves Responsibilities & TMLUs, never its content ("The negotiated commitments stay in the team's own TMLU records"; domain map, Decisions from review, "Who keeps TMLU records?"). The second half is *Proposed* shape, as point 4 of `pt:catalog/policy/team-keeps-its-own-tmlu-records` is there.
 3. The negotiation needs nobody's approval and no facilitator ("The member and the team negotiate without facilitation"; `bss:catalog/contract/tmlu-commitment-negotiation-support`, guarantee 5).
 4. No AI agent proposes, negotiates or accepts a commitment ("No AI agent takes part in a negotiation"; graph mode and mode reason, candidates).
-5. The capability records no TMLU itself and closes none: recording is TMLU record keeping's (first scenario, Then; `bss:journey/new-member-onboarding`, stage 4).
+5. The capability records no TMLU itself and closes none: recording is TMLU record keeping's (first scenario, Then; `bss:journey/new-member-onboarding`, stage 5).
 6. A first TMLU is passed on for recording only once the team has agreed it by consensus ("A first TMLU is not recorded without the team's consensus"; steward survey, Team Management 5).
 7. A transferred member's first TMLU that the member and the team cannot agree leaves the transfer standing: the TMLU is marked pending for the report of the transfer, goes to mediation by a Coaching & Advice member who steps outside the debate, then to Governance for a new perspective, and returns to the team, which must agree it itself before it is recorded ("A transferred member's first TMLU that cannot be agreed leaves the transfer standing"; steward survey, Team Management 6).
 8. No renegotiation of a missed commitment is opened before a TMLU review of it has been held ("A missed commitment is renegotiated only after a held review"; steward survey, Team Management 7).
@@ -116,7 +117,7 @@ Edges to capabilities of `tech:journey/transfer-to-business-support` only.
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| `bss:capability/new-member-onboarding` | precedes | `bss:capability/tmlu-negotiation` | Onboarding introduces the new member and passes the member on for the first TMLU (its contract, guarantees 1 and 2 and output 2); both are in stage 6, and `bss:journey/new-member-onboarding` puts onboarding at stage 2 and negotiation at stage 4. Not `requires`: precondition 2 holds for a first TMLU only, and this capability is used in the review and reallocation journeys without onboarding |
+| `bss:capability/new-member-onboarding` | precedes | `bss:capability/tmlu-negotiation` | Onboarding introduces the new member and passes the member on for the first TMLU (its contract, guarantees 1 and 2 and output 2); both are in stage 6, and `bss:journey/new-member-onboarding` puts onboarding at stage 2 and negotiation at stage 5 (stage 4 before open register 2, bss2-001). Not `requires`: precondition 2 holds for a first TMLU only, and this capability is used in the review and reallocation journeys without onboarding |
 
 Not reported, because the sources do not show more than the order of the stages: an edge from `bss:capability/member-selection` (stage 3; precondition 1 rests on the selection for a transfer only, and the journey notes that the capability "does not mention members made available by the Technical Team"), from `tech:capability/member-transfer-handover` (stage 4; its hand-over reaches Membership & hiring, not this capability), or to `tech:capability/advancement-and-transfer-reporting` and `mgmt:capability/advancement-outcome-intake` (stage 7; nothing from this capability reaches them).
 
