@@ -10,9 +10,24 @@
 #        mgmt:catalog/policy/consensus-unless-on-the-executive-decision-list
 # Decided in Strategy & Governance 14 and Human Resources 5 (decisions-steward-survey.md): the Corporate secretary role
 # receives; a complaint about several members goes wholly to the board; protection starts at intake; a party is replaced.
+# Decided in open register 2, mgmt2-013 (ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md):
+# the routes of a referral from the Management Team's own conduct journey.
 # Not covered, because undecided: what a complaint holds; a withdrawn complaint; a decider who is party to the matter;
 # where the complaint is kept. See Open questions in capabilities/management-member-complaint-intake.md.
 Feature: Management member complaint intake
+
+  Scenario: A conduct concern the Management Team has not settled comes to Governance's intake
+    Given members of the Management Team have not settled a conduct concern about a member in conversation
+    And the member is below C-level and does not work in Governance
+    When the team refers the concern
+    Then it is received in Governance's intake as a complaint
+    And it is investigated in Employment & separation
+
+  Scenario: A concern about the whole Management Team or a Governance member's disputed stake goes to Employment & separation
+    Given the Management Team refers a concern about the whole team, or a disputed personal stake of someone working in Governance
+    When the referral is made
+    Then it goes to complaint intake in Employment & separation
+    And it is not received in Governance
 
   Scenario: A complaint about a member below C-level is passed to Employment & separation for investigation
     Given someone raises a complaint about a Management Team member who is not a C-level executive
