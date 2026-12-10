@@ -95,6 +95,17 @@ def node(i, label, color=TEAL, fill="#ffffff", font=INK, extra=""):
     return f'{i} [label={q(wrap(label, NODE_WRAP))}, fillcolor="{fill}", color="{color}", fontcolor="{font}"{extra}];\n'
 
 
+def via(a, b, m, label, color, font, dirn, width=2.2):
+    """Draw a -> b through a text node m that carries the label, so each flow sits on its own line.
+    dirn is forward (a provides to b), back (b provides to a) or both."""
+    head_a = dirn in ("back", "both")
+    head_b = dirn in ("forward", "both")
+    return (f'  {m} [label={q(label)}, shape=box, style="rounded", color="{color}", penwidth=1, fontcolor="{font}", '
+            f'fontsize=15, margin="0.12,0.06"];\n'
+            f'  {a} -> {m} [color="{color}", penwidth={width}, dir={"back" if head_a else "none"}];\n'
+            f'  {m} -> {b} [color="{color}", penwidth={width}, dir={"forward" if head_b else "none"}];\n')
+
+
 def edge(a, b, label, color, font, dirn, extra=""):
     d = "" if dirn == "forward" else f", dir={dirn}"
     return f'  {a} -> {b} [label={q(label)}, color="{color}", fontcolor="{font}"{d}{extra}];\n'
@@ -280,14 +291,14 @@ class Team:
         parties = sorted({p for p, _, _, _ in self.external})
         keep = {s["id"] for _, s, _, _ in self.external}
         out = HEADER.format("context-map.md (External parties) and ../knowledge-graph/graph.yaml")
-        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.4, ranksep=3.0, title=f"{self.label}: external parties")
-        out += "  " + EXT_CLUSTER
-        out += "".join("    " + node(nid("e", slug(p)), p, color=GREY) for p in parties)
-        out += "  }\n  " + TEAM_CLUSTER.format(label=self.label) + self.domain_clusters(keep) + "  }\n"
-        for p, s, what, d in self.external:
+        out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.12, ranksep=0.9, title=f"{self.label}: external parties")
+        out += "".join("  " + node(nid("e", slug(p)), p, color=GREY, extra=', style="rounded,filled,dashed"') for p in parties)
+        out += self.domain_clusters(keep, indent="  ")
+        for k, (p, s, what, d) in enumerate(self.external):
             dirn = {"both": "both", "in": "forward", "out": "back"}[d]
-            out += edge(nid("e", slug(p)), self.sid(s), edge_label(what), BLUE, BLUE, dirn, ", penwidth=2.2")
+            out += via(nid("e", slug(p)), self.sid(s), f"m{k + 1}", edge_label(what), BLUE, BLUE, dirn)
         out += legend([(BLUE, "━━  External interface (always through an anti-corruption layer)"),
+                       (GREY, "Dashed boxes: external parties"),
                        ("#3a3a3e", "Only the subdomains with an external interface are shown"),
                        ("#3a3a3e", "Arrow points from provider to consumer; two heads = two-way"),
                        ("#3a3a3e", "Long labels are shortened (…); the full text is in the table")])
@@ -304,13 +315,17 @@ class Team:
             drawn = [r for r in rows if r[1] is not None]
             keep = {r[1]["id"] for r in drawn}
             out = HEADER.format("context-map.md (Other Durion teams) and ../knowledge-graph/graph.yaml")
-            out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.35, ranksep=4.0,
+            out += "digraph G {\n" + GRAPH.format(rankdir="LR", nodesep=0.12, ranksep=0.9,
                                                   title=f"{self.label}: interfaces with the {olabel}")
-            out += "  " + TEAM_CLUSTER.format(label=self.label) + self.domain_clusters(keep) + "  }\n"
-            out += f'  other [label={q(olabel)}, fillcolor="#ffffff", color="{color}", fontcolor="{INK}", fontsize=24, penwidth=3];\n'
-            for _, s, what, d, _ in drawn:
+            out += self.domain_clusters(keep, indent="  ")
+            # The other team is drawn once beside each subdomain it deals with, so every line is short.
+            order = [x["id"] for x in self.subs]
+            for sid in sorted(keep, key=order.index):
+                out += (f'  {nid("o", sid.split("/", 1)[1])} [label={q(olabel)}, fillcolor="#ffffff", color="{color}", '
+                        f'fontcolor="{INK}", fontsize=18, penwidth=2.5];\n')
+            for k, (_, s, what, d, _) in enumerate(sorted(drawn, key=lambda r: order.index(r[1]["id"]))):
                 dirn = {"both": "both", "in": "back", "out": "forward"}[d]
-                out += edge(self.sid(s), "other", edge_label(what), color, font, dirn, ", penwidth=2.2")
+                out += via(self.sid(s), nid("o", s["id"].split("/", 1)[1]), f"m{k + 1}", edge_label(what), color, font, dirn)
             lines = [(color, f"━━  Interface with the {html(olabel)} (published service, ACL at the team boundary)"),
                      ("#3a3a3e", "Only the subdomains with an interface to this team are shown"),
                      ("#3a3a3e", "Arrow points from provider to consumer; two heads = two-way"),
