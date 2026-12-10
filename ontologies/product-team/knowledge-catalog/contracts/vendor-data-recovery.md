@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-046)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-037)
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-051)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-043)
 ---
 
 # Vendor data recovery: capability contract

@@ -14,6 +14,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-124)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-099)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (tech-066)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-024)
 ---
 
 # Consensus decision-making

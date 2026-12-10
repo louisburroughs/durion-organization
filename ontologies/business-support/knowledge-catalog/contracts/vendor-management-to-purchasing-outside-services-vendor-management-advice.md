@@ -80,7 +80,8 @@ This is a **service** the team requests. It is never a routine approval gate: "A
 | Advice (as opposed to approval) | bss | Governs both sides |
 | Delegated limits | mgmt | The values are not yet defined |
 | Supplier-risk guidance | none | Not in a glossary; named by the decision (bss-022). Proposed for the steward's glossary pass |
-| Vendor every product depends on | mgmt | Its supplier risk sits in Procurement; not on this row |
+| Shared vendor | mgmt | A vendor every product depends on; its supplier risk sits in Procurement and is not on this row |
+| Vendor dependency | bss | The team vendor the guidance is about |
 
 ## Error behaviour
 

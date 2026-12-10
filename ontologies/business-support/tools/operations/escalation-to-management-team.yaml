@@ -173,15 +173,14 @@ operations:
         required: always
         note: "No context-map row carries it back (contract open question 1). Personal data depends on the matter."
     outputs:
-      - fact: "For a hiring decision, direction to the team; for any other matter, open"
+      - fact: "Direction to the team that returns the matter to it, on any matter (binding only on a reserved matter)"
         to: "bss:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
-    guarantees: [4]
+    guarantees: [4, 9]
     errors:
       - "bss.not-found.own-escalated-issue-not-found"
       - "bss.declined.own-escalation-outcome-not-the-teams-decision"
-      - "bss.undecided.own-escalation-outcome-for-other-matters"
       - "bss.withdrawn.own-escalated-issue-resolved-in-team"
     permission: "bss:permission/escalation-to-management-team/record-escalation-outcome"
     callers:
@@ -190,7 +189,7 @@ operations:
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What the outcome is for the team when the matter is not a hiring decision, where its receipt sits, and what follows when the team resolves the issue itself or still cannot reach consensus, are open (contract open questions 5 and 10)."
+    open_note: "Where the receipt of the outcome sits (contract open question 11) and what follows when the team resolves the issue itself (open question 10) are open. A team that still cannot reach consensus sends the matter to The Board with each member's position (guarantee 9; open register 2, pt2-039), but no operation records that referral."
 
   - id: "bss:operation/escalation-to-management-team/read-escalation"
     purpose: "Read where an unresolved issue stands: drafted, escalated, or returned with an outcome."

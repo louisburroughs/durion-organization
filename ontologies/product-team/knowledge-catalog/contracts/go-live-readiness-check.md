@@ -19,6 +19,7 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Product Development 6)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-043)
   - ontologies/management/domain-models/reviews/open-register/register-product-team.md (pt-042)
+  - ontologies/management/domain-models/reviews/open-register-2/register-product-team.md (pt2-043)
 ---
 
 # Go-live readiness check: capability contract

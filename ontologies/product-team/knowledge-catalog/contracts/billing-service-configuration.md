@@ -61,6 +61,7 @@ Promises customers and the team that what the billing service is configured with
 3. A declined proposal is not handed over and does not stand ("A declined hand-over does not stand").
 4. Nothing is handed over for a price or plan the team has not agreed; the hand-over sets no price and designs no plan ("Only what the team has agreed is handed over").
 5. The team does not configure the billing service itself; Revenue collection & billing operations configures what is handed over as a service and does not re-check the price ("Revenue collection & billing operations configures without re-checking the price"; "The team does not configure the billing service itself"; steward survey, Go-to-Market 5).
+6. The acceptance of each hand-over (configured, or returned with reasons) is received here and held for Sales readiness confirmation to read; a hand-over returned with reasons is never held as accepted (open register 2 pt2-030; "The acceptance of the hand-over is received and held").
 
 ## Error behaviour
 
@@ -100,10 +101,10 @@ The earlier `requires` edge to Billing integration operation (`pt:capability/bil
 - Specification: [`../specifications/billing-service-configuration.feature`](../specifications/billing-service-configuration.feature)
 - Rules: [`../policies/prices-and-plans-within-the-team-pricing-limit.md`](../policies/prices-and-plans-within-the-team-pricing-limit.md), [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: Product Team steward-survey decisions, Go-to-Market 5, 6 and 14.
-- Cross-domain contracts it relies on: none written. The hand-over needs a row and a cross-domain contract from Pricing & subscriptions to Revenue collection & billing operations; the billing data that follows from subscriptions crosses under [`pricing-subscriptions-to-revenue-collection-billing-operations-billing-data`](pricing-subscriptions-to-revenue-collection-billing-operations-billing-data.md).
+- Cross-domain contracts it relies on: none written. The row from Pricing & subscriptions to Revenue collection & billing operations exists ("Agreed prices and plans for configuration in central billing, without re-checking the price") and is widened to two-way to carry the acceptance back (open register 2 pt2-030); no cross-domain contract is written for it yet; the billing data that follows from subscriptions crosses under [`pricing-subscriptions-to-revenue-collection-billing-operations-billing-data`](pricing-subscriptions-to-revenue-collection-billing-operations-billing-data.md).
 
 ## Open questions
 
-1. No context-map row carries the hand-over of agreed prices and plans to Revenue collection & billing operations (entry, open question 7). Needs agreement from `mgmt-finance-investor-relations`.
+1. Settled (open register 2 pt2-030): the row Pricing & subscriptions to Revenue collection & billing operations carries the hand-over and, widened to two-way, the acceptance back (configured, or returned with reasons). Still open: the cross-domain contract and an event for the row.
 2. A configuration found wrong after billing (entry, open question 4).
-3. The graph's label, description and mode reason still describe the team configuring the billing service (entry, open question 1).
+3. Settled (open register pt-071; open register 2 pt2-035): the graph carries the label "Agreed price and plan handover", the description and the mode reason.

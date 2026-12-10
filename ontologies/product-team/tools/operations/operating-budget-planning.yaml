@@ -362,6 +362,7 @@ events:
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
     counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "pt:operation/operating-budget-planning/request-extra-funding"
 
 open_questions:
   - "No cross-domain contract carries the cost of a planned hire from Membership & hiring to Team budget & P&L, so no event is defined for it (contract open question 4)."

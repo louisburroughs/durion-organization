@@ -10,9 +10,11 @@
 #          ontologies/management/domain-models/domain-map.md (Decisions from review: "Who sets the code of conduct and the
 #          conflict-of-interest rule for consensus decisions?"; "Who owns employee relations ...?");
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 7),
-#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 10)
-# Not specified because undecided: what counts as an interest and, outside a selection, when the rule requires a member
-#          to stand aside (the rule's content is not recorded);
+#          ontologies/management/domain-models/decisions-steward-survey.md (Team Management 9 as amended, Team Management 10),
+#          ontologies/technical/domain-models/decisions-steward-survey.md (Board answer 9),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-012)
+# Not specified because undecided: what counts as an interest, and whether a member who has stood aside may still
+#          inform the discussion (the rule's content is not recorded);
 #          a candidate's side of a tie to a member; too few members remaining outside a selection; a decision taken
 #          before an interest came to light; how a
 #          conduct complaint reaches Employment & separation (no context-map row). See Open questions in the entry.

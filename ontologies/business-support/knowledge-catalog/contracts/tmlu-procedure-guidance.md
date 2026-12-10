@@ -7,7 +7,7 @@ supersedes:
 contract_kind: capability
 capability: bss:capability/tmlu-procedure-guidance
 graph_nodes: [bss:capability/tmlu-procedure-guidance]
-sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-065)]
+sources: [bss:catalog/capability/tmlu-procedure-guidance, bss:catalog/specification/tmlu-procedure-guidance, bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record, bss:catalog/contract/tmlu-commitment-negotiation-support, ontologies/business-support/domain-models/domain-map.md, ontologies/business-support/domain-models/context-map.md, ontologies/management/domain-models/domain-map.md, ontologies/management/domain-models/context-map.md, ontologies/technical/domain-models/journey-map.md, ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 7), ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 13), ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 11), ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-065), ontologies/management/domain-models/reviews/open-register-2/register-business-support.md (bss2-008)]
 ---
 
 # TMLU procedure guidance: capability contract
@@ -18,7 +18,7 @@ Promises a team that asks an explanation of what the TMLU procedures say on its 
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The team's question | What the team wants to know about the TMLU procedures, or about applying them | Responsibilities & TMLUs of the team that asks. Settled for a Product Team (`pt:role/tmlu-steward`, candidate); for the Technical Team (`tech:role/tmlu-steward`) no context-map row carries it (open question 5). How it arrives is open (open question 2) | yes, where it describes a named member's case; where it is held is open (open question 6) | always |
+| The team's question | What the team wants to know about the TMLU procedures, or about applying them | Responsibilities & TMLUs of the team that asks. Settled for a Product Team (`pt:role/tmlu-steward`, candidate); for the Technical Team (`tech:role/tmlu-steward`) and the Management Team it arrives on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; open question 5, closed). How it arrives is open (open question 2) | yes, where it describes a named member's case; where it is held is open (open question 6) | always |
 | TMLU procedures | The procedures as Governance last passed them on; content not recorded | Governance (Management Team) | no | always |
 
 ## Outputs
@@ -85,7 +85,7 @@ Edges to capabilities of `tech:journey/first-tmlu-agreement` only.
 - Specification: [`../specifications/tmlu-procedure-guidance.feature`](../specifications/tmlu-procedure-guidance.feature)
 - Rules: [`../policies/tmlu-facilitation-holds-no-tmlu-record.md`](../policies/tmlu-facilitation-holds-no-tmlu-record.md)
 - Decisions: Management domain map, Decisions from review, "Who owns the TMLU procedures?"; Business Support domain map, Decisions from review, "Who keeps TMLU records?".
-- Cross-domain contracts it relies on: none exists for "TMLU procedures" from Governance to TMLU facilitation; Governance owns what is exposed, so it is Governance's to write. [`tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews.md`](tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews.md) realizes the row to a Product Team and does not list procedure guidance in its "Exposed" table. None exists for the Technical Team, where no context-map row exists.
+- Cross-domain contracts it relies on: none exists for "TMLU procedures" from Governance to TMLU facilitation; Governance owns what is exposed, so it is Governance's to write. [`tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews.md`](tmlu-facilitation-to-responsibilities-tmlus-tmlu-negotiation-reviews.md) realizes the row to a Product Team and does not list procedure guidance in its "Exposed" table. None is written yet for the rows to the Technical Team and the Management Team, though the rows are drawn (decisions row bss-065).
 
 ## Open questions
 

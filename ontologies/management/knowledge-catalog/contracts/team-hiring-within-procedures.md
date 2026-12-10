@@ -18,6 +18,7 @@ sources:
   - ontologies/management/domain-models/domain-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/domain-models/decisions-steward-survey.md (Team Management 14)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-011)
 ---
 
 # Team hiring within procedures: capability contract
@@ -44,7 +45,7 @@ No budget fact is an output: the row "The budget confirmation, recorded" was rem
 
 ## Preconditions
 
-1. The Management Team has selected the person by consensus (specification, "The Management Team's selected member is handed over for employment"; made true by `mgmt:capability/member-selection` and `mgmt:capability/consensus-decision-making`); or, for the CEO or CTO founder role, the board has selected the person (steward survey decision, Team Management 14).
+1. The Management Team has selected the person by consensus (specification, "The Management Team's selected member is handed over for employment"; made true by `mgmt:capability/member-selection` and `mgmt:capability/consensus-decision-making`). The earlier alternative "or, for the CEO or CTO founder role, the board has selected the person" is removed: a founder is not hired (Board answer 1, open register mgmt2-011). Whether a successor CEO or CTO the board appoints is handed over here is a point to confirm (open question 6).
 2. The person was selected for a published role (specification, "The new member is hired into a published role at its published base pay"; made true by `mgmt:capability/role-and-pay-frameworks`).
 3. Removed by the decision of 5 December 2026 (it required the Management Team budget steward's confirmation that the hire fits the team budget). The number is kept so that references still hold.
 

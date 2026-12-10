@@ -262,6 +262,7 @@ events:
     personal_data: false
     cross_domain_contract: "pt:catalog/contract/team-budget-pl-to-product-portfolio-management-funding-requests"
     counterpart: "mgmt:subdomain/product-portfolio-management"
+    operation: "pt:operation/budget-tracking-and-variance/request-extra-funding"
 
 open_questions:
   - "One event is written (pt2-027): the funding request. Otherwise this capability receives the spend report and the usage report (input facts under the Management Team's and Business Support's cross-domain contracts)."

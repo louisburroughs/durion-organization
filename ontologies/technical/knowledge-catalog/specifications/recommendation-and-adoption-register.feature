@@ -11,7 +11,8 @@
 #          ontologies/technical/knowledge-graph/graph.yaml (candidate description, mode and reason),
 #          ontologies/technical/domain-models/decisions-steward-survey.md (Architecture & Standards 9 and 10;
 #          Knowledge Engineering 4),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085, tech-050)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-085, tech-050),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-018)
 # rules: tech:catalog/policy/one-register-of-recommendations-and-adoptions,
 #        tech:catalog/policy/one-standard-billing-service-for-every-product,
 #        bss:catalog/policy/retention-schedule-and-legal-holds-reach-everything
