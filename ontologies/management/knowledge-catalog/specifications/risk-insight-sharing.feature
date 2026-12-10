@@ -8,7 +8,8 @@
 #          outcome), ontologies/management/knowledge-graph/graph.yaml,
 #          ontologies/management/domain-models/decisions-steward-survey.md (Risk & Compliance 6)
 # rules: none in the catalog; the context-map rows above
-# Not covered, because undecided: the rows still missing for some reporters; the limits the
+# Not covered, because undecided: whether the rows from Procurement, Standards and Accounting & financial
+# reporting carry "risk insight back"; the limits the
 # sharing runs within; whether one team's reported risk may be shown to another; who receives insight;
 # whether a domain or team that did not report receives it; insight found wrong after it was shared.
 # See Open questions in capabilities/risk-insight-sharing.md.

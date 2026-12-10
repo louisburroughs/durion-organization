@@ -31,11 +31,11 @@ Promises the corporation that its own continuity plan for loss of people, fundin
 
 | Input | Kind of fact | From (subdomain or role) | Personal data | Needed? |
 | --- | --- | --- | --- | --- |
-| The accepted supplier risk assessment, and the exit plan where one exists | The assessed risk of losing a vendor the corporation or every product depends on | Procurement (Shared Operations); supplier risk and exit planning. Open: no context-map row carries it (entry, open question 3) | no | in `mgmt:journey/supplier-exit`, always; otherwise when supplier risk has changed |
+| The accepted supplier risk assessment, and the exit plan where one exists | The assessed risk of losing a vendor the corporation or every product depends on | Procurement (Shared Operations); supplier risk and exit planning, on the row "Enterprise risk and Procurement (both ways)", which carries the accepted supplier risk assessment back and the continuity-plan check before an exit (Shared Operations 5 and 8) | no | in `mgmt:journey/supplier-exit`, always; otherwise when supplier risk has changed |
 | The financial exposure | Funding gaps and commitments the cash forecast shows, in Finance's terms | Capital planning (context-map row "Financial exposure"; cross-domain contract `capital-planning-to-enterprise-risk-financial-exposure`) | no | when the plan is prepared or revised |
 | The approved product backup and recovery requirements | Which requirements Standards has approved | Standards (Shared Operations). Open: no context-map row | no | when the plan is prepared or revised |
 | The emergency access arrangements | Which critical accounts are held for emergency access (never the credentials) | Workplace technology & support (Shared Operations). Open: no context-map row | no | when the plan is prepared or revised |
-| The Management Team's own key-person dependency | Which responsibilities in the Management Team depend on one person, by role | Management Team's key-person dependency management (journey stage 1). Open: whether it names people | open; treated as roles only (entry, open question 7) | when the plan is prepared or revised |
+| The Management Team's own key-person dependency | Which responsibilities in the Management Team depend on one person, by role | The Management Team's one approved risk report for the cycle, assembled by `mgmt:capability/team-risk-reporting` in its Project management (residual key-person dependency, from key-person dependency management, journey stage 1), through the enterprise risk register (guarantee 8; The Board, second confirmation cycle, C-14) | no: responsibilities only (steward survey Risk & Compliance 7) | when the plan is prepared or revised |
 | Risk scenarios and supplier exposure | The risks the plan addresses, from the enterprise risk register | Enterprise risk officer (same subdomain) | no | always |
 | A Product Team's recovery results | Whether a product's recovery met the approved requirements | Product Teams (`pt:journey/backup-and-recovery-assurance`, stage 8). Open: no context-map row | no | when reported |
 | What exercises of the plan showed | Findings of an exercise | Continuity plan exercising (same subdomain) | no | when an exercise has been held |
@@ -77,7 +77,7 @@ All codes are *new*, proposed in this run's notes, except the reused supplier ri
 | No plan, approved or drafted, exists | `mgmt.not-found.continuity-plan-not-found` | Nothing is returned as a plan | Has a plan drafted |
 | A draft is to be approved and who approves the plan is not set | `mgmt.undecided.continuity-plan-approver-not-set` | The approving role is the accountable role until it is set; the use is flagged | Stops and raises the open question (entry, open question 1) |
 | What the plan must hold, or how often it is reviewed, is needed | `mgmt.undecided.continuity-plan-content-not-defined` | Nothing is assumed as a required content or interval (guarantee 7) | Stops and raises the open question (entry, open question 2) |
-| An input reaches the plan over a link no context map records | `mgmt.undecided.continuity-input-link-not-agreed` | The input is kept as given and is not treated as agreed | Stops and raises the open question (entry, open question 3) |
+| An input reaches the plan over a link no context map records (today: the approved backup and recovery requirements from Standards, the emergency access arrangements from Workplace technology & support, a Product Team's recovery results; every team's continuity input now arrives in its approved report over a drawn row) | `mgmt.undecided.continuity-input-link-not-agreed` (narrowed; see open question 7) | The input is kept as given and is not treated as agreed | Stops and raises the open question (entry, open question 3) |
 | The plan is taken as a decision to exit a vendor, a declaration of emergency or a product's requirements | `mgmt.not-permitted.continuity-plan-is-not-a-decision` | Nothing is decided by the plan (guarantees 3, 4 and 6) | Takes the matter to the capability that decides it |
 | In the supplier-exit journey, no accepted supplier risk assessment exists for the vendor | `mgmt.not-ready.supplier-risk-assessment-not-accepted` (existing) | The vendor's loss is not put to the plan as assessed | Asks Procurement for the accepted assessment |
 
@@ -94,7 +94,7 @@ Edges to other capabilities of *Exiting or replacing a critical vendor* (`mgmt:j
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Supplier risk and exit planning (`mgmt:capability/supplier-risk-and-exit-planning`) | precedes | Corporate continuity planning | Stage 1 before stage 2. Precondition 2 rests on its acceptance, but no context-map row carries the assessment to Enterprise risk, so `requires` is not claimed until the link is agreed |
+| Supplier risk and exit planning (`mgmt:capability/supplier-risk-and-exit-planning`) | precedes | Corporate continuity planning | Stage 1 before stage 2. Precondition 2 rests on its acceptance, and the row Enterprise risk and Procurement now carries the assessment; `requires` is still not claimed, because precondition 2 holds only in the supplier-exit journey and a plan is also prepared without a vendor exit |
 | Corporate continuity planning | parallel_with | Enterprise risk register (`mgmt:capability/enterprise-risk-register`) | Both are used in stage 2, "Report to the enterprise risk register"; the Enterprise risk officer's risk scenarios feed the plan, and neither waits on the other in the journey |
 
 ## Links
@@ -109,7 +109,7 @@ Edges to other capabilities of *Exiting or replacing a critical vendor* (`mgmt:j
 
 1. Who approves the plan (entry, open question 1): the tool design names the Continuity and emergency coordinator as approver until it is set.
 2. What the plan must hold and how often it is reviewed (entry, open question 2).
-3. Supplier risk, backup and recovery requirements, emergency access and a Product Team's recovery results reach Enterprise risk over no context-map row (entry, open question 3). Until they do, the supplier risk edge stays `precedes`.
+3. Backup and recovery requirements (Standards), emergency access (Workplace technology & support) and a Product Team's recovery results reach Enterprise risk over no context-map row (entry, open question 3). Supplier risk now arrives on the row Enterprise risk and Procurement (Shared Operations 5 and 8).
 4. Whether and how the approved plan reaches the other teams and Brand & corporate communications (entry, open questions 4 and 5).
 5. What the continuity step adds to stage 2 of the supplier-exit journey: a revision of the plan for each vendor, or a check only (entry, open question 6).
 6. *Decided 7 December 2026 (steward survey Risk & Compliance 7):* key-person facts and other continuity input name responsibilities only (guarantee 8). The refusal of an input that names a person has no error code yet (steward-survey knock-on notes).

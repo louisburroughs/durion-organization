@@ -117,6 +117,8 @@ Edges to other capabilities of the journey *Allocating capital and funding envel
 | --- | --- | --- | --- |
 | Capital allocation (`mgmt:capability/capital-allocation`) | precedes | Board reporting | The allocation and envelopes are drafted at stage 4 and approved by the board at stage 5 (journey map). The board's approval is now decided (Finance & Investor Relations 2), so the funding envelope's recording `requires` the board's decision; the edge is for the graph |
 | Board reporting | precedes | Funding envelope accounting (`mgmt:capability/funding-envelope-accounting`) | Order only: approval at stage 5, recording of the envelopes in the books at stage 6 (journey map) |
+| Board reporting | precedes | New-hire intake (`mgmt:capability/new-hire-intake`) | Condition "only for a successor CEO or CTO appointed by the board"; not `requires` (Q-018) |
+| Board reporting | precedes | Escalated deadlock resolution (`mgmt:capability/escalated-deadlock-resolution`) | Only for a team's unresolved matter: the board's answer comes in here before `hand-over-outcome` returns it (guarantee 13; Q-086 option B). Same subdomain |
 
 No edge is reported between Board reporting and Consensus decision-making (`mgmt:capability/consensus-decision-making`), which share stage 5: the stage's gap leaves open whether one, the other or both apply, so neither `parallel_with` nor an order is shown by the sources.
 

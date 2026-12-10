@@ -16,6 +16,8 @@ sources:
   - ontologies/management/domain-models/context-map.md
   - ontologies/management/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
+  - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 9)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/ROUND-2-OUTCOME.md (Q-088)
 ---
 
 # Due diligence support: capability contract
@@ -41,6 +43,7 @@ Promises a prospective investor that a due diligence request is answered, and pr
 | The answer released | The information cleared for release that answers the request | Prospective investors (external party, through an anti-corruption layer) | Open: whether an answer may hold personal data (entry, open question 4) |
 | The drafted answer, for approval | The answer as found and drafted | Investor relations officer | Open, as above |
 | What was released, in the investor record | *Proposed:* shape only; what the record holds is not stated (entry, open question 6) | New investor relations | yes (the investor's identity) |
+| Financial diligence findings on the counterparty | The financial side only of the diligence Strategy leads: the counterparty's financial standing and the other financial findings the request asks for. It decides nothing about the transaction (Q-088) | Strategy, on the same row | no by kind; open where the counterparty is a person |
 
 ## Preconditions
 
@@ -99,7 +102,7 @@ No edge is reported to Disclosure policy (`mgmt:capability/disclosure-policy`, s
 
 ## Open questions
 
-1. Whether a counterparty's diligence in a company-level transaction is covered (entry, open question 1). Every operation stops on `mgmt.undecided.due-diligence-for-transaction-counterparty` for such a request until it is decided. *Settled beside it* (Strategy & Governance 9; open register 2, Confirmation 16): diligence Durion performs on the counterparty to a company-level transaction, as acquirer, is led from Strategy with this capability's support. `mgmt.undecided.acquirer-due-diligence` is no longer raised here. What the support consists of, and by which link Strategy asks for it, are not recorded, so no operation is designed for it yet.
+1. Whether a counterparty's diligence in a company-level transaction is covered (entry, open question 1). Every operation stops on `mgmt.undecided.due-diligence-for-transaction-counterparty` for such a request until it is decided. *Settled beside it* (Strategy & Governance 9; open register 2, Confirmation 16): diligence Durion performs on the counterparty to a company-level transaction, as acquirer, is led from Strategy with this capability's support. `mgmt.undecided.acquirer-due-diligence` is no longer raised here. *Settled* (second confirmation cycle, Q-088, 10 December 2026): the support is the financial side only; the request comes in from Strategy and the financial diligence findings go back to it on Management row 167, made two-way (Inputs and Outputs). No operation is designed for it yet, and no guarantee or scenario is written for it: the agreed wording names only the input and the output. Whether this capability also answers a counterparty's diligence on Durion stays open (above).
 2. Precondition 3 has no link that makes it true for New investor relations: the context map carries the disclosure policy to Existing investor relations only (entry, open question 2).
 3. Whether an undertaking of confidence comes first (entry, open question 3).
 4. Whether personal data may be in an answer (entry, open question 4). The personal-data cells follow from the answer.

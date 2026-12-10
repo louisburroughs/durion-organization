@@ -23,8 +23,9 @@
 # rules: mgmt:catalog/policy/corporate-buying-sits-in-procurement
 # Not covered, because undecided: what makes a vendor one every product depends on; which register holds the
 # signed copy when Corporate records keeping is also named; who signs and whether delegated limits apply; what
-# the Product Teams receive of the contract; a vendor's failure to perform and the point at which it becomes a
-# claim; the return of Durion's data at exit.
+# the Product Teams receive of the contract; the point at which a vendor's failure to perform becomes a claim;
+# the return of Durion's data at exit.
+# Decided by The Board, C-19 (10 December 2026): contract facts for a claim go to Disputes & claims.
 # See Open questions in capabilities/shared-vendor-contract-ownership.md.
 Feature: Shared vendor contract ownership
 
@@ -118,3 +119,9 @@ Feature: Shared vendor contract ownership
     When the old contract is to end
     Then the old contract stays held
     And it ends only when every product has switched or has an agreed fallback
+
+  Scenario: Contract facts for a shared vendor's claim go to Disputes & claims
+    Given an issue with a vendor every product depends on has become a claim
+    When the Corporate buyer hands it on
+    Then Disputes & claims receives the contract, its terms and the record of the issue
+    And Procurement decides nothing about the claim

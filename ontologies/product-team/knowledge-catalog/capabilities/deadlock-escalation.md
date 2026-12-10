@@ -25,6 +25,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
   - ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 7)
   - ontologies/management/domain-models/reviews/open-register-2/CONFIRMATIONS.md (points 6 and 16)
+  - ontologies/management/domain-models/reviews/open-register-2/confirm-apply/BOARD-ANSWERS.md (C-02, C-06, C-31)
 ---
 
 # Deadlock escalation

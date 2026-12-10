@@ -109,12 +109,17 @@ operations:
         personal_data: false
         required: conditional
         note: "Over row 42, after Enterprise risk's record-binding-decision-review (open register 2, mgmt2-042; contract guarantee 10)."
+      - fact: "A team's unresolved matter, for the board's answer"
+        from: "mgmt:subdomain/governance"
+        personal_data: true
+        required: conditional
+        note: "A matter a team still could not agree after an escalation's outcome, with each member's position, sent to Governance by the team (Q-087): from pt:operation/deadlock-escalation/hand-over-unresolved-matter (confirmed C-06), tech:operation/escalation-to-management/record-board-referral, or Business Support's Consensus decisions & escalation. Put to the board for its answer, not as a reserved-set approval (contract guarantee 12)."
     outputs:
       - fact: "The assembled board pack, for approval"
         to: "mgmt:role/corporate-secretary"
         personal_data: false
     preconditions: [1, 2, 3]
-    guarantees: [2, 6, 7, 9, 10, 11]
+    guarantees: [2, 6, 7, 9, 10, 11, 12]
     errors:
       - "mgmt.undecided.board-pack-with-reporting-missing"
       - "mgmt.not-permitted.matter-not-reserved-to-board"
@@ -239,8 +244,16 @@ operations:
       - fact: "The board's decisions, for the corporate record"
         to: "mgmt:subdomain/governance"
         personal_data: false
+      - fact: "The board's answer on a team's unresolved matter"
+        to: "mgmt:subdomain/governance"
+        personal_data: true
+        note: "For mgmt:operation/escalated-deadlock-resolution/hand-over-outcome, which returns it to the team; it binds the team (The Board, C-02; Q-086 option B; contract guarantee 13)."
+      - fact: "The board's appointment of a successor CEO or CTO"
+        to: "mgmt:subdomain/talent-acquisition"
+        personal_data: true
+        note: "Only for a successor CEO or CTO appointed by the board, for new-hire intake, on drawn row 168 (Q-018; contract guarantee 11). No event is named yet; the id is Governance's to name."
     preconditions: [3]
-    guarantees: [3, 4, 6]
+    guarantees: [3, 4, 6, 11, 13]
     errors:
       - "mgmt.not-ready.board-decision-not-given"
       - "mgmt.declined.board-approval-not-given"
@@ -310,6 +323,13 @@ events:
     personal_data: false
     cross_domain_contract: "mgmt:catalog/contract/enterprise-risk-to-governance-risk-appetite-reporting"
     counterpart: "mgmt:subdomain/enterprise-risk"
+    operation: "mgmt:operation/board-reporting/propose-board-pack"
+  - id: "pt:event/deadlock-escalation/unresolved-matter-handed-over"
+    direction: consumes
+    fact: "A matter the team still could not agree after an escalation's outcome, with each member's position, sent to Governance for the board"
+    personal_data: true
+    cross_domain_contract: "pt:catalog/contract/consensus-decisions-escalation-to-governance-escalations"
+    counterpart: "pt:subdomain/consensus-decisions-escalation"
     operation: "mgmt:operation/board-reporting/propose-board-pack"
 
 open_questions:

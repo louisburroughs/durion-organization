@@ -48,7 +48,7 @@ The request is answered with information cleared for release, or the request is 
 Settled by a map or a catalog entry:
 
 - Information not approved under the disclosure policy does not leave the company; internal plans and the portfolio model are never exposed directly (Management context map, section 2, "ACL: disclosure gate").
-- Diligence Durion performs on a target, as acquirer: *settled* (Strategy & Governance 9): counterparty diligence is led from Strategy with this capability's support. What the support consists of is not recorded; `mgmt.undecided.acquirer-due-diligence` is retired (open register 2, Confirmation 16).
+- Diligence Durion performs on a target, as acquirer: *settled* (Strategy & Governance 9): counterparty diligence is led from Strategy with this capability's support. `mgmt.undecided.acquirer-due-diligence` is retired (open register 2, Confirmation 16). What the support consists of is *settled* (second confirmation cycle, Q-088, 10 December 2026): the financial side only. In, from Strategy: the request (the counterparty, the transaction or product sale, the financial questions, and when); back to Strategy: financial diligence findings on the counterparty, on Management row 167 made two-way.
 
 Not settled; each is an open question:
 

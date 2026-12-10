@@ -197,7 +197,7 @@ events: []
 open_questions:
   - "No event is defined: no cross-domain contract exists for the external-party row 'research partnerships', and everything it carries is open (contract open question 4)."
   - "The mode is human-only, so no AI agent may call an operation; the graph's secondary mode (AI-assisted preparation of material and follow-ups) has no operation here, and where that preparation happens is not recorded."
-  - "No operation asks Contract support for a research agreement or the Management Team for its agreement, though both are needed before anything is shared (Talent Development 11): no context-map row carries either (contract open questions 2 and 3)."
+  - "No operation asks Contract support for a research agreement or Strategy for the Management Team's agreement, though both are needed before anything is shared (Talent Development 11). The two rows are agreed (Q-084) but not yet drawn, and no cross-domain contract or event ids exist for them; a request command and its events are to be designed once the rows and contracts exist (contract open questions 2 and 3)."
   - "No operation tells a university anything about graduates: a university graduates are hired from is a separate kind of party, handled in Talent Development (Experimentation & Innovation 11)."
   - "No operation closes or renews a partnership or handles a partner's withdrawal: nothing is recorded (contract open question 5)."
   - "No review of the personal-data flags by Data Management & Security has been done."

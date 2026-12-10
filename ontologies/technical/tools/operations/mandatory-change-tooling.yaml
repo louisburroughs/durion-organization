@@ -36,7 +36,7 @@ operations:
         from: "mgmt:subdomain/shared-services-management"
         personal_data: false
         required: always
-        note: "Open: no context-map row carries it to CI/CD practices & pipeline tooling (contract open question 4)."
+        note: "Open: no context-map row carries it to CI/CD practices & pipeline tooling (contract open question 4; tech.undecided.mandatory-change-tooling-route, narrowed to this inward half by open register 2, Q-126)."
       - fact: "The method for the change"
         from: "tech:subdomain/technology-portability-migration-methods"
         personal_data: false
@@ -206,8 +206,9 @@ operations:
       Use it when the tooling for a declared change cannot be ready by its fixed date. An AI agent may
       prepare the notice; a Pipeline tooling engineer approves it before it is sent.
     when_not_to_use: >-
-      It makes available no unapproved tooling to save time, decides nothing about what gives way (that is
-      Shared services management's) and binds no team to the tooling.
+      It makes available no unapproved tooling to save time, decides nothing about what gives way (the
+      Management Team decides by consensus: the date, never when set by law; the scope; or teams proceed
+      with their own method or proof; The Board's answer C-16) and binds no team to the tooling.
     inputs:
       - fact: "The declared mandatory change and its fixed date"
         from: "mgmt:subdomain/shared-services-management"

@@ -22,6 +22,9 @@
 #          then to sourcing if no candidate is left; the hand-over triggers a direct transfer of the applicant record
 #          from Candidate screening support to Human Resources; Business Support takes no part in the selection, and
 #          any reference check is part of the team's selection.
+# Decided 10 December 2026 (open-register-2/confirm-apply/ROUND-2-OUTCOME.md Q-112 and Q-113; BOARD-ANSWERS.md C-06):
+#          screening and training start only on the team's own request; Candidate screening support is told that a
+#          hiring has ended, the vacancy only, once the person is taken on or the vacancy is withdrawn.
 # Common versions this capability fills: mgmt:catalog/specification/common-member-selection and
 #          mgmt:catalog/specification/common-hiring-within-corporate-procedures.
 Feature: Member selection and hiring
@@ -103,3 +106,20 @@ Feature: Member selection and hiring
     When the Membership coordinator hands the selected hire over to the Management Team
     Then the hand-over carries the selected person's identity and the vacancy, and no applicant record
     And the hand-over triggers a direct transfer of that person's applicant record from Candidate screening support to Human Resources
+
+  # Open register 2, Q-112 (10 December 2026); People Enablement 1.
+  Scenario: Screening starts only on the team's request
+    Given the team has opened a vacancy
+    And the team has not asked for preliminary screening
+    When the team prepares its selection
+    Then no screening is done for the vacancy
+    And the selection goes ahead without it
+
+  # Open register 2, Q-113; The Board's answer C-06 (10 December 2026).
+  Scenario: Candidate screening support is told only that the hiring has ended
+    Given the team handed a selected hire over to the Management Team
+    And the employee has been handed back to the team on the first day
+    When the team records that the hiring has ended
+    Then Candidate screening support is told that the hiring for the vacancy has ended
+    And it is told nothing about any candidate
+    And nothing is told at the hand-over or on an approval at intake alone
