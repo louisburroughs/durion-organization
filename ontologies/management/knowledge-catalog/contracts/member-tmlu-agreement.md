@@ -21,6 +21,9 @@ sources:
   - ontologies/business-support/domain-models/journey-map.md
   - ontologies/management/knowledge-graph/graph.yaml
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-035)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-016)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-067)
+  - mgmt:catalog/contract/member-tmlu-record-keeping
 ---
 
 # Member TMLU agreement: capability contract
@@ -34,17 +37,17 @@ Promises a Management Team member and the rest of the team that, if the proposal
 | That Management Team members have TMLUs | Whether the operating model's proposal is ratified | Open: no source says where the ratification is recorded (Governance keeps the TMLU procedures) | no | always |
 | The member whose TMLU is agreed | That the person is a member of the Management Team | Membership & hiring (Management Team), same domain | yes; held in Membership & hiring | always |
 | The member's allocated responsibilities | Which responsibilities the member holds | Responsibilities & TMLUs (`mgmt:capability/responsibility-allocation`) | yes; the team's own record | Open: the journeys put allocation beside or before the TMLU; no source makes it a condition |
-| The needs the TMLU must cover | What was identified with the team | TMLU facilitation, Business Support (`bss:capability/tmlu-needs-identification`; journey stage 1). No context-map row (open question 2) | yes | Open |
+| The needs the TMLU must cover | What was identified with the team | TMLU facilitation, Business Support (`bss:capability/tmlu-needs-identification`; journey stage 1), over the context-map row "TMLU facilitation" to Responsibilities & TMLUs, advice only and no approval (open question 2) | yes | Open |
 | The commitments the member proposes | What the member proposes to contribute | The member concerned, in person | yes; held in the team's own TMLU records | always |
 | The rest of the team's side | What the team's members expect of the commitments | The team's members, in person | yes | always |
 | The TMLU procedures | The procedures a TMLU follows; content not recorded | Governance (`mgmt:capability/tmlu-procedure-stewardship`). No context-map row brings them to this subdomain (open question 3) | no | Open |
-| Facilitation of the conversation | That a TMLU facilitator supports it | TMLU facilitation, Business Support (graph, "facilitation of TMLU conversations"). No context-map row (open question 2) | no | Open; never a condition |
+| Facilitation of the conversation | That a TMLU facilitator supports it | TMLU facilitation, Business Support (graph, "facilitation of TMLU conversations"), over the context-map row "TMLU facilitation", advice only and no approval (open question 2) | no | Open; never a condition |
 
 ## Outputs
 
 | Output | Kind of fact | To (subdomain or role) | Personal data |
 | --- | --- | --- | --- |
-| The agreed TMLU | What the member and the rest of the team have agreed as the member's commitments | Responsibilities & TMLUs, the team's own TMLU records. Open: how the team keeps them (open question 1) | yes; never leaves the team's own TMLU records, except the original for a case that leads to termination, which is Governance's |
+| The agreed TMLU | What the member and the rest of the team have agreed as the member's commitments | Responsibilities & TMLUs, the team's own TMLU records, kept by [Member TMLU record keeping](member-tmlu-record-keeping.md) (open question 1) | yes; never leaves the team's own TMLU records, except the original for a case that leads to termination, which is kept in Governance |
 | That the member's TMLU is not yet agreed, under negotiation, or agreed | A fact about the TMLU, never its content | Management Team responsibilities steward; Management Team work coordinator (Project management, "source of members' responsibilities and commitments", graph) | yes |
 | A draft of commitments, or a flag that a term is stale | A draft, binding nobody | The member and the team's members | yes; stays in the team's own TMLU records |
 

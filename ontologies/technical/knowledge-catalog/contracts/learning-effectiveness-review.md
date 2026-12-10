@@ -23,6 +23,8 @@ sources:
   - ontologies/technical/domain-models/journey-map.md
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development 8)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-038)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-042)
+  - tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback
 ---
 
 # Learning effectiveness review: capability contract
@@ -52,6 +54,7 @@ Promises a member in development, the Mentor and development planning that a mem
 | A proposed adjustment, awaiting approval | A change to the learning approach for the member: the mentoring approach, the choice of experiments, the pairing, training, or a revision of the plan | Mentor (role) and the member | yes |
 | The approved adjustment | The change to the learning approach, as approved | Mentor (role); Mentoring & skill growth (Mentor matching for a new pairing); Onboarding & capability assessment (Development planning for a revision) | yes |
 | The collected member feedback | The members' feedback on the team's talent practices, collected (bss-038) | Used at stage 2 of `tech:journey/talent-practice-review`; Talent pathway steward (role) | yes |
+| Technical Team's aggregated feedback on the materials and training | The part of the collected feedback that is about Business Support's people-practice materials and training, aggregated: no member names and no assessment, development-plan or coaching content (bss2-042) | People-practice training & materials (Business Support Team; `bss:capability/people-practice-materials-feedback`), under `tech:catalog/contract/mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback`; its context-map row is proposed, not yet drawn | no |
 
 ## Preconditions
 
@@ -69,6 +72,7 @@ Promises a member in development, the Mentor and development planning that a mem
 5. Nothing said in Business Support coaching is asked for or used ("What a member says in Business Support coaching is not used in the review"; `bss:catalog/policy/coaching-content-stays-behind-confidentiality-wall`).
 6. A finding or an adjustment never makes, changes or ends the member's employment or placement, sets no published role and no base pay, and is not a readiness finding (fourth scenario).
 7. The Technical Team's own member feedback on its talent practices is collected here and not in a capability of Business Support; collecting it judges no member, changes no plan and is not a progress finding ("Member feedback is collected here"; bss-038).
+8. Only feedback on Business Support's people-practice materials and training is handed to People-practice training & materials, aggregated, with no member names and no assessment, development-plan or coaching content; feedback on a member's own development stays in the Technical Team. The hand-over is feedback, not a gate ("Feedback on Business Support's materials is handed over aggregated"; bss2-042).
 
 ## Error behaviour
 
@@ -86,6 +90,7 @@ Promises a member in development, the Mentor and development planning that a mem
 | A check is asked for and no rule says when one is due, or what counts as showing the planned growth | `tech.undecided.progress-review-measure-not-defined` | Open | Stops and raises the open question (entry, open questions 2 and 3) |
 | Reasons why growth stalled are to be recorded, and no rule says what may be recorded of confidential conversations | `tech.undecided.stalled-growth-record-not-defined` | Nothing of the conversations is recorded on an assumption | Stops and raises the open question (entry, open question 5) |
 | The member disagrees with the finding | `tech.undecided.progress-finding-disputed` | The finding stands as recorded | Stops and raises the open question (entry, open question 6) |
+| Feedback to be handed to Business Support names a member, carries assessment, development-plan, progress-finding or coaching content, or is about a member's own development | `tech.declined.outside-learning-effectiveness-review` | Nothing crosses (guarantee 8) | Aggregates the feedback and keeps only what is about Business Support's materials and training |
 | The member or the Mentor leaves, or the placement ends, during the review | `tech.withdrawn.person-left-during-development` (existing) | Open; guarantee 6 still holds | Open (`tech:journey/departure-during-development`) |
 
 ## Rules enforced
@@ -115,7 +120,7 @@ No edge is reported to Business Support's coaching (stage 3): the review uses no
 - Specification: [`../specifications/learning-effectiveness-review.feature`](../specifications/learning-effectiveness-review.feature)
 - Rules: [`coaching-content-stays-behind-confidentiality-wall`](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md), [`only-management-ends-employment`](../../../management/knowledge-catalog/invariants/only-management-ends-employment.md), [`published-roles-and-base-pay`](../../../management/knowledge-catalog/policies/published-roles-and-base-pay.md)
 - Decisions: Technical steward survey, 7 December 2026, Talent Development 8 (who agrees an adjustment and a plan revision).
-- Cross-domain contracts it relies on: none. Its inputs and outputs stay inside Talent Development, whose subdomains may share a model; coaching does not reach it.
+- Cross-domain contracts it relies on: [`mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback.md`](mentoring-skill-growth-to-people-practice-training-materials-materials-and-training-feedback.md) (draft, open register 2, bss2-042), for the aggregated feedback on Business Support's materials only. Its other inputs and outputs stay inside Talent Development, whose subdomains may share a model; coaching does not reach it.
 
 ## Open questions
 

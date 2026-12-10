@@ -9,6 +9,8 @@
 # alone. No operation resolves an issue, none holds the content of coaching, and none
 # makes the outcome of an escalation the team's decision.
 
+# Source: ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+
 id: "pt:tools/operations/deadlock-escalation"
 status: draft
 steward: TBD
@@ -132,12 +134,13 @@ operations:
     purpose: "Record what the Management Team returned on an escalated issue and route it back to the team."
     kind: command
     when_to_use: >-
-      Use it when the Management Team has given its outcome on an issue the team escalated. For a hiring
-      decision the outcome is recorded as direction, and the matter goes back to the team's own consensus.
+      Use it when the Management Team has given its outcome on an issue the team escalated. The outcome is
+      recorded as direction, and the matter goes back to the team's own consensus: for a hiring decision and
+      for any other matter, binding only on a reserved matter (Management Strategy & Governance 6).
     when_not_to_use: >-
-      Never to record the outcome as the team's decision on a hiring matter, to open a vacancy or to hand
-      anybody over for employment. It does not record a decision of the team: that is Team decision record.
-      It does not cover the team resolving the issue itself after escalating: that handling is not decided.
+      Never to record the outcome as the team's decision on a matter that is not reserved, to open a vacancy
+      or to hand anybody over for employment. It does not record a decision of the team: that is Team decision
+      record. It does not cover the team resolving the issue itself after escalating: that handling is not decided.
     inputs:
       - fact: "What the Management Team returns on the escalated issue"
         from: "mgmt:subdomain/governance"
@@ -145,7 +148,7 @@ operations:
         required: always
         note: "Personal data depends on the matter."
     outputs:
-      - fact: "For a hiring decision, direction to the team; for any other matter, open"
+      - fact: "Direction that returns the matter to the team, binding only on a reserved matter"
         to: "pt:subdomain/consensus-decisions-escalation"
         personal_data: true
     preconditions: []
@@ -153,7 +156,6 @@ operations:
     errors:
       - "pt.not-found.no-escalated-issue"
       - "pt.declined.escalation-outcome-not-the-teams-decision"
-      - "pt.undecided.escalation-outcome-for-other-matters"
       - "pt.withdrawn.escalated-issue-resolved-in-team"
     permission: "pt:permission/deadlock-escalation/record-escalation-outcome"
     callers:

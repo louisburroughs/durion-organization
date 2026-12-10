@@ -6,7 +6,7 @@ id: "mgmt:tools/operations/shared-vendor-contract-ownership"
 status: draft
 steward: TBD
 version: 0.1.0
-# Changed by ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (mgmt2-051).
+# Changed by ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051, W row).
 
 capability: "mgmt:capability/shared-vendor-contract-ownership"
 contract: "mgmt:catalog/contract/shared-vendor-contract-ownership"

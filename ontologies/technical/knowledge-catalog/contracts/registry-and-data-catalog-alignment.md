@@ -34,8 +34,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 | --- | --- | --- | --- | --- |
 | The registry entry | A registered model with its governing team and scope of meaning | Shared semantic model registry (Semantic model registration, same subdomain) | no | always |
 | The data catalog entry | What the business data asset means and where it lives | Data governance & stewardship, Business Support (Data catalog maintenance; row "data catalog, stewardship") | no (a marking of personal data names a kind of data, not a person) | always |
-| The registry's knowledge format | The format registry entries are written in | Ontology engineering methods (Ontology methodologist's contribution) and the specification bodies (row "knowledge formats", through an anti-corruption layer). Open: not recorded (open question 2) | no | open |
-| The data catalog format | The format catalog entries are written in | Data governance & stewardship, Business Support. Open: not recorded (`bss.undecided.data-catalog-format`; open question 2) | no | open |
+| The fields the comparison uses | The fields both sides expose and share: identifier, label, meaning, owner, status. The registry exposes identifier, label, meaning, owning side, data asset reference and status; the data catalog exposes asset id, label, meaning, location, owning subdomain, classification, personal-data marking and status. No storage format is set by the contracts (decided 10 December 2026, open-register-2 tech2-052) | Shared semantic model registry; Data governance & stewardship, Business Support (row "data catalog, stewardship") | no | always |
 | The curator's approval or decline | Whether a proposed alignment of the registry goes ahead | Semantic registry curator | no | for each proposed alignment |
 | That a data asset was retired | That an asset the data catalog recorded has been retired | Data governance & stewardship, Business Support (row "data catalog, stewardship"; `bss:journey/business-data-asset-onboarding`, stage 7) | no | when an asset is retired; it triggers a comparison (Knowledge Engineering 5) |
 
@@ -52,7 +51,7 @@ Promises the Semantic registry curator and Business Support's Data steward that 
 
 1. The model is in the registry (Semantic model registration, `tech:catalog/contract/semantic-model-registration`, guarantee 1; scenario "The registry entry and the data catalog entry for an asset are compared and differences are listed", Given).
 2. The asset has a data catalog entry (Data catalog maintenance, `bss:catalog/contract/data-catalog-maintenance`, guarantee 1; same scenario, Given).
-3. The knowledge formats of the registry and the data catalog are known. Open: neither is recorded (open question 2).
+3. Both sides expose those fields (identifier, label, meaning, owner, status; input "The fields the comparison uses"; open-register-2 tech2-052).
 4. For a proposed alignment to take effect: the Semantic registry curator has approved it (scenario "A proposed alignment of the registry changes nothing until the Semantic registry curator approves it"; graph mode, candidate).
 
 ## Guarantees
@@ -74,8 +73,7 @@ Codes marked (new) are reported in the run's notes for `errors.md`.
 | --- | --- | --- | --- |
 | The model is not in the registry | `tech.not-found.registered-model-not-found` (existing) | Nothing is compared (precondition 1) | Registers the model first, or raises open question 4 when none was offered |
 | The asset has no data catalog entry | `bss.not-found.data-asset-not-in-catalog` (existing, Business Support) | Nothing is compared (precondition 2) | Waits for Data catalog maintenance to record the entry |
-| The registry's knowledge format is needed and not recorded | `tech.undecided.registry-knowledge-format-not-defined` (new) | Nothing is reported as conforming | Stop and raise the open question (open question 2) |
-| The data catalog's format is needed and not recorded | `bss.undecided.data-catalog-format` (existing, Business Support) | Nothing is reported as conforming | Stop and raise the open question (open question 2) |
+| One side does not expose a field the comparison uses (precondition 3) | `tech.not-ready.alignment-fields-not-exposed` (new, open-register-2 tech2-052) | Nothing is compared on the missing field and nothing is reported as agreeing on it | Asks the side that lacks the field to expose it |
 | A proposed alignment is relied on before the curator has approved it | `tech.not-ready.registry-alignment-not-approved` (new) | The registry entry is unchanged (guarantee 2) | Puts it to the Semantic registry curator |
 | The curator declines a proposed alignment | `tech.declined.registry-alignment-not-accepted` (new) | The registry entry is unchanged; the difference stays listed (guarantee 3) | Changes the proposal, or leaves the difference listed |
 | An approval or decline names a proposed alignment that does not exist | `tech.not-found.registry-alignment-proposal-not-found` (new) | Nothing is changed | Checks which proposal is meant |

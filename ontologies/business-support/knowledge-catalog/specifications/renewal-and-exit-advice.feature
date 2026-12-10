@@ -10,7 +10,8 @@
 #          bss:catalog/contract/contract-obligation-advice (guarantee 2), pt:catalog/contract/team-vendor-management (guarantee 4),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Procurement Advisory 3, 8 and 10),
 #          ontologies/product-team/domain-models/decisions-steward-survey.md (Finance 15),
-#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051, bss-086, bss-091)
+#          ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (bss-051, bss-086, bss-091),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-052)
 # How long before the notice date the warning is given is not recorded; the last scenario does not state it.
 # rules: bss:catalog/policy/procurement-advice-is-advisory, bss:catalog/policy/legal-advice-from-third-party-expert-service
 # Roles named here are candidates from the knowledge graph. Scenarios cover only what recorded sources settle.

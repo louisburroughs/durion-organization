@@ -27,6 +27,8 @@ sources:
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 10)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Team Management 12)
   - ontologies/technical/domain-models/decisions-steward-survey.md (Talent Development other 12)
+  - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 20)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (tech2-017)
 ---
 
 # TMLU review: capability contract
@@ -73,6 +75,7 @@ Promises a Technical Team member and the team that the member's TMLU is reviewed
 6. Where Business Support's TMLU facilitator supports a review, Business Support holds no TMLU record and no record of the review (`bss:catalog/policy/tmlu-facilitation-holds-no-tmlu-record`). No scenario: facilitation is not a stage of the advancement journey.
 7. After a raised shortfall the review takes evidence of delivered work from Project management, and if the recorded status behind it later proves wrong the review is reopened and the member told ("A review after a raised shortfall takes evidence of delivered work from Project management"; "Evidence later found wrong reopens the review"; Team Management 12).
 8. A TMLU agreed before the TMLU procedures were in force stands, and is reviewed against them at its next review ("A TMLU agreed before the TMLU procedures were in force is reviewed against them at its next review"; Team Management 9).
+9. A renegotiation after a held review needs the agreement of those affected (the member and affected colleagues), recorded in `tech:capability/tmlu-record-keeping`, with whole-team consensus only for a dispute; a dispute the team cannot settle follows the Technical route: Business Support's consensus facilitation, then Governance (a subdomain of the Management Team), back to the team, which must then agree itself, then The Board with each member's position ("A renegotiation after a held review needs the agreement of those affected"; open register 2, tech2-017; conflict 20; Team Management 1 and 3; open register tech-066). The Technical Team keeps this rule; Business Support's rule for its own members (bss-118) does not apply (Board answer 8).
 
 ## Error behaviour
 
@@ -133,7 +136,7 @@ No edge to `tech:capability/consensus-decision-making` (stage 2): whether the te
 3. Whether the review may itself revise a TMLU (graph description "revising it"; `tech:journey/long-absence-cover`, stage 4, has no negotiation and no team agreement), against the TMLU record keeping contract, which records only an agreed TMLU.
 4. Whether the review waits for the pay and reward decision (stage 4).
 5. Who takes part in the review conversation, who may ask for a review, and how its result is reached. For the TMLU procedures, which are not in a catalog.
-6. What follows when the member disagrees with the result, and when a review that shows commitments not met becomes a shortfall (`tech:journey/tmlu-commitment-shortfall`). A shortfall is raised by a member or the team, not by tracking (Team Management 12).
+6. What follows when the member disagrees with the result, and when a review that shows commitments not met becomes a shortfall (`tech:journey/tmlu-commitment-shortfall`). A shortfall is raised by a member or the team, not by tracking (Team Management 12). A dispute in the renegotiation that follows a held review is settled (guarantee 9; open register 2, tech2-017); whether a disagreement with the result itself is such a dispute is not stated.
 7. The review interval: set by Management's TMLU procedures, not stated. Governance tells each team's Responsibilities & TMLUs of the procedures directly (Team Management 10); the context-map row is not yet added.
 8. What an AI agent may read to gather evidence (TMLU record keeping contract, open question 3). Who in the team reads the content of a member's TMLU is settled: only the member, the affected colleagues and whoever holds the TMLU record in Responsibilities & TMLUs (Talent Development other 12; the role is parked, Management open question 7).
 9. No context-map row carries Business Support's review facilitation to the Technical Team (the Business Support map's row "TMLU negotiation & reviews" is with Product Teams only), the TMLU procedures from Governance, or a recognised advancement from Advancement & transfer pathways. The first two are decided (Team Management 9 and 10) and wait for pass 2; the third is open.

@@ -52,10 +52,12 @@ operations:
       roles:
         - "pt:role/tmlu-steward"
         - "bss:role/bss-tmlu-record-keeper"
+        - "tech:role/tmlu-steward"
+        - "mgmt:role/management-responsibilities-steward"
       ai_agent: with_person
       on_behalf_of: required
     open: true
-    open_note: "What may be recorded of a request at intake is open (contract open question 1); requests from the Technical and Management Teams are open (contract open question 6), so no caller is defined for them. The Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
+    open_note: "What may be recorded of a request at intake is open (contract open question 1). Requests from the Technical and Management Teams arrive on the row TMLU facilitation to Responsibilities & TMLUs (decisions row bss-065; contract open question 6, closed); callers are candidate roles. The Business Support Team's own case is settled (steward survey, Coaching & Advice 6)."
 
   - id: "bss:operation/tmlu-commitment-negotiation-support/propose-wording-options"
     purpose: "Offer the member and the team options for how a commitment could be worded."
@@ -132,7 +134,7 @@ operations:
       ai_agent: none
       on_behalf_of: required
     open: true
-    open_note: "What the record of a facilitation may hold is open (contract open question 4). A negotiation without agreement records nothing and goes to consensus facilitation (steward survey, Coaching & Advice 1 and 12)."
+    open_note: "What the record of a facilitation may hold is open (contract open question 4). A negotiation without agreement records nothing and goes to consensus facilitation (steward survey, Coaching & Advice 1 and 12); a Business Support Team member's renegotiation after a held review needs the consensus of the member and the team and, failing it, goes to mediation by a Coaching & Advice member, then Governance (bss-118; Board answer 8, open register 2, tech2-017)."
 
   - id: "bss:operation/tmlu-commitment-negotiation-support/read-facilitation-status"
     purpose: "See whether a facilitation the team asked for has been received, is under way or has ended."
@@ -181,6 +183,6 @@ open_questions:
   - "How a request for TMLU facilitation arrives, and what intake may record of a confidential service, is not decided (contract open question 1)."
   - "The TMLU procedures are not recorded, so precondition 3 can be checked only as received (contract open question 3)."
   - "What an engagement note may hold without being a TMLU record is not stated; no operation stores anything said (contract open question 4)."
-  - "No context-map row carries TMLU facilitation to the Technical or Management Teams, so no caller, contract or event is defined for them (contract open question 6). The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6)."
+  - "The context-map rows carry TMLU facilitation to the Technical and Management Teams (decisions row bss-065; contract open question 6, closed); no cross-domain contract is written for them yet, so the event goes to Product Teams only. The Business Support Team's own case proceeds (steward survey, Coaching & Advice 6)."
   - "No cross-domain contract carries the TMLU procedures from Governance; it is Governance's to write."
   - "What AI may be given of a negotiation, and any law on AI use in employment matters, is not in the repository (contract open question 8)."

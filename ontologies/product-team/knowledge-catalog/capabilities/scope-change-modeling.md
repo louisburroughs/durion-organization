@@ -24,7 +24,7 @@ sources:
 
 # Scope change modeling
 
-Reworking the product's domain model first, when the roadmap changes the scope of an existing product. (Reworded 9 December 2026, open register pt-078, to Product Evolution 2: Scope change modeling stays for changes to an existing product; a new product idea's ontology outline is drafted in Strategic domain modeling. The graph description still says "or a new ontology is proposed" until the Product Team steward rewords it.)
+Reworking the product's domain model first, when the roadmap changes the scope of an existing product. (Reworded 9 December 2026, open register pt-078, to Product Evolution 2: Scope change modeling stays for changes to an existing product; a new product idea's ontology outline is drafted in Strategic domain modeling. The graph description was reworded to match by the Product Team steward, open register 2, pt2-009.)
 
 This is a candidate capability (`props.status: candidate`, `basis: proposal` in the graph). Nothing in this entry is agreed until its steward approves it.
 
@@ -44,7 +44,7 @@ Both rows cross between two domains of the team, so only agreed messages cross. 
 Candidates from the graph. None is agreed.
 
 - **Accountable:** Domain modeler (`pt:role/domain-modeler`): "Responsibility for the product's strategic domain model: its subdomains, bounded contexts and the relationships between them, kept consistent with the product ontology guidelines."
-- **Contributing:** Venture proposer (`pt:role/venture-proposer`): "Proposed ontology of a new product as a starting model" (the edge was removed under Product Evolution 2, open register pt-078). Catalog steward (`pt:role/catalog-steward`): "Impact of the reworked model on catalog entries".
+- **Contributing:** Catalog steward (`pt:role/catalog-steward`): "Impact of the reworked model on catalog entries".
 - **In the journeys:** `pt:journey/product-scope-change`, stage 2, names the Domain modeler and the Catalog steward; `pt:journey/scope-change-remodeling`, stage 2, names the Domain modeler, the Contract and tool curator (`pt:role/contract-and-tool-curator`) and the Product engineer (`pt:role/product-engineer`). The last two have no graph edge to this capability; they contribute to Bounded context mapping, used at the same stage (open question 7).
 
 ## How it is done

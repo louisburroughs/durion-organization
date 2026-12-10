@@ -17,6 +17,7 @@ sources:
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Customer Experience 10)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-002)
 ---
 
 # Support launch readiness confirmation: capability contract
@@ -62,11 +63,11 @@ Promises Product launch coordination (Go-to-Market), through `pt:journey/release
 
 ## Related capabilities
 
-Proposed; in the graph notes (open register, pt-109).
+Decided (open register 2, pt2-002).
 
 | This capability | Edge | Other capability | Why |
 | --- | --- | --- | --- |
-| Support service design (`pt:capability/support-service-design`) | precedes | Support launch readiness confirmation | The design is agreed before readiness is confirmed; stage 3 uses both |
+| Support service design (`pt:capability/support-service-design`) | precedes | Support launch readiness confirmation | The design is agreed before readiness is confirmed; stage 3 uses both. Mere order: an unagreed design gives not ready (`pt.not-ready.support-service-design-not-agreed`, guarantee 2), not a failed precondition, so `requires` is not used |
 
 ## Links
 

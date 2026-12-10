@@ -24,6 +24,7 @@ sources:
   - bss:catalog/specification/budget-and-limit-guidance
   - bss:catalog/contract/budget-and-limit-guidance
   - bss:catalog/policy/procurement-advice-is-advisory
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (bss2-051)
 ---
 
 # Sourcing & purchasing advice to Purchasing & outside services, sourcing and vendor advice: cross-domain contract
@@ -47,7 +48,7 @@ Sourcing & purchasing advice (Business Support Team, Procurement Advisory) owns 
 | --- | --- | --- | --- |
 | Budget and limit guidance | How the team's planned buying fits within its budget and within the published outside-buying limits; when it does not fit the budget, a pointer to Financial Advisory's alternatives | no | When the team has asked and stated its planned buying (capability contract, preconditions 1 and 2) |
 | Sourcing options, quote comparison and other sourcing advice | Open: their capabilities have no catalog entry yet | Open | Open |
-| Vendor advice | Open: the row names it, and it sits in Vendor management advice, a different subdomain from the one on this row (Open question 2) | Open | Open |
+| Vendor advice | Open: the row names it, and it sits in Vendor management advice, a different subdomain from the one on this row; supplier-risk guidance and the checklist cross on the row "Vendor management advice" instead (Open question 2) | Open | Open |
 
 ## Required
 
@@ -96,7 +97,7 @@ This is a **service** the team requests. It is never a routine approval gate: "A
 ## Open questions
 
 1. Both maps show the link as one-way, out to the team. The team's request and its planned buying travel the other way; whether the row should be two-way, as the financial advice row is, is not recorded.
-2. The row carries "vendor advice" but names only Sourcing & purchasing advice on the Business Support side; Vendor management advice has no row of its own to a Product Team. Which subdomain owns that part of this contract is not recorded.
+2. The row carries "vendor advice" but names only Sourcing & purchasing advice on the Business Support side. Vendor management advice has one row of its own to a Product Team, "Vendor management advice", for supplier-risk guidance and the checklist only (open register bss-022), realized by [`vendor-management-to-purchasing-outside-services-vendor-management-advice.md`](vendor-management-to-purchasing-outside-services-vendor-management-advice.md) (second open register bss2-051); this row is left as it is. Which subdomain owns the rest of the "vendor advice" part of this contract is not recorded.
 3. In *Setting the team's operating budget* the guidance serves the budget, which is drafted in Team budget & P&L; this row lands in Purchasing & outside services. Whether the guidance reaches the budget only through the team's own link "spend within budget", or needs a row of its own, is not recorded. Needs agreement from `pt-finance`.
 4. Whether a planned purchase can name an individual; if so, what is required is personal data.
 5. Sourcing options, quote comparison and vendor advice cross the same link; their part of the contract waits for their capability entries.

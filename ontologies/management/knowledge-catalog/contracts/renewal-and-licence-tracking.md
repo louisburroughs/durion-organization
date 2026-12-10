@@ -19,6 +19,7 @@ sources:
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 13)
   - ontologies/management/domain-models/decisions-steward-survey.md (Shared Operations 14)
   - ontologies/management/domain-models/reviews/survey-knock-on/conflicts/OUTCOME.md (conflict 25)
+  - ontologies/management/domain-models/reviews/open-register-2/register-management.md (mgmt2-051)
 ---
 
 # Renewal and licence tracking: capability contract

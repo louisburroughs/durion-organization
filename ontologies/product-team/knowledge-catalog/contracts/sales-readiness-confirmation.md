@@ -16,6 +16,8 @@ sources:
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 5)
   - ontologies/product-team/domain-models/decisions-steward-survey.md (Go-to-Market 10)
   - ontologies/management/domain-models/reviews/open-register/FINAL-SET.md (pt-109)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-030)
+  - ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-003)
 ---
 
 # Sales readiness confirmation: capability contract
@@ -77,11 +79,11 @@ Promises Product launch coordination, and the team that decides a launch, that s
 - Specification: [`../specifications/sales-readiness-confirmation.feature`](../specifications/sales-readiness-confirmation.feature)
 - Rules: [`../invariants/consensus-not-voting.md`](../invariants/consensus-not-voting.md)
 - Decisions: `ontologies/management/domain-models/reviews/open-register/FINAL-SET.md` (pt-109)
-- Cross-domain contracts it relies on: none; the acceptance of the hand-over crosses from Revenue collection & billing operations and no context-map row or contract carries it back yet.
+- Cross-domain contracts it relies on: none directly. The acceptance of the hand-over crosses from Revenue collection & billing operations to Billing service configuration on the row Pricing & subscriptions to Revenue collection & billing operations, widened to two-way (open register 2 pt2-030; the row is the cartographer's to redraw); this capability reads it inside Go-to-Market.
 
 ## Open questions
 
-1. What else makes sales ready beyond the accepted billing hand-over.
+1. What else makes sales ready beyond the accepted billing hand-over: the readiness criteria, policy content parked as pt2-021 (P) (open register 2 pt2-030, part 2).
 2. Which role confirms sales readiness (candidate: Account executive; a role question, parked).
-3. How the acceptance of the hand-over is carried back to the Product Team (context-map row and event).
-4. How a launch that does not sell is recognised.
+3. Settled (open register 2 pt2-030, part 1): the row Pricing & subscriptions to Revenue collection & billing operations is widened to two-way, carrying the acceptance of the hand-over (configured, or returned with reasons) back to `pt:capability/billing-service-configuration`, from which this capability reads it. No event is defined yet.
+4. How a launch that does not sell is recognised: **Proposal** (open register 2 pt2-030, part 3), not a decision: a launch sells when its release puts a new or changed plan or price on sale, marked when Product launch coordination takes the launch in; any other launch has no billing condition.

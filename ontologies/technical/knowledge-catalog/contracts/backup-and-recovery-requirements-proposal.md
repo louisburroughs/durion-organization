@@ -87,7 +87,7 @@ New codes are reported in the run notes; the others exist in `contracts/errors.m
 ## Rules enforced
 
 - `mgmt:catalog/policy/corporate-continuity-plan-sits-in-enterprise-risk` (points 1 and 2): guarantees 5 and 6, `tech.declined.product-backup-and-recovery-stays-with-team`, `tech.declined.continuity-plan-not-set-here`.
-- `bss:catalog/policy/security-policies-published-once-for-every-team`: the input "Security and privacy policies built into the draft"; taken as given.
+- `bss:catalog/policy/security-policies-published-once-for-every-team`: the policies built into the draft in Backup and recovery practice (open register 2, tech2-030); taken as given.
 - "Only approved standards are binding" (Technical domain map; no catalog entry): guarantee 4.
 
 ## Related capabilities

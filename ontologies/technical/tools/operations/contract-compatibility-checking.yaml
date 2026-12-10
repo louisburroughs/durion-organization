@@ -56,7 +56,6 @@ operations:
       - "tech.not-ready.specification-method-not-approved"
       - "tech.undecided.incompatible-change-rules-not-defined"
       - "tech.undecided.breaking-change-versioning-not-defined"
-      - "tech.undecided.api-contract-tooling-route-to-teams"
       - "tech.declined.outside-api-contract-tooling"
     permission: "tech:permission/contract-compatibility-checking/publish-compatibility-check"
     callers:
@@ -70,7 +69,7 @@ operations:
       moment: before_effect
       what_is_approved: "That the release of the check is made available as pipeline tooling, with its Semantic Versioning number; the approver is a Pipeline tooling engineer other than its builder (decision, Delivery Practices & Tooling 4; open register tech-033)."
     open: true
-    open_note: "Contract open questions 1, 2, 4 and 5: the route to Product Teams, what counts as incompatible, versioning of deliberate breaking changes and findings coming back. Who approves a release is settled (Delivery Practices & Tooling 4)."
+    open_note: "Contract open questions 2, 4 and 5: what counts as incompatible, versioning of deliberate breaking changes and findings coming back. Who approves a release is settled (Delivery Practices & Tooling 4); the route to Product Teams is settled (only the row 'pipeline tooling, CI checks'; open register 2, tech2-032)."
 
   - id: "tech:operation/contract-compatibility-checking/check-contract-versions"
     purpose: "Compare two versions of a team's contract in the team's own pipeline and report each incompatible change the release detects."
@@ -93,10 +92,10 @@ operations:
         personal_data: false
         required: always
       - fact: "A release of the contract compatibility check"
-        from: "open"
+        from: "pt:subdomain/devops"
         personal_data: false
         required: always
-        note: "Which row carries the check to the team is open (contract open question 1)."
+        note: "Received on the row 'pipeline tooling, CI checks' and taken into the team's pipeline by DevOps (open register 2, tech2-032). Who runs the check is a role question, left open."
     outputs:
       - fact: "Contract compatibility findings"
         to: "pt:role/contract-and-tool-curator"
@@ -154,7 +153,7 @@ operations:
     open_note: ""
 
 open_questions:
-  - "No event is designed: the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), and the route to Product Teams is open (contract open question 1)."
+  - "No event is designed: the release goes to CI/CD practices & pipeline tooling inside the same domain (no cross-domain contract), which carries it to Product Teams only on the row 'pipeline tooling, CI checks' (open register 2, tech2-032)."
   - "The check is a query because it changes nothing; if a rule were adopted that a finding stops a team's pipeline, that stop is the team's pipeline's, not an operation here."
   - "No operation records a team's report of a missed or false finding: no context-map row carries findings back (contract open question 5)."
   - "No operation withdraws a faulty release or warns teams running it; no capability for it is recorded."

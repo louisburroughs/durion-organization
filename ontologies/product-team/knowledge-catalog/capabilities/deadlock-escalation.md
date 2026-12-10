@@ -65,6 +65,7 @@ Settled by the sources:
 - **The issue stays undecided in the team.** Escalating settles nothing; no vote or tie-breaker settles it meanwhile ([Consensus, never voting](../invariants/consensus-not-voting.md)).
 - **A hiring decision goes to consensus facilitation first.** A decision to open a vacancy or to select a candidate that the team cannot reach by consensus goes first to Business Support's consensus facilitation, then by escalation to the Management Team (Management domain map, Decisions from review, 5 December 2026; `pt:catalog/contract/consensus-decision-making`, guarantee 8).
 - **The outcome of an escalated hiring decision only returns the matter to the team.** "The escalation gives direction; the team must then reach consensus itself before anything proceeds. No vacancy is opened and nobody is handed over for employment on the outcome of an escalation alone" (Management domain map, Decisions from review, 5 December 2026).
+- **The outcome on any other matter also returns the matter to the team.** Governance resolves the escalated deadlock by Management Team consensus, and the outcome is direction that returns the matter to the team, binding only on a reserved matter (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039). A team that still cannot agree after the return sends the matter to The Board with each member's position; there is no second escalation (open register, tech-066).
 - **The escalation never carries the content of coaching.** The Management Team learns which earlier steps were taken from Business Support, "not the content of coaching" (Business Support domain map, Decisions from review, "What is shared on escalation?"; [coaching content stays behind the confidentiality wall](../../../business-support/knowledge-catalog/policies/coaching-content-stays-behind-confidentiality-wall.md)). The team's own record of steps names the steps only.
 - **A draft is not an escalation.** An AI agent may assemble the record of steps already taken; the members decide to escalate and own the case (graph mode reason, a candidate).
 - **An unfulfilled commitment goes to a TMLU review or direct renegotiation first.** That step is a condition before the team escalates; Business Support's coaching stays offered and is never a condition (steward survey, Management 10, 7 December 2026).
@@ -76,8 +77,7 @@ Not settled; each is an open question:
 - Which of the steps the graph description names (direct discussion, renegotiation, facilitation, conflict coaching) must have been taken for a matter that is neither a hiring decision nor an unfulfilled commitment.
 - How the members' decision to escalate is reached when the team cannot reach consensus, and whether one member may escalate.
 - What an escalation holds.
-- What the Management Team's outcome is for the team when the matter is not a hiring decision.
-- The team resolves the issue itself after escalating, or still cannot reach consensus after a hiring decision is returned to it.
+- The team resolves the issue itself after escalating.
 
 ## Rules it depends on
 
@@ -108,8 +108,8 @@ An unresolved issue may concern named members (a disagreement over a TMLU commit
 2. **Steps that must come first.** Decided for a hiring decision (consensus facilitation, then escalation) and for an unfulfilled commitment (a TMLU review or direct renegotiation; steward survey, Management 10). For any other matter no source says which steps are required.
 3. **The decision to escalate.** How members who cannot reach consensus decide to escalate, and whether one member may escalate alone.
 4. **What an escalation holds,** and how a matter resting on a member's TMLU or on candidates is put to the Management Team.
-5. **The outcome for other matters.** The decision of 5 December 2026 speaks of hiring decisions; whether the Management Team's resolution of another matter binds the team or returns it is not recorded. The journey's outcome reads "The matter is resolved, by the team or by the Management Team".
-6. **After escalating.** What happens when the team reaches consensus itself after escalating, and when it still cannot after a hiring decision is returned to it.
+5. **Settled: the outcome for other matters** (Management decisions steward survey, Strategy & Governance 6; open register 2, pt2-039): direction that returns the matter to the team, binding only on a reserved matter (Exceptions). The journey's outcome still reads "The matter is resolved, by the team or by the Management Team" (graph text, for the knowledge steward).
+6. **After escalating.** What happens when the team reaches consensus itself after escalating. Settled for a matter the team still cannot agree after it is returned: no second escalation; the status quo stands and the matter goes to The Board with each member's position (open register, tech-066).
 7. **The receiving role.** Which Management Team role receives a Product Team's escalation. Role question, parked with who holds the Consensus facilitator and Team governance liaison roles, for the Management domain map's open questions.
 8. **Referral of a reserved matter.** `bss:journey/compliant-path-design`, stage 6, uses this capability to refer a constraint that is a reserved matter, without a failed consensus; whether that use fits is not decided.
 9. **Law.** No legal point is stated. Whether an escalated workplace disagreement creates duties for the employer (US federal and the states involved, which are not listed; Canada by province) has no source in the RAG.

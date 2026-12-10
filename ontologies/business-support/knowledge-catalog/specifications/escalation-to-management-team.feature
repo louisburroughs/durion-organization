@@ -11,13 +11,12 @@
 #          ontologies/business-support/knowledge-graph/graph.yaml (description, mode and mode reason of the capability),
 #          ontologies/business-support/domain-models/journey-map.md (unresolved-issue-escalation),
 #          ontologies/business-support/domain-models/decisions-steward-survey.md (Coaching & Advice 6: the team's own
-#          disagreement is facilitated by a Coaching & Advice member not party to it)
-# Not specified because undecided: when a failed consensus counts as a persistent deadlock; which steps must come
-# first for a matter that is not a hiring decision; what the Management Team's resolution is for the team when the
-# matter is not a hiring decision; what happens if the team still cannot reach consensus after a hiring decision is
-# returned; by which link an emergency referral leaves
-# this subdomain and what makes an issue one that cannot wait; whether an unresolved service complaint is escalated
-# here. See Open questions in capabilities/escalation-to-management-team.md.
+#          disagreement is facilitated by a Coaching & Advice member not party to it),
+#          ontologies/management/domain-models/decisions-steward-survey.md (Strategy & Governance 6 and 7),
+#          ontologies/management/domain-models/reviews/open-register-2/FINAL-SET.md (pt2-039)
+# Not specified because undecided: when a failed consensus counts as a persistent deadlock; by which link an
+# emergency referral leaves this subdomain and what makes an issue one that cannot wait.
+# See Open questions in capabilities/escalation-to-management-team.md.
 Feature: Escalation to Management Team
   Taking an issue the Business Support Team cannot resolve by consensus to the Management Team for resolution,
   and referring to it an issue that crosses teams or cannot wait for consensus.
